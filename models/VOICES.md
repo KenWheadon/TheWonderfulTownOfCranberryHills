@@ -7,7 +7,7 @@
 
 ```
 venv/bin/python models/tools/record_line.py --elevenlabs-check "Melikoi" "Every line this character says in the film."
-venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --character "Detective Shrimp" --elevenlabs
+venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --character "Shrimp Detective" --elevenlabs
 ```
 
 The check needs the key in `ELEVENLABS_API_KEY`, or an ElevenLabs connector that does the same. It exits 0 when that character can be recorded now. Never make an account, buy credits or ask anyone to. Use one engine per character within a film, and say in the film's README which lines are ElevenLabs.
