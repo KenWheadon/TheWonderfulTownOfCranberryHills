@@ -18,7 +18,7 @@ L={
 '2d':[fx((.17,.70),'SLP',150,rot=-9),jp((.91,.36),'ペロッ',110)],
 '3a':[b((.80,.76),'MARINARA.','s',size=60,tail=.5)],
 '3b':[b((.17,.20),"THAT'S BLOOD...",'s',size=52,tail=.5),b((.83,.82),'...FOR PASTA.','s',size=56,tail=.45)],
-'3c':[b((.80,.40),'GOOD EVENING,\nDETECTIVE.',(1.06,.62),size=58,tail=.8),jp((.10,.35),'ピクッ',90)],
+'3c':[b((.80,.40),'GOOD EVENING,\nDETECTIVE.',(1.0,.62),size=58,tail=.8),jp((.10,.35),'ピクッ',90)],
 '4a':[RAIN(110,3)],
 '5a':[jp((.09,.36),'ダラン',150),fx((.86,.80),'DRIP',110,rot=6,fill=Wh)],
 '5b':[b((.77,.20),"YOU DON'T\nREMEMBER ME.",'h',size=50)],
