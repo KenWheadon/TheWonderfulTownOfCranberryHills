@@ -39,3 +39,6 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 `python film/screenbook.py OUT.pdf TITLE ~/w/pages [BOOK]` binds the pages at their trimmed size for reading on a screen.
 
 `python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository.
+
+### Chapter 3 in the new look
+32 pages, 78 panels, no `bonus.py` page needed. `film3/spag.py` is a link to the shared `film/spag.py`, like `melt.py`. `film3/film.py` gives his spaghetti hands fewer, thicker noodles and lets `melt.split()` outline each one. In `film3/panels.py`, `half()` takes a list of balls (place, radius) as well as a height, `onehand` turns only the waving hand, and `bullet()` puts the bullet and its path in the picture. Rendering takes about an hour on 4 cores with three panels at once; with five, 16 GB of memory is not enough.
