@@ -1,0 +1,746 @@
+{
+ "c0_01": {
+  "dur": 1.406,
+  "ph": "wiː hæd ɐ ɹᵻpˈɔːɹt əvə fˈaɪɚ.",
+  "text": "We had a report of a fire.",
+  "who": "FIRE"
+ },
+ "c0_02": {
+  "dur": 0.964875,
+  "ph": "ðˈæts mˌiː.",
+  "text": "That's me.",
+  "who": "FIN"
+ },
+ "c0_03": {
+  "dur": 1.0775,
+  "ph": "juː mˌeɪd ðə ɹᵻpˈɔːɹt?",
+  "text": "You made the report?",
+  "who": "FIRE"
+ },
+ "c0_04": {
+  "dur": 1.217,
+  "ph": "aɪm ðə fˈaɪɚ.",
+  "text": "I'm the fire.",
+  "who": "FIN"
+ },
+ "c0_05": {
+  "dur": 3.8568333333333333,
+  "ph": "sˌoʊ ɑːɹ juː ɐ pˈɜːsən ˌɔn fˈaɪɚ, ɔːɹ ɐ fˈaɪɚ ʃˈeɪpt lˈaɪk ɐ pˈɜːsən?",
+  "text": "So are you a person on fire, or a fire shaped like a person?",
+  "who": "FIRE"
+ },
+ "c0_06": {
+  "dur": 1.9047083333333332,
+  "ph": "wˌɪtʃ wˈʌnz lˈɛs pˈeɪpɚwˌɜːk?",
+  "text": "Which one's less paperwork?",
+  "who": "FIN"
+ },
+ "c0_07": {
+  "dur": 3.9722916666666666,
+  "ph": "pˈɜːsən ˌɔn fˈaɪɚɹ ɪz mˈɛdɪkəl. fˈaɪɚ ʃˈeɪpt lˈaɪk ɐ pˈɜːsən ɪz ˌʌs.",
+  "text": "Person on fire is medical. Fire shaped like a person is us.",
+  "who": "FIRE"
+ },
+ "c0_08": {
+  "dur": 4.717625,
+  "ph": "juː ɑːɹ ɹᵻkwˈaɪɚd tə fˈaɪl fˈɔːɹm nˈaɪn, ðə fˈaɪnəl fˈɔːɹm, baɪ fˈaɪv əklˈɑːk tədˈeɪ.",
+  "text": "You are required to file Form Nine, the Final Form, by five o'clock today.",
+  "who": "FIRE"
+ },
+ "c0_09": {
+  "dur": 1.2092083333333334,
+  "ph": "ænd ɪf aɪ dˈoʊnt?",
+  "text": "And if I don't?",
+  "who": "FIN"
+ },
+ "c0_10": {
+  "dur": 0.9500416666666667,
+  "ph": "wiː pˌʊt juː ˈaʊt.",
+  "text": "We put you out.",
+  "who": "FIRE"
+ },
+ "c0_11": {
+  "dur": 0.9175,
+  "ph": "ˌaʊɾəv wˈʌt?",
+  "text": "Out of what?",
+  "who": "FIN"
+ },
+ "c0_12": {
+  "dur": 0.896,
+  "ph": "dʒˈʌst ˈaʊt.",
+  "text": "Just out.",
+  "who": "FIRE"
+ },
+ "s1_01": {
+  "dur": 1.686375,
+  "ph": "mˈɪstə fˈɪnli. jɔː lˈeɪt.",
+  "text": "Mister Finley. You're late.",
+  "who": "BOSS"
+ },
+ "s1_02": {
+  "dur": 1.835875,
+  "ph": "aɪ wʌz bˌiːɪŋ klˈæsᵻfˌaɪd.",
+  "text": "I was being classified.",
+  "who": "FIN"
+ },
+ "s1_03": {
+  "dur": 6.662375,
+  "ph": "ˌaʊəɹ ɪnʃˈʊəɹəns kˈʌvəz stˈaf, and ɪt kˈʌvəz fˈaɪəz. ɪt dʌznˌɒt kˈʌvə bˈəʊθ ɪn wˈɒn tʃˈeə. aɪ wˈɒnt ðat fˈɔːm baɪ fˈaɪv.",
+  "text": "Our insurance covers staff, and it covers fires. It does not cover both in one chair. I want that form by five.",
+  "who": "BOSS"
+ },
+ "s1_04": {
+  "dur": 1.6494583333333332,
+  "ph": "wˌɒt ɑː juː, mˈɪstə fˈɪnli?",
+  "text": "What are you, Mister Finley?",
+  "who": "BOSS"
+ },
+ "s1_05": {
+  "dur": 1.506625,
+  "ph": "aɪm ɐ bˈɪznəsmən.",
+  "text": "I'm a businessman.",
+  "who": "FIN"
+ },
+ "s1_06": {
+  "dur": 1.7893333333333334,
+  "ph": "ɪz ðˈatwˌɒn ɒvðə bˈɒksɪz?",
+  "text": "Is that one of the boxes?",
+  "who": "BOSS"
+ },
+ "s1_07": {
+  "dur": 1.3835,
+  "ph": "stˈɑːp ðˈæt, dˈeɪv.",
+  "text": "Stop that, Dave.",
+  "who": "FIN"
+ },
+ "s2_01": {
+  "dur": 5.203208333333333,
+  "ph": "aɪm dɹˈaɪ ˈaɪ ˈiːl. ðɪs wˈiːk aɪ wɒz ˈiːtən, ˈʌnˈiːtən, and fɹˈaɪd.",
+  "text": "I'm Dry Eye Eel. This week I was eaten, un-eaten, and fried.",
+  "who": "EEL"
+ },
+ "s2_02": {
+  "dur": 5.563666666666666,
+  "ph": "maɪ ɡɹˈandmʌðə jˈuːzd tə sˈeɪ, lˈaɪf ɪz ɐ dʒˈɜːni. ʃiː wʌzɐ kəmjˈuːtə.",
+  "text": "My grandmother used to say, life is a journey. She was a commuter.",
+  "who": "EEL"
+ },
+ "s2_03": {
+  "dur": 1.8041666666666667,
+  "ph": "jɔː ðə wˈɒn maɪ hˈʌsbənd ˈeɪt.",
+  "text": "You're the one my husband ate.",
+  "who": "WIFE"
+ },
+ "s2_04": {
+  "dur": 0.8857916666666666,
+  "ph": "jˈɛs.",
+  "text": "Yes.",
+  "who": "EEL"
+ },
+ "s2_05": {
+  "dur": 2.839125,
+  "ph": "ðˈɛn juːv bˌiːn ɪnsˈaɪd ðɪs fˈamɪli. juː kan hˈɛlp.",
+  "text": "Then you've been inside this family. You can help.",
+  "who": "WIFE"
+ },
+ "s2_06": {
+  "dur": 3.328,
+  "ph": "tˈeɪk hˌɪm tə ðə bjˈʊəɹəʊ ɒv fˈɔːmz. ɡɛt hˌɪm pˌʊt ɪn ɐ njˈuː wˌɒn.",
+  "text": "Take him to the Bureau of Forms. Get him put in a new one.",
+  "who": "WIFE"
+ },
+ "s2_07": {
+  "dur": 1.9870833333333333,
+  "ph": "stˈɪl ɡˈʌmɪz. mˈaɪn.",
+  "text": "Still gummies. Mine.",
+  "who": "CRAB"
+ },
+ "s2_08": {
+  "dur": 1.2851666666666666,
+  "ph": "ɡˈʌmi bˈeə?",
+  "text": "Gummy bear?",
+  "who": "EEL"
+ },
+ "s2_09": {
+  "dur": 0.9779583333333334,
+  "ph": "hˈʌsbənd.",
+  "text": "Husband.",
+  "who": "WIFE"
+ },
+ "s2_10": {
+  "dur": 1.249875,
+  "ph": "klˈəʊs ɪnˈʌf.",
+  "text": "Close enough.",
+  "who": "EEL"
+ },
+ "s2_11": {
+  "dur": 1.3182083333333334,
+  "ph": "nˈəʊ.",
+  "text": "No.",
+  "who": "WIFE"
+ },
+ "s2_12": {
+  "dur": 1.0595,
+  "ph": "wˌɒts ðˈat?",
+  "text": "What's that?",
+  "who": "WIFE"
+ },
+ "s2_13": {
+  "dur": 0.9715,
+  "ph": "lˈɪnt.",
+  "text": "Lint.",
+  "who": "KID"
+ },
+ "s3_01": {
+  "dur": 0.7890416666666666,
+  "ph": "jˈɛs.",
+  "text": "Yes.",
+  "who": "HANDS"
+ },
+ "s3_02": {
+  "dur": 2.447,
+  "ph": "aɪ hɐvbɪn hˈiə sˈɪns θˈɜːzdeɪ.",
+  "text": "I have been here since Thursday.",
+  "who": "SEW"
+ },
+ "s3_03": {
+  "dur": 1.4269583333333333,
+  "ph": "jʊɹ ðə hˈoʊl lˈaɪn?",
+  "text": "You're the whole line?",
+  "who": "FIN"
+ },
+ "s3_04": {
+  "dur": 1.5267083333333333,
+  "ph": "aɪ hav ɐ kˈuːpɒn.",
+  "text": "I have a coupon.",
+  "who": "SEW"
+ },
+ "b1_01": {
+  "dur": 2.2845,
+  "ph": "wiː kɹˈæʃt ˈaʊt! ˈɛvɹɪθˌɪŋ ɪz bˈeɪsɪkli fɹˈiː!",
+  "text": "We crashed out! Everything is basically free!",
+  "who": "AD"
+ },
+ "b1_02": {
+  "dur": 0.9577083333333334,
+  "ph": "plˈiːz.",
+  "text": "Please.",
+  "who": "AD"
+ },
+ "s4_01": {
+  "dur": 1.5339166666666666,
+  "ph": "ðɪs ɪz ɐ ʃˈuː.",
+  "text": "This is a shoe.",
+  "who": "SEW"
+ },
+ "s4_02": {
+  "dur": 1.2000833333333334,
+  "ph": "ɪts ɐ fˈɔːɹm ʌv ʃˈuː.",
+  "text": "It's a form of shoe.",
+  "who": "CLERK"
+ },
+ "s4_03": {
+  "dur": 1.5718333333333334,
+  "ph": "ðɪs ɪz ɐ lˈadə.",
+  "text": "This is a ladder.",
+  "who": "SEW"
+ },
+ "s4_04": {
+  "dur": 1.2718333333333334,
+  "ph": "ɪts ɐ fˈɔːɹm ʌv lˈædɚ.",
+  "text": "It's a form of ladder.",
+  "who": "CLERK"
+ },
+ "s4_05": {
+  "dur": 2.480208333333333,
+  "ph": "kʊd aɪ ɡˌoʊ ɐhˈɛd? aɪ hæv wˈʌn kwˈɛstʃən.",
+  "text": "Could I go ahead? I have one question.",
+  "who": "FIN"
+ },
+ "s4_06": {
+  "dur": 1.42025,
+  "ph": "ðeəɹ ɪz ɐ lˈaɪn.",
+  "text": "There is a line.",
+  "who": "SEW"
+ },
+ "s4_07": {
+  "dur": 1.1363333333333334,
+  "ph": "jʊɹ ðə lˈaɪn.",
+  "text": "You're the line.",
+  "who": "FIN"
+ },
+ "s4_08": {
+  "dur": 1.66675,
+  "ph": "ðˈɛn ɹɪspˈɛkt mˌiː.",
+  "text": "Then respect me.",
+  "who": "SEW"
+ },
+ "s4_09": {
+  "dur": 2.25925,
+  "ph": "juː wˈɔnt wˈɪndoʊ tˈuː. ɪnðə bˈeɪsmənt.",
+  "text": "You want Window Two. In the basement.",
+  "who": "CLERK"
+ },
+ "s4_10": {
+  "dur": 1.4269166666666666,
+  "ph": "dʒˈʌst fˈɑːloʊ ðə bˈiːnz.",
+  "text": "Just follow the beans.",
+  "who": "CLERK"
+ },
+ "s4_11": {
+  "dur": 1.1025,
+  "ph": "wˌʌt bˈiːnz?",
+  "text": "What beans?",
+  "who": "FIN"
+ },
+ "s4_12": {
+  "dur": 1.3905416666666666,
+  "ph": "ðɛɹˌɑːɹ nˈoʊ bˈiːnz.",
+  "text": "There are no beans.",
+  "who": "CLERK"
+ },
+ "s5_01": {
+  "dur": 1.6797916666666666,
+  "ph": "wˌaɪ dˈɪd juː ˈiːt mˌiː?",
+  "text": "Why did you eat me?",
+  "who": "EEL"
+ },
+ "s5_02": {
+  "dur": 1.5528333333333333,
+  "ph": "θˈɔːt juː wɒz ɡˈʌmɪz.",
+  "text": "Thought you was gummies.",
+  "who": "CRAB"
+ },
+ "s5_03": {
+  "dur": 1.1165416666666668,
+  "ph": "aɪ wˌɒznt.",
+  "text": "I wasn't.",
+  "who": "EEL"
+ },
+ "s5_04": {
+  "dur": 1.1325833333333333,
+  "ph": "klˈəʊs ɪnˈʌf.",
+  "text": "Close enough.",
+  "who": "CRAB"
+ },
+ "s5_05": {
+  "dur": 1.6565833333333333,
+  "ph": "dˈɪd juː hˈav sˌʌm ɒv mˌiː?",
+  "text": "Did you have some of me?",
+  "who": "CRAB"
+ },
+ "s5_06": {
+  "dur": 0.980625,
+  "ph": "ɐ bˈɪt.",
+  "text": "A bit.",
+  "who": "EEL"
+ },
+ "s5_07": {
+  "dur": 1.0831666666666666,
+  "ph": "wˌɪtʃ bˈɪt?",
+  "text": "Which bit?",
+  "who": "CRAB"
+ },
+ "s5_08": {
+  "dur": 1.8543333333333334,
+  "ph": "aɪ θˈɪŋk, ˈɛlbəʊ.",
+  "text": "I think, elbow.",
+  "who": "EEL"
+ },
+ "s5_09": {
+  "dur": 1.8074583333333334,
+  "ph": "stˈænd klˈɪɹ ʌvðə klˈoʊzɪŋ dˈɔːɹz.",
+  "text": "Stand clear of the closing doors.",
+  "who": "PA"
+ },
+ "s6_01": {
+  "dur": 2.706166666666667,
+  "ph": "ɡˈʊd ˈiːvnɪŋ. ˌaʊə tˈɒp stˈɔːɹi. nˈʌθɪŋ.",
+  "text": "Good evening. Our top story. Nothing.",
+  "who": "ANCH"
+ },
+ "s6_02": {
+  "dur": 1.2992083333333333,
+  "ph": "wˌɒt ɑː juː kˈʌvəɹɪŋ?",
+  "text": "What are you covering?",
+  "who": "TEEN"
+ },
+ "s6_03": {
+  "dur": 3.0654166666666667,
+  "ph": "aɪm nˌɒt at lˈɪbəti tə sˈeɪ wɒt aɪm kˈʌvəɹɪŋ.",
+  "text": "I'm not at liberty to say what I'm covering.",
+  "who": "ANCH"
+ },
+ "s7_01": {
+  "dur": 1.3558333333333332,
+  "ph": "aɪ nˈiːd ɐ fˈɔːɹm.",
+  "text": "I need a form.",
+  "who": "FIN"
+ },
+ "s7_02": {
+  "dur": 1.419875,
+  "ph": "aɪ nˈiːd ɐ fˈɔːm.",
+  "text": "I need a form.",
+  "who": "EEL"
+ },
+ "s7_03": {
+  "dur": 0.98475,
+  "ph": "pˈeɪpəɹi.",
+  "text": "Papery.",
+  "who": "EEL"
+ },
+ "s7_04": {
+  "dur": 0.968875,
+  "ph": "wˌʌt ɑːɹ juː?",
+  "text": "What are you?",
+  "who": "FIN"
+ },
+ "s7_05": {
+  "dur": 1.1797916666666666,
+  "ph": "ðats ɪnˈʌf!",
+  "text": "That's enough!",
+  "who": "SEW"
+ },
+ "b2_01": {
+  "dur": 2.6329166666666666,
+  "ph": "ðeɪɚ ɡˈʌmi! ðeɪɚ tʃˈuːi! ðeɪɚ ɡˈʌmi bˈʊɡɚz!",
+  "text": "They're gummy! They're chewy! They're Gummy Boogers!",
+  "who": "AD2"
+ },
+ "b2_02": {
+  "dur": 2.39775,
+  "ph": "bˈʊɡɚz, bˈʊɡɚz, bˈʊɡɚz, bˈʊɡɚz, bˈʊɡɚz, bˈʊɡɚz, bˈʊɡɚz.",
+  "text": "Boogers, boogers, boogers, boogers, boogers, boogers, boogers.",
+  "who": "AD2"
+ },
+ "s8_01": {
+  "dur": 1.05525,
+  "ph": "tˈuː dɹˈaɪ.",
+  "text": "Too dry.",
+  "who": "GNOME"
+ },
+ "s8_02": {
+  "dur": 3.283625,
+  "ph": "ðeɪ ˈeɪt ɪt. ðeɪ ˈeɪt ˈɔːl ɒv ɪt. aɪ wɒz nˈɛkst.",
+  "text": "They ate it. They ate all of it. I was next.",
+  "who": "SEW"
+ },
+ "s8_03": {
+  "dur": 1.5123333333333333,
+  "ph": "juː wɜːɹ ˈɔːlweɪz nˈɛkst.",
+  "text": "You were always next.",
+  "who": "FIN"
+ },
+ "s9_01": {
+  "dur": 1.4256666666666666,
+  "ph": "ˈaɪ. ɡˈʌmɪz!",
+  "text": "Aye. Gummies!",
+  "who": "CRAB"
+ },
+ "s9_02": {
+  "dur": 4.995333333333333,
+  "ph": "aɪm ðə ɡˈʌmɪz. and ðə ɡˈʌmɪz ɪz mˈaɪn. sˈəʊ aɪm... mˈaɪn.",
+  "text": "I'm the gummies. And the gummies is mine. So I'm... mine.",
+  "who": "CRAB"
+ },
+ "s9_03": {
+  "dur": 1.0509166666666667,
+  "ph": "dɪlˈɪʃəs.",
+  "text": "Delicious.",
+  "who": "CRAB"
+ },
+ "s9_04": {
+  "dur": 0.6712916666666666,
+  "ph": "ˈəʊ.",
+  "text": "Ow.",
+  "who": "CRAB"
+ },
+ "s9_05": {
+  "dur": 4.653875,
+  "ph": "sˈʌmtaɪmz ðeəɹ ˌɑːnt ˌɛni ɡˈʌmi bˈeəz, sˌəʊ aɪ dʒˈʌst θˈɪŋk ɐbˈaʊt wˌɒn.",
+  "text": "Sometimes there aren't any gummy bears, so I just think about one.",
+  "who": "EEL"
+ },
+ "s9_06": {
+  "dur": 3.182541666666667,
+  "ph": "aɪ lˈʊkt at hˌɪm, and aɪ dˈɪdnt hav tə θˈɪŋk.",
+  "text": "I looked at him, and I didn't have to think.",
+  "who": "EEL"
+ },
+ "s10_01": {
+  "dur": 4.0205416666666665,
+  "ph": "nˈaɪn jˈɪɹz æt ðæt wˈɪndoʊ. nˈoʊbɑːdiz ˈɛvɚ lˈʊkt ˌoʊvɚ ðə kˈaʊntɚ.",
+  "text": "Nine years at that window. Nobody's ever looked over the counter.",
+  "who": "CLERK"
+ },
+ "s10_02": {
+  "dur": 2.1883333333333335,
+  "ph": "wˌʌt dˈɪd juː pˈʊt? ɪn bˈɑːks wˌʌn?",
+  "text": "What did you put? In Box One?",
+  "who": "FIN"
+ },
+ "s10_03": {
+  "dur": 2.849833333333333,
+  "ph": "aɪ lˈɛft ɪt blˈæŋk. ðeɪ fˈaɪld mˌiː ˌʌndɚ pˈæntɹi.",
+  "text": "I left it blank. They filed me under Pantry.",
+  "who": "CLERK"
+ },
+ "s10_04": {
+  "dur": 1.506625,
+  "ph": "aɪm ɐ bˈɪznəsmən.",
+  "text": "I'm a businessman.",
+  "who": "FIN"
+ },
+ "s10_05": {
+  "dur": 1.15925,
+  "ph": "ðæts wʌt juː dˈuː.",
+  "text": "That's what you do.",
+  "who": "CLERK"
+ },
+ "s10_06": {
+  "dur": 1.36425,
+  "ph": "aɪm ˌɔn fˈaɪɚ.",
+  "text": "I'm on fire.",
+  "who": "FIN"
+ },
+ "s10_07": {
+  "dur": 1.5720833333333333,
+  "ph": "ðæts dʒˈʌst wʌts hˈæpənɪŋ.",
+  "text": "That's just what's happening.",
+  "who": "CLERK"
+ },
+ "s10_08": {
+  "dur": 1.4728333333333334,
+  "ph": "ˈoʊ. ðæts nˈaɪs.",
+  "text": "Oh. That's nice.",
+  "who": "CLERK"
+ },
+ "s10_09": {
+  "dur": 1.2456666666666667,
+  "ph": "juː sˈɛd fˈaɪv.",
+  "text": "You said five.",
+  "who": "FIN"
+ },
+ "s10_10": {
+  "dur": 2.582708333333333,
+  "ph": "ðɛɹwˌʌz nˈoʊ tɹˈæfɪk. ɐ tʃˈɪkɪn wˈeɪvd ˌʌs θɹˈuː.",
+  "text": "There was no traffic. A chicken waved us through.",
+  "who": "FIRE"
+ },
+ "s10_11": {
+  "dur": 0.9376666666666666,
+  "ph": "dˈad?",
+  "text": "Dad?",
+  "who": "KID"
+ },
+ "b3_01": {
+  "dur": 3.4252083333333334,
+  "ph": "hˈaɪ. aɪm ˌɔn fˈaɪɚ. pˈiːpəl ˈæsk ɪf smˈoʊkɪŋ dˈɪd ðˈɪs.",
+  "text": "Hi. I'm on fire. People ask if smoking did this.",
+  "who": "FIN"
+ },
+ "b3_02": {
+  "dur": 0.7274166666666667,
+  "ph": "jˈɛs.",
+  "text": "Yes.",
+  "who": "FIN"
+ },
+ "b3_03": {
+  "dur": 1.1879583333333332,
+  "ph": "dˈoʊnt smˈoʊk.",
+  "text": "Don't smoke.",
+  "who": "FIN"
+ },
+ "s11_01": {
+  "dur": 2.4433333333333334,
+  "ph": "ɡˌəʊ ˈɒn, ðˈɛn. aɪd ˈiːt mˌiː.",
+  "text": "Go on, then. I'd eat me.",
+  "who": "CRAB"
+ },
+ "s11_02": {
+  "dur": 1.37925,
+  "ph": "ɡˈʌmi bˈeə?",
+  "text": "Gummy bear?",
+  "who": "EEL"
+ },
+ "s11_03": {
+  "dur": 0.953625,
+  "ph": "nˈəʊ.",
+  "text": "No.",
+  "who": "EEL"
+ },
+ "s11_04": {
+  "dur": 1.9535,
+  "ph": "ðats sˈʌmbɒdiz dˈad.",
+  "text": "That's somebody's dad.",
+  "who": "EEL"
+ },
+ "s11_05": {
+  "dur": 1.258875,
+  "ph": "ɪts lˈɪnt.",
+  "text": "It's lint.",
+  "who": "KID"
+ },
+ "s11_06": {
+  "dur": 1.0064583333333332,
+  "ph": "tʃˈɛɹi.",
+  "text": "Cherry.",
+  "who": "EEL"
+ },
+ "s11_07": {
+  "dur": 1.907,
+  "ph": "maɪ ˈaɪz bɹˈəʊkən.",
+  "text": "My eye's broken.",
+  "who": "EEL"
+ },
+ "s12_01": {
+  "dur": 1.726,
+  "ph": "dˈʌz ˈɛnɪwˌʌn hæv ɐ pˈɛn?",
+  "text": "Does anyone have a pen?",
+  "who": "FIN"
+ },
+ "s12_02": {
+  "dur": 1.2495833333333333,
+  "ph": "ˈææɐɐˌææə!",
+  "text": "Aaaaaaah!",
+  "who": "HANDS"
+ },
+ "s12_03": {
+  "dur": 1.2704583333333332,
+  "ph": "aɪm ɡˌənə bˈaɪt ɪt.",
+  "text": "I'm gonna bite it.",
+  "who": "HANDS"
+ },
+ "s12_04": {
+  "dur": 1.15225,
+  "ph": "ðæts tˈaɪm. hˈoʊz!",
+  "text": "That's time. Hose!",
+  "who": "FIRE"
+ },
+ "s12_05": {
+  "dur": 1.54075,
+  "ph": "wʊd juː sˈeɪ ðə θˈɪŋ?",
+  "text": "Would you say the thing?",
+  "who": "FIN"
+ },
+ "s12_06": {
+  "dur": 2.2056666666666667,
+  "ph": "aɪ dˈəʊnt dˈuː ɪt ˌɒn ɹɪkwˈɛst.",
+  "text": "I don't do it on request.",
+  "who": "SEW"
+ },
+ "s12_07": {
+  "dur": 1.132375,
+  "ph": "ðats ɪnˈʌf!",
+  "text": "That's enough!",
+  "who": "SEW"
+ },
+ "s12_08": {
+  "dur": 1.950875,
+  "ph": "wˌʌt ɑːɹ juː? ... stˈɪl mˈɪstɚ fˈɪnli.",
+  "text": "What are you? ... Still Mister Finley.",
+  "who": "FIRE"
+ },
+ "s12_09": {
+  "dur": 1.8783333333333334,
+  "ph": "ðæts ɐ nˈeɪm. ɪts ˈæskɪŋ wˈʌt.",
+  "text": "That's a name. It's asking what.",
+  "who": "FIRE"
+ },
+ "s12_10": {
+  "dur": 1.5398333333333334,
+  "ph": "ɹˈiːd ɪɾ ɐɡˈɛn.",
+  "text": "Read it again.",
+  "who": "FIN"
+ },
+ "s12_11": {
+  "dur": 1.1642083333333333,
+  "ph": "jˈɛh. ˈɔːl ɹˈaɪt.",
+  "text": "Yeah. All right.",
+  "who": "FIRE"
+ },
+ "s13_01": {
+  "dur": 0.9326666666666666,
+  "ph": "ɡˈʌmɪz.",
+  "text": "Gummies.",
+  "who": "CRAB"
+ },
+ "s13_02": {
+  "dur": 0.9985416666666667,
+  "ph": "aʊəz.",
+  "text": "Ours.",
+  "who": "CRAB"
+ },
+ "s13_03": {
+  "dur": 1.213875,
+  "ph": "wiə klˈiə.",
+  "text": "We're clear.",
+  "who": "ANCH"
+ },
+ "s13_04": {
+  "dur": 1.373375,
+  "ph": "dˈʌz ɪt hˈɜːt?",
+  "text": "Does it hurt?",
+  "who": "KID"
+ },
+ "s13_05": {
+  "dur": 0.6970416666666667,
+  "ph": "nˈoʊ.",
+  "text": "No.",
+  "who": "FIN"
+ },
+ "s13_06": {
+  "dur": 1.79225,
+  "ph": "kan aɪ hˈav wˌɒn?",
+  "text": "Can I have one?",
+  "who": "KID"
+ },
+ "s13_07": {
+  "dur": 2.2035416666666667,
+  "ph": "nˈoʊ. ðæts hˌaʊ ɪt stˈɑːɹts.",
+  "text": "No. That's how it starts.",
+  "who": "FIN"
+ },
+ "s13_08": {
+  "dur": 1.491625,
+  "ph": "juː ɑː stˈɪl ˌɒn fˈaɪə.",
+  "text": "You are still on fire.",
+  "who": "BOSS"
+ },
+ "s13_09": {
+  "dur": 1.402375,
+  "ph": "jˈɛs. ðæt tˈuː.",
+  "text": "Yes. That too.",
+  "who": "FIN"
+ },
+ "s13_10": {
+  "dur": 8.4225,
+  "ph": "maɪ ɡɹˈandmʌðə jˈuːzd tə sˈeɪ, juː ɑː wɒt juː ˈiːt. sˌəʊ ðɪs wˈiːk aɪ wɒz nˌiəli ɐ kɹˈab, and ɐ kɹˈab wɒz nˈiəli mˌiː.",
+  "text": "My grandmother used to say, you are what you eat. So this week I was nearly a crab, and a crab was nearly me.",
+  "who": "EEL"
+ },
+ "s13_11": {
+  "dur": 1.772625,
+  "ph": "aɪm dɹˈaɪ ˈaɪ ˈiːl.",
+  "text": "I'm Dry Eye Eel.",
+  "who": "EEL"
+ },
+ "s13_12": {
+  "dur": 1.93325,
+  "ph": "aɪm slˈaɪtli dˈamp.",
+  "text": "I'm slightly damp.",
+  "who": "EEL"
+ },
+ "t_01": {
+  "dur": 1.4057083333333333,
+  "ph": "wˈʌn lˈɑːɹdʒ pˌɛpɚɹˈoʊni.",
+  "text": "One large pepperoni.",
+  "who": "PIZ"
+ },
+ "t_02": {
+  "dur": 1.48525,
+  "ph": "ðats ɪnˈʌf.",
+  "text": "That's enough.",
+  "who": "SEW"
+ }
+}

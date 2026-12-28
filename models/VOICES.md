@@ -103,7 +103,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 
 ## Voices made with Kokoro
 
-[Kokoro](https://pypi.org/project/kokoro-onnx/) is an open speech model that runs on your own computer. The recordings are not in this repository, because `setup_avatar_film.py` makes them again from each film's `voices.py`. Speed 1 is normal. Pitch is in semitones, by playing the recording faster or slower.
+[Kokoro](https://pypi.org/project/kokoro-onnx/) is an open speech model that runs on your own computer. The finished recordings are in each film under `vo/`, with their words and lengths in `vo/lines.json`. `setup_avatar_film.py` does not read them: it makes the same recordings again, as wav files, from each film's `voices.py`. Speed 1 is normal. Pitch is in semitones, by playing the recording faster or slower.
 
 | Character | Kokoro voice | Speed | Pitch | Films |
 |---|---|---|---|---|
@@ -234,4 +234,4 @@ Used by `record_line.py --character`, from [`voices-kokoro.json`](voices-kokoro.
 
 ## Terms
 
-The recordings in `vo/` are ElevenLabs output, so their use falls under the [ElevenLabs terms](https://elevenlabs.io/terms-of-use) and its prohibited use policy. The Kokoro model and voices are under Apache-2.0. See [CREDITS.md](CREDITS.md).
+The recordings in `vo/` are ElevenLabs output, except in the [films recorded with Kokoro](#voices-made-with-kokoro), so their use falls under the [ElevenLabs terms](https://elevenlabs.io/terms-of-use) and its prohibited use policy. The Kokoro model and voices are under Apache-2.0. See [CREDITS.md](CREDITS.md).
