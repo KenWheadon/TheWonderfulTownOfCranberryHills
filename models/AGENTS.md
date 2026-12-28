@@ -72,7 +72,6 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - Motion capture turns after a few seconds. Check with `sticks.py` which part of a clip walks straight.
 - Fast small objects smear. Set a short shutter on that shot, for example `shutter=.12`.
 - One moment on one person is one shot. Two shots in a row with the same framing show small jumps at the cut, because sways, glances and faces start again at each shot's 0. Join them into one shot, or change the framing plainly. In Fresh Pasta, eyes shut, "Hold it" and the flash became one 5.2-second shot.
-
 - Mouths must move with the voice. For each speaker, render the middle of a line and a pause: open in one, shut in the other. In the first Wanted the children's mouths ran a second or two beside their voices. Small faces need wider mouth shapes and a closer shot when they talk.
 - Text that matters gets a close shot, held long enough to read it aloud once. After that, show the same prop wide and short.
 
