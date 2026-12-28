@@ -64,7 +64,7 @@ nav .tally{flex:none;margin-left:auto;color:var(--yolk);font-size:14px;padding:0
 .cc{position:relative;text-align:left;border:0;background:var(--card);color:var(--ink);border-radius:6px;padding:0;cursor:pointer;display:flex;flex-direction:column;box-shadow:0 0 0 2px var(--line),4px 5px 0 var(--line);transform:rotate(var(--r,0deg))}
 .cc .shot{height:210px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:6px 6px 0 0;background:var(--paper) repeating-linear-gradient(to top,var(--chart) 0 1px,transparent 1px 21px)}
 .cc .shot img{max-height:200px;width:auto;object-fit:contain}
-.cc .shot img.still{height:134%;width:auto;max-width:none;max-height:none;align-self:center}
+.cc .shot img.still{width:100%;height:100%;max-height:none;object-fit:cover}
 .cc .plate{background:var(--deep);color:#fff;padding:8px 10px 10px;border-radius:0 0 6px 6px;flex:1;display:flex;flex-direction:column;gap:2px}
 .cc .plate small{font-size:13px;color:var(--yolk)}
 .cc strong{font-size:17px;line-height:1.2}
@@ -270,7 +270,7 @@ const $=id=>document.getElementById(id);
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const C=new Map(D.characters.map(c=>[c.id,c])), E=new Map(D.episodes.map(e=>[e.id,e])), T=new Map(D.threads.map(t=>[t.id,t]));
 const eps=[...D.episodes].sort((a,b)=>a.number-b.number);
-const thumb=e=>e&&e.thumb?`<img src="${esc(e.thumb)}" alt="" loading="lazy" width="320" height="240">`:'';
+const thumb=e=>e&&e.thumb?`<img src="${esc(e.thumb)}" alt="" loading="lazy" width="320" height="180">`:'';
 const epName=e=>`${e.number}. ${e.title}`;
 const face=c=>c.pic||c.still||'';
 const chip=c=>`<button class="chip${face(c)?'':' noimg'}" data-c="${c.id}">${face(c)?`<img src="${esc(face(c))}" alt="" loading="lazy">`:''}${esc(c.name)}</button>`;

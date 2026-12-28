@@ -44,7 +44,12 @@ def main():
         dest = OUT / "thumbs" / f"{ep['videoId']}.jpg"
         with Image.open(src) as im:
             im = im.convert("RGB")
-            im.thumbnail((320, 240))
+            w, h = im.size
+            if h / w > 0.7:  # 4:3 YouTube frame: crop the black bars to 16:9
+                h2 = round(w * 9 / 16)
+                top = (h - h2) // 2
+                im = im.crop((0, top, w, top + h2))
+            im.thumbnail((320, 180))
             im.save(dest, "JPEG", quality=78, optimize=True)
         ep["thumb"] = f"thumbs/{dest.name}"
 
