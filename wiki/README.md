@@ -1173,6 +1173,7 @@ Episodes: 4, 16, 17, 25, 45
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel).
 - [Rug Pull 2: The Dip](../models/films/rug-pull-2/): The clown and Manhole Man meet Sushi Man, whose mat nobody can pull. Made and scripted, not on the playlist.
 - [Noise Complaint](../models/films/noise-complaint/): Detective Shrimp works through four hundred noise complaints and runs out of bullets in front of the one man who is really too loud. First draft, not on the playlist yet.
+- [Lunch Ends at Two](../models/films/lunch-ends-at-two/): Mr. Noon, a gunslinger with a clock for a head, winds time back to get a bowl of soup from Doreen before lunch ends. Not on the playlist yet.
 
 ## Continuity desk
 

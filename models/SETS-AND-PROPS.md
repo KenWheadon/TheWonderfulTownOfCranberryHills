@@ -26,6 +26,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Dining room | `home.py` | second-opinion |
 | Clinic, operating theatre, hospital corridor, rocket lab, launch pad, space, hot dog cart | `opinion.py` | second-opinion |
 | Library with a counter | `noise.library()` | noise-complaint |
+| Diner by day, from both sides, with a door, a hatch and a street outside | `room.build()` | lunch-ends-at-two |
 | One-man band with speakers, gong, megaphones and a chainsaw, on the night street | `noise.Band` | noise-complaint |
 | Gambling den | `den.py` | the-cut |
 | Border post, shopping street, mall | `places.py` | duty-free |
@@ -76,6 +77,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Explosions, debris, puffs | `food.py` | shell-company |
 | Revolver loaded bullet by bullet | `noise.loading` | noise-complaint |
 | Police car with flashing lights | `noise.police` | noise-complaint |
+| Flip clock that also runs backwards | `noon.Flip` | lunch-ends-at-two |
+| Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -95,6 +98,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 |---|---|
 | Noir jazz quartet | al-dente, second-opinion, noise-complaint |
 | Bar blues, spaghetti western | the-cut |
+| Showdown western, made in code | lunch-ends-at-two |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem |
 | Bossa nova | loose-change |

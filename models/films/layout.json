@@ -2190,5 +2190,54 @@
    "uniform",
    "veh"
   ]
+ },
+ "lunch-ends-at-two": {
+  "code": "film",
+  "shared": {},
+  "polyhaven": [],
+  "mocap": [
+   "07_01",
+   "09_01",
+   "17_08",
+   "77_02",
+   "88_06",
+   "104_53"
+  ],
+  "modules": [
+   "actor",
+   "base",
+   "bike",
+   "cast",
+   "cast2",
+   "character",
+   "crowd",
+   "cust",
+   "cyclops",
+   "diner",
+   "eel",
+   "film",
+   "folk",
+   "food",
+   "gear",
+   "kitset",
+   "lips",
+   "mix",
+   "mocap",
+   "motion",
+   "nana",
+   "noon",
+   "oldcast",
+   "people",
+   "props",
+   "rider",
+   "room",
+   "setpieces",
+   "shots",
+   "slime",
+   "story",
+   "toppings",
+   "troupe",
+   "uniform"
+  ]
  }
 }

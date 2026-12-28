@@ -44,6 +44,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint |
 | Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint |
 | The cricket | `noise.cricket()` | noise-complaint |
+| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two |
+| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two |
 | Gary the vending machine | `gary.Gary` | duck-machine |
 | Denise and the ducks | `ducks.Denise`, `ducks.Duck` | duck-machine |
 | Haunted Blender | `haunt.Haunt` | return-window |

@@ -70,5 +70,7 @@
  "Fry": {"voice": "am_adam+am_puck", "speed": 0.72},
  "Dylan": {"voice": "am_fenrir+bm_lewis", "speed": 0.72},
  "The chosen nugget": {"voice": "am_fenrir+am_liam", "speed": 0.72, "pitch": -1.0, "lift": 9.0},
- "Mailman": {"voice": "am_puck", "speed": 1.0}
+ "Mailman": {"voice": "am_puck", "speed": 1.0},
+ "Mr. Noon": {"voice": "am_fenrir+am_onyx", "speed": 0.84, "pitch": -1.0},
+ "Doreen": {"voice": "af_sarah+af_kore", "speed": 0.9, "pitch": -1.0}
 }
