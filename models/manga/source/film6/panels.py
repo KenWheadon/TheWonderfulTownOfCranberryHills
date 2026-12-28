@@ -35,13 +35,13 @@ def cover(bpy,R):       # him and his bowl, on nothing
 def wife(at,z,**k):      # Salandra where the film shot has none
     def f():
         import shots as S
-        return dict(g=S.GA(at=at,z=z,**k))
+        return dict(g=S.GA(at=at,z=z,**k),cart=0)      # no cart: it would hide noodles, and it is not drawn on a flat ground
     return f
 WK=.125; TZ=.86; CH=WK+.98
 # ------------------------------------------------------------------ 1. the street
 full('00',p('0a','S02',2.6,(11.62,.32,1.62),(10.38,1.36,1.36),35,fn=cover,solid=1,drop=('vo',),roll=-5))
 page('01',(.62,.72,[p('1a','S01',2.9,(11.4,-2.6,5.2),(9.30,1.45,.75),29,roll=-10)],[]),(1,1,[p('1b','S01',2.2,(9.75,.55,.17),(8.95,1.42,.46),21,roll=9)],[]),bg='black',edge='tlr')
-full('02',p('2a','S43',1.0,(11.05,-.62,1.12),(10.22,1.14,1.20),33,roll=-6,ground='red',lw=1.05,fn=T.half('g',1.06,(10.25,1.2,1.10),(.85,.75,.15),n=560,rad=.0105,floor=WK,fly=90,fl=(.4,1.15),fringe=70,cone=.55)))
+full('02',p('2a','S43',1.0,(11.05,-.62,1.12),(10.22,1.14,1.20),33,roll=-6,ground='red',lw=1.05,set=dict(cart=0),fn=T.half('g',1.06,(10.25,1.2,1.10),(.85,.75,.15),n=560,rad=.0105,floor=WK,fly=90,fl=(.4,1.15),fringe=70,cone=.55)))
 page('03',(.17,.22,[p('3a','S02',2.2,cam=cu('s',4,2,.62,62,up=.085,roll=-5))],[]),(1,1,[p('3b','S02',2.7,(11.05,.80,2.35),(10.55,1.38,1.12),31,roll=11)],[]),edge='tlrb')
 page('04',(.70,.62,[p('4a','S03',1.3,cam=cu('@bowl',74,14,.40,17,up=.30,roll=-9))],[]),(1,1,[p('4b','S03',2.6,cam=cu('@bowl',50,14,.62,44,up=.13,roll=6))],[]))
 # ------------------------------------------------------------------ 2. the doctor
