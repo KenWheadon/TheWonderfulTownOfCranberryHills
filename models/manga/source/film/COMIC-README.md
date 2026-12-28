@@ -11,7 +11,7 @@ Chapter 3 (Finger Food) is film3/: scenes from finger-food/source/film-code.tar,
 
 Chapter 4 (Angel Hair) is film4/: scenes from angel-hair/source/film-code.tar, its voices in c4/vo/, extra assets fetched with film4/getph.py (picture frames, painted_wooden_cabinet, dining_chair_02, ceramic_vase_01, brass_candleholders). Its ink rules are the BOOK=='4' lines in film/ink.py. A panel can hide objects with P[id]['hide'], for example Shrimp's tail.
 
-Chapter 5 (Served Cold, draft 2) is film5/: scenes from served-cold/source/film-code.tar, its voices in c5/vo/. It has a second spot colour, blue (24,98,222), only for Melikoi, his name on the card and his eye beams (the BOOK=='5' lines in film/ink.py). `pl` on a panel raises the threshold for noodle lines, for dense far-off noodles.
+Chapter 5 (Served Cold, draft 3, see its own section below) is film5/: scenes from served-cold/source/film-code.tar, its voices in c5/vo/. It has a second spot colour, blue (24,98,222), only for Melikoi, his name on the card and his eye beams (the BOOK=='5' lines in film/ink.py). `pl` on a panel raises the threshold for noodle lines, for dense far-off noodles.
 
 ## Chapter 6, Second Opinion
 Scenes come from `second-opinion/source/film-code.tar`; copy its `film/` to `film6/`, link the shared scripts, and add `R.A=A; R.T=T; R.hits=[]` before `R.go=tick` in `film6/film.py`. 33 pages, 74 panels. The ink rules are under `BOOK=='6'` in `ink.py`: blackboard white on black, pale metal tools on page 9, Salandra's dress, the cart, rocket fins, parachute and umbrella in red. Blue stays reserved for Melikoi (chapter 5).
@@ -38,7 +38,7 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 
 `python film/screenbook.py OUT.pdf TITLE ~/w/pages [BOOK]` binds the pages at their trimmed size for reading on a screen.
 
-`python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository.
+`python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository. Chapter 5 needs `--blue` as well.
 
 ### Chapter 3 in the new look
 36 pages, 88 panels, no `bonus.py` page needed. `film3/spag.py` is a link to the shared `film/spag.py`, like `melt.py`. `film3/film.py` gives his spaghetti hands fewer, thicker noodles and lets `melt.split()` outline each one. In `film3/panels.py`, `half()` takes a list of balls (place, radius) as well as a height, `onehand` turns only the waving hand, and `bullet()` puts the bullet and its path in the picture. `reach()` and `sauced()` stage the taste (hand, sauce on the finger, tongue). `dodge()` bends his whole body out of the way of a bullet. `limp()` is the noodle that cannot pull the trigger, `duel()` and `give()` put the revolver in Shrimp's hand with an open noodle hand in front of him, `noodle_hand(q)` sends a swelling up the noodles, and `armgone` turns the arm it reaches. A panel's `mk` changes the shot itself before it is built. `waveblur()` in `film3/letters.py` draws the motion blur of a waving hand. Rendering takes about an hour on 4 cores with three panels at once; with five, 16 GB of memory is not enough.
@@ -50,6 +50,17 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - In `half(who, cut, ...)` the cut can slant: give `(a point, the direction that is spaghetti)` instead of a height. `wings` leaves Dennis's wings in the air, `ball` is a single falling meatball.
 - `barrel` in `film4/letters.py` is the view out of the gun.
 - `python film/screenbook.py OUT.pdf TITLE ~/w/pages4 4` binds it.
+
+## Chapter 5, draft 3
+38 pages and 96 panels, in chapter 1's draft 2 style (`PRINT=DRAFT2=True`). Set up `served-cold` with `setup_film.py`, rename its `film/` to `film5/`, lay `source/film5/` over it, and link the shared scripts from `source/film/` into it, `trim.py`, `melt.py` and `spag.py` too. The voices go in `c5/vo/`.
+
+- Three things turn into spaghetti, each in beats: the hydrant (pages 4 and 5), the trash can (11 and 12) and Melikoi (34 and 35). `hang` and `fall` in `film5/panels.py` also move the hat.
+- `inkable()` in `film5/film.py` thickens the eye beams and the noodle ball.
+- `ink.py` puts a white edge round the sunglasses, or they vanish under the black hat brim.
+- `screenbook.py OUT.pdf TITLE ~/w/pages5 5` keeps Melikoi's blue in the PDF.
+- The fire hydrant is red (`ink.py`), and `HATON` sets his hat on it.
+- The last line is "I paid forty.", after the $9.99 tag. The film still says "I know."
+- The inked pictures are in [`print-art/chapter-5`](../../print-art/), so the words can change without a render.
 
 ## Chapter 6, draft 2
 `film6/panels.py`, `film6/letters.py` and `film6/turns.py` hold draft 2: 38 pages, 94 panels, every word of draft 1. Draft 1, its PDF and its panels are in the git history. `film6/` also needs links to `melt.py`, `spag.py`, `trim.py` and `screenbook.py` from `film/`.
