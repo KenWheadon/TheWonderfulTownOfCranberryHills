@@ -48,7 +48,7 @@ L={
 '12b':[jp((.93,.42),'ズラッ',170)],
 '13a':[jp((.93,.34),'ジーッ',120,jit=.02)],
 '13b':[b((.80,.78),'HANDSOME.','s',size=62,tail=.5)],
-'13c':[b((.24,.20),'DETECTIVE SHRIMP.','m',size=58,tail=.5),jp((.93,.46),'スッ',130)],
+'13c':[b((.24,.20),'SHRIMP DETECTIVE.','m',size=58,tail=.5),jp((.93,.46),'スッ',130)],
 '14a':[b((.22,.16),'AT LAST...','m',size=62,tail=.45),b((.78,.86),'...WE MEET.','m',size=80,tail=.45),jp((.93,.28),'ドン',190)],
 '14b':[b((.60,.88),'MELIKOI.','s',size=54,tail=.4)],
 '14c':[stars([(.14,.16,70),(.86,.12,54),(.90,.42,38),(.10,.46,40)]),b((.54,.89),'YOU KNOW\nMY NAME!','m',size=56,tail=.4)],
@@ -94,5 +94,5 @@ def cover(C):
     C.sfx((1000,330),'SERVED COLD',390,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text((1000,620),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption((90,2650),'CHAPTER 5',size=74,dark=True)
 def end(C):
     C.sfx((1000,560),'THE END',300,rot=-3,fill=Wh,edge=K,halo=R,seed=3); C.d.rectangle([v*C.k for v in(210,2470,1790,2810)],fill=Wh,outline=K,width=6*C.k)
-    C.text((1000,2570),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text((1000,2735),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
+    C.text((1000,2570),'From the mind of Ken Wheadon,\nThe Wonderful Town of Cranberry Hills','talk',62,K,gap=1.2); C.text((1000,2735),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
 FX={'02':[title],'00':[cover],'30':[end]}

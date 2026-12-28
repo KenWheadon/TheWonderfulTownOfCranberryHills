@@ -105,5 +105,5 @@ L={
 def last(C):       # the lights go out on the final shot
     x0,y0,x1,y1=80,1950,1920,2820; C.focus((1000,2330),330,1500,120,5,(60,60,60),14) if 0 else None
     C.burst((1000,2270),180,480,17,5,Wh,K,0,.62,core=R); C.sfx((1000,2270),'BANG!',310,rot=-5)
-    C.text((1000,2660),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',52,Wh,gap=1.2); C.text((1000,2775),'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.','talk',30,Wh)
+    C.text((1000,2660),'From the mind of Ken Wheadon,\nThe Wonderful Town of Cranberry Hills','talk',52,Wh,gap=1.2); C.text((1000,2775),'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.','talk',30,Wh)
 FX={'21':[last],'00':[cover]}
