@@ -39,7 +39,7 @@ L={
 '8a':[b((.20,.24),'QUIET.','s',size=58,tail=.5),b((.78,.76),"I'M HUNTING.",'s',size=58,tail=.45)],
 '8b':[SPEED('m',420,110),b((.40,.13),'IT WAS ME!','m',kind='shout',size=62,tail=.4)],
 '8c':[SPEED('m',420,110),b((.56,.86),'I DID IT!','m',kind='shout',size=62,tail=.4)],
-'8d':[SPEED('m',620,130),b((.27,.80),'I TURNED HER\nINTO SPAGHETTI!','m',kind='shout',size=66,tail=.35)],
+'8d':[SPEED('m',620,130),b((.35,.80),'I TURNED HER\nINTO SPAGHETTI!','m',kind='shout',size=66,tail=.35)],
 '9a':[('focus','m',560,2400,120,dict(fill=K,seed=5,wd=12)),b((.24,.78),'WITH MY\nEYES!','m',kind='shout',size=84,tail=.4),jp((.90,.36),'クワッ',130)],
 '9b':[b((.73,.82),'GET IN LINE.','s',size=80,tail=.45)],
 '10a':[('focus',(.5,.5),560,2200,120,dict(fill=K,seed=8,wd=13)),jp((.88,.42),'ガーン',150)],
@@ -119,5 +119,5 @@ def cover(C):
     C.sfx(at(1000,280),'SERVED COLD',390,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,620),'A SHRIMP DETECTIVE MYSTERY','talk',78,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'CHAPTER 5',size=74,dark=True)
 def end(C):
     C.sfx(at(1000,560),'THE END',300,rot=-3,fill=Wh,edge=K,halo=R,seed=3); (x0,y0),(x1,y1)=at(210,2460),at(1790,2800); C.d.rectangle([v*C.k for v in(x0,y0,x1,y1)],fill=Wh,outline=K,width=6*C.k)
-    C.text(at(1000,2560),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text(at(1000,2725),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
+    C.text(at(1000,2560),'From the mind of Ken Wheadon,\nThe Wonderful Town of Cranberry Hills','talk',62,K,gap=1.2); C.text(at(1000,2725),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
 FX={'02':[title],'00':[cover],'37':[end]}

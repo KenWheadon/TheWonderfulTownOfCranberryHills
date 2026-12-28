@@ -1,4 +1,4 @@
-"""AL DENTE. 24 pictures a second, metres and seconds. s = Detective Shrimp, c = the Cheeto Clown, l = the client, e = Chief Eel. v = Shrimp's narration, x = the chief on the telephone."""
+"""AL DENTE. 24 pictures a second, metres and seconds. s = Shrimp Detective, c = the Cheeto Clown, l = the client, e = Chief Eel. v = Shrimp's narration, x = the chief on the telephone."""
 import math
 from mathutils import Vector
 from motion import curve, smooth

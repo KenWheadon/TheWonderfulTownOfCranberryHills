@@ -1,6 +1,6 @@
 # Noise Complaint
 
-Detective Shrimp follows up on four hundred noise complaints, and then goes by looks. When he meets a man who really is far too loud, he is out of bullets.
+Shrimp Detective follows up on four hundred noise complaints, and then goes by looks. When he meets a man who really is far too loud, he is out of bullets.
 
 This is a first draft, not yet published. Watch it here: [noise-complaint-draft.mp4](noise-complaint-draft.mp4), 2:40, 768x432.
 
@@ -27,7 +27,7 @@ The three new sound effects are `bongos`, `chaos` (the noisy man's din) and `rel
 
 | Character | Lines | ElevenLabs voice id |
 |---|---|---|
-| Detective Shrimp | `s` and `v` | `cymHWdiF8WjUCg6vvFxx` |
+| Shrimp Detective | `s` and `v` | `cymHWdiF8WjUCg6vvFxx` |
 | Bongo player | `b1` | not kept |
 | Woman with the chips | `c1` | not kept |
 | The man who looks loud | `u1` | not kept |

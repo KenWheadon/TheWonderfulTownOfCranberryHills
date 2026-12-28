@@ -1,4 +1,4 @@
-"""FINGER FOOD. 24 pictures a second, metres and seconds. s = Detective Shrimp, h = Spaghetti Hands, v = Shrimp's narration.
+"""FINGER FOOD. 24 pictures a second, metres and seconds. s = Shrimp Detective, h = Spaghetti Hands, v = Shrimp's narration.
 Street: Shrimp stands at SP facing +X, Spaghetti Hands at HP facing him, the camera is mostly on the road side (-Y)."""
 import math, numpy as np
 from mathutils import Vector, Quaternion

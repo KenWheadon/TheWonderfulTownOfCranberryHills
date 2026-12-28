@@ -1,6 +1,6 @@
 # Finger Food
 
-Detective Shrimp against Spaghetti Hands, the concert pianist whose hands he shot ten years ago for waving.
+Shrimp Detective against Spaghetti Hands, the concert pianist whose hands he shot ten years ago for waving.
 
 Episode 47 in the [wiki](../../../wiki/README.md): [Spaghetti hands mystery](https://www.youtube.com/watch?v=vTW_AHuyFik&list=PLNmQumVO6xuE)
 
@@ -24,7 +24,7 @@ python film.py board --shot S01
 
 | Character | ElevenLabs voice id |
 |---|---|
-| Detective Shrimp | `cymHWdiF8WjUCg6vvFxx` |
+| Shrimp Detective | `cymHWdiF8WjUCg6vvFxx` |
 | Spaghetti Hands | `V1ThYH2bR7pWHIpXpKPj` |
 
 ## Shots

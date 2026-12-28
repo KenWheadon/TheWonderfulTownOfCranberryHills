@@ -1,5 +1,5 @@
-"""NOISE COMPLAINT (Detective Shrimp follows up on noise complaints). 24 pictures a second, metres and seconds.
-s Detective Shrimp, v his narration, b bongos, c chips, l librarian, q mime, u loud look, h loud shirt, p bread, e elbows, k j the cops, n the noisy man."""
+"""NOISE COMPLAINT (Shrimp Detective follows up on noise complaints). 24 pictures a second, metres and seconds.
+s Shrimp Detective, v his narration, b bongos, c chips, l librarian, q mime, u loud look, h loud shirt, p bread, e elbows, k j the cops, n the noisy man."""
 import bpy, math
 from mathutils import Vector
 from motion import curve, smooth

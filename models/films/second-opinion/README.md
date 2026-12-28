@@ -1,6 +1,6 @@
 # Second Opinion
 
-Detective Shrimp takes his spaghetti wife to every expert there is. The hot dog vendor fixes her.
+Shrimp Detective takes his spaghetti wife to every expert there is. The hot dog vendor fixes her.
 
 Episode 50 in the [wiki](../../../wiki/README.md): [Second Opinion](https://www.youtube.com/watch?v=1u8NDWISGxg&list=PLNmQumVO6xuE)
 
@@ -24,7 +24,7 @@ python film.py board --shot S01
 
 | Character | ElevenLabs voice id |
 |---|---|
-| Detective Shrimp | `cymHWdiF8WjUCg6vvFxx` |
+| Shrimp Detective | `cymHWdiF8WjUCg6vvFxx` |
 | Salandra | `JaagUurP1dmW3WscoJ79` |
 | Hot dog vendor | `v54DUrx2qPTkyzeYbsyW` |
 | Doctor | `L5zW3PqYZoWAeS4J1qMV` |
