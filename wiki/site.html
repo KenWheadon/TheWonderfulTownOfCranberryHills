@@ -49,8 +49,8 @@ header h1 span{display:inline-block}
 .stats a{background:var(--yolk);color:var(--deep);text-decoration:none;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:500;box-shadow:3px 3px 0 var(--deep)}
 .stats b{font:24px Chango,sans-serif;display:block;line-height:1.1}
 header .scrawl{color:var(--yolk)}
-nav{position:sticky;top:0;z-index:20;background:var(--deep);display:flex;gap:4px;align-items:center;overflow-x:auto;padding:6px max(5vw,16px)}
-nav a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500}
+nav{position:sticky;top:0;z-index:20;background:var(--deep);display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:6px max(5vw,16px)}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 10px;border-radius:10px;font-weight:500}
 nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.16)}
 nav .tally{flex:none;margin-left:auto;color:var(--yolk);font-size:14px;padding:0 8px;white-space:nowrap}
 .call{flex:none;background:var(--sauce);color:#fff;border:0;border-radius:10px;padding:10px 14px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -166,10 +166,10 @@ dialog::backdrop{background:rgba(40,4,14,.7)}
 .pc .greet{position:absolute;left:16px;top:14px;font:28px/1 "Gochi Hand",cursive;color:#fff;text-shadow:2px 2px 0 var(--cran),-1px -1px 0 var(--cran);transform:rotate(-6deg)}
 .pc ul{margin:10px 0 0;padding:0 64px 0 0;list-style:none;font-size:15px;line-height:1.35}
 .pc li+li{margin-top:3px}
-.pc .ps{display:block;margin-top:8px;font:17px "Gochi Hand",cursive;color:#7a1b31}
+.pc .ps{display:block;margin-top:8px;padding-right:64px;font:17px "Gochi Hand",cursive;color:#7a1b31}
 .pc .stampbox{position:absolute;right:12px;bottom:12px;width:52px;height:60px;background:var(--yolk);border:3px dotted #fffdf3;outline:2px solid var(--yolk);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 11px Rubik,sans-serif;color:var(--deep);text-align:center;line-height:1.1}
 .pc .stampbox b{font:20px Chango,sans-serif}
-.pc .post{position:absolute;right:44px;bottom:44px;width:62px;height:62px;border:2px solid rgba(74,6,23,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 9px Rubik,sans-serif;color:rgba(74,6,23,.55);text-align:center;transform:rotate(-18deg);pointer-events:none}
+.pc .post{position:absolute;right:18px;top:18px;width:62px;height:62px;border:2px solid rgba(255,255,255,.8);border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 9px Rubik,sans-serif;color:rgba(255,255,255,.9);text-shadow:0 0 3px rgba(0,0,0,.6);text-align:center;transform:rotate(-18deg);pointer-events:none}
 /* radio */
 .radioband{background:#2b0710;color:#fff}
 .radioband h2{color:var(--yolk)}.radioband .lede{color:#f6cdd8}
@@ -252,7 +252,7 @@ body.tuned .row button:nth-child(odd) img{animation-delay:.26s}
   </div></div>
 </header>
 <nav aria-label="Sections">
-  <a href="#characters">Citizens</a><a href="#episodes">Episodes</a><a href="#threads">Threads</a><a href="#town">Around town</a><a href="#radio">Radio</a><a href="#map">Shrimp's web</a><a href="#shrimp">Shrimp Detective</a><a href="#quiz">Who said it?</a><a href="#continuity">Continuity desk</a>
+  <a href="#characters">Citizens</a><a href="#episodes">Episodes</a><a href="#threads">Threads</a><a href="#town">Around town</a><a href="#radio">Radio</a><a href="#map">The web</a><a href="#shrimp">Shrimp</a><a href="#quiz">Who said it?</a><a href="#continuity">Continuity</a>
   <span class="tally" id="tally" aria-live="polite">Spaghetti incidents: 0</span>
   <button class="call" id="call" type="button">Call the detective</button>
 </nav>
