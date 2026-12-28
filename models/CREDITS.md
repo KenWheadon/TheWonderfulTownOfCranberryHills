@@ -25,6 +25,7 @@ Add a line for each of these that appears in your film:
 | Seal, and the horse under the unicorn | `assets/animals/seal.js`, `assets/shared/unicorn.npz` | [3 Dreams of Black](https://github.com/dataarts/3-dreams-of-black), changed for the unicorn | Apache-2.0, `licenses/Apache-2.0.txt` |
 | Concept car | `assets/cars/car.glb` | [Khronos sample assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) | CC BY 4.0, logos excluded |
 | Manga fonts | `manga/source/fonts` | Google Fonts | SIL OFL 1.1; Luckiest Guy is Apache-2.0. Texts in `licenses/` |
+| Pictures on the cinema wall | `films/one-seat/posters` | Our own films | CC BY 4.0 |
 | Voice recordings | `films/*/vo` | ElevenLabs speech | [ElevenLabs terms](https://elevenlabs.io/terms-of-use) |
 
 The animal meshes were converted: scaled, turned, joined into one mesh and saved with their colours.
@@ -33,6 +34,11 @@ The animal meshes were converted: scaled, turned, joined into one mesh and saved
 
 - [Poly Haven](https://polyhaven.com/license) models, textures and skies, CC0
 - [CMU motion capture](http://mocap.cs.cmu.edu), from the copy at [una-dinosauria/cmu-mocap](https://github.com/una-dinosauria/cmu-mocap). Free to use, also in commercial work. The data itself may not be resold, even converted.
+
+For the [avatar films](AVATAR-FILMS.md), `setup_avatar_film.py` downloads:
+
+- [vrm-avatar-maker](https://github.com/ffunch/vrm-avatar-maker) by Flemming Funch. The bodies, skins, hair and clothes come from MakeHuman and its community and are CC0. The program is MIT; the films use only its data
+- [Kokoro](https://pypi.org/project/kokoro-onnx/) speech. The model and voices are Apache-2.0, the `kokoro-onnx` program is MIT
 
 ## Take care
 

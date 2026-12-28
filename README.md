@@ -11,7 +11,7 @@ Nothing here is sacred. Scripts, captions, thumbnails, wiki, 3D models and behin
 - [`wiki/`](wiki/) — episode index with YouTube links and summaries, citizen registry, and story-thread case files (`wiki.json` is the machine-readable copy)
 - [`sources/`](sources/) — scripts, captions/transcripts, character notes, thumbnails, loose ends
 - [`ad/`](ad/) — the Cranberry Hills advertisement cut
-- [`models/`](models/) — characters, sets, voices, storyboards, the manga and the Blender code behind the films, with a [guide for AI assistants](models/AGENTS.md)
+- [`models/`](models/) — characters, sets, voices, storyboards, the manga and the Blender code behind the films, with a [guide for AI assistants](models/AGENTS.md) and a [second guide](models/AVATAR-FILMS.md) for the Mr. Finley, Dry Eye Eel and Tracksuit Crab films
 
 ## Licence
 

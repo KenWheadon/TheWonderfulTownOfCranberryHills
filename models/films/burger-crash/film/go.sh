@@ -1,0 +1,1 @@
+cd ~/w; rm -rf cl; export NOTEX=1; export SH=est,rise,p3,door,f1,p2,f2,f3,f4,sign,pour,burg,salt,rum,e1,e2,phone,e3,f5,fry,dunk,wait,up,crisp,f6,p6; for i in 0 1 2 3; do v/bin/python batch.py $i 20000 > lb$i.txt 2>&1 & done; wait
