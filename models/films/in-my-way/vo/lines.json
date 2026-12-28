@@ -1,0 +1,107 @@
+{
+ "o1": {
+  "dur": 1.817875,
+  "ph": "ˈoʊ maɪ ɡˈʊdnəs! ɡɛt ˌaʊɾəv hˈɪɹ!",
+  "text": "Oh my goodness! Get out of here!"
+ },
+ "o2": {
+  "dur": 1.1713333333333333,
+  "ph": "jʊɹ ɪn maɪ wˈeɪ!",
+  "text": "You're in my way!"
+ },
+ "o3": {
+  "dur": 2.4364166666666667,
+  "ph": "ˈoʊ maɪ ɡˈʊdnəs! hˌuː pˌʊt ˈɔːl ðiːz pˈiːpəl hˈɪɹ?",
+  "text": "Oh my goodness! Who put all these people here?"
+ },
+ "o4": {
+  "dur": 1.476625,
+  "ph": "ɡɛt ˌaʊɾəv hˈɪɹ! ɡɛt ˌaʊɾəv hˈɪɹ!",
+  "text": "Get out of here! Get out of here!"
+ },
+ "o5": {
+  "dur": 1.371125,
+  "ph": "jʊɹ ɪn maɪ wˈeɪ.",
+  "text": "You're in my way."
+ },
+ "o6": {
+  "dur": 2.121583333333333,
+  "ph": "ˈoʊ maɪ ɡˈʊdnəs! ɪts ɡˌoʊɪŋ ðə ɹˈɔŋ wˈeɪ!",
+  "text": "Oh my goodness! It's going the wrong way!"
+ },
+ "o7": {
+  "dur": 1.8520833333333333,
+  "ph": "ðɛɹwˌɜː pˈiːpəl ɪn maɪ wˈeɪ.",
+  "text": "There were people in my way."
+ },
+ "o8": {
+  "dur": 1.8078333333333334,
+  "ph": "nˈaʊ jʊɹ ɪn maɪ wˈeɪ.",
+  "text": "Now you're in my way."
+ },
+ "o9": {
+  "dur": 1.6254583333333332,
+  "ph": "mˈuːv! mˈuːv! aɪ hæv ɐ mˈiːɾɪŋ!",
+  "text": "Move! Move! I have a meeting!"
+ },
+ "d1": {
+  "dur": 1.569,
+  "ph": "mˈɔːɹnɪŋ, mˈɪstɚ fˈɪnli.",
+  "text": "Morning, Mister Finley."
+ },
+ "d2": {
+  "dur": 1.6672916666666666,
+  "ph": "mˈɔːɹnɪŋ, mˈɪstɚ fˈɪnli.",
+  "text": "Morning, Mister Finley."
+ },
+ "k1": {
+  "dur": 1.554125,
+  "ph": "sˌɜː. jʊɹ ˌɔn fˈaɪɚ.",
+  "text": "Sir. You're on fire."
+ },
+ "b1": {
+  "dur": 1.7475416666666668,
+  "ph": "mˈɪstə fˈɪnli. jɔː lˈeɪt.",
+  "text": "Mister Finley. You're late."
+ },
+ "a1": {
+  "dur": 1.8074583333333334,
+  "ph": "stˈænd klˈɪɹ ʌvðə klˈoʊzɪŋ dˈɔːɹz.",
+  "text": "Stand clear of the closing doors."
+ },
+ "a2": {
+  "dur": 2.2178333333333335,
+  "ph": "smˈoʊkɪŋ ɪz nˌɑːt pɚmˈɪɾᵻd ˌɔn ðɪs tɹˈeɪn.",
+  "text": "Smoking is not permitted on this train."
+ },
+ "h1": {
+  "dur": 0.556875,
+  "ph": "hˈeɪ!",
+  "text": "Hey!"
+ },
+ "h2": {
+  "dur": 0.480375,
+  "ph": "wˈoʊ!",
+  "text": "Whoa!"
+ },
+ "h3": {
+  "dur": 0.9204166666666667,
+  "ph": "maɪ kˈɔfi!",
+  "text": "My coffee!"
+ },
+ "h4": {
+  "dur": 1.0916666666666666,
+  "ph": "ˈəʊ, dˈiə.",
+  "text": "Oh, dear."
+ },
+ "h5": {
+  "dur": 0.561875,
+  "ph": "ˈoʊ!",
+  "text": "Ow!"
+ },
+ "h6": {
+  "dur": 1.011875,
+  "ph": "nˌɑːt ɐɡˈɛn!",
+  "text": "Not again!"
+ }
+}

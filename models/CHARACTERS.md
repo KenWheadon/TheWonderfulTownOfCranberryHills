@@ -44,6 +44,11 @@ Each entry gives the code that builds the character and the film to copy it from
 | Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint |
 | Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint |
 | The cricket | `noise.cricket()` | noise-complaint |
+| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two |
+| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two |
+| Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
+| Disco Toad, warty and covered in mirror tiles | `toad.toad()`, `toad.twinkle()` | mood-lighting |
+| Hotel clerk in a red cap | `sets2.clerk()` | mood-lighting |
 | Gary the vending machine | `gary.Gary` | duck-machine |
 | Denise and the ducks | `ducks.Denise`, `ducks.Duck` | duck-machine |
 | Haunted Blender | `haunt.Haunt` | return-window |
@@ -65,7 +70,7 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 |---|---|---|
 | Mr. Finley | `cast.Fin`, his head `fish.FishHead` | burger-crash |
 | Mr. Finley on fire, and his cigarettes | `burn.burning()`, `burn.Cig`, painted by `fx.py` | burger-crash |
-| Mr. Finley's family | `home.family()` | eel-cave |
+| Mr. Finley's family | `home.family()`; `fam.family()` is the newer copy, for outdoors | eel-cave, wanted |
 | His boss, Dave | `cast.people()` | burger-crash |
 | Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws` | burger-crash; final-form |
 | Dry Eye Eel as a cave | `cave.py` | eel-cave |

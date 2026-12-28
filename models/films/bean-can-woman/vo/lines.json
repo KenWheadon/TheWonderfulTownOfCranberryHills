@@ -1,0 +1,46 @@
+{
+ "h1": {
+  "dur": 1.536,
+  "text": "Honey? Are there beans out here?"
+ },
+ "w1": {
+  "dur": 0.8106666666666666,
+  "text": "No."
+ },
+ "w2": {
+  "dur": 1.344,
+  "text": "There are no beans."
+ },
+ "h2": {
+  "dur": 1.4933333333333334,
+  "text": "I'm stepping on something."
+ },
+ "w3": {
+  "dur": 1.1946666666666668,
+  "text": "That's the dog."
+ },
+ "a1": {
+  "dur": 3.072,
+  "text": "Good evening. There are no beans in this bathroom."
+ },
+ "w4": {
+  "dur": 1.0666666666666667,
+  "text": "Finally."
+ },
+ "a2": {
+  "dur": 1.536,
+  "text": "This just in."
+ },
+ "a3": {
+  "dur": 1.088,
+  "text": "Beans."
+ },
+ "h3": {
+  "dur": 0.64,
+  "text": "Honey?"
+ },
+ "w5": {
+  "dur": 1.0666666666666667,
+  "text": "Don't come in."
+ }
+}

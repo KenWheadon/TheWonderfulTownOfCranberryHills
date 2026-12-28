@@ -23,6 +23,8 @@ Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts 
 ## Scripts with no matching playlist episode
 - Last Light (the first test scene) · Rug Pull 2: The Dip
 - Noise Complaint (Shrimp Detective), a first draft. It ends on a cliffhanger: he is out of bullets and the noisy man is still playing.
+- Lunch Ends at Two (Mr. Noon). It is still two o'clock: he is holding both hands of his own clock, and his soup is too hot.
+- Mood Lighting (Fat Rat and Disco Toad). The police, the hotel clerk and the fire department were after them, and nobody paid for the hotel. Fat Rat calls that chapter one.
 - Rug Pull 3: The Omega Thread is now published as episode 45, Omega thread.
 
 ## Added 2026-12-28

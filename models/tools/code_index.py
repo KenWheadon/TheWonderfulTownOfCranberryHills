@@ -36,7 +36,7 @@ A=[x for x in json.load(open(M+'films/layout-avatar.json')) if x!='final-form']
 for s in A:
     for p in sorted(glob.glob(M+f'films/{s}/film/*.py')): best.setdefault(os.path.basename(p)[:-3],[]).append((s,p))
 for p in sorted(glob.glob(M+'films/final-form/film/kit/*.py')): best.setdefault(os.path.basename(p)[:-3],[]).append(('final-form',p))
-SKIP=re.compile(r'^(audio\w*|voices\w*|tts\d?|batch|film|cv|shots|edit|sheet|sh|strip\d?|look\d?|seq|fxall|fxloop|render|sim|base)$')
+SKIP=re.compile(r'^(audio\w*|voices\w*|tts\d?|batch|film|cv|shots|edit|sheet|sh|strip\d?|look\d?|seq|fxall|fxloop|render|sim|base|wanted)$')
 o=['# Code index of the avatar films','','Every reusable module of the films in [AVATAR-FILMS.md](AVATAR-FILMS.md), taken from the newest film that has it. Shot lists, renderers and sound are per film and not listed. In `sets`, `props`, `cast` and `people` the content differs from film to film, so look in [SETS-AND-PROPS.md](SETS-AND-PROPS.md) and [CHARACTERS.md](CHARACTERS.md) for the right one.','','Made by reading the code. `python models/tools/code_index.py` rebuilds it.','']
 for m in sorted(best):
     if SKIP.match(m): continue
