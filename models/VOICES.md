@@ -107,10 +107,11 @@ A few ids serve two characters. An empty voice name means that only the id was k
 
 | Character | Kokoro voice | Speed | Pitch | Films |
 |---|---|---|---|---|
-| Mr. Finley | `am_onyx` | .75 to .92, shouting 1.1 | | fish-businessman, the-other-side, on-fire, in-my-way, burger-crash, eel-cave, final-form |
+| Mr. Finley | `am_onyx` | .75 to .92, shouting 1.1 | | fish-businessman, the-other-side, on-fire, in-my-way, burger-crash, eel-cave, final-form, wanted |
 | His boss | `bf_emma` | .90 to .95 | | fish-businessman, on-fire, in-my-way, final-form |
 | Dave | `am_liam` | .90 | | fish-businessman, on-fire, in-my-way |
-| Mr. Finley's children | `af_nova`, `af_bella` | .92, .90 | +3.2, +5.5 | eel-cave |
+| Mr. Finley's children | `af_nova`, `af_bella` | .92, .90 | +3.2, +5.5 | eel-cave, wanted |
+| Mr. Finley's children's mother | `af_heart` | .86 | -1 | wanted |
 | Dry Eye Eel | `bm_lewis` | .75 to .88 | -1.3 | dry-eye-eel, gummy-money, burger-crash, eel-cave, final-form |
 | Tracksuit Crab | `bm_lewis` | .92 | -2.5 | gummy-money, gummy-hoard, burger-crash, goose-toothpaste, final-form |
 | The crab's wife | `bf_isabella` | .92 | | gummy-hoard, final-form |

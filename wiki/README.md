@@ -1175,6 +1175,7 @@ Episodes: 4, 16, 17, 25, 45
 - [Noise Complaint](../models/films/noise-complaint/): Detective Shrimp works through four hundred noise complaints and runs out of bullets in front of the one man who is really too loud. First draft, not on the playlist yet.
 - [Lunch Ends at Two](../models/films/lunch-ends-at-two/): Mr. Noon, a gunslinger with a clock for a head, winds time back to get a bowl of soup from Doreen before lunch ends. Not on the playlist yet.
 - [Mood Lighting](../models/films/mood-lighting/): Fat Rat and Disco Toad need a matchbook, not a lighter, to light one candle and read a lovely book. It is for the ambiance. Not on the playlist yet.
+- [Wanted](../models/films/wanted/): Mr. Finley's family puts up wanted posters to get him home. He thinks the law is after him and burns every one. Not on the playlist yet.
 
 ## Continuity desk
 
