@@ -5,6 +5,7 @@ if os.path.basename(H)[4:] in('3','4','5','6'): os.environ['FILM_VO']=os.path.ex
 import film as F
 from shots import SHOTS
 from panels import PANELS
+import panels; D2=getattr(panels,'DRAFT2',False)      # chapters redrawn with melt.py and spag.py
 SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; D=os.path.expanduser(f'~/w/art{BOOK}/' if SC==1 else f'~/w/rough{BOOK}/'); os.makedirs(D,exist_ok=True); BY={s['id']:s for s in SHOTS}
 def merge(a,b):
     for k,v in b.items():
@@ -25,7 +26,7 @@ def render(pid):
         for o in list(R.A[w_].p.parts.values())+[o for o in bpy.data.objects if o.name.startswith('revolver')]: o.animation_data_clear(); o.hide_render=True
     R.PT={}      # places a panel's fn wants to hand to the lettering, for speed lines and the like
     if 'fn' in p: p['fn'](bpy,R)
-    if BOOK=='': import melt; melt.split()
+    if D2: import melt; melt.split()
     for o in bpy.data.objects:
         for m in o.modifiers:
             if m.type=='SUBSURF': m.render_levels=min(2,m.render_levels)
