@@ -38,6 +38,8 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 
 `python film/screenbook.py OUT.pdf TITLE ~/w/pages [BOOK]` binds the pages at their trimmed size for reading on a screen.
 
+`python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository.
+
 ## Chapter 6, draft 2
 `film6/panels.py`, `film6/letters.py` and `film6/turns.py` hold draft 2: 38 pages, 94 panels, every word of draft 1. Draft 1, its PDF and its panels are in the git history. `film6/` also needs links to `melt.py`, `spag.py`, `trim.py` and `screenbook.py` from `film/`.
 
@@ -47,3 +49,4 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - On a flat ground, take away what stands in front (`set=dict(cart=0)`), or it cuts holes in the noodles.
 - `fgr=('bowl','hotdog')` in a panel keeps things made of parts on a flat ground. `set` may be a function, for a person the film shot does not have.
 - Panels on the street take about three minutes each at full size, the others about one.
+- The inked pictures are in [`print-art/chapter-6`](../../print-art/), so the words can change without a render.
