@@ -1,4 +1,5 @@
 """Every word, sound and impact line, panel by panel. Places are shares of the panel, or the name of a point in the picture (s c l e = a mouth, gun, hit)."""
+from trim import at
 R=(226,52,38); K=(9,9,9); Wh=(255,255,255)
 b=lambda at,t,tip=None,**k:('bubble',at,t,dict(tip=tip,**k)); cap=lambda at,t,**k:('caption',at,t,k); fx=lambda at,t,size,**k:('sfx',at,t,size,k)
 def jp(at,t,size,**k): k={**dict(fn='jp',fill=Wh,edge=K,halo=None,w1=.07),**k}; return('sfx',at,t,size,k)
@@ -76,14 +77,15 @@ L={
 '19c':[b((.83,.30),'AND YOU.','s',size=66,tail=.5)],
 '19d':[b((.25,.11),"YOU'VE BEEN READING\nTHIS THE WHOLE TIME.",'s',size=60,tail=.5)],
 '20a':[('burst','gun',120,420,15,dict(core=R,w=9,seed=5)),fx((.50,.86),'BANG!',700,rot=6),jp((.88,.16),'バァン',250,vert=True,edge=K,fill=R,halo=Wh)],'21a':[],'0a':[]}
+# places on whole pages are written for a 2000 x 2900 sheet; at() puts them on the print page
 def door(C):      # the lettering on the glass
-    C.text((1000,430),'SHRIMP','talk',112,K); C.text((1000,530),'DETECTIVE','talk',68,K)
+    C.text(at(1000,430),'SHRIMP','talk',112,K); C.text(at(1000,530),'DETECTIVE','talk',68,K)
 def title(C):
-    C.sfx((1000,2560),'AL DENTE',330,rot=0,fill=R,edge=K,halo=Wh,seed=5,jit=.06); C.text((1000,2790),'A SHRIMP DETECTIVE MYSTERY','talk',62,Wh,stroke=9,sfill=K)
+    C.sfx(at(1000,2540),'AL DENTE',330,rot=0,fill=R,edge=K,halo=Wh,seed=5,jit=.06); C.text(at(1000,2770),'A SHRIMP DETECTIVE MYSTERY','talk',66,Wh,stroke=9,sfill=K)
 def cover(C):
-    C.sfx((1000,330),'AL DENTE',500,rot=3,fill=Wh,edge=K,halo=R,seed=5,jit=.07); C.text((1000,640),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K)
-    C.sfx((1640,2560),'アルデンテ',150,vert=False,fn='jp',fill=Wh,edge=K,halo=None,jit=.03) if 0 else None; C.caption((90,2650),'EVERYTHING IS A CRIME.',size=74,dark=True)
+    C.sfx(at(1000,330),'AL DENTE',500,rot=3,fill=Wh,edge=K,halo=R,seed=5,jit=.07); C.text(at(1000,640),'A SHRIMP DETECTIVE MYSTERY','talk',78,Wh,stroke=12,sfill=K)
+    C.caption(at(90,2650),'EVERYTHING IS A CRIME.',size=74,dark=True)
 def end(C):
-    C.sfx((1000,560),'THE END',300,rot=-3,fill=Wh,edge=K,halo=R,seed=3); C.d.rectangle([v*C.k for v in(210,2470,1790,2810)],fill=Wh,outline=K,width=6*C.k)
-    C.text((1000,2570),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text((1000,2735),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
+    C.sfx(at(1000,560),'THE END',300,rot=-3,fill=Wh,edge=K,halo=R,seed=3); (x0,y0),(x1,y1)=at(210,2460),at(1790,2800); C.d.rectangle([v*C.k for v in(x0,y0,x1,y1)],fill=Wh,outline=K,width=6*C.k)
+    C.text(at(1000,2560),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text(at(1000,2725),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
 FX={'07':[door],'02':[title],'00':[cover],'21':[end]}
