@@ -11,3 +11,5 @@ Change `film6/letters.py` and run `page.py` again. Then bind the PDF:
     python film6/screenbook.py OUT.pdf "Shrimp Detective 6: Second Opinion" ~/w/pages6 6
 
 Needs `numpy pillow opencv-python img2pdf`.
+
+`chapter-3/` holds the same for Finger Food. Its commands are the same with `film3`, `~/w/art3`, `~/w/pages3` and `3`. `33a.npz` says which pixels are hands, for the motion blur of the wave.
