@@ -1,8 +1,8 @@
 # How the avatar films work
 
-Sixteen of the films, among them every Mr. Finley, Dry Eye Eel and Tracksuit Crab story, were made with a different set of tools than the 36 films that [AGENTS.md](AGENTS.md) describes. This page is the guide to that set. The [film list](films/README.md#avatar-films) has them all.
+Sixteen of the films, among them every Mr. Finley, Dry Eye Eel and Tracksuit Crab story, were made with a different set of tools than the 38 films that [AGENTS.md](AGENTS.md) describes. This page is the guide to that set. The [film list](films/README.md#avatar-films) has them all.
 
-| | Avatar films | The other 36 |
+| | Avatar films | The other 38 |
 |---|---|---|
 | Bodies and clothes | [vrm-avatar-maker](https://github.com/ffunch/vrm-avatar-maker), downloaded by the setup tool | `kit/human`, `kit/mpfb` in this repository |
 | Movement | Written in code, with reaching hands (inverse kinematics) | Motion capture, `actor.py` |
@@ -33,7 +33,7 @@ In the code, `~/w` stands for the workspace. The setup tool fills in the real pa
 1. **Script**, about 60 to 75 seconds, with every line. Each film's README has one.
 2. **Voices.** `voices.py` records each line and saves its length and its sounds (phonemes) in `tts/lines.json`. Do this first, because the lines decide how long the shots are.
 3. **Shots.** In `film.py` each shot is a function of the time in the shot, and one list has the names and lengths. At 24 pictures a second.
-4. **Test pictures.** `film.py test ... shot@seconds` renders single moments, small. Look at one to three per shot and fix them before the long render.
+4. **Test pictures.** `film.py test ... shot@seconds` renders single moments, small. Look at one to three per shot and fix them before the long render. For every line, look once in the middle of a word: the speaker's mouth must be open, or the time in the shot does not match `OFF` in `audio.py`.
 5. **Render.** Every script skips pictures that exist, so you can stop and start again. To redo a shot, delete its pictures.
 6. **Fire, smoke and colour.** Films with `fx.py` render to `ex/*.exr`, and `fx.py` writes the finished pictures to `fr/`. Run every shot through it, also those without fire, or the colours will not match.
 7. **Sound.** `audio.py` places the lines, effects and music and writes `mix.wav`.

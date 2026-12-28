@@ -137,24 +137,12 @@ def limp(f):
 def limp_r(t): import shots as K; r=K.coil_r(t); r[1,K.RP_:]=.0125; return r
 LIMP=lambda f:dict(paws=dict(Right=dict(pose=limp(f),rr=limp_r)))
 # he hands it over, and gets it back: Shrimp hangs in one noodle hand, the other one is open in front of him
-TIPS=(11.46,1.17,2.28)
-def noodle_hand(q=None,W=(11.86,1.22,2.12),dir=(-.92,-.05,.42),palm=(-.35,-.75,.55),S=.30,curl=.15,rope=12,gun=None):
-    """q: where the ripple is, from 0 (his cuff) to 25 (the tips)"""
-    def pose(t,p):
-        import paws as PW,numpy as np
-        O,d,n,x=p.base(t); X=PW.big_hand(O,d,W,dir,palm,S,curl,rope); i=np.arange(26.)
-        if q is not None: X[...,2]+=.075*np.sin((i-q)*1.0)*np.exp(-((i-q)/6)**2)*np.minimum(1,i/3)
-        return X
-    def rr(t):
-        import paws as PW,numpy as np
-        r=PW.big_r(S,rope); i=np.arange(26.)
-        if q is not None: r=r*(1+2.1*np.exp(-((i-q)/1.3)**2)+.8*np.exp(-((i-q-4)/1.2)**2)+.45*np.exp(-((i-q-8)/1.2)**2))
-        return r
-    return dict(L=.5,m=24,w=lambda t:1.,nr=lambda t:.0062,pose=pose,rr=rr)
-def duel(shots=(),hand=None,face=None,extra=None):
+CH=(12.31,1.45,1.42)      # his chest
+def duel(front=False,face=None,extra=None):
+    """front: his right hand is in front of him, otherwise it hangs at his side and leaves his chest free"""
     def go(s):
         import shots as K; from mathutils import Vector as V
-        h=s['hero']; h.pop('fling',None); h.update(z=WK+K.LIFT,at=(10.35,1.35),look=K.at_(*TIPS)); h['gun']=dict(to=V(TIPS),hold=1,shots=list(shots)); s['h'].update(hands=K.point2,look=K.at_(*TIPS)); s['paws']['Right']=hand or noodle_hand()
+        h=s['hero']; h.pop('fling',None); h.update(z=WK+K.LIFT,at=(10.35,1.35),look=K.at_(*CH)); h['gun']=dict(to=V(CH),hold=1,shots=[]); s['h'].update(hands=K.point2 if front else K.hands(L=K.H([.34,.30,.0],(.3,1,.10),(-1,0,0),8,pole=(.7,-.2,-.8))),look=K.at_(10.6,1.3,2.35))
         if face: s['h']['face']=face
         if extra: extra(s)
     return go
@@ -169,27 +157,15 @@ def give(s):
             th=np.linspace(0,6.283*1.3,m)+i*.5; r=.030+.004*(i%2); y=-.150-.026*i; q=np.array([list(M@V((r*np.cos(b),y-.010*b/6,.074+r*np.sin(b)))) for b in th]); D=np.linalg.norm(q[0]-O); back=np.array(M.to_3x3()@V((0,-1,.1))); X[i]=np.concatenate([PW.bez(O,O+d*D*.4,q[0]+back*D*.35,q[0],K.RP_+1)[:-1],q])
         return X
     s['paws']['Right']=dict(m=20,w=lambda t:1.,nr=lambda t:.0046,pose=pose,rr=lambda t:K.coil_r(t)*1.25); s['h']['look']=K.at_(10.45,1.35,2.4)
-def splash(at,away,n=60,L=(.10,.40),rad=.0075,cone=.8):
-    """noodles that fly off where the bullet went in"""
-    def fn(bpy,R):
-        import melt as M,numpy as np
-        rg=np.random.default_rng(3); a=np.array(away,float); d=a/np.linalg.norm(a)+rg.normal(0,cone,(n,3)); d/=np.linalg.norm(d,axis=1,keepdims=True); M.tubes(list(M.burst(np.array(at)+rg.normal(0,.025,(n,3)),d,34,rg.uniform(*L,n),rg,.05,.5,0.)),rad); R.PT['at']=tuple(at)
-    return fn
-def ripple_at(q,S='Right'):
-    def fn(bpy,R):
-        p=R.PAWS[S]; X=p.guide(R.T(R.sc.frame_current)).mean(0); R.PT['rip']=tuple(X[int(q)])
-    return fn
-def armgone(bpy,R):      # the ripple has run up his sleeve: arm and shoulder are spaghetti, the rest of him does not know yet
-    a=R.A['h']; t=R.T(R.sc.frame_current); G,Q=a.solve(t); W=a.world(t); pt=lambda b:tuple(W@Q[b]); A,F,H=pt('RightArm'),pt('RightForeArm'),pt('RightHand'); mid=lambda u,v:tuple((x+y)/2 for x,y in zip(u,v)); R.PT['arm']=A
-    half('h',0,A,(-.3,.7,.1),below=[(A,.17),(mid(A,F),.14),(F,.14),(mid(F,H),.13),(H,.14)],n=260,k=30,step=.026,rad=.0085,floor=WK,fly=70,fl=(.15,.55),cone=.7,fringe=50,lid=.02)(bpy,R)
 SHOCK={'shock':[[0,1.]],'worry':[[0,.6]]}; DUEL=dict(drop=('hit','shake'))
 page('25',(.27,.24,[p('25a','S27',.2,(11.71,.27,2.17),(11.565,.80,2.12),42,roll=5,set=LIMP(0.))],[]),(.60,.63,[p('25b','S27',.2,(11.68,.36,2.10),(11.585,.80,2.065),40,roll=-6,set=LIMP(1.))],[]),(1,1,[p('25c','S28',.45,(11.90,1.62,1.74),(12.40,1.42,1.80),30,roll=6,set=LIMP(1.)),p('25d','S28',1.35,(11.44,.12,2.12),(11.86,1.02,1.97),30,roll=-6,set=LIMP(1.))],[(.46,.40)]))
-page('26',(.30,.36,[p('26a','S29',.8,(11.10,1.02,2.30),(10.38,1.34,2.42),40,roll=-7)],[]),(.56,.52,[p('26b','S30',.92,(11.42,1.78,1.86),(12.38,1.45,1.79),42,set=dict(h=dict(face={'shock':[[0,.5]],'glee':[[0,.5]]},blinks=[])))],[]),(1,1,[p('26c','S31',.9,(11.32,-.45,2.32),(11.34,1.2,2.06),27,roll=4,mk=duel(extra=give),**DUEL)],[]))
-page('27',(.42,.36,[p('27a','S31',.9,(11.42,.38,1.98),(10.74,1.22,2.26),24,roll=7,mk=duel(),**DUEL)],[]),(1,1,[p('27b','S31',.9,(11.66,.60,2.06),(10.78,1.27,2.27),22,roll=-9,bang=1,mk=duel(),**DUEL)],[]),edge=ONE)
-# the shot, step by step: it hits the noodle fingers, runs up the noodles, up the sleeve, and gets to him
-page('28',(.52,.46,[p('28a','S31',1.2,(11.40,.42,2.12),(11.52,1.18,2.24),30,roll=-6,ground='red',nofg=('s',),mk=duel(hand=noodle_hand(curl=-.25)),fn=both(splash(TIPS,(.2,-.5,.6),n=40),bullet((11.24,1.12,2.25),(11.9,1.2,2.3),L=.07,r=.016,back=.7)),**DUEL)],[]),(1,1,[p('28b','S31',1.2,(11.35,-.75,2.28),(11.86,1.35,1.96),41,roll=5,ground='white',nofg=('s',),mk=duel(hand=noodle_hand(8,curl=-.2,rope=17),face=SHOCK),fn=both(splash(TIPS,(-.5,-.2,.5),n=36),ripple_at(8)),**DUEL)],[]),edge='tlr')
-page('29',(.42,.48,[p('29a','S31',1.2,(11.38,.92,2.02),(12.28,1.50,1.76),29,roll=8,mk=duel(hand=noodle_hand(3,curl=-.2,rope=17),face=SHOCK),hide=('runner_pawcore',),fn=ripple_at(3),**DUEL)],[]),(1,1,[p('29b','S31',1.2,(11.55,2.45,1.42),(12.36,1.52,1.62),30,roll=-8,ground='black',nofg=('s',),mk=duel(hand=noodle_hand(curl=-.2),face=SHOCK),fn=armgone,**DUEL)],[]),edge='lrb')
-page('30',(1,1,[p('30a','S31',1.15,(11.35,.05,.80),(12.42,1.42,1.08),28,roll=5,ground='red',nofg=('s',),fn=half('h',1.28,(12.30,1.42,1.28),(.75,-.30,.22),n=620,rad=.0105,floor=WK,fly=130,fl=(.4,1.2),fringe=100))],[]),edge=ONE)
+page('26',(.30,.36,[p('26a','S29',.8,(11.10,1.02,2.30),(10.38,1.34,2.42),40,roll=-7)],[]),(.56,.52,[p('26b','S30',.92,(11.42,1.78,1.86),(12.38,1.45,1.79),42,set=dict(h=dict(face={'shock':[[0,.5]],'glee':[[0,.5]]},blinks=[])))],[]),(1,1,[p('26c','S31',.9,(11.32,-.45,2.32),(11.34,1.2,2.06),27,roll=4,mk=duel(True,extra=give),**DUEL)],[]))
+page('27',(.42,.36,[p('27a','S31',.9,(11.48,.36,1.98),(10.78,1.22,2.14),23,roll=7,mk=duel(),**DUEL)],[]),(1,1,[p('27b','S31',.9,(11.70,.50,1.90),(10.84,1.25,1.98),22,roll=-9,bang=1,mk=duel(),**DUEL)],[]),edge=ONE)
+# the shot, step by step and from one side: the bullet on its way to his chest, the hit, his chest is spaghetti, all of him is
+def chest(*b,**k): return half('h',0,CH,(-1,.15,.05),below=list(b),**{**dict(n=230,k=30,step=.024,rad=.0085,floor=WK,fly=80,fl=(.12,.50),cone=.75,fringe=50,lid=.12),**k})
+page('28',(.46,.52,[p('28a','S31',1.2,(11.05,1.86,1.66),(12.40,1.42,1.50),30,roll=6,ground='white',nofg=('s',),mk=duel(),fn=bullet((11.90,1.385,1.70),CH,L=.12,r=.030,back=.62),**DUEL)],[]),(1,1,[p('28b','S31',1.2,(11.20,1.80,1.52),(12.36,1.44,1.46),31,roll=-6,ground='red',nofg=('s',),mk=duel(face=SHOCK),fn=chest((CH,.17)),**DUEL)],[]),edge='tlr')
+page('29',(.34,.28,[p('29a','S31',1.2,(11.62,1.72,1.72),(12.36,1.45,1.76),42,roll=5,mk=duel(face=SHOCK),fn=chest((CH,.17)),**DUEL)],[]),(1,1,[p('29b','S31',1.2,(11.02,1.98,1.20),(12.42,1.42,1.26),27,roll=-7,ground='black',nofg=('s',),mk=duel(face=SHOCK),fn=chest(((12.42,1.45,1.34),.37),n=420,fly=110,fl=(.2,.8),fringe=80),**DUEL)],[]),edge='lrb')
+page('30',(1,1,[p('30a','S31',1.15,(11.35,.05,.80),(12.42,1.42,1.08),28,roll=5,ground='red',nofg=('s',),fn=half('h',1.60,(12.30,1.42,1.36),(.75,-.30,.22),n=620,rad=.0105,floor=WK,fly=130,fl=(.4,1.2),fringe=100))],[]),edge=ONE)
 CB=[(12.36,1.30,.82,.082),(12.56,1.40,1.14,.086),(12.36,1.44,1.62,.082)]
 page('31',(.56,.60,[p('31a','S31',1.95,(12.75,-.95,1.0),(12.42,1.45,.92),48,roll=-5,ground='red',nofg=('s',),fn=hang('h',('cuff',))),p('31b','S31',3.3,(11.95,-.55,.70),(12.45,1.45,1.0),50,ground='black',nofg=('s',),fn=fall(CB,.50))],[(.50,.42)]),(.78,.74,[p('31c','S31',3.3,(11.95,.26,.72),(12.45,1.45,.54),36,ground='white',nofg=('s',),roll=-4)],[]),(1,1,[p('31d','S31',3.2,(12.85,.35,.34),(10.7,1.35,1.45),20,roll=6)],[]))
 # ------------------------------------------------------------------ hands
