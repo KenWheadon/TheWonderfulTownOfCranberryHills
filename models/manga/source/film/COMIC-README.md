@@ -40,6 +40,14 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 
 `python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository. Chapter 5 needs `--blue` as well.
 
+## Chapter 2, redrawn
+30 pages, 94 panels, in `film2/panels.py` and `film2/letters.py`. The words differ from the film's in a few places, such as "It's just a game. You should see how it plays."
+
+- `unravel(q)` in `film2/panels.py` turns the last `q` of the dealer's tongue into a bundle of strands, so the spaghetti can climb from the gun to his mouth.
+- `CARDS` gives the boss a fan of cards instead of his sword. `AIM_D` turns Shrimp Detective towards the dealer.
+- The boss counts six shots and there have been seven: one each for two frogs, one for the tongue, three for the dealer, one for the sword. Keep that count.
+- The inked pictures are in [`print-art/chapter-2`](../../print-art/), so the words can change without a render.
+
 ## Chapter 4, redrawn
 `film4/panels.py` and `film4/letters.py` hold the redrawn chapter, 40 pages with the cover. The first version (30 pages) is in the git history. `film4/` also needs links to `film/melt.py`, `film/spag.py` and `film/trim.py` (these replace the film's own `spag.py`).
 
