@@ -29,7 +29,7 @@ L={
 '6b':[b((.22,.76),'...BREATHE IN.','a',size=60,tail=.4)],
 '6c':[b((.78,.82),'SHE DOES THIS.','s',size=58,tail=.45)],
 '7a':[b((.23,.27),"IT'S SERIOUS,\nDETECTIVE.",'a',size=60,tail=.45)],
-'7b':[b((.24,.13),'YOUR WIFE...','a',size=68,tail=.45),b((.64,.86),'...IS SPAGHETTI.','a',size=96,tail=.35),jp((.90,.33),'ガーン',210)],
+'7b':[b((.24,.13),'YOUR WIFE...','a',size=68,tail=.45),b((.31,.86),'...IS SPAGHETTI.','a',size=96,tail=.35),jp((.90,.33),'ガーン',210)],
 '8a':[b((.80,.72),'HOW LONG\nHAS SHE GOT?','s',size=56,tail=.45)],
 '8b':[b((.20,.24),'IN THE FRIDGE?','a',size=58,tail=.45)],
 '8c':[b((.27,.16),'THREE TO FOUR DAYS.','a',size=66,tail=.4)],
