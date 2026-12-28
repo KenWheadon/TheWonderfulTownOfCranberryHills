@@ -1,6 +1,6 @@
-"""FINGER FOOD, chapter 3: pages, panels and cameras. A panel without a camera of its own uses the film's."""
-import math
-PW,PH,MG,GT=2000,2900,80,24
+"""FINGER FOOD, chapter 3: pages, panels and cameras. Page size and margins come from trim.py (7 x 10 in print, with bleed). A panel without a camera of its own uses the film's."""
+from trim import PW,PH,SAFE as MG,FOOT,GT
+PRINT=True
 P={}
 def p(id,s,t,at=None,look=None,lens=None,**k):
     c={a:b for a,b in(('at',at),('look',look),('lens',lens)) if b is not None}; P[id]=dict(s=s,t=t,**({'cam':c} if c else {}),**k); return id
@@ -42,7 +42,7 @@ for q in P.values():
     if q['s'] in('S22','S23'): q.setdefault('sky',0.); q.setdefault('bexp',2.4)      # daylight
 P['0a']['look']='cover'; P['22a'].update(look='bang',cut=2.6,sexp=.32)
 def layout(g):
-    x0,y0,x1,y1=(0,0,PW,PH) if g['bleed'] else (MG,MG,PW-MG,PH-MG); R=g['rows']; H=y1-y0-GT*(len(R)-1); y=y0; o=[]
+    x0,y0,x1,y1=(0,0,PW,PH) if g['bleed'] else (MG,MG,PW-MG,PH-MG-FOOT); R=g['rows']; H=y1-y0-GT*(len(R)-1); y=y0; o=[]
     for h,cs,sl in R:
         hh=H*h; W=x1-x0-GT*(len(cs)-1); x=x0
         for i,(w,id) in enumerate(cs):

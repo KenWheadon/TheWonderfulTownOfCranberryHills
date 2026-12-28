@@ -143,7 +143,7 @@ def bag_png():
     if os.path.exists(p): return p
     w,h=700,960; y,x=np.mgrid[0:h,0:w].astype(np.float32); g=y/h; A=np.stack([235-20*g,95-62*g,18+4*g],-1); s=np.sin((x*.9+y*1.6)*.011); A+=np.stack([18*s,14*s,2*s],-1); im=Image.fromarray(np.clip(A,0,255).astype(np.uint8)); d=ImageDraw.Draw(im)
     d.rectangle((0,0,w,46),fill=(196,40,14)); d.rectangle((0,h-46,w,h),fill=(150,24,12))
-    lay=Image.new('RGBA',(w,300),(0,0,0,0)); l=ImageDraw.Draw(lay); l.rounded_rectangle((26,48,w-26,250),44,fill=(60,16,70,255)); l.rounded_rectangle((38,60,w-38,238),36,fill=(255,206,44,255)); l.text((w/2,150),'CHEETOS',font=fnt(122,'Black'),fill=(190,24,18,255),anchor='mm'); lay=lay.rotate(7,Image.BICUBIC); im.paste(lay,(0,140),lay)
+    lay=Image.new('RGBA',(w,300),(0,0,0,0)); l=ImageDraw.Draw(lay); l.rounded_rectangle((26,48,w-26,250),44,fill=(60,16,70,255)); l.rounded_rectangle((38,60,w-38,238),36,fill=(255,206,44,255)); l.text((w/2,150),'CHEATO',font=fnt(122,'Black'),fill=(190,24,18,255),anchor='mm'); lay=lay.rotate(7,Image.BICUBIC); im.paste(lay,(0,140),lay)
     d.text((w/2,470),'CRUNCHY  ·  CHEESY',font=fnt(38,'Bold'),fill=(255,240,200),anchor='mm'); r=random.Random(4)
     for k in range(26):
         cx,cy,a=r.uniform(90,w-90),r.uniform(570,870),r.uniform(0,3.14); L=r.uniform(40,80)

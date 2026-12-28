@@ -26,7 +26,7 @@ def wetten(m,lo=.10,hi=.42,scale=.9):
     L.new(x.outputs[2],c); p.inputs['Specular IOR Level'].default_value=.8
 HYD=V((12.2,1.35,WALK))
 def street(res,spp,hyd=True):
-    put=BK.put; BK.put=lambda n,*a,**k: None if n in('fire_hydrant','metal_trash_can') or not os.path.exists(base.DL+n) else put(n,*a,**k)
+    put=BK.put; BK.put=lambda n,*a,**k: None if n in('fire_hydrant','metal_trash_can','tree_small_02') or not os.path.exists(base.DL+n) else put(n,*a,**k)
     try: BK.street()
     finally: BK.put=put
     base.stage(res,spp); night(); D=bpy.data.materials

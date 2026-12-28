@@ -30,7 +30,7 @@ def piano():
     for x,y in((-.62,-.35),(.62,-.35),(.45,-2.05)): prim('cyl',V((x,y,.33)),(.10,.10,.66),k); 
     box((-.36,.62,.40),(.36,.98,.50),mat('Bench',(.02,.012,.012),.35,Coat_Weight=.4),bevel=.02)
 def past(res,spp):
-    put=BK.put; import os; BK.put=lambda n,*a,**k: None if n in('fire_hydrant',) or not os.path.exists(base.DL+n) else put(n,*a,**k)
+    put=BK.put; import os; BK.put=lambda n,*a,**k: None if n in('fire_hydrant','tree_small_02') or not os.path.exists(base.DL+n) else put(n,*a,**k)
     try: BK.street()
     finally: BK.put=put
     base.stage(res,spp,sun=((-.35,-.62,.62),4.2,(1.,.90,.74))); w=bpy.context.scene.world.node_tree.nodes['Background']; w.inputs[0].default_value=(.62,.74,.92,1); w.inputs[1].default_value=.75
