@@ -19,7 +19,7 @@ Tone rules from the creator:
 
 1. **Script and shot list.** Per shot: number, name, seconds, framing, action, lines.
 2. **Storyboard.** One rendered still per shot. Show it to the person you work for before the long render.
-3. **Voices.** Record new lines with Kokoro, which is free and runs on your own computer: `python models/tools/record_line.py`, see [VOICES.md](VOICES.md#record-a-new-line). It writes the word timings to `words.json` too. The old recordings came from ElevenLabs, but you do not need it.
+3. **Voices.** Record background, minor and new characters with Kokoro, which is free and runs on your own computer: `python models/tools/record_line.py`, see [VOICES.md](VOICES.md#record-a-new-line). Characters who already have an ElevenLabs voice use it when `record_line.py --elevenlabs-check` says ElevenLabs is connected with credits left, and Kokoro otherwise. Both write the word timings to `words.json`.
 4. **Draft.** 768x432, 24 pictures a second.
 5. **Sound, then the movie.** `mix.py`, then `join.sh`.
 6. **Fix single shots.** A shot is data, so change it and render only that one.
@@ -71,6 +71,14 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - Twisting a wrist more than about 90 degrees needs `twist=1` in the hand settings.
 - Motion capture turns after a few seconds. Check with `sticks.py` which part of a clip walks straight.
 - Fast small objects smear. Set a short shutter on that shot, for example `shutter=.12`.
+- One moment on one person is one shot. Two shots in a row with the same framing show small jumps at the cut, because sways, glances and faces start again at each shot's 0. Join them into one shot, or change the framing plainly. In Fresh Pasta, eyes shut, "Hold it" and the flash became one 5.2-second shot.
+
+**Getting notes back**
+- Listen to every line on its own before the render. A high-pitched child's voice and a short grunt ("Hm") were the two lines the creator could not make out in Fresh Pasta. Give every moment a real line, and keep a child's voice slow, at most +2.5 semitones.
+- Open with one plain line that says what is at stake ("When I was seven, I had one rule."). The first draft's opening, without it, was not understood.
+- Send the new storyboard after each round of notes, before rendering again, and render only the shots that changed.
+- `mix.py` and `join.sh` name shots by id (`T('S20',.55)`, the end credit on the last shot). After you add, join or remove a shot, search both files for every id and move it, then look at the first and last seconds of the film. Fresh Pasta's credit once landed on the wrong shot this way.
+- When the ids move, rename the finished picture folders in `out/draft/` to match instead of rendering them again.
 
 **Speed**, measured on a 4-core machine with no graphics card
 - A draft picture takes 2 to 10 seconds. A 90-second film takes 2 to 4 hours.

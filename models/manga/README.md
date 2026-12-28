@@ -11,6 +11,8 @@
 
 The finished pages of the redrawn chapters are in [`pages/`](pages/) at print size, 300 dpi with bleed.
 
+The book's wraparound cover is in [`cover/`](cover/), with a script that refits it to any page count.
+
 Pages read left to right. The style is black ink, solid blacks and dot screens, with red as the one spot colour. Chapter 5 adds blue for Melikoi only.
 
 No drawing AI is involved. Every panel is a new camera inside the film's Blender scene, and `ink.py` turns the picture and its geometry into lines, blacks and dots. [`source/film/COMIC-README.md`](source/film/COMIC-README.md) explains the steps, so any film here can become a chapter.
