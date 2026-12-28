@@ -19,7 +19,7 @@ Tone rules from the creator:
 
 1. **Script and shot list.** Per shot: number, name, seconds, framing, action, lines.
 2. **Storyboard.** One rendered still per shot. Show it to the person you work for before the long render.
-3. **Voices.** Record, cut, and write the word timings to `words.json`.
+3. **Voices.** Record new lines with Kokoro, which is free and runs on your own computer: `python models/tools/record_line.py`, see [VOICES.md](VOICES.md#record-a-new-line). It writes the word timings to `words.json` too. The old recordings came from ElevenLabs, but you do not need it.
 4. **Draft.** 768x432, 24 pictures a second.
 5. **Sound, then the movie.** `mix.py`, then `join.sh`.
 6. **Fix single shots.** A shot is data, so change it and render only that one.
@@ -82,7 +82,7 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 **Sound**
 - Most people listen on a phone. [AVATAR-FILMS.md](AVATAR-FILMS.md#sound-that-works-on-a-phone) has a mixing recipe that keeps voices clear and the film loud.
 - Shot start times must add up rounded picture counts, or the sound drifts.
-- Cut voice lines by loudness, not by transcript times. See [VOICES.md](VOICES.md).
+- Cut long voice recordings by loudness, not by transcript times. See [VOICES.md](VOICES.md).
 - In a two-pass ffmpeg encode, give both passes the same number of frames, and feed a numbered image sequence. A list file lost the last frames.
 
 ## Before you publish

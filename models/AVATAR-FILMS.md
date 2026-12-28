@@ -6,7 +6,7 @@ Sixteen of the films, among them every Mr. Finley, Dry Eye Eel and Tracksuit Cra
 |---|---|---|
 | Bodies and clothes | [vrm-avatar-maker](https://github.com/ffunch/vrm-avatar-maker), downloaded by the setup tool | `kit/human`, `kit/mpfb` in this repository |
 | Movement | Written in code, with reaching hands (inverse kinematics) | Motion capture, `actor.py` |
-| Speech | [Kokoro](https://pypi.org/project/kokoro-onnx/), free, on your own computer | ElevenLabs |
+| Speech | [Kokoro](https://pypi.org/project/kokoro-onnx/), free, on your own computer | Old recordings: ElevenLabs. [New lines](VOICES.md#record-a-new-line): Kokoro |
 | Effects and music | All played by code in `audio.py`, no sound files | Sound files, and music by code in `mix.py` |
 | Fire, smoke, colour | Painted over the rendered pictures by `fx.py` | In the 3D scene |
 | Setup tool | `setup_avatar_film.py` | `setup_film.py` |
