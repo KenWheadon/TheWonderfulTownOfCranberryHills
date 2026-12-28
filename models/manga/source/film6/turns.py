@@ -134,18 +134,20 @@ def at_bowl(R):
     import bpy
     return next(o for o in bpy.data.objects if o.parent is None and o.name.startswith('bowl')).matrix_world.translation.copy()
 def splash(off,r=.05,seed=3):
-    """the tear lands: a crown of water with beads thrown off it"""
+    """the tear lands: a low ring of water, thin arms that rise out of it and bend outwards, a bead at the end of each, and more beads in the air"""
     def fn(bpy,R):
-        import random; from mathutils import Vector as V
-        c=at_bowl(R)+V(off); g=random.Random(seed); n,k,h=190,14,r*.95; m=glowing('TearDrop'); P=[]; pk=19; hs=[g.uniform(.45,1.3) for _ in range(pk)]; tips=[]
+        import random,base; from mathutils import Vector as V
+        c=at_bowl(R)+V(off); g=random.Random(seed); m=glowing('TearDrop'); pk=15; n,k=120,8; P=[]
         for i in range(k+1):
             u=i/k
-            for j in range(n):
-                a=6.2832*j/n; w=(j*pk/n)%1; e=hs[int(j*pk/n)%pk]*max(0,math.cos((w-.5)*math.pi))**1.3; z=h*(u*.55+u**2*.85*e); q=r*(.60+.34*u+.55*u*u*(.5+e*.6)); P.append(c+V((q*math.cos(a),q*math.sin(a),z)))
-        o=_mesh('runner_crown',P,[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(k) for j in range(n)],m); o.modifiers.new('s','SOLIDIFY').thickness=r*.05
-        for i in range(pk): a=6.2832*(i+.5)/pk; e=hs[i]; q=r*(1.28+.42*e); z=h*(.66+1.0*e); v=V((math.cos(a),math.sin(a),.9)); drop3(c+V((q*math.cos(a),q*math.sin(a),z)),r*.10,-v,1.4)
-        for i in range(17): a=g.uniform(0,6.28); q=r*g.uniform(1.3,3.0); z=r*g.uniform(1.2,3.6); v=V((math.cos(a),math.sin(a),g.uniform(.2,1.2))); drop3(c+V((q*math.cos(a),q*math.sin(a),z)),r*g.uniform(.05,.13),-v,1.8)
-        drop3(c+V((0,0,r*2.6)),r*.20,(0,0,-1),2.0); R.PT['hit0']=tuple(c+V((0,0,r)))
+            for j in range(n): a=6.2832*j/n; q=r*(.66+.46*u**1.4); P.append(c+V((q*math.cos(a),q*math.sin(a),r*(.34*u+.10*u*u*(1+math.cos(a*pk))))))
+        o=_mesh('runner_crown',P,[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(k) for j in range(n)],m); o.modifiers.new('s','SOLIDIFY').thickness=r*.09
+        for i in range(pk):
+            a=6.2832*i/pk+g.uniform(-.07,.07); L=r*g.uniform(.55,1.45); out=g.uniform(.35,.75); d=V((math.cos(a),math.sin(a),0)); q=[c+d*(r*1.08+L*out*(v+.6*v*v))+V((0,0,r*.40+L*(1.15*v-.42*v*v))) for v in [x/10 for x in range(11)]]
+            base.tube([tuple(p) for p in q],[r*(.15*(1-v)**1.6+.030) for v in [x/10 for x in range(11)]],m,10).name='runner_arm'; t=(q[-1]-q[-2]).normalized(); drop3(q[-1]+t*r*.05,r*g.uniform(.085,.125),-t,1.3)
+            if g.random()<.75: drop3(q[-1]+t*r*g.uniform(.35,.75),r*g.uniform(.05,.10),-t,1.9)
+        for i in range(9): a=g.uniform(0,6.28); q=r*g.uniform(1.6,3.2); z=r*g.uniform(1.6,3.4); drop3(c+V((q*math.cos(a),q*math.sin(a),z)),r*g.uniform(.05,.11),-V((math.cos(a),math.sin(a),.8)),1.9)
+        base.tube([tuple(c+V((0,0,r*z))) for z in(.0,.25,.6,.95,1.2)],[r*v for v in(.42,.20,.10,.075,.06)],m,14).name='runner_arm'; drop3(c+V((0,0,r*1.36)),r*.17,(0,0,-1),1.2); drop3(c+V((0,0,r*2.3)),r*.13,(0,0,-1),2.0); R.PT['hit0']=tuple(c+V((0,0,r)))
     return fn
 def thing(name,held=False):
     """a thing made of parts, by the name of its group; held: the highest one, when another stands on the counter"""
