@@ -3,8 +3,12 @@ import sys,os,io,glob,img2pdf
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
 import trim
+INK,PAPER,RED=(9,9,9),(255,255,255),(226,52,38); N=20
+mix=lambda a,b:[tuple(round(p+(q-p)*i/N) for p,q in zip(a,b)) for i in range(N+1)]
+COL=list(dict.fromkeys(mix(INK,PAPER)+mix(INK,RED)+mix(RED,PAPER)))      # the page's own colours, exact, and the soft edges between them: paper stays pure white, so the printer lays no grey on it
 def one(f):
-    im=Image.open(f).convert('RGB'); assert im.size==(trim.PW,trim.PH),(f,im.size); b=io.BytesIO(); im.quantize(128,method=Image.Quantize.FASTOCTREE,dither=0).save(b,'PNG',compress_level=9,dpi=(300,300)); return b.getvalue()
+    im=Image.open(f).convert('RGB'); assert im.size==(trim.PW,trim.PH),(f,im.size); pal=Image.new('P',(1,1)); c=[v for q in COL for v in q]; pal.putpalette(c+list(PAPER)*(256-len(COL)))
+    b=io.BytesIO(); im.quantize(palette=pal,dither=0).save(b,'PNG',compress_level=9,dpi=(300,300)); return b.getvalue()
 out,title,first,d=sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4]; F=sorted(f for f in glob.glob(d+'/*.png') if os.path.basename(f)[:-4].isdigit())
 if len(F)%2: n=first+len(F); q=f'{d}/bonus-{n}.png'; import bonus; bonus.make(n,q); F.append(q); print('odd page count: bonus page added as page',n)
 with ThreadPoolExecutor(4) as e: P=list(e.map(one,F))

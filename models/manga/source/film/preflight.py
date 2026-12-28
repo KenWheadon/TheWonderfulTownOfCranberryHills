@@ -8,6 +8,7 @@ say(trim.right(first),f'chapter starts on page {first}, right-hand'); say(N%2==0
 sizes={(round(float(p.mediabox.width)/72,3),round(float(p.mediabox.height)/72,3)) for p in R.pages}; say(sizes=={trim.FILE_IN},f'page size {sizes} in')
 dpi=[min(i.image.width/(float(p.mediabox.width)/72),i.image.height/(float(p.mediabox.height)/72)) for p in R.pages for i in p.images]; say(len(dpi)==N and min(dpi)>=299.9,f'lowest resolution {min(dpi):.0f} dpi')
 small=99; moved=0
+for i,q in enumerate(R.pages): im=np.asarray(q.images[0].image.convert('L').resize((534,768))); say(im.max()==255,f'page {first+i}: paper is pure white') if im.max()!=255 else None
 for f in sorted(glob.glob(d+'/[0-9][0-9].json')):
     J=json.load(open(f)); n=first+int(J['page']); im=np.asarray(Image.open(f[:-4]+'png').convert('L')).astype(int)
     for t in J['letters']:
