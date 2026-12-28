@@ -1176,6 +1176,7 @@ Episodes: 4, 16, 17, 25, 45
 - [Lunch Ends at Two](../models/films/lunch-ends-at-two/): Mr. Noon, a gunslinger with a clock for a head, winds time back to get a bowl of soup from Doreen before lunch ends. Not on the playlist yet.
 - [Mood Lighting](../models/films/mood-lighting/): Fat Rat and Disco Toad need a matchbook, not a lighter, to light one candle and read a lovely book. It is for the ambiance. Not on the playlist yet.
 - [Wanted](../models/films/wanted/): Mr. Finley's family puts up wanted posters to get him home. He thinks the law is after him and burns every one. Not on the playlist yet.
+- [Fresh Pasta](../models/films/fresh-pasta/): Melikoi at seven, on picture day, with one rule: don't stare. The school photographer keeps telling him to look at the camera until he does, then settles for eyes shut, until the flash goes off. His mom turns the school photo into spaghetti too: she has the same eyes. First draft, not on the playlist yet.
 
 ## Continuity desk
 
