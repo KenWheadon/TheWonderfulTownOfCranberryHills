@@ -1,8 +1,8 @@
 # How the avatar films work
 
-Sixteen of the films, among them every Mr. Finley, Dry Eye Eel and Tracksuit Crab story, were made with a different set of tools than the 36 films that [AGENTS.md](AGENTS.md) describes. This page is the guide to that set. The [film list](films/README.md#avatar-films) has them all.
+Sixteen of the films, among them every Mr. Finley, Dry Eye Eel and Tracksuit Crab story, were made with a different set of tools than the 38 films that [AGENTS.md](AGENTS.md) describes. This page is the guide to that set. The [film list](films/README.md#avatar-films) has them all.
 
-| | Avatar films | The other 36 |
+| | Avatar films | The other 38 |
 |---|---|---|
 | Bodies and clothes | [vrm-avatar-maker](https://github.com/ffunch/vrm-avatar-maker), downloaded by the setup tool | `kit/human`, `kit/mpfb` in this repository |
 | Movement | Written in code, with reaching hands (inverse kinematics) | Motion capture, `actor.py` |
