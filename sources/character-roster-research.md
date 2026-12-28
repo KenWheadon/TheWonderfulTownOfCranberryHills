@@ -1,5 +1,7 @@
 # The Wonderful Town of Cranberry Hills — Character Roster Research
 
+> Superseded. This was the first research pass, from episode titles alone, when 38 episodes were out. The [wiki](../wiki/README.md) now covers 50 episodes from the scripts and captions. Kept as a record.
+
 Researched 2026-12-27 (America/Halifax) from publicly accessible text only
 (browser search + text fetch; no live browser, no scraping via exec).
 

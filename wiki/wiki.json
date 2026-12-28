@@ -1,11 +1,13 @@
 {
   "characters": [
     {
-      "bio": "Teller at First National Bank. Warned the Moray Eel that letting the Cheeto Clown pull the collateral rug was a terrible idea; she was right. When Judge Berber slid to her window she offered him a cheeseburger, with pickles. Unmoved by exploding loan officers: 'Next.' A Brenda also serves in the fire crew in the in-production Job Security ('Well. At least we're doing a job') — presumed the same Brenda. (Scripts: No Standing, Job Security.)",
+      "bio": "Teller at First National Bank, where the bank just does cheeseburgers now (ep. 12). Warned Moray Eel that letting the Cheeto Clown pull the collateral rug was a terrible idea; she was right. When Judge Berber slid to her window she offered him a cheeseburger, with pickles. Unmoved by exploding loan officers: 'Next.' A Brenda also serves on the fire crew (ep. 43, 'Well. At least we're doing a job') and dives for Nug as restaurant manager (ep. 44); those two share a voice that differs from the teller's. Whether they are one Brenda is open. (Scripts: Shell Company, No Standing, Job Security, The Nugget Who Knew Too Much.)",
       "catchphrase": "Next.",
       "episodeIds": [
         25,
-        41
+        41,
+        44,
+        12
       ],
       "id": 42,
       "name": "Brenda the Teller",
@@ -28,7 +30,8 @@
         26,
         25,
         40,
-        45
+        45,
+        48
       ],
       "id": 12,
       "name": "Cheeto Clown",
@@ -39,7 +42,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "Shrimp's chief. Read the report on the hydrant, the clown, and the client; conceded it was their best month ever, then tried to take Shrimp's badge and was shot into spaghetti for theft. (Script: Al Dente.)",
+      "bio": "Shrimp's chief. Read the report on the hydrant, the clown and the client, conceded it was their best month ever, then tried to take Shrimp's badge and was shot into spaghetti for theft (ep. 26). Back in one piece by Angel Hair, where he points out that Shrimp is the one who turns people into spaghetti (ep. 48). Built from the same eel model and voice as Moray Eel; see the continuity desk. (Scripts: Al Dente, Angel Hair.)",
       "catchphrase": "",
       "episodeIds": [
         26,
@@ -102,7 +105,8 @@
       "catchphrase": "Objection! ...Lamp.",
       "episodeIds": [
         16,
-        25
+        25,
+        48
       ],
       "id": 21,
       "name": "Dennis",
@@ -148,7 +152,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "Chief of the fire department, thirty years' experience. Sets the fires, is shocked by them, and puts them out; the ice shop fire is a point of pride. When the street is entirely black and smoking, he finds a way to keep the crew employed. (In-production script: Job Security.)",
+      "bio": "Chief of the fire department, thirty years' experience. Sets the fires, is shocked by them, and puts them out; the ice shop fire is a point of pride. When the street is entirely black and smoking, he finds a way to keep the crew employed. (Script: Job Security.)",
       "catchphrase": "And who put it OUT?",
       "episodeIds": [
         41
@@ -162,7 +166,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "Responded to Mr. Finley, who filed the report on himself, and required Form 9 by five. Per the in-production Job Security, the crew (Chief, Kevin, Brenda) sets most of the fires it puts out — but at least they're doing a job.",
+      "bio": "Responded to Mr. Finley, who filed the report on himself, and required Form 9 by five. Per Job Security, the crew (Chief, Kevin, Brenda) sets most of the fires it puts out — but at least they're doing a job.",
       "catchphrase": "At least we're doing a job.",
       "episodeIds": [
         35,
@@ -191,7 +195,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "",
+      "bio": "Called Granny crusty. Woke the whole kitchen, was unplugged, trapped in an empty Cheetos bag, released when the clown opened it, and went into Pig Man's good shoes (ep. 18).",
       "catchphrase": "",
       "episodeIds": [
         18
@@ -205,7 +209,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "A man in a gold suit, disco glasses, and pointed teeth, made of ham. Runs down the street losing parts of himself — arm, leg, most of the rest — to lamp posts, manholes, safes, and cars, remaining pleased throughout. Business is good. (In-production script: Business Is Good.)",
+      "bio": "A man in a gold suit, disco glasses, and pointed teeth, made of ham. Runs down the street losing parts of himself — arm, leg, most of the rest — to lamp posts, manholes, safes, and cars, remaining pleased throughout. Business is good. (Script: Business Is Good.)",
       "catchphrase": "BUSINESS IS GOOD!",
       "episodeIds": [
         42
@@ -248,7 +252,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "Firefighter. Helps with fire, then water, then fire, then water. When there is nothing left to burn, he is part of the solution. (In-production script: Job Security.)",
+      "bio": "Firefighter. Helps with fire, then water, then fire, then water. When there is nothing left to burn, he is part of the solution. (Script: Job Security.)",
       "catchphrase": "Fire! Water!",
       "episodeIds": [
         41
@@ -300,7 +304,8 @@
       "catchphrase": "I'm all in on burgers.",
       "episodeIds": [
         12,
-        25
+        25,
+        46
       ],
       "id": 43,
       "name": "Moray Eel",
@@ -397,7 +402,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "Detective Shrimp. Solves every crime by shooting the suspect with a revolver that turns them into spaghetti. Hydrants, clowns, clients, chiefs, stools, mirrors, and the viewer have all been arrested. Best month ever. Four suits, thirteen to a gang, is organized crime; miscounting is a crime; bribery and counterfeit likewise. Name confirmed by script; previously listed as Shrimp Detective.",
+      "bio": "Detective Shrimp. \"The name's Shrimp. I'm a detective.\" Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). Called Detective Shrimp in the films and voice files and Shrimp Detective in the episode 26 title, the manga covers and Salandra's line; see the continuity desk.",
       "catchphrase": "Case closed.",
       "episodeIds": [
         26,
@@ -413,8 +418,8 @@
       "personality": "",
       "socialHandle": "",
       "status": "confirmed",
-      "visualNotes": "Shrimp-headed man in trench coat and fedora.",
-      "voiceNotes": "Hard-boiled voiceover."
+      "visualNotes": "Shrimp head with long feelers, trench coat, fedora, revolver.",
+      "voiceNotes": "Hard-boiled voiceover: dry, tired, short sentences."
     },
     {
       "bio": "A very large snail burglar in a burglar mask, too slow to flee, so he claims to be whatever he has just stolen: the vase (smoke break), Nana's lamp (works nights), the mall toilet (bathroom break; he doesn't go where he works), the ATM (three-dollar fee). Stole the Zebra's lamp by assuring him nobody was in his house. Getaway speed: go, go, go, go, go. Name confirmed by script.",
@@ -569,32 +574,32 @@
       "voiceNotes": ""
     },
     {
-      "bio": "Cat-headed businessman who conducts business at maximum indifference. A tuna one foot away is effectively in another zip code; he has arms but does not want to. Surrendering his wallet is called negotiating. Name not given in captions — provisional (ep. 46).",
+      "bio": "A giant hairless cat in a pinstripe suit with a corner office. Food a foot away is too far; he has arms but doesn't want to. He cries until the slime carries the food to him: a tuna sandwich, a diner's whole fish (after a crust lands in the man's coffee), a free meal from the whole diner, which is called negotiating, and the boardroom ham. Meh (ep. 46, script: Business Meh).",
       "catchphrase": "Business.",
       "episodeIds": [
         46
       ],
       "id": 55,
-      "name": "Business Cat",
+      "name": "Business Meh",
       "personality": "",
       "socialHandle": "",
-      "status": "unconfirmed",
-      "visualNotes": "Pink cat head, striped suit, red tie (thumbnail, ep. 46).",
+      "status": "confirmed",
+      "visualNotes": "Giant hairless cat, pinstripe suit; enormous crusty eyes.",
       "voiceNotes": ""
     },
     {
-      "bio": "Shrimp's wife. Turned into spaghetti by a copycat shrimp (ep. 48), taken to doctors, surgeons, a psychiatrist, and space (ep. 50), and returned because it is just spaghetti. Name from captions; spelling unconfirmed (also heard as Candra).",
-      "catchphrase": "",
+      "bio": "Shrimp's wife: a small red hat, a flower, pearls. Found turned into spaghetti after eleven days, with two burns in the wall (ep. 48); the culprit was Melikoi's eye beams (ep. 49). Taken to a doctor, surgeons, a psychiatrist and into space, then fixed by a hot dog vendor with mustard and one twist of the tongs (ep. 50). According to the psychiatrist, Shrimp never listens. Spelling from the Second Opinion script and voice files; the YouTube captions heard Celandra or Candra.",
+      "catchphrase": "Oh... Shrimp Detective! I've missed you so much!",
       "episodeIds": [
         48,
         50
       ],
       "id": 56,
-      "name": "Celandra",
+      "name": "Salandra",
       "personality": "",
       "socialHandle": "",
-      "status": "unconfirmed",
-      "visualNotes": "",
+      "status": "confirmed",
+      "visualNotes": "Small red hat, flower, pearls.",
       "voiceNotes": ""
     },
     {
@@ -613,21 +618,21 @@
       "voiceNotes": ""
     },
     {
-      "bio": "A shrimp in a trench coat who turned Shrimp's wife into spaghetti because Shrimp is so damn cool — the hat, the coat, the voice — and nobody should be allowed to be that cool. Bought the same hat; the tag is still on. Can hear Shrimp's narration. Name garbled in captions; registered by description (ep. 49).",
-      "catchphrase": "That's my line.",
+      "bio": "A raw blue shrimp in the same hat and trench coat as Shrimp, who turned Salandra into spaghetti with spaghetti eye beams because Shrimp is so damn cool. Card: MELIKOI. I DID IT. 14 Brine Street, 2nd floor; office door: MELIKOI. ALSO A DETECTIVE. His office is a shrine to Shrimp. Bought the same hat (tag still on) and can hear Shrimp's narration. Beaten when his beams bounced off Shrimp's sunglasses (ep. 49). Name from the Served Cold script; earlier wiki entries called him Copycat Shrimp.",
+      "catchphrase": "Nobody should be allowed to be that cool. It's... a crime.",
       "episodeIds": [
         49
       ],
       "id": 57,
-      "name": "Copycat Shrimp",
+      "name": "Melikoi",
       "personality": "",
       "socialHandle": "",
-      "status": "unconfirmed",
-      "visualNotes": "Shrimp in trench coat and fedora, tag still on the hat.",
-      "voiceNotes": ""
+      "status": "confirmed",
+      "visualNotes": "Raw blue shrimp, trench coat, fedora with the price tag still on; eyes glow before the beams.",
+      "voiceNotes": "Jealous."
     },
     {
-      "bio": "",
+      "bio": "The ducks of Duck Date: Gary dispenses them, Denise is made of them, and the bottom one has a voice like gravel (ep. 15).",
       "catchphrase": "",
       "episodeIds": [
         15
@@ -751,7 +756,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "",
+      "bio": "Cheeto Clown as the Rug Market: a kaiju made of every rug in the world, snacking on a city bus, until the Omega Thread was unravelled (ep. 17). In the code he is the rug Leviathan.",
       "catchphrase": "",
       "episodeIds": [
         17
@@ -765,19 +770,19 @@
       "voiceNotes": ""
     },
     {
-      "bio": "The man of ep. 7, “Speg hands”. Name provisional. (Creator's notes.) He was once pulled over by the cops for driving a little erratically with his spaghetti hands. (Creator's notes.)",
-      "catchphrase": "",
+      "bio": "A man with spaghetti for hands, in white tie and tails. Once a concert pianist, until Shrimp shot his hands into spaghetti ten years ago; the charge was waving. He still gave the comeback concert. Pulled over once for driving erratically (ep. 7, creator's notes). Robbed the city and left it damp; every bullet Shrimp fired made his hands bigger, until Shrimp showed him how to pull the trigger. Ended with real hands, waved, and was shot again for waving (ep. 47). Name from the Finger Food script; earlier entries called him Spaghetti Hands.",
+      "catchphrase": "Ten years ago, you shot my hands! I was a concert pianist!",
       "episodeIds": [
         7,
         38,
         47
       ],
       "id": 18,
-      "name": "Spaghetti-Hands Man",
+      "name": "Spaghetti Hands",
       "personality": "",
       "socialHandle": "",
-      "status": "unconfirmed",
-      "visualNotes": "",
+      "status": "confirmed",
+      "visualNotes": "Tails and white cuffs; two limp handfuls of spaghetti, sometimes a meatball.",
       "voiceNotes": ""
     },
     {
@@ -795,7 +800,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "",
+      "bio": "A wooden stunt bowl whose walls every character rode at once. From above, it is just a bowl of chips (ep. 19).",
       "catchphrase": "",
       "episodeIds": [
         19
@@ -809,21 +814,21 @@
       "voiceNotes": ""
     },
     {
-      "bio": "One of a six-piece nugget order (number 47) who learned nobody adopts a six-piece — they dip you in honey mustard — and escaped the restaurant unpaid-for. About 40% chicken. A bird claims him as cousin; good enough. Name provisional; captions only (ep. 44).",
-      "catchphrase": "Freedom. It smells like parking.",
+      "bio": "One of order 47, a six-piece nugget. Thought the box was getting adopted; Fry told him nobody adopts a six-piece, they dip you, in honey mustard. Escaped past Dylan and Brenda, unpaid-for, and tasted freedom, which smells like parking. A seagull called him cousin; he is about 40% chicken, good enough, and the gull swallowed him. Roomier than the box (ep. 44, script: The Nugget Who Knew Too Much).",
+      "catchphrase": "Freedom. It smells like... parking.",
       "episodeIds": [
         44
       ],
       "id": 54,
-      "name": "The Nugget",
+      "name": "Nug",
       "personality": "",
       "socialHandle": "",
-      "status": "unconfirmed",
+      "status": "confirmed",
       "visualNotes": "Small breaded nugget person with eyes and thin limbs (thumbnail, ep. 44).",
       "voiceNotes": ""
     },
     {
-      "bio": "Pulled over the Spaghetti-Hands Man for erratic driving (creator's notes) and stopped the Snail's walking ATM, accepting the three-dollar fee dispute as not robbery. Note: the Bowl pursuers are the FBI, not the police — earlier entries said otherwise.",
+      "bio": "Pulled over Spaghetti Hands for erratic driving (creator's notes) and stopped the Snail's walking ATM, accepting the three-dollar fee dispute as not robbery. Note: the Bowl pursuers are the FBI, not the police — earlier entries said otherwise.",
       "catchphrase": "",
       "episodeIds": [
         7,
@@ -838,13 +843,14 @@
       "voiceNotes": ""
     },
     {
-      "bio": "",
+      "bio": "Rugs are an investment, and they keep getting pulled: Persian retirement savings (ep. 4), nine hundred counts in Rug Court (ep. 16), every rug in the world in Rugnarok (ep. 17), the courthouse carpet (ep. 25), and the Omega Thread they all hang from (ep. 45).",
       "catchphrase": "",
       "episodeIds": [
         4,
         16,
         17,
-        45
+        45,
+        25
       ],
       "id": 13,
       "name": "The Rug",
@@ -873,6 +879,580 @@
       "status": "unconfirmed",
       "visualNotes": "",
       "voiceNotes": ""
+    },
+    {
+      "bio": "A client who walked into Shrimp's office to report her pearls stolen while wearing pearls (her other pearls), and was shot into spaghetti (ep. 26). Back as a whispering witness, and shot again for whispering (ep. 48).",
+      "catchphrase": "These are my other pearls.",
+      "episodeIds": [
+        26,
+        48
+      ],
+      "id": 58,
+      "name": "The Client with the Pearls",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "Pearls.",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "A witness whose whole head is one enormous eye. Name: Witness. First name: Eye. Survived because Shrimp ran out of bullets, and saw who did it: a shrimp, in a trench coat (ep. 48).",
+      "catchphrase": "I saw... everything.",
+      "episodeIds": [
+        48
+      ],
+      "id": 59,
+      "name": "Eye Witness",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "Head is one enormous eye.",
+      "voiceNotes": "Nervous."
+    },
+    {
+      "bio": "Found on top of Salandra and questioned under a desk lamp as Shrimp's one suspect; said nothing, sweated sauce, and was told not to leave town (ep. 48). The surgeons saved it: it recovers in a very small hospital bed with a drip of marinara (ep. 50).",
+      "catchphrase": "",
+      "episodeIds": [
+        48,
+        50
+      ],
+      "id": 60,
+      "name": "The Meatball",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Runs a cart on a corner. Said nothing while Shrimp complained about forty experts, then fixed Salandra with mustard and one twist of his tongs. It's not rocket science. It's just spaghetti (ep. 50).",
+      "catchphrase": "It's not rocket science. It's just spaghetti.",
+      "episodeIds": [
+        50
+      ],
+      "id": 61,
+      "name": "Hot Dog Vendor",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "The best doctor in the city (three to four days, in the fridge), the best surgeons in the country (scalpel, fork, parmesan; the meatball will make it), the best psychiatrist in the world (she says you never listen) and the smartest person on Earth, a rocket scientist who put her in space (ep. 50).",
+      "catchphrase": "THIS... is ROCKET SCIENCE!",
+      "episodeIds": [
+        50
+      ],
+      "id": 62,
+      "name": "The Experts",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "A tired fry in the same box as Nug, who has seen the dipping every day and breaks it to him: nobody adopts a six-piece (ep. 44).",
+      "catchphrase": "Kid. Nobody adopts a six-piece.",
+      "episodeIds": [
+        44
+      ],
+      "id": 63,
+      "name": "Fry",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": "Tired."
+    },
+    {
+      "bio": "Restaurant crew, checked out. His hand comes down for the box; his giant shoes and mop nearly stop Nug (ep. 44).",
+      "catchphrase": "",
+      "episodeIds": [
+        44
+      ],
+      "id": 64,
+      "name": "Dylan",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": "Checked out."
+    },
+    {
+      "bio": "A seagull in the parking lot who greets Nug as cousin, asks how much of him is actually chicken, and swallows him (ep. 44). Shares the Snail's voice.",
+      "catchphrase": "COUSIN!",
+      "episodeIds": [
+        44
+      ],
+      "id": 65,
+      "name": "The Seagull",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Greets Business Meh every morning and sails past in her spinning chair when the slime takes the boardroom (ep. 46).",
+      "catchphrase": "It's in my MOUTH!",
+      "episodeIds": [
+        46
+      ],
+      "id": 66,
+      "name": "Business Meh's Assistant",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "A little old lady. Pedals backwards on Pig Man's tandem (ep. 11); her toaster called her crusty, so she called in the Ghost Toasters (ep. 18). A separate character model and voice from Nana; the laundromat's little old lady in Loose Change uses this voice, though the wiki lists her as Nana.",
+      "catchphrase": "",
+      "episodeIds": [
+        11,
+        18
+      ],
+      "id": 67,
+      "name": "Granny",
+      "personality": "",
+      "socialHandle": "",
+      "status": "unconfirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Bikes every day, at the gym; no help on a real tandem (ep. 11).",
+      "catchphrase": "",
+      "episodeIds": [
+        11
+      ],
+      "id": 68,
+      "name": "Gym Guy",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Brings Sushi Man his mail, gets a flicked piece of koi, and becomes an ox in a postman's cap (ep. 3).",
+      "catchphrase": "Good morning! Mail for you!",
+      "episodeIds": [
+        3
+      ],
+      "id": 69,
+      "name": "The Mailman",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "A stranger in a dark suit who kicks the Gamer in the face and shows him a console of normal size: Nintendo, man. Portability (ep. 8). Shares the Frog boss's voice.",
+      "catchphrase": "Nintendo, man. Portability.",
+      "episodeIds": [
+        8
+      ],
+      "id": 70,
+      "name": "The Kicker",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "Dark suit.",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Happy to be included in the frogs' card game, loses his wallet to the cut, stands exactly in between during the standoff, and offers Shrimp a banknote: bribery (ep. 28).",
+      "catchphrase": "Should I go?",
+      "episodeIds": [
+        28
+      ],
+      "id": 71,
+      "name": "The Tourist",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Keeps order, mostly, in Rug Court and Parking Court (eps. 16, 25).",
+      "catchphrase": "",
+      "episodeIds": [
+        16,
+        25
+      ],
+      "id": 72,
+      "name": "The Bailiff",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Dry. Asks whether the duck is dining with Gary, and ends with a duck on his head: no outside food (ep. 15).",
+      "catchphrase": "Sir. No outside food.",
+      "episodeIds": [
+        15
+      ],
+      "id": 73,
+      "name": "The Waiter",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": "Dry."
+    },
+    {
+      "bio": "Folding his whites at Dot's laundromat when the Cyclops's pastrami and nutmeg ruins them (ep. 13).",
+      "catchphrase": "",
+      "episodeIds": [
+        13
+      ],
+      "id": 74,
+      "name": "Nelson",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Sees the Cyclops coming at the laundromat and wants none of it (ep. 13).",
+      "catchphrase": "Nope. No, no, no, no, no.",
+      "episodeIds": [
+        13
+      ],
+      "id": 75,
+      "name": "Kaylee",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Burst through the wall of the Bowl for the man with the manhole on his head, drowned in nacho chips, and kept driving after Sushi Man turned their vehicles into animals (ep. 19).",
+      "catchphrase": "",
+      "episodeIds": [
+        19
+      ],
+      "id": 76,
+      "name": "The FBI",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Calls the riders in the Bowl (ep. 19).",
+      "catchphrase": "",
+      "episodeIds": [
+        19
+      ],
+      "id": 77,
+      "name": "The Bowl Announcer",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Eternal, frost-free, and wants its door closed (ep. 18).",
+      "catchphrase": "",
+      "episodeIds": [
+        18
+      ],
+      "id": 78,
+      "name": "The Haunted Fridge",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    }
+  ],
+  "continuity": [
+    {
+      "id": "name",
+      "question": "Which is the character's name, and should Melikoi's line be changed to match?",
+      "sources": [
+        [
+          "Episode 26 title, manga covers (since the print fixes), Salandra's line in Second Opinion",
+          "Shrimp Detective"
+        ],
+        [
+          "Al Dente script",
+          "\"The name's Shrimp. I'm a detective.\""
+        ],
+        [
+          "Film notes, voice table, character code, manga README, Melikoi's line on Served Cold page 13",
+          "Detective Shrimp"
+        ]
+      ],
+      "status": "open",
+      "topic": "Shrimp's name: Shrimp, Detective Shrimp, or Shrimp Detective",
+      "wiki": "Lists him as Shrimp, with both titles noted."
+    },
+    {
+      "id": "cheato",
+      "question": "Keep Cheeto Clown in the wiki, or rename him and his snack to match the CHEATO bag?",
+      "sources": [
+        [
+          "Manga and film code since the print fixes",
+          "The snack bag reads CHEATO"
+        ],
+        [
+          "Scripts, captions, wiki, character code",
+          "Cheeto Clown, eating Cheetos"
+        ]
+      ],
+      "status": "open",
+      "topic": "Cheetos or CHEATO",
+      "wiki": "Still says Cheeto Clown and Cheetos everywhere."
+    },
+    {
+      "id": "granny",
+      "question": "Is the laundromat lady Nana or Granny, and are Granny and Nana the same person?",
+      "sources": [
+        [
+          "Loose Change script and voice table",
+          "A little old lady, voiced and built as Granny (the same as in Tandem and Ghost Toasters)"
+        ],
+        [
+          "Wiki entry",
+          "Nana catches the Cyclops's words in rye bread"
+        ]
+      ],
+      "status": "open",
+      "topic": "Granny or Nana at the laundromat (ep. 13)",
+      "wiki": "Still lists Nana in episode 13; Granny now has her own entry."
+    },
+    {
+      "id": "brenda",
+      "question": "One Brenda with three jobs, or two or three different Brendas?",
+      "sources": [
+        [
+          "Shell Company, No Standing",
+          "Brenda the Teller, one voice"
+        ],
+        [
+          "Job Security, The Nugget Who Knew Too Much",
+          "Brenda on the fire crew and Brenda the restaurant manager, a second voice shared by both"
+        ]
+      ],
+      "status": "open",
+      "topic": "How many Brendas",
+      "wiki": "One Brenda entry covering all four episodes, marked as open."
+    },
+    {
+      "id": "eels",
+      "question": "Are they the same eel?",
+      "sources": [
+        [
+          "Character code and voice table",
+          "One eel model and one voice, listed as Moray Eel / Chief Eel"
+        ],
+        [
+          "Wiki entry",
+          "Two separate characters: the police chief and the bank's loan officer"
+        ]
+      ],
+      "status": "open",
+      "topic": "Chief Eel and Moray Eel",
+      "wiki": "Still two entries, each noting the shared model."
+    },
+    {
+      "id": "bowl",
+      "question": "Is the script right?",
+      "sources": [
+        [
+          "Ken's notes, Dec 27",
+          "Police; vehicles became a bull, a giant goose, a giant llama and a grizzly bear"
+        ],
+        [
+          "The Bowl script",
+          "The FBI; vehicles became a llama, a duck, an ox, a tortoise and a bear"
+        ]
+      ],
+      "status": "open",
+      "topic": "Who chased the Bowl, and what they became (ep. 19)",
+      "wiki": "Follows the script."
+    },
+    {
+      "id": "seals",
+      "question": "Pig or flying pig, turtle or tortoise?",
+      "sources": [
+        [
+          "Ken's notes",
+          "Llama, pig, duck, turtle, frog, seal, goat, rooster"
+        ],
+        [
+          "Omakase script",
+          "Flying pig, llama, rooster, goat, duck, tortoise, frog, seal"
+        ]
+      ],
+      "status": "open",
+      "topic": "The eight Navy SEAL animals (ep. 2)",
+      "wiki": "Follows the script."
+    },
+    {
+      "id": "names",
+      "question": "Any real names for these?",
+      "sources": [
+        [
+          "Ken's notes",
+          "Names are rough: Bean Can Woman, Channel 8 News Anchor, Gnomes, Jester Anteater, Tracksuit Crab, Goosepaste family, Linda the cherry, Regular Lawyer; Mr. Finley's first name may be F., Fishy or Frankie"
+        ]
+      ],
+      "status": "open",
+      "topic": "Names still marked provisional",
+      "wiki": "Shows these as unconfirmed."
+    },
+    {
+      "id": "caves",
+      "question": "Is that Finley's son?",
+      "sources": [
+        [
+          "Cave diving captions",
+          "Somebody in the dark wants their dad to come home, not seen since they were a baby"
+        ],
+        [
+          "Ken's notes",
+          "Mr. Finley has not seen his son since the son was a baby"
+        ]
+      ],
+      "status": "open",
+      "topic": "The voice in the cave (ep. 40)",
+      "wiki": "Flags it as an echo only."
+    },
+    {
+      "id": "rugpull2",
+      "question": "Is it coming out, or cut?",
+      "sources": [
+        [
+          "Films and scripts",
+          "Made and scripted: the clown and Manhole Man meet Sushi Man"
+        ],
+        [
+          "Playlist",
+          "Not published"
+        ]
+      ],
+      "status": "open",
+      "topic": "Rug Pull 2: The Dip",
+      "wiki": "Listed under films not on the playlist."
+    },
+    {
+      "id": "salandra",
+      "sources": [
+        [
+          "Second Opinion script, voice files, character code",
+          "Salandra"
+        ],
+        [
+          "YouTube captions",
+          "Celandra or Candra"
+        ]
+      ],
+      "status": "fixed",
+      "topic": "Shrimp's wife's name",
+      "wiki": "Now Salandra, taken from the script; the captions are machine transcripts."
+    },
+    {
+      "id": "melikoi",
+      "sources": [
+        [
+          "Served Cold script, character code, manga chapter 5",
+          "Melikoi, a blue shrimp with spaghetti eye beams, 14 Brine Street"
+        ],
+        [
+          "Old wiki",
+          "Copycat Shrimp, name garbled in captions"
+        ]
+      ],
+      "status": "fixed",
+      "topic": "The copycat shrimp",
+      "wiki": "Now Melikoi, with the eye-beam link to the burns in Angel Hair."
+    },
+    {
+      "id": "captions",
+      "sources": [
+        [
+          "Film folders for eps. 44, 46, 47, 48, 49, 50",
+          "Full shot lists with dialogue"
+        ],
+        [
+          "Old wiki",
+          "\"No script on file\", summaries guessed from captions"
+        ]
+      ],
+      "status": "fixed",
+      "topic": "Six episodes summarized from captions although scripts exist",
+      "wiki": "Rewritten from the scripts. The caption versions had the plot wrong in places: in ep. 47 Shrimp feeds Spaghetti Hands with his own bullets; in ep. 48 the meatball, not the Chief, was found on his wife; in ep. 49 Shrimp wears the sunglasses and Melikoi ends as spaghetti; in ep. 50 the hot dog vendor fixes her; in ep. 44 the seagull swallows Nug."
+    },
+    {
+      "id": "renames",
+      "sources": [
+        [
+          "Scripts and code",
+          "Business Meh, Nug, Spaghetti Hands"
+        ],
+        [
+          "Old wiki",
+          "Business Cat, The Nugget, Spaghetti-Hands Man"
+        ]
+      ],
+      "status": "fixed",
+      "topic": "Provisional names the scripts settle",
+      "wiki": "Uses the script names."
+    },
+    {
+      "id": "cast",
+      "sources": [
+        [
+          "Film voice tables and shot lists",
+          "Cheeto Clown and Dennis in ep. 48, the client with the pearls, Eye Witness, the meatball, the hot dog vendor and the experts, Fry, Dylan, the seagull, Moray Eel in ep. 46, Brenda in eps. 12 and 44, Granny, the gym guy, the mailman, the kicker, the tourist, the bailiff, the waiter, Nelson, Kaylee, the FBI, the Bowl announcer, the haunted fridge"
+        ]
+      ],
+      "status": "fixed",
+      "topic": "Cast missing from episode lists",
+      "wiki": "All added, with 21 new entries."
+    },
+    {
+      "id": "stale",
+      "sources": [
+        [
+          "Wiki entry",
+          "Job Security and Business Is Good called in production, though they are episodes 41 and 43"
+        ],
+        [
+          "sources/loose-ends.md",
+          "43 episodes and 53 citizens; Rug Pull 3 unmatched, though it is episode 45"
+        ],
+        [
+          "sources/scripts.md",
+          "An In production heading over three published films, and no scripts for the six newest films"
+        ],
+        [
+          "sources/character-roster-research.md",
+          "38 episodes, no video links"
+        ],
+        [
+          "models/manga/README.md",
+          "Titled Detective Shrimp, though the covers now say Shrimp Detective"
+        ]
+      ],
+      "status": "fixed",
+      "topic": "Notes that fell behind",
+      "wiki": "Wording updated; the old research file and scripts file now point to the wiki and the film folders."
     }
   ],
   "episodes": [
@@ -881,6 +1461,7 @@
         10,
         39
       ],
+      "film": "mane-street",
       "id": 1,
       "number": 1,
       "storyBits": "Introduces Daniel and the Unicorn, both later in the Bowl. Script title: Mane Street.",
@@ -895,6 +1476,7 @@
         1,
         24
       ],
+      "film": "omakase",
       "id": 2,
       "number": 2,
       "storyBits": "Establishes magic sushi: whoever eats it becomes something else. Script title: Omakase.",
@@ -908,8 +1490,10 @@
     },
     {
       "characterIds": [
-        1
+        1,
+        69
       ],
+      "film": "a-regular-day",
       "id": 3,
       "number": 3,
       "storyBits": "The 'regular day' framing recurs in Rugnarok and the Bowl. Script title: A Regular Day.",
@@ -927,6 +1511,7 @@
         11,
         13
       ],
+      "film": "rug-pull",
       "id": 4,
       "number": 4,
       "storyBits": "First Rug Saga installment. Retirement savings can be held in Persian rugs. They just keep getting pulled.",
@@ -973,7 +1558,7 @@
       ],
       "id": 7,
       "number": 7,
-      "storyBits": "Introduces the Spaghetti-Hands Man. A film called 'Spaghetti Hands 2' exists by episode 31.",
+      "storyBits": "Introduces Spaghetti Hands, whose hands Shrimp shot ten years earlier for waving (ep. 47). A film called 'Spaghetti Hands 2' exists by episode 31.",
       "summary": "A man with spaghetti for hands is pulled over and asked for his license and registration. Captions are sparse; per the creator's notes, he was driving erratically because of the spaghetti hands.",
       "threadIds": [],
       "title": "Speg hands",
@@ -982,8 +1567,10 @@
     },
     {
       "characterIds": [
-        8
+        8,
+        70
       ],
+      "film": "portable",
       "id": 8,
       "number": 8,
       "storyBits": "The Gamer returns in the Bowl, still wearing it sideways.",
@@ -1020,8 +1607,11 @@
     {
       "characterIds": [
         7,
-        12
+        12,
+        67,
+        68
       ],
+      "film": "tandem",
       "id": 11,
       "number": 11,
       "storyBits": "Origin of Pig Man's four legs; the tandem later stands trial in Parking Court.",
@@ -1034,8 +1624,10 @@
     {
       "characterIds": [
         45,
-        43
+        43,
+        42
       ],
+      "film": "shell-company",
       "id": 12,
       "number": 12,
       "storyBits": "Burger currency and the first crash. Moray Eel returns as loan officer in Parking Court, having exploded in the spring.",
@@ -1051,8 +1643,11 @@
       "characterIds": [
         28,
         29,
-        47
+        47,
+        74,
+        75
       ],
+      "film": "loose-change",
       "id": 13,
       "number": 13,
       "storyBits": "Cyclops's words appear only as subtitles. Nutmeg is good; Nana says so.",
@@ -1069,6 +1664,7 @@
         46,
         28
       ],
+      "film": "return-window",
       "id": 14,
       "number": 14,
       "storyBits": "Haunted appliances have a strict 30-day return window. The Cyclops still has her purse.",
@@ -1084,8 +1680,10 @@
       "characterIds": [
         30,
         31,
-        14
+        14,
+        73
       ],
+      "film": "duck-machine",
       "id": 15,
       "number": 15,
       "storyBits": "Correction: Gary is the vending machine, Denise is the trench coat — earlier entries had them reversed.",
@@ -1101,8 +1699,10 @@
         21,
         32,
         50,
-        13
+        13,
+        72
       ],
+      "film": "rug-court",
       "id": 16,
       "number": 16,
       "storyBits": "Introduces Dennis, Judge Berber, and the Prosecutor; all return in Parking Court.",
@@ -1123,6 +1723,7 @@
         13,
         20
       ],
+      "film": "rugnarok",
       "id": 17,
       "number": 17,
       "storyBits": "The Omega Thread is the one thread every rug hangs from. Are we up? Unresolved.",
@@ -1142,8 +1743,11 @@
         11,
         7,
         1,
-        12
+        12,
+        67,
+        78
       ],
+      "film": "ghost-toasters",
       "id": 18,
       "number": 18,
       "storyBits": "The team is never called Ghostbusters in the script; the thread keeps its old name for now.",
@@ -1166,8 +1770,11 @@
         39,
         11,
         1,
-        12
+        12,
+        76,
+        77
       ],
+      "film": "the-bowl",
       "id": 19,
       "number": 19,
       "storyBits": "Correction: the pursuers are the FBI, not the police. From above, it is just a bowl of chips.",
@@ -1265,8 +1872,11 @@
         21,
         43,
         42,
-        50
+        50,
+        72,
+        13
       ],
+      "film": "no-standing",
       "id": 25,
       "number": 25,
       "storyBits": "Dennis defends; the back seat's testimony is very powerful. That is how an economy works. The loan officer is Moray Eel, not Dry Eye Eel.",
@@ -1284,11 +1894,15 @@
       "characterIds": [
         3,
         12,
-        44
+        44,
+        58
       ],
+      "film": "al-dente",
       "id": 26,
+      "mangaChapter": 1,
+      "mangaPdf": "models/manga/al-dente-chapter-1.pdf",
       "number": 26,
-      "storyBits": "Detective Shrimp part 1; part 2 is The Cut.",
+      "storyBits": "Detective Shrimp part 1; part 2 is The Cut. Manga chapter 1.",
       "summary": "Detective Shrimp solves crimes by shooting them into spaghetti: a loitering hydrant, Cheeto Clown for saying good evening, a client with other pearls, his own phone, lamp, and fern. Chief Eel concedes their best month ever but tries to take his badge — theft — and is arrested too. Shrimp then shoots his mirror image and the viewer. Needs garlic. (Script: Al Dente.)",
       "threadIds": [
         11
@@ -1313,11 +1927,15 @@
     {
       "characterIds": [
         34,
-        3
+        3,
+        71
       ],
+      "film": "the-cut",
       "id": 28,
+      "mangaChapter": 2,
+      "mangaPdf": "models/manga/the-cut-chapter-2.pdf",
       "number": 28,
-      "storyBits": "Detective Shrimp part 2. Four suits, thirteen to a gang: organized crime.",
+      "storyBits": "Detective Shrimp part 2. Four suits, thirteen to a gang: organized crime. Manga chapter 2.",
       "summary": "In the back of a bar, the Yakuza Frogs cut the deck in half with a sword and take the tourist's wallet; that was the game. Shrimp arrests a loitering stool, falls for the same cut himself, and wins the card-throwing standoff — big frog, small frog, dealer's tongue, boss's sword, and finally the boss, who counted six shots. Miscounting is a crime. The tourist's thanks is bribery; Shrimp's recovered wallet is full of spaghetti. Counterfeit. (Script: The Cut.)",
       "threadIds": [
         11
@@ -1346,6 +1964,7 @@
         29,
         36
       ],
+      "film": "duty-free",
       "id": 30,
       "number": 30,
       "storyBits": "The card scam runs in the background of every checkpoint. The gnome is a garden gnome, not one of the Gnomes.",
@@ -1387,6 +2006,7 @@
         23,
         22
       ],
+      "film": "nobody-in-my-house",
       "id": 33,
       "number": 33,
       "storyBits": "The lamp theft continues into On My Break, where it is Nana's lamp crossing her carpet at 4 a.m.",
@@ -1403,6 +2023,7 @@
         29,
         40
       ],
+      "film": "on-my-break",
       "id": 34,
       "number": 34,
       "storyBits": "Cut original ending, labelled as cut: the victims compare notes, the Snail is caught with nothing on his back and claims to be a snail — nobody believes it — and is put on a plinth; by morning there is a SMOKE BREAK, BACK IN 10 card and he has the vase again.",
@@ -1489,6 +2110,7 @@
         41,
         29
       ],
+      "film": "short-stack",
       "id": 39,
       "number": 39,
       "storyBits": "Cut final shot, labelled as cut: he swallows his own face, only the legs remain, and a diner judges it needed syrup. An earlier replaced version had four talking pancakes and a raisin defence.",
@@ -1519,6 +2141,7 @@
         11,
         3
       ],
+      "film": "business-is-good",
       "id": 42,
       "number": 41,
       "storyBits": "Introduces Gold Suit Man. The published captions consist almost entirely of the phrase 'Business is good,' which matches the script.",
@@ -1533,6 +2156,7 @@
         7,
         12
       ],
+      "film": "well-well-well",
       "id": 40,
       "number": 42,
       "storyBits": "Published captions match the script: nine days no water, the pipe, the pink round thing with a tail and four shoes, and the mother reveal.",
@@ -1550,6 +2174,7 @@
         29,
         38
       ],
+      "film": "job-security",
       "id": 41,
       "number": 43,
       "storyBits": "YouTube title appears truncated as 'Job secur'; script title is Job Security. Published captions match the script, including Kevin and the Chief calmly on fire at the end. Explains the Fire Department's record in The Form - Part 1.",
@@ -1561,12 +2186,17 @@
     },
     {
       "characterIds": [
-        54
+        54,
+        63,
+        64,
+        65,
+        42
       ],
+      "film": "nugget",
       "id": 44,
       "number": 44,
-      "storyBits": "Introduces the escaped nugget. Nuggets are sentient, can be adopted in theory, and are roughly 40% chicken. Summary from captions; no script on file.",
-      "summary": "Order 47, a six-piece nugget, learns the truth: nobody adopts a six-piece, they dip you — in honey mustard. One nugget escapes the box, flees the restaurant unpaid-for, and tastes freedom, which smells like parking. A bird claims him as cousin; he is about 40% chicken, which is good enough.",
+      "storyBits": "Introduces Nug and the restaurant crew. The restaurant manager Brenda shares a voice with the fire crew's Brenda.",
+      "summary": "Order forty-seven, a six-piece nugget, thinks the box is being adopted. Fry, who has seen it every day, explains: nobody adopts a six-piece, they dip you, in honey mustard. One nugget is chosen, dipped head first, and eaten. Nug vaults out, rings the bell, and runs: the food is leaving, and it is on the receipt, so catch it. He gets past Dylan's giant shoes and Brenda's dive and reaches the parking lot. Freedom smells like parking. A seagull calls him cousin; he is about forty percent chicken, good enough, and the gull, a little rounder now, is roomier than the box. (Script: The Nugget Who Knew Too Much.)",
       "threadIds": [],
       "title": "The nugget who knew too much",
       "url": "https://www.youtube.com/watch?v=kNTX0l8IxQ4&list=PLNmQumVO6xuE",
@@ -1578,6 +2208,7 @@
         11,
         13
       ],
+      "film": "rug-pull-3",
       "id": 45,
       "number": 45,
       "storyBits": "Script: Rug Pull 3: The Omega Thread — captions match the script. Culmination of the Rug Saga: the clown finally pulls the one thread all rugs hang from. Cheetos make the clown smarter; not smart enough, until too late.",
@@ -1591,12 +2222,15 @@
     },
     {
       "characterIds": [
-        55
+        55,
+        43,
+        66
       ],
+      "film": "business-meh",
       "id": 46,
       "number": 46,
-      "storyBits": "Introduces the cat businessman (name not given in captions; thumbnail shows a pink cat head, striped suit, red tie). Business in Cranberry Hills is mostly distance-based. Summary from captions and thumbnail; no script on file.",
-      "summary": "A cat-headed businessman in a diner conducts business at maximum indifference: a tuna fish one foot away might as well be in another zip code, and he has arms but does not want to. The fish ends up in his coffee, then his mouth; he surrenders his wallet, which is called negotiating. Profits are up, so they got a ham.",
+      "storyBits": "Moray Eel turns up as a board member, back from the burger bank.",
+      "summary": "Business Meh, a giant hairless cat in a pinstripe suit, sees a tuna sandwich one foot away. It is so far. He sobs until a booger bubble bursts and the slime slides the sandwich into his mouth. Business. At the diner, a man's fish is two feet away; a crust falls into the man's coffee and the whole diner gives up its food and its wallets. That is called negotiating. In the boardroom, Moray Eel reports that profits are up, so they got a ham; it is three feet away, in another zip code, and the slime takes the room, the board, the eel and the ham. Meh. (Script: Business Meh.)",
       "threadIds": [],
       "title": "Business Meh",
       "url": "https://www.youtube.com/watch?v=KlerCXbONYA&list=PLNmQumVO6xuE",
@@ -1607,10 +2241,13 @@
         3,
         18
       ],
+      "film": "finger-food",
       "id": 47,
+      "mangaChapter": 3,
+      "mangaPdf": "models/manga/finger-food-chapter-3.pdf",
       "number": 47,
-      "storyBits": "Origin of the Spaghetti-Hands Man (ep. 7): Shrimp made those hands. Opens a four-episode Shrimp arc (47–50). Summary from captions; no script on file.",
-      "summary": "Somebody is robbing the city and leaving it damp: a boneless handprint, marinara — blood for pasta. The culprit is the Spaghetti-Hands Man, a former concert pianist whose hands Shrimp shot into spaghetti ten years ago; the charge was waving. It was a big wave. He takes his revenge by feeding Shrimp, and Shrimp ends the episode with hands again, waving hello.",
+      "storyBits": "Origin of Spaghetti Hands (ep. 7): Shrimp made those hands. Opens the four-episode Shrimp arc (47 to 50). Manga chapter 3.",
+      "summary": "Somebody is robbing the city and leaving it damp: a boneless sauce handprint, marinara, blood for pasta. Under a street lamp waits Spaghetti Hands, a concert pianist whose hands Shrimp shot ten years ago. Every bullet Shrimp fires goes through the noodles and turns what is behind into more spaghetti (a hydrant, a trash can, a whole car), which slides up his sleeves until his hands are the size of trucks: in hindsight, Shrimp was feeding him. The charge ten years ago was waving. It was a big wave. Spaghetti Hands cannot work the trigger, so Shrimp shows him how; turned all the way to spaghetti, he climbs out with two real hands and waves hello. Waving. Bang. (Script: Finger Food.)",
       "threadIds": [
         11
       ],
@@ -1622,12 +2259,20 @@
       "characterIds": [
         3,
         44,
-        56
+        56,
+        12,
+        21,
+        58,
+        59,
+        60
       ],
+      "film": "angel-hair",
       "id": 48,
+      "mangaChapter": 4,
+      "mangaPdf": "models/manga/angel-hair-chapter-4.pdf",
       "number": 48,
-      "storyBits": "Introduces Shrimp's wife (named in ep. 50; caption spelling uncertain). Someone else can turn people into spaghetti, with burns instead of bullets. Summary from captions; no script on file.",
-      "summary": "Shrimp comes home to find his wife has been turned into spaghetti — no bullet, no powder, just two burns in the wall. He accuses Chief Eel, whom he once turned into spaghetti and who was found on top of his wife; the Chief says this isn't about him. Three witnesses try to name the culprit and are silenced into three piles of spaghetti before a fourth finally gets it out: it was a shrimp in a trench coat. That could be anybody.",
+      "storyBits": "Introduces Salandra. The two burns in the wall come from eye beams, as Served Cold shows. Someone in a hat and trench coat is already standing behind the lit window. Manga chapter 4.",
+      "summary": "Shrimp comes home after eleven days to find dinner on the table and his wife Salandra turned into spaghetti, with two round burns still smoking in the wall behind her chair; no bullet, no powder, and he never thinks about them again. Chief Eel asks who they know that turns people into spaghetti (Shrimp turned him into spaghetti in Al Dente). Shrimp's one suspect is a meatball found on top of his wife; it sweats sauce and is told not to leave town. Three witnesses (the Cheeto Clown, the client with the pearls, and Dennis the moth) are shot for shouting, whispering, and being too normal. Out of bullets, he lets the Eye Witness finish: it was a shrimp in a trench coat. That could be anybody. (Script: Angel Hair.)",
       "threadIds": [
         11
       ],
@@ -1640,10 +2285,13 @@
         3,
         57
       ],
+      "film": "served-cold",
       "id": 49,
+      "mangaChapter": 5,
+      "mangaPdf": "models/manga/served-cold-chapter-5.pdf",
       "number": 49,
-      "storyBits": "The copycat shrimp's name is garbled in captions, so he is registered by description. He can hear Shrimp's narration, which nobody is supposed to hear. Summary from captions; no script on file.",
-      "summary": "Nineteen days hunting the shrimp in the trench coat, and the culprit finally confesses, gives his address, and invites Shrimp to come hunt him. He is a copycat: he turned Shrimp's wife into spaghetti because Shrimp is so damn cool — the hat, the coat, the voice — and being that cool should be a crime. That's Shrimp's line. The copycat bought the same hat; the tag is still on. He ends the episode in sunglasses at night, which is also so damn cool.",
+      "storyBits": "Melikoi's eye beams use the same recipe as Salandra's spaghetti, which explains the two burns in Angel Hair. Manga chapter 5, which adds blue for Melikoi only.",
+      "summary": "Nineteen days hunting a shrimp in a trench coat, who walks right behind Shrimp the whole time. Melikoi, a raw blue shrimp in the same hat and coat, confesses (he turned her into spaghetti with his eyes) and, ignored, hands over a card: MELIKOI. I DID IT. 14 Brine Street. His office is a shrine to Shrimp. He did it because Shrimp is so damn cool (the hat, the coat, the voice) and being that cool should be a crime; he bought the same hat, tag still on, and he can hear Shrimp's narration. That's my line. Bullet meets eye beam until the ball of spaghetti is bigger than the desk. Shrimp puts on sunglasses (at night), the beams bounce back, and Melikoi is spaghetti. Served. (Script: Served Cold.)",
       "threadIds": [
         11
       ],
@@ -1654,12 +2302,18 @@
     {
       "characterIds": [
         3,
-        56
+        56,
+        60,
+        61,
+        62
       ],
+      "film": "second-opinion",
       "id": 50,
+      "mangaChapter": 6,
+      "mangaPdf": "models/manga/second-opinion-chapter-6.pdf",
       "number": 50,
-      "storyBits": "Shrimp's wife returns; captions name her Celandra (spelling unconfirmed — also heard as Candra). Closes the 47–50 Shrimp arc. Summary from captions; no script on file.",
-      "summary": "The copycat is caught but Shrimp's wife is still spaghetti, so he takes her to the best doctor in the city (3 to 4 days, in the fridge), the best surgeons in the country (the meatball will make it), the best psychiatrist in the world (she says he never listens), and the smartest person on Earth, who puts her in space. She comes back al dente. Forty experts, forty diplomas, one hot dog — and then she is simply back, because it is not rocket science. It is just spaghetti.",
+      "storyBits": "Salandra returns, fixed by the hot dog vendor. She calls him \"Shrimp Detective\". Closes the 47 to 50 arc. Manga chapter 6.",
+      "summary": "The culprit is caught but Salandra is still spaghetti, carried in a mixing bowl with her red hat and pearls. The best doctor in the city gives her three to four days, in the fridge; the best surgeons in the country save the meatball; the best psychiatrist in the world says she says Shrimp never listens; the smartest person on Earth puts her in space, and she comes back al dente. Forty experts, forty diplomas: Shrimp gets a hot dog. While he complains, the hot dog vendor picks up his tongs, adds mustard, and gives one twist. Salandra is back. It's not rocket science. It's just spaghetti. (Script: Second Opinion.)",
       "threadIds": [
         11
       ],
@@ -1699,7 +2353,7 @@
       "title": "Haunted Appliances"
     },
     {
-      "description": "Shrimp solves crimes by shooting them into spaghetti and meatballs — hydrants, clowns, clients, his own Chief. Ten years ago he shot a concert pianist's hands for waving, making the Spaghetti-Hands Man. Then someone turned Shrimp's wife Celandra into spaghetti: a copycat shrimp who found him so damn cool it should be a crime. Forty experts could not turn her back; she returned anyway, because it is just spaghetti. (Script: Al Dente; eps. 47–50 from captions.)",
+      "description": "Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The six films are the six manga chapters. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.)",
       "episodeIds": [
         26,
         28,
@@ -1790,6 +2444,18 @@
       "id": 2,
       "status": "confirmed",
       "title": "The Rug Saga"
+    }
+  ],
+  "unpublishedFilms": [
+    {
+      "film": "last-light",
+      "note": "The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel).",
+      "title": "Last Light"
+    },
+    {
+      "film": "rug-pull-2",
+      "note": "The clown and Manhole Man meet Sushi Man, whose mat nobody can pull. Made and scripted, not on the playlist.",
+      "title": "Rug Pull 2: The Dip"
     }
   ]
 }
