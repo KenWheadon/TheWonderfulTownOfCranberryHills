@@ -248,3 +248,226 @@ Ah,
 >> Then we're out of a job.
 Chief, you're on fire.
 >> Thank you, Kevin. So are you.
+
+## 51. Noise Complaint (ZhttG-Keq38)
+This city never sleeps.
+I found out why.
+400 noise complaints. Nobody was doing
+anything about it.
+So, I did.
+There's been a noise complaint.
+>> Oh, sorry, man. Is it the bongos?
+>> It was the bongos.
+Noise complaint.
+>> What noise?
+>> I'm here about a noise complaint.
+Loudest shush I ever heard.
+I've had 11 complaints about you.
+Don't you raise your voice at me.
+Six shots, then I reload. There's always
+more in the pocket. By midnight, I was
+out of complaints.
+So, [music] I went by looks. You look
+loud.
+>> I [clears throat] I haven't said
+anything.
+>> Loud shirt.
+>> It's It's just bread.
+>> Sounds crusty.
+He had the elbows of a drummer.
+Did they do it? They looked like they
+could. That's enough in my book.
+[cough]
+[sighs]
+Finally. Quiet.
+WOO! YEAH. LOUDER.
+>> OH MY GOD. THIS GUY NEEDS to be stopped.
+>> What? He's way too noisy.
+>> What?
+>> Detective Shrimp. Thank God.
+>> Sir, there's been a noise complaint
+>> from who?
+EVERYONE.
+[screaming]
+[music]
+>> That's okay. I'll reload like I always
+do.
+>> [music]
+>> No more bullets.
+>> He's out of bullets.
+>> What now?
+[music]
+>> [music]
+
+## 52. Wanted (OH3zopq9CrE)
+there. [music] Now he'll know he's
+wanted.
+>> What about the small print?
+>> Everybody reads the small print. [music]
+>> Somebody burnt dad.
+>> Put up another one.
+>> [music]
+[music]
+>> Who would do this?
+A monster [music]
+[music]
+>> wanted
+by the law.
+This is about the go-kart. [music]
+Never happened.
+Dinner is at 6.
+That's when they raid the house.
+Their [music]
+sketch artist is terrible.
+>> Excuse me, sir. Have you seen this man?
+[music]
+>> Oh,
+[music]
+never seen him in my life.
+>> He looked like dad.
+>> Your father isn't on fire.
+>> They want milk. [music]
+So the law can be bought.
+
+## 53. Mood lighting (ux4LUshUWYQ)
+Tonight [music] I read a lovely book
+>> by candle light.
+>> We are out of matchbooks
+>> and it's so dark in here.
+[music]
+>> Excuse me. Do you have a matchbook?
+>> I have a lighter.
+>> No ambience.
+>> Is that a matchbook? It's a blowtorrch,
+dear.
+So close.
+>> You want something lit? We'll light
+anything on fire.
+[music]
+Kevin,
+thanks, Chief.
+>> We need a match book for the ambiencece.
+>> Matches, sir. Those are dangerous.
+>> Hotel. [bell]
+>> [music]
+>> Matchbooks.
+>> Matchbooks are for guests. Then we are
+guests. Wonderful. That's $400.
+Hello, police. They took the ambience.
+[music]
+I am beings.
+Chapter one. Nobody paid for the hotel.
+[music]
+
+## 54. Lunch ends at two (piS2k70kKn4)
+[music]
+Soup, please.
+>> Lunch ends at 2.
+>> I'm never late.
+It's 1:59.
+[music]
+>> So, it is.
+>> Then I'll have the soup.
+>> Soup's ready at 2.
+[music]
+Lunch ends at 2:00. [music]
+>> [music]
+[music]
+>> I have eaten this pie four times.
+>> That's four pies.
+>> Nobody move.
+>> [music]
+>> I said nobody move.
+>> I'm on till 6.
+[music]
+Careful, it's hot.
+Give it a minute.
+>> [music]
+
+## 55. Root cause (LQr4No15u6Y)
+Willow, louder.
+>> He's out of bullets. What do we do?
+>> What?
+>> There's only one place to get more.
+>> The bullet tree.
+>> The bullet tree. That's a fairy tale.
+>> Who's got a hairy tail? [music]
+>> It's not Harry. Hold him off till I'm
+back. [music]
+>> With what? Freeze.
+>> I'd never walk this street without
+shooting somebody.
+Freeze.
+Bang.
+>> Did you just say bang?
+>> Give it a minute.
+>> I'm going to go.
+Hey fellas, he's out.
+>> The city could live without me for one
+night.
+Nobody finds the bullet tree. You find
+trees and you ask questions. You a
+bullet tree.
+How about you
+and you kid?
+400 [music] trees. Nobody talked over
+here. You idiot.
+>> One of them cracked.
+>> Wells. Wells. Look who needs something.
+10 years. Not one letter.
+>> I'm not a letter guy.
+>> I used to be dripping with ammunition.
+Now [music] look at me.
+Who did this to you?
+>> How should I know? It's in my roots. I
+can't bend down.
+>> I'll get to the bottom of this.
+>> Wipe your feet.
+>> I dug past the dirt, past the rocks,
+past lunch.
+You hear that?
+>> I've heard nothing else all night.
+>> You're a potted plant. We don't talk
+about it.
+It was full of water. Then the noise
+started.
+[music]
+The noise shakes the pot. The pot goes
+dry. The tree goes dry. It was a noise
+complaint the whole time. I can't stop
+him without bullets.
+>> I can't grow bullets without water. One
+drop would do. Have you tried crying?
+I'm a detective.
+>> Think of something sad.
+>> That mime,
+[music]
+he never said goodbye.
+[music]
+[bell]
+>> One. That's all I've got, so make it
+count.
+>> One.
+Close enough.
+>> Where are you going?
+>> There's been a noise complaint.
+I was gone one night.
+
+## 56. Fresh pasta (VaqFVTlJmAk)
+When I was seven, I had one rule.
+>> Picture day. Don't stare at anything.
+I'm not staring. I'm looking.
+>> That's lunch. Then [music]
+next.
+Look at the camera
+up here, buddy. At the camera.
+Look at the birdie.
+Look at it. Look at it. Look at it.
+That was a rental.
+Okay, maybe just close your eyes.
+Perfect. Hold it.
+Mm. Oh, that's good. Tastes like fuccini
+on rice.
+>> Oh, it's lovely.
+I was just looking.
+>> [music]
