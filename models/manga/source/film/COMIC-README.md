@@ -11,7 +11,7 @@ Chapter 3 (Finger Food) is film3/: scenes from finger-food/source/film-code.tar,
 
 Chapter 4 (Angel Hair) is film4/: scenes from angel-hair/source/film-code.tar, its voices in c4/vo/, extra assets fetched with film4/getph.py (picture frames, painted_wooden_cabinet, dining_chair_02, ceramic_vase_01, brass_candleholders). Its ink rules are the BOOK=='4' lines in film/ink.py. A panel can hide objects with P[id]['hide'], for example Shrimp's tail.
 
-Chapter 5 (Served Cold, draft 2) is film5/: scenes from served-cold/source/film-code.tar, its voices in c5/vo/. It has a second spot colour, blue (24,98,222), only for Melikoi, his name on the card and his eye beams (the BOOK=='5' lines in film/ink.py). `pl` on a panel raises the threshold for noodle lines, for dense far-off noodles.
+Chapter 5 (Served Cold, draft 3, see its own section below) is film5/: scenes from served-cold/source/film-code.tar, its voices in c5/vo/. It has a second spot colour, blue (24,98,222), only for Melikoi, his name on the card and his eye beams (the BOOK=='5' lines in film/ink.py). `pl` on a panel raises the threshold for noodle lines, for dense far-off noodles.
 
 ## Chapter 6, Second Opinion
 Scenes come from `second-opinion/source/film-code.tar`; copy its `film/` to `film6/`, link the shared scripts, and add `R.A=A; R.T=T; R.hits=[]` before `R.go=tick` in `film6/film.py`. 33 pages, 74 panels. The ink rules are under `BOOK=='6'` in `ink.py`: blackboard white on black, pale metal tools on page 9, Salandra's dress, the cart, rocket fins, parachute and umbrella in red. Blue stays reserved for Melikoi (chapter 5).
@@ -36,3 +36,11 @@ New dialogue only needs `letters.py` changed and the last three steps from `page
 - `page(...)` takes slanted gutters: the height of each row's lower edge at the left and at the right, and the top and bottom of every upright gutter.
 
 `python film/screenbook.py OUT.pdf TITLE ~/w/pages` binds the pages at their trimmed size for reading on a screen.
+
+## Chapter 5, draft 3
+38 pages and 96 panels, in chapter 1's draft 2 style (`PRINT=DRAFT2=True`). Set up `served-cold` with `setup_film.py`, rename its `film/` to `film5/`, lay `source/film5/` over it, and link the shared scripts from `source/film/` into it, `trim.py`, `melt.py` and `spag.py` too. The voices go in `c5/vo/`.
+
+- Three things turn into spaghetti, each in beats: the hydrant (pages 4 and 5), the trash can (11 and 12) and Melikoi (34 and 35). `hang` and `fall` in `film5/panels.py` also move the hat.
+- `inkable()` in `film5/film.py` thickens the eye beams and the noodle ball.
+- `ink.py` puts a white edge round the sunglasses, or they vanish under the black hat brim.
+- `screenbook.py OUT.pdf TITLE ~/w/pages5 5` keeps Melikoi's blue in the PDF.
