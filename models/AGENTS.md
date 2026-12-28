@@ -17,7 +17,7 @@ Tone rules from the creator:
 
 ## How a film is made
 
-1. **Script and shot list.** Per shot: number, name, seconds, framing, action, lines.
+1. **Cast check, script and shot list.** First [look for everybody in the idea](../AGENTS.md), families too, and reuse them. Then per shot: number, name, seconds, framing, action, lines.
 2. **Storyboard.** One rendered still per shot. Show it to the person you work for before the long render.
 3. **Voices.** Record background, minor and new characters with Kokoro, which is free and runs on your own computer: `python models/tools/record_line.py`, see [VOICES.md](VOICES.md#record-a-new-line). Characters who already have an ElevenLabs voice use it when `record_line.py --elevenlabs-check` says ElevenLabs is connected with credits left, and Kokoro otherwise. Both write the word timings to `words.json`.
 4. **Draft.** 768x432, 24 pictures a second.
@@ -72,6 +72,12 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - Motion capture turns after a few seconds. Check with `sticks.py` which part of a clip walks straight.
 - Fast small objects smear. Set a short shutter on that shot, for example `shutter=.12`.
 - One moment on one person is one shot. Two shots in a row with the same framing show small jumps at the cut, because sways, glances and faces start again at each shot's 0. Join them into one shot, or change the framing plainly. In Fresh Pasta, eyes shut, "Hold it" and the flash became one 5.2-second shot.
+- Mouths must move with the voice. For each speaker, render the middle of a line and a pause: open in one, shut in the other. In the first Wanted the children's mouths ran a second or two beside their voices. Small faces need wider mouth shapes and a closer shot when they talk.
+- Text that matters gets a close shot, held long enough to read it aloud once. After that, show the same prop wide and short.
+
+**Pace**
+- Mood Lighting was cut three times. Shots of 4.3 seconds on average did not hit, 2.5 was too tight, and about 3 was right. Cut the talk around a gag, and leave a second after it.
+- When you are told to study another film, take its structure, not its surface. Noise Complaint has sudden loud jumps because it is about noise. Copied into Mood Lighting with added explosion sounds, they had to come out again.
 
 **Getting notes back**
 - Listen to every line on its own before the render. A high-pitched child's voice and a short grunt ("Hm") were the two lines the creator could not make out in Fresh Pasta. Give every moment a real line, and keep a child's voice slow, at most +2.5 semitones.
@@ -88,7 +94,8 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - With a graphics card, set `scene.cycles.device='GPU'` in the renderer and everything changes for the better. This is untested here.
 
 **Sound**
-- Most people listen on a phone. [AVATAR-FILMS.md](AVATAR-FILMS.md#sound-that-works-on-a-phone) has a mixing recipe that keeps voices clear and the film loud.
+- Master every render for a phone, recuts and single fixed shots too: voices clear above music and effects, the whole film even and loud, about -14 LUFS. [AVATAR-FILMS.md](AVATAR-FILMS.md#sound-that-works-on-a-phone) has the recipe. Older `mix.py` files aim for -15 and do not check each line, so do not copy their last step.
+- Very short lines get lost. "That's when they raid." could not be understood; "That's when, they raid the house.", slower, could. If you cannot listen, transcribe each finished line with a speech recognizer if you have one, and say in your report that nobody has heard it.
 - Shot start times must add up rounded picture counts, or the sound drifts.
 - Cut long voice recordings by loudness, not by transcript times. See [VOICES.md](VOICES.md).
 - In a two-pass ffmpeg encode, give both passes the same number of frames, and feed a numbered image sequence. A list file lost the last frames.
@@ -96,4 +103,6 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 ## Before you publish
 
 - Put the credits the film needs on the end card. [CREDITS.md](CREDITS.md) has the wording.
+- End on the same kind of end card as the other films: the title large, "starring ..." under it, on a dark ground for the avatar films (`edit.sh` in [in-my-way](films/in-my-way/film/edit.sh)), or the title worked into the film's own world as in `card()` of the others.
+- Deliver two files: the full-quality film and a phone copy of about 15 MB at 720p with the same sound. A 57 MB file would not open on the creator's phone.
 - Use made-up brands for anything new.

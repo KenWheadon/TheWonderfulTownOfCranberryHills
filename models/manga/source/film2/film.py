@@ -67,7 +67,7 @@ def build(shot,mode,frames):
         if 'fan' in d or 'throw' in d:
             t0=d.get('fan',-9); tt=d.get('throw'); base_=d['hands']; up=SH.hands(R=SH.H([.13,.40,-.02],(-.15,.45,.9),(-.55,.8,-.1),42),L=SH.H([.15,.36,-.12],(-.5,.7,.5),(-.3,.8,.3),30)); kw['hands']=blend(base_,up,lambda t,t0=t0:S_((t-t0+.18)/.2))
             if tt is not None: out=SH.hands(R=SH.H([.02,.58,.10],(-.1,1,.1),(0,-.1,-1),2),L=SH.H([.08,.52,.04],(-.1,1,.1),(0,-.1,-1),2)); kw['hands']=blend(kw['hands'],out,lambda t,tt=tt:S_((t-tt+.12)/.16))
-        if 'sword' in d:
+        if d.get('sword'):
             def sh(t,a,d=d,X=X): o,b,e=sword_at(d['sword'],d['at'],t); r=X.blade_hand(o,b,e); r['pole']=V((.7,-.5,-.5)); r['w']=1; two=t>-1 and SW and any(k[1] in('high','guard','low') and k[0]-.3<=t for k in d['sword']); l=d['base'](t,a).get('Left'); return {'Right':r,**({'Left':l} if l else {})}
             d['base']=d['hands']; kw['hands']=sh
         if w=='h': kw=SP.arms(shot,d,kw,X)
@@ -78,7 +78,7 @@ def build(shot,mode,frames):
     # ---- the boss's sword
     b=A.get('b')
     if b:
-        if 'sword' in b.d:
+        if b.d.get('sword'):
             ka=D.katana(); ss=b.d.get('swordspag')
             if ss is not None: hl=ka; bl=None
             for f in fr:
@@ -221,7 +221,7 @@ def region(R,res,margin=22):
     return None if (x1-x0)*(y1-y0)>.9*W*H else (x0,y0,x1,y1)
 def main():
     from PIL import Image
-    p=argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--region',action='store_true'); p.add_argument('--shot'); p.add_argument('--at'); p.add_argument('--out',default=os.path.expanduser('~/w/out')); p.add_argument('--res'); p.add_argument('--spp',type=int); p.add_argument('--threads',type=int,default=0); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--region',action='store_true'); p.add_argument('--shot'); p.add_argument('--at'); p.add_argument('--out',default=os.path.expanduser('/root/c2/out')); p.add_argument('--res'); p.add_argument('--spp',type=int); p.add_argument('--threads',type=int,default=0); a=p.parse_args()
     if a.res: QUALITY[a.mode]['res']=tuple(map(int,a.res.split('x')))
     if a.spp: QUALITY[a.mode]['spp']=a.spp
     for shot in SHOTS:
