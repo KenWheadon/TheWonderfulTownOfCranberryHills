@@ -157,6 +157,64 @@ dialog::backdrop{background:rgba(40,4,14,.7)}
 .db>p:first-child{margin-top:0}
 @media(max-width:640px){.dg{grid-template-columns:1fr}.dpic{min-height:0;max-width:240px}.dpic img{max-height:220px}}
 /* the weird stuff */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* postcards */
+.townband{background:linear-gradient(var(--bg),var(--bg)) padding-box}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px 18px}
+.pc{position:relative;display:block;text-decoration:none;color:#22060f;background:#fffdf3;border-radius:4px;padding:10px 10px 14px;box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 1px #e8dcc0;transform:rotate(var(--r,0deg))}
+.pc img{border-radius:2px;aspect-ratio:16/9;object-fit:cover;width:100%;filter:saturate(1.25) contrast(1.05)}
+.pc .greet{position:absolute;left:16px;top:14px;font:28px/1 "Gochi Hand",cursive;color:#fff;text-shadow:2px 2px 0 var(--cran),-1px -1px 0 var(--cran);transform:rotate(-6deg)}
+.pc ul{margin:10px 0 0;padding:0 64px 0 0;list-style:none;font-size:15px;line-height:1.35}
+.pc li+li{margin-top:3px}
+.pc .ps{display:block;margin-top:8px;font:17px "Gochi Hand",cursive;color:#7a1b31}
+.pc .stampbox{position:absolute;right:12px;bottom:12px;width:52px;height:60px;background:var(--yolk);border:3px dotted #fffdf3;outline:2px solid var(--yolk);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 11px Rubik,sans-serif;color:var(--deep);text-align:center;line-height:1.1}
+.pc .stampbox b{font:20px Chango,sans-serif}
+.pc .post{position:absolute;right:44px;bottom:44px;width:62px;height:62px;border:2px solid rgba(74,6,23,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 9px Rubik,sans-serif;color:rgba(74,6,23,.55);text-align:center;transform:rotate(-18deg);pointer-events:none}
+/* radio */
+.radioband{background:#2b0710;color:#fff}
+.radioband h2{color:var(--yolk)}.radioband .lede{color:#f6cdd8}
+.radio{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;background:linear-gradient(#a8552a,#7b3418);border-radius:28px;padding:22px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.25),0 14px 0 #150307;max-width:900px}
+.grille{border-radius:18px;background:radial-gradient(circle,#3b1a0d 0 2.5px,transparent 3px) 0 0/12px 12px,#d9b77a;min-height:180px;box-shadow:inset 0 0 0 6px #5b260f}
+.panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lcd{background:#9fd6a0;color:#0f2e12;font:500 16px/1.35 ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 14px;min-height:4.2em;box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+.lcd b{font-weight:700}
+.dial{position:relative;height:54px;background:#f3e2b8;border-radius:10px;overflow:hidden;box-shadow:inset 0 3px 0 rgba(0,0,0,.2)}
+.ticks{position:absolute;inset:0}
+.ticks i{position:absolute;bottom:0;width:2px;height:12px;background:#5b260f;transform:translateX(-1px)}
+.ticks i.st{height:24px;background:var(--cran)}
+.ticks span{position:absolute;top:4px;font:600 11px Rubik,sans-serif;color:#5b260f;transform:translateX(-50%)}
+.needle{position:absolute;top:0;bottom:0;width:4px;background:#e0141e;box-shadow:0 0 8px #ff4a4a;transform:translateX(-2px);left:0}
+.panel input[type=range]{width:100%;accent-color:var(--yolk);min-height:44px}
+.knobs{display:flex;flex-wrap:wrap;gap:10px}
+.knobs button{min-height:44px;border:0;border-radius:99px;padding:8px 16px;background:#f3e2b8;color:#3b1a0d;font-weight:700;cursor:pointer}
+.knobs .power{background:var(--sauce);color:#fff;flex:1}
+.knobs .power[aria-pressed=true]{background:#1f6b45}
+.minifm{position:fixed;left:12px;bottom:12px;z-index:25;background:#2b0710;color:#fff;border:3px solid var(--yolk);border-radius:99px;padding:6px 6px 6px 14px;display:flex;gap:10px;align-items:center;font-size:14px;max-width:calc(100vw - 24px)}
+.minifm[hidden]{display:none}
+.minifm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.minifm button{border:0;border-radius:99px;background:var(--yolk);color:var(--deep);font-weight:700;min-height:36px;padding:4px 12px;cursor:pointer;flex:none}
+@media(max-width:640px){.radio{grid-template-columns:1fr}.grille{min-height:70px}}
+/* quiz */
+.quizband{background:var(--deep);color:#fff}
+.quizband h2{color:var(--yolk)}.quizband .lede{color:#f6cdd8}
+.quiz{background:#1c0309;border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:inset 0 0 0 3px #6b1428}
+.qline{margin:0 0 18px;font:clamp(24px,4vw,40px)/1.2 "Gochi Hand",cursive;color:#fff}
+.qline::before{content:"\201C"}.qline::after{content:"\201D"}
+.suspects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sus{border:0;border-radius:12px;background:#fff1f4 repeating-linear-gradient(to top,rgba(74,6,23,.18) 0 1px,transparent 1px 22px);color:#22060f;cursor:pointer;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px}
+.sus .f{height:clamp(120px,20vw,200px);display:flex;align-items:flex-end;justify-content:center;width:100%;overflow:hidden}
+.sus .f img{max-height:100%;width:auto}
+.sus .f img.still{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.sus b{font-size:16px;line-height:1.2;text-align:center}
+.sus.right{outline:5px solid #3ecf7a}.sus.wrong{opacity:.55}
+.sus:disabled{cursor:default}
+.qfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.qfoot #qmsg{font:22px "Gochi Hand",cursive;color:var(--yolk);flex:1 1 220px}
+.qscore{color:#f6cdd8}
+body.tuned .row img{animation:bop .52s ease-in-out infinite alternate;transform-origin:50% 100%}
+body.tuned .row button:nth-child(odd) img{animation-delay:.26s}
+@keyframes bop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){body.tuned .row img{animation:none}}
 .fx{position:fixed;z-index:30;pointer-events:none;left:0;top:0}
 .fly{width:clamp(170px,26vw,300px)}
 .snail{width:clamp(120px,16vw,190px);pointer-events:auto;cursor:pointer;bottom:0;top:auto}
@@ -194,7 +252,7 @@ dialog::backdrop{background:rgba(40,4,14,.7)}
   </div></div>
 </header>
 <nav aria-label="Sections">
-  <a href="#characters">Citizens</a><a href="#episodes">Episodes</a><a href="#threads">Threads</a><a href="#map">Shrimp's web</a><a href="#shrimp">Shrimp Detective</a><a href="#continuity">Continuity desk</a>
+  <a href="#characters">Citizens</a><a href="#episodes">Episodes</a><a href="#threads">Threads</a><a href="#town">Around town</a><a href="#radio">Radio</a><a href="#map">Shrimp's web</a><a href="#shrimp">Shrimp Detective</a><a href="#quiz">Who said it?</a><a href="#continuity">Continuity desk</a>
   <span class="tally" id="tally" aria-live="polite">Spaghetti incidents: 0</span>
   <button class="call" id="call" type="button">Call the detective</button>
 </nav>
@@ -232,6 +290,32 @@ dialog::backdrop{background:rgba(40,4,14,.7)}
   <div class="threads" id="thr"></div>
 </div></section>
 
+<section class="band townband" id="town"><div class="wrap">
+  <h2>Around town</h2>
+  <p class="lede">Postcards from every place the films have built so far. Tap one to visit its episode.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band radioband" id="radio"><div class="wrap">
+  <h2>WCRN, Cranberry Hills radio</h2>
+  <p class="lede">Every station plays a film's own score, written as code and played from scratch. Turn the dial. Between stations there is only static, and possibly a llama.</p>
+  <div class="radio" id="radiobox">
+    <div class="grille" aria-hidden="true"></div>
+    <div class="panel">
+      <div class="lcd" id="lcd" aria-live="polite">Off. Press the big button.</div>
+      <div class="dial" id="dialface" aria-hidden="true"><div class="ticks" id="ticks"></div><div class="needle" id="needle"></div></div>
+      <label class="vh" for="tune">Tuning dial, megahertz</label>
+      <input type="range" id="tune" min="88" max="108" step="0.1" value="88">
+      <div class="knobs">
+        <button type="button" id="seekb" aria-label="Previous station">&#9664; Seek</button>
+        <button type="button" id="power" class="power" aria-pressed="false">Turn on</button>
+        <button type="button" id="seekf" aria-label="Next station">Seek &#9654;</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+<div class="minifm" id="minifm" hidden><span id="minilbl"></span><button type="button" id="minioff">Turn off</button></div>
+
 <section class="band mapband" id="map-s"><div class="wrap">
   <h2 id="map">Shrimp's web</h2>
   <p class="lede">Who Shrimp has shot, married, been copied by, and been rescued by. The dashed line is a question the sources leave open. Tap a face to open the file.</p>
@@ -241,6 +325,16 @@ dialog::backdrop{background:rgba(40,4,14,.7)}
 <section class="band" id="shrimp"><div class="wrap">
   <div class="shrimphead"><div><h2>Shrimp Detective</h2><p class="lede" id="shrimplede"></p></div><img src="art/cameo/gun.webp" alt="Detective Shrimp aiming his revolver" width="236" height="300"></div>
   <div class="arc" id="arc"></div>
+</div></section>
+
+<section class="band quizband" id="quiz"><div class="wrap">
+  <h2>Interrogation room: who said it?</h2>
+  <p class="lede">One line, three suspects. Pick the citizen who said it. Pick wrong and the detective handles it.</p>
+  <div class="quiz">
+    <blockquote id="qline" class="qline"></blockquote>
+    <div class="suspects" id="suspects"></div>
+    <div class="qfoot"><span id="qmsg" aria-live="polite"></span><span id="qscore" class="qscore"></span><button type="button" id="qnext" class="call">Next suspect</button></div>
+  </div>
 </div></section>
 
 <section class="band deskband" id="continuity"><div class="wrap">
@@ -274,6 +368,7 @@ const thumb=e=>e&&e.thumb?`<img src="${esc(e.thumb)}" alt="" loading="lazy" widt
 const epName=e=>`${e.number}. ${e.title}`;
 const face=c=>c.pic||c.still||'';
 const chip=c=>`<button class="chip${face(c)?'':' noimg'}" data-c="${c.id}">${face(c)?`<img src="${esc(face(c))}" alt="" loading="lazy">`:''}${esc(c.name)}</button>`;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 const tilt=id=>((id*37)%7-3)*.5;
 
 /* hero: title letters, sign, line-up */
@@ -338,6 +433,36 @@ $('fixed').innerHTML=fixed.map(ci).join('');
 $('fixedsum').textContent=`Fixed in this pass (${fixed.length})`;
 if(D.unpublishedFilms?.length)$('unpub').innerHTML=`<h3>Made but not on the playlist</h3><ul>${D.unpublishedFilms.map(f=>`<li><a href="${REPO}tree/main/models/films/${esc(f.film)}">${esc(f.title)}</a>: ${esc(f.note)}</li>`).join('')}</ul>`;
 
+
+/* around town: one postcard per episode, listing the places built for it */
+const PS=['Wish you were here. Or anywhere.','Weather fine. Rugs down forty percent.','Do not drink the well water.','Sushi Man says hi. Then something happened.','Nobody here did it. Probably.','Bring a pen. Bring two.','The spaghetti is not counted.'];
+const byEp=new Map();(D.places||[]).forEach(p=>{if(!byEp.has(p.ep))byEp.set(p.ep,[]);byEp.get(p.ep).push(p.place)});
+$('cards').innerHTML=[...byEp].map(([id,pl])=>E.get(id)?[E.get(id),pl]:null).filter(Boolean).sort((a,b)=>a[0].number-b[0].number).map(([e,pl],i)=>`<a class="pc" href="#e${e.id}" data-e="${e.id}" style="--r:${tilt(e.id+3)}deg">${thumb(e)}<span class="greet" aria-hidden="true">Greetings from</span><ul>${pl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="ps">${esc(PS[(e.number*5)%PS.length])}</span><span class="stampbox"><span>EP</span><b>${e.number}</b></span><span class="post" aria-hidden="true">CRANBERRY HILLS</span><span class="vh">Episode ${e.number}, ${esc(e.title)}</span></a>`).join('');
+
+/* who said it? */
+const QS=D.characters.filter(c=>c.catchphrase&&face(c)&&!c.catchphrase.toLowerCase().includes(c.name.toLowerCase().split(' ').pop()));
+let qScore=0,qTried=0,qLast=0;
+function quiz(){
+  let who;do{who=pick(QS)}while(QS.length>1&&who.id===qLast);qLast=who.id;
+  const others=D.characters.filter(c=>c.id!==who.id&&face(c));const set=[who];
+  while(set.length<3){const o=pick(others);if(!set.includes(o))set.push(o)}
+  set.sort(()=>Math.random()-.5);
+  $('qline').textContent=who.catchphrase;
+  $('suspects').innerHTML=set.map(c=>`<button type="button" class="sus" data-s="${c.id}"><span class="f">${c.pic?`<img src="${esc(c.pic)}" alt="">`:`<img class="still" src="${esc(c.still)}" alt="">`}</span><b>${esc(c.name)}</b></button>`).join('');
+  $('suspects').dataset.who=who.id;$('qmsg').textContent='';
+}
+$('suspects').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-s]');if(!b||b.disabled)return;
+  const who=+$('suspects').dataset.who,ok=+b.dataset.s===who;qTried++;if(ok)qScore++;
+  $('suspects').querySelectorAll('.sus').forEach(x=>{x.disabled=true;x.classList.add(+x.dataset.s===who?'right':'wrong')});
+  const c=C.get(who);
+  $('qmsg').textContent=ok?pick(['Correct. Case closed.','Confession obtained.','You have a gift. Possibly a curse.','The Eye Witness agrees.']):`Wrong. It was ${c.name}.`;
+  $('qscore').textContent=`${qScore} of ${qTried} solved`;
+  if(!ok)setTimeout(()=>shoot(b.querySelector('.f'),pick(['Wrong suspect. Still dinner.','Mistakes were made. Delicious ones.','Case reopened. Suspect closed.'])),250);
+});
+$('qnext').addEventListener('click',quiz);
+quiz();
+
 /* character file */
 const dlg=$('dlg');
 function showC(id){
@@ -371,7 +496,6 @@ addEventListener('hashchange',route);
 /* ---------- the weird stuff ---------- */
 const sprite=(cls,html)=>{const d=document.createElement('div');d.className='fx '+cls;d.setAttribute('aria-hidden','true');d.innerHTML=html;document.body.append(d);return d};
 const say=(txt,x,y,ms=2600)=>{const b=document.createElement('div');b.className='say';b.textContent=txt;document.body.append(b);const w=b.offsetWidth;b.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';b.style.top=Math.max(64,y)+'px';setTimeout(()=>b.remove(),ms)};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* 1. Sushi Man flies past now and then as you scroll */
 const FLY=[1,2,3,4].map(i=>`art/cameo/fly${i}.webp`);FLY.forEach(s=>{new Image().src=s});
@@ -413,6 +537,53 @@ function shoot(el,line){
 }
 const targets=()=>[...document.querySelectorAll('main h2,.cc,.ep img,.step,.th h3,.stats a,.lede')].filter(el=>{const r=el.getBoundingClientRect();return r.top>70&&r.bottom<innerHeight&&r.left>140&&!el.classList.contains('gone')});
 $('call').addEventListener('click',()=>{const t=targets();if(t.length)shoot(pick(t));else say('Nothing suspicious on screen. For now.',innerWidth/2-120,90)});
+
+
+/* 4. WCRN: the films' own scores on a dial, with static in between */
+const ST=(D.radio||[]).map((r,i,a)=>({...r,f:Math.round((88.3+i*(19.4/Math.max(1,a.length-1)))*10)/10,e:E.get(r.ep)}));
+const tune=$('tune'),lcd=$('lcd');
+const pct=f=>(f-88)/20*100;
+$('ticks').innerHTML=Array.from({length:21},(_,i)=>`<i style="left:${pct(88+i)}%"></i>${i%4===0?`<span style="left:${pct(88+i)}%">${88+i}</span>`:''}`).join('')+ST.map(s=>`<i class="st" style="left:${pct(s.f)}%"></i>`).join('');
+let ac=null,noise=null,nGain=null,on=false,cur=null;const players=new Map();
+function audio(){
+  if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+  const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);let l=0;
+  for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.6*w)/1.6;d[i]=l*(Math.random()<.002?3:1)}
+  noise=ac.createBufferSource();noise.buffer=b;noise.loop=true;nGain=ac.createGain();nGain.gain.value=0;noise.connect(nGain).connect(ac.destination);noise.start();
+}
+function player(s){
+  if(players.has(s.src))return players.get(s.src);
+  const el=new Audio(s.src);el.loop=true;el.preload='auto';const g=ac.createGain();g.gain.value=0;ac.createMediaElementSource(el).connect(g).connect(ac.destination);
+  const p={el,g};players.set(s.src,p);return p;
+}
+function nearest(f){let b=null,d=99;for(const s of ST){const x=Math.abs(s.f-f);if(x<d){d=x;b=s}}return [b,d]}
+function update(){
+  const f=+tune.value;$('needle').style.left=pct(f)+'%';
+  const [s,d]=nearest(f),clear=Math.max(0,Math.min(1,(.45-d)/.3));
+  if(!on){lcd.innerHTML='Off. Press the big button.';document.body.classList.remove('tuned');$('minifm').hidden=true;return}
+  const t=ac.currentTime;
+  if(cur&&cur!==s){const p=players.get(cur.src);if(p){p.g.gain.setTargetAtTime(0,t,.05);setTimeout(()=>{if(cur!==s||!on)p.el.pause()},300)}}
+  if(s&&clear>0){const p=player(s);if(p.el.paused)p.el.play().catch(()=>{});p.g.gain.setTargetAtTime(clear*.9,t,.05);cur=s}else cur=null;
+  nGain.gain.setTargetAtTime((1-clear)*.13+(clear>0&&clear<1?.05:0),t,.05);
+  const locked=s&&clear>.95;
+  lcd.innerHTML=locked?`<b>WCRN ${s.f.toFixed(1)}</b> · ${esc(s.style)}<br>From episode ${s.e.number}, ${esc(s.e.title)}`:clear>0?`${f.toFixed(1)} MHz · something faint…<br>Keep turning.`:`${f.toFixed(1)} MHz · static${Math.random()<.2?'. Was that a llama?':''}`;
+  document.body.classList.toggle('tuned',!!locked);
+  $('minilbl').textContent=locked?`WCRN ${s.f.toFixed(1)} · ${s.style}`:`WCRN · ${f.toFixed(1)} static`;
+}
+function power(v){
+  on=v;audio();if(ac.state==='suspended')ac.resume();
+  $('power').setAttribute('aria-pressed',String(on));$('power').textContent=on?'Turn off':'Turn on';
+  if(!on){players.forEach(p=>{p.g.gain.value=0;p.el.pause()});nGain.gain.value=0;cur=null}
+  else if(nearest(+tune.value)[1]>.45){tune.value=ST[0].f}
+  update();
+}
+$('power').addEventListener('click',()=>power(!on));
+$('minioff').addEventListener('click',()=>power(false));
+tune.addEventListener('input',()=>{if(!on)power(true);else update()});
+const seek=dir=>{const f=+tune.value,L=dir>0?ST.filter(s=>s.f>f+.05):ST.filter(s=>s.f<f-.05).reverse(),s=L[0]||(dir>0?ST[0]:ST[ST.length-1]);if(!on)power(true);tune.value=s.f;update()};
+$('seekf').addEventListener('click',()=>seek(1));$('seekb').addEventListener('click',()=>seek(-1));
+new IntersectionObserver(([x])=>{$('minifm').hidden=!on||x.isIntersecting}).observe($('radiobox'));
+update();
 
 /* 3. The Snail crawls along the bottom and steals a letter from a heading; click it to get the letter back */
 let snailing=false;

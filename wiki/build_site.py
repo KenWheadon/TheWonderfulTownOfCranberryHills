@@ -20,6 +20,19 @@ TEMPLATE = ROOT / "wiki" / "site.html"
 THUMBS = ROOT / "sources" / "thumbnails"
 OUT = ROOT / "docs"
 ART = ROOT / "wiki" / "art"
+SETS = ROOT / "models" / "SETS-AND-PROPS.md"
+
+
+def table(md, heading):
+    """Rows of the first markdown table under a '## heading' line, as lists of cells."""
+    rows, on = [], False
+    for line in md.splitlines():
+        if line.startswith("## "):
+            on = line[3:].strip() == heading
+            continue
+        if on and line.startswith("|") and not line.startswith("|---"):
+            rows.append([c.strip().strip("`") for c in line.strip("|").split("|")])
+    return rows[1:]
 
 KEEP = {
     "characters": ["id", "name", "status", "bio", "catchphrase", "personality",
@@ -68,13 +81,34 @@ def main():
             if first:
                 c["still"] = first[0]["thumb"]
 
+    # places and the town radio, from the sets list and the films' own music
+    md = SETS.read_text(encoding="utf-8")
+    by_film = {}
+    for e in sorted(data["episodes"], key=lambda e: e["number"]):
+        by_film.setdefault(e.get("film"), e)
+    data["places"] = []
+    for place, _code, film in table(md, "Places"):
+        e = by_film.get(film)
+        if e:
+            data["places"].append({"place": place, "ep": e["id"]})
+    styles = {"rug-pull": "Tuba and pizzicato", "rug-pull-3": "Tuba and pizzicato",
+              "portable": "Game chip music", "well-well-well": "Piano, ukulele and glockenspiel"}
+    for style, films in table(md, "Music, played by code"):
+        for f in films.split(","):
+            styles[f.strip()] = style
+    data["radio"] = [{"src": f"art/radio/{p.name}", "ep": by_film[p.stem]["id"],
+                      "style": styles.get(p.stem, "Film score")}
+                     for p in sorted((ART / "radio").glob("*.m4a"), key=lambda p: by_film.get(p.stem, {}).get("number", 999))
+                     if p.stem in by_film]
+
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/", blob)
     (OUT / "index.html").write_text(html, encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     print(f"docs/index.html: {len(data['characters'])} citizens, "
           f"{len(data['episodes'])} episodes, {sum('thumb' in e for e in data['episodes'])} thumbnails, "
-          f"{sum('pic' in c for c in data['characters'])} portraits")
+          f"{sum('pic' in c for c in data['characters'])} portraits, "
+          f"{len(data['places'])} places, {len(data['radio'])} radio stations")
 
 
 if __name__ == "__main__":
