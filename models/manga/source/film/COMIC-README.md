@@ -47,6 +47,8 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - In `half(who, cut, ...)` the cut can slant: give `(a point, the direction that is spaghetti)` instead of a height. `wings` leaves Dennis's wings in the air, `ball` is a single falling meatball.
 - `barrel` in `film4/letters.py` is the view out of the gun.
 - `python film/screenbook.py OUT.pdf TITLE ~/w/pages4 4` binds it.
+- Pages 4, 6 and 9 have new lines that the film does not.
+- The inked pictures are in [`print-art/chapter-4`](../../print-art/), so the words can change without a render.
 
 ## Chapter 5, draft 3
 38 pages and 96 panels, in chapter 1's draft 2 style (`PRINT=DRAFT2=True`). Set up `served-cold` with `setup_film.py`, rename its `film/` to `film5/`, lay `source/film5/` over it, and link the shared scripts from `source/film/` into it, `trim.py`, `melt.py` and `spag.py` too. The voices go in `c5/vo/`.
