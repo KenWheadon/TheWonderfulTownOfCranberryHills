@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from panels import PAGES,P,PW,PH,layout
 import panels,trim
-PRINT=getattr(panels,'PRINT',False)      # laid out for the printed book, see trim.py
+D2=getattr(panels,'DRAFT2',False); PRINT=getattr(panels,'PRINT',False)      # laid out for the printed book, see trim.py
 from letters import L,FX
 SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; W_=os.path.expanduser('~/w/'); D=W_+(f'art{BOOK}/' if SC==1 else f'rough{BOOK}/'); O=W_+(f'pages{BOOK}/' if SC==1 else f'roughpages{BOOK}/'); os.makedirs(O,exist_ok=True); FD=W_+'fonts/'; S=2 if SC==1 else 1
 INK=(9,9,9); PAPER=(255,255,255); RED=(226,52,38); BG=dict(white=PAPER,black=INK)
@@ -161,7 +161,7 @@ def run(C,items,w,h,PT,when,x0=0,y0=0):
         for z in('tip','rim'):
             if z in kw:
                 nm=isinstance(kw[z],str); kw[z]=X(kw[z])
-                if z=='tip' and k=='bubble' and nm and BOOK=='': kw[z]=(min(max(kw[z][0],x0+.12*w),x0+.88*w),min(max(kw[z][1],y0+.15*h),y0+.85*h))      # a mouth outside the picture: point as far as its edge
+                if z=='tip' and k=='bubble' and nm and D2: kw[z]=(min(max(kw[z][0],x0+.12*w),x0+.88*w),min(max(kw[z][1],y0+.15*h),y0+.85*h))      # a mouth outside the picture: point as far as its edge
         if k=='rain': C.rain((0,0,w,h),at,**kw)
         elif k=='fn': at(C,w,h,PT)
         else: getattr(C,k)(X(at),*a,**kw)
