@@ -1,6 +1,6 @@
 # Cranberry Hills — loose ends on the record
 
-Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts file. Nothing here is invented plot — these are the dangling threads already in canon, in one place so they don't have to be reconstructed from 43 episodes. Wiki: 43 published, 53 citizens.
+Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts file. Nothing here is invented plot — these are the dangling threads already in canon, in one place so they don't have to be reconstructed from 50 episodes. Wiki (updated 2026-12-28): 50 published, 78 citizens. Where sources disagree, see the Continuity desk at the end of the [wiki](../wiki/README.md#continuity-desk).
 
 ## Explicitly left open
 - **Tracksuit Crab is still liquefied** — Dry Eye Eel was extracted from him during the burger crash; Crab stays liquefied "until a future event." His wife was heard speaking in ep. 35.
@@ -21,5 +21,9 @@ Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts 
 - 40. Cave diving (no script on file) · 41. Business is good · 42. Well, well, well · 43. Job secur (title truncated on YouTube; script: Job Security). All three former in-production scripts are now published and matched in the wiki.
 
 ## Scripts with no matching playlist episode
-- Last Light · Rug Pull 2: The Dip · Rug Pull 3: The Omega Thread
-  (Rugnarok references the Omega Thread and the clown's week as a Cheeto, so that lore is in the wiki either way.)
+- Last Light (the first test scene) · Rug Pull 2: The Dip
+- Rug Pull 3: The Omega Thread is now published as episode 45, Omega thread.
+
+## Added 2026-12-28
+- 44 to 50 are published. The Shrimp arc (47 to 50) is settled in the scripts: Spaghetti Hands, Salandra, Melikoi and the hot dog vendor who fixes her.
+- Still open after the arc: Melikoi is spaghetti, and nothing says whether he stays that way. The meatball from Angel Hair survived surgery.

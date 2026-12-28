@@ -1,6 +1,8 @@
 # Moviemaker scripts
 
-Scripts for the 24 films made so far, in roughly the order they were made. After them come three films still in production, then scenes and versions that were cut or replaced.
+The scripts for the six newest films (The Nugget Who Knew Too Much, Business Meh, Finger Food, Angel Hair, Served Cold, Second Opinion) are not in this file. Their shot lists, with every line, are in each film's README under [`models/films/`](../models/films/README.md).
+
+Scripts for the 24 films made so far, in roughly the order they were made. After them come three films that were in production when this file was written and are now episodes 41 to 43, then scenes and versions that were cut or replaced.
 
 Each shot has its number, length and framing, then the action, then the dialogue. Shot numbers match the storyboards. Lengths include the end card where there is one.
 
@@ -3240,7 +3242,7 @@ The people who have been eating him are appalled.
 
 **FOODIE:** Ew. That's disgusting.
 
-# In production
+# Published since (episodes 41 to 43)
 
 These films are not finished, so their scripts can still change.
 
