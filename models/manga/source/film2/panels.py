@@ -1,6 +1,7 @@
-"""THE CUT, chapter 2: pages, panels and cameras. Same paper as chapter 1."""
+"""THE CUT, chapter 2: pages, panels and cameras. Page size and margins come from trim.py, as in chapter 1."""
 import math
-PW,PH,MG,GT=2000,2900,80,24
+from trim import PW,PH,SAFE as MG,FOOT,GT
+PRINT=True
 P={}
 def p(id,s,t,at=None,look=None,lens=None,**k):
     c={a:b for a,b in(('at',at),('look',look),('lens',lens)) if b is not None}; P[id]=dict(s=s,t=t,cam=c,**k); return id
@@ -11,7 +12,7 @@ def only(bpy,R):       # the cover: nobody but the frogs, on nothing
         if o.type in('MESH','CURVE') and not any(x!='SteelTop' and x.startswith(('Frog','Drum','Collar','Shades','Skin','outfit','shoes','Card','Steel','Wrap','Gold')) for x in n): o.animation_data_clear(); o.hide_render=True
 def page(name,*rows,bg='white',bleed=False): PAGES.append(dict(name=name,rows=rows,bg=bg,bleed=bleed))
 bg=1
-page('00',(1,[(1,p('0a','S27',.06,(.0,1.25,1.12),(.10,-1.0,1.36),38,fn=only,solid=1,set=dict(d=dict(at=(.02,-.62)),b=dict(at=(-.52,-1.05)),g=dict(at=(.50,-1.15)),k=dict(at=(.98,-1.55),yaw=190))))],0),bleed=True)
+page('00',(1,[(1,p('0a','S27',.06,(.0,1.25,1.12),(.10,-1.0,1.46),36,fn=only,solid=1,set=dict(d=dict(at=(.02,-.62)),b=dict(at=(-.52,-1.05)),g=dict(at=(.50,-1.15)),k=dict(at=(.98,-1.55),yaw=190))))],0),bleed=True)
 page('01',(.48,[(1,p('1a','S01',5.6,(-1.85,3.2,1.75),(.05,-1,1.55),25))],0),(.28,[(.5,p('1b','S01',4.,(.35,.0,1.12),(-.05,-.42,.92),34)),(.5,p('1c','S01',5.,(.9,-.9,1.75),(.3,-2.3,1.75),34))],60),(.24,[(1,p('1d','S01',7.,(-.35,1.0,1.60),(-.35,-1.3,1.58),36,drop=('m',)))],0),bg='black')
 page('02',(.42,[(1,p('2a','S02',1.9,(.16,.05,1.60),(-.03,-1.28,1.52),32))],0),(.26,[(.5,p('2b','S03',.6,(.20,-.62,1.58),(0,.55,1.56),44)),(.5,p('2c','S04',.35,(-.12,.0,1.58),(.0,-1.28,1.58),44))],-60),(.32,[(1,p('2d','S04',2.1,(-.10,.62,1.45),(.50,-1.35,1.72),27))],0))
 page('03',(.44,[(1,p('3a','S05',.37,(.55,.45,1.32),(.0,-.38,.98),30))],0),(.24,[(1,p('3b','S05',1.4,(.22,.28,1.22),(.0,-.35,.91),46))],0),(.32,[(1,p('3c','S06',.5,(-.42,-.55,1.55),(.02,.55,1.50),30))],0))
@@ -35,7 +36,7 @@ page('20',(.46,[(1,p('20a','S37',2.05,(1.02,.98,1.50),(.02,1.76,1.62),27,bang=1,
 page('21',(.34,[(1,p('21a','S39',1.6,(-.42,.02,1.58),(.10,-1.30,1.50),30))],0),(.33,[(.45,p('21b','S39',2.1,(-.22,-.42,1.72),(.04,-.86,1.38),50)),(.55,p('21c','S39',2.75,(-.20,-.35,1.62),(.10,-1.30,1.66),38))],-60),(.33,[(1,'21d')],0),bg='black')
 P['21d']=dict(s=None); P['0a']['look']='cover'
 def layout(g):
-    x0,y0,x1,y1=(0,0,PW,PH) if g['bleed'] else (MG,MG,PW-MG,PH-MG); R=g['rows']; H=y1-y0-GT*(len(R)-1); y=y0; o=[]
+    x0,y0,x1,y1=(0,0,PW,PH) if g['bleed'] else (MG,MG,PW-MG,PH-MG-FOOT); R=g['rows']; H=y1-y0-GT*(len(R)-1); y=y0; o=[]
     for h,cs,sl in R:
         hh=H*h; W=x1-x0-GT*(len(cs)-1); x=x0
         for i,(w,id) in enumerate(cs):
