@@ -1,6 +1,6 @@
 # Served Cold
 
-Detective Shrimp hunts Melikoi, a jealous blue shrimp with spaghetti eye beams, who is standing right behind him.
+Shrimp Detective hunts Melikoi, a jealous blue shrimp with spaghetti eye beams, who is standing right behind him.
 
 Episode 49 in the [wiki](../../../wiki/README.md): [Served cold](https://www.youtube.com/watch?v=BUgEWo8oj74&list=PLNmQumVO6xuE)
 
@@ -24,7 +24,7 @@ python film.py board --shot S01
 
 | Character | ElevenLabs voice id |
 |---|---|
-| Detective Shrimp | `cymHWdiF8WjUCg6vvFxx` |
+| Shrimp Detective | `cymHWdiF8WjUCg6vvFxx` |
 | Melikoi | `zYcjlYFOd3taleS0gkk3` |
 
 ## Shots

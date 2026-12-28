@@ -10,7 +10,19 @@ FOOT=62                            # room under the panels for the page number
 GT=25                              # gutter between panels
 NUM=(PW/2,PH-SAFE-19)              # middle of the page number
 MINLINE=3                          # .75 pt, KDP's thinnest line
-FIRST={'':5,'2':27,'3':49,'4':73,'5':103,'6':135}      # the book page each chapter's cover falls on (always odd, a right-hand page)
+# pages each chapter takes in the book, its cover included. Always even, so that every cover falls on a right-hand page. A redrawn chapter changes only its own line
+SPAN={'':28,
+
+      '2':30,
+
+      '3':24,
+
+      '4':40,
+
+      '5':32,
+
+      '6':34}
+FIRST={k:5+sum(list(SPAN.values())[:i]) for i,k in enumerate(SPAN)}      # the book page each chapter's cover falls on
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
 def cut(n):

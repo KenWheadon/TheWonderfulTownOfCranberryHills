@@ -5,11 +5,11 @@
 ## Record a new line
 
 - **Avatar films:** put the line in the film's `voices.py`. See [the avatar film guide](AVATAR-FILMS.md#how-a-film-is-made).
-- **All other films, Detective Shrimp too:** make a working folder with `setup_film.py`, then run this from the top of the repository. It writes the recording to `vo/` and the timing for lip sync to `words.json`.
+- **All other films, Shrimp Detective too:** make a working folder with `setup_film.py`, then run this from the top of the repository. It writes the recording to `vo/` and the timing for lip sync to `words.json`.
 
 ```
 venv/bin/pip install kokoro-onnx soundfile numpy pyworld
-venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --character "Detective Shrimp"
+venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --character "Shrimp Detective"
 ```
 
 The first run downloads the voice model, about 350 MB, from GitHub. The name of the line (`v1`) is what `shots.py` and `mix.py` call it.
@@ -63,7 +63,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Bowl announcer |  | `GajVvhZvi2sVN7lYuhtB` |  | the-bowl |
 | FBI lead agent |  | `M9UAxraM2w5tCjpOaIB0` |  | the-bowl |
 | FBI agent one |  | `MYiFAKeVwcvm4z9VsFAR` |  | the-bowl |
-| Detective Shrimp | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint |
+| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint |
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
 | Eye Witness |  | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair |
 | Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold |
@@ -149,11 +149,11 @@ A few ids serve two characters. An empty voice name means that only the id was k
 
 ### The ElevenLabs cast in Kokoro
 
-Used by `record_line.py --character`, from [`voices-kokoro.json`](voices-kokoro.json). They were chosen by measuring likeness, pitch and pace against the old recordings, not by ear, so they are a starting point: change any that sounds wrong. `a+b` is an even blend of two voices. Lift raises the voice without making the speaker sound smaller. "Loose" marks a voice with no close match, and the Mailman, who has no old recording to compare with. Detective Shrimp has the voice of the Root Cause episode, with its tone curve, which brings him closer to the old recordings.
+Used by `record_line.py --character`, from [`voices-kokoro.json`](voices-kokoro.json). They were chosen by measuring likeness, pitch and pace against the old recordings, not by ear, so they are a starting point: change any that sounds wrong. `a+b` is an even blend of two voices. Lift raises the voice without making the speaker sound smaller. "Loose" marks a voice with no close match, and the Mailman, who has no old recording to compare with. Shrimp Detective has the voice of the Root Cause episode, with its tone curve, which brings him closer to the old recordings.
 
 | Character | Kokoro voice | Speed | Pitch | Lift | |
 |---|---|---|---|---|---|
-| Detective Shrimp | `am_michael` | 0.82 | -1 |  | tone |
+| Shrimp Detective | `am_michael` | 0.82 | -1 |  | tone |
 | Moray Eel / Chief Eel | `am_michael+am_onyx` | 0.87 | +2 |  |  |
 | Cheeto Clown | `am_adam+am_puck` | 0.72 |  |  |  |
 | The client with the pearls | `af_heart+bf_lily` | 0.72 |  |  |  |

@@ -1,5 +1,5 @@
 """BUSINESS IS GOOD. 24 pictures a second, metres and seconds. The street runs along X: shop fronts at y=3 look to -Y, pavement y 0..3, road below 0 (z -.14).
-p the man; b boss frog, k small frog, d dealer, g big frog, n Nana, h Detective Shrimp, s the snail, m the manhole man.
+p the man; b boss frog, k small frog, d dealer, g big frog, n Nana, h Shrimp Detective, s the snail, m the manhole man.
 Every shot has its own stage directions in acts.py (function with the shot's name)."""
 import math
 from mathutils import Vector, Matrix
@@ -30,7 +30,7 @@ SHOTS=[
  dict(id='S05',s=2.3,board=[.3,1.7],name='Thumbs up',vo=[('p3',1.0)],what='The arm lands among the cards and gives a thumbs up. The frogs look at it.'),
  dict(id='S06',s=4.2,board=[1.0,1.9,3.6],name='Watch your step',vo=[('p6',.0),('p7',2.35)],what='No arms, full speed, open manhole. He comes out hopping, one leg short. He is made of ham.'),
  dict(id='S07',s=2.5,board=[1.7],name='Lost property',vo=[],what='The manhole man comes up with the leg and has no questions.'),
- dict(id='S08',s=3.9,board=[.8,3.4],name='Something overhead',vo=[('p8',.1)],what='Hopping past Detective Shrimp: "Business! Is! Good!" A shadow grows around him.'),
+ dict(id='S08',s=3.9,board=[.8,3.4],name='Something overhead',vo=[('p8',.1)],what='Hopping past Shrimp Detective: "Business! Is! Good!" A shadow grows around him.'),
  dict(id='S09',s=4.1,board=[.62,1.2,2.6],name='The safe',vo=[('p9',2.05)],what='A safe lands on him. The door swings open and what is left of him bounces out with the money. "Business is GOOD!"'),
  dict(id='S10',s=3.2,board=[1.2,2.6],name='Overtaken',vo=[('pa',.25)],what='He bounces along on nothing. The snail overtakes him.'),
  dict(id='S11',s=3.6,board=[.45,1.9],name='The car',vo=[('pb',1.0)],what='A car takes the rest. His head hangs in the air, very pleased. "Business is good."'),

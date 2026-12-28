@@ -12,7 +12,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Sushi Man | `people.chef()`, knife and sushi in `props.py` | second-opinion |
 | Pig Man | `folk.pig()`, extra legs `folk.pig_legs`, tandem `bike.Tandem` | second-opinion |
 | Pig Man in a shower cap and trunks | `wpig.py` | well-well-well |
-| Detective Shrimp | `shrimp.shrimp()`, revolver `shrimp.revolver()` | second-opinion |
+| Shrimp Detective | `shrimp.shrimp()`, revolver `shrimp.revolver()` | second-opinion |
 | Salandra, his wife | `opinion.salandra()`; as noodles, `home.Wife` | second-opinion |
 | Melikoi, the blue shrimp | `mel.melikoi()`, eye beams `mel.Beams` | second-opinion |
 | Dennis the moth lawyer | `moth.dennis()`, wings `moth.Wings` | second-opinion |

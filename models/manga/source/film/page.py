@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from panels import PAGES,P,PW,PH,layout
 import panels,trim
-PRINT=getattr(panels,'PRINT',False)      # laid out for the printed book, see trim.py
+D2=getattr(panels,'DRAFT2',False); PRINT=getattr(panels,'PRINT',False)      # laid out for the printed book, see trim.py
 from letters import L,FX
 SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; W_=os.path.expanduser('~/w/'); D=W_+(f'art{BOOK}/' if SC==1 else f'rough{BOOK}/'); O=W_+(f'pages{BOOK}/' if SC==1 else f'roughpages{BOOK}/'); os.makedirs(O,exist_ok=True); FD=W_+'fonts/'; S=2 if SC==1 else 1
 INK=(9,9,9); PAPER=(255,255,255); RED=(226,52,38); BG=dict(white=PAPER,black=INK)
@@ -89,6 +89,19 @@ class Pg:
         for x,y,q in B: s.d.ellipse([(x-q-w)*S,(y-q-w)*S,(x+q+w)*S,(y+q+w)*S],fill=edge)
         for x,y,q in B: s.d.ellipse([(x-q)*S,(y-q)*S,(x+q)*S,(y+q)*S],fill=fill)
         for x,y,q in B[1:]: a=math.atan2(y-at[1],x-at[0]); s.d.arc([(x-q*.62)*S,(y-q*.62)*S,(x+q*.62)*S,(y+q*.62)*S],math.degrees(a)-60,math.degrees(a)+30,fill=edge,width=int(w*.6*S))
+    def trail(s,at,tip,rim,n=7,seed=1,fill=INK,w=1.,ghosts=3,edge=PAPER):
+        """something falls from `at` to `tip`, rim is a point on its edge: speed lines behind it, and pale rings where it was a moment ago"""
+        r=random.Random(seed); R=math.hypot(rim[0]-tip[0],rim[1]-tip[1]); dx,dy=tip[0]-at[0],tip[1]-at[1]; D=math.hypot(dx,dy) or 1; c,q=dx/D,dy/D
+        for i in range(n):
+            u=(2*(i+.5)/n-1)*.98; o=u*R; e=math.sqrt(max(0,1-u*u))*R; l=D*r.uniform(.55,1.) ; b=max(2.,R*.055*w)*r.uniform(.7,1.3); x,y=tip[0]-q*o-c*e*.9,tip[1]+c*o-q*e*.9; X,Y=x-c*l,y-q*l
+            s.d.polygon([(X*S,Y*S),((x-q*b)*S,(y+c*b)*S),((x+q*b)*S,(y-c*b)*S)],fill=fill)
+        for i in range(ghosts):
+            f=(i+1)/(ghosts+1)*.62; x,y=tip[0]-dx*(f+.10),tip[1]-dy*(f+.10); z=R*(1-.10*i); wd=max(2,R*.05*w*(1-.22*i))
+            for a in range(0,360,30): s.d.arc([(x-z)*S,(y-z)*S,(x+z)*S,(y+z)*S],a,a+19-3*i,fill=fill,width=int(wd*S))
+    def ticks(s,at,r0,r1,n=16,seed=1,fill=INK,wd=8,sq=1.,span=(0,6.283)):
+        """short sharp strokes round a hit"""
+        r=random.Random(seed)
+        for i in range(n): a=span[0]+(span[1]-span[0])*(i+.5)/n; c,q=math.cos(a),math.sin(a)*sq; e=r1*r.uniform(.75,1.15); w=wd*r.uniform(.6,1.3); s.d.polygon([((at[0]+r0*c-q*w)*S,(at[1]+r0*q+c*w)*S),((at[0]+r0*c+q*w)*S,(at[1]+r0*q-c*w)*S),((at[0]+e*c)*S,(at[1]+e*q)*S)],fill=fill)
     def rain(s,box,n,seed=1,ln=(50,190),fill=PAPER,sl=.20,w=(1.,2.6)):
         r=random.Random(seed)
         for _ in range(n): x=r.uniform(box[0]-60,box[2]+60); y=r.uniform(box[1]-100,box[3]); l=r.uniform(*ln); q=r.uniform(*w); s.d.polygon([(x*S,y*S),((x-l*sl+q)*S,(y+l)*S),((x-l*sl-q)*S,(y+l)*S)],fill=fill)
@@ -96,12 +109,15 @@ class Pg:
         r=random.Random(seed)
         for _ in range(n):
             a=r.uniform(*cone); d=R*r.uniform(.45,1.); z=R*r.uniform(.015,.055)*(1.4-d/R); x,y=at[0]+d*math.cos(a),at[1]+d*math.sin(a); c,q=math.cos(a),math.sin(a); s.d.polygon([((x-c*z*4)*S,(y-q*z*4)*S),((x-q*z)*S,(y+c*z)*S),((x+q*z)*S,(y-c*z)*S)],fill=fill); s.d.ellipse([(x-z)*S,(y-z)*S,(x+z)*S,(y+z)*S],fill=fill)
+BEHIND=('focus','trail','ticks')
 def art(id):
     im=Image.open(D+id+'.png').convert('RGB'); m=P[id].get('mirror')
     if m:
         import cv2; z=np.load(D+id+'.npz'); J=json.load(open(D+id+'.json')); g=[int(i) for i,n in J['mat'].items() if 'ornate_mirror' in n]; k=np.isin(z['mi'],g)&(z['n'][...,0]<-.97)&(z['alb'].max(2)<.05); k=cv2.morphologyEx(k.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((9,9))); n,lb,st,_=cv2.connectedComponentsWithStats(k); k=lb==1+int(st[1:,4].argmax()); print(id,'glass',k.mean()); M=Image.fromarray((k*255).astype(np.uint8)).resize(im.size,Image.LANCZOS); im=Image.composite(Image.open(D+m+'.png').convert('RGB'),im,M)
     return im
+def grow(A,o): k=max(1,int(o*S/4))*2+1; q=A.resize((A.width//2,A.height//2)); return q.filter(ImageFilter.MaxFilter(min(k,31))).resize(A.size,Image.LANCZOS)
 def make(g):
+    late=[]
     rec=[] if PRINT else None; sh=Image.new('RGB',(PW*S,PH*S),BG[g['bg']]); 
     for id,q in layout(g):
         if P[id].get('s',1) is None: x0,y0=P[id]['box']; ImageDraw.Draw(sh).rectangle([v*S for v in(x0,y0,x0+P[id]['res'][0],y0+P[id]['res'][1])],fill=INK); continue
@@ -115,12 +131,19 @@ def make(g):
             if cv: C.focus((w*.5,h*.47),w*.50,h*1.2,120,7,INK,30); r=w*.41; C.d.ellipse([(w*.5-r-10)*S,(h*.47-r-10)*S,(w*.5+r+10)*S,(h*.47+r+10)*S],fill=INK); C.d.ellipse([(w*.5-r)*S,(h*.47-r)*S,(w*.5+r)*S,(h*.47+r)*S],fill=PAPER)
             else: C.focus(c,w*.30,h*1.3,190,7,INK,34); C.focus(c,w*.5,h*1.3,60,9,RED,30)
             B.paste(a,(0,0),A); a=B; C=Pg(a)
-        if P[id].get('bang') and not P[id].get('look') and os.path.exists(D+id+'_a.png'):   # impact lines go behind the people
-            keep=a.copy(); fl=[i for i in L.get(id,[]) if i[0]=='focus']; run(C,fl,w,h,PT,'in'); a.paste(keep,(0,0),Image.open(D+id+'_a.png').resize(a.size,Image.LANCZOS))
-            run(C,[i for i in L.get(id,[]) if i[0]!='focus'],w,h,PT,'in')
+        if P[id].get('ground'):      # the figure on flat black, red or white: nothing else to look at
+            G={'black':INK,'red':RED,'white':PAPER}[P[id]['ground']]; A=Image.open(D+id+'_a.png').resize(a.size,Image.LANCZOS); B=Image.new('RGB',a.size,G); C=Pg(B); run(C,[i for i in L.get(id,[]) if i[0] in BEHIND],w,h,PT,'in'); o=P[id].get('halo',9); 
+            if o: B.paste(P[id].get('halofill',INK if P[id]['ground']!='black' else PAPER),(0,0),grow(A,o))
+            B.paste(a,(0,0),A); a=B; C=Pg(a); run(C,[i for i in L.get(id,[]) if i[0] not in BEHIND],w,h,PT,'in')
+        elif P[id].get('bang') and not P[id].get('look') and os.path.exists(D+id+'_a.png'):   # impact lines go behind the people
+            keep=a.copy(); fl=[i for i in L.get(id,[]) if i[0] in BEHIND]; run(C,fl,w,h,PT,'in'); a.paste(keep,(0,0),Image.open(D+id+'_a.png').resize(a.size,Image.LANCZOS))
+            run(C,[i for i in L.get(id,[]) if i[0] not in BEHIND],w,h,PT,'in')
         else: run(C,L.get(id,[]),w,h,PT,'in')
+        if P[id].get('pop'): late.append((id,a,x0,y0))
         m=Image.new('L',a.size,0); qq=[((x-x0)*S,(y-y0)*S) for x,y in q]; ImageDraw.Draw(m).polygon(qq,fill=255); sh.paste(a,(x0*S,y0*S),m)
         if not g['bleed'] or len(g['rows'])>1: d=ImageDraw.Draw(sh); E=lambda v,n:v if not(PRINT and g['bleed']) else -30 if v<=0 else n+30 if v>=n else v; Q=[(E(x,PW)*S,E(y,PH)*S) for x,y in q]; d.line(Q+Q[:2],fill=INK if g['bg']=='white' else PAPER,width=int(7*S),joint='curve')
+    for id,a,x0,y0 in late:          # figures that step out of their panel
+        A=Image.open(D+id+'_a.png').resize(a.size,Image.LANCZOS); e=ImageDraw.Draw(A); sh.paste(INK if g['bg']=='white' else PAPER,(x0*S,y0*S),grow(A,8)); sh.paste(a,(x0*S,y0*S),A)
     for id,q in layout(g):           # bubbles may cross the borders
         if os.path.exists(D+id+'.json'): x0,y0=P[id]['box']; w,h=P[id]['res']; PT={k:(v[0]/SC,v[1]/SC) for k,v in json.load(open(D+id+'.json'))['pt'].items()}; C=Pg(sh); C.rec=rec; run(C,L.get(id,[]),w,h,PT,'over',x0,y0)
     C=Pg(sh); C.rec=rec
@@ -135,7 +158,10 @@ def run(C,items,w,h,PT,when,x0=0,y0=0):
     for it in items:
         k,at,*a=it; kw=a.pop() if a and isinstance(a[-1],dict) else {}; kw=dict(kw); over=kw.pop('over',k in('bubble','caption','sfx'))
         if over!=(when=='over'): continue
-        if 'tip' in kw: kw['tip']=X(kw['tip'])
+        for z in('tip','rim'):
+            if z in kw:
+                nm=isinstance(kw[z],str); kw[z]=X(kw[z])
+                if z=='tip' and k=='bubble' and nm and D2: kw[z]=(min(max(kw[z][0],x0+.12*w),x0+.88*w),min(max(kw[z][1],y0+.15*h),y0+.85*h))      # a mouth outside the picture: point as far as its edge
         if k=='rain': C.rain((0,0,w,h),at,**kw)
         elif k=='fn': at(C,w,h,PT)
         else: getattr(C,k)(X(at),*a,**kw)

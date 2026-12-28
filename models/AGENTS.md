@@ -31,7 +31,7 @@ Tone rules from the creator:
 3. Bring in other characters and sets by copying their module from the film named in [CODE-INDEX.md](CODE-INDEX.md), with the modules it imports. Prefer the newest film that has it.
 4. Add branches to `build()` in `film.py` for new sets and actions.
 
-Good starting points: `second-opinion` for Detective Shrimp, night streets and offices; `noise-complaint` for townspeople, a library and the police; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
+Good starting points: `second-opinion` for Shrimp Detective, night streets and offices; `noise-complaint` for townspeople, a library and the police; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
 
 ## Files in a film folder
 

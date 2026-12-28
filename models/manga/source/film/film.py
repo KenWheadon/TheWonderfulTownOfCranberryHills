@@ -113,7 +113,7 @@ def build(shot,mode,frames):
             for o,m in zip(L,M0): key(o,Matrix.Translation((.0035*math.sin(t*140)*on,0,(.004+.010*(o.name.startswith('handset')))*abs(math.sin(t*95))*on))@m,f)
     if 'noodle' in shot:
         class Strand:                # a few noodles between two moving places
-            def __init__(s_,fn,n): s_.fn=fn; P=fn(0.); me=bpy.data.meshes.new('strand'); s_.sg=object.__new__(spag.Spag); s_.sg.sides=8; s_.sg.rad=.0046; v,F=s_.sg.skin(np.array(P,float)); me.from_pydata(v.tolist(),[],F.tolist()); me.shade_smooth(); me.materials.append(spag.pasta()); at=me.attributes.new('sauce','FLOAT','POINT'); at.data.foreach_set('value',np.full(len(v),shot['noodle'].get('sauce',-.1),np.float32)); s_.o=link(bpy.data.objects.new('runner_strand',me))
+            def __init__(s_,fn,n): s_.fn=fn; P=fn(0.); me=bpy.data.meshes.new('strand'); s_.sg=object.__new__(spag.Spag); s_.sg.sides=8; s_.sg.rad=.0075; v,F=s_.sg.skin(np.array(P,float)); me.from_pydata(v.tolist(),[],F.tolist()); me.shade_smooth(); me.materials.append(spag.pasta()); at=me.attributes.new('sauce','FLOAT','POINT'); at.data.foreach_set('value',np.full(len(v),shot['noodle'].get('sauce',-.1),np.float32)); s_.o=link(bpy.data.objects.new('runner_strand',me)); s_.o['per']=len(P[0])*8
             def tick(s_,t): s_.o.data.vertices.foreach_set('co',s_.sg.skin(np.array(s_.fn(t),float))[0].astype(np.float32).ravel()); s_.o.data.update()
         k=shot['noodle']; a=A['s']; fk=None
         if k['kind']=='phone':
@@ -163,5 +163,5 @@ def build(shot,mode,frames):
                 if m.type=='SUBSURF': m.render_levels=min(1,m.render_levels)
     r.use_motion_blur=False; v=sc.view_settings; v.view_transform='AgX'; v.look='AgX - Medium High Contrast'; v.exposure=shot.get('exposure',.6 if set_=='street' else .4 if set_=='title' else .85); r.image_settings.file_format='PNG'; r.image_settings.compression=15
     def tick(f): sc.frame_set(f); [x.tick(T(f)) for x in TICK]
-    R.A=A; R.T=T; R.hits=[(*(k.get('at') or tuple(A[k['what']].at)[:2]),k.get('z',0)+k.get('mid',.9)) for k in shot.get('hit',[])]; R.go=tick; R.N=NF; R.sc=sc; R.anim=bool(shot.get('hit')) or bool((A['s'].d.get('gun') or {}).get('shots') if 's' in A else 0) or 'dim' in shot; return R
+    R.A=A; R.THING=THING; R.bag=bag; R.T=T; R.hits=[(*(k.get('at') or tuple(A[k['what']].at)[:2]),k.get('z',0)+k.get('mid',.9)) for k in shot.get('hit',[])]; R.go=tick; R.N=NF; R.sc=sc; R.anim=bool(shot.get('hit')) or bool((A['s'].d.get('gun') or {}).get('shots') if 's' in A else 0) or 'dim' in shot; return R
 if __name__=='__main__': NS.BUILD[0]=build; NS.main()

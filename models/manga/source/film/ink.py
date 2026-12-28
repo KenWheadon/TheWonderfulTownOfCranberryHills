@@ -3,6 +3,7 @@ import sys,os,json,numpy as np,cv2
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from panels import PANELS
 import panels
+D2=getattr(panels,'DRAFT2',False)      # redrawn chapters: thick, pale, outlined noodles
 PRINT=getattr(panels,'PRINT',False)      # a chapter laid out for the printed book: heavier thin lines, and the picture is kept at twice page size until the page is put together
 SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; D=os.path.expanduser(f'~/w/art{BOOK}/' if SC==1 else f'~/w/rough{BOOK}/')
 BLUE=(24,98,222)
@@ -49,6 +50,9 @@ def ink(pid,save=True):
     cov[M('EelEye','FrogEye')]=0; cov[M('EelPupil')]=1; cov[M('Fang')]=0
     glow=(E>.12)&~sky; cov[glow|M('LitPane')]=0; cov[sky]=p.get('sky',1.)
     c2=cv2.medianBlur((cov*255).astype(np.uint8),9 if SC==1 else 5); cov=np.where(pasta|bead|M('EelEye','EelPupil'),cov,c2/255.)
+    if BOOK=='': cov=np.where(M('Badge'),np.where(M('BadgeInk'),1.,.0),cov)
+    if BOOK=='2': cov=np.where(M('Steel')&~M('SteelTop'),0,cov)      # the sword is white, or it is lost in the dark room
+    if D2: cov=np.where(M('Beef'),np.minimum(cov,.34),cov); cov=np.where(pasta,np.minimum(cov,.13),cov)      # noodles stay pale, in any light
     if BOOK=='5': cov=np.where(pasta,np.minimum(cov,.18),cov); cov=np.where(M('BeamNoodle','BeamCore','TagCard','CardStock'),0,cov)
     if BOOK=='3':      # a black tailcoat with a rim of light, a white shirt, grey hair
         su=M('outfit_toigo_suit','Tailcoat'); cov=np.where(su,np.where(A>.30,0,np.where(cv2.GaussianBlur(A,(0,0),4*max(SC,.4))>.042,.55,1.)),cov); hr=M('hair','eyebrows'); cov=np.where(M('hair'),np.where(V<q[0]*.5,1.,np.where(V<q[2],.34,.13)),cov); cov=np.where(M('CuffLinen','teeth'),0,cov); cov=np.where(M('PastaCore'),.34,cov)
@@ -86,7 +90,8 @@ def ink(pid,save=True):
     on_=lambda *q:np.isin(oi,[i for i,n in enumerate(on) if n and n.startswith(q)]); thin=on_('feelers','legs'); thin=thin|(cv2.dilate(thin.astype(np.uint8),np.ones((3,3)))>0); sil=(dl>.10)&~pasta&~thin; line=lambda m,s,t:cv2.GaussianBlur(m.astype(np.float32),(0,0),s)>t
     fine=(depth|(ido>0)|(idm>0)|crease|al); lw=p.get('lw',1.)
     I=np.zeros((H,W),bool); I|=line(fine&~near&~pasta,FAR[0]*lw,FAR[1]); I|=line(fine&near&~pasta&~thin,1.6*lw,.13); I|=line(((ido>0)|(dl>.03))&thin,FEEL[0]*lw,FEEL[1]); I|=line(sil&near,2.6*lw,.13)
-    I|=line(((dl>.006)|(cr>.35))&pasta,.8*lw,p.get('pl',.30))
+    I|=line(((dl>.006)|(cr>.35))&pasta,(1.4 if D2 and SC==1 else .8)*lw,p.get('pl',.22 if D2 and SC==1 else .30))
+    if D2: I|=line((ido>0)&pasta,(2.0 if SC==1 else 1.15)*lw,.15); I|=line(cv2.dilate((ido>0).astype(np.uint8)*~pasta,np.ones((3,3)))*pasta,(3.2 if SC==1 else 2.)*lw,.12); mt=M('Beef'); I|=line((ido>0)&(cv2.dilate(mt.astype(np.uint8),np.ones((5,5)))>0),(4. if SC==1 else 2.6)*lw,.10)      # any two noodles that touch belong to different objects
     if BOOK=='5': bm=M('BeamNoodle','BeamCore'); I&=~bm; I|=bm&(line(bm&(ido>0),.8*lw,.42)|line(bm&(dl>.03),.7*lw,.5)) if bm.any() else False
     I[glow&M('Neon')]=False
     I&=~(M('Scorch') if BOOK=='4' else np.zeros_like(sky))
@@ -128,6 +133,7 @@ def ink(pid,save=True):
     out=np.ones((H,W,3),np.float32); R=np.where(blue[...,None],np.array(BLUE,np.float32)/255,np.array(RED,np.float32)/255); out=out*(1-red[...,None])+R*red[...,None]; out*=1-K[...,None]*.96
     im=(out*255).astype(np.uint8); im=im if PRINT and SC==1 else cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA); 
     if p.get('cut'): m=((dep<p['cut'])&~tex&~M('metal','office_note','Green','vintage','DarkWood','Wains')).astype(np.uint8)*255; m=cv2.dilate(m,np.ones((5,5))); nc,lb,st,_=cv2.connectedComponentsWithStats(m); m=np.where(lb==1+int(st[1:,4].argmax()),255,0).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA))
+    elif p.get('ground') or p.get('pop'): fo=set(J.get('fg',[])); m=np.isin(oi,[i for i,n in enumerate(on) if n in fo]).astype(np.uint8)*255; m=cv2.dilate(m,np.ones((5,5))); cv2.imwrite(D+pid+'_a.png',cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA))
     elif p.get('solid'): m=((oi>0)*255).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA))
     elif p.get('bang'): m=(M('ShrimpShell','Frog','Drum','Collar','Shades','Tongue','Steel','Card','Trench','outfit','Felt','HatBand','BeadEye','Pasta','Sauce','Skin','shoes','Nickel','Grip','GunDark','Bore','Belt')*255).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(cv2.dilate(m,np.ones((9,9))),(w,h),interpolation=cv2.INTER_AREA))
     if save: cv2.imwrite(D+pid+'.png',im[...,::-1],[cv2.IMWRITE_PNG_COMPRESSION,1])

@@ -1,4 +1,4 @@
-# Detective Shrimp, the manga
+# Shrimp Detective, the manga
 
 | Chapter | PDF | From the film |
 |---|---|---|
@@ -9,8 +9,10 @@
 | 5 | [Served Cold](served-cold-chapter-5.pdf) | [served-cold](../films/served-cold/) |
 | 6 | [Second Opinion](second-opinion-chapter-6.pdf) | [second-opinion](../films/second-opinion/) |
 
+The finished pages of the redrawn chapters are in [`pages/`](pages/) at print size, 300 dpi with bleed.
+
 Pages read left to right. The style is black ink, solid blacks and dot screens, with red as the one spot colour. Chapter 5 adds blue for Melikoi only.
 
 No drawing AI is involved. Every panel is a new camera inside the film's Blender scene, and `ink.py` turns the picture and its geometry into lines, blacks and dots. [`source/film/COMIC-README.md`](source/film/COMIC-README.md) explains the steps, so any film here can become a chapter.
 
-To work on it, build the film's workspace with `setup_film.py`, then copy the chapter's folder from `source/` over its `film/`. The scripts also need `opencv-python`, `OpenEXR` and `img2pdf`. This part was not re-tested after packing.
+To work on it, build the film's workspace with `setup_film.py`, then copy the chapter's folder from `source/` over its `film/`. The scripts also need `opencv-python`, `scikit-image`, `OpenEXR` and `img2pdf`. Chapter 1 was built this way again for its new version; the other chapters were not re-tested after packing.
