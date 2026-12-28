@@ -111,6 +111,12 @@ ER=.0265
 def eye(R,who,s,t):
     from mathutils import Vector as V
     a=R.A[who]; c=a.point('Head',a.p.eye+V((s*.069,0,0)),t); f=a.point('Head',a.p.eye+V((s*.069+s*.045,-.088,.006)),t); u=a.point('Head',a.p.eye+V((s*.069,0,.1)),t); return c,(f-c).normalized(),(u-c).normalized()
+def ateye(who,s,az,el,dist,lens,up=0.,side=0.,roll=0):
+    """the camera round one eye"""
+    def fn(bpy,R):
+        from mathutils import Vector as V
+        c=eye(R,who,s,R.pt)[0]; y=math.radians(R.A[who].d['yaw']+az); e=math.radians(el); d=V((math.sin(y)*math.cos(e),-math.cos(y)*math.cos(e),math.sin(e))); put(R,c+d*dist+V((0,0,up)),c+V((0,0,up)),lens,roll,side)
+    return fn
 def welling(who='s',s=1,fill=.0,run=.030,reflect=(-.28,.42),size=.27,drip=None):
     """a tear that fills the lower part of his eye and runs over; the moon stands in the black of it. drip: how far under the lid a drop already hangs in the air"""
     def fn(bpy,R):

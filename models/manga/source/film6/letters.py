@@ -95,7 +95,7 @@ L={
 '36a':[b((.80,.30),"IT'S NOT\nROCKET SCIENCE.",'h',size=62,tail=.45)],
 '36b':[b((.60,.87),"IT'S JUST SPAGHETTI.",'h',size=80,tail=.35)],
 'moon':[],
-'eye':[stars([(.62,.62,80),(.80,.16,46),(.92,.08,34)]),b((.40,.88),"I'M GOING TO FIX YOU,\nSALANDRA.",'s',size=84,tail=.35)],
+'eye':[stars([(.36,.285,95),(.655,.50,80),(.245,.375,40)]),b((.40,.88),"I'M GOING TO FIX YOU,\nSALANDRA.",'s',size=84,tail=.35)],
 'drip':[jp((.86,.30),'ポロッ',130)],
 'fall':[fall_(fill=Wh,n=7,w=1.),jp((.86,.34),'ヒュー',130)],
 'splash':[TICK('hit0',300,640,26,sq=.8,fill=Wh,wd=11),fx((.74,.88),'PLIP.',300,rot=-6,fill=Wh,halo=K,edge=K),stars([(.16,.24,70),(.86,.18,54),(.07,.44,40)])],
