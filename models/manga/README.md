@@ -7,6 +7,7 @@
 | 3 | [Finger Food](finger-food-chapter-3.pdf) | [finger-food](../films/finger-food/) |
 | 4 | [Angel Hair](angel-hair-chapter-4.pdf) | [angel-hair](../films/angel-hair/) |
 | 5 | [Served Cold](served-cold-chapter-5.pdf) | [served-cold](../films/served-cold/) |
+| 6 | [Second Opinion](second-opinion-chapter-6.pdf) | [second-opinion](../films/second-opinion/) |
 
 Pages read left to right. The style is black ink, solid blacks and dot screens, with red as the one spot colour. Chapter 5 adds blue for Melikoi only.
 

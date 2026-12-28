@@ -12,3 +12,6 @@ Chapter 3 (Finger Food) is film3/: scenes from finger-food/source/film-code.tar,
 Chapter 4 (Angel Hair) is film4/: scenes from angel-hair/source/film-code.tar, its voices in c4/vo/, extra assets fetched with film4/getph.py (picture frames, painted_wooden_cabinet, dining_chair_02, ceramic_vase_01, brass_candleholders). Its ink rules are the BOOK=='4' lines in film/ink.py. A panel can hide objects with P[id]['hide'], for example Shrimp's tail.
 
 Chapter 5 (Served Cold, draft 2) is film5/: scenes from served-cold/source/film-code.tar, its voices in c5/vo/. It has a second spot colour, blue (24,98,222), only for Melikoi, his name on the card and his eye beams (the BOOK=='5' lines in film/ink.py). `pl` on a panel raises the threshold for noodle lines, for dense far-off noodles.
+
+## Chapter 6, Second Opinion
+Scenes come from `second-opinion/source/film-code.tar`; copy its `film/` to `film6/`, link the shared scripts, and add `R.A=A; R.T=T; R.hits=[]` before `R.go=tick` in `film6/film.py`. 33 pages, 74 panels. The ink rules are under `BOOK=='6'` in `ink.py`: blackboard white on black, pale metal tools on page 9, Salandra's dress, the cart, rocket fins, parachute and umbrella in red. Blue stays reserved for Melikoi (chapter 5).
