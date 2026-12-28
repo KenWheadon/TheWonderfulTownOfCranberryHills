@@ -72,5 +72,8 @@
  "The chosen nugget": {"voice": "am_fenrir+am_liam", "speed": 0.72, "pitch": -1.0, "lift": 9.0},
  "Mailman": {"voice": "am_puck", "speed": 1.0},
  "Mr. Noon": {"voice": "am_fenrir+am_onyx", "speed": 0.84, "pitch": -1.0},
- "Doreen": {"voice": "af_sarah+af_kore", "speed": 0.9, "pitch": -1.0}
+ "Doreen": {"voice": "af_sarah+af_kore", "speed": 0.9, "pitch": -1.0},
+ "Fat Rat": {"voice": "bm_fable", "speed": 0.9, "pitch": 1.5},
+ "Disco Toad": {"voice": "am_onyx+am_michael", "speed": 0.8, "pitch": -3.0},
+ "Hotel clerk": {"voice": "bf_emma", "speed": 0.95}
 }

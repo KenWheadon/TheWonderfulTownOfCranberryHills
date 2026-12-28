@@ -140,6 +140,9 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
 | Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two |
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two |
+| Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
+| Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
+| Hotel clerk | `bf_emma` | .95 | | mood-lighting |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 
