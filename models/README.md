@@ -34,7 +34,7 @@ cd workspace/al-dente/film
 ../../../venv/bin/python film.py board --shot S01
 ```
 
-The picture lands in `workspace/al-dente/out/board/S01/`. `setup_film.py --list` names the other films. The 16 [avatar films](AVATAR-FILMS.md) have their own tool, `setup_avatar_film.py`. On Windows use `venv\Scripts\python`; the Python parts work there, the `.sh` helper scripts need WSL or Git Bash. The code was written and tested on Linux.
+The picture lands in `workspace/al-dente/out/board/S01/`. `setup_film.py --list` names the other films. The 17 [avatar films](AVATAR-FILMS.md) have their own tool, `setup_avatar_film.py`. On Windows use `venv\Scripts\python`; the Python parts work there, the `.sh` helper scripts need WSL or Git Bash. The code was written and tested on Linux.
 
 The helper scripts look for `venv` or `.venv` inside the film's workspace. Link or copy yours there before you use them.
 
@@ -54,4 +54,4 @@ The characters are made by code, so there are no `.blend` files. To get one, add
 
 - **Sound effect files.** ElevenLabs does not allow its sound effects to be passed on as separate files. The setup tool puts inaudible stand-ins in their place, so the mixers run. [SOUNDS.md](SOUNDS.md) lists what to make or replace.
 - **Poly Haven models and textures, and the motion capture clips.** They are free and the setup tool downloads the ones a film needs.
-- **The finished films.** They are on [YouTube](https://youtube.com/playlist?list=PLNmQumVO6xuE). [Noise Complaint](films/noise-complaint/) is not published yet, so its draft is in its folder.
+- **The finished films.** They are on [YouTube](https://youtube.com/playlist?list=PLNmQumVO6xuE). [Noise Complaint](films/noise-complaint/), [Lunch Ends at Two](films/lunch-ends-at-two/) and [Mood Lighting](films/mood-lighting/) are not published yet, so their videos are in their folders.

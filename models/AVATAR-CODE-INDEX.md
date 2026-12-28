@@ -498,6 +498,15 @@ Head-local space: metres, forward = -Y, up = +Z, origin at the back of the skull
 - `leafmat(name, c)`
 - `build(coll, sun_dir=(0.72, -0.62, 0.36))`
 
+## fam
+
+[`films/wanted/film/fam.py`](films/wanted/film/fam.py)
+
+- `light(n, t, loc, dr, en, col, **k)`
+- `nkz(b)`
+- class `FishP(n, body, items, hs, tint, sc_=1.0, cut=0.03, skint=None)`, methods put, done
+- `family()`
+
 ## fish
 
 [`films/eel-cave/film/fish.py`](films/eel-cave/film/fish.py)
@@ -516,7 +525,7 @@ Fish head that replaces a Human's head. Profiles are (y,z) in metres from the ne
 
 ## fx
 
-[`films/eel-cave/film/fx.py`](films/eel-cave/film/fx.py)
+[`films/wanted/film/fx.py`](films/wanted/film/fx.py)
 
 ```
 fire, smoke, sparks and grading over the rendered EXR frames. fx.py shot...   |  fx.py still name_u ...
@@ -573,7 +582,7 @@ g.pile(list_of_(x,y,z), size, booger=False, seed=0)   # many instances
 
 ## human
 
-[`films/eel-cave/film/human.py`](films/eel-cave/film/human.py)
+[`films/wanted/film/human.py`](films/wanted/film/human.py)
 
 ```
 MakeHuman-derived (CC0) people as Blender rigs. Local space: metres, z up, facing -Y.
@@ -716,6 +725,23 @@ Golden-hour park pond, action around the origin, water behind at y>2.6
 - `capmesh(n, c, rx, ry)`
 - class `Baby()`, methods show, pose
 - `baby(p, W=np.eye(3), show=True, **k)`
+
+## posters
+
+[`films/wanted/film/posters.py`](films/wanted/film/posters.py)
+
+```
+Wanted posters that burn from the middle until only the edges are left; notice board; staple gun.
+```
+
+- `serif(sz, bold=True)`
+- `milkart(d, cx, cy, k, ink=(44, 28, 20))`
+- `postertex()`
+- class `Poster(tex, seed, w=0.46, h=0.62, bend=0)`, methods hide, at, p
+- `wallM(x, y, z, tilt=0)`
+- `board()`
+- class `Stapler()`, methods hide, at
+- class `Milk()`, methods hide, at
 
 ## props (gummy-money)
 
@@ -898,7 +924,7 @@ gummy back room and the abandoned burger kitchen. Both are centred on the origin
 
 ## street
 
-[`films/gummy-money/film/street.py`](films/gummy-money/film/street.py)
+[`films/wanted/film/street.py`](films/wanted/film/street.py)
 
 - class `MB()`, methods mi, box, poly, done
 - `emtex(name, path, st)`
