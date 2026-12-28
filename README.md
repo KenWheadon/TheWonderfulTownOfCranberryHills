@@ -4,6 +4,8 @@ TWTCH
 
 Absurd 3D-render Shorts. Playlist: https://youtube.com/playlist?list=PLNmQumVO6xuE
 
+Wiki website: https://kenwheadon.github.io/TheWonderfulTownOfCranberryHills/docs/ (built from [`docs/`](docs/) by `wiki/build_site.py`; GitHub Pages serves `main` from the root folder)
+
 Nothing here is sacred. Scripts, captions, thumbnails, wiki, 3D models and behind-the-scenes material are all public — the fun is in the ideas.
 
 ## What's here
