@@ -8,6 +8,7 @@
  "Young Melikoi": {"voice": "am_puck", "speed": 0.82, "pitch": 2.5, "lift": 2.0},
  "Melikoi's mom": {"voice": "af_nicole", "speed": 0.85},
  "School photographer": {"voice": "bm_george", "speed": 0.85},
+ "School janitor": {"voice": "am_michael", "speed": 0.88},
  "Spaghetti Hands": {"voice": "am_fenrir+am_santa", "speed": 0.78},
  "Salandra": {"voice": "af_jessica+af_kore", "speed": 0.72},
  "Hot dog vendor": {"voice": "am_eric+bm_lewis", "speed": 1.05},

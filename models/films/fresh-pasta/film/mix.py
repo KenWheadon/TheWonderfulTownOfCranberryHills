@@ -12,7 +12,7 @@ def fade(a,i=.004,o=.05): a=np.array(a,float); n,m=(max(1,min(int(x*SR),len(a)//
 def filt(a,lo=0,hi=20000): X=np.fft.rfft(a); q=np.fft.rfftfreq(len(a),1/SR); return np.fft.irfft(X/(1+(q/hi)**4)*(1-1/(1+(q/max(lo,1))**4)),len(a))
 def noise(d,lo,hi): return filt(rng.normal(size=int(d*SR)),lo,hi)
 def ar(d): return np.arange(int(d*SR))/SR
-GAIN=dict(v1=1.15,m1=1.1,m2=1.1)
+GAIN=dict(v1=1.5,m1=1.1,m2=1.1)
 for s in SHOTS:
     for n,t in s.get('vo',[]): v=load('vo/'+n); v=v/np.sqrt(np.mean(v[abs(v)>.03]**2))*.17; put(vo,fade(v,.005,.05),T(s['id'],t),GAIN.get(n,1.),{'o':-.15,'p':.1}.get(n[0],0))
 # ---- places
@@ -44,8 +44,8 @@ for s in SHOTS:
 def squeak(t,g=.35,d=.22): x=ar(d); f=1500+900*np.sin(np.pi*x/d)+60*np.sin(2*np.pi*30*x); put(fx,fade(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*x/d)**.5,.005,.03),t,g,-.2)
 squeak(T('S11',.85)); squeak(T('S11',1.05),.3,.18); squeak(T('S11',2.75)); squeak(T('S12',.15)); squeak(T('S12',.55),.3,.18)
 def whine(t,d=1.2,g=.06): x=ar(d); put(fx,fade(np.sin(2*np.pi*np.cumsum(2000+4000*(x/d))/SR),.05,.02),t,g)
-whine(T('S19',1.2),2.15); x=ar(.12); put(fx,fade(filt(rng.normal(size=len(x)),1500,9000)*np.exp(-x*40),.001,.03),T('S20',.55),.6); flop(T('S20',.57),.3)
-for t in(.8,1.05,1.3): squelch(T('S22',t),.18,.1,1.6)      # slurp
+whine(T('S19',1.2),2.15); x=ar(.12); put(fx,fade(filt(rng.normal(size=len(x)),1500,9000)*np.exp(-x*40),.001,.03),T('S19',3.35),.6); flop(T('S19',3.37),.3)
+for t in(.8,1.05,1.3): squelch(T('S21',t),.18,.1,1.6)      # slurp
 # ---- the tune: plucked strings, C major, 112 to the minute
 BT=60/112
 def hz(m): return 440*2**((m-69)/12)
@@ -63,7 +63,7 @@ def tune(t0,t1,g=1.):
 def sting(t,ns=(60,64,67,72),g=1.): [put(mu,pluck(m,1.6),t+.03*i,.12*g,-.3+.2*i) for i,m in enumerate(ns)]
 tune(T('S01',3.0),E('S03'),.7); sting(T('S06',2.55),(60,64,67,72),.8)
 tune(T('S07',.0),E('S08'),.7); tune(T('S11',.9),E('S12'),.6); tune(T('S17',0),E('S17'),.6); [put(mu,pluck(m,2.2),T('S19',.2)+.4*i,.07,0) for i,m in enumerate((62,65,69))]
-tune(T('S22',.0),E('S22'),.6); sting(T('S24',2.2),(60,64,67,71),.8); tune(T('S27',.0),E('S27')-.3,2.4); sting(E('S27')-1.6,(48,60,64,67,72),2.2)
+tune(T('S21',.0),E('S21'),.6); sting(T('S23',2.2),(60,64,67,71),.8); tune(T('S26',.0),E('S26')-.3,2.4); sting(E('S26')-1.6,(48,60,64,67,72),2.2)
 def room(x,d=.4,w=.12): n=int(d*SR); r=rng.normal(size=(n,2))*np.exp(-np.arange(n)/SR*12)[:,None]; r/=np.sqrt((r**2).sum(0)); L=len(x)+n; return x+w*np.stack([np.fft.irfft(np.fft.rfft(x[:,k],L)*np.fft.rfft(r[:,k],L),L)[:len(x)] for k in(0,1)],1)
 duck=np.minimum(1,1.6*np.convolve(np.abs(vo[:,0]+vo[:,1])>.02,np.ones(6000)/6000,'same'))[:,None]
 out=room(fx,.4,.16)*.7*(1-.3*duck)+room(mu,.3,.10)*.55*(1-.6*duck)+room(vo,.35,.08); out=np.tanh(out*1.1); out[-int(.05*SR):]*=np.linspace(1,0,int(.05*SR))[:,None]

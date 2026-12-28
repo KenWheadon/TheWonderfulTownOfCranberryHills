@@ -101,11 +101,17 @@ Half of all lines are four words or fewer. Nine in ten are eight or fewer. "This
 
 **Do** give the look its time. **Don't** write banter.
 
+Every line has to be easy to hear and worth hearing. A mumbled "Hm" is neither: give the moment a line that is funny to hear, like the photographer looking at his camera, now spaghetti: "That was a rental." (Creator, on Fresh Pasta)
+
 ### 12. Film it as if it were serious (Pattern)
 
 Pick a real genre and do it properly: nature film, courtroom drama, kaiju movie, heist, noir. A Regular Day is lovely, with fog and koi and red maples, and that is why the mailman becoming an ox is funny. Use real places, natural light and a live-action camera.
 
 **Do** get names, counts and prices exactly right. **Don't** let the camera tell us it is a comedy.
+
+When the camera stays on one person through a beat, film it as one shot. Two cuts of the same framing show as small jumps between them and look wrong. (Creator, on Fresh Pasta)
+
+Don't let the audience see the gag coming. If we know what happens when he looks, make him try hard not to, have somebody push, and let something else (a flash) make it happen. (Creator, on Fresh Pasta)
 
 ## Check a new idea or script
 

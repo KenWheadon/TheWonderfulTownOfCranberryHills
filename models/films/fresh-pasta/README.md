@@ -2,7 +2,7 @@
 
 Melikoi at seven, on picture day. Before the hat and the coat, before Brine Street, he was a small blue shrimp in a bow tie with one rule: don't stare. Anything he looks at too long turns into spaghetti. The school photographer wants him to look at the camera, and keeps asking until he does. Then he only has to close his eyes and smile, and it works, until the flash goes off.
 
-This is a first draft, not yet published. Watch it here: [fresh-pasta-draft.mp4](fresh-pasta-draft.mp4), 1:22, 768x432.
+This is a first draft, not yet published. Watch it here: [fresh-pasta-draft.mp4](fresh-pasta-draft.mp4), 1:26, 768x432.
 
 ## Set it up
 
@@ -31,18 +31,16 @@ The mix uses no sound files. Every sound is made in [`mix.py`](film/mix.py): bir
 
 ## Voices
 
-Recorded [with Kokoro](../../VOICES.md#record-a-new-line).
+Grown-up Melikoi's line `v1` is ElevenLabs, with his voice from Served Cold (`zYcjlYFOd3taleS0gkk3` in [voices.json](../../voices.json)), model `eleven_v4`, prompt `[wistful, remembering] When I was seven, I had one rule.` Everyone else in the film is new, so they are [Kokoro](../../VOICES.md#record-a-new-line).
 
 | Character | Lines | Kokoro voice | Speed | Pitch |
 |---|---|---|---|---|
-| Melikoi, grown up, telling the story | `v1` | `am_liam` | .86 | |
 | Melikoi at seven | `m1`, `m2` | `am_puck` | .82 | +2.5, lift +2 |
 | His mom | `o1` to `o4` | `af_nicole` | .85 | |
 | The photographer | `p1` to `p4`, `p7` to `p10` (`p8` at .95) | `bm_george` | .85 | |
+| The janitor | `j1`, `j2` (`j2` with a .25 s pause) | `am_michael` | .88 | |
 
-The janitor does not speak.
-
-Grown-up Melikoi has an ElevenLabs voice from Served Cold, so under the voice rules his line `v1` should use it. ElevenLabs was not connected where this draft was made, so `v1` is Kokoro for now. When it is connected, `record_line.py --elevenlabs-check Melikoi "When I was seven, I had one rule."` says whether it can be recorded again with `--character Melikoi --elevenlabs`. Everyone else in the film is new, so Kokoro is right for them.
+The Kokoro take of `v1` (`am_liam`, .86) is in the git history, from before ElevenLabs was connected.
 
 ## Credits
 
@@ -68,15 +66,14 @@ Motion data from mocap.cs.cmu.edu. The database was created with funding from NS
 | S13 | Look at it | 3.8 | The photographer leans in. "Look at it. Look at it. Look at it!" |
 | S14 | He looks | 1.8 | So he looks. Very hard. |
 | S15 | The camera | 2.6 | The camera is spaghetti. The tripod is spaghetti. |
-| S16 | Hm | 2.0 | The photographer looks down at the pile. "Hm." |
+| S16 | A rental | 2.6 | The photographer looks down at the pile. "That was a rental." |
 | S17 | Mop | 3.0 | The janitor mops it all into his bucket. A new camera is already up. He does not look up. |
 | S18 | Close your eyes | 4.2 | The photographer, tired. "Okay. Maybe just close your eyes." |
-| S19 | Hold it | 2.8 | Through the lens: he shuts his eyes and smiles. It works. "Perfect. Hold it." |
-| S20 | Flash | 2.4 | FLASH. His eyes pop open. They glow. |
-| S21 | The photographer | 3.0 | The photographer is spaghetti. His beret lands on top. The camera is fine. |
-| S22 | Lunch break | 3.4 | The janitor, by his bucket, has a fork. He tries it. He nods. |
-| S23 | The fridge | 2.6 | That night, the picture is on the fridge. Eyes wide open. Glowing. |
-| S24 | Lovely | 3.4 | Mom looks at it for a long time. "Oh. It's lovely." Her eyes begin to glow. |
-| S25 | Fridge pasta | 2.0 | The photo is spaghetti. It slides down the fridge. |
-| S26 | Just looking | 2.8 | She does not look away. "I was just looking." |
-| S27 | Fresh Pasta | 5.0 | The title, written in spaghetti on a checked tablecloth. |
+| S19 | Hold it | 5.2 | Through the lens, all one shot: he shuts his eyes and smiles. It works. "Perfect. Hold it." Then FLASH. His eyes pop open. They glow. |
+| S20 | The photographer | 3.0 | The photographer is spaghetti. His beret lands on top. The camera is fine. |
+| S21 | Lunch break | 7.6 | The janitor, by his bucket, has a fork. He tries it. "Mmm. Oh, that's good." He nods. Then he thinks about it. "Tastes like fettuccine. On rice." |
+| S22 | The fridge | 2.6 | That night, the picture is on the fridge. Eyes wide open. Glowing. |
+| S23 | Lovely | 3.4 | Mom looks at it for a long time. "Oh. It's lovely." Her eyes begin to glow. |
+| S24 | Fridge pasta | 2.0 | The photo is spaghetti. It slides down the fridge. |
+| S25 | Just looking | 2.8 | She does not look away. "I was just looking." |
+| S26 | Fresh Pasta | 5.0 | The title, written in spaghetti on a checked tablecloth. |

@@ -148,10 +148,10 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The king | `bm_george` | .90 | -2.5 | force-of-habit |
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
-| Melikoi, grown up, telling the story | `am_liam` | .86 | | fresh-pasta |
 | Melikoi at seven | `am_puck` | .82 | +2.5, lift +2 | fresh-pasta |
 | His mom | `af_nicole` | .85 | | fresh-pasta |
 | School photographer | `bm_george` | .85 | | fresh-pasta |
+| School janitor | `am_michael` | .88 | | fresh-pasta |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 
