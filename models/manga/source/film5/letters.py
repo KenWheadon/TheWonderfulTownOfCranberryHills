@@ -16,6 +16,14 @@ def stars(P_):       # happy sparkles
             for i in range(8): a=i*math.pi/4; k=r if i%2==0 else r*.22; q.append(((x+k*math.cos(a))*C.k,(y+k*math.sin(a))*C.k))
             C.d.polygon(q,fill=Wh); C.d.line(q+q[:2],fill=K,width=5*C.k,joint='curve')
     return('fn',go)
+def tear(x,y0,y1,r):       # one tear, from (x,y0) down to a drop at (x,y1). Shares of the panel, r of its width
+    def go(C,w,h,PT):
+        X,A,B,q=x*w,y0*h,y1*h,r*w; e=lambda t:.13+.87*max(0,t)**2.6; n=30; T=[i/n for i in range(n+1)]
+        side=[(q*e(t),A+(B-A)*t) for t in T]+[(q*math.cos(a),B+q*1.12*math.sin(a)) for a in(math.pi/2*i/16 for i in range(1,17))]
+        P_=[((X+d)*C.k,y*C.k) for d,y in side]+[((X-d)*C.k,y*C.k) for d,y in side[::-1]]
+        C.d.polygon(P_,fill=Wh); C.d.line(P_+P_[:2],fill=K,width=int(5*C.k),joint='curve')
+        g=q*.62; C.d.arc([(X-g)*C.k,(B-g)*C.k,(X+g)*C.k,(B+g*1.15)*C.k],15,95,fill=K,width=int(5*C.k))
+    return('fn',go)
 L={
 # ---- the street
 '1a':[RAIN(190,ln=(60,260)),cap((.09,.09),'A SHRIMP.',size=62),cap((.13,.19),'IN A TRENCH COAT.',size=62)],
@@ -111,7 +119,7 @@ L={
 '35c':[('ticks',(.5,.34),400,640,34,dict(fill=K,wd=9,sq=.62)),('focus',(.5,.42),800,2100,80,dict(fill=K,seed=2,wd=10,sq=.7)),fx((.20,.78),'PLOP!',220,rot=-6)],
 '36a':[jp((.90,.44),'シーン',130,jit=.02)],
 '36c':[],
-'36b':[b((.79,.80),'I PAID\nFORTY.','s',size=110,tail=.35)],
+'36b':[tear(.757,.372,.450,.0195),b((.79,.80),'I PAID\nFORTY.','s',size=110,tail=.35)],
 '37a':[],'0a':[]}
 # places on whole pages are written for a 2000 x 2900 sheet; at() puts them on the print page
 def title(C):
