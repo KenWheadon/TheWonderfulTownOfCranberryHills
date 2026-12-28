@@ -33,7 +33,7 @@ In the code, `~/w` stands for the workspace. The setup tool fills in the real pa
 1. **Script**, about 60 to 75 seconds, with every line. Each film's README has one.
 2. **Voices.** `voices.py` records each line and saves its length and its sounds (phonemes) in `tts/lines.json`. Do this first, because the lines decide how long the shots are.
 3. **Shots.** In `film.py` each shot is a function of the time in the shot, and one list has the names and lengths. At 24 pictures a second.
-4. **Test pictures.** `film.py test ... shot@seconds` renders single moments, small. Look at one to three per shot and fix them before the long render.
+4. **Test pictures.** `film.py test ... shot@seconds` renders single moments, small. Look at one to three per shot and fix them before the long render. For every line, look once in the middle of a word: the speaker's mouth must be open, or the time in the shot does not match `OFF` in `audio.py`.
 5. **Render.** Every script skips pictures that exist, so you can stop and start again. To redo a shot, delete its pictures.
 6. **Fire, smoke and colour.** Films with `fx.py` render to `ex/*.exr`, and `fx.py` writes the finished pictures to `fr/`. Run every shot through it, also those without fire, or the colours will not match.
 7. **Sound.** `audio.py` places the lines, effects and music and writes `mix.wav`.
