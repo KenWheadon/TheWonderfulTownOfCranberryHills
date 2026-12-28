@@ -543,7 +543,7 @@ $('call').addEventListener('click',()=>{const t=targets();if(t.length)shoot(pick
 const ST=(D.radio||[]).map((r,i,a)=>({...r,f:Math.round((88.3+i*(19.4/Math.max(1,a.length-1)))*10)/10,e:E.get(r.ep)}));
 const tune=$('tune'),lcd=$('lcd');
 const pct=f=>(f-88)/20*100;
-$('ticks').innerHTML=Array.from({length:21},(_,i)=>`<i style="left:${pct(88+i)}%"></i>${i%4===0?`<span style="left:${pct(88+i)}%">${88+i}</span>`:''}`).join('')+ST.map(s=>`<i class="st" style="left:${pct(s.f)}%"></i>`).join('');
+$('ticks').innerHTML=Array.from({length:21},(_,i)=>`<i style="left:${pct(88+i)}%"></i>${i%4===0?`<span style="left:${pct(88+i)}%${i===0?';transform:none':i===20?';transform:translateX(-100%)':''}">${88+i}</span>`:''}`).join('')+ST.map(s=>`<i class="st" style="left:${pct(s.f)}%"></i>`).join('');
 let ac=null,noise=null,nGain=null,on=false,cur=null;const players=new Map();
 function audio(){
   if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
