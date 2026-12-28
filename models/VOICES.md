@@ -103,14 +103,15 @@ A few ids serve two characters. An empty voice name means that only the id was k
 
 ## Voices made with Kokoro
 
-[Kokoro](https://pypi.org/project/kokoro-onnx/) is an open speech model that runs on your own computer. The recordings are not in this repository, because `setup_avatar_film.py` makes them again from each film's `voices.py`. Speed 1 is normal. Pitch is in semitones, by playing the recording faster or slower.
+[Kokoro](https://pypi.org/project/kokoro-onnx/) is an open speech model that runs on your own computer. The finished recordings are in each film under `vo/`, with their words and lengths in `vo/lines.json`. `setup_avatar_film.py` does not read them: it makes the same recordings again, as wav files, from each film's `voices.py`. Speed 1 is normal. Pitch is in semitones, by playing the recording faster or slower.
 
 | Character | Kokoro voice | Speed | Pitch | Films |
 |---|---|---|---|---|
-| Mr. Finley | `am_onyx` | .75 to .92, shouting 1.1 | | fish-businessman, the-other-side, on-fire, in-my-way, burger-crash, eel-cave, final-form |
+| Mr. Finley | `am_onyx` | .75 to .92, shouting 1.1 | | fish-businessman, the-other-side, on-fire, in-my-way, burger-crash, eel-cave, final-form, wanted |
 | His boss | `bf_emma` | .90 to .95 | | fish-businessman, on-fire, in-my-way, final-form |
 | Dave | `am_liam` | .90 | | fish-businessman, on-fire, in-my-way |
-| Mr. Finley's children | `af_nova`, `af_bella` | .92, .90 | +3.2, +5.5 | eel-cave |
+| Mr. Finley's children | `af_nova`, `af_bella` | .92, .90 | +3.2, +5.5 | eel-cave, wanted |
+| Mr. Finley's children's mother | `af_heart` | .86 | -1 | wanted |
 | Dry Eye Eel | `bm_lewis` | .75 to .88 | -1.3 | dry-eye-eel, gummy-money, burger-crash, eel-cave, final-form |
 | Tracksuit Crab | `bm_lewis` | .92 | -2.5 | gummy-money, gummy-hoard, burger-crash, goose-toothpaste, final-form |
 | The crab's wife | `bf_isabella` | .92 | | gummy-hoard, final-form |
@@ -138,6 +139,11 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The king | `bm_george` | .90 | -2.5 | force-of-habit |
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
+| Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two |
+| Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two |
+| Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
+| Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
+| Hotel clerk | `bf_emma` | .95 | | mood-lighting |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 
@@ -228,4 +234,4 @@ Used by `record_line.py --character`, from [`voices-kokoro.json`](voices-kokoro.
 
 ## Terms
 
-The recordings in `vo/` are ElevenLabs output, so their use falls under the [ElevenLabs terms](https://elevenlabs.io/terms-of-use) and its prohibited use policy. The Kokoro model and voices are under Apache-2.0. See [CREDITS.md](CREDITS.md).
+The recordings in `vo/` are ElevenLabs output, except in the [films recorded with Kokoro](#voices-made-with-kokoro), so their use falls under the [ElevenLabs terms](https://elevenlabs.io/terms-of-use) and its prohibited use policy. The Kokoro model and voices are under Apache-2.0. See [CREDITS.md](CREDITS.md).

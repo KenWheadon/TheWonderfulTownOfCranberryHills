@@ -26,7 +26,7 @@ Add a line for each of these that appears in your film:
 | Concept car | `assets/cars/car.glb` | [Khronos sample assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) | CC BY 4.0, logos excluded |
 | Manga fonts | `manga/source/fonts` | Google Fonts | SIL OFL 1.1; Luckiest Guy is Apache-2.0. Texts in `licenses/` |
 | Pictures on the cinema wall | `films/one-seat/posters` | Our own films | CC BY 4.0 |
-| Voice recordings | `films/*/vo` | ElevenLabs speech | [ElevenLabs terms](https://elevenlabs.io/terms-of-use) |
+| Voice recordings | `films/*/vo` | ElevenLabs speech in the older films, Kokoro in the [avatar films](AVATAR-FILMS.md) and the newest ones | [ElevenLabs terms](https://elevenlabs.io/terms-of-use); Kokoro is Apache-2.0 |
 
 The animal meshes were converted: scaled, turned, joined into one mesh and saved with their colours.
 

@@ -15,6 +15,8 @@ The tool prints the commands for one test picture. How these films work is in th
 - Code: [`film/`](film/). The shots are the functions at the end of [`shots.py`](film/shots.py)
 - Storyboard, from the finished film: [storyboard.jpg](storyboard.jpg)
 - Voices ([Kokoro](../../VOICES.md#voices-made-with-kokoro)): The man `am_michael`, the cop `am_onyx`
+- Voice recordings: [`vo/`](vo/), one file per line, with words and lengths in [`lines.json`](vo/lines.json)
+- Look tests and reference pictures: [`stills/`](stills/)
 
 The whole film, from `workspace/spaghetti-hands`:
 

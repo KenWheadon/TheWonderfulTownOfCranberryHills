@@ -1,0 +1,123 @@
+{
+ "s1": {
+  "dur": 3.936,
+  "ph": "ɡˈʊd ˌaftənˈuːn. wˈɒn lˈɑːdʒ pˌɛpəɹˈəʊni pˈiːtsə, plˈiːz.",
+  "text": "Good afternoon. One large pepperoni pizza, please.",
+  "who": "S"
+ },
+ "c1": {
+  "dur": 1.4057083333333333,
+  "ph": "wˈʌn lˈɑːɹdʒ pˌɛpɚɹˈoʊni.",
+  "text": "One large pepperoni.",
+  "who": "C"
+ },
+ "s2": {
+  "dur": 1.5745,
+  "ph": "ðɪs ɪz pˈaɪnapəl.",
+  "text": "This is pineapple.",
+  "who": "S"
+ },
+ "c2": {
+  "dur": 0.628,
+  "ph": "jˈɛs.",
+  "text": "Yes.",
+  "who": "C"
+ },
+ "s3": {
+  "dur": 1.76125,
+  "ph": "aɪ ˈɔːdəd pˌɛpəɹˈəʊni.",
+  "text": "I ordered pepperoni.",
+  "who": "S"
+ },
+ "s4": {
+  "dur": 1.5339166666666666,
+  "ph": "ðɪs ɪz ɐ ʃˈuː.",
+  "text": "This is a shoe.",
+  "who": "S"
+ },
+ "c4": {
+  "dur": 0.9475416666666666,
+  "ph": "ɪts ɐ lˈɑːɹdʒ.",
+  "text": "It's a large.",
+  "who": "C"
+ },
+ "s5": {
+  "dur": 1.9105,
+  "ph": "ðɪs ɪz ɐ sˈuːə ɡɹˈeɪt.",
+  "text": "This is a sewer grate.",
+  "who": "S"
+ },
+ "c5": {
+  "dur": 1.0636666666666668,
+  "ph": "wɪð pˌɛpɚɹˈoʊni.",
+  "text": "With pepperoni.",
+  "who": "C"
+ },
+ "s6": {
+  "dur": 1.242875,
+  "ph": "ðats ɪnˈʌf!",
+  "text": "That's enough!",
+  "who": "S"
+ },
+ "c6": {
+  "dur": 1.1804583333333334,
+  "ph": "lˈɑːɹdʒ pˌɛpɚɹˈoʊni.",
+  "text": "Large pepperoni.",
+  "who": "C"
+ },
+ "s7": {
+  "dur": 2.416,
+  "ph": "ðeɪ ˈeɪt ɪt. ðeɪ ˈeɪt ˈɔːl ɒv ɪt.",
+  "text": "They ate it. They ate all of it.",
+  "who": "S"
+ },
+ "s8": {
+  "dur": 2.9102916666666667,
+  "ph": "aɪ wˈeɪtɪd fˈɔːti mˈɪnɪts. aɪ had ɐ kˈuːpɒn!",
+  "text": "I waited forty minutes. I had a coupon!",
+  "who": "S"
+ },
+ "c8": {
+  "dur": 1.6568333333333334,
+  "ph": "dˈuː juː wˈɔnt tʊ ˈɔːɹdɚɹ ɐnˈʌðɚ wˌʌn?",
+  "text": "Do you want to order another one?",
+  "who": "C"
+ },
+ "s9": {
+  "dur": 2.57525,
+  "ph": "wˌɒn. lˈɑːdʒ. pˌɛpəɹˈəʊni.",
+  "text": "One. Large. Pepperoni.",
+  "who": "S"
+ },
+ "c9": {
+  "dur": 1.113125,
+  "ph": "wˈʌn lˈɑːɹdʒ ʃˈuː.",
+  "text": "One large shoe.",
+  "who": "C"
+ },
+ "g0": {
+  "dur": 1.6213333333333333,
+  "text": "Pizza! Pizza! Pizza!",
+  "who": "gnome"
+ },
+ "g1": {
+  "dur": 1.792,
+  "text": "Pepperoni! Yes! Pepperoni!",
+  "who": "gnome"
+ },
+ "g2": {
+  "dur": 2.8373333333333335,
+  "text": "Get the pizza! Go, go, go!",
+  "who": "gnome"
+ },
+ "g3": {
+  "dur": 3.2,
+  "text": "Mmm! Mmm. Oh, that is good.",
+  "who": "gnome"
+ },
+ "g4": {
+  "dur": 2.304,
+  "text": "Pizza pizza pizza pizza!",
+  "who": "gnome"
+ }
+}

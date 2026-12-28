@@ -38,10 +38,12 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Served Cold](served-cold/) | 40 | 2:23 | [49. Served cold](https://www.youtube.com/watch?v=BUgEWo8oj74&list=PLNmQumVO6xuE) | Shrimp Detective hunts Melikoi, a jealous blue shrimp with spaghetti eye beams, who is standing right behind him. |
 | [Second Opinion](second-opinion/) | 47 | 2:37 | [50. Second Opinion](https://www.youtube.com/watch?v=1u8NDWISGxg&list=PLNmQumVO6xuE) | Shrimp Detective takes his spaghetti wife to every expert there is. The hot dog vendor fixes her. |
 | [Noise Complaint](noise-complaint/) | 50 | 2:40 |  | Shrimp Detective follows up on four hundred noise complaints, and then goes by looks. When he meets a man who really is far too loud, he is out of bullets. First draft, not published yet, with the video in the folder. |
+| [Lunch Ends at Two](lunch-ends-at-two/) | 41 | 1:57 |  | Mr. Noon, a gunslinger with a clock for a head, wants a bowl of soup. Soup is ready at 2:00, lunch ends at 2:00, and he winds time back until he fits in between. Not published yet, with the video in the folder. |
+| [Mood Lighting](mood-lighting/) | 30 | 1:35 |  | Fat Rat and Disco Toad want to light a candle and read a lovely book, and will only do it with a matchbook. Not published yet, with the video in the folder. |
 
 ## Avatar films
 
-These 16 use other bodies and other voices than the films above, and their own setup tool. Start with the [avatar film guide](../AVATAR-FILMS.md). `layout-avatar.json` lists what the tool puts together.
+These 17 use other bodies and other voices than the films above, and their own setup tool. Start with the [avatar film guide](../AVATAR-FILMS.md). `layout-avatar.json` lists what the tool puts together.
 
 | Film | Shots | Length | Episode | Story |
 |---|---|---|---|---|
@@ -61,3 +63,4 @@ These 16 use other bodies and other voices than the films above, and their own s
 | [Force of Habit](force-of-habit/) | 28 | 1:20 | [32. Force of habbit](https://www.youtube.com/watch?v=cinZWl7DcWU&list=PLNmQumVO6xuE) | A jester who is cured. He only juggles his own three balls. And a pie, a hat, a chicken, a baby and the king. |
 | [Dry Eye Eel Cave](eel-cave/) | 21 | 1:11 | [40. Cave diving](https://www.youtube.com/watch?v=Tb5S1oP4J_w&list=PLNmQumVO6xuE) | Dry Eye Eel and Mr. Finley walk into a cave and become part of it. Somewhere, a family has an empty chair. |
 | [Final Form, the episode](final-form/) |  | 15:00 | [35](https://www.youtube.com/watch?v=GQ7wHO9lm5s&list=PLNmQumVO6xuE), [36](https://www.youtube.com/watch?v=ivwEUxm705k&list=PLNmQumVO6xuE), [37](https://www.youtube.com/watch?v=SicVx_2BZzQ&list=PLNmQumVO6xuE), [38](https://www.youtube.com/watch?v=UAnDxj-4k0E&list=PLNmQumVO6xuE). The Form, parts 1 to 4 | Mr. Finley has to file Form 9 by five, or be put out. Box 1 asks: "What are you?" |
+| [Wanted](wanted/) | 36 | 2:00 |  | Mr. Finley's family puts up wanted posters to get him home. He thinks the law is after him and burns them all. |

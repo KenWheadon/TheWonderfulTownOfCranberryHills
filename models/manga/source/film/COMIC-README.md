@@ -40,6 +40,14 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 
 `python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository. Chapter 5 needs `--blue` as well.
 
+## Chapter 4, redrawn
+`film4/panels.py` and `film4/letters.py` hold the redrawn chapter, 40 pages with the cover. The first version (30 pages) is in the git history. `film4/` also needs links to `film/melt.py`, `film/spag.py` and `film/trim.py` (these replace the film's own `spag.py`).
+
+- `film4/wife.py` draws Shrimp's wife with thick noodles wound round her: `wind` while she sits, `sag` when she lets go, `drop` for her hat and pearls in the air.
+- In `half(who, cut, ...)` the cut can slant: give `(a point, the direction that is spaghetti)` instead of a height. `wings` leaves Dennis's wings in the air, `ball` is a single falling meatball.
+- `barrel` in `film4/letters.py` is the view out of the gun.
+- `python film/screenbook.py OUT.pdf TITLE ~/w/pages4 4` binds it.
+
 ## Chapter 5, draft 3
 38 pages and 96 panels, in chapter 1's draft 2 style (`PRINT=DRAFT2=True`). Set up `served-cold` with `setup_film.py`, rename its `film/` to `film5/`, lay `source/film5/` over it, and link the shared scripts from `source/film/` into it, `trim.py`, `melt.py` and `spag.py` too. The voices go in `c5/vo/`.
 
@@ -47,3 +55,5 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - `inkable()` in `film5/film.py` thickens the eye beams and the noodle ball.
 - `ink.py` puts a white edge round the sunglasses, or they vanish under the black hat brim.
 - `screenbook.py OUT.pdf TITLE ~/w/pages5 5` keeps Melikoi's blue in the PDF.
+- The fire hydrant is red (`ink.py`), and `HATON` sets his hat on it.
+- The last line is "I paid forty.", after the $9.99 tag. The film still says "I know."

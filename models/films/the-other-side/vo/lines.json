@@ -1,0 +1,57 @@
+{
+ "f1": {
+  "dur": 2.3287916666666666,
+  "ph": "maɪ ˈɑːfɪs ɪz ɹˈaɪt əkɹˌɑːs ðə stɹˈiːt.",
+  "text": "My office is right across the street."
+ },
+ "f2": {
+  "dur": 1.6033333333333333,
+  "ph": "ðeɪɚ ɡˌoʊɪŋ ɐ lˈɪɾəl fˈæst.",
+  "text": "They're going a little fast."
+ },
+ "f3": {
+  "dur": 1.722125,
+  "ph": "aɪl dʒˈʌst pˈʊʃ ðə bˈʌʔn.",
+  "text": "I'll just push the button."
+ },
+ "f4": {
+  "dur": 1.2157916666666666,
+  "ph": "aɪ nˈiːdᵻd ðˈæt.",
+  "text": "I needed that."
+ },
+ "l1": {
+  "dur": 1.9780833333333334,
+  "ph": "juː dʒˈʌst ɡˈəʊ, dˈiə.",
+  "text": "You just go, dear."
+ },
+ "f5": {
+  "dur": 1.6633333333333333,
+  "ph": "oʊkˈeɪ. maɪ tˈɜːn.",
+  "text": "Okay. My turn."
+ },
+ "f6": {
+  "dur": 1.30825,
+  "ph": "ðɪs ɪz wˈɜːs.",
+  "text": "This is worse."
+ },
+ "f7": {
+  "dur": 1.131875,
+  "ph": "ˈæftɚ juː.",
+  "text": "After you."
+ },
+ "f8": {
+  "dur": 0.922375,
+  "ph": "fˈaɪnəli.",
+  "text": "Finally."
+ },
+ "f9": {
+  "dur": 0.7522916666666667,
+  "ph": "nˈoʊ.",
+  "text": "No."
+ },
+ "f10": {
+  "dur": 1.8641666666666667,
+  "ph": "ɛkskjˈuːs mˌiː. tʃˈɪkɪn?",
+  "text": "Excuse me. Chicken?"
+ }
+}
