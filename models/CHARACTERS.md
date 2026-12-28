@@ -67,7 +67,7 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 |---|---|---|
 | Mr. Finley | `cast.Fin`, his head `fish.FishHead` | burger-crash |
 | Mr. Finley on fire, and his cigarettes | `burn.burning()`, `burn.Cig`, painted by `fx.py` | burger-crash |
-| Mr. Finley's family | `home.family()` | eel-cave |
+| Mr. Finley's family | `home.family()`; `fam.family()` is the newer copy, for outdoors | eel-cave, wanted |
 | His boss, Dave | `cast.people()` | burger-crash |
 | Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws` | burger-crash; final-form |
 | Dry Eye Eel as a cave | `cave.py` | eel-cave |

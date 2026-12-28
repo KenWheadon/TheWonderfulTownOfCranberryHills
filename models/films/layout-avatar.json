@@ -409,5 +409,60 @@
     ]
    }
   }
+ },
+ "wanted": {
+  "code": ".",
+  "copy": [
+   [
+    "eel-cave/film/burn.py",
+    "burn.py"
+   ],
+   [
+    "eel-cave/film/cast.py",
+    "cast.py"
+   ],
+   [
+    "eel-cave/film/fish.py",
+    "fish.py"
+   ],
+   [
+    "eel-cave/film/kit.py",
+    "kit.py"
+   ],
+   [
+    "eel-cave/film/lip.py",
+    "lip.py"
+   ],
+   [
+    "eel-cave/film/office.py",
+    "office.py"
+   ],
+   [
+    "eel-cave/film/render.py",
+    "render.py"
+   ],
+   [
+    "eel-cave/film/fxall.py",
+    "fxall.py"
+   ],
+   [
+    "gummy-money/film/car.py",
+    "car.py"
+   ],
+   [
+    "gummy-money/film/env.py",
+    "env.py"
+   ],
+   [
+    "wanted/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python wanted.py test 640 4 walk@.5",
+   "v/bin/python fx.py still walk_.5"
+  ],
+  "picture": "t/walk_.5.jpg"
  }
 }

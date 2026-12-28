@@ -42,7 +42,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 
 ## Avatar films
 
-These 16 use other bodies and other voices than the films above, and their own setup tool. Start with the [avatar film guide](../AVATAR-FILMS.md). `layout-avatar.json` lists what the tool puts together.
+These 17 use other bodies and other voices than the films above, and their own setup tool. Start with the [avatar film guide](../AVATAR-FILMS.md). `layout-avatar.json` lists what the tool puts together.
 
 | Film | Shots | Length | Episode | Story |
 |---|---|---|---|---|
@@ -62,3 +62,4 @@ These 16 use other bodies and other voices than the films above, and their own s
 | [Force of Habit](force-of-habit/) | 28 | 1:20 | [32. Force of habbit](https://www.youtube.com/watch?v=cinZWl7DcWU&list=PLNmQumVO6xuE) | A jester who is cured. He only juggles his own three balls. And a pie, a hat, a chicken, a baby and the king. |
 | [Dry Eye Eel Cave](eel-cave/) | 21 | 1:11 | [40. Cave diving](https://www.youtube.com/watch?v=Tb5S1oP4J_w&list=PLNmQumVO6xuE) | Dry Eye Eel and Mr. Finley walk into a cave and become part of it. Somewhere, a family has an empty chair. |
 | [Final Form, the episode](final-form/) |  | 15:00 | [35](https://www.youtube.com/watch?v=GQ7wHO9lm5s&list=PLNmQumVO6xuE), [36](https://www.youtube.com/watch?v=ivwEUxm705k&list=PLNmQumVO6xuE), [37](https://www.youtube.com/watch?v=SicVx_2BZzQ&list=PLNmQumVO6xuE), [38](https://www.youtube.com/watch?v=UAnDxj-4k0E&list=PLNmQumVO6xuE). The Form, parts 1 to 4 | Mr. Finley has to file Form 9 by five, or be put out. Box 1 asks: "What are you?" |
+| [Wanted](wanted/) | 36 | 2:00 |  | Mr. Finley's family puts up wanted posters to get him home. He thinks the law is after him and burns them all. |

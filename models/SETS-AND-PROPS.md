@@ -53,6 +53,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Cinema lobby with box office | `lobby.py` | one-seat |
 | Medieval street, throne room | `town.py` | force-of-habit |
 | Cave, stone eel mountain, Finley family dining room | `cave.py`, `home.py` | eel-cave |
+| Wanted posters that burn from the middle, town notice board, staple gun, milk carton | `posters.py` | wanted |
 | Bureau of Forms: lobby, basement, marble steps | `kit/bureau.py` | final-form |
 | Mr. Finley's apartment | `group1/flat.py` | final-form |
 
