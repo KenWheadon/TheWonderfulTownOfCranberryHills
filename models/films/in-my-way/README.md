@@ -15,6 +15,8 @@ The tool prints the commands for one test picture. How these films work is in th
 - Code: [`film/`](film/). The shots are the functions at the end of [`film.py`](film/film.py)
 - Storyboard, from the finished film: [storyboard.jpg](storyboard.jpg)
 - Voices ([Kokoro](../../VOICES.md#voices-made-with-kokoro)): Mr. Finley `am_onyx`, the boss `bf_emma`, Dave `am_liam`, the passenger `af_nova`, announcements `af_kore`, people who get hit `am_puck`, `af_bella`, `am_michael`, `bm_george`, `af_sarah`, `am_echo`
+- Voice recordings: [`vo/`](vo/), one file per line, with words and lengths in [`lines.json`](vo/lines.json)
+- Look tests and reference pictures: [`stills/`](stills/)
 
 The whole film, from `workspace/in-my-way`:
 

@@ -15,6 +15,8 @@ The tool prints the commands for one test picture. How these films work is in th
 - Code: [`film/`](film/). The shots are the functions at the end of [`film.py`](film/film.py)
 - Storyboard, from the finished film: [storyboard.jpg](storyboard.jpg)
 - Voices ([Kokoro](../../VOICES.md#voices-made-with-kokoro)): Sewer Man `bm_george`, Deb `af_kore`, gnomes `am_puck`, `am_fenrir`, `bm_fable`, `am_echo`, `bm_lewis` (one line each, in `voices_gnomes.py`)
+- Voice recordings: [`vo/`](vo/), one file per line, with words and lengths in [`lines.json`](vo/lines.json)
+- Look tests and reference pictures: [`stills/`](stills/)
 
 The whole film, from `workspace/sewer-man`:
 
