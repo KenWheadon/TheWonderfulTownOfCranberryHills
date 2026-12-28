@@ -375,14 +375,14 @@ body.rugpull #desk{animation:pulled .9s ease-in-out}
 /* custom citizens */
 .emo{position:relative;display:grid;place-items:center;height:92%;aspect-ratio:3/4;margin-right:8%;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 10px 12px #0007)}
 .emo i{font-style:normal;position:absolute;line-height:1}
-.emo .b{font-size:var(--s,9em);bottom:4%}
-.emo .h{font-size:calc(var(--s,9em)*.5);top:-4%}
-.emo .x{font-size:calc(var(--s,9em)*.38);right:-14%;bottom:10%}
+.emo .b{font-size:var(--s,120px);bottom:4%}
+.emo .h{font-size:calc(var(--s,120px)*.5);bottom:calc(4% + var(--s,120px)*.78)}
+.emo .x{font-size:calc(var(--s,120px)*.38);right:-14%;bottom:10%}
 .show .emo{--s:min(28vw,170px)}
 .ico .emo,.chip .emo{height:100%;margin:0;--s:20px;filter:none}
 .file .pic .emo{height:100%;margin:auto;--s:150px}
 .minitv{position:relative;aspect-ratio:4/3;border:10px solid #7a4a24;border-radius:16px;overflow:hidden;background:var(--bg,#1f8a80);display:flex;justify-content:flex-end;align-items:flex-end}
-.minitv .emo{--s:100px;height:90%}
+.minitv .emo{--s:min(30vw,130px);height:90%}
 .minitv .lower{bottom:8%}
 .reg fieldset{margin:0 0 8px}
 .reg .grid{display:flex;flex-wrap:wrap;gap:4px}
