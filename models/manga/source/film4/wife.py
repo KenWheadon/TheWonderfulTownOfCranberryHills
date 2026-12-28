@@ -21,12 +21,11 @@ def wound(P,N,n,k,step,rg,rad,fall=.45):
 def loose(P,N,n,k,rg,L=(.06,.20),low=.35):
     """ends that have come undone and hang"""
     f=np.nonzero((N[:,2]<-low))[0]; i=rg.choice(f,n); d=N[i]*.5+np.array([0,0,-1.])+rg.normal(0,.22,(n,3)); d/=np.linalg.norm(d,axis=1,keepdims=True); return melt.burst(P[i],d,k,rg.uniform(*L,n),rg,.022,.9,.0)
-def figure(w):
-    P=[]; O=[o for o in w.body if len(o.data.polygons)]; return O
 def clear(w):
     for o in [w.s.o,w.s.core,w.s.cap,w.s.leaf]+[m[0] for m in w.s.meat]: o.animation_data_clear(); o.hide_render=True
-def wind(R,n=950,k=30,rad=RAD,ends=46,seed=2,feel=True):
-    w=her(R); clear(w); O=figure(w); big=[o for o in O if max(o.dimensions)>.0]; P,N=skin(big); rg=np.random.default_rng(seed); A=list(wound(P,N,n,k,rad*1.75,rg,rad)); T=melt.tubes(A,rad,'runner_wife',-.62); T+=melt.tubes(list(loose(P,N,ends,k,rg)),rad,'runner_ends',-.62); R.PT['w']=tuple(w.eye); R.PT['hat']=tuple(w.hat.matrix_world.translation); return w,P,N
+def wind(R,n=950,k=30,rad=RAD,ends=46,seed=2):
+    w=her(R); clear(w); P,N=skin([o for o in w.body if len(o.data.polygons) and len(o.data.vertices)!=1848])      # 1848: her feelers, too thin to wind anything round
+    rg=np.random.default_rng(seed); A=list(wound(P,N,n,k,rad*1.75,rg,rad)); T=melt.tubes(A,rad,'runner_wife',-.62); T+=melt.tubes(list(loose(P,N,ends,k,rg)),rad,'runner_ends',-.62); R.PT['w']=tuple(w.eye); R.PT['hat']=tuple(w.hat.matrix_world.translation); return w,P,N
 def sag(R,cut=.98,fly=60,seed=3):
     """she lets go from the hem up: over `cut` she is still wound tight, under it the noodles hang loose and spill"""
     w,P,N=wind(R,n=1); 

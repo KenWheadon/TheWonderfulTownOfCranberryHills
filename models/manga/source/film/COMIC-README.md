@@ -36,3 +36,11 @@ New dialogue only needs `letters.py` changed and the last three steps from `page
 - `page(...)` takes slanted gutters: the height of each row's lower edge at the left and at the right, and the top and bottom of every upright gutter.
 
 `python film/screenbook.py OUT.pdf TITLE ~/w/pages` binds the pages at their trimmed size for reading on a screen.
+
+## Chapter 4, draft 2
+`film4/panels.py` and `film4/letters.py` hold draft 2, 40 pages with the cover. Draft 1 is `angel-hair-chapter-4.pdf`; its panels are in the git history. `film4/` also needs links to `film/melt.py`, `film/spag.py` and `film/trim.py` (these replace the film's own `spag.py`).
+
+- `film4/wife.py` draws Shrimp's wife with thick noodles wound round her: `wind` while she sits, `sag` when she lets go, `drop` for her hat and pearls in the air.
+- In `half(who, cut, ...)` the cut can slant: give `(a point, the direction that is spaghetti)` instead of a height. `wings` leaves Dennis's wings in the air, `ball` is a single falling meatball.
+- `barrel` in `film4/letters.py` is the view out of the gun.
+- `python film/screenbook.py OUT.pdf TITLE ~/w/pages4 4` binds it.
