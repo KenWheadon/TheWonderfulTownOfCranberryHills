@@ -1,0 +1,7 @@
+gun|second-opinion/film|@b/gun.py|--side 0 --res 640x560
+spag|second-opinion/film|@b/spag.py|--side 10 --up 25 --res 480x360
+fly1|second-opinion/film|@b/fly.py;T0=1.0|--rot 0,90,90 --side 0 --up 4 --res 720x380
+fly2|second-opinion/film|@b/fly.py;T0=1.25|--rot 0,90,90 --side 0 --up 4 --res 720x380
+fly3|second-opinion/film|@b/fly.py;T0=1.5|--rot 0,90,90 --side 0 --up 4 --res 720x380
+fly4|second-opinion/film|@b/fly.py;T0=1.75|--rot 0,90,90 --side 0 --up 4 --res 720x380
+snail|business-is-good/film|import snail; s=snail.Snail(dict(at=(0,0),yaw=90,blinks=[]))|--yaw 90 --side 0 --up 6 --res 640x400

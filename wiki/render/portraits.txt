@@ -1,0 +1,62 @@
+3|second-opinion/film|import shrimp; h=shrimp.shrimp()|--pose 37_01 --t .5 --side 12
+57|second-opinion/film|import mel; h=mel.melikoi()|--pose 37_01 --t .5 --side 12
+56|second-opinion/film|import opinion; h=opinion.salandra()|--pose 37_01 --t .5 --side 12
+21|second-opinion/film|import moth; h=moth.dennis()|--pose 37_01 --t .5 --side 12
+32|second-opinion/film|import gown; h=gown.judge()|--pose 37_01 --t .5 --side 12
+50|second-opinion/film|import gown; h=gown.prosecutor()|--pose 37_01 --t .5 --side 12
+43|second-opinion/film|import eel; h=eel.eel()|--pose 37_01 --t .5 --side 12
+12|second-opinion/film|import oldcast; h=oldcast.clown()|--pose 37_01 --t .5 --side 12
+1|second-opinion/film|import people; h=people.chef()|--pose 37_01 --t .5 --side 12
+7|second-opinion/film|import folk; h=folk.pig()|--pose 37_01 --t .5 --side 12
+28|second-opinion/film|import cyclops; h=cyclops.cyclops()|--pose 37_01 --t .5 --side 12
+59|second-opinion/film|import ew; h=ew.witness()|--pose 37_01 --t .5 --side 12
+61|second-opinion/film|import opinion; h=opinion.vendor()|--pose 37_01 --t .5 --side 12
+67|second-opinion/film|import folk; h=folk.granny()|--pose 37_01 --t .5 --side 12
+68|second-opinion/film|import folk; h=folk.gymbro()|--pose 37_01 --t .5 --side 12
+8|second-opinion/film|import cast; h=cast.gamer()|--pose 37_01 --t .5 --side 12
+70|second-opinion/film|import cast; h=cast.kicker()|--pose 37_01 --t .5 --side 12
+60|second-opinion/film|import opinion; opinion.ward()|--side 30 --up 28 --keep=-.6,-.35,0.001,.35,.4,.7 --res 600x480
+62|second-opinion/film|import opinion, actor; from mathutils import Vector as V\nfor i,f in enumerate([opinion.doctor,opinion.surgeon,opinion.shrink,opinion.rocket]): h=f(); actor.Actor(h,'37_01',at=((i-1.5)*.75,0),yaw=0,t0=2.,time=.5,plant=True,look=lambda t:(V((0,-5,1.6)),1.)).bake([1])|--side 8 --res 760x520
+44|second-opinion/film|import eel; h=eel.eel()|--pose 37_01 --t 1.2 --side -14
+55|business-meh/film|import cat; h=cat.meh()|--pose 37_01 --t .5 --side 12
+34|business-meh/film|import frogs; lineup([lambda:frogs.frog('boss'),lambda:frogs.frog('deal'),lambda:frogs.frog('big'),lambda:frogs.frog('small')])|--side 8 --res 760x520
+29|business-meh/film|import nana; h=nana.nana()|--pose 37_01 --t .5 --side 12
+46|business-meh/film|import nana; h=nana.todd()|--pose 37_01 --t .5 --side 12
+36|business-meh/film|import uniform; h=uniform.mallcop()|--pose 37_01 --t .5 --side 12
+40|business-meh/film|import uniform; h=uniform.cop()|--pose 37_01 --t .5 --side 12
+66|business-meh/film|import uniform as U; h=U.man('african',0.,'average','skin_young_african_female.jpg','hair_afro01','outfit_female_elegantsuit01',(.16,.035,.06),brow='eyebrows_eyebrow004',fem=True)|--pose 37_01 --t .5 --side 12
+71|business-meh/film|import cast2; h=cast2.mark()|--pose 37_01 --t .5 --side 12
+54|nugget/film|import nug; from mathutils import Matrix; n=nug.Nug(); n.pose(1,Matrix.Identity(4),{})|--side 14
+63|nugget/film|import nug; from mathutils import Matrix; n=nug.Fry(); n.pose(1,Matrix.Identity(4),{})|--side 14
+65|nugget/film|import gull; g=gull.Gull()|--side 30
+64|nugget/film|import staff; h=staff.dylan()|--pose 37_01 --t .5 --side 12
+22|business-is-good/film|import snail; s=snail.Snail(dict(at=(0,0),yaw=0,blinks=[]))|--side 40
+23|business-is-good/film|import zebra; h=zebra.zebra()|--pose 37_01 --t .5 --side 12
+51|business-is-good/film|import man; h=man.man()|--pose 37_01 --t .5 --side 12
+53|job-security/film|import crew; h=crew.chief()|--pose 37_01 --t .5 --side 12
+42|job-security/film|import crew; h=crew.brenda()|--pose 37_01 --t .5 --side 12
+52|job-security/film|import crew; h=crew.kevin()|--pose 37_01 --t .5 --side 12
+38|job-security/film|import crew; lineup([crew.chief,crew.brenda,crew.kevin])|--side 8 --res 720x520
+18|finger-food/film|import paws; h=paws.man(hands=True)|--pose 37_01 --t .5 --side 12
+41|short-stack/film|@b/pancake.py|--side 12
+30|duck-machine/film|import gary; g=gary.Gary()|--side 14
+31|duck-machine/film|import ducks; d=ducks.Denise()|--side 14
+14|duck-machine/film|import ducks; d=ducks.Duck('white',1.)|--side 30
+73|duck-machine/film|import resto; h=resto.waiter()|--pose 37_01 --t .5 --side 12
+5|return-window/film|import haunt; b=haunt.Haunt()|--side 14
+4|ghost-toasters/gt|import kitchen; t=kitchen.toaster()|--side 20
+78|ghost-toasters/gt|import kitchen; t=kitchen.fridge()|--side 20
+45|shell-company/film|import troupe; h=troupe.guy()|--pose 37_01 --t .5 --side 12
+47|loose-change/film|import crowd; h=crowd.dot()|--pose 37_01 --t .5 --side 12
+74|loose-change/film|import crowd; h=crowd.nelson()|--pose 37_01 --t .5 --side 12
+75|loose-change/film|import crowd; h=crowd.kaylee()|--pose 37_01 --t .5 --side 12
+24|omakase/film|import people; lineup([lambda:people.seal(0),lambda:people.seal(1),lambda:people.seal(2)])|--side 8 --res 720x520
+76|the-bowl/bowl|import crew; lineup([lambda:crew.agent(1),lambda:crew.agent(2)])|--side 8 --res 640x520
+58|al-dente/film|import noir; h=noir.client()|--pose 37_01 --t .5 --side 12
+39|mane-street/film|import unicorn as U; u=U.Unicorn(lambda t:(U.grounded(U.stand()),(0,0,0),0,0),24,[1])|--side 60
+10|mane-street/film|import json; from character import Human; h=Human(json.load(open('cast.json')),'human','mpfb')|--side 12
+20|rugnarok/rugn|import levi; L=levi.Levi(light=False)|--side 25 --up 15
+13|al-dente/film|import street; r=street.Rug(0,0)|--side 0 --up 55
+17|omakase/film|import animals; o=animals.animal('llama')|--side 35
+35|omakase/film|@b/llamas.py|--side 30
+19|omakase/film|import animals; o=animals.animal('goose')|--side 35
