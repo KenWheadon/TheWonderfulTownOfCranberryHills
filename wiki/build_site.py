@@ -98,7 +98,7 @@ def main():
             styles[f.strip()] = style
     data["radio"] = [{"src": f"art/radio/{p.name}", "ep": by_film[p.stem]["id"],
                       "style": styles.get(p.stem, "Film score")}
-                     for p in sorted((ART / "radio").glob("*.m4a"), key=lambda p: by_film.get(p.stem, {}).get("number", 999))
+                     for p in sorted((ART / "radio").glob("*.mp3"), key=lambda p: by_film.get(p.stem, {}).get("number", 999))
                      if p.stem in by_film]
 
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
