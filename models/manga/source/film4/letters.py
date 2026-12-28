@@ -128,8 +128,7 @@ L={
 '38a':[b((.26,.15),'A SHRIMP.','s',size=84,tail=.85),b((.74,.66),'IN A\nTRENCH COAT.','s',size=84,tail=.4)],
 '39a':[jp((.15,.82),'ジー',150,jit=.02)],
 '39b':[jp((.80,.13),'！？',210,jit=0,fill=R)],
-'40a':[jp((.50,.46),'ムムム',90,grow=.3)],
-'40b':[b((.34,.88),'THAT COULD BE ANYBODY.','s',size=72,tail=.3)],
+'40a':[b((.27,.86),'THAT COULD\nBE ANYBODY.','s',size=88,tail=.45)],
 '41a':[]}
 def barrel(C,w,h):
     """what the gun sees: a round hole with everything else black, and the grooves inside"""
