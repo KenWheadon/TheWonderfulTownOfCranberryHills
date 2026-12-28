@@ -189,5 +189,5 @@ def build(shot,mode,frames):
                 if m.type=='SUBSURF': m.render_levels=min(1,m.render_levels)
     r.use_motion_blur=False; v=sc.view_settings; v.view_transform='AgX'; v.look='AgX - Medium High Contrast'; v.exposure=shot.get('exposure',.6 if set_=='street' else .4 if set_=='title' else .5 if set_=='home' else .85); r.image_settings.file_format='PNG'; r.image_settings.compression=15
     def tick(f): sc.frame_set(f); [x.tick(T(f)) for x in TICK]
-    R.A=A; R.T=T; R.hits=[(*(k.get('at') or tuple(A[k['what']].at)[:2]),k.get('z',0)+k.get('mid',.9)) for k in shot.get('hit',[])]; R.go=tick; R.N=NF; R.sc=sc; R.anim=bool(shot.get('hit') or shot.get('anim')) or bool((A['s'].d.get('gun') or {}).get('shots') if 's' in A else 0) or 'dim' in shot; return R
+    R.A=A; R.THING=THING; R.bag=bag; R.T=T; R.hits=[(*(k.get('at') or tuple(A[k['what']].at)[:2]),k.get('z',0)+k.get('mid',.9)) for k in shot.get('hit',[])]; R.go=tick; R.N=NF; R.sc=sc; R.anim=bool(shot.get('hit') or shot.get('anim')) or bool((A['s'].d.get('gun') or {}).get('shots') if 's' in A else 0) or 'dim' in shot; return R
 if __name__=='__main__': NS.BUILD[0]=build; NS.main()

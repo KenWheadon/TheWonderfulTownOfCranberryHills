@@ -15,11 +15,11 @@ SPAN={'':28,
 
       '2':30,
 
-      '3':24,
+      '3':32,
 
-      '4':30,
+      '4':40,
 
-      '5':32,
+      '5':38,
 
       '6':38}
 FIRST={k:5+sum(list(SPAN.values())[:i]) for i,k in enumerate(SPAN)}      # the book page each chapter's cover falls on
