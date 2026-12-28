@@ -40,6 +40,10 @@ Each entry gives the code that builds the character and the film to copy it from
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food |
 | Eye Witness | `ew.witness()` | second-opinion |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
+| The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
+| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint |
+| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint |
+| The cricket | `noise.cricket()` | noise-complaint |
 | Gary the vending machine | `gary.Gary` | duck-machine |
 | Denise and the ducks | `ducks.Denise`, `ducks.Duck` | duck-machine |
 | Haunted Blender | `haunt.Haunt` | return-window |

@@ -25,6 +25,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Wet night street, detective's office, chief's office | `noir.py` | second-opinion |
 | Dining room | `home.py` | second-opinion |
 | Clinic, operating theatre, hospital corridor, rocket lab, launch pad, space, hot dog cart | `opinion.py` | second-opinion |
+| Library with a counter | `noise.library()` | noise-complaint |
+| One-man band with speakers, gong, megaphones and a chainsaw, on the night street | `noise.Band` | noise-complaint |
 | Gambling den | `den.py` | the-cut |
 | Border post, shopping street, mall | `places.py` | duty-free |
 | Museum, Nana's living room | `rooms.py` | on-my-break |
@@ -72,6 +74,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Flying slices that stick to faces | `deli.py` | loose-change |
 | Long carpet pulled along any path | `run.Runner` | no-standing |
 | Explosions, debris, puffs | `food.py` | shell-company |
+| Revolver loaded bullet by bullet | `noise.loading` | noise-complaint |
+| Police car with flashing lights | `noise.police` | noise-complaint |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -89,7 +93,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 
 | Style | Film |
 |---|---|
-| Noir jazz quartet | al-dente, second-opinion |
+| Noir jazz quartet | al-dente, second-opinion, noise-complaint |
 | Bar blues, spaghetti western | the-cut |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem |

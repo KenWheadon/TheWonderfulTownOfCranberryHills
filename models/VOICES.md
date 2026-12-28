@@ -1,6 +1,6 @@
 # Voices
 
-**Record new lines with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), in every film.** It is free and runs on your own computer, without an account or a key. ElevenLabs is only how the finished recordings of 33 older films were made. You do not need it, and nobody has to connect it.
+**Record new lines with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), in every film.** It is free and runs on your own computer, without an account or a key. ElevenLabs is only how the finished recordings of 34 older films were made. You do not need it, and nobody has to connect it.
 
 ## Record a new line
 
@@ -14,7 +14,7 @@ venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened.
 
 The first run downloads the voice model, about 350 MB, from GitHub. The name of the line (`v1`) is what `shots.py` and `mix.py` call it.
 
-**Which voice.** `--character` looks the name up in [`voices-kokoro.json`](voices-kokoro.json), which has a voice for every character of the 33 ElevenLabs films, also listed [below](#the-elevenlabs-cast-in-kokoro). To change a character's voice for good, change it there. For a new character, give `--voice`, `--speed`, `--pitch` and `--lift` yourself, then add the choice to the file. A Kokoro voice does not sound the same as the old recordings, so use one or the other for a character within a film, and say so if a film mixes the two.
+**Which voice.** `--character` looks the name up in [`voices-kokoro.json`](voices-kokoro.json), which has a voice for every character of the first 33 ElevenLabs films, also listed [below](#the-elevenlabs-cast-in-kokoro). The new people in `noise-complaint` have none yet. To change a character's voice for good, change it there. For a new character, give `--voice`, `--speed`, `--pitch` and `--lift` yourself, then add the choice to the file. A Kokoro voice does not sound the same as the old recordings, so use one or the other for a character within a film, and say so if a film mixes the two.
 
 If something stops you from recording, such as a blocked download, tell the person you work for at once, and what would fix it.
 
@@ -63,7 +63,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Bowl announcer |  | `GajVvhZvi2sVN7lYuhtB` |  | the-bowl |
 | FBI lead agent |  | `M9UAxraM2w5tCjpOaIB0` |  | the-bowl |
 | FBI agent one |  | `MYiFAKeVwcvm4z9VsFAR` |  | the-bowl |
-| Detective Shrimp | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion |
+| Detective Shrimp | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint |
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
 | Eye Witness |  | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair |
 | Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold |
@@ -99,7 +99,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Dylan |  | `B6uUx2p7cRgxseOUyP6P` | checked out | nugget |
 | The chosen nugget |  | `RDSy0QN68yhrjuOgqzQ4` | overjoyed | nugget |
 
-A few ids serve two characters. An empty voice name means that only the id was kept.
+A few ids serve two characters. An empty voice name means that only the id was kept. The ids of the seven other speakers in `noise-complaint` were not kept.
 
 ## Voices made with Kokoro
 
@@ -139,7 +139,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
 
-`voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the 33 films, so they sound different there, and new lines for those films use the voices below.
+`voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 
 ### The ElevenLabs cast in Kokoro
 

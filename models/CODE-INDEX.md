@@ -6,7 +6,7 @@ Made by reading the code; signatures are exact. `python models/tools/code_index.
 
 ## actor
 
-[`films/second-opinion/film/actor.py`](films/second-opinion/film/actor.py) (in 27 films)
+[`films/noise-complaint/film/actor.py`](films/noise-complaint/film/actor.py) (in 28 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -64,7 +64,7 @@ Animals as single meshes with painted colours, facing -Y, standing on the floor.
 
 ## bank
 
-[`films/second-opinion/film/bank.py`](films/second-opinion/film/bank.py) (in 16 films)
+[`films/noise-complaint/film/bank.py`](films/noise-complaint/film/bank.py) (in 17 films)
 
 First National Bank: the street front, the marble hall, the teller's window, and the giant burger ticker.
 
@@ -84,7 +84,7 @@ First National Bank: the street front, the marble hall, the teller's window, and
 
 ## base
 
-[`films/second-opinion/film/base.py`](films/second-opinion/film/base.py) (in 22 films)
+[`films/noise-complaint/film/base.py`](films/noise-complaint/film/base.py) (in 23 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -111,7 +111,7 @@ Shared helpers: materials, boxes, imports, skinned creatures.
 
 ## bike
 
-[`films/second-opinion/film/bike.py`](films/second-opinion/film/bike.py) (in 11 films)
+[`films/noise-complaint/film/bike.py`](films/noise-complaint/film/bike.py) (in 12 films)
 
 The tandem: modelled in metres, front towards -Y, wheels on z=0. key(frame, matrix, metres rolled, crank angle).
 
@@ -164,7 +164,7 @@ The stunt bowl: a wooden wall-of-death bowl with a flat floor, a curved transiti
 
 ## cast
 
-[`films/second-opinion/film/cast.py`](films/second-opinion/film/cast.py) (in 29 films)
+[`films/noise-complaint/film/cast.py`](films/noise-complaint/film/cast.py) (in 30 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -203,7 +203,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/second-opinion/film/character.py`](films/second-opinion/film/character.py) (in 33 films)
+[`films/noise-complaint/film/character.py`](films/noise-complaint/film/character.py) (in 34 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -268,7 +268,7 @@ The past: a concert grand on a dark stage, and the sunny street where he once wa
 
 ## court
 
-[`films/second-opinion/film/court.py`](films/second-opinion/film/court.py) (in 7 films)
+[`films/noise-complaint/film/court.py`](films/noise-complaint/film/court.py) (in 8 films)
 
 Rug Court: walnut panels, a high bench, a witness stand, twelve rolled-up rugs in the jury box, exhibits that can be eaten, and a lamp.
 
@@ -325,7 +325,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/second-opinion/film/crowd.py`](films/second-opinion/film/crowd.py) (in 21 films)
+[`films/noise-complaint/film/crowd.py`](films/noise-complaint/film/crowd.py) (in 22 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -354,7 +354,7 @@ The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
 ## cyclops
 
-[`films/second-opinion/film/cyclops.py`](films/second-opinion/film/cyclops.py) (in 19 films)
+[`films/noise-complaint/film/cyclops.py`](films/noise-complaint/film/cyclops.py) (in 20 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -378,7 +378,7 @@ The Cyclops: one big clouded eye in the middle of the face, real lids that slide
 
 ## deli
 
-[`films/second-opinion/film/deli.py`](films/second-opinion/film/deli.py) (in 19 films)
+[`films/noise-complaint/film/deli.py`](films/noise-complaint/film/deli.py) (in 20 films)
 
 Pastrami and nutmeg. Slices fly, slap onto faces and stay there, bent to the face; nutmeg comes whole and as dust.
 
@@ -486,7 +486,7 @@ Customers' hands that pick nuggets up, and the chosen nugget: dipped head first,
 
 ## eel
 
-[`films/second-opinion/film/eel.py`](films/second-opinion/film/eel.py) (in 16 films)
+[`films/noise-complaint/film/eel.py`](films/noise-complaint/film/eel.py) (in 17 films)
 
 The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and head of a laced moray.
 
@@ -500,7 +500,7 @@ The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and
 
 ## ew
 
-[`films/second-opinion/film/ew.py`](films/second-opinion/film/ew.py) (in 2 films)
+[`films/noise-complaint/film/ew.py`](films/noise-complaint/film/ew.py) (in 3 films)
 
 Eye Witness: a nervous man in a suit and a bow tie whose whole head is one eye. h=witness() -> a Folk (faces -Y, feet at h.ground). Shape keys on the lids: blinkA (half shut) then blink (shut), one after the other so the lid stays round; shock, frown, worry, aa ee oo mm (the lids do the talking). h.gaze(frames,T,fn): fn(t) -> (right, up) in degrees, where the pupil points; h.pupil(frames,T,fn): fn(t) -> size, 1 is normal.
 
@@ -550,7 +550,7 @@ flamesim.py : makes fire, smoke and water spray once and stores them as picture 
 
 ## folk
 
-[`films/second-opinion/film/folk.py`](films/second-opinion/film/folk.py) (in 25 films)
+[`films/noise-complaint/film/folk.py`](films/noise-complaint/film/folk.py) (in 26 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -576,7 +576,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/second-opinion/film/food.py`](films/second-opinion/film/food.py) (in 16 films)
+[`films/noise-complaint/film/food.py`](films/noise-complaint/film/food.py) (in 17 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -623,7 +623,7 @@ The Yakuza Frogs: suits, wide wet heads that talk, croaking throats, gold eyes t
 
 ## fx
 
-[`films/second-opinion/film/fx.py`](films/second-opinion/film/fx.py) (in 24 films)
+[`films/noise-complaint/film/fx.py`](films/noise-complaint/film/fx.py) (in 25 films)
 
 Fight effects: gunfire, bullets sliced into sushi, glowing knife arcs, shock rings, the sushi tornado.
 
@@ -655,7 +655,7 @@ Fight effects: gunfire, bullets sliced into sushi, glowing knife arcs, shock rin
 
 ## game
 
-[`films/second-opinion/film/game.py`](films/second-opinion/film/game.py) (in 22 films)
+[`films/noise-complaint/film/game.py`](films/noise-complaint/film/game.py) (in 23 films)
 
 the game on the giant screen: a 2 second loop, 48 pictures
 
@@ -671,7 +671,7 @@ Gary: a vending machine with eyes, a flap for a mouth, a bow tie, and nothing bu
 
 ## gear
 
-[`films/second-opinion/film/gear.py`](films/second-opinion/film/gear.py) (in 24 films)
+[`films/noise-complaint/film/gear.py`](films/noise-complaint/film/gear.py) (in 25 films)
 
 The POCKETMAX: a handheld the size of a television, its rubber neck strap, the X-ray spine, and the living room.
 
@@ -713,7 +713,7 @@ The contraband: bread, bananas, a lamp in a tie, a gnome in a pram, one carton o
 
 ## gown
 
-[`films/second-opinion/film/gown.py`](films/second-opinion/film/gown.py) (in 7 films)
+[`films/noise-complaint/film/gown.py`](films/noise-complaint/film/gown.py) (in 8 films)
 
 Judge Berber and the prosecutor. The wig is the only judge's wig in the world made of pure wool.
 
@@ -730,6 +730,13 @@ Judge Berber and the prosecutor. The wig is the only judge's wig in the world ma
 Finishing on the rendered picture: a soft glow for the underground shots, and the sky going dark.
 
 - `grade(im, shot, t)`
+
+## grid
+
+[`films/noise-complaint/film/grid.py`](films/noise-complaint/film/grid.py) (in 1 films)
+
+grid.py OUT.jpg COLS files... : test pictures side by side
+
 
 ## gull
 
@@ -760,7 +767,7 @@ The haunted blender. Origin at the middle of its foot, Z up, its face looks alon
 
 ## home
 
-[`films/second-opinion/film/home.py`](films/second-opinion/film/home.py) (in 2 films)
+[`films/noise-complaint/film/home.py`](films/noise-complaint/film/home.py) (in 3 films)
 
 Shrimp's dining room, his wife (spaghetti), and the evidence. home(door) builds the room; Wife(...) is a person-shaped figure of noodles that can slump into a pile on her chair; burns() are the two marks on the wall; suspect() is a meatball.
 
@@ -813,7 +820,7 @@ Granny's kitchen and its haunted appliances. Back wall y=2.6, front wall y=-3.4,
 
 ## kitset
 
-[`films/second-opinion/film/kitset.py`](films/second-opinion/film/kitset.py) (in 21 films)
+[`films/noise-complaint/film/kitset.py`](films/noise-complaint/film/kitset.py) (in 22 films)
 
 film.py PROJECT.json MODE [--shot ID] [--frames A-B] MODE: board (one or more stills per shot) | animatic (rough video frames) | still | final
 
@@ -831,7 +838,7 @@ film.py PROJECT.json MODE [--shot ID] [--frames A-B] MODE: board (one or more st
 
 ## laundro
 
-[`films/second-opinion/film/laundro.py`](films/second-opinion/film/laundro.py) (in 19 films)
+[`films/noise-complaint/film/laundro.py`](films/noise-complaint/film/laundro.py) (in 20 films)
 
 The laundromat: washers, dryers, folding table, counter, and the change machine nobody mentions.
 
@@ -871,7 +878,7 @@ The rug Leviathan: the Cheeto Clown from the waist up, thirteen times life size,
 
 ## lips
 
-[`films/second-opinion/film/lips.py`](films/second-opinion/film/lips.py) (in 29 films)
+[`films/noise-complaint/film/lips.py`](films/noise-complaint/film/lips.py) (in 30 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -920,7 +927,7 @@ The man from "Business Is Good": gold suit, disco-ball glasses, pointed teeth, a
 
 ## mel
 
-[`films/second-opinion/film/mel.py`](films/second-opinion/film/mel.py) (in 2 films)
+[`films/noise-complaint/film/mel.py`](films/noise-complaint/film/mel.py) (in 3 films)
 
 Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spaghetti eye beams, his shrine office, a business card, sunglasses, a ball of noodles in mid-air.
 
@@ -945,7 +952,7 @@ Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spagh
 
 ## mocap
 
-[`films/second-opinion/film/mocap.py`](films/second-opinion/film/mocap.py) (in 27 films)
+[`films/noise-complaint/film/mocap.py`](films/noise-complaint/film/mocap.py) (in 28 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
@@ -954,7 +961,7 @@ Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. C
 
 ## moth
 
-[`films/second-opinion/film/moth.py`](films/second-opinion/film/moth.py) (in 7 films)
+[`films/noise-complaint/film/moth.py`](films/noise-complaint/film/moth.py) (in 8 films)
 
 Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth head that talks, chews and blinks, big amber eyes, feather antennae and wings.
 
@@ -979,7 +986,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/second-opinion/film/motion.py`](films/second-opinion/film/motion.py) (in 33 films)
+[`films/noise-complaint/film/motion.py`](films/noise-complaint/film/motion.py) (in 34 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1006,7 +1013,7 @@ Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
 ## noir
 
-[`films/second-opinion/film/noir.py`](films/second-opinion/film/noir.py) (in 5 films)
+[`films/noise-complaint/film/noir.py`](films/noise-complaint/film/noir.py) (in 6 films)
 
 Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's office, a rotary phone, the client, pearls, a badge, a fork, muzzle flashes.
 
@@ -1031,6 +1038,52 @@ Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's
 - `star()`: the flame at the muzzle, pointing along -Y
 - `mirror(at, turn, k=1.95)`: a gilt mirror whose glass is real. Hangs with its back on the wall
 - `card(res, spp)`: the end card: AL DENTE in noodles, on a checked tablecloth
+
+## noise
+
+[`films/noise-complaint/film/noise.py`](films/noise-complaint/film/noise.py) (in 1 films)
+
+NOISE COMPLAINT: the people who were (or looked) too loud, the one-man band, two cops and their car, the library, papers, notebook, cricket, loading the revolver. MAKE[letter](d) builds a person; b bongos, c chips, l librarian, q mime, u loud look, h loud shirt, p bread, e elbows, k j cops, n the noisy man.
+
+- `joined(L, name)`
+- `man(eth, old, weight, skin, hair, garment, col, eyes='eyes_brown.png', brow='eyebrows_eyebrow003', extra={}, b_={}, shoes=(0.015, 0.015, 0.017), muscle='average', fem=False, shoe='shoes_shoes01')`: col: a colour, or a material function of the garment
+- `zoned(top, low, waist=1.0)`: garment material: a pattern above the waist, plain below. top(tree, rest vector socket) returns a colour socket
+- `stripes(t, v, q)`
+- `hawaii(t, v, q)`: hibiscus, pineapple yellow and a blue that can be heard
+- `tiedye(t, v, q)`
+- `bongoman()`
+- `chips()`
+- `librarian()`
+- `mime()`
+- `beret()`
+- `loudlook()`
+- `loudshirt()`
+- `bread()`
+- `elbows()`
+- `hecop()`
+- `shhh(col)`: the kit's T-shirt with this film's own print, gen/shirt_shhh_dye.jpg
+- `noisy()`
+- `bongos(at)`: a pair on a stand, skins at 1.0 m
+- `chipbag()`
+- `chip()`
+- `baguette()`
+- `stick()`
+- `keepers(n)`: what is left on top of the spaghetti
+- `stack(at, H=1.02, n=170)`: complaints
+- `page(name, W, H, draw, paper=(240, 234, 216))`
+- `sheetobj(m, w, h)`
+- `form()`
+- `book()`: his book. It is a book
+- `cricket(at)`
+- `loading(g, fr, T, key, M, k)`: k=dict(t0 first bullet, step, shut). M(t) is the gun; g the cylinder
+- `palmful(A, fr, T, key)`: lint, a button, one noodle
+- `library()`
+- `cruiser()`: front towards -Y
+- `police(fr, at=(-3.0, -5.2), yaw=78, watts=1.0)`
+- `beat(t, f=6.1, p=0.0)`
+- class `Band(amp, fr, T)`, methods tick: amp(t): 0 silent and still .. 1 as loud as it goes
+- `glow(fr, T, amp)`: what the show throws on the faces of people who look at it
+- `extras(shot, A, fr, T, TICK, key, hide, THING)`
 
 ## noodle
 
@@ -1094,7 +1147,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/second-opinion/film/oldcast.py`](films/second-opinion/film/oldcast.py) (in 21 films)
+[`films/noise-complaint/film/oldcast.py`](films/noise-complaint/film/oldcast.py) (in 22 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -1115,7 +1168,7 @@ The clown and the manhole man. Both start from the same CC0 human data as the fi
 
 ## opinion
 
-[`films/second-opinion/film/opinion.py`](films/second-opinion/film/opinion.py) (in 1 films)
+[`films/noise-complaint/film/opinion.py`](films/noise-complaint/film/opinion.py) (in 2 films)
 
 SECOND OPINION: the wife in her bowl, Salandra, the experts, the hot dog vendor, and the places they work. Bowl(): a mixing bowl of spaghetti with a red hat and pearls, one empty to move. MAKE[letter]() builds a person. clinic, theatre, hall, couch, lab, pad, space, cart: the sets.
 
@@ -1256,7 +1309,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/second-opinion/film/people.py`](films/second-opinion/film/people.py) (in 30 films)
+[`films/noise-complaint/film/people.py`](films/noise-complaint/film/people.py) (in 31 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -1347,7 +1400,7 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 
 ## props
 
-[`films/second-opinion/film/props.py`](films/second-opinion/film/props.py) (in 25 films)
+[`films/noise-complaint/film/props.py`](films/noise-complaint/film/props.py) (in 26 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -1408,7 +1461,7 @@ Chez Bernard: a small candle-lit restaurant at night. Also the waiter, the bag o
 
 ## rider
 
-[`films/second-opinion/film/rider.py`](films/second-opinion/film/rider.py) (in 11 films)
+[`films/noise-complaint/film/rider.py`](films/noise-complaint/film/rider.py) (in 12 films)
 
 Seats, stands and pedals a person. pose(t) returns, in the space of a moving frame M (front = -Y, floor = z 0): M, hips, pelvis=(forward, yaw, roll) degrees, spine (total bend), feet {side: (ball of foot, heel-up degrees, toe-out)}, knee (outward spread), head (yaw, nod, roll), hands (world targets as in actor.py), look (world point, weight), grow
 
@@ -1457,7 +1510,7 @@ Koi and octopus, both modelled and moved from scratch.
 
 ## setpieces
 
-[`films/second-opinion/film/setpieces.py`](films/second-opinion/film/setpieces.py) (in 30 films)
+[`films/noise-complaint/film/setpieces.py`](films/noise-complaint/film/setpieces.py) (in 31 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -1519,7 +1572,7 @@ The country road (runs along X, the bike rides towards +X, the camera stays on t
 
 ## shrimp
 
-[`films/second-opinion/film/shrimp.py`](films/second-opinion/film/shrimp.py) (in 14 films)
+[`films/noise-complaint/film/shrimp.py`](films/noise-complaint/film/shrimp.py) (in 15 films)
 
 Detective Shrimp: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
 
@@ -1532,7 +1585,7 @@ Detective Shrimp: a cooked-pink shrimp's head and tail on a man in a belted tren
 - `coat(h, g_='outfit_toigo_male_double-breasted_suit', white=None, low=0.4)`: the long skirt of the trench coat, belt, buckle, epaulettes and a turned-up collar
 - `tail(h, sk)`: a curled, ringed tail with a fan, coming out under the back of the coat
 - `fedora(at, scale=1.0)`: brim at `at`, facing -Y
-- `revolver()`
+- `revolver(open_=False)`: open_=True gives (gun without its cylinder, cylinder about its own middle), for loading
 - `gun_matrix(a, t)`
 - `aim_hand(sh, target, ext=0.56, **k)`: right hand that points the revolver from about shoulder point sh at a target
 
@@ -1586,7 +1639,7 @@ The snail burglar: striped jersey, eye mask on his stalks, and somebody else's p
 
 ## spag
 
-[`films/second-opinion/film/spag.py`](films/second-opinion/film/spag.py) (in 14 films)
+[`films/noise-complaint/film/spag.py`](films/noise-complaint/film/spag.py) (in 15 films)
 
 Shot things turn to spaghetti. Spag(objects or points, at, t0) : the victim stands for a moment as itself, made of noodles, then slumps into a pile with sauce and meatballs. Call .tick(t) before every picture. .top(t) is the height of the pile, so a hat can land on it.
 
@@ -1638,7 +1691,7 @@ Dylan (17, checked out) and Brenda (manager, 23 years of this), and customers' l
 
 ## sticks
 
-[`films/second-opinion/film/sticks.py`](films/second-opinion/film/sticks.py) (in 22 films)
+[`films/noise-complaint/film/sticks.py`](films/noise-complaint/film/sticks.py) (in 23 films)
 
 sticks.py out.png clip[:t0:t1] ... : stick-figure strips, 14 poses each, with times in seconds
 
@@ -1659,7 +1712,7 @@ MEGA MART: the returns desk, the wall of things people brought back, and the ais
 
 ## street
 
-[`films/second-opinion/film/street.py`](films/second-opinion/film/street.py) (in 23 films)
+[`films/noise-complaint/film/street.py`](films/noise-complaint/film/street.py) (in 24 films)
 
 The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags and Cheetos.
 
@@ -1735,7 +1788,7 @@ Main Street: BAKERY, FIRE EXTINGUISHERS, ICE, FIREWORKS ... street(); engine(at,
 
 ## troupe
 
-[`films/second-opinion/film/troupe.py`](films/second-opinion/film/troupe.py) (in 16 films)
+[`films/noise-complaint/film/troupe.py`](films/noise-complaint/film/troupe.py) (in 17 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -1821,7 +1874,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/business-meh/film/uniform.py`](films/business-meh/film/uniform.py) (in 8 films)
+[`films/noise-complaint/film/uniform.py`](films/noise-complaint/film/uniform.py) (in 9 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 
@@ -1867,7 +1920,7 @@ Every rider with their ride. A Unit hangs under one empty that follows the wall;
 
 ## veh
 
-[`films/the-bowl/bowl/veh.py`](films/the-bowl/bowl/veh.py) (in 1 films)
+[`films/noise-complaint/film/veh.py`](films/noise-complaint/film/veh.py) (in 2 films)
 
 Things to ride, in metres, front towards -Y, wheels on z=0. Each is a class with .root (an empty) and .roll(frame, metres).
 

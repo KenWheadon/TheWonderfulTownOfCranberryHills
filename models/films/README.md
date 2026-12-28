@@ -37,6 +37,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Angel Hair](angel-hair/) | 42 | 2:25 | [48. Angel Hair](https://www.youtube.com/watch?v=dRahS0_6o4w&list=PLNmQumVO6xuE) | Somebody turned Detective Shrimp's wife into spaghetti. He questions everyone, and shoots the witnesses. |
 | [Served Cold](served-cold/) | 40 | 2:23 | [49. Served cold](https://www.youtube.com/watch?v=BUgEWo8oj74&list=PLNmQumVO6xuE) | Detective Shrimp hunts Melikoi, a jealous blue shrimp with spaghetti eye beams, who is standing right behind him. |
 | [Second Opinion](second-opinion/) | 47 | 2:37 | [50. Second Opinion](https://www.youtube.com/watch?v=1u8NDWISGxg&list=PLNmQumVO6xuE) | Detective Shrimp takes his spaghetti wife to every expert there is. The hot dog vendor fixes her. |
+| [Noise Complaint](noise-complaint/) | 50 | 2:40 |  | Detective Shrimp follows up on four hundred noise complaints, and then goes by looks. When he meets a man who really is far too loud, he is out of bullets. First draft, not published yet, with the video in the folder. |
 
 ## Avatar films
 
