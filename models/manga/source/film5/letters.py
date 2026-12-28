@@ -24,8 +24,8 @@ L={
 '2a':[RAIN(170,ln=(80,300),w=(1.5,3.6)),cap((.10,.09),'HE COULD BE ANYWHERE.',size=78)],
 '3a':[RAIN(110)],
 '3b':[RAIN(20),b((.82,.20),'FOUND HIM.','s',size=60,tail=.5)],
-'3c':[RAIN(40),jp((.90,.48),'シーン',110,jit=.02)],
-'3d':[jp((.13,.32),'スッ',100)],'3e':[RAIN(40),jp((.86,.36),'！',150,jit=0,fill=B)],
+'3c':[RAIN(40),jp((.13,.30),'シーン',130,jit=.02)],
+'3d':[jp((.88,.80),'スッ',130)],
 '4a':bang('BANG!',(.24,.84),310,8,'バン',(.62,.17),190,r0=520,r1=2600),
 '4b':[('focus',(.5,.5),620,2400,110,dict(fill=Wh,seed=6,wd=13)),jp((.11,.42),'ドロッ',160),fx((.74,.86),'SPROING!',200,rot=-7)],
 '5a':[jp((.14,.40),'ズルッ',120)],
@@ -110,7 +110,8 @@ L={
 '35b':[*[fall_(i,fill=Wh,seed=i) for i in(0,1,2,'t')],jp((.86,.62),'ヒュー',130)],
 '35c':[('ticks',(.5,.34),400,640,34,dict(fill=K,wd=9,sq=.62)),('focus',(.5,.42),800,2100,80,dict(fill=K,seed=2,wd=10,sq=.7)),fx((.20,.78),'PLOP!',220,rot=-6)],
 '36a':[jp((.90,.44),'シーン',130,jit=.02)],
-'36b':[b((.74,.84),'I KNOW.','s',size=120,tail=.4)],
+'36c':[],
+'36b':[b((.79,.80),'I PAID\nFORTY.','s',size=110,tail=.35)],
 '37a':[],'0a':[]}
 # places on whole pages are written for a 2000 x 2900 sheet; at() puts them on the print page
 def title(C):

@@ -107,7 +107,7 @@ def ink(pid,save=True):
     K=K.astype(np.float32)
     # ---- the one colour: red
     cl=M('Cloth')
-    red=np.zeros((H,W),np.float32); rm=(shell|(M('Tongue')&~pasta)|M('Sauce','Tomato','SauceS'))
+    red=np.zeros((H,W),np.float32); rm=(shell|(M('Tongue')&~pasta)|M('Sauce','Tomato','SauceS')|(M('fire_hydrant')&(BOOK=='5')&D2))
     if rm.any(): rc=np.where(V<q[3]*p.get('rhi',1.7),1.,np.where(V<q[3]*2.2,.6,.2)).astype(np.float32); red=np.where(rm,screen(H,W,rc,p.get('pitch',7)*2,75),0); red=np.where(hi,0,red); K2=np.where(I|(rm&(V<q[0]*.62)&~thin&~M('Tongue')),1,0); K=np.where(rm,np.where(wl,0,K2),K)
     if BOOK=='4': red=np.where(M('RedFelt','Wine')&~M('WineGlass'),np.where(V<q[0],1.,1.),red); K=np.where(M('RedFelt'),np.where(I,1,0),K); ve=M('GiantEye')&(cv2.GaussianBlur(alb[...,0]-alb[...,1],(0,0),max(.6,1.5*SC))>.16); red=np.where(ve,1,red)
     if BOOK=='4': bk=(M('Black')|(M('Skin')&(A<.02))).astype(np.uint8); bk=cv2.morphologyEx(bk,cv2.MORPH_CLOSE,np.ones((5,5))); K=np.where(bk>0,1,K); red=np.where(bk>0,0,red)      # the other one is a pure silhouette
