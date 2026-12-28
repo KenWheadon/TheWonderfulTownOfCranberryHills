@@ -1,10 +1,26 @@
 # Voices
 
-Two sets of films, two ways to speak. 33 films use ElevenLabs. The 16 [avatar films](AVATAR-FILMS.md) use Kokoro, which is free, see [below](#voices-made-with-kokoro).
+**Record new lines with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), in every film.** It is free and runs on your own computer, without an account or a key. ElevenLabs is only how the finished recordings of 33 older films were made. You do not need it, and nobody has to connect it.
+
+## Record a new line
+
+- **Avatar films:** put the line in the film's `voices.py`. See [the avatar film guide](AVATAR-FILMS.md#how-a-film-is-made).
+- **All other films, Detective Shrimp too:** make a working folder with `setup_film.py`, then run this from the top of the repository. It writes the recording to `vo/` and the timing for lip sync to `words.json`.
+
+```
+venv/bin/pip install kokoro-onnx soundfile numpy
+venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --voice bm_george --speed .85 --pitch -1
+```
+
+The first run downloads the voice model, about 350 MB, from GitHub. The name of the line (`v1`) is what `shots.py` and `mix.py` call it.
+
+**Which voice.** Look for the character under [Voices made with Kokoro](#voices-made-with-kokoro). A character who is only in the ElevenLabs table, such as Detective Shrimp, has no Kokoro voice yet, and `bm_george` above is only an example. Try a few voices with speed and pitch, let the person you work for hear them beside an old recording, and add the choice to the Kokoro table. A Kokoro voice will not sound the same as the old recordings, so say so if a film mixes the two.
+
+If something stops you from recording, such as a blocked download, tell the person you work for at once, and what would fix it.
 
 ## Voices made with ElevenLabs
 
-Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character, so a new line can be recorded in the same voice. You need your own ElevenLabs account, and a library voice can be withdrawn by its owner. `voices.json` is the same table for programs.
+Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character, as a record of what was used. New lines are recorded [with Kokoro](#record-a-new-line). `voices.json` is the same table for programs.
 
 The finished recordings are in each film under `vo/`. Tone is steered by tags in the text, such as `[deadpan]` or `[whispering]`, and by the punctuation.
 
