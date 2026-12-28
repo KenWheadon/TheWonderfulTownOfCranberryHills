@@ -8,13 +8,13 @@
 - **All other films, Detective Shrimp too:** make a working folder with `setup_film.py`, then run this from the top of the repository. It writes the recording to `vo/` and the timing for lip sync to `words.json`.
 
 ```
-venv/bin/pip install kokoro-onnx soundfile numpy
-venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --voice bm_george --speed .85 --pitch -1
+venv/bin/pip install kokoro-onnx soundfile numpy pyworld
+venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --character "Detective Shrimp"
 ```
 
 The first run downloads the voice model, about 350 MB, from GitHub. The name of the line (`v1`) is what `shots.py` and `mix.py` call it.
 
-**Which voice.** Look for the character under [Voices made with Kokoro](#voices-made-with-kokoro). A character who is only in the ElevenLabs table, such as Detective Shrimp, has no Kokoro voice yet, and `bm_george` above is only an example. Try a few voices with speed and pitch, let the person you work for hear them beside an old recording, and add the choice to the Kokoro table. A Kokoro voice will not sound the same as the old recordings, so say so if a film mixes the two.
+**Which voice.** `--character` looks the name up in [`voices-kokoro.json`](voices-kokoro.json), which has a voice for every character of the 33 ElevenLabs films, also listed [below](#the-elevenlabs-cast-in-kokoro). To change a character's voice for good, change it there. For a new character, give `--voice`, `--speed`, `--pitch` and `--lift` yourself, then add the choice to the file. A Kokoro voice does not sound the same as the old recordings, so use one or the other for a character within a film, and say so if a film mixes the two.
 
 If something stops you from recording, such as a blocked download, tell the person you work for at once, and what would fix it.
 
@@ -139,7 +139,86 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
 
-`voices.json` has only the ElevenLabs voices. In the 33 films, Manhole Man and Spaghetti Hands have ElevenLabs voices, so they sound different there.
+`voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the 33 films, so they sound different there, and new lines for those films use the voices below.
+
+### The ElevenLabs cast in Kokoro
+
+Used by `record_line.py --character`, from [`voices-kokoro.json`](voices-kokoro.json). They were chosen by measuring likeness, pitch and pace against the old recordings, not by ear, so they are a starting point: change any that sounds wrong. `a+b` is an even blend of two voices. Lift raises the voice without making the speaker sound smaller. "Loose" marks a voice with no close match, and the Mailman, who has no old recording to compare with. Detective Shrimp has the voice of the Root Cause episode.
+
+| Character | Kokoro voice | Speed | Pitch | Lift | |
+|---|---|---|---|---|---|
+| Detective Shrimp | `am_michael` | 1 |  |  |  |
+| Moray Eel / Chief Eel | `am_michael+am_onyx` | 0.87 | +2 |  |  |
+| Cheeto Clown | `am_adam+am_puck` | 0.72 |  |  |  |
+| The client with the pearls | `af_heart+bf_lily` | 0.72 |  |  |  |
+| Eye Witness | `af_nicole` | 0.88 | -1 |  |  |
+| Melikoi | `am_liam` | 0.72 |  |  |  |
+| Spaghetti Hands | `am_fenrir+am_santa` | 0.78 |  |  |  |
+| Salandra | `af_jessica+af_kore` | 0.72 |  |  |  |
+| Hot dog vendor | `am_eric+bm_lewis` | 1.05 |  |  | loose |
+| Doctor | `bm_lewis` | 1.06 | +1 |  | loose |
+| Surgeon | `af_nicole` | 1.13 | -1 |  |  |
+| Psychiatrist | `bm_daniel+bm_lewis` | 0.98 |  |  |  |
+| Rocket scientist | `af_alloy+bf_isabella` | 0.88 | +2 | +5 |  |
+| Frog boss | `bm_george+bm_lewis` | 1.09 | +1 |  |  |
+| Frog dealer | `am_echo+am_puck` | 0.72 | +3 |  |  |
+| Big frog | `am_onyx+bm_lewis` | 0.72 | -4 |  |  |
+| Small frog | `am_fenrir` | 0.72 | +1 |  |  |
+| Tourist | `am_eric+am_michael` | 0.9 | +2 | +5.5 |  |
+| Dennis the moth | `af_aoede+af_sky` | 0.94 | -3 |  |  |
+| Manhole Man | `am_onyx+am_santa` | 0.83 | +1 |  |  |
+| Denise's bottom duck | `am_onyx+am_santa` | 0.93 | +1 |  |  |
+| Sushi Man | `am_echo` | 0.85 |  |  |  |
+| Pig Man | `am_eric+am_liam` | 0.99 | +1 |  |  |
+| Granny | `am_echo+am_santa` | 0.78 | +2 |  |  |
+| Gym guy | `am_eric+am_fenrir` | 0.72 |  |  |  |
+| The Gamer | `am_fenrir+am_santa` | 0.72 |  | +5 |  |
+| The kicker | `bm_george` | 1.03 | +1 |  |  |
+| Nelson | `af_nova+af_river` | 0.94 | -1 |  | loose |
+| Dot | `af_bella+bf_lily` | 0.92 | +1 |  |  |
+| Kaylee | `af_kore+bf_lily` | 0.72 | -1 |  | loose |
+| Taco Shoes Guy | `am_fenrir+am_liam` | 0.96 |  |  |  |
+| Brenda the Teller | `af_bella+af_sky` | 0.78 | -2 |  |  |
+| Nana | `am_onyx+am_santa` | 0.95 | +4.5 |  |  |
+| Haunted Blender | `am_santa+bm_george` | 0.72 | +1 |  |  |
+| Todd | `bm_george` | 0.92 | +2 |  | loose |
+| Gary | `af_aoede+af_sky` | 1.01 | -3 |  |  |
+| Denise | `af_aoede+af_nicole` | 0.86 | +2 |  |  |
+| Waiter | `bm_george+bm_lewis` | 0.82 | -1 |  |  |
+| Judge Berber | `af_nicole` | 0.9 | -4 |  |  |
+| The Prosecutor | `bf_isabella+bf_lily` | 0.93 | +1 |  |  |
+| Bailiff | `af_aoede+bf_isabella` | 0.93 | +2 |  | loose |
+| Ghost Toaster | `am_liam+bm_george` | 0.72 | -2 |  | loose |
+| Haunted fridge | `am_santa+bm_george` | 0.72 | +1 |  | loose |
+| Bowl announcer | `am_adam+am_santa` | 0.72 |  | +5.5 | loose |
+| FBI lead agent | `am_santa` | 1.23 | +1 |  | loose |
+| FBI agent one | `am_fenrir` | 0.72 | -1 |  |  |
+| Mall cop | `af_aoede+af_sky` | 1.09 | -3 |  |  |
+| Border officer | `am_liam+am_michael` | 0.92 |  |  |  |
+| City cop | `af_sky+bf_lily` | 0.89 |  |  |  |
+| Security guard | `af_nicole` | 1.09 | -1 |  | loose |
+| The Snail | `am_michael+bm_lewis` | 0.99 | +1 |  |  |
+| The seagull | `am_michael+bm_lewis` | 0.97 | +1 |  |  |
+| The Zebra | `bm_lewis` | 0.83 | +2 |  |  |
+| Pancake Man | `am_fenrir+bm_lewis` | 0.72 |  | +6.5 |  |
+| Office man | `am_fenrir+bm_lewis` | 0.74 |  | +8 |  |
+| Businessman in the diner | `am_michael+am_puck` | 0.83 | +1 |  |  |
+| Foodie | `af_heart+af_jessica` | 0.78 |  |  |  |
+| Ice shop owner | `af_jessica+af_sky` | 0.81 |  | +9 |  |
+| Trucker | `am_liam+am_santa` | 0.93 | +1 |  |  |
+| Gold Suit Man | `bm_george` | 0.73 |  | +9 |  |
+| Fire Chief | `am_puck+bm_fable` | 1.03 | -1 |  |  |
+| Brenda (fire crew, restaurant manager) | `af_heart+bf_lily` | 1.25 | -1 |  |  |
+| Business Meh's assistant | `af_river+bf_lily` | 1.04 | +3 |  | loose |
+| Kevin | `am_michael+bm_fable` | 0.98 |  |  |  |
+| Baker | `am_puck+bm_lewis` | 0.72 |  | +9 |  |
+| Dispatcher | `af_alloy+af_bella` | 0.73 |  |  | loose |
+| Business Meh | `am_liam+bm_fable` | 0.86 | -1 |  |  |
+| Nug the nugget | `af_alloy+af_sarah` | 0.87 | -1 | +7.5 |  |
+| Fry | `am_adam+am_puck` | 0.72 |  |  |  |
+| Dylan | `am_fenrir+bm_lewis` | 0.72 |  |  |  |
+| The chosen nugget | `am_fenrir+am_liam` | 0.72 | -1 | +9 |  |
+| Mailman | `am_puck` | 1 |  |  | loose |
 
 ## Cutting recordings
 
