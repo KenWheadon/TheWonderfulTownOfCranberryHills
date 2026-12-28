@@ -1,0 +1,707 @@
+[
+ {
+  "character": "Cheeto Clown",
+  "voice_name": "Alan Ace",
+  "id": "1riC9LCgsmhq4ZULTvAz",
+  "films": [
+   "rug-pull",
+   "rug-pull-2",
+   "rug-pull-3",
+   "tandem",
+   "rug-court",
+   "rugnarok",
+   "ghost-toasters",
+   "the-bowl",
+   "no-standing",
+   "al-dente",
+   "well-well-well",
+   "angel-hair"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Manhole Man",
+  "voice_name": "Jacob L. - Gritty Mobster",
+  "id": "HL5gV63zyFQqj0CXhajI",
+  "films": [
+   "rug-pull",
+   "rug-pull-2",
+   "rug-pull-3",
+   "ghost-toasters",
+   "the-bowl"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Denise's bottom duck",
+  "voice_name": "Jacob L. - Gritty Mobster",
+  "id": "HL5gV63zyFQqj0CXhajI",
+  "films": [
+   "duck-machine"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Sushi Man",
+  "voice_name": "Taro - Calm Japanese Narrator",
+  "id": "ytNLoGZJqcxJdw5TwXea",
+  "films": [
+   "a-regular-day",
+   "rug-pull-2",
+   "rugnarok",
+   "ghost-toasters",
+   "the-bowl"
+  ],
+  "delivery": "deadpan, few words"
+ },
+ {
+  "character": "Mailman",
+  "voice_name": "Carlos",
+  "id": "u3TCgVDXAlLxqcxccagG",
+  "films": [
+   "a-regular-day"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Pig Man",
+  "voice_name": "Quibble",
+  "id": "8BzjalMgEzfm9kp80AYY",
+  "films": [
+   "tandem",
+   "rugnarok",
+   "ghost-toasters",
+   "the-bowl",
+   "no-standing",
+   "well-well-well"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Granny",
+  "voice_name": "",
+  "id": "vFLqXa8bgbofGarf6fZh",
+  "films": [
+   "tandem",
+   "loose-change",
+   "ghost-toasters"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Gym guy",
+  "voice_name": "Knox",
+  "id": "cgLpYGyXZhkyalKZ0xeZ",
+  "films": [
+   "tandem"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "The Gamer",
+  "voice_name": "Sheldon",
+  "id": "ujcXHLWtGPYXnqBoMBgg",
+  "films": [
+   "portable",
+   "the-bowl"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "The kicker",
+  "voice_name": "Gravel Midnight",
+  "id": "M5E055lOUxMi0kJpGyE9",
+  "films": [
+   "portable"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Frog boss",
+  "voice_name": "Gravel Midnight",
+  "id": "M5E055lOUxMi0kJpGyE9",
+  "films": [
+   "the-cut",
+   "duty-free"
+  ],
+  "delivery": "very polite"
+ },
+ {
+  "character": "Frog dealer",
+  "voice_name": "",
+  "id": "OTMqA7lryJHXgAnPIQYt",
+  "films": [
+   "the-cut",
+   "duty-free"
+  ],
+  "delivery": "bored"
+ },
+ {
+  "character": "Small frog",
+  "voice_name": "",
+  "id": "EaX6rnyDKjJx35tchi80",
+  "films": [
+   "duty-free"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Big frog",
+  "voice_name": "",
+  "id": "RsWhJadjwfxA0DsrtYJe",
+  "films": [
+   "the-cut"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Nelson",
+  "voice_name": "",
+  "id": "EaX6rnyDKjJx35tchi80",
+  "films": [
+   "loose-change"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Dot",
+  "voice_name": "",
+  "id": "EMYWJ6jws25NB7xJgDxG",
+  "films": [
+   "loose-change"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Kaylee",
+  "voice_name": "",
+  "id": "Mq1xODcoHXXzYXUO0ImV",
+  "films": [
+   "loose-change"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Tourist",
+  "voice_name": "",
+  "id": "n27L8GNoVt7SPUboEQb7",
+  "films": [
+   "the-cut"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Taco Shoes Guy",
+  "voice_name": "",
+  "id": "rHWSYoq8UlV0YIBKMryp",
+  "films": [
+   "shell-company"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Brenda the Teller",
+  "voice_name": "",
+  "id": "lRGgBdmdfHYNiqPVpbiS",
+  "films": [
+   "shell-company",
+   "no-standing"
+  ],
+  "delivery": "flat"
+ },
+ {
+  "character": "Moray Eel / Chief Eel",
+  "voice_name": "Monotone Mike",
+  "id": "aWSwMfJOK8iYZivczje6",
+  "films": [
+   "shell-company",
+   "no-standing",
+   "al-dente",
+   "business-meh",
+   "angel-hair"
+  ],
+  "delivery": "completely flat"
+ },
+ {
+  "character": "Nana",
+  "voice_name": "",
+  "id": "0rEo3eAjssGDUCXHYENf",
+  "films": [
+   "return-window",
+   "duty-free",
+   "on-my-break",
+   "short-stack",
+   "job-security"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Haunted Blender",
+  "voice_name": "",
+  "id": "KjuWmOt9t4c5YfNrJTvn",
+  "films": [
+   "return-window"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Todd",
+  "voice_name": "",
+  "id": "RIxlkEgVTlW2XuYWyYjL",
+  "films": [
+   "return-window"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Gary",
+  "voice_name": "Odd Todd",
+  "id": "SDARFhQygpPvpLh7Ad1B",
+  "films": [
+   "duck-machine"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Dennis the moth",
+  "voice_name": "Odd Todd",
+  "id": "SDARFhQygpPvpLh7Ad1B",
+  "films": [
+   "rug-court",
+   "no-standing",
+   "angel-hair"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Mall cop",
+  "voice_name": "Odd Todd",
+  "id": "SDARFhQygpPvpLh7Ad1B",
+  "films": [
+   "duty-free",
+   "on-my-break"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Denise",
+  "voice_name": "Zibby",
+  "id": "wIzYfKZE8c87XZD7bDLH",
+  "films": [
+   "duck-machine"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Waiter",
+  "voice_name": "",
+  "id": "xru6qZB94sJdkyqP12qN",
+  "films": [
+   "duck-machine"
+  ],
+  "delivery": "dry"
+ },
+ {
+  "character": "Judge Berber",
+  "voice_name": "",
+  "id": "MKlLqCItoCkvdhrxgtLv",
+  "films": [
+   "rug-court",
+   "no-standing"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "The Prosecutor",
+  "voice_name": "",
+  "id": "si0svtk05vPEuvwAW93c",
+  "films": [
+   "rug-court",
+   "no-standing"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Bailiff",
+  "voice_name": "",
+  "id": "m2FyY53BxwLLDu7VNDFb",
+  "films": [
+   "rug-court",
+   "no-standing"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Ghost Toaster",
+  "voice_name": "",
+  "id": "KTAbPR4QFlhaTpde6md8",
+  "films": [
+   "ghost-toasters"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Haunted fridge",
+  "voice_name": "",
+  "id": "C6J5avpvCt5D3XfSKeaC",
+  "films": [
+   "ghost-toasters"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Bowl announcer",
+  "voice_name": "",
+  "id": "GajVvhZvi2sVN7lYuhtB",
+  "films": [
+   "the-bowl"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "FBI lead agent",
+  "voice_name": "",
+  "id": "M9UAxraM2w5tCjpOaIB0",
+  "films": [
+   "the-bowl"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "FBI agent one",
+  "voice_name": "",
+  "id": "MYiFAKeVwcvm4z9VsFAR",
+  "films": [
+   "the-bowl"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Detective Shrimp",
+  "voice_name": "Vane",
+  "id": "cymHWdiF8WjUCg6vvFxx",
+  "films": [
+   "al-dente",
+   "the-cut",
+   "finger-food",
+   "angel-hair",
+   "served-cold",
+   "second-opinion"
+  ],
+  "delivery": "dry, tired, short sentences"
+ },
+ {
+  "character": "The client with the pearls",
+  "voice_name": "Duchess",
+  "id": "kfvIMuzo1IW4QLnsCT92",
+  "films": [
+   "al-dente",
+   "angel-hair"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Eye Witness",
+  "voice_name": "",
+  "id": "mrQhZWGbb2k9qWJb5qeA",
+  "films": [
+   "angel-hair"
+  ],
+  "delivery": "nervous"
+ },
+ {
+  "character": "Melikoi",
+  "voice_name": "Edward",
+  "id": "zYcjlYFOd3taleS0gkk3",
+  "films": [
+   "served-cold"
+  ],
+  "delivery": "jealous"
+ },
+ {
+  "character": "Spaghetti Hands",
+  "voice_name": "Charlie",
+  "id": "V1ThYH2bR7pWHIpXpKPj",
+  "films": [
+   "finger-food"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Salandra",
+  "voice_name": "",
+  "id": "JaagUurP1dmW3WscoJ79",
+  "films": [
+   "second-opinion"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Hot dog vendor",
+  "voice_name": "",
+  "id": "v54DUrx2qPTkyzeYbsyW",
+  "films": [
+   "second-opinion"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Doctor",
+  "voice_name": "",
+  "id": "L5zW3PqYZoWAeS4J1qMV",
+  "films": [
+   "second-opinion"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Surgeon",
+  "voice_name": "",
+  "id": "PzfaLH4z7mk2kjv7sqpV",
+  "films": [
+   "second-opinion"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Psychiatrist",
+  "voice_name": "",
+  "id": "nzeAacJi50IvxcyDnMXa",
+  "films": [
+   "second-opinion"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Rocket scientist",
+  "voice_name": "",
+  "id": "342hpGp7PKo7DsTTVSdr",
+  "films": [
+   "second-opinion"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Border officer",
+  "voice_name": "",
+  "id": "LysucvtFmzi1NVAE0rKp",
+  "films": [
+   "duty-free"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "City cop",
+  "voice_name": "",
+  "id": "tmHt9OXLAa0z2IPF4k0Y",
+  "films": [
+   "duty-free",
+   "on-my-break"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Security guard",
+  "voice_name": "",
+  "id": "7Nn6g4wKiuh6PdenI9wx",
+  "films": [
+   "duty-free",
+   "on-my-break"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "The Snail",
+  "voice_name": "Pauly",
+  "id": "OBLxU3DhFiBOh33EeRvi",
+  "films": [
+   "on-my-break",
+   "nobody-in-my-house",
+   "business-is-good"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "The seagull",
+  "voice_name": "Pauly",
+  "id": "OBLxU3DhFiBOh33EeRvi",
+  "films": [
+   "nugget"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "The Zebra",
+  "voice_name": "Frankie Slim",
+  "id": "eWmswbut7I70CIuRsFwP",
+  "films": [
+   "nobody-in-my-house"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Pancake Man",
+  "voice_name": "George, perpetually exasperated",
+  "id": "O9Nfm6ANLL7Jj3qDdBKR",
+  "films": [
+   "short-stack"
+  ],
+  "delivery": "manic"
+ },
+ {
+  "character": "Office man",
+  "voice_name": "George, perpetually exasperated",
+  "id": "O9Nfm6ANLL7Jj3qDdBKR",
+  "films": [
+   "job-security"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Businessman in the diner",
+  "voice_name": "",
+  "id": "caEnMOdY2i3Qam4WK9D4",
+  "films": [
+   "short-stack",
+   "business-meh"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Foodie",
+  "voice_name": "",
+  "id": "TAYLCUPP8QbKEvsDVJnZ",
+  "films": [
+   "short-stack"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Ice shop owner",
+  "voice_name": "",
+  "id": "TAYLCUPP8QbKEvsDVJnZ",
+  "films": [
+   "job-security"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Trucker",
+  "voice_name": "",
+  "id": "BIDecpCwOWfm9O9hqJ2Q",
+  "films": [
+   "short-stack",
+   "business-meh"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Gold Suit Man",
+  "voice_name": "Money Mike",
+  "id": "0CMJAmlZa2gMxKuJObfG",
+  "films": [
+   "business-is-good"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Fire Chief",
+  "voice_name": "",
+  "id": "U0xH5XqH9N0NawL9bdEo",
+  "films": [
+   "job-security"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Brenda (fire crew, restaurant manager)",
+  "voice_name": "",
+  "id": "hgnWqggl2GuD6Xmc3ymR",
+  "films": [
+   "job-security",
+   "nugget"
+  ],
+  "delivery": "flat"
+ },
+ {
+  "character": "Business Meh's assistant",
+  "voice_name": "",
+  "id": "hgnWqggl2GuD6Xmc3ymR",
+  "films": [
+   "business-meh"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Kevin",
+  "voice_name": "",
+  "id": "wGkprrTXgBM5EC3Znt6U",
+  "films": [
+   "job-security"
+  ],
+  "delivery": "gleeful"
+ },
+ {
+  "character": "Baker",
+  "voice_name": "",
+  "id": "UEw8Jol3Z7Kb3TdaL0BQ",
+  "films": [
+   "job-security"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Dispatcher",
+  "voice_name": "",
+  "id": "fOHhBwjTJaMPR3NdVGeP",
+  "films": [
+   "job-security"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Business Meh",
+  "voice_name": "Patrick",
+  "id": "QfWDA4yqzh5toI9L6KNS",
+  "films": [
+   "business-meh"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Nug the nugget",
+  "voice_name": "",
+  "id": "4NJLA7OQNVkeKe4jVdHw",
+  "films": [
+   "nugget"
+  ],
+  "delivery": ""
+ },
+ {
+  "character": "Fry",
+  "voice_name": "",
+  "id": "YUV6QMQkHFvJu0y8DX2t",
+  "films": [
+   "nugget"
+  ],
+  "delivery": "tired"
+ },
+ {
+  "character": "Dylan",
+  "voice_name": "",
+  "id": "B6uUx2p7cRgxseOUyP6P",
+  "films": [
+   "nugget"
+  ],
+  "delivery": "checked out"
+ },
+ {
+  "character": "The chosen nugget",
+  "voice_name": "",
+  "id": "RDSy0QN68yhrjuOgqzQ4",
+  "films": [
+   "nugget"
+  ],
+  "delivery": "overjoyed"
+ }
+]

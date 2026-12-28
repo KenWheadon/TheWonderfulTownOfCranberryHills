@@ -1,0 +1,15 @@
+# Detective Shrimp, the manga
+
+| Chapter | PDF | From the film |
+|---|---|---|
+| 1 | [Al Dente](al-dente-chapter-1.pdf) | [al-dente](../films/al-dente/) |
+| 2 | [The Cut](the-cut-chapter-2.pdf) | [the-cut](../films/the-cut/) |
+| 3 | [Finger Food](finger-food-chapter-3.pdf) | [finger-food](../films/finger-food/) |
+| 4 | [Angel Hair](angel-hair-chapter-4.pdf) | [angel-hair](../films/angel-hair/) |
+| 5 | [Served Cold](served-cold-chapter-5.pdf) | [served-cold](../films/served-cold/) |
+
+Pages read left to right. The style is black ink, solid blacks and dot screens, with red as the one spot colour. Chapter 5 adds blue for Melikoi only.
+
+No drawing AI is involved. Every panel is a new camera inside the film's Blender scene, and `ink.py` turns the picture and its geometry into lines, blacks and dots. [`source/film/COMIC-README.md`](source/film/COMIC-README.md) explains the steps, so any film here can become a chapter.
+
+To work on it, build the film's workspace with `setup_film.py`, then copy the chapter's folder from `source/` over its `film/`. The scripts also need `opencv-python`, `OpenEXR` and `img2pdf`. This part was not re-tested after packing.

@@ -1,0 +1,14 @@
+# Film to manga (Detective Shrimp chapters 1 and 2)
+Each comic panel is a fresh camera set up inside the film's own Blender scene, turned into ink.
+- `film/panels.py`, `film2/panels.py`: pages, panels, which film shot and second, camera (at, look, lens)
+- `film/letters.py`, `film2/letters.py`: every bubble, caption, sound effect and drawn extra
+- `film/comic.py` renders a panel (light pass + sharp geometry pass), `pack.py` packs it, `ink.py` inks it, `page.py` builds pages, `book.py` binds the PDF. film2 links to the same scripts.
+Unpack to ~/w. Also needed there: chapter 1 scenes from shrimp/source/film-code.tar in film/, chapter 2 scenes from shrimp-frogs/source/film-code.tar in film2/, film-kit.tar (human, mpfb, lib), Poly Haven assets in dl/, Python 3.13 venv with bpy numpy scipy pillow opencv scikit-image OpenEXR img2pdf, fonts Comic Neue, Bangers, Dela Gothic One, Yuji Boku (all open licence) in fonts/.
+Changed film files: film/film.py (R.A, R.T, R.hits), film2/film.py (R.gun, R.A).
+Rough look: `SC=.4 bash film/render.sh 1a 1b; SC=.4 bash film/inkall.sh 1a 1b; SC=.4 python film/page.py 01`. Full size: same without SC. Never run more than two renders plus two inkers at once (memory).
+
+Chapter 3 (Finger Food) is film3/: scenes from finger-food/source/film-code.tar, its voices in c3/vo/ (their names clash with chapter 2's), extra assets `python film3/getph.py m:utility_box_01 m:covered_car`. film3/ links to the shared scripts in film/ (comic, pack, exr, ink, seams, page, book, contact).
+
+Chapter 4 (Angel Hair) is film4/: scenes from angel-hair/source/film-code.tar, its voices in c4/vo/, extra assets fetched with film4/getph.py (picture frames, painted_wooden_cabinet, dining_chair_02, ceramic_vase_01, brass_candleholders). Its ink rules are the BOOK=='4' lines in film/ink.py. A panel can hide objects with P[id]['hide'], for example Shrimp's tail.
+
+Chapter 5 (Served Cold, draft 2) is film5/: scenes from served-cold/source/film-code.tar, its voices in c5/vo/. It has a second spot colour, blue (24,98,222), only for Melikoi, his name on the card and his eye beams (the BOOK=='5' lines in film/ink.py). `pl` on a panel raises the threshold for noodle lines, for dense far-off noodles.

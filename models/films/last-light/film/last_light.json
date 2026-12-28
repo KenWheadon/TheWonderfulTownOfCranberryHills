@@ -1,0 +1,591 @@
+{
+ "title": "Last Light",
+ "fps": 24,
+ "logline": "A man comes home at the end of the day, crosses his loft, and stops for the last of the sun.",
+ "paths": {
+  "library": "library",
+  "human": "human",
+  "mpfb": "mpfb"
+ },
+ "cast": {
+  "DANIEL": {
+   "shape": {
+    "macrodetails/african-male-young": 0.7,
+    "macrodetails/african-male-old": 0.3,
+    "macrodetails/universal-male-young-averagemuscle-averageweight": 0.7,
+    "macrodetails/universal-male-old-averagemuscle-averageweight": 0.3,
+    "macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions": 0.5
+   },
+   "expression_set": "african",
+   "expressions": {
+    "blink": {
+     "eye-left-closure": 1,
+     "eye-right-closure": 1
+    },
+    "smile": {
+     "mouth-corner-puller": 0.8,
+     "mouth-upward-retraction": 0.0,
+     "eye-left-slit": 0.3,
+     "eye-right-slit": 0.3
+    },
+    "soften": {
+     "eyebrows-left-inner-up": 0.6,
+     "eyebrows-right-inner-up": 0.6,
+     "eyebrows-left-up": 0.35,
+     "eyebrows-right-up": 0.35
+    }
+   },
+   "skin": "skin_middleage_african_male.jpg",
+   "eye_colour": "eyes_darkbrown.png",
+   "outfit": "outfit_male_casualsuit01",
+   "shoes": "shoes_shoes01",
+   "eyes": "eyes_high-poly",
+   "eyebrows": "eyebrows_eyebrow001",
+   "eyelashes": "eyelashes_eyelashes01"
+  }
+ },
+ "light": {
+  "hdri": "sunset",
+  "hdri_strength": 1.0,
+  "hdri_turn": 0,
+  "sun": 9,
+  "sun_colour": [
+   1.0,
+   0.66,
+   0.36
+  ],
+  "sun_elevation": 17,
+  "sun_azimuth": -24,
+  "exposure": 0.6,
+  "look": "AgX - Medium High Contrast"
+ },
+ "room": {
+  "x0": -4.5,
+  "x1": 4,
+  "y0": -5,
+  "y1": 2.5,
+  "height": 3.2,
+  "floor": "floor.oak-herringbone",
+  "back_wall": "wall.brick-white",
+  "side_wall": "wall.plaster-white",
+  "ceiling": "wall.plaster-white",
+  "window": [
+   -3.6,
+   1.4,
+   0.45,
+   2.9
+  ],
+  "mullions": 5,
+  "sky_watts": 260,
+  "sky_colour": [
+   0.72,
+   0.84,
+   1.0
+  ]
+ },
+ "props": [
+  {
+   "asset": "sofa.three-seat",
+   "at": [
+    -1.5,
+    1.85,
+    0
+   ],
+   "turn": 180
+  },
+  {
+   "asset": "table.coffee-round",
+   "at": [
+    -1.3,
+    0.45,
+    0
+   ]
+  },
+  {
+   "asset": "decor.books",
+   "at": [
+    -1.45,
+    0.45,
+    0.49
+   ],
+   "turn": 200,
+   "scale": 0.8
+  },
+  {
+   "asset": "plant.table",
+   "at": [
+    -1.0,
+    0.55,
+    0.49
+   ]
+  },
+  {
+   "asset": "chair.lounge-midcentury",
+   "at": [
+    2.3,
+    1.2,
+    0
+   ],
+   "turn": 150
+  },
+  {
+   "asset": "plant.floor-tall",
+   "at": [
+    3.45,
+    1.95,
+    0
+   ]
+  },
+  {
+   "asset": "cabinet.wood-modern",
+   "at": [
+    -3.6,
+    2.2,
+    0
+   ],
+   "turn": 180
+  },
+  {
+   "asset": "decor.vase-brass",
+   "at": [
+    -3.3,
+    2.2,
+    0.68
+   ]
+  },
+  {
+   "asset": "art.frame-landscape",
+   "at": [
+    -1.9,
+    2.46,
+    1.5
+   ],
+   "turn": 180
+  },
+  {
+   "asset": "art.frame-portrait",
+   "at": [
+    -0.95,
+    2.46,
+    1.35
+   ],
+   "turn": 180
+  },
+  {
+   "asset": "shelf.steel-frame",
+   "at": [
+    0.75,
+    2.2,
+    0
+   ]
+  },
+  {
+   "asset": "table.side-low",
+   "at": [
+    1.35,
+    1.6,
+    0
+   ],
+   "turn": 180
+  },
+  {
+   "asset": "print",
+   "at": [
+    -1.9,
+    2.425,
+    1.56
+   ],
+   "size": [
+    0.6,
+    0.37
+   ],
+   "colours": [
+    [
+     0.62,
+     0.55,
+     0.44
+    ],
+    [
+     0.05,
+     0.1,
+     0.14
+    ],
+    [
+     0.45,
+     0.13,
+     0.05
+    ],
+    [
+     0.7,
+     0.62,
+     0.5
+    ],
+    [
+     0.12,
+     0.2,
+     0.2
+    ]
+   ]
+  },
+  {
+   "asset": "print",
+   "at": [
+    -0.95,
+    2.44,
+    1.37
+   ],
+   "size": [
+    0.56,
+    0.8
+   ],
+   "colours": [
+    [
+     0.12,
+     0.2,
+     0.2
+    ],
+    [
+     0.7,
+     0.62,
+     0.5
+    ],
+    [
+     0.45,
+     0.13,
+     0.05
+    ],
+    [
+     0.05,
+     0.1,
+     0.14
+    ],
+    [
+     0.62,
+     0.55,
+     0.44
+    ]
+   ],
+   "noise": 1.6
+  }
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "name": "He comes in",
+   "size": "Wide",
+   "seconds": 4.0,
+   "board_at": [
+    0.5,
+    3.2
+   ],
+   "what": "Daniel walks in from the left and crosses the loft towards the window.",
+   "sound": "Footsteps on wood, distant street.",
+   "action": {
+    "who": "DANIEL",
+    "type": "walk",
+    "heading": 90,
+    "speed": 1.15,
+    "step_time": 0.56,
+    "from": [
+     -2.7,
+     -0.95
+    ],
+    "blinks": [
+     1.1,
+     3.0
+    ],
+    "face": {
+     "soften": [
+      [
+       0,
+       0.7
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "note": "Slow push in on a dolly",
+    "lens": 28,
+    "fstop": 4,
+    "move": [
+     [
+      0,
+      [
+       -0.6,
+       -4.6,
+       1.35
+      ]
+     ],
+     [
+      4,
+      [
+       -0.2,
+       -4.2,
+       1.35
+      ]
+     ]
+    ],
+    "look": [
+     [
+      0,
+      [
+       -0.3,
+       0.6,
+       1.1
+      ]
+     ],
+     [
+      4,
+      [
+       0.4,
+       0.6,
+       1.1
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S02",
+   "name": "Footsteps",
+   "size": "Insert, low",
+   "seconds": 2.5,
+   "board_at": [
+    1.2
+   ],
+   "what": "His boots cross the bars of sunlight on the floor.",
+   "sound": "Footsteps, closer.",
+   "action": {
+    "who": "DANIEL",
+    "type": "walk",
+    "heading": 90,
+    "speed": 1.15,
+    "step_time": 0.56,
+    "from": [
+     -0.9,
+     -0.95
+    ],
+    "face": {
+     "soften": [
+      [
+       0,
+       0.7
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "note": "Floor level, tracking alongside",
+    "follow": true,
+    "handheld": 0.6,
+    "lens": 50,
+    "fstop": 2.8,
+    "focus": 1.85,
+    "move": [
+     [
+      0,
+      [
+       0.75,
+       -1.75,
+       0.16
+      ]
+     ]
+    ],
+    "look": [
+     [
+      0,
+      [
+       0.05,
+       0,
+       0.2
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S03",
+   "name": "He stops",
+   "size": "Medium",
+   "seconds": 3.5,
+   "board_at": [
+    2.9
+   ],
+   "what": "He reaches the window, slows, and stops in the light.",
+   "sound": "Last step. Room tone.",
+   "action": {
+    "who": "DANIEL",
+    "type": "walk",
+    "heading": 90,
+    "speed": 1.15,
+    "step_time": 0.56,
+    "from": [
+     0.95,
+     -0.95
+    ],
+    "stop_at": 1.9,
+    "blinks": [
+     0.8,
+     2.7
+    ],
+    "look_pitch": [
+     [
+      1.6,
+      0
+     ],
+     [
+      2.8,
+      -4
+     ]
+    ],
+    "face": {
+     "soften": [
+      [
+       0,
+       0.7
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "note": "Locked off with a slight handheld float",
+    "handheld": 0.8,
+    "lens": 50,
+    "fstop": 2.8,
+    "move": [
+     [
+      0,
+      [
+       3.55,
+       -3.5,
+       1.5
+      ]
+     ]
+    ],
+    "look": [
+     [
+      0,
+      [
+       2.3,
+       -0.95,
+       1.36
+      ]
+     ],
+     [
+      3.5,
+      [
+       2.55,
+       -0.95,
+       1.36
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S04",
+   "name": "Last of the sun",
+   "size": "Close-up",
+   "seconds": 4.0,
+   "board_at": [
+    0.4,
+    3.3
+   ],
+   "what": "He takes in the light. A breath, then a small smile.",
+   "sound": "One breath out. Music starts.",
+   "action": {
+    "who": "DANIEL",
+    "type": "stand",
+    "from": [
+     2.5,
+     -0.95
+    ],
+    "heading": 90,
+    "blinks": [
+     1.3,
+     2.6
+    ],
+    "look_yaw": [
+     [
+      0,
+      -12
+     ],
+     [
+      1.8,
+      -4
+     ]
+    ],
+    "look_pitch": [
+     [
+      0,
+      8
+     ],
+     [
+      1.8,
+      -3
+     ]
+    ],
+    "face": {
+     "soften": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1.9,
+       0.6
+      ],
+      [
+       3.1,
+       1.0
+      ]
+     ],
+     "smile": [
+      [
+       1.9,
+       0
+      ],
+      [
+       3.1,
+       0.35
+      ]
+     ]
+    }
+   },
+   "camera": {
+    "note": "Very slow push in",
+    "handheld": 0.5,
+    "lens": 80,
+    "fstop": 2.0,
+    "move": [
+     [
+      0,
+      [
+       3.6,
+       -2.1,
+       1.68
+      ]
+     ],
+     [
+      4,
+      [
+       3.52,
+       -2.0,
+       1.68
+      ]
+     ]
+    ],
+    "look": [
+     [
+      0,
+      [
+       2.52,
+       -0.95,
+       1.67
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+"""ink.py PANEL.. : turns the art passes into manga: ink lines, flat tones, screentone. art/PANEL.png is RGB (black, white, one red)"""
+import sys,os,json,numpy as np,cv2
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from panels import PANELS
+SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; D=os.path.expanduser(f'~/w/art{BOOK}/' if SC==1 else f'~/w/rough{BOOK}/')
+BLUE=(24,98,222)
+TEX=('Asphalt','Walk','Kerb','Brick','Stone','Tan','OWall','OFloor','Ceil','Hall')+(('Cedar','Hinoki','Floor','Plaster') if BOOK=='2' else ('Paper','HFloor','HomeWains','Hall') if BOOK=='4' else ())
+CHAR=('ShrimpShell','BeadEye')
+def lum(a): return a[...,0]*.3+a[...,1]*.55+a[...,2]*.15
+def screen(h,w,cov,pitch,ang=45,ox=0,oy=0,line=False):
+    """coverage map 0..1 -> dot screen, 0..1 ink"""
+    y,x=np.mgrid[0:h,0:w].astype(np.float32); a=np.radians(ang); u=((x+ox)*np.cos(a)+(y+oy)*np.sin(a))/pitch; v=(-(x+ox)*np.sin(a)+(y+oy)*np.cos(a))/pitch
+    if line: t=np.abs((u%1)-.5)*2; return np.clip((cov-t)*pitch*.5+.5,0,1)
+    d=(np.cos(2*np.pi*u)+np.cos(2*np.pi*v))/4+.5      # 1 at dot centre, .5 checker, 0 hole centre
+    lut=np.sort(d[::7,::7].ravel()); thr=np.interp(1-cov,np.linspace(0,1,len(lut)),lut); return np.clip((d-thr)*pitch*1.6+.5,0,1)
+def ink(pid,save=True):
+    p=PANELS[pid]; z=np.load(D+pid+'.npz'); J=json.load(open(D+pid+'.json')); w,h=[int(x*SC) for x in p['res']]; W,H=w*2,h*2
+    mi=z['mi'].astype(int); oi=z['oi'].astype(int); nm=z['n'].astype(np.float32); dep=z['z'].astype(np.float32); alb=z['alb'].astype(np.float32); lit=z['lit'].astype(np.float32); emi=z['emi'].astype(np.float32); glo=z['glo'].astype(np.float32)
+    names=np.array(['']+[J['mat'].get(str(i),'') for i in range(1,max(mi.max(),len(J['mat']))+1)]); M=lambda *q:np.isin(mi,[i for i,n in enumerate(names) if n and n.startswith(q)])
+    on=np.array(['']+[J['ob'].get(str(i),'') for i in range(1,max(oi.max(),len(J['ob']))+1)])
+    sky=(oi==0)|(M('Street') if BOOK=='2' else False); tex=M(*TEX); shell=M('ShrimpShell'); pasta=M('Pasta','Spag','pasta','Noodle','BeamNoodle','BeamCore')|(M('Tongue')&(alb[...,1]>.42)&(BOOK=='2')); bead=M('BeadEye'); fig=dep<p.get('near',0) if p.get('near') else np.zeros_like(sky)
+    # ---- light: calm the grain, then bring it to picture size
+    L=np.nan_to_num(lum(np.clip(lit,0,30))); L=cv2.medianBlur(np.sqrt(L).astype(np.float32),5); L=cv2.bilateralFilter(L,9,.25,5); L=cv2.resize(L,(W,H),interpolation=cv2.INTER_CUBIC)
+    L=cv2.medianBlur(L,5); sg=3 if SC==1 else 1.2; dn=lambda q:cv2.GaussianBlur(cv2.resize(q.astype(np.float32),(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),sg); Lt=cv2.resize(dn(L*tex)/np.maximum(dn(tex),1e-3),(W,H)); L=np.where(tex,Lt,L); L=np.clip(L,0,4)**2
+    E=cv2.resize(lum(np.clip(np.nan_to_num(emi),0,20)),(W,H)); Gz=cv2.resize(cv2.medianBlur(np.clip(lum(np.nan_to_num(glo)),0,20).astype(np.float32),3),(W,H))
+    A=lum(np.clip(alb,0,1)); 
+    # flat colour for each material, so walls and cloth read as one tone
+    mm=np.bincount(mi.ravel(),A.ravel())/np.maximum(1,np.bincount(mi.ravel())); keep=~(tex|shell|M('Outfit','outfit','Trench')); F=np.where(keep,A,mm[mi])
+    TONE={'ShrimpShell':.55,'Trench':.20,'outfit_toigo_male_double':.20,'Skin':.8,'skin':.8,'Pasta':.95,'Felt':.07,'BeadEye':.0,'Moray':.42,'outfit_toigo_halter':.03,'OWall':.34,'OFloor':.12,'Walk':.20,'Asphalt':.03,'Tan':.26,'Stone':.34,'Brick':.20,'outfit_toigo_male_double-breasted_suit.001':.004,**p.get('tone',{})}
+    for n,v in TONE.items(): F=np.where(M(n),v,F)
+    if BOOK=='2':      # every frog keeps the tone of his own suit
+        om=np.bincount(oi.ravel(),A.ravel())/np.maximum(1,np.bincount(oi.ravel())); F=np.where(M('outfit_toigo_male'),om[oi]*.9,F); F=np.where(M('Frog_','Drum_'),A*.42,F); F=np.where(M('outfit')&~M('outfit_toigo_male'),mm[mi]*.5,F)
+    F=np.where((BOOK in('','4','5'))&M('outfit_toigo_male_double')&(A>.42),.9,F)
+    F=np.clip(F,.004,1)**.6
+    fig=~(tex|sky)&(dep<p.get('fig',4.5))&~M('Cream','Pane','LitPane','Mull','Fascia','Awn','DarkWood','Wains','WinFrame','Slat','Ceil','Outside','metal','drawer','wooden','vintage','Green')
+    V=np.sqrt(L*p.get('exp',1.6))*F*np.where(fig,p.get('fexp',1.45),p.get('bexp',1.))*np.where(shell,p.get('sexp',1.),1.)
+    q=p.get('cuts',(.16,.28,.44,.62)); lev=(1.,.62,.34,.13,0.); fl=(1.,.46,.18,0.,0.); x=np.digitize(V,q); cov=np.where(fig,np.array(fl,np.float32)[x],np.array(lev,np.float32)[x]).astype(np.float32)
+    cov[M('Pasta')&(cov<.5)]=0; cov[M('Pasta')&(cov>=.46)&(cov<.9)]=.34
+    mo=M('Moray')
+    if mo.any(): As0=cv2.GaussianBlur(A,(0,0),5. if SC==1 else 2.); md=np.median(As0[mo]); cov[mo&(As0<md*.80)]=.55; cov[mo&(As0<md*.45)]=1
+    if mo.any(): cov[mo&(cov<.2)]=.13
+    cov[M('EelEye','FrogEye')]=0; cov[M('EelPupil')]=1; cov[M('Fang')]=0
+    glow=(E>.12)&~sky; cov[glow|M('LitPane')]=0; cov[sky]=p.get('sky',1.)
+    c2=cv2.medianBlur((cov*255).astype(np.uint8),9 if SC==1 else 5); cov=np.where(pasta|bead|M('EelEye','EelPupil'),cov,c2/255.)
+    if BOOK=='5': cov=np.where(pasta,np.minimum(cov,.18),cov); cov=np.where(M('BeamNoodle','BeamCore','TagCard','CardStock'),0,cov)
+    if BOOK=='3':      # a black tailcoat with a rim of light, a white shirt, grey hair
+        su=M('outfit_toigo_suit','Tailcoat'); cov=np.where(su,np.where(A>.30,0,np.where(cv2.GaussianBlur(A,(0,0),4*max(SC,.4))>.042,.55,1.)),cov); hr=M('hair','eyebrows'); cov=np.where(M('hair'),np.where(V<q[0]*.5,1.,np.where(V<q[2],.34,.13)),cov); cov=np.where(M('CuffLinen','teeth'),0,cov); cov=np.where(M('PastaCore'),.34,cov)
+    fur=M('MothFur','Antenna') if BOOK=='4' else np.zeros_like(sky)
+    if BOOK=='4':
+        bl=lambda q,s:cv2.GaussianBlur(q.astype(np.float32),(0,0),max(.6,s*SC)); A1=bl(A,2)
+        su=M('outfit_toigo_suit'); cov=np.where(su,np.where(A1>.26,0,np.where(A1>.060,.34,1.)),cov)
+        pw=M('Paper')      # striped wallpaper
+        if pw.any(): cov=np.where(pw&(A1>np.median(A1[pw])),np.maximum(cov-.28,0),cov)
+        if fur.any(): f=bl(V*fur,7)/np.maximum(bl(fur,7),1e-3); cov=np.where(fur,np.where(f<q[0]*.8,.46,np.where(f<q[1],.18,0)),cov)
+        cov=np.where(M('Scorch'),np.where(bl(A,1.2)<.045,1.,np.where(bl(A,1.2)<.16,.34,.0)),cov); cov=np.where(pasta,np.minimum(cov,.18),cov); cov=np.where(M('Petal','Pearl','China','Buck'),0.,cov); cov=np.where(M('Black'),1.,cov)
+        ge=M('GiantEye')
+        if ge.any(): ir=bl(alb[...,1]>alb[...,0]*1.25,2)>.5; cov=np.where(ge,np.where(A1<.03,1.,np.where(ir,np.where(A1<.11,.62,.34),0)),cov)
+    cov=cov.astype(np.float32)
+    if p.get('fade'):   # gradient tone to white, for a mood background
+        pass
+    hi=(Gz>np.where(bead,.35,p.get('spec',1.6)))&(shell|bead|M('Bakelite','Gun','Nickel','Steel','Knob')); hi=cv2.medianBlur(hi.astype(np.uint8)*255,5)>127; cov[hi]=0; cov[bead&~hi]=1
+    # ---- lines
+    iz=1/np.maximum(dep,.05); iz[sky]=0
+    def step(a,f):
+        o=np.zeros((H,W),np.float32)
+        for dy,dx in((0,1),(1,0)): b=np.roll(a,(-dy,-dx),(0,1)); o=np.maximum(o,f(a,b))
+        return o
+    lap=lambda ax:np.abs(np.roll(iz,1,ax)+np.roll(iz,-1,ax)-2*iz)*np.minimum(dep,60); dl=np.maximum(lap(0),lap(1)); depth=dl>p.get('dl',.018)
+    ido=step(oi,lambda a,b:(a!=b)); idm=step(mi,lambda a,b:(a!=b))
+    n=cv2.GaussianBlur(nm,(0,0),1.0); n/=np.linalg.norm(n,axis=2,keepdims=True)+1e-6; cr=np.maximum(1-(n*np.roll(n,-2,0)).sum(2),1-(n*np.roll(n,-2,1)).sum(2)); crease=(cr>np.where(shell,.05,p.get('crease',.16)))&~tex&~pasta
+    if SC==1:
+        n3=cv2.GaussianBlur(nm,(0,0),3.5); n3/=np.linalg.norm(n3,axis=2,keepdims=True)+1e-6; n3=cv2.GaussianBlur(np.maximum(1-(n3*np.roll(n3,-8,0)).sum(2),1-(n3*np.roll(n3,-8,1)).sum(2)),(0,0),1.); crease|=(np.roll(n3,(4,4),(0,1))>.075)&shell&~np.isin(oi,[i for i,n in enumerate(on) if n.startswith(('feelers','legs','lid'))])
+    if p.get('sky',1.)<.9: crease&=~sky
+    As=cv2.GaussianBlur(A,(0,0),1.); al=np.maximum(np.abs(As-np.roll(As,-2,0)),np.abs(As-np.roll(As,-2,1)))>.10; al&=~(tex|shell|pasta|mo)
+    fgd=p.get('split',3.2); near=dep<fgd
+    on_=lambda *q:np.isin(oi,[i for i,n in enumerate(on) if n and n.startswith(q)]); thin=on_('feelers','legs'); thin=thin|(cv2.dilate(thin.astype(np.uint8),np.ones((3,3)))>0); sil=(dl>.10)&~pasta&~thin; line=lambda m,s,t:cv2.GaussianBlur(m.astype(np.float32),(0,0),s)>t
+    fine=(depth|(ido>0)|(idm>0)|crease|al); lw=p.get('lw',1.)
+    I=np.zeros((H,W),bool); I|=line(fine&~near&~pasta,1.0*lw,.17); I|=line(fine&near&~pasta&~thin,1.6*lw,.13); I|=line(((ido>0)|(dl>.03))&thin,1.15*lw,.20); I|=line(sil&near,2.6*lw,.13)
+    I|=line(((dl>.006)|(cr>.35))&pasta,.8*lw,p.get('pl',.30))
+    if BOOK=='5': bm=M('BeamNoodle','BeamCore'); I&=~bm; I|=bm&(line(bm&(ido>0),.8*lw,.42)|line(bm&(dl>.03),.7*lw,.5)) if bm.any() else False
+    I[glow&M('Neon')]=False
+    I&=~(M('Scorch') if BOOK=='4' else np.zeros_like(sky))
+    if BOOK=='5': I&=~(cv2.dilate(M('CardInk','TagInk','DoorInk').astype(np.uint8),np.ones((5,5)))>0)
+    if fur.any(): I&=~(cv2.erode(fur.astype(np.uint8),np.ones((5,5)))>0); I|=line((dl>.035)&fur,.8*lw,.42)
+    # where it is black, lines turn white so shapes still read
+    dark=cov>=.97; dk=cv2.erode(dark.astype(np.uint8),np.ones((7,7)))>0; wl=line((depth|(ido>0)|crease)&~pasta,1.1,.20)&dk&~sky; I&=~dk
+    if not p.get('wl',1): wl[:]=False
+    K=screen(H,W,cov,p.get('pitch',7)*2); K=np.where(dark,1,K); K=np.where(cov<=.01,0,K); K=np.where(I,1,K); K=np.where(wl,0,K)
+    if BOOK=='2':
+        from seams import seams; K=np.where(cv2.dilate(seams(alb,oi,M('outfit'),k=max(.45,SC)).astype(np.uint8),np.ones((3,3)))>0,1,K)
+    K=K.astype(np.float32)
+    # ---- the one colour: red
+    cl=M('Cloth')
+    red=np.zeros((H,W),np.float32); rm=(shell|(M('Tongue')&~pasta)|M('Sauce','Tomato','SauceS'))
+    if rm.any(): rc=np.where(V<q[3]*p.get('rhi',1.7),1.,np.where(V<q[3]*2.2,.6,.2)).astype(np.float32); red=np.where(rm,screen(H,W,rc,p.get('pitch',7)*2,75),0); red=np.where(hi,0,red); K2=np.where(I|(rm&(V<q[0]*.62)&~thin&~M('Tongue')),1,0); K=np.where(rm,np.where(wl,0,K2),K)
+    if BOOK=='4': red=np.where(M('RedFelt','Wine')&~M('WineGlass'),np.where(V<q[0],1.,1.),red); K=np.where(M('RedFelt'),np.where(I,1,0),K); ve=M('GiantEye')&(cv2.GaussianBlur(alb[...,0]-alb[...,1],(0,0),max(.6,1.5*SC))>.16); red=np.where(ve,1,red)
+    if BOOK=='4': bk=(M('Black')|(M('Skin')&(A<.02))).astype(np.uint8); bk=cv2.morphologyEx(bk,cv2.MORPH_CLOSE,np.ones((5,5))); K=np.where(bk>0,1,K); red=np.where(bk>0,0,red)      # the other one is a pure silhouette
+    if BOOK in('3','4','5'):      # sauce on the noodles of his hands
+        g=cv2.GaussianBlur(alb[...,1]/np.maximum(alb[...,0],1e-3),(0,0),1.2); sa=pasta&(g<.33)&~M('Beam'); red=np.where(sa,1,red)
+    cl=cl|(M('Card')&~M('CardEdge')&(BOOK=='2'))
+    if cl.any(): ra=cv2.GaussianBlur((alb[...,0]-alb[...,1]).astype(np.float32),(0,0),2); red=np.where(cl,np.where(ra>.27,1,np.where(ra>.12,screen(H,W,np.full((H,W),.42,np.float32),p.get('pitch',9)*2,75),0)),red); K=np.where(cl,np.where(M('Cloth'),V<.12,(A<.12)&(ra<.12)|I),K)
+    blue=np.zeros((H,W),bool)
+    if BOOK=='5':      # Melikoi is the only blue thing in the book
+        bl=lambda q,s:cv2.GaussianBlur(q.astype(np.float32),(0,0),max(.6,s*SC)); blue=M('ShrimpShellB','CardBlue','BeamCore'); red=np.where(M('CardBlue','BeamCore'),1,red); K=np.where(M('BeamCore'),0,K)
+        pi_=np.isin(mi,[i for i,n in enumerate(names) if n.startswith('Pic') and not n.startswith('PicFrame')])      # the portraits of Shrimp
+        if pi_.any(): A1=bl(A,1.6); ra=bl(alb[...,0]-alb[...,2],1.6); sk=pi_&(ra>.20); pk=screen(H,W,np.where(A1<.035,1.,np.where(A1<.11,.46,0.)).astype(np.float32),p.get('pitch',7)*2); red=np.where(pi_,np.where(sk,screen(H,W,np.where(A1>.42,.2,p.get('pic',.62)).astype(np.float32),p.get('pitch',7)*2,75),0),red); K=np.where(pi_,np.where(sk,(A1<.10)*1.,pk),K)
+        red=np.where(M('TagRed'),1,red); K=np.where(M('TagRed','CardBlue'),0,K); K=np.where(M('TagInk','CardInk'),1,K)
+        ln=M('ShadeLens'); K=np.where(ln|M('ShadeFrame'),np.where(ln&(Gz>.30),0,1),K); red=np.where(ln|M('ShadeFrame'),0,red)
+        hot=M('BeadEyeB')&(E>.25); K=np.where(hot,np.where(I,1,0),K); red=np.where(hot,0,red)
+    if p.get('outl'): n=p['outl']; pm=(pasta*1).astype(np.uint8); r=(cv2.dilate(pm,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*n+1,2*n+1)))>0)&~cv2.morphologyEx(pm,cv2.MORPH_CLOSE,np.ones((9,9))).astype(bool); K=np.where(r,1,K)
+    out=np.ones((H,W,3),np.float32); R=np.where(blue[...,None],np.array(BLUE,np.float32)/255,np.array(RED,np.float32)/255); out=out*(1-red[...,None])+R*red[...,None]; out*=1-K[...,None]*.96
+    im=cv2.resize((out*255).astype(np.uint8),(w,h),interpolation=cv2.INTER_AREA); 
+    if p.get('cut'): m=((dep<p['cut'])&~tex&~M('metal','office_note','Green','vintage','DarkWood','Wains')).astype(np.uint8)*255; m=cv2.dilate(m,np.ones((5,5))); nc,lb,st,_=cv2.connectedComponentsWithStats(m); m=np.where(lb==1+int(st[1:,4].argmax()),255,0).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA))
+    elif p.get('solid'): m=((oi>0)*255).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA))
+    elif p.get('bang'): m=(M('ShrimpShell','Frog','Drum','Collar','Shades','Tongue','Steel','Card','Trench','outfit','Felt','HatBand','BeadEye','Pasta','Sauce','Skin','shoes','Nickel','Grip','GunDark','Bore','Belt')*255).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(cv2.dilate(m,np.ones((9,9))),(w,h),interpolation=cv2.INTER_AREA))
+    if save: cv2.imwrite(D+pid+'.png',im[...,::-1],[cv2.IMWRITE_PNG_COMPRESSION,1])
+    return im
+RED=(226,52,38)
+if __name__=='__main__':
+    for a in sys.argv[1:]: ink(a); print(a)

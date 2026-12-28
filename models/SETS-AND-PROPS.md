@@ -1,0 +1,84 @@
+# Sets, props and effects
+
+Copy the module from the film named here, with the modules it imports. Arguments are in [CODE-INDEX.md](CODE-INDEX.md).
+
+## Places
+
+| Place | Code | Film |
+|---|---|---|
+| Loft living room at sunset | `film.py`, `last_light.json` | last-light |
+| Supermarket front, car park, carts | `setpieces.py` | mane-street |
+| Rug Exchange, ticker, street with a real manhole | `street.py` | rug-pull-3 |
+| Brick tunnel, stone chamber, glowing thread | `under.py` | rug-pull-3 |
+| Sushi bar at night | `setroom.py` | omakase |
+| Misty koi garden, house, market street, rice-field road | `place.py` | a-regular-day |
+| Living room with a giant console | `gear.py` | portable |
+| Country road, shoe shop street | `sets.py` | tandem |
+| Laundromat | `laundro.py` | loose-change |
+| Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
+| Big store with a returns desk | `store.py` | return-window |
+| Candle-lit restaurant | `resto.py` | duck-machine |
+| Courtroom | `court.py` | no-standing |
+| Downtown avenue with broken towers | `town.py` | rugnarok |
+| Retro kitchen | `kitchen.py` | ghost-toasters |
+| Stunt bowl arena, with crowd | `bowl.py`, `crowd.py` | the-bowl |
+| Wet night street, detective's office, chief's office | `noir.py` | second-opinion |
+| Dining room | `home.py` | second-opinion |
+| Clinic, operating theatre, hospital corridor, rocket lab, launch pad, space, hot dog cart | `opinion.py` | second-opinion |
+| Gambling den | `den.py` | the-cut |
+| Border post, shopping street, mall | `places.py` | duty-free |
+| Museum, Nana's living room | `rooms.py` | on-my-break |
+| Purple house, 1970s front room | `house.py` | nobody-in-my-house |
+| Diner | `diner.py` | short-stack |
+| Meadow with a bathtub, stone well, inside of a well | `wset.py` | well-well-well |
+| Main Street with any shop names, fire engine | `town.py` | job-security |
+| Fast food restaurant, lobby, car park at sunset | `rest.py` | nugget |
+| Corner office, boardroom | `office.py` | business-meh |
+| Concert stage with a grand piano, sunny street | `concert.py` | finger-food |
+
+## Effects
+
+| Effect | Code | Film |
+|---|---|---|
+| Anything turns to spaghetti | `spag.Spag` | second-opinion |
+| Poof of smoke, person becomes animal | `props.Poof`, `animals.py` | omakase |
+| Gunfire, bullets cut into sushi, knife trails, tornado | `fx.py` | omakase |
+| Fire, smoke, water jets, steam, soot | `blaze.py` | job-security |
+| Water jet and spray | `wfx.py` | well-well-well |
+| Slime, tears, bubbles, floods | `slime.py` | business-meh |
+| Sauce or cement poured over a person | `pancakeman.goo` | short-stack |
+| Bites that stay bitten | `eaten.py`, `film.bitten` | nugget, rug-court |
+| Eye beams that bend and bounce | `mel.Beams` | served-cold |
+| Flying chips, a sea of chips | `chips.py` | the-bowl |
+| Rubble, dust, flying rugs, diamond hands | `fx.py` | rugnarok |
+| Ghosts, beams, toaster packs | `gear.py` | ghost-toasters |
+| Flying slices that stick to faces | `deli.py` | loose-change |
+| Long carpet pulled along any path | `run.Runner` | no-standing |
+| Explosions, debris, puffs | `food.py` | shell-company |
+| X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
+| Card trick running in the background | `scam.Scam` | duty-free |
+
+## Music, played by code
+
+Each `mix.py` plays its own tunes from scratch, so you can change the notes.
+
+| Style | Film |
+|---|---|
+| Noir jazz quartet | al-dente, second-opinion |
+| Bar blues, spaghetti western | the-cut |
+| Court orchestra and lobby organ | no-standing |
+| Banjo, tuba and whistle | tandem |
+| Bossa nova | loose-change |
+| Surf rock | shell-company |
+| Muzak, wrestling rock | return-window |
+| Lounge swing, Blue Danube | duck-machine |
+| Monster orchestra | rugnarok |
+| Spooky funk | ghost-toasters |
+| Fairground organ | the-bowl |
+| Heist | on-my-break |
+| 1980s strut | nobody-in-my-house |
+| Galop chase | short-stack |
+| Disco | business-is-good |
+| Heroic march | job-security |
+| Smug business jazz, weeping violin | business-meh |
+| Sunny rag and piano | finger-food |

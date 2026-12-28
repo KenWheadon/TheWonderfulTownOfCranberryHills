@@ -1,0 +1,88 @@
+# Guide for AI assistants (and patient humans)
+
+You are looking at a working film studio in Python. It has made 33 short films. This page tells you how to make the next one without learning everything the hard way.
+
+## The world
+
+Read [`../wiki/README.md`](../wiki/README.md) for characters, episodes and running jokes, and [`../sources/scripts.md`](../sources/scripts.md) for how a script looks. Keep to what the wiki says about a character. New characters are welcome.
+
+Tone rules from the creator:
+
+- Be ridiculous, absurd, wild and wacky. Not cute.
+- Everybody is deadpan about it. The stranger the event, the drier the line.
+- Do not push a joke too far. End at the strongest, funniest point. Cut any scene that repeats or explains the joke. Check this while writing, before you draw anything.
+- Keep the cast the same from shot to shot. Viewers count people and notice numbers.
+
+## How a film is made
+
+1. **Script and shot list.** Per shot: number, name, seconds, framing, action, lines.
+2. **Storyboard.** One rendered still per shot. Show it to the person you work for before the long render.
+3. **Voices.** Record, cut, and write the word timings to `words.json`.
+4. **Draft.** 768x432, 24 pictures a second.
+5. **Sound, then the movie.** `mix.py`, then `join.sh`.
+6. **Fix single shots.** A shot is data, so change it and render only that one.
+
+## Start a new film
+
+1. Choose the film in [films/](films/README.md) that is closest to yours in place and cast, and run `python models/tools/setup_film.py THAT-FILM --to SOMEWHERE/new-film`.
+2. Rewrite `shots.py`. Keep its shape: a list called `SHOTS` of dictionaries.
+3. Bring in other characters and sets by copying their module from the film named in [CODE-INDEX.md](CODE-INDEX.md), with the modules it imports. Prefer the newest film that has it.
+4. Add branches to `build()` in `film.py` for new sets and actions.
+
+Good starting points: `second-opinion` for Detective Shrimp, night streets and offices; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
+
+## Files in a film folder
+
+| File | Job |
+|---|---|
+| `shots.py` | The film as data: who stands where, camera, lines, timing |
+| `film.py` | Builds and renders. `film.py board --shot S04 --at 1.2` for stills, `film.py draft --shot S04` for the pictures. Pictures already on disk are skipped, so delete a shot's folder to redo it |
+| `mix.py` | `mix.py out/mix.wav` plays the music and places voices and effects |
+| `join.sh` | Title, end card, sound, finished mp4 |
+| `chunk.sh`, `part.sh`, `batch.sh` | Render what is missing, for a set number of seconds, then stop cleanly |
+| `story.py`, `sheet.py` | Storyboard page |
+| `check.py` | Finds black, missing or jumping pictures |
+| `lips.py`, `words.json` | Lip sync |
+| `actor.py`, `mocap.py` | Motion capture on any person, with reaching hands, gaze, planted feet, slow motion |
+| `people.py`, `folk.py`, `character.py` | People built from the MakeHuman data in `kit/` |
+
+Older films differ in small ways. Each film's own `README.md` beside its code says how.
+
+## Conventions
+
+- Metres and seconds. Z is up. The floor is z=0. People face -Y.
+- A shot's times start at 0. Things that move are functions of the time in the shot.
+- `base.fresh()` empties the scene. Call it before you import the character modules.
+- `Actor(person, clip, at=(x,y), yaw=degrees, look=..., hands=...)` then `.bake(frames)`. Always give `look`, or the person stares at the floor.
+- Faces have shape keys: `aa ee oo mm ff` for speech, plus `blink frown shock smile` and others per character.
+
+[`examples/shrimp_portrait.py`](examples/shrimp_portrait.py) shows all of this in 30 lines.
+
+## Lessons that cost time
+
+**Looking right**
+- Test movement with tiny strips, 6 pictures a second at 320x180, before any long render. Stills hide bad motion.
+- Check in the stills that the prop the joke depends on is in the frame, and that nobody covers what happens behind them.
+- Check five moments per shot, not one. Then look at a contact sheet of the finished pictures.
+- Wide open mouths push gums through the cheeks. Shrink the teeth and cap the opening.
+- A head that bends down pushes neck skin through the shirt. Hide the skin below the collar.
+- Twisting a wrist more than about 90 degrees needs `twist=1` in the hand settings.
+- Motion capture turns after a few seconds. Check with `sticks.py` which part of a clip walks straight.
+- Fast small objects smear. Set a short shutter on that shot, for example `shutter=.12`.
+
+**Speed**, measured on a 4-core machine with no graphics card
+- A draft picture takes 2 to 10 seconds. A 90-second film takes 2 to 4 hours.
+- Render three shots at once. Five ran out of memory with 16 GB. Water, crowds and animals need 4 to 7 GB each.
+- With a locked camera, render only the part that moves over one clean still (`region` in `film.py`). Render the whole picture when a flash lights the room or something fast crosses it.
+- Never render the same shot twice at once: both write to the same temporary file.
+- With a graphics card, set `scene.cycles.device='GPU'` in the renderer and everything changes for the better. This is untested here.
+
+**Sound**
+- Shot start times must add up rounded picture counts, or the sound drifts.
+- Cut voice lines by loudness, not by transcript times. See [VOICES.md](VOICES.md).
+- In a two-pass ffmpeg encode, give both passes the same number of frames, and feed a numbered image sequence. A list file lost the last frames.
+
+## Before you publish
+
+- Put the credits the film needs on the end card. [CREDITS.md](CREDITS.md) has the wording.
+- Use made-up brands for anything new.
