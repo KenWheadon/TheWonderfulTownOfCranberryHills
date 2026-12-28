@@ -14,7 +14,7 @@ def merge(a,b):
 def render(pid):
     t0=time.time(); p=PANELS[pid]; s=BY[p['s']]; s={k:(dict(v) if isinstance(v,dict) else list(v) if isinstance(v,list) else v) for k,v in s.items()}
     for k in p.get('drop',()): s.pop(k,None)
-    merge(s,p.get('set',{})); 
+    st_=p.get('set',{}); merge(s,st_() if callable(st_) else st_)      # callable: when it needs something from shots.py
     if 'mk' in p: p['mk'](s)      # changes that need Blender's own types
     if 'cam' in p: s['cam']={**s['cam'],**p['cam']}
     if BOOK=='3': import shots as SS; SS.BS=p.get('bs',1.25)      # size of the giant hands
@@ -25,7 +25,7 @@ def render(pid):
         sc.camera.animation_data_clear(); sc.camera.rotation_quaternion=sc.camera.rotation_quaternion@Quaternion((0,0,1),math.radians(p['roll']))
     for w_ in p.get('nofg',()):
         for o in list(R.A[w_].p.parts.values())+[o for o in bpy.data.objects if o.name.startswith('revolver')]: o.animation_data_clear(); o.hide_render=True
-    R.PT={}      # places a panel's fn wants to hand to the lettering, for speed lines and the like
+    R.pt=p['t']; R.PT={}      # places a panel's fn wants to hand to the lettering, for speed lines and the like
     if 'fn' in p: p['fn'](bpy,R)
     if D2: import melt; melt.split()
     for o in bpy.data.objects:
@@ -55,6 +55,8 @@ def render(pid):
     for i,q in enumerate(getattr(R,'hits',[])): pr('hit',q)
     for k_,q in R.PT.items(): pr(k_,q)
     who=set(o.name for a in R.A.values() for o in a.p.parts.values()); fg=[o.name for o in bpy.data.objects if o.name in who or o.name.startswith(('half_','runner_','bag','revolver','gun','pearls','badge','fork')+tuple(p.get('fgx',())))]; no=set(o.name for w in p.get('nofg',()) if w in R.A for o in R.A[w].p.parts.values())|({'revolver'} if p.get('nofg') else set()); fg=[n for n in fg if n not in no]
+    root=lambda o:o.name if o.parent is None else root(o.parent)
+    fg+=[o.name for o in bpy.data.objects if p.get('fgr') and root(o).startswith(tuple(p['fgr']))]      # things made of parts: a bowl, a hot dog, a rocket
     for o in bpy.data.objects:
         if any(m and m.name.startswith(('PuffS','Wisp')) for m in getattr(o.data,'materials',[]) or []) or o.name.startswith('muzzle'): o.animation_data_clear(); o.hide_render=True
     import json; json.dump(dict(fg=fg,pt=PT,mat={i+1:m.name for i,m in enumerate(bpy.data.materials)},ob={i+1:o.name for i,o in enumerate(bpy.data.objects)}),open(D+pid+'.json','w'))

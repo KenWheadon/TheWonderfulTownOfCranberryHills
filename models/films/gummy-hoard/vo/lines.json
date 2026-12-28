@@ -1,0 +1,102 @@
+{
+ "d1": {
+  "dur": 2.0068333333333332,
+  "ph": "fˈamɪli. aɪ ɡɒt bˈad njˈuːz.",
+  "text": "Family. I got bad news."
+ },
+ "d2": {
+  "dur": 1.22425,
+  "ph": "ðeəz nˈəʊ fˈuːd.",
+  "text": "There's no food."
+ },
+ "m1": {
+  "dur": 0.7759166666666667,
+  "ph": "nˈɒn?",
+  "text": "None?"
+ },
+ "d3": {
+  "dur": 1.70525,
+  "ph": "nˈɒn. aɪ lˈʊkt ˈɛvɹɪwˌeə.",
+  "text": "None. I looked everywhere."
+ },
+ "t1": {
+  "dur": 1.8282083333333334,
+  "ph": "wˌɒts ðat ˌɒn jɔː slˈiːv?",
+  "text": "What's that on your sleeve?"
+ },
+ "d4": {
+  "dur": 0.658625,
+  "ph": "lˈɪnt.",
+  "text": "Lint."
+ },
+ "k1": {
+  "dur": 1.8525416666666668,
+  "ph": "wˌɒt ɑː wiː ɡˌənəɹ ˈiːt?",
+  "text": "What are we gonna eat?"
+ },
+ "d5": {
+  "dur": 4.095083333333333,
+  "ph": "ʌnfˈɔːtʃənətli, jɔːɹ ˈɔːl dʒˈʌst ɡˌənə hav tə fˈɛnd fɔː jɔːsˈɛlvz.",
+  "text": "Unfortunately, you're all just gonna have to fend for yourselves."
+ },
+ "k2": {
+  "dur": 1.225375,
+  "ph": "aɪm fˈɔː.",
+  "text": "I'm four."
+ },
+ "d6": {
+  "dur": 2.4945416666666667,
+  "ph": "ðˈɛn juːvhˌad fˈɔː jˈiəz tə pɹɪpˈeə.",
+  "text": "Then you've had four years to prepare."
+ },
+ "d7": {
+  "dur": 2.485125,
+  "ph": "aɪl biː ɪnðə bˈak ɹˈuːm. bˌiːɪŋ sˈad.",
+  "text": "I'll be in the back room. Being sad."
+ },
+ "d8": {
+  "dur": 0.88775,
+  "ph": "ɛksˈɛpt...",
+  "text": "Except..."
+ },
+ "d9": {
+  "dur": 2.10325,
+  "ph": "ðə ɡˈʌmi hˈɔːd ɪz ˈɔːl mˈaɪn!",
+  "text": "the gummy hoard is all mine!"
+ },
+ "d10": {
+  "dur": 1.0814583333333334,
+  "ph": "ˈaɪ, ɡˈʌmɪz.",
+  "text": "Aye, gummies."
+ },
+ "d11": {
+  "dur": 1.414375,
+  "ph": "hˈeɪ. ˈɒf. ɡɛt ˈɒf.",
+  "text": "Hey. Off. Get off."
+ },
+ "d12": {
+  "dur": 1.4000416666666666,
+  "ph": "ðats tˈuː mɛni ɡˈʌmɪz.",
+  "text": "That's too many gummies."
+ },
+ "d13": {
+  "dur": 0.797,
+  "ph": "ˈəʊ nˈəʊ.",
+  "text": "Oh no."
+ },
+ "k3": {
+  "dur": 0.90475,
+  "ph": "dˈad?",
+  "text": "Dad?"
+ },
+ "t2": {
+  "dur": 1.1812916666666666,
+  "ph": "ɪz ðat sˈuːp?",
+  "text": "Is that soup?"
+ },
+ "d14": {
+  "dur": 1.7967916666666666,
+  "ph": "stˈɪl ɡˈʌmɪz... mˈaɪn.",
+  "text": "Still gummies... mine."
+ }
+}

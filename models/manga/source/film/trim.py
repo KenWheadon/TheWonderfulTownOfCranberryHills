@@ -17,11 +17,11 @@ SPAN={'':28,
 
       '3':36,
 
-      '4':30,
+      '4':40,
 
-      '5':32,
+      '5':38,
 
-      '6':34}
+      '6':38}
 FIRST={k:5+sum(list(SPAN.values())[:i]) for i,k in enumerate(SPAN)}      # the book page each chapter's cover falls on
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1

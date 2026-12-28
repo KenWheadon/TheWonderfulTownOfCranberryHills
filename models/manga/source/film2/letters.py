@@ -133,6 +133,6 @@ L={
 '29c':[b((.62,.85),'COUNTERFEIT.','h',size=64,tail=.4)],
 '0a':[]}
 def last(C):       # the lights go out on the final shot
-    (cx,y),_=at(1000,2270),0; C.burst((cx,y),190,510,17,5,Wh,K,0,.62,core=R); C.sfx((cx,y),'BANG!',330,rot=-5)
+    (cx,y),_=at(1000,2235),0; C.burst((cx,y),190,440,17,5,Wh,K,0,.60,core=R); C.sfx((cx,y),'BANG!',330,rot=-5)
     C.text(at(1000,2580),'From the mind of Ken Wheadon,\nThe Wonderful Town of Cranberry Hills','talk',56,Wh,gap=1.2); C.text(at(1000,2690),'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.','talk',32,Wh)
 FX={'29':[last],'00':[cover]}

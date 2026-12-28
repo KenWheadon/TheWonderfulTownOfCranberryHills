@@ -40,5 +40,26 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 
 `python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository.
 
+<<<<<<< HEAD
 ### Chapter 3 in the new look
 36 pages, 88 panels, no `bonus.py` page needed. `film3/spag.py` is a link to the shared `film/spag.py`, like `melt.py`. `film3/film.py` gives his spaghetti hands fewer, thicker noodles and lets `melt.split()` outline each one. In `film3/panels.py`, `half()` takes a list of balls (place, radius) as well as a height, `onehand` turns only the waving hand, and `bullet()` puts the bullet and its path in the picture. `reach()` and `sauced()` stage the taste (hand, sauce on the finger, tongue). `dodge()` bends his whole body out of the way of a bullet. `limp()` is the noodle that cannot pull the trigger, `duel()` and `give()` put the revolver in Shrimp's hand with an open noodle hand in front of him, `noodle_hand(q)` sends a swelling up the noodles, and `armgone` turns the arm it reaches. A panel's `mk` changes the shot itself before it is built. `waveblur()` in `film3/letters.py` draws the motion blur of a waving hand. Rendering takes about an hour on 4 cores with three panels at once; with five, 16 GB of memory is not enough.
+=======
+## Chapter 4, redrawn
+`film4/panels.py` and `film4/letters.py` hold the redrawn chapter, 40 pages with the cover. The first version (30 pages) is in the git history. `film4/` also needs links to `film/melt.py`, `film/spag.py` and `film/trim.py` (these replace the film's own `spag.py`).
+
+- `film4/wife.py` draws Shrimp's wife with thick noodles wound round her: `wind` while she sits, `sag` when she lets go, `drop` for her hat and pearls in the air.
+- In `half(who, cut, ...)` the cut can slant: give `(a point, the direction that is spaghetti)` instead of a height. `wings` leaves Dennis's wings in the air, `ball` is a single falling meatball.
+- `barrel` in `film4/letters.py` is the view out of the gun.
+- `python film/screenbook.py OUT.pdf TITLE ~/w/pages4 4` binds it.
+
+## Chapter 6, draft 2
+`film6/panels.py`, `film6/letters.py` and `film6/turns.py` hold draft 2: 38 pages, 94 panels, every word of draft 1. Draft 1, its PDF and its panels are in the git history. `film6/` also needs links to `melt.py`, `spag.py`, `trim.py` and `screenbook.py` from `film/`.
+
+- `turns.cu(who, az, el, dist, lens)` puts the camera round a face, a hand (`('b','Right')`) or a thing (`'@bowl'`), so a close-up needs no coordinates.
+- `turns.tidy` runs on every panel and refills Salandra's bowl with combed noodles (`nest`), some over the rim. The film's own pile inks as crumpled paper.
+- `turns.rise` is the way back from spaghetti: somebody whole above a cut, noodles from there down into the bowl.
+- On a flat ground, take away what stands in front (`set=dict(cart=0)`), or it cuts holes in the noodles.
+- `fgr=('bowl','hotdog')` in a panel keeps things made of parts on a flat ground. `set` may be a function, for a person the film shot does not have.
+- Panels on the street take about three minutes each at full size, the others about one.
+- The inked pictures are in [`print-art/chapter-6`](../../print-art/), so the words can change without a render.
+>>>>>>> origin/main

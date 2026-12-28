@@ -15,6 +15,8 @@ The tool prints the commands for one test picture. How these films work is in th
 - Code: [`film/`](film/). The shots are the functions at the end of [`film.py`](film/film.py)
 - Storyboard, from the finished film: [storyboard.jpg](storyboard.jpg)
 - Voices ([Kokoro](../../VOICES.md#voices-made-with-kokoro)): The jester `bm_fable`, the baker `bf_isabella`, the guard `am_michael`, the man with the chicken `bm_daniel`, the mother `bf_emma`, the baby `af_bella`, the king `bm_george`
+- Voice recordings: [`vo/`](vo/), one file per line, with words and lengths in [`lines.json`](vo/lines.json)
+- Look tests and reference pictures: [`stills/`](stills/)
 
 The whole film, from `workspace/force-of-habit/s`:
 
