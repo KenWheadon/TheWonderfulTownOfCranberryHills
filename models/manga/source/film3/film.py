@@ -53,6 +53,7 @@ def slurp(s,k,PAWS,t0):
 def build(shot,mode,frames):
     bpy.ops.wm.read_factory_settings(use_empty=True); addon_utils.enable('cycles')
     import bank as BK, gown, eel as EE, food as FD, base, gear as G, actor as X, props as K, people as Q, street as ST, noir as N, shrimp as S, spag, paws as PW, concert as CC
+    put_=getattr(BK,'put0',BK.put); BK.put0=put_; BK.put=lambda n,*a,**k:None if n=='tree_small_02' else put_(n,*a,**k)      # no stray trees in front of the walls
     K._c.clear(); FD.reset(); base.reset(); sc=bpy.context.scene; q_=QUALITY[mode]; sc.render.fps=FPS; NF=round(shot['s']*FPS); fr=list(range(0,NF+2)) if frames is None else sorted({f+d for f in frames for d in(-1,0,1)}); T=lambda f:(f-1)/FPS; vo=shot.get('vo',[]); set_=shot['set']; TICK=[]; R=Cam(); R.tick=TICK; link=Q.link; new=lambda n,me=None:link(bpy.data.objects.new(n,me)); W=shot.get('world',{})
     def key(o,M,f,s=1.):
         o.rotation_mode='QUATERNION'; l,r,sc_=M.decompose()
@@ -107,7 +108,9 @@ def build(shot,mode,frames):
             k={x:y for x,y in pc.items() if x not in('Left','Right')}; k.update(pc.get(S_,{})); po=k.pop('pose',None); kick=k.pop('kick',None); k.setdefault('floor',A['h'].z)
             if 'since' in A['h'].d: k['hide']=lambda t,q=A['h'].d['since']:t<q
             if kick is not None: k['jolt']=kick
-            p=PW.Paw(A['h'],S_,t1=t1,**k); PAWS[S_]=p
+            k['m']=max(9,int(k.get('m',17)*.55)); k['rad']=.0072; nr=k.get('nr')      # drawn, not filmed: fewer and thicker noodles, each with an outline (melt.split)
+            if nr: k['nr']=lambda t,nr=nr:nr(t)*1.55
+            p=PW.Paw(A['h'],S_,t1=t1,**k); PAWS[S_]=p; p.sk.o['per']=34*6; p.palm.o['per']=30*6
             if po: p.pose=lambda t,po=po,p=p:po(t,p)
             TICK.append(p)
     for b_ in shot.get('puffs',[]): FD.puff(fr,T,b_[0],V(b_[1]),b_[2],7,11,(.95,.80,.55),life=.55)
@@ -216,5 +219,5 @@ def build(shot,mode,frames):
                 if m.type=='SUBSURF': m.render_levels=min(1,m.render_levels)
     r.use_motion_blur=False; v=sc.view_settings; v.view_transform='AgX'; v.look='AgX - Medium High Contrast'; v.exposure=shot.get('exposure',.6 if set_=='street' else .1 if set_=='past' else .75 if set_=='concert' else .4 if set_=='title' else .85); r.image_settings.file_format='PNG'; r.image_settings.compression=15
     def tick(f): sc.frame_set(f); [x.tick(T(f)) for x in TICK]
-    R.A=A; R.T=T; R.hits=[(*(k.get('at') or tuple(A[k['what']].at)[:2]),k.get('z',0)+k.get('mid',.9)) for k in shot.get('hit',[])]; R.go=tick; R.N=NF; R.sc=sc; R.anim=bool(shot.get('hit')) or bool(shot.get('piles')) or 'paws' in shot or 'arms' in shot or bool((A['s'].d.get('gun') or {}).get('shots') if 's' in A else 0) or 'dim' in shot; return R
+    R.A=A; R.THING=THING; R.PAWS=PAWS; R.bag=None; R.T=T; R.hits=[(*(k.get('at') or tuple(A[k['what']].at)[:2]),k.get('z',0)+k.get('mid',.9)) for k in shot.get('hit',[])]; R.go=tick; R.N=NF; R.sc=sc; R.anim=bool(shot.get('hit')) or bool(shot.get('piles')) or 'paws' in shot or 'arms' in shot or bool((A['s'].d.get('gun') or {}).get('shots') if 's' in A else 0) or 'dim' in shot; return R
 if __name__=='__main__': NS.BUILD[0]=build; NS.main()
