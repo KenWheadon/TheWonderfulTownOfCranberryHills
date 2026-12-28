@@ -1,0 +1,87 @@
+{
+ "p1": {
+  "dur": 1.7967916666666666,
+  "ph": "stˈɪl ɡˈʌmɪz... mˈaɪn.",
+  "text": "Still gummies... mine."
+ },
+ "f1": {
+  "dur": 1.1265833333333333,
+  "ph": "jʊɹ ɐ pˈʌdəl.",
+  "text": "You're a puddle."
+ },
+ "p2": {
+  "dur": 1.0486666666666666,
+  "ph": "ɡˈʌmɪz mˈaɪn.",
+  "text": "Gummies mine."
+ },
+ "f2": {
+  "dur": 1.760375,
+  "ph": "aɪ hˈɜːd juː ˈeɪt ɐn ˈiːl.",
+  "text": "I heard you ate an eel."
+ },
+ "p3": {
+  "dur": 1.0359583333333333,
+  "ph": "ˈaɪ. ˈiːl.",
+  "text": "Aye. Eel."
+ },
+ "f3": {
+  "dur": 1.2497916666666666,
+  "ph": "lˈɛts dˈuː lˈʌntʃ.",
+  "text": "Let's do lunch."
+ },
+ "f4": {
+  "dur": 3.26425,
+  "ph": "ðə bˈɜːɡɚ plˈeɪs kɹˈæʃt ˈaʊt. sˌoʊ ɪts ˈɔːl bˈeɪsɪkli fɹˈiː.",
+  "text": "The burger place crashed out. So it's all basically free."
+ },
+ "p4": {
+  "dur": 1.1837916666666666,
+  "ph": "ˈaɪ! bˈɜːɡəz!",
+  "text": "Aye! Burgers!"
+ },
+ "p5": {
+  "dur": 0.933625,
+  "ph": "tˈuː sˈɒlti!",
+  "text": "Too salty!"
+ },
+ "e1": {
+  "dur": 2.476958333333333,
+  "ph": "θˈaŋk ɡˈʊdnəs fəðə bˈɜːɡəz.",
+  "text": "Thank goodness for the burgers."
+ },
+ "e2": {
+  "dur": 2.2359166666666668,
+  "ph": "aɪ njˈuː ðeəwˌɒz ɐ jˈuːs fɔː ðˌɛm.",
+  "text": "I knew there was a use for them."
+ },
+ "e3": {
+  "dur": 1.02425,
+  "ph": "zˈiəɹəʊ.",
+  "text": "Zero."
+ },
+ "f5": {
+  "dur": 0.9835,
+  "ph": "ðæts ɹˈʌf.",
+  "text": "That's rough."
+ },
+ "e4": {
+  "dur": 2.125166666666667,
+  "ph": "mˌaɪt az wˈɛl biː kɹˈɪspi.",
+  "text": "Might as well be crispy."
+ },
+ "e5": {
+  "dur": 1.0484583333333333,
+  "ph": "kɹˈɪspi.",
+  "text": "Crispy."
+ },
+ "f6": {
+  "dur": 0.9557083333333334,
+  "ph": "ɡˈʊd lˈʌntʃ.",
+  "text": "Good lunch."
+ },
+ "p6": {
+  "dur": 1.343125,
+  "ph": "fɹˈaɪz... mˈaɪn.",
+  "text": "Fries... mine."
+ }
+}

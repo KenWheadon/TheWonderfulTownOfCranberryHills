@@ -15,6 +15,8 @@ The tool prints the commands for one test picture. How these films work is in th
 - Code: [`film/`](film/). The shots are the functions at the end of [`film.py`](film/film.py)
 - Storyboard, from the finished film: [storyboard.jpg](storyboard.jpg)
 - Voices ([Kokoro](../../VOICES.md#voices-made-with-kokoro)): Mr. Finley `am_onyx`, Dry Eye Eel and the crab `bm_lewis` at two pitches
+- Voice recordings: [`vo/`](vo/), one file per line, with words and lengths in [`lines.json`](vo/lines.json)
+- Look tests and reference pictures: [`stills/`](stills/)
 
 The whole film, from `workspace/burger-crash`:
 
@@ -29,7 +31,7 @@ mkdir -p pg; bash fin.sh   # writes pg/burger-crash.mp4
 
 *The gummy room. The CRAB is still a puddle.*
 
-**CRAB:** Still... gummies mine.
+**CRAB:** Still gummies... mine.
 
 *The door opens. MR. FINLEY, on fire, smoking.*
 

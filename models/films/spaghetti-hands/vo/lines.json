@@ -1,0 +1,22 @@
+{
+ "bite": {
+  "dur": 1.5146666666666666,
+  "text": "I'm gonna bite it."
+ },
+ "cop": {
+  "dur": 2.816,
+  "text": "License and registration."
+ },
+ "yes": {
+  "dur": 0.832,
+  "text": "Yes!"
+ },
+ "aah": {
+  "dur": 1.4506666666666668,
+  "text": "Aaaaaaah!"
+ },
+ "sigh": {
+  "dur": 1.2586666666666666,
+  "text": "Hm."
+ }
+}

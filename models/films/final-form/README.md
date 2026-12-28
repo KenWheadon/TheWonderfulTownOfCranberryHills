@@ -7,6 +7,9 @@ A 15-minute episode, published in four parts: [35. The Form - Part 1](https://ww
 - The script: [SCRIPT.md](SCRIPT.md)
 - Storyboard, one picture every 11 seconds from the finished film: [storyboard.jpg](storyboard.jpg)
 - Every line with its speaker and speed: [`film/voices.py`](film/voices.py)
+- Voice recordings: [`vo/`](vo/), one file per line, with words and lengths in [`lines.json`](vo/lines.json)
+- Pictures of the shared sets, characters and props: [`stills/`](stills/)
+- When each line starts in each finished scene: [`timing/`](timing/)
 - Not to be confused with [Final Form, the short](../on-fire/), in which Mr. Finley catches fire.
 
 ## Set up one part
