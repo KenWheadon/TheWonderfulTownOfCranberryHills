@@ -1,0 +1,60 @@
+1
+00:00:00,960 --> 00:00:08,000
+Business is good. Business is good.
+
+2
+00:00:05,279 --> 00:00:12,320
+Business is good.
+
+3
+00:00:08,000 --> 00:00:14,080
+Business is good. Business is good.
+
+4
+00:00:12,320 --> 00:00:16,080
+>> Now we cut the
+
+5
+00:00:14,080 --> 00:00:18,400
+>> Business is good. Business is good.
+
+6
+00:00:16,080 --> 00:00:24,680
+Business is good. Business is good.
+
+7
+00:00:18,400 --> 00:00:24,680
+Business is good. Business is good.
+
+8
+00:00:25,199 --> 00:00:37,280
+Business is good. Business is good.
+
+9
+00:00:31,119 --> 00:00:40,000
+Business is good. Business is good.
+
+10
+00:00:37,280 --> 00:00:42,575
+Business is good.
+
+11
+00:00:40,000 --> 00:00:44,800
+Business is good. Business is good.
+
+12
+00:00:42,575 --> 00:00:47,800
+[music] Business is good. Business is
+
+13
+00:00:44,800 --> 00:00:47,800
+good.
+
+14
+00:00:50,399 --> 00:00:56,440
+How's business?
+
+15
+00:00:52,480 --> 00:00:56,440
+>> Business is good.
+

@@ -1,0 +1,25 @@
+# Cranberry Hills — loose ends on the record
+
+Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts file. Nothing here is invented plot — these are the dangling threads already in canon, in one place so they don't have to be reconstructed from 43 episodes. Wiki: 43 published, 53 citizens.
+
+## Explicitly left open
+- **Tracksuit Crab is still liquefied** — Dry Eye Eel was extracted from him during the burger crash; Crab stays liquefied "until a future event." His wife was heard speaking in ep. 35.
+- **The Navy SEALs can come back** — Sushi Man turned them into eight animals (llama, pig, duck, tortoise, frog, seal, goat, rooster); Ken noted they can return at some point.
+- **Mr. Finley's son** — Finley has a wife, daughter, and a son he hasn't seen since the son was a baby. First name still unconfirmed. Ep. 40, Cave diving, adds a voice in the dark wanting their dad to finally come home, not having seen him since babyhood — flagged in the wiki as an echo, not confirmed as the son.
+- **Sushi Man can fly** by flapping his arms, and denies it whenever asked.
+
+## Recurring engines (no resolution needed, they just run)
+- Burger currency: burgers $10 → crashed to zero, tacos also zero, rebounded, may have crashed again. Dry Eye Eel is heavily invested and explodes when they crash.
+- Bean Can Woman drips beans and hides the spills (rug, dog, Channel 8 anchor).
+- Gnomes run in and eat whatever they can — happens to Manhole Man a lot.
+- The Fire Department sets most of the fires it puts out.
+- Rug-pulling monologues: Cheeto Clown and Manhole Man both talk about it at length; the Omega Thread is referenced in Rugnarok.
+- Shrimp shoots suspected criminals; his pistol turns them into spaghetti and meatballs.
+- Yakuza Frogs' card-cutting wallet scam; Snail stealing slowly while insisting he is the object; Zebra defending his house; Jester Anteater's non-ball juggled items exploding into whipped cream and salmon.
+
+## Just landed (2026-12-27)
+- 40. Cave diving (no script on file) · 41. Business is good · 42. Well, well, well · 43. Job secur (title truncated on YouTube; script: Job Security). All three former in-production scripts are now published and matched in the wiki.
+
+## Scripts with no matching playlist episode
+- Last Light · Rug Pull 2: The Dip · Rug Pull 3: The Omega Thread
+  (Rugnarok references the Omega Thread and the clown's week as a Cheeto, so that lore is in the wiki either way.)
