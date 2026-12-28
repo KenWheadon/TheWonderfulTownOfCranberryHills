@@ -5,12 +5,33 @@ def seq(*F):
     def fn(bpy,R): [f(bpy,R) for f in F]
     return fn
 def root(o): return o if o.parent is None else root(o.parent)
+def nest(n=86,loose=26,over=12,k=44,seed=5):
+    """noodles for her bowl, combed like hair: they start under the hat, wind down side by side, and some hang over the rim; a few loose ones lie across. Metres, from the foot of the bowl"""
+    import numpy as np
+    rg=np.random.default_rng(seed); u=np.linspace(0,1,k); Z=lambda q:.080+.095*np.clip(1-(np.minimum(q,.158)/.158)**2.1,0,1)**.85; A=[]
+    for g in range(2):          # two layers, the lower one fills the gaps
+        for i in range(n):
+            a=6.283*(i+.5*g+rg.uniform(-.2,.2))/n; r0=(.022,.05,.085,.035)[i%4]; r=r0+(.150-r0)*u; th=a+1.15*u+.10*np.sin(u*5+a*3)+.05*np.sin(u*11+i); A.append(np.stack([r*np.cos(th),r*np.sin(th),np.maximum(Z(r)+(.011 if g else .003)+.0025*np.sin(u*7+i*1.7),.112)],1))
+    for i in range(over):
+        a=6.283*(i+rg.uniform(-.35,.35))/over; L=rg.uniform(.03,.11); q=np.linspace(0,1,k); m=.62; r=np.where(q<m,.07+(.176-.07)*(q/m),.176+.006*np.sin((q-m)*14+i)); z=np.where(q<m,np.maximum(Z(r)+.021,.128+.006*np.sin(q/m*3.14)),.128-L*np.clip((q-m)/(1-m),0,1)**1.1); th=a+.8*np.minimum(q,m)+.10*np.sin(q*9+i); A.append(np.stack([r*np.cos(th),r*np.sin(th),z],1))
+    for i in range(loose):
+        a=rg.uniform(0,6.283); r=rg.uniform(.05,.11); w=rg.choice([-1,1])*rg.uniform(1.2,2.4); th=a+w*u; q=r+.028*np.sin(u*rg.uniform(3,7)+i); A.append(np.stack([q*np.cos(th),q*np.sin(th),Z(q)+.022],1))
+    import melt as M; return M.smooth(np.stack(A),5)
+def tidy(bpy,R):
+    """her bowl is filled again for the drawing: noodles that read one by one"""
+    import numpy as np,melt as M
+    for o in [o for o in bpy.data.objects if o.name.startswith('runner_spag') and root(o).name.startswith('bowl')]:
+        b=root(o); X=np.array(b.matrix_world); hid=o.hide_render; o.animation_data_clear(); o.hide_render=True; P=nest()@X[:3,:3].T+X[:3,3]
+        if hid: continue
+        for c in M.tubes(list(P),.0046): c.parent=b; c.matrix_parent_inverse=b.matrix_world.inverted()
 def cu(who,az=0,el=0,dist=.7,lens=50,up=.05,side=0.,roll=0):
-    """who: a person, looked at `up` above the mouth, or (person,'Right'/'Left') for a hand. az, el in degrees, from the way that person faces; side shifts the aim across the picture"""
+    """who: a person, looked at `up` above the mouth, or (person,'Right'/'Left') for a hand, or '@name' for a thing (it faces -Y). az, el in degrees, from the way that person faces; side shifts the aim across the picture"""
     def fn(bpy,R):
         from mathutils import Vector as V,Quaternion
-        w=who if isinstance(who,str) else who[0]; a=R.A[w]; t=R.pt; c=V(a.mouth(t)) if isinstance(who,str) else V(a.grip(who[1],t).translation); c.z+=up
-        y=math.radians(a.d['yaw']+az); e=math.radians(el); d=V((math.sin(y)*math.cos(e),-math.cos(y)*math.cos(e),math.sin(e))); put(R,c+d*dist,c,lens,roll,side)
+        t=R.pt; yaw=0
+        if who[0]=='@': c=next(o for o in bpy.data.objects if o.parent is None and o.name.startswith(who[1:])).matrix_world.translation.copy()
+        else: a=R.A[who[0]]; yaw=a.d['yaw']; c=V(a.mouth(t)) if isinstance(who,str) else V(a.grip(who[1],t).translation)
+        c.z+=up; y=math.radians(yaw+az); e=math.radians(el); d=V((math.sin(y)*math.cos(e),-math.cos(y)*math.cos(e),math.sin(e))); put(R,c+d*dist,c,lens,roll,side)
     return fn
 def put(R,at,look,lens,roll=0,side=0.):
     from mathutils import Vector as V,Quaternion
