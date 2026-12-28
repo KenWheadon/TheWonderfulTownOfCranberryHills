@@ -127,6 +127,7 @@ def ink(pid,save=True):
         if pi_.any(): A1=bl(A,1.6); ra=bl(alb[...,0]-alb[...,2],1.6); sk=pi_&(ra>.20); pk=screen(H,W,np.where(A1<.035,1.,np.where(A1<.11,.46,0.)).astype(np.float32),p.get('pitch',7)*2); red=np.where(pi_,np.where(sk,screen(H,W,np.where(A1>.42,.2,p.get('pic',.62)).astype(np.float32),p.get('pitch',7)*2,75),0),red); K=np.where(pi_,np.where(sk,(A1<.10)*1.,pk),K)
         red=np.where(M('TagRed'),1,red); K=np.where(M('TagRed','CardBlue'),0,K); K=np.where(M('TagInk','CardInk'),1,K)
         ln=M('ShadeLens'); K=np.where(ln|M('ShadeFrame'),np.where(ln&(Gz>.30),0,1),K); red=np.where(ln|M('ShadeFrame'),0,red)
+        if D2 and ln.any(): gl=(ln|M('ShadeFrame')).astype(np.uint8); r=(cv2.dilate(gl,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(max(5,int(17*SC)|1),)*2))>0)&(gl==0); K=np.where(r,0,K); red=np.where(r,0,red)      # a white edge, or black glasses vanish under a black brim
         hot=M('BeadEyeB')&(E>.25); K=np.where(hot,np.where(I,1,0),K); red=np.where(hot,0,red)
     if p.get('outl'): n=p['outl']; pm=(pasta*1).astype(np.uint8); r=(cv2.dilate(pm,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*n+1,2*n+1)))>0)&~cv2.morphologyEx(pm,cv2.MORPH_CLOSE,np.ones((9,9))).astype(bool); K=np.where(r,1,K)
     out=np.ones((H,W,3),np.float32); R=np.where(blue[...,None],np.array(BLUE,np.float32)/255,np.array(RED,np.float32)/255); out=out*(1-red[...,None])+R*red[...,None]; out*=1-K[...,None]*.96
