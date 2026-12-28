@@ -39,6 +39,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Second Opinion](second-opinion/) | 47 | 2:37 | [50. Second Opinion](https://www.youtube.com/watch?v=1u8NDWISGxg&list=PLNmQumVO6xuE) | Detective Shrimp takes his spaghetti wife to every expert there is. The hot dog vendor fixes her. |
 | [Noise Complaint](noise-complaint/) | 50 | 2:40 |  | Detective Shrimp follows up on four hundred noise complaints, and then goes by looks. When he meets a man who really is far too loud, he is out of bullets. First draft, not published yet, with the video in the folder. |
 | [Lunch Ends at Two](lunch-ends-at-two/) | 41 | 1:57 |  | Mr. Noon, a gunslinger with a clock for a head, wants a bowl of soup. Soup is ready at 2:00, lunch ends at 2:00, and he winds time back until he fits in between. Not published yet, with the video in the folder. |
+| [Mood Lighting](mood-lighting/) | 30 | 1:35 |  | Fat Rat and Disco Toad want to light a candle and read a lovely book, and will only do it with a matchbook. Not published yet, with the video in the folder. |
 
 ## Avatar films
 
