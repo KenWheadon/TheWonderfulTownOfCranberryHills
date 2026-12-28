@@ -12,6 +12,16 @@ venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened.
 
 The check needs the key in `ELEVENLABS_API_KEY`, or an ElevenLabs connector that does the same. It exits 0 when that character can be recorded now. Never make an account, buy credits or ask anyone to. Use one engine per character within a film, and say in the film's README which lines are ElevenLabs.
 
+**With the ElevenLabs connector** (an AI assistant that has `creative_generate_speech`), in place of the key:
+
+1. `account_get_usage`: credits left are `character_limit` minus `character_count`. A line costs about 15 credits a word.
+2. `creative_list_voices` with the character's voice name: use the id only if it matches the one in `voices.json`.
+3. `creative_generate_speech` with that `voice_id`, model `eleven_v4` and `generations_count` 1. One take per line, and never call it again to retry, because each call is charged. An audio tag at the start, such as `[wistful, remembering]`, sets the delivery and is not spoken.
+4. Download the file as `vo/NAME.mp3`. The result gives a start and end for each word: leave out the tag's words and write the rest to `words.json` as one `[start, end, "words"]` per sentence.
+5. Add the film to that character's `films` in `voices.json`, and say in the film's README which lines are ElevenLabs, with the prompt.
+
+Fresh Pasta's `v1` was made this way.
+
 ## Record a new line
 
 - **Avatar films:** put the line in the film's `voices.py`. See [the avatar film guide](AVATAR-FILMS.md#how-a-film-is-made).

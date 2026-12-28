@@ -65,6 +65,8 @@ The town is big, and its citizens have their own business. Let it carry on behin
 - **A citizen on an errand of their own.** The Snail makes off with the zebra's lamp, very slowly, while the zebra announces that nobody is in his house. The Cyclops is next in line at returns, so he holds Nana's purse, and he still has it at the end.
 - **Signs that take it all seriously.** PLEASE DO NOT SQUEEZE THE GEESE. NOTHING IN HERE. TONIGHT: DUCK A L'ORANGE, on a date between a vending machine full of ducks and a coat full of ducks.
 
+- **A last word from the background.** The janitor in Fresh Pasta mops up the photographer's camera, now spaghetti, and later tastes it with a fork: "Mmm. Oh, that's good." Then he thinks about it: "Tastes like fettuccine. On rice." (Creator, on Fresh Pasta)
+
 **Do** give the background story a beginning and an end. **Don't** let it wink at us, get explained, or pull the eye away from the line that matters.
 
 ### 7. Nothing is fatal, and nothing is forgotten (Reading)
@@ -89,6 +91,8 @@ Each step asks more of the same idea. The Snail explains a vase on a smoke break
 
 **Do** finish with something we have already seen: the pig's four legs meet a two-for-one shoe sale. **Don't** repeat a step with a new prop, or bring in a new idea to escape the ending.
 
+Don't let the audience see the gag coming. If we know what happens when he looks, make him try hard not to, have somebody push, and let something else (a flash) make it happen. (Creator, on Fresh Pasta)
+
 ### 10. Stop at the funniest point (Creator)
 
 On My Break lost its last thirteen shots because the best joke came before them. Short Stack ends on "Ew. That's disgusting" and not a second later.
@@ -111,8 +115,6 @@ Pick a real genre and do it properly: nature film, courtroom drama, kaiju movie,
 
 When the camera stays on one person through a beat, film it as one shot. Two cuts of the same framing show as small jumps between them and look wrong. (Creator, on Fresh Pasta)
 
-Don't let the audience see the gag coming. If we know what happens when he looks, make him try hard not to, have somebody push, and let something else (a flash) make it happen. (Creator, on Fresh Pasta)
-
 ## Check a new idea or script
 
 Answer yes or no. Fix each no before you draw anything.
@@ -128,6 +130,8 @@ Answer yes or no. Fix each no before you draw anything.
 9. Is the last beat the funniest, with nothing after it?
 10. Is somebody in the background busy with their own life?
 11. Is every line and every scene needed? Try the film without each one.
+12. Can every line be understood the first time, and is each one funny to hear?
+13. Could the audience guess the next beat? Then make the character fight it, and let something else tip it over.
 
 ## Pitch an episode in eight lines
 
