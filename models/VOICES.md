@@ -1,6 +1,16 @@
 # Voices
 
-**Record new lines with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), in every film.** It is free and runs on your own computer, without an account or a key. ElevenLabs is only how the finished recordings of 34 older films were made. You do not need it, and nobody has to connect it.
+**Which engine.**
+
+- **Background, minor and new characters:** [Kokoro](https://github.com/thewh1teagle/kokoro-onnx). It is free and runs on your own computer, without an account or a key.
+- **Characters who already have an ElevenLabs voice** (the table [below](#voices-made-with-elevenlabs), `voices.json` for programs): first check whether ElevenLabs is connected and has enough credits left for the lines. If it does, record them with their ElevenLabs voice. If not, use their Kokoro voice from `voices-kokoro.json`, and tell the person you work for that ElevenLabs was not available.
+
+```
+venv/bin/python models/tools/record_line.py --elevenlabs-check "Melikoi" "Every line this character says in the film."
+venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --character "Detective Shrimp" --elevenlabs
+```
+
+The check needs the key in `ELEVENLABS_API_KEY`, or an ElevenLabs connector that does the same. It exits 0 when that character can be recorded now. Never make an account, buy credits or ask anyone to. Use one engine per character within a film, and say in the film's README which lines are ElevenLabs.
 
 ## Record a new line
 
@@ -20,7 +30,7 @@ If something stops you from recording, such as a blocked download, tell the pers
 
 ## Voices made with ElevenLabs
 
-Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character, as a record of what was used. New lines are recorded [with Kokoro](#record-a-new-line). `voices.json` is the same table for programs.
+Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character. New lines for these characters use these voices when ElevenLabs is connected with credits left, and their Kokoro voice otherwise; see [which engine](#voices). `voices.json` is the same table for programs.
 
 The finished recordings are in each film under `vo/`. Tone is steered by tags in the text, such as `[deadpan]` or `[whispering]`, and by the punctuation.
 
@@ -138,8 +148,8 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The king | `bm_george` | .90 | -2.5 | force-of-habit |
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
-| Melikoi, grown up, telling the story | `am_liam` | .72 | | fresh-pasta |
-| Melikoi at seven | `am_puck` | .90 | +5 | fresh-pasta |
+| Melikoi, grown up, telling the story | `am_liam` | .86 | | fresh-pasta |
+| Melikoi at seven | `am_puck` | .82 | +2.5, lift +2 | fresh-pasta |
 | His mom | `af_nicole` | .85 | | fresh-pasta |
 | School photographer | `bm_george` | .85 | | fresh-pasta |
 
