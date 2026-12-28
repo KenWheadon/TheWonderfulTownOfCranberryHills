@@ -1,0 +1,25 @@
+# Shrimp Detective, the book cover
+
+[`shrimp-detective-cover.pdf`](shrimp-detective-cover.pdf) is the wrap for the Amazon KDP paperback: back, spine and front in one page, 7 x 10 in book, 600 dpi, CMYK. This one is for **190 pages** (spine 0.428 in).
+
+![The cover](shrimp-detective-cover-preview.jpg)
+
+## When the page count changes
+
+    pip install numpy pillow opencv-python-headless pikepdf
+    python cover.py 230            # the new number of pages
+    python cover.py the-book.pdf   # or let it count them
+
+It rewrites the PDF and the preview here in about 30 seconds, then checks them against KDP's rules and ends with `PASS`. A second argument sends them to another folder. An odd count is rounded up. The spine is pages x 0.002252 in, which holds for standard color on white paper only. The spine lettering grows with it. Tested at 190, 230 and 300 pages; very thin books fail the check because the spine words get too small.
+
+## What is where
+
+- `cover.py`: the layout. The words are in `TEXT` at the top. The blurb on the back is a placeholder until Ken writes one.
+- `art/`: the cut-out figures, from the finished pictures of chapters 1 to 4. Nothing needs rendering. If a chapter is redrawn, replace the matching file.
+- `lettering.py`: the manga's lettering. The fonts are in `../source/fonts/`.
+
+KDP prints its barcode over the lower right of the back cover (the spaghetti car), so keep words out of that corner. `cover.py` checks this.
+
+## Licence
+
+The cover art and layout are © 2026 Ken Wheadon, all rights reserved, for now. The repository's CC BY 4.0 licence does not cover this folder's pictures and PDF. The scripts are MIT, like the other code.

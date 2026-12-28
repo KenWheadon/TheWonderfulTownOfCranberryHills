@@ -10,7 +10,7 @@ This repository holds the Cranberry Hills films, their code, the wiki and the Sh
 | Work on the manga | [models/manga/README.md](models/manga/README.md) |
 | Write about a character or an episode | [wiki/README.md](wiki/README.md) and [sources/scripts.md](sources/scripts.md) |
 
-**Voices: record new lines with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), in every film.** It is free and runs locally, without an account or a key. Many files name ElevenLabs and its voice ids. That is how older recordings were made, not how to make new ones, so do not ask anybody to connect it.
+**Voices: Kokoro for most characters, ElevenLabs for the ones who had it.** Record background, minor and new characters with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), which is free and runs locally. A character who has an ElevenLabs voice in [`models/voices.json`](models/voices.json) uses that voice again when ElevenLabs is connected and has credits left: check first with `record_line.py --elevenlabs-check`, and if it says no, use Kokoro for that character and say so in your report. Never make an account or buy credits. See [models/VOICES.md](models/VOICES.md).
 
 **The shrimp in the trench coat is called Shrimp Detective**, never "Detective Shrimp". This goes for covers, titles, credits, notes and what other characters call him. "Shrimp" is fine for short, and his own lines stay as they are: "The name's Shrimp. I'm a detective." The rule is for him only. Two recordings from before the rule still say it the other way round: Melikoi in Served Cold (S17) and a cop in Noise Complaint (S36).
 
