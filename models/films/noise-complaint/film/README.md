@@ -1,4 +1,4 @@
-# Noise Complaint (Detective Shrimp): how to render it again
+# Noise Complaint (Shrimp Detective): how to render it again
 Built on the Second Opinion code. Needs film-kit (`human/`, `mpfb/`), motion data and assets in the same places as the earlier Shrimp films; see their READMEs. `setup_film.py noise-complaint` puts all of it in place.
 - `film/shots.py`: the shot list (50 shots, 2:40). Change one shot, delete its folder in `out/draft/`, render again.
 - `film/noise.py`: the people, bongos, chips, baguette, form, notebook, cricket, loading the revolver, pocket contents, library, police car, `Band` (one-man band; `amp(t)` is how loud), `glow`.

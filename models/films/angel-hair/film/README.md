@@ -1,4 +1,4 @@
-# ANGEL HAIR (Detective Shrimp looks for who turned his wife into spaghetti)
+# ANGEL HAIR (Shrimp Detective looks for who turned his wife into spaghetti)
 42 shots, 2 min 25 s, 24 pictures a second, 768x432 draft. Built on the Al Dente code (`shots_aldente.py`, `film_aldente.py`, `mix_aldente.py`, `noir0.py` are the old versions).
 - New: `ew.py` Eye Witness; `home.py` dining room, the noodle wife (`Wife(slump=, pile=)`), hat, burns, `Wisp` smoke, `darken()`; `vo_angel.py` cuts the voice recordings.
 - `.venv/bin/python` in the scripts can be a link to any python that has bpy 5.3.1.

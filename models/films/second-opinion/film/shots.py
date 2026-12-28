@@ -1,5 +1,5 @@
-"""SECOND OPINION (Detective Shrimp tries to un-spaghetti his wife). 24 pictures a second, metres and seconds.
-s Detective Shrimp, v his narration, g Salandra, a doctor, b surgeon, c d her assistants, f psychiatrist, r rocket scientist, h hot dog vendor."""
+"""SECOND OPINION (Shrimp Detective tries to un-spaghetti his wife). 24 pictures a second, metres and seconds.
+s Shrimp Detective, v his narration, g Salandra, a doctor, b surgeon, c d her assistants, f psychiatrist, r rocket scientist, h hot dog vendor."""
 import math
 from mathutils import Vector
 from motion import curve, smooth

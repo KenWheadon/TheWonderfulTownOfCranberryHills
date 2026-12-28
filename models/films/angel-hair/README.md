@@ -1,6 +1,6 @@
 # Angel Hair
 
-Somebody turned Detective Shrimp's wife into spaghetti. He questions everyone, and shoots the witnesses.
+Somebody turned Shrimp Detective's wife into spaghetti. He questions everyone, and shoots the witnesses.
 
 Episode 48 in the [wiki](../../../wiki/README.md): [Angel Hair](https://www.youtube.com/watch?v=dRahS0_6o4w&list=PLNmQumVO6xuE)
 
@@ -27,7 +27,7 @@ python film.py board --shot S01
 | Cheeto Clown | `1riC9LCgsmhq4ZULTvAz` |
 | Moray Eel / Chief Eel | `aWSwMfJOK8iYZivczje6` |
 | Dennis the moth | `SDARFhQygpPvpLh7Ad1B` |
-| Detective Shrimp | `cymHWdiF8WjUCg6vvFxx` |
+| Shrimp Detective | `cymHWdiF8WjUCg6vvFxx` |
 | The client with the pearls | `kfvIMuzo1IW4QLnsCT92` |
 | Eye Witness | `mrQhZWGbb2k9qWJb5qeA` |
 
@@ -73,7 +73,7 @@ python film.py board --shot S01
 | S36 | Go on | 3.0 | He looks down the barrel to make sure. Then: "Go on." |
 | S37 | It was a shrimp | 3.3 | The eye goes wide. "It was... a shrimp." |
 | S38 | In a trench coat | 2.4 | Closer. "In a trench coat." |
-| S39 | The ultimate hint | 4.0 | Detective Shrimp, a shrimp, in a trench coat, thinks about it. "A shrimp. In a trench coat." |
+| S39 | The ultimate hint | 4.0 | Shrimp Detective, a shrimp, in a trench coat, thinks about it. "A shrimp. In a trench coat." |
 | S40 | He looks him over | 2.6 | The pupil travels slowly down the hat, the coat, the shoes. And back up. He says nothing. |
 | S41 | Anybody | 5.4 | A long, hard think. "That could be anybody." Far behind him, by the lit window, stands somebody in a hat and a trench coat. |
 | S42 | The end | 5.6 | The title, written in spaghetti, with her hat and her pearls. |

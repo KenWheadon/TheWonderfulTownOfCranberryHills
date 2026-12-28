@@ -1,6 +1,6 @@
 # Al Dente
 
-Detective Shrimp, part 1. He solves every crime by turning the suspect into spaghetti.
+Shrimp Detective, part 1. He solves every crime by turning the suspect into spaghetti.
 
 Episode 26 in the [wiki](../../../wiki/README.md): [Shrimp Detective](https://www.youtube.com/watch?v=TMVnT7d_vXM&list=PLNmQumVO6xuE)
 
@@ -26,7 +26,7 @@ python film.py board --shot S01
 |---|---|
 | Cheeto Clown | `1riC9LCgsmhq4ZULTvAz` |
 | Moray Eel / Chief Eel | `aWSwMfJOK8iYZivczje6` |
-| Detective Shrimp | `cymHWdiF8WjUCg6vvFxx` |
+| Shrimp Detective | `cymHWdiF8WjUCg6vvFxx` |
 | The client with the pearls | `kfvIMuzo1IW4QLnsCT92` |
 
 ## Shots

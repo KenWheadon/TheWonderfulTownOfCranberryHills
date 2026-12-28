@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Record one new line with Kokoro, for the films that keep their voices in vo/ and lip sync in words.json.
 
-    python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --character "Detective Shrimp"
+    python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --character "Shrimp Detective"
     python models/tools/record_line.py workspace/new-film v2 "Halt!" --voice am_puck+bm_fable --speed .85 --pitch -1
 
 --character takes the voice from models/voices-kokoro.json. Two voices with a + are an even blend of both.

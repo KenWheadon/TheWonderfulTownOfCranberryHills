@@ -2100,7 +2100,7 @@ A No Standing sign. In the dark. Bonk.
 
 ## Al Dente
 
-*Detective Shrimp, part 1. He solves every crime by turning the suspect into spaghetti. 1:46, 32 shots.*
+*Shrimp Detective, part 1. He solves every crime by turning the suspect into spaghetti. 1:46, 32 shots.*
 
 **1. This city never sleeps** (5.4 s, wide)
 
@@ -2270,7 +2270,7 @@ The title, written in spaghetti on a checked tablecloth.
 
 ## The Cut
 
-*Detective Shrimp, part 2. He walks in on the Yakuza Frogs and their card game. 1:56, 39 shots.*
+*Shrimp Detective, part 2. He walks in on the Yakuza Frogs and their card game. 1:56, 39 shots.*
 
 **1. The back of a bar** (8.7 s, wide, creeping in)
 
@@ -3554,7 +3554,7 @@ The manhole man comes up with the leg and has no questions.
 
 **8. Something overhead** (3.9 s)
 
-He hops past Detective Shrimp. A shadow grows around him.
+He hops past Shrimp Detective. A shadow grows around him.
 
 **GOLD SUIT MAN:** Business! Is! Good!
 
