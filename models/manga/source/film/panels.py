@@ -1,7 +1,7 @@
 """AL DENTE, the graphic novel, draft 2: pages, panels and cameras. Page size and margins come from trim.py (7 x 10 in print, with bleed). Every panel is a moment (t) of a film shot (s), seen by its own camera.
 The rules of this draft: every arrest is shown in beats (shot, half person and half spaghetti, collapse with what they wore left hanging, meatballs falling, landing); the camera goes to extremes (floor, ceiling, lens touching the gun); gutters slant and figures step over them."""
 from trim import PW,PH,SAFE as MG,FOOT,GT
-PRINT=True
+PRINT=DRAFT2=True
 P={}
 def p(id,s,t,at=None,look=None,lens=None,**k):
     c={a:b for a,b in(('at',at),('look',look),('lens',lens)) if b is not None}; P[id]=dict(s=s,t=t,cam=c,**k); return id
