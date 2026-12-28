@@ -1,5 +1,6 @@
-"""AL DENTE, the graphic novel: pages, panels and cameras. Page 2000 x 2900 pixels. Every panel is a moment (t) of a film shot (s), seen by its own camera."""
-PW,PH,MG,GT=2000,2900,80,24
+"""AL DENTE, the graphic novel: pages, panels and cameras. Page size and margins come from trim.py (7 x 10 in print, with bleed). Every panel is a moment (t) of a film shot (s), seen by its own camera."""
+from trim import PW,PH,SAFE as MG,FOOT,GT
+PRINT=True
 P={}
 def p(id,s,t,at=None,look=None,lens=None,**k):
     c={a:b for a,b in(('at',at),('look',look),('lens',lens)) if b is not None}; P[id]=dict(s=s,t=t,cam=c,**k); return id
@@ -37,7 +38,7 @@ page('21',(1,[(1,p('21a','S32',3.,(0,-.10,2.05),(0,-.0601,0),56,outl=22))],0),bl
 page('00',(1,[(1,p('0a','S31',4.3,(2.20,-.88,1.28),(1.02,-.45,1.72),36))],0),bleed=True)
 def layout(g):
     """-> [(panel, polygon)]"""
-    x0,y0,x1,y1=(0,0,PW,PH) if g['bleed'] else (MG,MG,PW-MG,PH-MG); R=g['rows']; H=y1-y0-GT*(len(R)-1); y=y0; o=[]
+    x0,y0,x1,y1=(0,0,PW,PH) if g['bleed'] else (MG,MG,PW-MG,PH-MG-FOOT); R=g['rows']; H=y1-y0-GT*(len(R)-1); y=y0; o=[]
     for h,cs,sl in R:
         hh=H*h; W=x1-x0-GT*(len(cs)-1); x=x0
         for i,(w,id) in enumerate(cs):
@@ -52,6 +53,8 @@ for id,q in P.items():
     if q['s'] in('S16','S17','S18','S19'): q.setdefault('fexp',2.3); q.setdefault('bexp',.72); q.setdefault('sexp',1. if q['s']!='S19' else .62)
 for id in('13c','13d','14a'): P[id]['tone']={'outfit_toigo_male_double':.004}
 P['0a'].update(cut=2.6,look='cover',sexp=.7,zoom=(1.32,.05,.16)); P['20a'].update(cut=2.6,look='bang',sexp=.32,zoom=(1.36,0,.14))
+# little Shrimp, cut out for the "bonus page waiting" placeholder (bonus.py)
+p('bonus','S03',.3,(12.7,-1.55,1.35),(10.36,1.34,1.0),58,res=(1000,1150),bang=1,sexp=1.15,rhi=2.6,lw=.72,pitch=6,set=dict(world=dict(hydrant=False)))
 for id in('1a','3b','6d','4a_','3a_'): P.get(id,{})['sexp']=1.6
 PANELS=P
 if __name__=='__main__': print(' '.join(P)); 
