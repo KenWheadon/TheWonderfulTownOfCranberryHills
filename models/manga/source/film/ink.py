@@ -2,9 +2,13 @@
 import sys,os,json,numpy as np,cv2
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from panels import PANELS
+import panels
+PRINT=getattr(panels,'PRINT',False)      # a chapter laid out for the printed book: heavier thin lines, and the picture is kept at twice page size until the page is put together
 SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; D=os.path.expanduser(f'~/w/art{BOOK}/' if SC==1 else f'~/w/rough{BOOK}/')
 BLUE=(24,98,222)
 TEX=('Asphalt','Walk','Kerb','Brick','Stone','Tan','OWall','OFloor','Ceil','Hall')+(('Cedar','Hinoki','Floor','Plaster') if BOOK=='2' else ('Paper','HFloor','HomeWains','Hall') if BOOK=='4' else ('ClinicW','ClinicF','ORtile','ORfloor','WardW','WardT','HallW','HallF','HallLow','SFloor','ShrinkW','LabW','LabF','Pad','Desert','Board','CeilW','Rug') if BOOK=='6' else ())
+# blur and threshold of the thin lines: far away, feelers and legs, white on black. In print none may be thinner than .75 pt, 3 pixels
+FAR,FEEL,WHITE=((1.5,.13),(1.5,.15),(1.5,.15)) if PRINT and SC==1 else ((1.0,.17),(1.15,.20),(1.1,.20))
 CHAR=('ShrimpShell','BeadEye')
 def lum(a): return a[...,0]*.3+a[...,1]*.55+a[...,2]*.15
 def screen(h,w,cov,pitch,ang=45,ox=0,oy=0,line=False):
@@ -81,7 +85,7 @@ def ink(pid,save=True):
     fgd=p.get('split',3.2); near=dep<fgd
     on_=lambda *q:np.isin(oi,[i for i,n in enumerate(on) if n and n.startswith(q)]); thin=on_('feelers','legs'); thin=thin|(cv2.dilate(thin.astype(np.uint8),np.ones((3,3)))>0); sil=(dl>.10)&~pasta&~thin; line=lambda m,s,t:cv2.GaussianBlur(m.astype(np.float32),(0,0),s)>t
     fine=(depth|(ido>0)|(idm>0)|crease|al); lw=p.get('lw',1.)
-    I=np.zeros((H,W),bool); I|=line(fine&~near&~pasta,1.0*lw,.17); I|=line(fine&near&~pasta&~thin,1.6*lw,.13); I|=line(((ido>0)|(dl>.03))&thin,1.15*lw,.20); I|=line(sil&near,2.6*lw,.13)
+    I=np.zeros((H,W),bool); I|=line(fine&~near&~pasta,FAR[0]*lw,FAR[1]); I|=line(fine&near&~pasta&~thin,1.6*lw,.13); I|=line(((ido>0)|(dl>.03))&thin,FEEL[0]*lw,FEEL[1]); I|=line(sil&near,2.6*lw,.13)
     I|=line(((dl>.006)|(cr>.35))&pasta,.8*lw,p.get('pl',.30))
     if BOOK=='5': bm=M('BeamNoodle','BeamCore'); I&=~bm; I|=bm&(line(bm&(ido>0),.8*lw,.42)|line(bm&(dl>.03),.7*lw,.5)) if bm.any() else False
     I[glow&M('Neon')]=False
@@ -90,7 +94,7 @@ def ink(pid,save=True):
     if BOOK=='5': I&=~(cv2.dilate(M('CardInk','TagInk','DoorInk').astype(np.uint8),np.ones((5,5)))>0)
     if fur.any(): I&=~(cv2.erode(fur.astype(np.uint8),np.ones((5,5)))>0); I|=line((dl>.035)&fur,.8*lw,.42)
     # where it is black, lines turn white so shapes still read
-    dark=cov>=.97; dk=cv2.erode(dark.astype(np.uint8),np.ones((7,7)))>0; wl=line((depth|(ido>0)|crease)&~pasta,1.1,.20)&dk&~sky; I&=~dk
+    dark=cov>=.97; dk=cv2.erode(dark.astype(np.uint8),np.ones((7,7)))>0; wl=line((depth|(ido>0)|crease)&~pasta,WHITE[0],WHITE[1])&dk&~sky; I&=~dk
     if not p.get('wl',1): wl[:]=False
     K=screen(H,W,cov,p.get('pitch',7)*2); K=np.where(dark,1,K); K=np.where(cov<=.01,0,K); K=np.where(I,1,K); K=np.where(wl,0,K)
     if BOOK=='2':
@@ -122,7 +126,7 @@ def ink(pid,save=True):
         hot=M('BeadEyeB')&(E>.25); K=np.where(hot,np.where(I,1,0),K); red=np.where(hot,0,red)
     if p.get('outl'): n=p['outl']; pm=(pasta*1).astype(np.uint8); r=(cv2.dilate(pm,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*n+1,2*n+1)))>0)&~cv2.morphologyEx(pm,cv2.MORPH_CLOSE,np.ones((9,9))).astype(bool); K=np.where(r,1,K)
     out=np.ones((H,W,3),np.float32); R=np.where(blue[...,None],np.array(BLUE,np.float32)/255,np.array(RED,np.float32)/255); out=out*(1-red[...,None])+R*red[...,None]; out*=1-K[...,None]*.96
-    im=cv2.resize((out*255).astype(np.uint8),(w,h),interpolation=cv2.INTER_AREA); 
+    im=(out*255).astype(np.uint8); im=im if PRINT and SC==1 else cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA); 
     if p.get('cut'): m=((dep<p['cut'])&~tex&~M('metal','office_note','Green','vintage','DarkWood','Wains')).astype(np.uint8)*255; m=cv2.dilate(m,np.ones((5,5))); nc,lb,st,_=cv2.connectedComponentsWithStats(m); m=np.where(lb==1+int(st[1:,4].argmax()),255,0).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA))
     elif p.get('solid'): m=((oi>0)*255).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA))
     elif p.get('bang'): m=(M('ShrimpShell','Frog','Drum','Collar','Shades','Tongue','Steel','Card','Trench','outfit','Felt','HatBand','BeadEye','Pasta','Sauce','Skin','shoes','Nickel','Grip','GunDark','Bore','Belt')*255).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(cv2.dilate(m,np.ones((9,9))),(w,h),interpolation=cv2.INTER_AREA))

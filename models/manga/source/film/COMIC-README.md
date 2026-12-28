@@ -15,3 +15,12 @@ Chapter 5 (Served Cold, draft 2) is film5/: scenes from served-cold/source/film-
 
 ## Chapter 6, Second Opinion
 Scenes come from `second-opinion/source/film-code.tar`; copy its `film/` to `film6/`, link the shared scripts, and add `R.A=A; R.T=T; R.hits=[]` before `R.go=tick` in `film6/film.py`. 33 pages, 74 panels. The ink rules are under `BOOK=='6'` in `ink.py`: blackboard white on black, pale metal tools on page 9, Salandra's dress, the cart, rocket fins, parachute and umbrella in red. Blue stays reserved for Melikoi (chapter 5).
+
+## Print edition (7 x 10 in, Amazon KDP)
+`film/trim.py` holds the book's size, margins and the page each chapter starts on. A chapter whose `panels.py` says `PRINT=True` (chapter 1 so far) is laid out for it: 300 dpi, bleed, a wider spine margin, book page numbers, lines of at least .75 pt, and lettering that is moved in from the cut by itself.
+
+    bash film/render.sh PANELS..; bash film/inkall.sh PANELS..; python film/page.py
+    python film/printbook.py al-dente-print.pdf "Shrimp Detective 1: Al Dente" 5 ~/w/pages
+    python film/preflight.py al-dente-print.pdf 5 ~/w/pages
+
+New dialogue only needs `letters.py` changed and the last three steps from `page.py` on; no rendering. `bonus.py` makes the "Bonus page waiting" stand-in, which `printbook.py` adds after a chapter with an odd number of pages (render and ink the panel `bonus` first). `book.py` still makes the screen edition of the other chapters.

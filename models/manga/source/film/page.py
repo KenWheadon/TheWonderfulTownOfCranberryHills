@@ -3,6 +3,8 @@ import os,sys,math,json,random,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from panels import PAGES,P,PW,PH,layout
+import panels,trim
+PRINT=getattr(panels,'PRINT',False)      # laid out for the printed book, see trim.py
 from letters import L,FX
 SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; W_=os.path.expanduser('~/w/'); D=W_+(f'art{BOOK}/' if SC==1 else f'rough{BOOK}/'); O=W_+(f'pages{BOOK}/' if SC==1 else f'roughpages{BOOK}/'); os.makedirs(O,exist_ok=True); FD=W_+'fonts/'; S=2 if SC==1 else 1
 INK=(9,9,9); PAPER=(255,255,255); RED=(226,52,38); BG=dict(white=PAPER,black=INK)
@@ -16,15 +18,22 @@ def poly(d,q,fill,line=None,w=0):
     d.polygon(q,fill=fill)
 class Pg:
     """drawing in page pixels, on a sheet that is S times larger"""
-    def __init__(s,im): s.k=S; s.im=im; s.d=ImageDraw.Draw(im)
+    def __init__(s,im): s.k=S; s.rec=None; s.im=im; s.d=ImageDraw.Draw(im)
     def text(s,xy,t,fn,size,fill,gap=1.02,stroke=0,sfill=None,mirror=False):
         f=font(fn,size*S); ls=t.split('\n'); lh=size*S*gap; w=max(f.getlength(l) for l in ls)
+        if getattr(s,'loose',False): xy=s.keep('text',t,xy,(-w/2/S,-lh*len(ls)/2/S,w/2/S,lh*len(ls)/2/S),size)
         if mirror:
             n=Image.new('L',(int(w)+20,int(lh*len(ls))+20),0); dd=ImageDraw.Draw(n); [dd.text((n.width/2,lh*(i+.5)+10),l,font=f,fill=255,anchor='mm') for i,l in enumerate(ls)]; n=n.transpose(Image.FLIP_LEFT_RIGHT); s.im.paste(Image.new('RGB',n.size,fill),(int(xy[0]*S-n.width/2),int(xy[1]*S-n.height/2)),n); return
         for i,l in enumerate(ls): s.d.text((xy[0]*S,xy[1]*S+(i-(len(ls)-1)/2)*lh),l,font=f,fill=fill,anchor='mm',stroke_width=int(stroke*S),stroke_fill=sfill)
+    def keep(s,kind,t,at,box,size=0):
+        """print pages: moves lettering in from the cut and the spine, and notes where it went for preflight.py. box = left, top, right, bottom around at"""
+        if s.rec is None: return at
+        x,y=at; o=[]
+        for c,a,b,n in((x,box[0],box[2],PW),(y,box[1],box[3],PH)): lo,hi=trim.SAFE-a,n-trim.SAFE-b; o.append(c if lo>hi else min(max(c,lo),hi))
+        s.rec.append(dict(kind=kind,text=t,box=[round(v) for v in(o[0]+box[0],o[1]+box[1],o[0]+box[2],o[1]+box[3])],size=round(size,1),moved=[round(o[0]-x),round(o[1]-y)])); return tuple(o)
     def size(s,t,fn,size,gap=1.02): f=font(fn,size*S); ls=t.split('\n'); return max(f.getlength(l) for l in ls)/S,size*gap*len(ls)
     def bubble(s,at,t,tip=None,size=44,kind='say',tail=.62,seed=1,**k):
-        size*=1.14; fn='talk'; w,h=s.size(t,fn,size); n=t.count('\n')+1; a=w/2*1.18+size*.62; b=h/2*1.22+size*.62; inv=kind=='mirror'; F,E=(INK,PAPER) if inv else (PAPER,INK); r=random.Random(seed); cx,cy=at; q=[]
+        size*=1.14; fn='talk'; w,h=s.size(t,fn,size); n=t.count('\n')+1; a=w/2*1.18+size*.62; b=h/2*1.22+size*.62; inv=kind=='mirror'; F,E=(INK,PAPER) if inv else (PAPER,INK); r=random.Random(seed); cx,cy=s.keep('bubble',t,at,(-w/2,-h/2,w/2,h/2),size); q=[]
         if kind in('shout','phone'):
             m=15 if kind=='shout' else 19; a*=1.10; b*=1.16
             for i in range(m*2): an=math.pi*i/m+r.uniform(-.05,.05); e=(1.0 if i%2 else r.uniform(1.20,1.42) if kind=='shout' else r.uniform(1.10,1.2)); q.append((cx+a*e*math.cos(an),cy+b*e*math.sin(an)))
@@ -45,7 +54,7 @@ class Pg:
         s.text((cx,cy),t,fn,size,E,mirror=kind=='mirror')
     def caption(s,at,t,size=42,dark=False):
         """at = its top left corner"""
-        size*=1.10; w,h=s.size(t,'ital',size); x,y=at; px,py=size*.55,size*.42; r=[v*S for v in(x,y,x+w+2*px,y+h+2*py)]; F,E=(INK,PAPER) if dark else (PAPER,INK); s.d.rectangle(r,fill=F,outline=E,width=int(5*S)); s.text((x+px+w/2,y+py+h/2),t,'ital',size,E)
+        size*=1.10; w,h=s.size(t,'ital',size); x,y=s.keep('caption',t,at,(0,0,w+size*1.1,h+size*.84),size); px,py=size*.55,size*.42; r=[v*S for v in(x,y,x+w+2*px,y+h+2*py)]; F,E=(INK,PAPER) if dark else (PAPER,INK); s.d.rectangle(r,fill=F,outline=E,width=int(5*S)); s.text((x+px+w/2,y+py+h/2),t,'ital',size,E)
     def sfx(s,at,t,size,rot=0,fill=RED,edge=INK,halo=PAPER,fn='sfx',jit=.10,seed=2,vert=False,grow=0.,squash=1.,w1=.05,w2=.10):
         """big hand-cut letters, each a little crooked"""
         r=random.Random(seed); n=len(t); f0=font(fn,size*S); x=0; G=[]
@@ -58,6 +67,8 @@ class Pg:
             f=font(fn,z*S); m=int(z*S*2.0); 
             for M,st in((hm,w1+w2),(em,w1),(fm,0)):
                 g=Image.new('L',(m,m),0); ImageDraw.Draw(g).text((m/2,m/2),c,font=f,fill=255,anchor='mm',stroke_width=int(z*S*st)); g=g.rotate(a+(90 if vert and c in'ー' else 0),Image.BICUBIC); o=(int(sh[0]/2-m/2+r.uniform(0,0)),int(pad+px-m/2)) if vert else (int(pad+px-m/2),int(sh[1]/2-m/2)); M.paste(255,(o[0],o[1]),g)
+        if s.rec is not None:
+            M=em if squash==1 else em.resize((em.width,int(em.height*squash))); M=M.rotate(rot,expand=True); bx=M.getbbox(); at=s.keep('sfx',t,at,((bx[0]-M.width/2)/S,(bx[1]-M.height/2)/S,(bx[2]-M.width/2)/S,(bx[3]-M.height/2)/S),size)
         for M,c in((hm,halo),(em,edge),(fm,fill)):
             if c is None: continue
             if squash!=1: M=M.resize((M.width,int(M.height*squash)),Image.LANCZOS)
@@ -91,7 +102,7 @@ def art(id):
         import cv2; z=np.load(D+id+'.npz'); J=json.load(open(D+id+'.json')); g=[int(i) for i,n in J['mat'].items() if 'ornate_mirror' in n]; k=np.isin(z['mi'],g)&(z['n'][...,0]<-.97)&(z['alb'].max(2)<.05); k=cv2.morphologyEx(k.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((9,9))); n,lb,st,_=cv2.connectedComponentsWithStats(k); k=lb==1+int(st[1:,4].argmax()); print(id,'glass',k.mean()); M=Image.fromarray((k*255).astype(np.uint8)).resize(im.size,Image.LANCZOS); im=Image.composite(Image.open(D+m+'.png').convert('RGB'),im,M)
     return im
 def make(g):
-    sh=Image.new('RGB',(PW*S,PH*S),BG[g['bg']]); 
+    rec=[] if PRINT else None; sh=Image.new('RGB',(PW*S,PH*S),BG[g['bg']]); 
     for id,q in layout(g):
         if P[id].get('s',1) is None: x0,y0=P[id]['box']; ImageDraw.Draw(sh).rectangle([v*S for v in(x0,y0,x0+P[id]['res'][0],y0+P[id]['res'][1])],fill=INK); continue
         if not os.path.exists(D+id+'.png'): print('missing',id); continue
@@ -109,14 +120,16 @@ def make(g):
             run(C,[i for i in L.get(id,[]) if i[0]!='focus'],w,h,PT,'in')
         else: run(C,L.get(id,[]),w,h,PT,'in')
         m=Image.new('L',a.size,0); qq=[((x-x0)*S,(y-y0)*S) for x,y in q]; ImageDraw.Draw(m).polygon(qq,fill=255); sh.paste(a,(x0*S,y0*S),m)
-        if not g['bleed'] or len(g['rows'])>1: d=ImageDraw.Draw(sh); Q=[(x*S,y*S) for x,y in q]; d.line(Q+Q[:2],fill=INK if g['bg']=='white' else PAPER,width=int(7*S),joint='curve')
+        if not g['bleed'] or len(g['rows'])>1: d=ImageDraw.Draw(sh); E=lambda v,n:v if not(PRINT and g['bleed']) else -30 if v<=0 else n+30 if v>=n else v; Q=[(E(x,PW)*S,E(y,PH)*S) for x,y in q]; d.line(Q+Q[:2],fill=INK if g['bg']=='white' else PAPER,width=int(7*S),joint='curve')
     for id,q in layout(g):           # bubbles may cross the borders
-        if os.path.exists(D+id+'.json'): x0,y0=P[id]['box']; w,h=P[id]['res']; PT={k:(v[0]/SC,v[1]/SC) for k,v in json.load(open(D+id+'.json'))['pt'].items()}; run(Pg(sh),L.get(id,[]),w,h,PT,'over',x0,y0)
-    C=Pg(sh)
-    if not g['bleed']: C.text((PW/2,PH-40),str(int(g['name'])),'talk',34,PAPER if g['bg']=='black' else INK)
-    [f(C) for f in FX.get(g['name'],[])]
+        if os.path.exists(D+id+'.json'): x0,y0=P[id]['box']; w,h=P[id]['res']; PT={k:(v[0]/SC,v[1]/SC) for k,v in json.load(open(D+id+'.json'))['pt'].items()}; C=Pg(sh); C.rec=rec; run(C,L.get(id,[]),w,h,PT,'over',x0,y0)
+    C=Pg(sh); C.rec=rec
+    if PRINT and not g['bleed']: n=str(trim.number(BOOK,g['name'])); w,h=C.size(n,'talk',34); C.keep('number',n,trim.NUM,(-w/2,-h/2,w/2,h/2),34); C.text(trim.NUM,n,'talk',34,PAPER if g['bg']=='black' else INK)
+    elif not g['bleed']: C.text((PW/2,PH-40),str(int(g['name'])),'talk',34,PAPER if g['bg']=='black' else INK)
+    C.loose=True; [f(C) for f in FX.get(g['name'],[])]
     if S>1: sh=sh.resize((PW,PH),Image.LANCZOS)
-    sh.save(O+g['name']+'.png',compress_level=1); print(g['name'])
+    if rec is not None: json.dump(dict(page=g['name'],bleed=g['bleed'],letters=rec),open(O+g['name']+'.json','w'),ensure_ascii=False)
+    sh.save(O+g['name']+'.png',compress_level=1,dpi=(300,300)); print(g['name'])
 def run(C,items,w,h,PT,when,x0=0,y0=0):
     X=lambda p:((PT[p][0]+x0,PT[p][1]+y0) if isinstance(p,str) else (PT[p[0]][0]+x0+p[1]*w,PT[p[0]][1]+y0+p[2]*h) if isinstance(p[0],str) else (p[0]*w+x0,p[1]*h+y0)) if p is not None else None
     for it in items:
