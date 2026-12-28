@@ -6,7 +6,7 @@ Made by reading the code; signatures are exact. `python models/tools/code_index.
 
 ## actor
 
-[`films/mood-lighting/film/actor.py`](films/mood-lighting/film/actor.py) (in 30 films)
+[`films/root-cause/film/actor.py`](films/root-cause/film/actor.py) (in 31 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -64,7 +64,7 @@ Animals as single meshes with painted colours, facing -Y, standing on the floor.
 
 ## bank
 
-[`films/noise-complaint/film/bank.py`](films/noise-complaint/film/bank.py) (in 17 films)
+[`films/root-cause/film/bank.py`](films/root-cause/film/bank.py) (in 18 films)
 
 First National Bank: the street front, the marble hall, the teller's window, and the giant burger ticker.
 
@@ -84,7 +84,7 @@ First National Bank: the street front, the marble hall, the teller's window, and
 
 ## base
 
-[`films/mood-lighting/film/base.py`](films/mood-lighting/film/base.py) (in 25 films)
+[`films/root-cause/film/base.py`](films/root-cause/film/base.py) (in 26 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -111,7 +111,7 @@ Shared helpers: materials, boxes, imports, skinned creatures.
 
 ## bike
 
-[`films/lunch-ends-at-two/film/bike.py`](films/lunch-ends-at-two/film/bike.py) (in 13 films)
+[`films/root-cause/film/bike.py`](films/root-cause/film/bike.py) (in 14 films)
 
 The tandem: modelled in metres, front towards -Y, wheels on z=0. key(frame, matrix, metres rolled, crank angle).
 
@@ -164,7 +164,7 @@ The stunt bowl: a wooden wall-of-death bowl with a flat floor, a curved transiti
 
 ## cast
 
-[`films/mood-lighting/film/cast.py`](films/mood-lighting/film/cast.py) (in 32 films)
+[`films/root-cause/film/cast.py`](films/root-cause/film/cast.py) (in 33 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -203,7 +203,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/mood-lighting/film/character.py`](films/mood-lighting/film/character.py) (in 36 films)
+[`films/root-cause/film/character.py`](films/root-cause/film/character.py) (in 37 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -268,7 +268,7 @@ The past: a concert grand on a dark stage, and the sunny street where he once wa
 
 ## court
 
-[`films/noise-complaint/film/court.py`](films/noise-complaint/film/court.py) (in 8 films)
+[`films/root-cause/film/court.py`](films/root-cause/film/court.py) (in 9 films)
 
 Rug Court: walnut panels, a high bench, a witness stand, twelve rolled-up rugs in the jury box, exhibits that can be eaten, and a lamp.
 
@@ -325,7 +325,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/mood-lighting/film/crowd.py`](films/mood-lighting/film/crowd.py) (in 24 films)
+[`films/root-cause/film/crowd.py`](films/root-cause/film/crowd.py) (in 25 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -354,7 +354,7 @@ The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
 ## cyclops
 
-[`films/mood-lighting/film/cyclops.py`](films/mood-lighting/film/cyclops.py) (in 22 films)
+[`films/root-cause/film/cyclops.py`](films/root-cause/film/cyclops.py) (in 23 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -486,7 +486,7 @@ Customers' hands that pick nuggets up, and the chosen nugget: dipped head first,
 
 ## eel
 
-[`films/mood-lighting/film/eel.py`](films/mood-lighting/film/eel.py) (in 19 films)
+[`films/root-cause/film/eel.py`](films/root-cause/film/eel.py) (in 20 films)
 
 The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and head of a laced moray.
 
@@ -550,7 +550,7 @@ flamesim.py : makes fire, smoke and water spray once and stores them as picture 
 
 ## folk
 
-[`films/mood-lighting/film/folk.py`](films/mood-lighting/film/folk.py) (in 28 films)
+[`films/root-cause/film/folk.py`](films/root-cause/film/folk.py) (in 29 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -576,7 +576,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/mood-lighting/film/food.py`](films/mood-lighting/film/food.py) (in 19 films)
+[`films/root-cause/film/food.py`](films/root-cause/film/food.py) (in 20 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -671,7 +671,7 @@ Gary: a vending machine with eyes, a flap for a mouth, a bow tie, and nothing bu
 
 ## gear
 
-[`films/mood-lighting/film/gear.py`](films/mood-lighting/film/gear.py) (in 27 films)
+[`films/root-cause/film/gear.py`](films/root-cause/film/gear.py) (in 28 films)
 
 The POCKETMAX: a handheld the size of a television, its rubber neck strap, the X-ray spine, and the living room.
 
@@ -713,7 +713,7 @@ The contraband: bread, bananas, a lamp in a tie, a gnome in a pram, one carton o
 
 ## gown
 
-[`films/noise-complaint/film/gown.py`](films/noise-complaint/film/gown.py) (in 8 films)
+[`films/root-cause/film/gown.py`](films/root-cause/film/gown.py) (in 9 films)
 
 Judge Berber and the prosecutor. The wig is the only judge's wig in the world made of pure wool.
 
@@ -733,9 +733,9 @@ Finishing on the rendered picture: a soft glow for the underground shots, and th
 
 ## grid
 
-[`films/lunch-ends-at-two/film/grid.py`](films/lunch-ends-at-two/film/grid.py) (in 2 films)
+[`films/root-cause/film/grid.py`](films/root-cause/film/grid.py) (in 3 films)
 
-grid.py OUT.jpg [draft|board] S01 S02 ... : contact sheet of rendered stills
+grid.py OUT.jpg COLS files... : test pictures side by side
 
 
 ## gull
@@ -779,7 +779,7 @@ hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the m
 
 ## home
 
-[`films/noise-complaint/film/home.py`](films/noise-complaint/film/home.py) (in 3 films)
+[`films/root-cause/film/home.py`](films/root-cause/film/home.py) (in 4 films)
 
 Shrimp's dining room, his wife (spaghetti), and the evidence. home(door) builds the room; Wife(...) is a person-shaped figure of noodles that can slump into a pile on her chair; burns() are the two marks on the wall; suspect() is a meatball.
 
@@ -812,6 +812,28 @@ The zebra's house. pad(): his front room, x along the room, front door in the wa
 - `cupboard()`: looking out from inside a kitchen cupboard; opening at y=0, camera behind it at +y
 - `cup()`: looking up out of a coffee cup; the rim is at z=.16
 
+## hunt
+
+[`films/root-cause/film/hunt.py`](films/root-cause/film/hunt.py) (in 1 films)
+
+What Root Cause adds to Noise Complaint: burglars, the bullet tree's face, the flower pot that shakes, the tear, the city on fire. extras(...) is called for every shot, after the people are placed.
+
+- `water()`: clear, with a bright edge
+- `beanie()`
+- `burglar(i=0)`: striped shirt, mask, and a sack that says it is not his
+- `sack(words=('NOT', 'MINE'), fat=1.0)`
+- `visage(at, R, yaw, fr, T, key, vo, d)`: d: look (degrees left/right, a function of time), brow, blinks, gape. Speaks the lines that begin with t
+- `limp(A, k, fr, T, TICK)`: one noodle, held like a weapon. droop(t): 0 straight .. 1 hanging
+- `noodlehand(A, fr, T, key)`
+- `dust(k, fr, T, TICK)`: earth that comes off the ceiling at every thump: box (x0,x1,y0,y1,z)
+- `label(at, turn, s=1.0)`: the care label that came with the tree
+- `drops(k, fr, T, TICK)`: the last of the water, jumping out of the pot at each thump: c centre, r radius
+- `tear(A, k, fr, T, TICK)`: slides out of his eye at t0, down, and lets go at t1
+- `splash(k, TICK)`: a drop lands at t0 on a root; light runs away along it
+- `plop(A, k, fr, T, key, hide)`: what comes out of the barrel when the bullet is a raisin
+- `city(shot, W, fr, T, TICK, key, hide)`: seen from the hill. Everything that can burn does
+- `extras(shot, A, fr, T, TICK, key, hide, THING)`
+
 ## join
 
 [`films/mood-lighting/film/join.py`](films/mood-lighting/film/join.py) (in 1 films)
@@ -840,7 +862,7 @@ Granny's kitchen and its haunted appliances. Back wall y=2.6, front wall y=-3.4,
 
 ## kitset
 
-[`films/mood-lighting/film/kitset.py`](films/mood-lighting/film/kitset.py) (in 24 films)
+[`films/root-cause/film/kitset.py`](films/root-cause/film/kitset.py) (in 25 films)
 
 film.py PROJECT.json MODE [--shot ID] [--frames A-B] MODE: board (one or more stills per shot) | animatic (rough video frames) | still | final
 
@@ -896,9 +918,16 @@ The rug Leviathan: the Cheeto Clown from the waist up, thirteen times life size,
 - class `Levi(K=13.0, body=True, arms=8, light=True)`, methods frame, tail, wave
 - `curl_fist(g=78)`
 
+## lines
+
+[`films/root-cause/film/lines.py`](films/root-cause/film/lines.py) (in 1 films)
+
+Every line of ROOT CAUSE (part 2 of the noise complaint story). | is a pause. All new, written for this story; drafts for Ken to change.
+
+
 ## lips
 
-[`films/mood-lighting/film/lips.py`](films/mood-lighting/film/lips.py) (in 32 films)
+[`films/root-cause/film/lips.py`](films/root-cause/film/lips.py) (in 33 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -947,7 +976,7 @@ The man from "Business Is Good": gold suit, disco-ball glasses, pointed teeth, a
 
 ## mel
 
-[`films/noise-complaint/film/mel.py`](films/noise-complaint/film/mel.py) (in 3 films)
+[`films/root-cause/film/mel.py`](films/root-cause/film/mel.py) (in 4 films)
 
 Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spaghetti eye beams, his shrine office, a business card, sunglasses, a ball of noodles in mid-air.
 
@@ -972,7 +1001,7 @@ Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spagh
 
 ## mocap
 
-[`films/mood-lighting/film/mocap.py`](films/mood-lighting/film/mocap.py) (in 30 films)
+[`films/root-cause/film/mocap.py`](films/root-cause/film/mocap.py) (in 31 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
@@ -981,7 +1010,7 @@ Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. C
 
 ## moth
 
-[`films/noise-complaint/film/moth.py`](films/noise-complaint/film/moth.py) (in 8 films)
+[`films/root-cause/film/moth.py`](films/root-cause/film/moth.py) (in 9 films)
 
 Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth head that talks, chews and blinks, big amber eyes, feather antennae and wings.
 
@@ -1006,7 +1035,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/mood-lighting/film/motion.py`](films/mood-lighting/film/motion.py) (in 36 films)
+[`films/root-cause/film/motion.py`](films/root-cause/film/motion.py) (in 37 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1033,7 +1062,7 @@ Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
 ## noir
 
-[`films/noise-complaint/film/noir.py`](films/noise-complaint/film/noir.py) (in 6 films)
+[`films/root-cause/film/noir.py`](films/root-cause/film/noir.py) (in 7 films)
 
 Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's office, a rotary phone, the client, pearls, a badge, a fork, muzzle flashes.
 
@@ -1061,7 +1090,7 @@ Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's
 
 ## noise
 
-[`films/noise-complaint/film/noise.py`](films/noise-complaint/film/noise.py) (in 1 films)
+[`films/root-cause/film/noise.py`](films/root-cause/film/noise.py) (in 2 films)
 
 NOISE COMPLAINT: the people who were (or looked) too loud, the one-man band, two cops and their car, the library, papers, notebook, cricket, loading the revolver. MAKE[letter](d) builds a person; b bongos, c chips, l librarian, q mime, u loud look, h loud shirt, p bread, e elbows, k j cops, n the noisy man.
 
@@ -1093,7 +1122,7 @@ NOISE COMPLAINT: the people who were (or looked) too loud, the one-man band, two
 - `page(name, W, H, draw, paper=(240, 234, 216))`
 - `sheetobj(m, w, h)`
 - `form()`
-- `book()`: his book. It is a book
+- `book(L=None)`: his book. It is a book
 - `cricket(at)`
 - `loading(g, fr, T, key, M, k)`: k=dict(t0 first bullet, step, shut). M(t) is the gun; g the cylinder
 - `palmful(A, fr, T, key)`: lint, a button, one noodle
@@ -1192,7 +1221,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/mood-lighting/film/oldcast.py`](films/mood-lighting/film/oldcast.py) (in 24 films)
+[`films/root-cause/film/oldcast.py`](films/root-cause/film/oldcast.py) (in 25 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -1213,7 +1242,7 @@ The clown and the manhole man. Both start from the same CC0 human data as the fi
 
 ## opinion
 
-[`films/noise-complaint/film/opinion.py`](films/noise-complaint/film/opinion.py) (in 2 films)
+[`films/root-cause/film/opinion.py`](films/root-cause/film/opinion.py) (in 3 films)
 
 SECOND OPINION: the wife in her bowl, Salandra, the experts, the hot dog vendor, and the places they work. Bowl(): a mixing bowl of spaghetti with a red hat and pearls, one empty to move. MAKE[letter]() builds a person. clinic, theatre, hall, couch, lab, pad, space, cart: the sets.
 
@@ -1354,7 +1383,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/mood-lighting/film/people.py`](films/mood-lighting/film/people.py) (in 33 films)
+[`films/root-cause/film/people.py`](films/root-cause/film/people.py) (in 34 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -1445,7 +1474,7 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 
 ## props
 
-[`films/mood-lighting/film/props.py`](films/mood-lighting/film/props.py) (in 28 films)
+[`films/root-cause/film/props.py`](films/root-cause/film/props.py) (in 29 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -1526,7 +1555,7 @@ Chez Bernard: a small candle-lit restaurant at night. Also the waiter, the bag o
 
 ## rider
 
-[`films/lunch-ends-at-two/film/rider.py`](films/lunch-ends-at-two/film/rider.py) (in 13 films)
+[`films/root-cause/film/rider.py`](films/root-cause/film/rider.py) (in 14 films)
 
 Seats, stands and pedals a person. pose(t) returns, in the space of a moving frame M (front = -Y, floor = z 0): M, hips, pelvis=(forward, yaw, roll) degrees, spine (total bend), feet {side: (ball of foot, heel-up degrees, toe-out)}, knee (outward spread), head (yaw, nod, roll), hands (world targets as in actor.py), look (world point, weight), grow
 
@@ -1563,6 +1592,54 @@ museum(mode) and nanas(): the two new places. Museum modes: night (alarm), late,
 - class `Alarm(t1)`, methods key: two red beacons that sweep round, on until t1
 - `glb(n, at, turn=0, scale=1)`
 - `nanas(lit=0)`: x along the room; the hall door is at -X, Nana comes from there; the lamp's table is at +X
+
+## roots
+
+[`films/root-cause/film/roots.py`](films/root-cause/film/roots.py) (in 1 films)
+
+ROOT CAUSE: the woods, the bullet tree, the hole, the roots and the pot they grow out of. PLACES[name](shot, W, fr, T, TICK, key, hide) builds a set and returns the things in it that can be shot. props(...) adds what depends on the actor: shovel, lantern, watering can, bullets in the hand.
+
+- `M_(n, *a, **k)`
+- `earthy(name, c0, c1, scale=3.0, bump=0.7, dist=0.03, rough=0.95, stretch=(1, 1, 1), spec=0.2, attr=None, c2=None)`: two browns and a bump, in metres; attr mixes in a third colour where the attribute is 1
+- `bark()`
+- `dirt()`
+- `turf()`
+- `dry()`: uncooked spaghetti
+- `emitter(name, col, k)`
+- `fog(names, col, near, far, most=0.93)`: distance turns into mist. Cheap: no volumes
+- `sky(lo, hi, k=1.0, top=0.45)`
+- `sun(d, e, col, soft=0.02)`
+- `disc(at, r, m, to=(0, -1, 0), n=64)`
+- `moon(at, r)`
+- `stars(n=170, y=70, seed=2)`
+- `bullet(ripe=True)`: hangs from its stem at the origin, nose down, one unit long
+- `fruit(at, L, ripe, rng, parent=None)`
+- `resample(P, k)`
+- `grow(p, d, L, r, depth, rg, out, tips, wob=0.2)`: one branch and everything that grows on it
+- `limbs(out, name, m, parent=None)`
+- `tree(fr=None, T=None, key=None, arms=None, ripe=False, at=TB, size=0.235, leaves=False, ripen=None, fat=1.35)`: arms=(fl,fr): degrees each big limb is raised, functions of time. Returns every part
+- `twig(fr, T, key, hide, at, ripen=None, drop=None, only=None)`: a close branch with nine bullets on it. ripen=second they fill out, one after another; drop=second one lets go
+- `gz(x, y, pit=False)`
+- `ground(pit=False, c=(0, -1), big=46, n=150, grass=9000, tall=0.2, flat=False, area=8.0)`
+- `nightlight()`
+- `hill(shot, W, fr, T, TICK, key, hide)`
+- `woods(shot, W, fr, T, TICK, key, hide)`
+- `stick(a, b, n, rg, bend=0.05)`: a root made of dry spaghetti: straight, then a corner, then straight
+- `cutaway(shot, W, fr, T, TICK, key, hide)`
+- `tunnel(shot, W, fr, T, TICK, key, hide)`: the end of the hole: raw earth and a great deal of dry spaghetti
+- `snapper(A, t0, x, fr, T, TICK)`: one root in front of him; his fist closes on it and at t0 it breaks
+- `pot()`: a flower pot. A large one
+- `rota(at, turn)`
+- `steam(fr, T, S, n=6)`: soft steam: each entry (start, x, y, z, size) sends up n see-through wisps, one after another
+- `cave(shot, W, fr, T, TICK, key, hide)`
+- `desk(shot, W, fr, T, TICK, key, hide)`
+- `shovel()`
+- `digpose(at, z, yaw, rate=1.05)`: matrix of the shovel in time: stab, lift, throw over the shoulder
+- `digging(at, z, yaw, rate=1.05)`
+- class `Clods(src, rate, dirn, n=90, floor=0.0, spread=1.0, off=0.62, k=1.0)`, methods tick: earth leaving a hole
+- `lantern()`
+- `can()`
+- `props(shot, A, fr, T, TICK, key, hide)`
 
 ## scam
 
@@ -1634,7 +1711,7 @@ Koi and octopus, both modelled and moved from scratch.
 
 ## setpieces
 
-[`films/mood-lighting/film/setpieces.py`](films/mood-lighting/film/setpieces.py) (in 33 films)
+[`films/root-cause/film/setpieces.py`](films/root-cause/film/setpieces.py) (in 34 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -1723,7 +1800,7 @@ MOOD LIGHTING: the front room, the hotel by night, its lobby, and everything tha
 
 ## shrimp
 
-[`films/noise-complaint/film/shrimp.py`](films/noise-complaint/film/shrimp.py) (in 15 films)
+[`films/root-cause/film/shrimp.py`](films/root-cause/film/shrimp.py) (in 16 films)
 
 Shrimp Detective: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
 
@@ -1790,7 +1867,7 @@ The snail burglar: striped jersey, eye mask on his stalks, and somebody else's p
 
 ## spag
 
-[`films/noise-complaint/film/spag.py`](films/noise-complaint/film/spag.py) (in 15 films)
+[`films/root-cause/film/spag.py`](films/root-cause/film/spag.py) (in 16 films)
 
 Shot things turn to spaghetti. Spag(objects or points, at, t0) : the victim stands for a moment as itself, made of noodles, then slumps into a pile with sauce and meatballs. Call .tick(t) before every picture. .top(t) is the height of the pile, so a hat can land on it.
 
@@ -1842,7 +1919,7 @@ Dylan (17, checked out) and Brenda (manager, 23 years of this), and customers' l
 
 ## sticks
 
-[`films/noise-complaint/film/sticks.py`](films/noise-complaint/film/sticks.py) (in 23 films)
+[`films/root-cause/film/sticks.py`](films/root-cause/film/sticks.py) (in 24 films)
 
 sticks.py out.png clip[:t0:t1] ... : stick-figure strips, 14 poses each, with times in seconds
 
@@ -1863,7 +1940,7 @@ MEGA MART: the returns desk, the wall of things people brought back, and the ais
 
 ## street
 
-[`films/noise-complaint/film/street.py`](films/noise-complaint/film/street.py) (in 24 films)
+[`films/root-cause/film/street.py`](films/root-cause/film/street.py) (in 25 films)
 
 The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags and Cheetos.
 
@@ -1915,6 +1992,13 @@ takes.py: records the final takes, polishes them, and makes the cuckoo. Writes v
 
 - `save(n, a)`
 - `pipe(notes, air=0.05, seed=5)`: a cuckoo clock: two little organ pipes and a puff of air. No voice, so no words. notes = (start, length, Hz, loudness)
+
+## tmg
+
+[`films/root-cause/film/tmg.py`](films/root-cause/film/tmg.py) (in 1 films)
+
+tmg.py : when each line ends in its shot, and what is too close
+
 
 ## toad
 
@@ -1976,7 +2060,7 @@ Main Street: BAKERY, FIRE EXTINGUISHERS, ICE, FIREWORKS ... street(); engine(at,
 
 ## troupe
 
-[`films/mood-lighting/film/troupe.py`](films/mood-lighting/film/troupe.py) (in 19 films)
+[`films/root-cause/film/troupe.py`](films/root-cause/film/troupe.py) (in 20 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -2062,7 +2146,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/mood-lighting/film/uniform.py`](films/mood-lighting/film/uniform.py) (in 11 films)
+[`films/root-cause/film/uniform.py`](films/root-cause/film/uniform.py) (in 12 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 
@@ -2108,7 +2192,7 @@ Every rider with their ride. A Unit hangs under one empty that follows the wall;
 
 ## veh
 
-[`films/noise-complaint/film/veh.py`](films/noise-complaint/film/veh.py) (in 2 films)
+[`films/root-cause/film/veh.py`](films/root-cause/film/veh.py) (in 3 films)
 
 Things to ride, in metres, front towards -Y, wheels on z=0. Each is a class with .root (an empty) and .roll(frame, metres).
 
@@ -2137,6 +2221,15 @@ voice.py: the same polish for every spoken line: less mud, more consonants, even
 - `env(a, sr, att, rel)`: a level follower, in steps of one millisecond
 - `level(a)`
 - `polish(a, sr, who)`
+
+## voices
+
+[`films/root-cause/film/voices.py`](films/root-cause/film/voices.py) (in 1 films)
+
+voices.py KOKORO_FOLDER [line ...] : records the lines in lines.py with Kokoro. Writes vo/<line>.mp3 and words.json. Without names it records what is missing or has changed.
+
+- `lifted(v, sr, st, wide=1.0)`: the same speaker, higher, and with more song in the sentence
+- `toned(v, sr, P)`
 
 ## wfx
 

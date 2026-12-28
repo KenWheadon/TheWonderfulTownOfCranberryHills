@@ -14,7 +14,7 @@ venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened.
 
 The first run downloads the voice model, about 350 MB, from GitHub. The name of the line (`v1`) is what `shots.py` and `mix.py` call it.
 
-**Which voice.** `--character` looks the name up in [`voices-kokoro.json`](voices-kokoro.json), which has a voice for every character of the first 33 ElevenLabs films, also listed [below](#the-elevenlabs-cast-in-kokoro). The new people in `noise-complaint` have none yet. To change a character's voice for good, change it there. For a new character, give `--voice`, `--speed`, `--pitch` and `--lift` yourself, then add the choice to the file. A Kokoro voice does not sound the same as the old recordings, so use one or the other for a character within a film, and say so if a film mixes the two.
+**Which voice.** `--character` looks the name up in [`voices-kokoro.json`](voices-kokoro.json), which has a voice for every character of the first 33 ElevenLabs films, also listed [below](#the-elevenlabs-cast-in-kokoro). The two officers and the noisy man of `noise-complaint` got theirs in `root-cause`; the other new people in it have none yet. To change a character's voice for good, change it there. For a new character, give `--voice`, `--speed`, `--pitch` and `--lift` yourself, then add the choice to the file. A Kokoro voice does not sound the same as the old recordings, so use one or the other for a character within a film, and say so if a film mixes the two.
 
 If something stops you from recording, such as a blocked download, tell the person you work for at once, and what would fix it.
 
@@ -140,6 +140,11 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
 | Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two |
+| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause |
+| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause |
+| The noisy man | `am_puck+am_fenrir` | .85 | 1, lift 4.5 | root-cause |
+| The bullet tree | `bf_isabella+bf_emma` | .92 | -3 | root-cause |
+| Burglar | `am_puck` | 1.05 | 1.5 | root-cause |
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
