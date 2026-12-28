@@ -63,7 +63,7 @@ L={
 '16a':[b((.24,.10),'THIS...','r',kind='shout',size=90,tail=.4),fx((.40,.72),'IS ROCKET',300,rot=-5),fx((.52,.87),'SCIENCE!',380,rot=-5)],
 '17a':[b((.77,.20),'AND THAT\nTURNS HER BACK?','s',size=54,tail=.45)],
 '17b':[b((.22,.30),'OH, NO!','r',size=66,tail=.45)],
-'17c':[b((.22,.18),"BUT SHE'D BE...",'r',size=56,tail=.45),b((.76,.84),'IN SPACE!','r',kind='shout',size=88,tail=.35)],
+'17c':[b((.22,.18),"BUT SHE'D BE...",'r',size=56,tail=.45),b((.715,.84),'IN SPACE!','r',kind='shout',size=88,tail=.35)],
 '18a':[b((.17,.11),'THREE!','r',kind='shout',size=62,tail=.15),b((.27,.26),'TWO!','r',kind='shout',size=62,tail=.25),b((.36,.41),'ONE!','r',kind='shout',size=62,tail=.6)],
 '18b':[jp((.09,.46),'ゴゴゴゴ',150,grow=.3)],
 '19a':[fx((.47,.88),'FWOOOOSH!',330,rot=-5),jp((.90,.36),'ドドドド',210,grow=.3)],
@@ -100,9 +100,9 @@ L={
 '33a':[],'0a':[]}
 # places on whole pages are written for a 2000 x 2900 sheet; at() puts them on the print page
 def title(C):
-    C.sfx(at(1000,2440),'SECOND OPINION',310,rot=-4,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2700),'A SHRIMP DETECTIVE MYSTERY','talk',66,Wh,stroke=11,sfill=K)
+    C.sfx(at(1000,2440),'SECOND OPINION',296,rot=-4,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2700),'A SHRIMP DETECTIVE MYSTERY','talk',66,Wh,stroke=11,sfill=K)
 def cover(C):
-    C.sfx(at(1000,275),'SECOND OPINION',312,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,580),'A SHRIMP DETECTIVE MYSTERY','talk',78,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'CHAPTER 6',size=74,dark=True)
+    C.sfx(at(1000,275),'SECOND OPINION',296,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,580),'A SHRIMP DETECTIVE MYSTERY','talk',78,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'CHAPTER 6',size=74,dark=True)
 def end(C):
     C.sfx(at(1000,560),'THE END',300,rot=-3,fill=Wh,edge=K,halo=R,seed=3); (x0,y0),(x1,y1)=at(210,2460),at(1790,2800); C.d.rectangle([v*C.k for v in(x0,y0,x1,y1)],fill=Wh,outline=K,width=6*C.k)
     C.text(at(1000,2560),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text(at(1000,2725),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
