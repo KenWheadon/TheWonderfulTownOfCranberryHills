@@ -37,3 +37,5 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - `page(...)` takes slanted gutters: the height of each row's lower edge at the left and at the right, and the top and bottom of every upright gutter.
 
 `python film/screenbook.py OUT.pdf TITLE ~/w/pages [BOOK]` binds the pages at their trimmed size for reading on a screen.
+
+`python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository.
