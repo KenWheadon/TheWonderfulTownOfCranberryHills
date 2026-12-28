@@ -107,6 +107,12 @@ Pick a real genre and do it properly: nature film, courtroom drama, kaiju movie,
 
 **Do** get names, counts and prices exactly right. **Don't** let the camera tell us it is a comedy.
 
+### 13. Nobody swears (Creator)
+
+Nobody in Cranberry Hills swears or says anything inappropriate, however bad their day gets. That includes anything that only sounds like it. A line can be clean on the page and rude once it is spoken, and so can a noise or a nonsense word.
+
+**Do** listen to every finished voice line, or transcribe it, and reword or re-record any that could be misheard. **Don't** trust the script alone, or keep a line because the word was meant to be clean.
+
 ## Check a new idea or script
 
 Answer yes or no. Fix each no before you draw anything.
@@ -122,6 +128,7 @@ Answer yes or no. Fix each no before you draw anything.
 9. Is the last beat the funniest, with nothing after it?
 10. Is somebody in the background busy with their own life?
 11. Is every line and every scene needed? Try the film without each one.
+12. Is every word clean, on the page and read aloud?
 
 ## Pitch an episode in eight lines
 

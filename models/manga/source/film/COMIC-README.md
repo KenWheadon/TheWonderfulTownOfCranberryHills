@@ -17,7 +17,7 @@ Chapter 5 (Served Cold, draft 2) is film5/: scenes from served-cold/source/film-
 Scenes come from `second-opinion/source/film-code.tar`; copy its `film/` to `film6/`, link the shared scripts, and add `R.A=A; R.T=T; R.hits=[]` before `R.go=tick` in `film6/film.py`. 33 pages, 74 panels. The ink rules are under `BOOK=='6'` in `ink.py`: blackboard white on black, pale metal tools on page 9, Salandra's dress, the cart, rocket fins, parachute and umbrella in red. Blue stays reserved for Melikoi (chapter 5).
 
 ## Print edition (7 x 10 in, Amazon KDP)
-`film/trim.py` holds the book's size, margins and the page each chapter starts on. A chapter whose `panels.py` says `PRINT=True` (chapter 1 so far) is laid out for it: 300 dpi, bleed, a wider spine margin, book page numbers, lines of at least .75 pt, and lettering that is moved in from the cut by itself.
+`film/trim.py` holds the book's size, margins and the page each chapter starts on. A chapter whose `panels.py` says `PRINT=True` (chapters 1 and 2 so far) is laid out for it: 300 dpi, bleed, a wider spine margin, book page numbers, lines of at least .75 pt, and lettering that is moved in from the cut by itself.
 
     bash film/render.sh PANELS..; bash film/inkall.sh PANELS..; python film/page.py
     python film/printbook.py al-dente-print.pdf "Shrimp Detective 1: Al Dente" 5 ~/w/pages
@@ -25,20 +25,23 @@ Scenes come from `second-opinion/source/film-code.tar`; copy its `film/` to `fil
 
 New dialogue only needs `letters.py` changed and the last three steps from `page.py` on; no rendering. `bonus.py` makes the "Bonus page waiting" stand-in, which `printbook.py` adds after a chapter with an odd number of pages (render and ink the panel `bonus` first). `book.py` still makes the screen edition of the other chapters.
 
-## Chapter 1, draft 2
-`film/panels.py` and `film/letters.py` now hold draft 2, 27 pages. Draft 1 is `al-dente-chapter-1.pdf`; its panels are in the git history. The book pages in `trim.py` move the later chapters by 6.
+## The new look, chapters 1 and 2
+Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the git history. `DRAFT2=True` in `panels.py` turns on the new noodles in the shared scripts, and `SPAN` in `trim.py` holds each chapter's number of pages.
 
 - **Turning into spaghetti** is told in beats: the shot, half person and half noodles, the collapse with what they wore left hanging in the air, meatballs falling, the landing.
 - `melt.py` makes the half-way moment. `half(who, cut, hit, away)` in `panels.py` turns everything below `cut` into combed noodles that burst out along `away`. `hang`, `fall` and `lift` do the other beats.
 - `spag.py` here replaces the film's: fewer, thicker noodles and bigger meatballs. Every eighth noodle is its own object, so the inker can put a line between any two that touch.
 - `ground='black'`, `'red'` or `'white'` puts the figure on flat colour with speed lines. `nofg=('s',)` leaves somebody out. `roll` tilts the camera.
 - `('trail', ...)` in `letters.py` draws the speed lines and pale rings behind something that falls; `('ticks', ...)` the strokes round a landing.
+- Chapter 2 has poses of its own for the sword (`swing` and `lift` in `film2/film.py`), and `blade` in `film2/panels.py` makes it larger. `slash` in `film2/letters.py` cuts a panel in two, and `past` sends cards by on both sides.
 - `page(...)` takes slanted gutters: the height of each row's lower edge at the left and at the right, and the top and bottom of every upright gutter.
 
-`python film/screenbook.py OUT.pdf TITLE ~/w/pages` binds the pages at their trimmed size for reading on a screen.
+`python film/screenbook.py OUT.pdf TITLE ~/w/pages [BOOK]` binds the pages at their trimmed size for reading on a screen.
 
-## Chapter 4, draft 2
-`film4/panels.py` and `film4/letters.py` hold draft 2, 40 pages with the cover. Draft 1 is `angel-hair-chapter-4.pdf`; its panels are in the git history. `film4/` also needs links to `film/melt.py`, `film/spag.py` and `film/trim.py` (these replace the film's own `spag.py`).
+`python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository.
+
+## Chapter 4, redrawn
+`film4/panels.py` and `film4/letters.py` hold the redrawn chapter, 40 pages with the cover. The first version (30 pages) is in the git history. `film4/` also needs links to `film/melt.py`, `film/spag.py` and `film/trim.py` (these replace the film's own `spag.py`).
 
 - `film4/wife.py` draws Shrimp's wife with thick noodles wound round her: `wind` while she sits, `sag` when she lets go, `drop` for her hat and pearls in the air.
 - In `half(who, cut, ...)` the cut can slant: give `(a point, the direction that is spaghetti)` instead of a height. `wings` leaves Dennis's wings in the air, `ball` is a single falling meatball.

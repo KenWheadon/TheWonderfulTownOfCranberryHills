@@ -34,7 +34,7 @@ def key(o,M,f,s=1.):
 def hide(o,on,f): o.hide_render=not on; o.keyframe_insert('hide_render',frame=f)
 def basis(x,z,o): z=V(z).normalized(); x=V(x); x=(x-z*x.dot(z)).normalized(); y=z.cross(x); M=Matrix((x,y,z)).transposed().to_4x4(); M.translation=o; return M
 # ---- the boss and his sword: where the grip is, where the blade points, where the edge looks (relative to where he stands, 'low' is on the table)
-SW=dict(hip=((.27,.12,1.02),(.25,-.85,-.45),(0,-.4,1)),rest=((.27,.30,1.02),(.06,.16,-1),(0,1,.1)),high=((.10,.26,1.86),(-.22,-.50,.85),(0,1,.4)),low=((-.06,.36,.972),(-.03,1,-.035),(0,0,-1)),guard=((.06,.44,1.20),(-.22,.42,.88),(0,1,-.4)))
+SW=dict(hip=((.27,.12,1.02),(.25,-.85,-.45),(0,-.4,1)),rest=((.27,.30,1.02),(.06,.16,-1),(0,1,.1)),high=((.10,.26,1.86),(-.22,-.50,.85),(0,1,.4)),low=((-.06,.36,.972),(-.03,1,-.035),(0,0,-1)),guard=((.06,.44,1.20),(-.22,.42,.88),(0,1,-.4)),swing=((.10,.34,1.74),(-.80,.30,.52),(-.52,0,-.80)),lift=((.10,.30,1.78),(-.70,.12,.70),(-.70,0,-.70)))      # the last two are for the comic: the blade across the picture
 def sword_at(k,at,t):
     a=k[0];b=k[0]
     for p,q in zip(k,k[1:]):
