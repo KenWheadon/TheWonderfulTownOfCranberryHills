@@ -39,3 +39,11 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 `python film/screenbook.py OUT.pdf TITLE ~/w/pages [BOOK]` binds the pages at their trimmed size for reading on a screen.
 
 `python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository.
+
+## Chapter 4, redrawn
+`film4/panels.py` and `film4/letters.py` hold the redrawn chapter, 40 pages with the cover. The first version (30 pages) is in the git history. `film4/` also needs links to `film/melt.py`, `film/spag.py` and `film/trim.py` (these replace the film's own `spag.py`).
+
+- `film4/wife.py` draws Shrimp's wife with thick noodles wound round her: `wind` while she sits, `sag` when she lets go, `drop` for her hat and pearls in the air.
+- In `half(who, cut, ...)` the cut can slant: give `(a point, the direction that is spaghetti)` instead of a height. `wings` leaves Dennis's wings in the air, `ball` is a single falling meatball.
+- `barrel` in `film4/letters.py` is the view out of the gun.
+- `python film/screenbook.py OUT.pdf TITLE ~/w/pages4 4` binds it.

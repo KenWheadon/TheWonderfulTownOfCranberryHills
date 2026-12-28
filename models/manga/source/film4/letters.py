@@ -1,11 +1,15 @@
-"""ANGEL HAIR: every word, sound and impact line, panel by panel. s Shrimp, e Chief Eel, c the clown, l the client, d Dennis the moth, w Eye Witness."""
-import math,random
+"""ANGEL HAIR, draft 2: every word, sound and impact line, panel by panel. s Shrimp, e Chief Eel, c the clown, l the client, d Dennis the moth, w Eye Witness."""
+import math
 from PIL import Image,ImageDraw
+from trim import at
 R=(226,52,38); K=(9,9,9); Wh=(255,255,255)
 b=lambda at,t,tip=None,**k:('bubble',at,t,dict(tip=tip,**k)); cap=lambda at,t,**k:('caption',at,t,k); fx=lambda at,t,size,**k:('sfx',at,t,size,k); RAIN=lambda n,seed=1:('rain',n,dict(seed=seed))
 def jp(at,t,size,**k): k={**dict(fn='jp',fill=Wh,edge=K,halo=None,w1=.07,vert=True),**k}; return('sfx',at,t,size,k)
-def bang(word,at,size,rot,ja,jat,js,n=130,r0=330,r1=2300,burst=95,gun='gun',**k):
-    return [('focus','hit',r0,r1,n,dict(fill=K,seed=4,wd=17))]+([('burst',gun,burst*.42,burst*1.5,12,dict(core=R,w=6))] if burst else [])+[jp(jat,ja,js,seed=7),fx(at,word,size,rot=rot,**k)]
+def bang(word,at,size,rot,ja,jat,js,n=130,r0=520,r1=2700,burst=130,gun='gun',**k):
+    return [('focus','hit',r0,r1,n,dict(fill=K,seed=4,wd=17)),('burst',gun,burst*.42,burst*1.5,12,dict(core=R,w=6)),jp(jat,ja,js,seed=7),fx(at,word,size,rot=rot,**k)]
+F=lambda col,at=(.5,.46),r0=700,n=130,**k:('focus',at,r0,3000,n,{**dict(fill=col,seed=6,wd=17),**k})      # speed lines on a flat ground
+fall=lambda *I,**k:[('trail',f'u{i}',dict(tip=f'm{i}',rim=f'r{i}',seed=n,**{**dict(fill=Wh),**k})) for n,i in enumerate(I)]      # behind something that falls
+land=lambda at=(.5,.40),r0=380,r1=600,sq=.62:[('ticks',at,r0,r1,34,dict(fill=K,wd=9,sq=sq)),('focus',at,r0*1.9,2200,70,dict(fill=K,seed=2,wd=10,sq=sq))]      # round something that has just landed
 SPEED=lambda at,r0=420,n=110,**k:('focus',at,r0,2300,n,dict(fill=K,seed=5,wd=12,**k))
 def curl(C,x,y,L,seed=0,w=9,sw=1.):       # a curl of smoke, drawn: white with an ink edge
     P=[]
@@ -15,81 +19,117 @@ def curl(C,x,y,L,seed=0,w=9,sw=1.):       # a curl of smoke, drawn: white with a
             for q in range(5): v=q/5; X=a+(a2-a)*v; Y=b_+(b2-b_)*v; r_=r+(r2-r)*v+e; C.d.ellipse([(X-r_)*C.k,(Y-r_)*C.k,(X+r_)*C.k,(Y+r_)*C.k],fill=c)
 def smoke(at,L_,**k): return('fn',lambda C,w,h,PT:[curl(C,x*w if not isinstance(at,str) else PT[at][0],y*h if not isinstance(at,str) else PT[at][1],L_*h,i,**k) for i,(x,y) in enumerate(at if not isinstance(at,str) else [(0,0)])])
 L={
-'1a':[RAIN(90),cap((.045,.06),'SOME CASES\nCOME TO YOU.',size=60)],
-'1b':[RAIN(45,2),cap((.07,.07),'THIS ONE...',size=52)],
-'1c':[cap((.36,.86),'...WAS ALREADY HOME.',size=52)],
-'2a':[b((.30,.11),'HONEY.',"s",size=58,tail=.4),b((.80,.14),"I'M HOME.",'s',size=62,tail=.5)],
-'2b':[jp((.92,.42),'シーン',130,jit=.02)],
-'3a':[cap((.05,.04),"SHE DIDN'T ANSWER.",size=66)],
-'4a':[cap((.03,.06),'SHE WAS MAD.',size=54)],
-'4b':[cap((.03,.06),'SO I GAVE HER SPACE.',size=54)],
-'4c':[cap((.03,.06),'ELEVEN DAYS.',size=54)],
-'5a':[b((.80,.76),"YOU'VE BARELY\nTOUCHED YOUR FOOD.",'s',size=54,tail=.5)],
-'5b':[jp((.91,.40),'コロッ',110)],
-'5c':[fx((.76,.28),'PLOP',150,rot=-6,fill=Wh)],
+'0a':[],
+'1a':[RAIN(130),cap((.09,.10),'SOME CASES\nCOME TO YOU.',size=60)],
+'1b':[RAIN(30,2),cap((.07,.74),'THIS ONE...',size=54)],
+'1c':[cap((.34,.80),'...WAS ALREADY HOME.',size=52)],
+'2a':[b((.36,.13),'HONEY.','s',size=60,tail=.45),b((.80,.17),"I'M HOME.",'s',size=64,tail=.5)],
+'2b':[],
+'2c':[jp((.86,.44),'シーン',130,jit=.02)],
+'3a':[cap((.09,.08),"SHE DIDN'T ANSWER.",size=68)],
+'4a':[cap((.62,.07),'SHE WAS MAD.',size=56)],
+'4b':[cap((.04,.10),'SO I GAVE HER SPACE.',size=56)],
+'4c':[cap((.04,.74),'ELEVEN DAYS.',size=56)],
+'5a':[b((.77,.84),"YOU'VE BARELY\nTOUCHED YOUR FOOD.",'s',size=56,tail=.55)],
+'5b':[jp((.13,.40),'コロッ',110)],
+'5c':[*fall(0),jp((.84,.36),'ヒュー',120)],
+'5d':[*land((.5,.52),330,520),fx((.80,.72),'PLOP!',190,rot=-7)],
 '6a':[],
-'6b':[b((.70,.86),'WAIT...','s',size=54,tail=.4)],
-'6c':[SPEED('s',560,130),b((.72,.88),"YOU'RE SPAGHETTI.",'s',size=80,tail=.45),jp((.92,.24),'ガーン',210)],
-'7a':[],
-'7b':[fx((.70,.20),'FLUMP',170,rot=8),jp((.12,.74),'ズルッ',110)],
-'7c':[b((.66,.08),'SOMEBODY...','s',size=60,tail=.5),b((.30,.91),'...TURNED MY WIFE\nINTO SPAGHETTI.','s',size=64,tail=.5)],
-'8a':[cap((.04,.06),'NO BULLET. NO POWDER.',size=54)],
-'8b':[cap((.07,.05),'JUST TWO BURNS\nIN THE WALL.',size=50)],
-'8c':[cap((.10,.86),'I NEVER THOUGHT\nABOUT THEM AGAIN.',size=50)],
-'9a':[b((.80,.76),'WHAT KIND\nOF MONSTER...','s',size=58,tail=.5)],
-'9b':[b((.27,.88),'...TURNS A PERSON\nINTO SPAGHETTI?','s',size=68,tail=.4)],
-'10a':[b((.72,.10),'SHRIMP.','e',size=58,tail=.45)],
-'10b':[b((.22,.26),'WHO DO\nWE KNOW...','e',size=54),b((.79,.76),'...THAT TURNS PEOPLE\nINTO SPAGHETTI?','e',size=54,tail=.5)],
-'11a':[jp((.13,.42),'ウーン',100)],
-'11b':[b((.74,.84),'NOBODY.','s',size=54,tail=.45)],
-'11c':[b((.24,.30),'YOU TURNED ME\nINTO SPAGHETTI.','e',size=58,tail=.6)],
-'11d':[b((.79,.76),"THIS ISN'T\nABOUT YOU, CHIEF.",'s',size=54,tail=.5)],
-'12a':[cap((.045,.05),'I HAD ONE SUSPECT.',size=64)],
-'12b':[b((.21,.20),'YOU WERE\nFOUND...','s',size=56),b((.76,.82),'...ON TOP OF MY WIFE.','s',size=58,tail=.45)],
-'13a':[jp((.13,.36),'タラッ',110)],
-'13b':[b((.70,.86),'TOUGH GUY.','s',size=56,tail=.4)],
-'13c':[b((.72,.14),"DON'T LEAVE TOWN.",'s',size=58,tail=.5)],
-'13d':[fx((.72,.34),'BONK',130,rot=6,fill=Wh),jp((.10,.44),'コロコロ',90)],
-'14a':[cap((.04,.86),'BUT THERE WERE WITNESSES.',size=56)],
-'14b':[SPEED('c',640,120),b((.50,.09),'DETECTIVE!','c',kind='shout',size=84,tail=.3),b((.24,.82),'I SAW\nWHO DID IT!','c',kind='shout',size=66,tail=.4),b((.80,.89),'IT WAS-','c',kind='shout',size=62,tail=.3)],
-'15a':[b((.79,.74),'SHOUTING.','s',size=62,tail=.5)],
-'15b':bang('BANG!',(.30,.84),330,-5,'バン',(.93,.24),170,r0=300),
-'15c':[fx((.76,.26),'PLOP',140,rot=-6,fill=Wh)],
-'16a':[b((.20,.16),'I SAW HIM,\nDETECTIVE.','l',size=40),jp((.92,.30),'ヒソヒソ',80)],
-'16b':[b((.68,.86),'IT WAS-','l',size=36,tail=.5)],
-'16c':[b((.66,.87),'WHISPERING.','s',size=56,tail=.45)],
-'17a':bang('BANG!',(.32,.86),400,-5,'バン',(.92,.20),190,r0=320),
-'17b':[fx((.80,.24),'PLOP',150,rot=6,fill=Wh)],
-'18a':[b((.78,.12),'GOOD EVENING.','d',size=52,tail=.5),b((.22,.44),'I SAW HIM\nVERY CLEARLY.','d',size=50),b((.25,.88),'IT WAS-','d',size=50,tail=.4)],
-'18b':[jp((.13,.40),'ジーッ',110,jit=.02)],
-'18c':[b((.62,.87),'TOO NORMAL.','s',size=58,tail=.45)],
-'19a':bang('BANG!',(.33,.84),320,5,'バン',(.93,.24),170,r0=300),
-'19b':[cap((.04,.05),'THREE WITNESSES.',size=58),cap((.42,.88),'THREE PILES OF SPAGHETTI.',size=58)],
-'20a':[cap((.04,.80),'SOMEBODY WAS SILENCING THEM.',size=56)],
-'20b':[smoke('gun',.42,w=15),cap((.045,.04),'AND HE WAS CLOSE.',size=60),cap((.26,.90),'I COULD SMELL THE GUN SMOKE.',size=60)],
-'21a':[RAIN(110,3),cap((.05,.045),'THEN I FOUND ONE MORE.',size=72),jp((.91,.30),'ゴゴゴゴ',190,grow=.3)],
-'22a':[],
-'22b':[fx((.24,.15),'FWOP',200,rot=-8),b((.80,.15),'I SAW...','w',size=60),b((.76,.89),'...EVERYTHING.','w',size=72,tail=.45),jp((.09,.50),'パチッ',130)],
-'23a':[b((.42,.13),'NAME.','s',size=54,tail=.55),b((.60,.86),'WITNESS.','w',size=54,tail=.5)],
-'23b':[b((.44,.13),'FIRST NAME.','s',size=54,tail=.55),b((.60,.86),'EYE.','w',size=54,tail=.5)],
-'23c':[b((.20,.22),'STARING.','s',size=64,tail=.6),jp((.92,.30),'チャキッ',100)],
-'24a':[fx((.30,.20),'CLICK.',130,rot=-5,fill=Wh)],
-'24b':[fx((.30,.20),'CLICK.',130,rot=5,fill=Wh),fx((.68,.84),'CLICK.',130,rot=-5,fill=Wh)],
-'24c':[jp((.90,.36),'……',100,jit=0)],
-'24d':[b((.79,.76),'GO ON.','s',size=62,tail=.5)],
-'25a':[b((.80,.28),'IT WAS...','w',size=58)],
-'25b':[b((.80,.72),'...A SHRIMP.','w',size=64,tail=.5)],
-'25c':[b((.75,.84),'IN A TRENCH COAT.','w',size=62,tail=.2),jp((.92,.28),'ドン',160)],
-'26a':[b((.24,.13),'A SHRIMP.','s',size=76,tail=.55),b((.72,.50),'IN A\nTRENCH COAT.','s',size=76,tail=.5)],
-'27a':[jp((.92,.46),'ジー',110,jit=.02)],'27b':[],'27c':[jp((.92,.46),'！？',120,jit=0)],
-'28a':[jp((.90,.40),'ムムム',110,grow=.3)],
-'28b':[b((.70,.90),'THAT COULD BE ANYBODY.','s',size=66,tail=.35)],
-'29a':[],'0a':[]}
+'6b':[b((.26,.82),'WAIT...','s',size=60,tail=.4)],
+'6c':[jp((.88,.40),'ジーッ',100,jit=.02)],
+'6d':[SPEED('s',620,120),b((.66,.86),"YOU'RE SPAGHETTI.",'s',size=82,tail=.4),jp((.90,.26),'ガーン',220)],
+'7a':[F(K,r0=560),jp((.13,.24),'ズルッ',150)],
+'7b':[*fall('h','p',0,1),jp((.86,.26),'ヒュー',130)],
+'7c':[*land((.5,.40)),fx((.80,.76),'FLUMP!',210,rot=-7)],
+'8a':[b((.80,.74),'SOMEBODY...','s',size=62,tail=.5)],
+'8b':[b((.71,.86),'...TURNED MY WIFE\nINTO SPAGHETTI.','s',size=70,tail=.45)],
+'9a':[cap((.05,.07),'NO BULLET. NO POWDER.',size=56)],
+'9b':[cap((.07,.78),'JUST TWO BURNS\nIN THE WALL.',size=52)],
+'9c':[cap((.20,.80),'I NEVER THOUGHT\nABOUT THEM AGAIN.',size=50)],
+'10a':[b((.79,.70),'WHAT KIND\nOF MONSTER...','s',size=54,tail=.4)],
+'10b':[b((.28,.84),'...TURNS A PERSON\nINTO SPAGHETTI?','s',size=74,tail=.45)],
+'11a':[b((.74,.12),'SHRIMP.','e',size=60,tail=.5)],
+'11b':[b((.22,.24),'WHO DO\nWE KNOW...','e',size=60,tail=.5),b((.73,.86),'...THAT TURNS PEOPLE\nINTO SPAGHETTI?','e',size=60,tail=.45)],
+'12a':[jp((.13,.42),'ウーン',100)],
+'12b':[b((.76,.80),'NOBODY.','s',size=56,tail=.4)],
+'12c':[b((.50,.84),'YOU TURNED ME\nINTO SPAGHETTI.','e',size=54,tail=.4)],
+'12d':[F(K,r0=480)],
+'12e':[b((.76,.76),"THIS ISN'T\nABOUT YOU, CHIEF.",'s',size=56,tail=.45)],
+'13a':[cap((.10,.08),'I HAD ONE SUSPECT.',size=70)],
+'14a':[b((.23,.24),'YOU WERE\nFOUND...','s',size=60,tail=.5)],
+'14b':[b((.52,.84),'...ON TOP OF MY WIFE.','s',size=56,tail=.35)],
+'14c':[jp((.14,.36),'タラッ',110)],
+'14d':[b((.78,.74),'TOUGH GUY.','s',size=62,tail=.4)],
+'15a':[b((.79,.52),"DON'T LEAVE TOWN.",'s',size=60,tail=.5)],
+'15b':[jp((.12,.42),'コロコロ',95)],
+'15c':[*fall(0),jp((.82,.36),'ヒュー',120)],
+'15d':[*land((.5,.52),300,480),fx((.80,.70),'BONK!',210,rot=7)],
+'16a':[cap((.04,.80),'BUT THERE WERE WITNESSES.',size=56)],
+'16b':[b((.42,.12),'DETECTIVE!','c',kind='shout',size=88,tail=.3),b((.34,.82),'I SAW\nWHO DID IT!','c',kind='shout',size=70,tail=.4)],
+'16c':[b((.50,.84),'IT WAS-','c',kind='shout',size=66,tail=.3)],
+'17a':[b((.78,.66),'SHOUTING.','s',size=62,tail=.4)],
+'17b':bang('BANG!',(.28,.84),380,-7,'バン',(.90,.20),220),
+'18a':[F(K,r0=760,n=150,wd=20),fx((.50,.905),'SPLOOSH!',400,rot=5,fill=Wh,halo=K),jp((.12,.24),'ドバァ',250)],
+'19a':[F(K,r0=620,n=70,wd=10),jp((.14,.40),'ズルズル',110)],
+'19b':[*fall(0,1,2,'t'),jp((.13,.32),'ヒュー',130)],
+'19c':[*land(),fx((.20,.74),'PLOP!',210,rot=-8)],
+'20a':[b((.24,.22),'I SAW HIM,\nDETECTIVE.','l',size=40,tail=.7)],
+'20b':[jp((.13,.40),'ヒソヒソ',85)],
+'20c':[b((.74,.80),'IT WAS-','l',size=34,tail=.4)],
+'20d':[b((.73,.76),'WHISPERING.','s',size=62,tail=.4)],
+'21a':bang('BLAM!',(.24,.72),290,-6,'バン',(.88,.28),170,gun=(.845,.77)),
+'21b':[F(Wh,r0=760,n=150,wd=18),fx((.60,.90),'SHLUPP!',380,rot=-5,fill=Wh,halo=K),jp((.12,.26),'スパッ',220)],
+'22a':[F(K,r0=620,n=90,wd=12),jp((.14,.40),'ズルズル',115)],
+'22b':[*fall(0,1,2,'t'),jp((.85,.28),'ヒュー',130)],
+'22c':[fx((.76,.22),'CLINK!',190,rot=6)],
+'23a':[b((.27,.14),'GOOD EVENING.','d',size=58,tail=.8),b((.28,.80),'I SAW HIM\nVERY CLEARLY.','d',size=58,tail=.75)],
+'23b':[b((.22,.74),'IT WAS-','d',size=58,tail=.4)],
+'24a':[jp((.13,.42),'ジーッ',110,jit=.02)],
+'24b':[],
+'24c':[b((.70,.84),'TOO NORMAL.','s',size=76,tail=.35)],
+'25a':bang('BANG!',(.77,.66),270,5,'バン',(.12,.34),150),
+'25b':[F(K,r0=800,n=150,wd=20),fx((.46,.90),'FLOOMPH!',360,rot=4,fill=Wh,halo=K),jp((.90,.20),'バサァ',220)],
+'26a':[F(Wh,r0=900,n=60,wd=9),jp((.90,.66),'ヒラヒラ',140)],
+'26b':[*land(),fx((.80,.76),'SPLORT!',200,rot=6)],
+'27a':[cap((.09,.09),'THREE WITNESSES.',size=66),cap((.36,.88),'THREE PILES OF SPAGHETTI.',size=62)],
+'28a':[cap((.03,.72),'SOMEBODY WAS SILENCING THEM.',size=54)],
+'28b':[smoke('gun',.40,w=20),cap((.045,.05),'AND HE WAS CLOSE.',size=60),cap((.30,.89),'I COULD SMELL THE GUN SMOKE.',size=58)],
+'29a':[RAIN(150,3),cap((.09,.08),'THEN I FOUND ONE MORE.',size=70),jp((.90,.34),'ゴゴゴゴ',200,grow=.3)],
+'30a':[],
+'30b':[jp((.10,.45),'パチッ',100)],
+'30c':[b((.24,.26),'I SAW...','w',size=70,tail=.45)],
+'31a':[SPEED('w',980,120),fx((.30,.13),'FWOP!',430,rot=-8),b((.66,.88),'...EVERYTHING.','w',size=96,tail=.25)],
+'32a':[b((.27,.20),'NAME.','s',size=56,tail=.5)],
+'32b':[b((.66,.84),'WITNESS.','w',size=56,tail=.4)],
+'32c':[b((.26,.18),'FIRST NAME.','s',size=56,tail=.5)],
+'32d':[b((.68,.84),'EYE.','w',size=60,tail=.4)],
+'32e':[b((.23,.20),'STARING.','s',size=72,tail=.5),jp((.90,.26),'チャキッ',140)],
+'33a':[fx((.24,.24),'CLICK.',170,rot=-6,fill=Wh)],
+'33b':[fx((.76,.22),'CLICK.',170,rot=6,fill=Wh),fx((.26,.80),'CLICK.',170,rot=-5,fill=Wh)],
+'33c':[jp((.90,.42),'……',110,jit=0)],
+'34a':[('fn',lambda C,w,h,PT:barrel(C,w,h))],
+'34b':[b((.76,.78),'GO ON.','s',size=70,tail=.45)],
+'35a':[b((.20,.30),'IT WAS...','w',size=62,tail=.4)],
+'35b':[b((.24,.78),'...A SHRIMP.','w',size=66,tail=.35)],
+'35c':[b((.68,.88),'IN A TRENCH COAT.','w',size=74,tail=.12),jp((.90,.22),'ドン',220)],
+'36a':[b((.26,.15),'A SHRIMP.','s',size=84,tail=.85),b((.74,.66),'IN A\nTRENCH COAT.','s',size=84,tail=.4)],
+'37a':[jp((.91,.46),'ジー',110,jit=.02)],
+'37b':[],'37c':[],'37d':[],
+'37e':[jp((.90,.44),'！？',170,jit=0,fill=R)],
+'38a':[jp((.50,.46),'ムムム',90,grow=.3)],
+'38b':[b((.34,.88),'THAT COULD BE ANYBODY.','s',size=72,tail=.3)],
+'39a':[]}
+def barrel(C,w,h):
+    """what the gun sees: a round hole with everything else black, and the grooves inside"""
+    k=C.k; r=h*.47; n=Image.new('L',C.im.size,255); d=ImageDraw.Draw(n); d.ellipse([(w/2-r)*k,(h/2-r)*k,(w/2+r)*k,(h/2+r)*k],fill=0); C.im.paste(K,(0,0),n)
+    for i,q in enumerate((1.07,1.17,1.32,1.55)):
+        for a in range(0,360,60): C.d.arc([(w/2-r*q)*k,(h/2-r*q)*k,(w/2+r*q)*k,(h/2+r*q)*k],a+i*17,a+i*17+38,fill=Wh,width=int((9-2*i)*k))
+# places on whole pages are written for a 2000 x 2900 sheet; at() puts them on the print page
 def title(C):
-    C.sfx((1000,2440),'ANGEL HAIR',400,rot=-4,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text((1000,2720),'A SHRIMP DETECTIVE MYSTERY','talk',64,Wh,stroke=11,sfill=K)
+    C.sfx(at(1000,2480),'ANGEL HAIR',390,rot=-4,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2745),'A SHRIMP DETECTIVE MYSTERY','talk',66,Wh,stroke=11,sfill=K)
 def cover(C):
-    C.sfx((1000,330),'ANGEL HAIR',440,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text((1000,620),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption((90,2650),'CHAPTER 4',size=74,dark=True)
+    C.sfx(at(1000,330),'ANGEL HAIR',430,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,620),'A SHRIMP DETECTIVE MYSTERY','talk',76,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'CHAPTER 4',size=74,dark=True)
 def end(C):
-    C.sfx((1000,560),'TO BE CONTINUED',215,rot=-3,fill=Wh,edge=K,halo=R,seed=3); C.d.rectangle([v*C.k for v in(210,2470,1790,2810)],fill=Wh,outline=K,width=6*C.k)
-    C.text((1000,2570),'From the mind of Ken Wheadon,\nThe Wonderful Town of Cranberry Hills','talk',62,K,gap=1.2); C.text((1000,2735),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
-FX={'03':[title],'00':[cover],'29':[end]}
+    C.sfx(at(1000,560),'TO BE CONTINUED',215,rot=-3,fill=Wh,edge=K,halo=R,seed=3); (x0,y0),(x1,y1)=at(210,2460),at(1790,2800); C.d.rectangle([v*C.k for v in(x0,y0,x1,y1)],fill=Wh,outline=K,width=6*C.k)
+    C.text(at(1000,2560),'From the mind of Ken Wheadon,\nThe Wonderful Town of Cranberry Hills','talk',62,K,gap=1.2); C.text(at(1000,2725),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
+FX={'03':[title],'00':[cover],'39':[end]}
