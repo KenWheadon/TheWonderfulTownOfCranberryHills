@@ -47,6 +47,7 @@ page('28',one(.34,'28a','S41',1.6,(10.62,-.12,1.74),(10.16,1.35,1.72),46),one(.6
 page('29',one(1,'29a','S42',3.,(0,-.10,2.05),(0,-.0201,0),50,outl=22),bleed=True)
 P['0a']['look']='cover'
 for k in('26a','8c','7c'): P[k]['hide']=('tail',)
+P['26a']['cuts']=(.16,.28,.44,.80)      # keeps a tone on the pavement, so the picture reaches the cut
 for q in P.values():
     if q['s'] in('S11','S13'): q.setdefault('tone',{'outfit_toigo_male_double':.004})      # the chief's dark suit
     if q['s'] in('S02','S03','S04','S05','S06','S07','S08','S09','S10'): q.setdefault('bexp',1.5)
