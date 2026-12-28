@@ -43,6 +43,14 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 ### Chapter 3 in the new look
 36 pages, 88 panels, no `bonus.py` page needed. `film3/spag.py` is a link to the shared `film/spag.py`, like `melt.py`. `film3/film.py` gives his spaghetti hands fewer, thicker noodles and lets `melt.split()` outline each one. In `film3/panels.py`, `half()` takes a list of balls (place, radius) as well as a height, `onehand` turns only the waving hand, and `bullet()` puts the bullet and its path in the picture. `reach()` and `sauced()` stage the taste (hand, sauce on the finger, tongue). `dodge()` bends his whole body out of the way of a bullet. `limp()` is the noodle that cannot pull the trigger, `duel()` and `give()` put the revolver in Shrimp's hand, and `chest()` turns him to spaghetti from the place the bullet went in. A panel's `mk` changes the shot itself before it is built. `waveblur()` in `film3/letters.py` draws the motion blur of a waving hand. Rendering takes about an hour on 4 cores with three panels at once; with five, 16 GB of memory is not enough.
 
+## Chapter 2, redrawn
+30 pages, 94 panels, in `film2/panels.py` and `film2/letters.py`. The words differ from the film's in a few places, such as "It's just a game. You should see how it plays."
+
+- `unravel(q)` in `film2/panels.py` turns the last `q` of the dealer's tongue into a bundle of strands, so the spaghetti can climb from the gun to his mouth.
+- `CARDS` gives the boss a fan of cards instead of his sword. `AIM_D` turns Shrimp Detective towards the dealer.
+- The boss counts six shots and there have been seven: one each for two frogs, one for the tongue, three for the dealer, one for the sword. Keep that count.
+- The inked pictures are in [`print-art/chapter-2`](../../print-art/), so the words can change without a render.
+
 ## Chapter 4, redrawn
 `film4/panels.py` and `film4/letters.py` hold the redrawn chapter, 42 pages with the cover. The first version (30 pages) is in the git history. `film4/` also needs links to `film/melt.py`, `film/spag.py` and `film/trim.py` (these replace the film's own `spag.py`).
 

@@ -1,6 +1,6 @@
 # Inked pictures, before lettering
 
-`chapter-4/`, `chapter-5/` and `chapter-6/` hold the inked pictures of Angel Hair, Served Cold and Second Opinion (the redraws, at twice page size) before lettering, plus where the mouths, gun and hits are in each (`.json`). With them a page can be lettered again without rendering:
+`chapter-2/`, `chapter-4/`, `chapter-5/` and `chapter-6/` hold the inked pictures of The Cut, Angel Hair, Served Cold and Second Opinion (the redraws, at twice page size) before lettering, plus where the mouths, gun and hits are in each (`.json`). With them a page can be lettered again without rendering:
 
     mkdir -p ~/w && cp -r models/manga/source/film models/manga/source/film6 models/manga/source/fonts ~/w/ && cp -r models/manga/print-art/chapter-6 ~/w/art6
     cd ~/w && for f in film/*.py; do [ -e film6/${f#film/} ] || ln -s ../$f film6/; done
@@ -10,7 +10,7 @@ Change `film6/letters.py` and run `page.py` again. Then bind the PDF:
 
     python film6/screenbook.py OUT.pdf "Shrimp Detective 6: Second Opinion" ~/w/pages6 6
 
-For chapter 4 or 5, put that number in place of every 6, and `Angel Hair` or `Served Cold` in the title.
+For chapter 2, 4 or 5, put that number in place of every 6, and `The Cut`, `Angel Hair` or `Served Cold` in the title.
 
 Needs `numpy pillow opencv-python img2pdf`.
 
