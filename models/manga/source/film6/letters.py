@@ -1,6 +1,7 @@
 """SECOND OPINION: every word, sound and impact line, panel by panel. s Shrimp, g Salandra, a doctor, b surgeon, f psychiatrist, r rocket scientist, h hot dog vendor."""
 import math,random
 from PIL import Image,ImageDraw
+from trim import at
 R=(226,52,38); K=(9,9,9); Wh=(255,255,255); B=(24,98,222)
 b=lambda at,t,tip=None,**k:('bubble',at,t,dict(tip=tip,**k)); cap=lambda at,t,**k:('caption',at,t,k); fx=lambda at,t,size,**k:('sfx',at,t,size,k); RAIN=lambda n,seed=1:('rain',n,dict(seed=seed))
 def jp(at,t,size,**k): k={**dict(fn='jp',fill=Wh,edge=K,halo=None,w1=.07,vert=True),**k}; return('sfx',at,t,size,k)
@@ -97,11 +98,12 @@ L={
 '32b':[b((.78,.78),"IT'S NOT\nROCKET SCIENCE.",'h',size=56,tail=.5)],
 '32c':[b((.70,.88),"IT'S JUST SPAGHETTI.",'h',size=70,tail=.45)],
 '33a':[],'0a':[]}
+# places on whole pages are written for a 2000 x 2900 sheet; at() puts them on the print page
 def title(C):
-    C.sfx((1000,2440),'SECOND OPINION',310,rot=-4,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text((1000,2700),'A SHRIMP DETECTIVE MYSTERY','talk',64,Wh,stroke=11,sfill=K)
+    C.sfx(at(1000,2440),'SECOND OPINION',310,rot=-4,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2700),'A SHRIMP DETECTIVE MYSTERY','talk',66,Wh,stroke=11,sfill=K)
 def cover(C):
-    C.sfx((1000,320),'SECOND OPINION',312,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text((1000,580),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption((90,2650),'CHAPTER 6',size=74,dark=True)
+    C.sfx(at(1000,320),'SECOND OPINION',312,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,580),'A SHRIMP DETECTIVE MYSTERY','talk',78,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'CHAPTER 6',size=74,dark=True)
 def end(C):
-    C.sfx((1000,560),'THE END',300,rot=-3,fill=Wh,edge=K,halo=R,seed=3); C.d.rectangle([v*C.k for v in(210,2470,1790,2810)],fill=Wh,outline=K,width=6*C.k)
-    C.text((1000,2570),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text((1000,2735),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
+    C.sfx(at(1000,560),'THE END',300,rot=-3,fill=Wh,edge=K,halo=R,seed=3); (x0,y0),(x1,y1)=at(210,2460),at(1790,2800); C.d.rectangle([v*C.k for v in(x0,y0,x1,y1)],fill=Wh,outline=K,width=6*C.k)
+    C.text(at(1000,2560),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text(at(1000,2725),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
 FX={'02':[title],'00':[cover],'33':[end]}

@@ -14,7 +14,7 @@ def only(bpy,R):       # the cover: nobody but the two men and the spaghetti, on
         if o.type in('MESH','CURVE','FONT') and not any(x.startswith(('Pasta','Shrimp','Trench','Felt','Hat','Bead','Cuff','Link','Tailcoat','Skin','outfit','shoes','Sauce','Hair','hair','eye','Eye','Nickel','Grip','Gun','Bore','Belt','Beef')) for x in n): o.animation_data_clear(); o.hide_render=True
 def page(name,*rows,bg='white',bleed=False): PAGES.append(dict(name=name,rows=rows,bg=bg,bleed=bleed))
 one=lambda h,*a,**k:(h,[(1,p(*a,**k))],0)
-page('00',one(1,'0a','S17',3.2,(8.9,1.45,.62),(12.6,1.45,2.35),27,fn=only,solid=1,drop=('hero','vo')),bleed=True)
+page('00',one(1,'0a','S17',3.2,(8.9,1.45,.62),(12.6,1.45,2.35),25,fn=only,solid=1,drop=('hero','vo')),bleed=True)
 page('01',one(.54,'1a','S01',4.,(12.3,-1.7,.60),(9.3,1.5,1.75),25),(.46,[(.5,p('1b','S01',4.6,(11.4,.55,1.62),(9.75,1.80,1.70),38)),(.5,p('1c','S02',.5,(10.62,2.9,1.55),(10.62,4.5,1.62),34,drop=('hero','vo')))],60),bg='black')
 page('02',one(.42,'2a','S02',1.5),(.28,[(.42,p('2b','S02',3.4,(10.40,3.75,1.60),(10.68,4.5,1.86),40,drop=('hero','vo'))),(.58,p('2c','S03',.45,(10.10,3.55,1.64),(11.12,4.05,1.66),36))],-60),one(.30,'2d','S03',.85))
 page('03',one(.36,'3a','S03',2.0,(10.44,4.22,1.74),(11.32,3.88,1.76),34),one(.36,'3b','S03',3.6,(10.62,4.12,1.77),(11.32,3.86,1.78),38),one(.28,'3c','S04',1.2,(12.1,1.35,1.70),(10.5,2.22,1.74),34,drop=('h','paws'),set=dict(cam=dict(focus='s'))))
