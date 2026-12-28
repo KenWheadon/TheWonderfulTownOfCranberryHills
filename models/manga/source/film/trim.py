@@ -10,7 +10,7 @@ FOOT=62                            # room under the panels for the page number
 GT=25                              # gutter between panels
 NUM=(PW/2,PH-SAFE-19)              # middle of the page number
 MINLINE=3                          # .75 pt, KDP's thinnest line
-FIRST={'':5,'2':27,'3':49,'4':73,'5':103,'6':135}      # the book page each chapter's cover falls on (always odd, a right-hand page)
+FIRST={'':5,'2':33,'3':55,'4':79,'5':109,'6':141}      # the book page each chapter's cover falls on (always odd, a right-hand page)
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
 def cut(n):

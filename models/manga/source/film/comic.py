@@ -21,7 +21,11 @@ def render(pid):
     if p.get('roll'): 
         from mathutils import Quaternion; import math
         sc.camera.animation_data_clear(); sc.camera.rotation_quaternion=sc.camera.rotation_quaternion@Quaternion((0,0,1),math.radians(p['roll']))
+    for w_ in p.get('nofg',()):
+        for o in list(R.A[w_].p.parts.values())+[o for o in bpy.data.objects if o.name.startswith('revolver')]: o.animation_data_clear(); o.hide_render=True
+    R.PT={}      # places a panel's fn wants to hand to the lettering, for speed lines and the like
     if 'fn' in p: p['fn'](bpy,R)
+    if BOOK=='': import melt; melt.split()
     for o in bpy.data.objects:
         for m in o.modifiers:
             if m.type=='SUBSURF': m.render_levels=min(2,m.render_levels)
@@ -47,9 +51,11 @@ def render(pid):
     if 'hit' in p: pr('hit',p['hit'])
     if 's' in R.A and 'gun' in R.A['s'].d: pr('gun',S.gun_matrix(R.A['s'],p['t'])@S.MUZZLE)
     for i,q in enumerate(getattr(R,'hits',[])): pr('hit',q)
+    for k_,q in R.PT.items(): pr(k_,q)
+    who=set(o.name for a in R.A.values() for o in a.p.parts.values()); fg=[o.name for o in bpy.data.objects if o.name in who or o.name.startswith(('half_','runner_','bag','revolver','gun','pearls','badge','fork')+tuple(p.get('fgx',())))]; no=set(o.name for w in p.get('nofg',()) if w in R.A for o in R.A[w].p.parts.values())|({'revolver'} if p.get('nofg') else set()); fg=[n for n in fg if n not in no]
     for o in bpy.data.objects:
         if any(m and m.name.startswith(('PuffS','Wisp')) for m in getattr(o.data,'materials',[]) or []) or o.name.startswith('muzzle'): o.animation_data_clear(); o.hide_render=True
-    import json; json.dump(dict(pt=PT,mat={i+1:m.name for i,m in enumerate(bpy.data.materials)},ob={i+1:o.name for i,o in enumerate(bpy.data.objects)}),open(D+pid+'.json','w'))
+    import json; json.dump(dict(fg=fg,pt=PT,mat={i+1:m.name for i,m in enumerate(bpy.data.materials)},ob={i+1:o.name for i,o in enumerate(bpy.data.objects)}),open(D+pid+'.json','w'))
     vl=sc.view_layers[0]; vl.use_pass_z=vl.use_pass_normal=vl.use_pass_object_index=vl.use_pass_material_index=vl.use_pass_diffuse_color=vl.use_pass_diffuse_direct=vl.use_pass_diffuse_indirect=vl.use_pass_glossy_direct=vl.use_pass_emit=True
     im=r.image_settings; im.media_type='MULTI_LAYER_IMAGE'; im.file_format='OPEN_EXR_MULTILAYER'; im.color_depth='16'; r.use_persistent_data=False; cy=sc.cycles
     r.resolution_x,r.resolution_y=int(w*.6),int(h*.6); cy.samples=p.get('spp',10) if SC==1 else 8; cy.use_denoising=False; cy.max_bounces=3; cy.diffuse_bounces=1; cy.use_adaptive_sampling=False; cy.use_light_tree=True; r.threads_mode='FIXED'; r.threads=2

@@ -2,7 +2,7 @@
 
 | Chapter | PDF | From the film |
 |---|---|---|
-| 1 | [Al Dente](al-dente-chapter-1.pdf) | [al-dente](../films/al-dente/) |
+| 1 | [Al Dente](al-dente-chapter-1.pdf), [draft 2](al-dente-chapter-1-draft-2.pdf) | [al-dente](../films/al-dente/) |
 | 2 | [The Cut](the-cut-chapter-2.pdf) | [the-cut](../films/the-cut/) |
 | 3 | [Finger Food](finger-food-chapter-3.pdf) | [finger-food](../films/finger-food/) |
 | 4 | [Angel Hair](angel-hair-chapter-4.pdf) | [angel-hair](../films/angel-hair/) |
@@ -13,4 +13,4 @@ Pages read left to right. The style is black ink, solid blacks and dot screens, 
 
 No drawing AI is involved. Every panel is a new camera inside the film's Blender scene, and `ink.py` turns the picture and its geometry into lines, blacks and dots. [`source/film/COMIC-README.md`](source/film/COMIC-README.md) explains the steps, so any film here can become a chapter.
 
-To work on it, build the film's workspace with `setup_film.py`, then copy the chapter's folder from `source/` over its `film/`. The scripts also need `opencv-python`, `OpenEXR` and `img2pdf`. This part was not re-tested after packing.
+To work on it, build the film's workspace with `setup_film.py`, then copy the chapter's folder from `source/` over its `film/`. The scripts also need `opencv-python`, `scikit-image`, `OpenEXR` and `img2pdf`. Chapter 1 was built this way again for draft 2; the other chapters were not re-tested after packing.

@@ -24,3 +24,15 @@ Scenes come from `second-opinion/source/film-code.tar`; copy its `film/` to `fil
     python film/preflight.py al-dente-print.pdf 5 ~/w/pages
 
 New dialogue only needs `letters.py` changed and the last three steps from `page.py` on; no rendering. `bonus.py` makes the "Bonus page waiting" stand-in, which `printbook.py` adds after a chapter with an odd number of pages (render and ink the panel `bonus` first). `book.py` still makes the screen edition of the other chapters.
+
+## Chapter 1, draft 2
+`film/panels.py` and `film/letters.py` now hold draft 2, 27 pages. Draft 1 is `al-dente-chapter-1.pdf`; its panels are in the git history. The book pages in `trim.py` move the later chapters by 6.
+
+- **Turning into spaghetti** is told in beats: the shot, half person and half noodles, the collapse with what they wore left hanging in the air, meatballs falling, the landing.
+- `melt.py` makes the half-way moment. `half(who, cut, hit, away)` in `panels.py` turns everything below `cut` into combed noodles that burst out along `away`. `hang`, `fall` and `lift` do the other beats.
+- `spag.py` here replaces the film's: fewer, thicker noodles and bigger meatballs. Every eighth noodle is its own object, so the inker can put a line between any two that touch.
+- `ground='black'`, `'red'` or `'white'` puts the figure on flat colour with speed lines. `nofg=('s',)` leaves somebody out. `roll` tilts the camera.
+- `('trail', ...)` in `letters.py` draws the speed lines and pale rings behind something that falls; `('ticks', ...)` the strokes round a landing.
+- `page(...)` takes slanted gutters: the height of each row's lower edge at the left and at the right, and the top and bottom of every upright gutter.
+
+`python film/screenbook.py OUT.pdf TITLE ~/w/pages` binds the pages at their trimmed size for reading on a screen.
