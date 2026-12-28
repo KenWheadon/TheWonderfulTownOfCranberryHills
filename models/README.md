@@ -16,7 +16,7 @@ Everything needed to rebuild, change and extend the Cranberry Hills films: chara
 | One film: code, storyboard, shot list, recordings | [films/](films/README.md) |
 | To record new lines, free, with Kokoro | [VOICES.md](VOICES.md#record-a-new-line) |
 | The sound effects list | [SOUNDS.md](SOUNDS.md) |
-| The Detective Shrimp manga, six chapters | [manga/](manga/README.md) |
+| The Shrimp Detective manga, six chapters | [manga/](manga/README.md) |
 | What you may do with it, and whom to credit | [CREDITS.md](CREDITS.md) |
 
 The stories themselves are in [`wiki/`](../wiki/README.md) and [`sources/scripts.md`](../sources/scripts.md).
@@ -43,7 +43,7 @@ The helper scripts look for `venv` or `.venv` inside the film's workspace. Link 
 - `kit/`: people (MakeHuman bodies, skins, hair, clothes, rig) and a small furniture library
 - `films/`: one folder per film
 - `assets/`: files that several films share, painted animals, a car
-- `music/`: the Detective Shrimp theme. The other tunes are played by code in each film's `mix.py`
+- `music/`: the Shrimp Detective theme. The other tunes are played by code in each film's `mix.py`
 - `manga/`: finished chapters as PDF, and the code that inks them
 - `tools/`: `setup_film.py` and `setup_avatar_film.py` build a working folder, `record_line.py` records a voice line, `code_index.py` rebuilds the code indexes
 - `examples/`: one character in one picture, in 30 lines

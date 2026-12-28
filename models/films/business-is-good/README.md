@@ -38,7 +38,7 @@ python film.py board --shot S01
 | S05 | Thumbs up | 2.3 | The arm lands among the cards and gives a thumbs up. The frogs look at it. |
 | S06 | Watch your step | 4.2 | No arms, full speed, open manhole. He comes out hopping, one leg short. He is made of ham. |
 | S07 | Lost property | 2.5 | The manhole man comes up with the leg and has no questions. |
-| S08 | Something overhead | 3.9 | Hopping past Detective Shrimp: "Business! Is! Good!" A shadow grows around him. |
+| S08 | Something overhead | 3.9 | Hopping past Shrimp Detective: "Business! Is! Good!" A shadow grows around him. |
 | S09 | The safe | 4.1 | A safe lands on him. The door swings open and what is left of him bounces out with the money. "Business is GOOD!" |
 | S10 | Overtaken | 3.2 | He bounces along on nothing. The snail overtakes him. |
 | S11 | The car | 3.6 | A car takes the rest. His head hangs in the air, very pleased. "Business is good." |

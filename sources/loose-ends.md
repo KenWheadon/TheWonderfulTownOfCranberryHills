@@ -22,7 +22,7 @@ Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts 
 
 ## Scripts with no matching playlist episode
 - Last Light (the first test scene) · Rug Pull 2: The Dip
-- Noise Complaint (Detective Shrimp), a first draft. It ends on a cliffhanger: he is out of bullets and the noisy man is still playing.
+- Noise Complaint (Shrimp Detective), a first draft. It ends on a cliffhanger: he is out of bullets and the noisy man is still playing.
 - Rug Pull 3: The Omega Thread is now published as episode 45, Omega thread.
 
 ## Added 2026-12-28
