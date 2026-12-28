@@ -7,6 +7,7 @@
 --character takes the voice from models/voices-kokoro.json. Two voices with a + are an even blend of both.
 --pitch plays the recording faster or slower, which also makes the speaker sound smaller or bigger. --lift raises only
 the voice, for characters who shout or squeak. Anything you give beside --character replaces that setting.
+A character can also have a tone: [Hz, dB] points that make the voice duller or brighter.
 Writes vo/v1.mp3 and adds the line to film/words.json. Kokoro is free and runs on your own computer: no account, no key.
 The first run downloads its model (about 350 MB) to workspace/avatar-assets, which setup_avatar_film.py uses too.
 
@@ -22,6 +23,10 @@ def lifted(v, sr, semitones):
     import pyworld
     v = v.astype(np.float64); f, t = pyworld.harvest(v, sr)
     return pyworld.synthesize(f * 2 ** (semitones / 12), pyworld.cheaptrick(v, f, t, sr), pyworld.d4c(v, f, t, sr), sr)
+
+def toned(v, sr, points):
+    f = np.fft.rfftfreq(len(v), 1 / sr); hz, db = zip(*points)
+    return np.fft.irfft(np.fft.rfft(v) * 10 ** (np.interp(f, hz, db) / 20), len(v))
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -49,9 +54,12 @@ def main():
         v = np.interp(np.arange(int(len(v) / r)) * r, np.arange(len(v)), v)                      # pitch, by playing it faster or slower
         if lift: v = lifted(v, sr, lift)
         on = np.where(abs(v) > .01)[0]; v = v[on[0]:on[-1] + 1]; d = len(v) / sr
+        v = v / np.sqrt((v[abs(v) > .03] ** 2).mean())                                           # every sentence as loud
         parts += [np.zeros(int((a.pause if times else at) * sr)), v]; at += a.pause if times else 0
         times.append([round(at, 2), round(at + d, 2), re.sub('[^a-z ]', '', s.lower().replace('-', ' ')).strip()]); at += d
-    v = np.concatenate(parts + [np.zeros(int(.1 * sr))]); v = v / abs(v).max() * .8
+    v = np.concatenate(parts + [np.zeros(int(.1 * sr))])
+    if c.get('tone') and a.voice is None: v = toned(v, sr, c['tone'])
+    v = v / abs(v).max() * .8
     os.makedirs(os.path.dirname(mp3), exist_ok=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-q:a', '2', mp3], input=v.astype('<f4').tobytes(), check=True)
     W = json.load(open(words)) if os.path.exists(words) else {}

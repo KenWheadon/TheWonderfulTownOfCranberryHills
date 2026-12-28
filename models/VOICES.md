@@ -143,11 +143,11 @@ A few ids serve two characters. An empty voice name means that only the id was k
 
 ### The ElevenLabs cast in Kokoro
 
-Used by `record_line.py --character`, from [`voices-kokoro.json`](voices-kokoro.json). They were chosen by measuring likeness, pitch and pace against the old recordings, not by ear, so they are a starting point: change any that sounds wrong. `a+b` is an even blend of two voices. Lift raises the voice without making the speaker sound smaller. "Loose" marks a voice with no close match, and the Mailman, who has no old recording to compare with. Detective Shrimp has the voice of the Root Cause episode.
+Used by `record_line.py --character`, from [`voices-kokoro.json`](voices-kokoro.json). They were chosen by measuring likeness, pitch and pace against the old recordings, not by ear, so they are a starting point: change any that sounds wrong. `a+b` is an even blend of two voices. Lift raises the voice without making the speaker sound smaller. "Loose" marks a voice with no close match, and the Mailman, who has no old recording to compare with. Detective Shrimp has the voice of the Root Cause episode, with its tone curve, which brings him closer to the old recordings.
 
 | Character | Kokoro voice | Speed | Pitch | Lift | |
 |---|---|---|---|---|---|
-| Detective Shrimp | `am_michael` | 1 |  |  |  |
+| Detective Shrimp | `am_michael` | 0.82 | -1 |  | tone |
 | Moray Eel / Chief Eel | `am_michael+am_onyx` | 0.87 | +2 |  |  |
 | Cheeto Clown | `am_adam+am_puck` | 0.72 |  |  |  |
 | The client with the pearls | `af_heart+bf_lily` | 0.72 |  |  |  |
