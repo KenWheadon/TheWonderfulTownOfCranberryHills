@@ -46,6 +46,9 @@ Each entry gives the code that builds the character and the film to copy it from
 | The cricket | `noise.cricket()` | noise-complaint |
 | Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two |
 | Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two |
+| Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
+| Disco Toad, warty and covered in mirror tiles | `toad.toad()`, `toad.twinkle()` | mood-lighting |
+| Hotel clerk in a red cap | `sets2.clerk()` | mood-lighting |
 | Gary the vending machine | `gary.Gary` | duck-machine |
 | Denise and the ducks | `ducks.Denise`, `ducks.Duck` | duck-machine |
 | Haunted Blender | `haunt.Haunt` | return-window |
