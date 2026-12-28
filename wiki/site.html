@@ -309,6 +309,103 @@ body.tuned .radio .rlcd{box-shadow:inset 0 2px 6px #000,0 0 12px #9f9}
  #tray{padding:0 4px;gap:2px}#clock{display:none}
 }
 @media(prefers-reduced-motion:reduce){#shrimp,.ticker span,.tvsnail.go{animation:none}}
+/* ---------- extras: eggs, share, Town Hall, lineup ---------- */
+.egg{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.egg .x{position:absolute;left:0;font-size:clamp(28px,7vw,64px);line-height:1;white-space:nowrap;animation:acrossR var(--d,3s) linear forwards}
+.egg .x.l{animation-name:acrossL}
+@keyframes acrossR{from{transform:translateX(-120%)}to{transform:translateX(calc(var(--w,900px) + 20%))}}
+@keyframes acrossL{from{transform:translateX(calc(var(--w,900px) + 20%)) scaleX(-1)}to{transform:translateX(-120%) scaleX(-1)}}
+.egg .r{position:absolute;top:-12%;font-size:clamp(20px,4.5vw,40px);animation:fallin 1.7s ease-in forwards}
+@keyframes fallin{to{transform:translateY(130%) rotate(200deg);top:100%}}
+.egg .p{position:absolute;bottom:-30%;font-size:clamp(40px,9vw,90px);animation:popup 1.6s ease-out forwards}
+@keyframes popup{40%{bottom:30%}70%{bottom:24%}to{bottom:-30%}}
+.egg .fill{position:absolute;left:0;right:0;bottom:0;height:0;animation:fillup var(--d,2.6s) ease-in-out forwards;opacity:.85}
+@keyframes fillup{60%{height:85%}to{height:0}}
+.egg .drip{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--c) 0 6%,#0000 6% 9%,var(--c) 9% 13%,#0000 13% 21%);-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000);transform:translateY(-100%);animation:dripdown 2.4s ease-in forwards;opacity:.8}
+@keyframes dripdown{50%{transform:translateY(-30%)}to{transform:translateY(0);opacity:0}}
+.egg .big{position:absolute;left:50%;top:50%;font-size:clamp(70px,18vw,180px);transform:translate(-50%,-50%);animation:plop .4s}
+.egg .rocket{position:absolute;left:46%;bottom:-20%;font-size:clamp(50px,12vw,110px);animation:launch 1.8s ease-in forwards}
+@keyframes launch{to{bottom:130%;transform:rotate(-10deg)}}
+.egg .moth{position:absolute;left:48%;top:40%;font-size:clamp(36px,8vw,70px);animation:bonk .5s ease-in-out 5 alternate}
+@keyframes bonk{from{transform:translate(-80%,-60%) scale(.7)}to{transform:translate(0,0) scale(1.4)}}
+.egg .slash{position:absolute;left:-10%;right:-10%;top:50%;height:6px;background:#fff;box-shadow:0 0 18px #fff;transform:rotate(-24deg) scaleX(0);animation:slash .35s ease-out forwards}
+@keyframes slash{to{transform:rotate(-24deg) scaleX(1)}}
+.egg .frost{position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#fff0 20%,#e8f6ffcc 80%);box-shadow:inset 0 0 60px #fff;animation:fade 3s forwards}
+.egg .crack{position:absolute;inset:0;background:conic-gradient(from 20deg at 40% 45%,#0000 0 14deg,#fffa 14deg 15deg,#0000 15deg 70deg,#fffa 70deg 71deg,#0000 71deg 150deg,#fffa 150deg 151deg,#0000 151deg 230deg,#fffa 230deg 231deg,#0000 231deg 300deg,#fffa 300deg 301deg,#0000 301deg)}
+.egg .siren{position:absolute;inset:0;animation:siren .4s steps(1) 6}
+@keyframes siren{0%{background:#f004}50%{background:#00f4}}
+.egg .test{position:absolute;inset:0;display:grid;grid-template-rows:70% 30%;background:#000}
+.egg .test .c{display:grid;grid-template-columns:repeat(7,1fr)}
+.egg .test p{margin:0;display:grid;place-items:center;color:#fff;font:400 clamp(18px,4vw,34px)/1 Bungee;background:#111}
+.egg .haunt{position:absolute;inset:0;background:#0a3a1a;mix-blend-mode:color;animation:fade 2.6s forwards}
+.egg .fire{position:absolute;left:0;right:0;bottom:6%;font-size:clamp(30px,7vw,60px);text-align:center;animation:fade .7s forwards}
+@keyframes fade{70%{opacity:1}to{opacity:0}}
+.egg .fallname{position:absolute;left:4%;bottom:12%;font:400 clamp(16px,3.6vw,30px)/1 Bungee;color:#111}
+.egg .fallname i{display:inline-block;font-style:normal;background:var(--mustard);padding:7px 1px;animation:dropoff .9s ease-in forwards;animation-delay:var(--t)}
+@keyframes dropoff{to{transform:translateY(400%) rotate(70deg);opacity:0}}
+.shake{animation:shake .12s linear 7}
+@keyframes shake{25%{transform:translate(6px,-3px)}75%{transform:translate(-6px,3px)}}
+.tiny{transition:transform .4s;transform:scale(.35) rotate(-6deg)!important;transform-origin:center}
+.pulled{animation:pulled .9s ease-in-out}
+@keyframes pulled{40%{transform:translateX(70vw) rotate(4deg)}41%{transform:translateX(-70vw)}}
+.suplex{animation:suplex 1.4s ease-in-out}
+@keyframes suplex{40%,70%{transform:rotate(180deg) translateY(10%)}}
+.spin{animation:spin 1.2s ease-in-out}
+@keyframes spin{to{transform:rotate(360deg)}}
+.quake{animation:shake .1s linear 12}
+.dip{animation:dip 1.6s ease-in-out}
+@keyframes dip{40%,60%{transform:translateY(70%)}}
+.noodle .key{animation:noodle .5s ease-in-out infinite alternate}
+@keyframes noodle{to{transform:rotate(9deg) skewX(10deg) scaleY(1.15)}}
+.kicked{animation:kicked 1.6s ease-in-out}
+@keyframes kicked{30%{transform:translate(120vw,-40vh) rotate(540deg)}31%{transform:translate(-120vw,40vh)}}
+.shoved{transition:transform .5s;transform:translateX(var(--sh,140px))!important}
+.benched{opacity:.15;filter:grayscale(1)}
+.juggled{animation:juggle .7s ease-in-out 4 alternate;animation-delay:var(--t)}
+@keyframes juggle{to{transform:translateY(-140px) rotate(180deg)}}
+body.rugday #desk{background:repeating-linear-gradient(45deg,#8b1d2c 0 22px,#b8862b 22px 30px,#1f3a6b 30px 52px,#b8862b 52px 60px)}
+body.rugpull #desk{animation:pulled .9s ease-in-out}
+.fx.ducks{top:auto;bottom:44px;font-size:34px;animation:duckwalk 7s linear forwards}
+@keyframes duckwalk{from{transform:translateX(-30vw)}to{transform:translateX(105vw)}}
+.fx.gull{font-size:54px;animation:gull 2.6s ease-in-out forwards}
+@keyframes gull{from{transform:translate(-10vw,10vh) scaleX(-1)}50%{transform:translate(20vw,30vh) scaleX(-1)}to{transform:translate(110vw,0) scaleX(-1)}}
+.toast{position:fixed;right:8px;bottom:46px;z-index:6000;max-width:300px;background:#ffffe1;border:1px solid #000;box-shadow:2px 2px 0 #0006;padding:8px 10px;font-size:12px;line-height:1.35;animation:plop .3s}
+.toast b{display:block;margin-bottom:2px}
+#mailtray{font-size:16px;padding:0 6px;min-width:0}
+/* custom citizens */
+.emo{position:relative;display:grid;place-items:center;height:92%;aspect-ratio:3/4;margin-right:8%;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 10px 12px #0007)}
+.emo i{font-style:normal;position:absolute;line-height:1}
+.emo .b{font-size:var(--s,9em);bottom:4%}
+.emo .h{font-size:calc(var(--s,9em)*.5);top:-4%}
+.emo .x{font-size:calc(var(--s,9em)*.38);right:-14%;bottom:10%}
+.show .emo{--s:min(28vw,170px)}
+.ico .emo,.chip .emo{height:100%;margin:0;--s:20px;filter:none}
+.file .pic .emo{height:100%;margin:auto;--s:150px}
+.minitv{position:relative;aspect-ratio:4/3;border:10px solid #7a4a24;border-radius:16px;overflow:hidden;background:var(--bg,#1f8a80);display:flex;justify-content:flex-end;align-items:flex-end}
+.minitv .emo{--s:100px;height:90%}
+.minitv .lower{bottom:8%}
+.reg fieldset{margin:0 0 8px}
+.reg .grid{display:flex;flex-wrap:wrap;gap:4px}
+.reg .grid button{min-width:42px;min-height:40px;padding:0;font-size:24px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.reg .grid button[aria-pressed=true]{box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px grey;background:#fff9c4}
+.reg .sw{min-width:30px!important;width:30px;height:30px;background:var(--c)!important}
+.reg .cols{display:grid;grid-template-columns:1fr 240px;gap:10px}
+@media (max-width:620px){.reg .cols{grid-template-columns:1fr}.reg .prev{order:-1}}
+.reg .row3{display:flex;gap:6px;align-items:center}
+.reg .row3 input{flex:1;min-width:0}
+.sharecard img{display:block;width:100%;max-width:360px;margin:0 auto 8px;border:2px inset #fff}
+.sharecard .btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+/* lineup quiz */
+.lineup.ql{--m:56px}
+.lineup.ql .row2{justify-content:center;height:calc(var(--m)*2.5 + 70px)}
+.lineup.ql button{position:relative}
+.lineup.ql .plac{display:block;background:#111;color:#fff;font:400 16px/1 VT323;padding:2px 8px;margin-top:2px;border:1px solid #fff6}
+.lineup.ql button.right img{filter:drop-shadow(0 0 8px #6f6)}
+.lineup.ql button.wrong{opacity:.5}
+.qhud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.qhud #qmsg{flex:1 1 100%;min-height:1.3em;font-weight:bold}
+.qres{text-align:center;padding:10px}
+.qres b{display:block;font:400 clamp(22px,5vw,34px)/1.1 Bungee;margin:6px 0}
 </style>
 </head>
 <body>
@@ -325,6 +422,7 @@ body.tuned .radio .rlcd{box-shadow:inset 0 2px 6px #000,0 0 12px #9f9}
     <button class="dicon" data-open="arc"><span class="g">🗂️</span><span>Case files</span></button>
     <button class="dicon" data-open="quiz"><span class="g">🔦</span><span>Interrogation room</span></button>
     <button class="dicon" data-open="continuity"><span class="g">📋</span><span>Continuity desk</span></button>
+    <button class="dicon" data-open="reg"><span class="g">🏛️</span><span>Town Hall</span></button>
     <button class="dicon" data-open="town0"><span class="g">🏘️</span><span>My Town</span></button>
     <button class="dicon" data-open="beans"><span class="g">📄</span><span>beans.txt</span></button>
     <button class="dicon" data-open="bin"><img src="art/cameo/spag.webp" alt=""><span id="binlbl">Recycle Bin</span></button>
@@ -344,6 +442,7 @@ body.tuned .radio .rlcd{box-shadow:inset 0 2px 6px #000,0 0 12px #9f9}
   <li><button data-open="arc">🗂️ Shrimp Detective case files</button></li>
   <li><button data-open="quiz">🔦 Interrogation room</button></li>
   <li><button data-open="continuity">📋 Continuity desk</button></li>
+  <li><button data-open="reg">🏛️ Town Hall: become a citizen</button></li>
   <li><button data-open="town0">🏘️ My Town</button></li>
   <li><hr></li>
   <li><button data-open="shutdown"><svg class="pw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.6a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> Shut down…</button></li>
@@ -367,11 +466,11 @@ const tilt=id=>((id*37)%7-3)*.5;
 const C=new Map(D.characters.map(c=>[c.id,c])),E=new Map(D.episodes.map(e=>[e.id,e])),T=new Map(D.threads.map(t=>[t.id,t]));
 const eps=[...D.episodes].sort((a,b)=>a.number-b.number);
 const face=c=>c.pic||c.still||'';
-const pic=c=>{const f=face(c);return f?`<img class="${c.pic?'':'still'}" src="${esc(f)}" alt="${esc(c.name)}">`:''};
+const pic=c=>{if(c.emoji)return emoHtml(c.emoji);const f=face(c);return f?`<img class="${c.pic?'':'still'}" src="${esc(f)}" alt="${esc(c.name)}">`:''};
 const thumb=e=>e&&e.thumb?`<img src="${esc(e.thumb)}" alt="" loading="lazy" width="320" height="180">`:'';
 const epName=e=>`${e.number}. ${e.title}`;
 const colors=['#1f8a80','#c8102e','#6a3fb5','#e07a1a','#2f6fd0','#2e9b4c','#b5367a','#8a6d1f'];
-const bg=c=>colors[c.id%colors.length];
+const bg=c=>c.bgc||colors[c.id%colors.length];
 const chip=c=>`<button class="chip" data-c="${c.id}" title="Watch ${esc(c.name)} on channel ${c.id}">${face(c)?`<img src="${esc(face(c))}" alt="" loading="lazy">`:''}${esc(c.name)}</button>`;
 const fchip=c=>`<button class="chip" data-file="${c.id}">${face(c)?`<img src="${esc(face(c))}" alt="" loading="lazy">`:''}${esc(c.name)}</button>`;
 const tchip=t=>`<button class="chip t" data-thread="${t.id}">${esc(t.title)}</button>`;
@@ -482,8 +581,7 @@ function go(n,quiet){
   staticBurst();setTimeout(render,calm.matches?0:160);if($('knob'))$('knob').style.transform=`rotate(${i*27}deg)`;
   if(switches%13===0)beans();
   if(Math.random()<.1){const s=$('tvsnail');s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}
-  if(chans[i].id===1&&!quiet)setTimeout(()=>{fly(1);setTimeout(()=>say('Sushi Man left the TV. He does that.'),900)},500);
-  else if(!quiet&&Math.random()<.15)comment();
+  if(!quiet){const c=chans[i];if(EGGS[c.id])setTimeout(()=>{if(chans[i]===c)runEgg(c)},calm.matches?60:480);else if(Math.random()<.15)comment()}
 }
 function tuneTo(id){const k=idxOf(id);if(k<0)return;go(k);focus('tv')}
 function surf(then){let k=0;const t=setInterval(()=>{go(Math.floor(Math.random()*chans.length),true);if(++k>5){clearInterval(t);then&&then()}},230)}
@@ -491,8 +589,9 @@ function beans(){const b=$('bars');if(!b)return;b.style.display='grid';setTimeou
 function blink(b){const ir=$('ir');if(!ir)return;ir.classList.add('blink');setTimeout(()=>ir.classList.remove('blink'),90);if(b){b.classList.add('press');setTimeout(()=>b.classList.remove('press'),120)}}
 function press(k,b){
   if(!wins.tv)openTV();
-  blink(b);
+  blink(b);remoteSeq(k);
   if(k==='power')return power();
+  if(Date.now()<mehUntil){cap('TOO FAR.',900);return}
   if(tvOff){$('lcd').textContent='TV OFF';return}
   if(/^[0-9]$/.test(k))return dial(k);
   if(menuOn&&(k==='up'||k==='down')){hl=(hl+(k==='up'?1:-1)+chans.length)%chans.length;drawMenu();return}
@@ -505,7 +604,7 @@ function dial(k){
   if(!typed)return;
   osd.textContent='CH '+typed.padEnd(3,'_').split('').join(' ');osd.classList.add('on');$('lcd').textContent='CH '+typed.padEnd(3,'-');
   const tune=()=>{const n=+typed;typed='';osd.classList.remove('on');const idx=idxOf(n);
-    if(idx>=0)go(idx);else{$('lcd').textContent='NO SIGNAL';osd.textContent='NO SIGNAL';osd.classList.add('on');staticBurst(700);setTimeout(()=>osd.classList.remove('on'),1200)}};
+    if(idx>=0)go(idx);else if(SECRET[n])runSecret(n);else{$('lcd').textContent='NO SIGNAL';osd.textContent='NO SIGNAL';osd.classList.add('on');staticBurst(700);setTimeout(()=>osd.classList.remove('on'),1200)}};
   if(k==='OK'||typed.length===3)tune();else dialT=setTimeout(tune,1600);
 }
 function menu(on){menuOn=on;const m=$('chmenu');if(!m)return;m.classList.toggle('on',on);if(on){hl=i;drawMenu(true)}}
@@ -554,14 +653,15 @@ function showFile(id){
   const co=new Map();ce.forEach(e=>e.characterIds.forEach(o=>o!==id&&co.set(o,(co.get(o)||0)+1)));
   const with_=[...co].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([o])=>C.get(o)).filter(Boolean);
   const facts=[['Catchphrase',c.catchphrase],['Personality',c.personality],['Look',c.visualNotes],['Voice',c.voiceNotes]].filter(f=>f[1]);
-  const picHtml=c.pic?`<img src="${esc(c.pic)}" alt="${esc(c.name)}, rendered from the films' character code">`:c.still?`<img class="still" src="${esc(c.still)}" alt=""><span class="cap">No 3D model yet. Still from episode ${ce[0]?.number??''}.</span>`:'';
-  win('file',`File No. ${pad(c.id)}: ${c.name}`,`<div class="file"><div><div class="pic" style="--bg:${bg(c)}">${picHtml}</div><button data-c="${c.id}" style="width:100%;margin-top:6px">📺 Watch on channel ${c.id}</button></div><div>
-   <div class="tags">${c.status!=='confirmed'?'<span class="tag warn">unconfirmed name</span>':''}${c.socialHandle?`<span class="tag">${esc(c.socialHandle)}</span>`:''}${c.h?`<span class="tag">${c.h.toFixed(2)} m tall, hat included</span>`:''}<span class="tag">${ce.length} episode${ce.length===1?'':'s'}</span></div>
+  const picHtml=c.emoji?emoHtml(c.emoji):c.pic?`<img src="${esc(c.pic)}" alt="${esc(c.name)}, rendered from the films' character code">`:c.still?`<img class="still" src="${esc(c.still)}" alt=""><span class="cap">No 3D model yet. Still from episode ${ce[0]?.number??''}.</span>`:'';
+  win('file',`File No. ${pad(c.id)}: ${c.name}`,`<div class="file"><div><div class="pic" style="--bg:${bg(c)}">${picHtml}</div><button data-c="${c.id}" style="width:100%;margin-top:6px">📺 Watch on channel ${c.id}</button><button data-share="${c.id}" style="width:100%;margin-top:6px">📤 Share this citizen</button>${c.custom?`<button id="moveout" style="width:100%;margin-top:6px">🚚 Move out of town</button>`:''}</div><div>
+   <div class="tags">${c.custom?'<span class="tag">Registered at Town Hall, on this device</span>':''}${c.status!=='confirmed'?'<span class="tag warn">unconfirmed name</span>':''}${c.socialHandle?`<span class="tag">${esc(c.socialHandle)}</span>`:''}${c.h?`<span class="tag">${c.h.toFixed(2)} m tall, hat included</span>`:''}<span class="tag">${ce.length} episode${ce.length===1?'':'s'}</span></div>
    ${spaghettied.has(c.id)?'<span class="stamp">Currently spaghetti</span>':''}
    <p>${esc(c.bio)||'<i>No bio yet.</i>'}</p>${facts.length?`<dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
    <h3>Episodes</h3><div class="strip">${ce.map(epBtn).join('')||'None listed.'}</div>
    ${thr.length?`<h3>Story threads</h3><div class="chips">${thr.map(tchip).join('')}</div>`:''}
    ${with_.length?`<h3>Often on screen with</h3><div class="chips">${with_.map(fchip).join('')}</div>`:''}</div></div>`,{w:720,h:560});
+  if(c.custom){$('moveout').onclick=()=>removeMine(c.id);return}
   if(location.hash!=='#c'+id)setHash('#c'+id);
 }
 
@@ -681,31 +781,6 @@ function openArc(){
 
 /* ---------- Interrogation room: who said it? ---------- */
 const QS=D.characters.filter(c=>c.catchphrase&&face(c)&&!c.catchphrase.toLowerCase().includes(c.name.toLowerCase().split(' ').pop()));
-let qScore=0,qTried=0,qLast=0;
-function openQuiz(){
-  if(wins.quiz){wins.quiz.classList.remove('hide');focus('quiz');return}
-  win('quiz','Interrogation room: who said it?',`<p class="lede">One line, three suspects. Pick the citizen who said it. Pick wrong and the detective handles it.</p><p class="qline" id="qline"></p><div class="sus" id="suspects"></div><div class="qbar"><span id="qmsg" aria-live="polite"></span><span id="qscore">${qScore} of ${qTried} solved</span><button id="qnext">Next suspect</button></div>`,{w:560,auto:true});
-  $('suspects').addEventListener('click',ev=>{
-    const b=ev.target.closest('[data-s]');if(!b||b.disabled)return;
-    const who=+$('suspects').dataset.who,ok=+b.dataset.s===who;qTried++;if(ok)qScore++;
-    $$('#suspects button').forEach(x=>{x.disabled=true;x.classList.add(+x.dataset.s===who?'right':'wrong')});
-    const c=C.get(who);
-    $('qmsg').textContent=ok?pick(['Correct. Case closed.','Confession obtained.','You have a gift. Possibly a curse.','The Eye Witness agrees.']):`Wrong. It was ${c.name}.`;
-    $('qscore').textContent=`${qScore} of ${qTried} solved`;
-    if(!ok)setTimeout(()=>shootEl(b.querySelector('.f'),pick(['Wrong suspect. Still dinner.','Mistakes were made. Delicious ones.','Case reopened. Suspect closed.'])),250);
-  });
-  $('qnext').onclick=quiz;quiz();
-}
-function quiz(){
-  if(QS.length<1)return;let who;do{who=pick(QS)}while(QS.length>1&&who.id===qLast);qLast=who.id;
-  const others=D.characters.filter(c=>c.id!==who.id&&face(c));const set=[who];
-  while(set.length<3&&others.length>=2){const o=pick(others);if(!set.includes(o))set.push(o)}
-  set.sort(()=>Math.random()-.5);
-  $('qline').textContent='“'+who.catchphrase+'”';
-  $('suspects').innerHTML=set.map(c=>`<button type="button" data-s="${c.id}"><span class="f">${c.pic?`<img src="${esc(c.pic)}" alt="">`:`<img class="still" src="${esc(c.still)}" alt="">`}</span><b>${esc(c.name)}</b></button>`).join('');
-  $('suspects').dataset.who=who.id;$('qmsg').textContent='';
-}
-
 /* ---------- Continuity desk ---------- */
 function openCont(){
   if(wins.continuity){wins.continuity.classList.remove('hide');focus('continuity');return}
@@ -724,6 +799,7 @@ function openMyTown(){
   const open=D.continuity.filter(c=>c.status==='open');
   win('town0','My Town - Properties',`<fieldset><legend>The Wonderful Town of Cranberry Hills</legend><p style="margin:0;line-height:1.45">None of these people did it. Probably.<br>Population: ${D.characters.length} (approximately). Spaghetti is not counted.</p></fieldset>
   <div class="stats">${[[D.characters.length,'citizens','list'],[eps.length,'episodes','guide'],[D.threads.length,'threads','threads'],[open.length,'open questions','continuity']].map(([n,l,o])=>`<button data-open="${o}"><b>${n}</b>${l}</button>`).join('')}</div>
+  <p style="margin:8px 0 0">🥚 Easter eggs found on this device: <b id="eggct">${found.size}</b> of ${EGGN}. Try every channel, some numbers nobody lives on, and the old cheat codes.</p>
   <h3>The usual suspects</h3><div class="lineup"><div class="row2">${LINE.map(x=>C.get(x)).filter(c=>c&&c.pic&&c.h).map(c=>`<button data-file="${c.id}" aria-label="${esc(c.name)}"><img src="${esc(c.pic)}" alt="" style="--h:${Math.min(c.h,2.35)}"><span>${esc(c.name)}</span></button>`).join('')}</div></div>
   <p style="margin-top:10px;line-height:1.45">Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY 4.0; code is MIT. The Eye Witness, down by the clock, is watching.</p>`,{w:620,auto:true});
 }
@@ -734,7 +810,7 @@ function openBin(){
   win('bin','Recycle Bin',`<p class="lede">Spaghetti incidents so far: <b>${tally}</b>. The bin cannot be emptied. The spaghetti is load-bearing.</p>${L.length?`<div class="lst">${L.map(c=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 6px"><span class="ico" style="--bg:#f5d37a"><img src="art/cameo/spag.webp" alt=""></span><span>Spaghetti (formerly ${esc(c.name)})</span><button style="margin-left:auto" data-restore="${c.id}">Restore</button></div>`).join('')}</div>`:'<p>No citizens in here yet. Ask Shrimp to fix that.</p>'}`,{w:380,auto:true});
   $$('[data-restore]',wins.bin).forEach(b=>b.onclick=()=>{spaghettied.delete(+b.dataset.restore);render();openBin();say('Fine. Put back together. Mostly.')});
 }
-const opens={tv:openTV,list:openList,guide:openGuide,threads:()=>openThreads(),town:openTown,radio:openRadio,map:openMap,arc:openArc,quiz:openQuiz,continuity:openCont,town0:openMyTown,bin:openBin,
+const opens={reg:openReg,tv:openTV,list:openList,guide:openGuide,threads:()=>openThreads(),town:openTown,radio:openRadio,map:openMap,arc:openArc,quiz:openQuiz,continuity:openCont,town0:openMyTown,bin:openBin,
   beans:()=>win('beans','beans.txt - Notepad',`<textarea style="width:100%;height:100%;font-family:monospace;resize:none" aria-label="beans.txt">There are no beans in the bathroom.\nThere were never beans in the bathroom.\n\nTHIS JUST IN: BEANS.</textarea>`,{w:400,h:260}),
   shutdown:()=>alertBox('Shut down','You can never leave Cranberry Hills.','🛑')};
 function openIcon(b){$('menu').classList.add('hide');opens[b.dataset.open]?.()}
@@ -763,6 +839,7 @@ const menus=[
  ["Tip: type a citizen's number on the remote. I am channel 3. Chief Eel is 44.",[['Pick up the remote','remote'],['Citizens','list'],['OK','bye']]],
  ["Want to see every episode? The TV Guide has them all.",[['TV Guide','guide'],['Beans','beansnews'],['No','bye']]],
  ["I run the interrogation room. Want to guess who said it?",[['Interrogate','quiz'],['My web','map'],['No','bye']]],
+ ["New in town? Town Hall will give you your own channel.",[['Town Hall','reg'],['No','bye']]],
  ["The radio plays the films' own music. Between stations there may be a llama.",[['Radio','radio'],['Postcards','town'],['No','bye']]]];
 let mi=0;
 function act(a){
@@ -774,6 +851,9 @@ function act(a){
   if(a==='power'){if(tvOff)power();return}
   if(a==='unshoot'){spaghettied.delete(chans[i].id);render();return say('Fine. Put back together. Mostly.')}
   if(a==='sushi'){fly(Math.random()<.5?1:-1);return setTimeout(()=>say(calm.matches?'He said he would come. He did not. Typical.':'There he goes. He did not pay me.'),1800)}
+  if(a==='unall'){spaghettied.clear();render();return say('Everybody is back. Mostly.')}
+  if(a==='welcome')return say('Welcome to Cranberry Hills. Do not drink the well water.');
+  if(a.startsWith('share'))return shareCitizen(+a.slice(5));
   if(a==='remote'){openTV();if(mobile())holdRemote(true);else $('remote').animate?.([{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'none'}],{duration:400});return}
   opens[a]?.();
 }
@@ -845,8 +925,279 @@ const pupil=$('pupil'),eye=$('eye');
 addEventListener('pointermove',ev=>{const r=eye.getBoundingClientRect();const dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(7,d/30);pupil.setAttribute('transform',`translate(${dx/d*k} ${dy/d*k*.6})`)},{passive:true});
 $('eyebtn').onclick=()=>alertBox('The Eye Witness',`The Eye Witness saw you read all of this. It will not testify. Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY 4.0; code is MIT.`,'👁️');
 
+/* ---------- Easter eggs ---------- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let found=new Set(store.get('ch8eggs',[]));
+function toast(t,msg){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.innerHTML=`<b>${esc(t)}</b>${esc(msg)}`;document.body.append(d);setTimeout(()=>d.remove(),4200)}
+function egg(k,label){if(found.has(k))return;found.add(k);store.set('ch8eggs',[...found]);toast('🥚 Easter egg found',`${label}. ${found.size} of ${EGGN} found.`);if(wins.town0)wins.town0.querySelector('#eggct')&&($('eggct').textContent=found.size)}
+const scrEl=()=>$('screen');
+function layer(html,ms=2600){const s=scrEl();if(!s)return null;const d=document.createElement('div');d.className='egg';d.innerHTML=html;s.append(d);setTimeout(()=>d.remove(),ms);return d}
+function cap(t,ms=2400){const v=$('osdvol');if(!v)return;v.textContent=t;v.classList.add('on');clearTimeout(v._t);v._t=setTimeout(()=>v.classList.remove('on'),ms)}
+function across(ch,{y=60,d=3,dir=1,size}={}){if(calm.matches)return;const s=scrEl();if(!s)return;const L=layer(`<span class="x ${dir<0?'l':''}" style="top:${y}%;--d:${d}s;--w:${s.offsetWidth||900}px;${size?'font-size:'+size:''}">${ch}</span>`,d*1000+200)}
+function rain(ch,n=10){if(calm.matches)return;const a=[...ch];layer(Array.from({length:n},()=>`<span class="r" style="left:${Math.random()*92}%;animation-delay:${(Math.random()*.9).toFixed(2)}s">${pick(a)}</span>`).join(''),2800)}
+function pop(ch,n=1){if(calm.matches)return;layer(Array.from({length:n},(_,k)=>`<span class="p" style="left:${12+k*26+Math.random()*10}%;animation-delay:${k*.15}s">${ch}</span>`).join(''),2200)}
+function big(ch,ms=1300){layer(`<b class="big">${ch}</b>`,ms)}
+function wob(el,cls,ms){if(!el||calm.matches)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms)}
+function tick(t){const s=scrEl()?.querySelector('.ticker span');if(s)s.textContent=t.repeat(3)}
+function subline(t){const s=scrEl()?.querySelector('.lower .sub');if(s)s.textContent=t}
+function nameline(t){const s=scrEl()?.querySelector('.lower .name');if(s)s.textContent=t}
+function fireWater(n=2){let k=0;const f=()=>{if(k>=n*2)return;layer(k%2?'':'<div class="fire">🔥🔥🔥🔥🔥🔥</div>',800);if(k%2)rain('💧',12);k++;setTimeout(f,750)};f()}
+function ducksDesk(n=5){if(calm.matches)return;const d=sprite('ducks','🦆'.repeat(n));setTimeout(()=>d.remove(),7200)}
+function juggle(){const L=$$('.icons .dicon').filter(b=>b.offsetParent!==null).sort(()=>Math.random()-.5).slice(0,3);L.forEach((b,k)=>{b.style.setProperty('--t',k*.23+'s');wob(b,'juggled',3200)});cap('A JESTER ANTEATER IS JUGGLING\nYOUR DESKTOP ICONS')}
+function fallApart(){const n=scrEl()?.querySelector('.lower .name');if(!n)return;const t=n.textContent;n.style.visibility='hidden';layer(`<div class="fallname">${[...t].map((ch,k)=>`<i style="--t:${(k*.18).toFixed(2)}s">${ch===' '?'&nbsp;':esc(ch)}</i>`).join('')}</div>`,t.length*180+1100);setTimeout(()=>{if(n.isConnected)n.style.visibility=''},t.length*180+1100);cap('BUSINESS IS GOOD!')}
+function gullSteal(){const L=$$('.icons .dicon').filter(b=>b.dataset.open!=='tv'&&b.offsetParent!==null);const b=pick(L);if(!calm.matches){const g=sprite('gull','🐦');setTimeout(()=>g.remove(),2700)}
+  if(b){b.style.visibility='hidden';setTimeout(()=>b.style.visibility='',9000)}say(`COUSIN! The Seagull took ${b?'the '+b.textContent.trim()+' icon':'nothing'}. It says it will bring it back.`)}
+function gotMail(){if($('mailtray'))return;const b=document.createElement('button');b.id='mailtray';b.setAttribute('aria-label','You have mail');b.textContent='✉️';$('tray').prepend(b);
+  b.onclick=()=>{b.remove();alertBox('Mail for you!','Dear viewer,<br>You have been selected to receive one (1) piece of koi. Do not eat it. Do not let anyone flick it at you.<br><br>Regards,<br>Sushi Man<br><br>P.S. The mailman is an ox now.','✉️')};
+  cap('GOOD MORNING!\nMAIL FOR YOU!')}
+let mehUntil=0;
+const EGGS={
+ 1:['Sushi Man left the TV',()=>{fly(1);setTimeout(()=>say('Sushi Man left the TV. He does that.'),900)}],
+ 2:["Mr. Finley says you're in his way",()=>{const t=wins.tv;if(t&&!calm.matches){t.style.setProperty('--sh',(mobile()?60:160)+'px');t.classList.add('shoved');setTimeout(()=>t.classList.remove('shoved'),1600)}cap("YOU'RE IN MY WAY.")}],
+ 3:['Shrimp watches himself',()=>say("That's me. I look good on television. I look good everywhere.",[['Shoot the TV','shoot'],['OK','bye']])],
+ 4:['The Ghost Toaster',()=>{pop('🍞',3);cap('CRUSTY.')}],
+ 5:['The Haunted Blender',()=>{layer('<div class="fill" style="background:#e86aa0"></div>',2700);wob(wins.tv,'shake',900);cap('WHRRRRRRRRRRR')}],
+ 6:['Dry Eye Eel spots a gummy bear',()=>{rain('🍬🧸🔔',10);cap('GUMMY BEAR.')}],
+ 7:['Pig Man brings the tandem',()=>{across('🚲',{y:58});cap('TWO SEATS...\nONE ME.')}],
+ 8:['The Gamer goes portable',()=>{wob(wins.tv,'tiny',2600);cap("IT'S SO... PORTABLE!")}],
+ 9:['Tracksuit Crab walks sideways',()=>across('🦀',{y:66,d:4})],
+ 10:['The unicorn pays Daniel',()=>{across('🦄💵',{y:52,d:2.6});cap('THANK YOU FOR RETURNING\nYOUR CART')}],
+ 11:['Manhole Man is very long',()=>{nameline('MANHOLE MA'+'A'.repeat(24)+'N');cap('THEY JUST... KEEP...\nGETTING PULLED.')}],
+ 12:['Cheeto Clown gets pulled',()=>{rain('🟠',14);setTimeout(()=>{wob(wins.tv,'pulled',900);cap('THEY JUST KEEP\nGETTING PULLED!')},900)}],
+ 13:['The Rug gets pulled',()=>{document.body.classList.add('rugday');setTimeout(()=>{document.body.classList.add('rugpull');setTimeout(()=>document.body.classList.remove('rugday','rugpull'),900)},1600);cap('RUGS ARE AN INVESTMENT.')}],
+ 14:['The ducks cross the desktop',()=>{ducksDesk(5);across('🦆🦆🦆',{y:70,d:4})}],
+ 15:['The Bowl',()=>{rain('🟡',14);cap('FROM ABOVE, IT IS JUST\nA BOWL OF CHIPS.')}],
+ 16:['The Gummy Bears',()=>rain('🧸',14)],
+ 17:['A llama wanders past',()=>across('🦙',{y:55,d:4})],
+ 18:['Spaghetti Hands plays the remote',()=>{wob($('remote'),'noodle',2400);cap('I WAS A CONCERT PIANIST!')}],
+ 19:['Goosepaste',()=>{rain('🪥🦢',10);cap('OUT OF TOOTHPASTE.')}],
+ 20:['Rugnurock attacks',()=>{wob($('desk'),'quake',1200);cap('ROOOAAAR\n(RUG NOISES)')}],
+ 21:['Dennis finds a lamp',()=>{layer('<b class="moth">🦋</b>',2600);cap('OBJECTION!\n...LAMP.')}],
+ 22:['The Snail is the remote',()=>{$('lcd').textContent="I'M THE REMOTE";const s=$('tvsnail');if(s){s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}}],
+ 23:["Somebody is in Zebra's house",()=>{wob(wins.tv,'shake',800);setTimeout(()=>alertBox("WHO'S IN MY HOUSE?!","Somebody is in Zebra's house. He is checking the cupboard. It's you, isn't it?",'🦓'),700)}],
+ 24:['The Navy SEALs get diced',()=>{rain('🍣🐒🦒🐧',12);cap('THE BULLETS ARE SUSHI NOW.')}],
+ 25:['The Gnomes eat the news',()=>tick('NOM ··· NOM NOM ··· NOM ··· THE GNOMES ATE THE NEWS ··· NOM ··· ')],
+ 26:['Bean Can Woman drips',()=>{rain('🫘',14);setTimeout(beans,900)}],
+ 27:['The News Anchor breaks the news',()=>tick('BREAKING: A MAN IS READING THE NEWS ··· HE IS NOT VERY GOOD AT IT ··· HE IS DOING HIS BEST ··· MORE AT ELEVEN ··· ')],
+ 28:['The Cyclops speaks',()=>{subline('(pastrami) (nutmeg) (pastrami)');tick('🥩 PASTRAMI ··· NUTMEG ··· PASTRAMI ··· NUTMEG ··· ')}],
+ 29:['Nana suplexes the TV',()=>{wob(wins.tv,'suplex',1400);setTimeout(()=>cap('1... 2... 3!\nBINGO NIGHT IS CANCELLED!'),900)}],
+ 30:["It's always been ducks",()=>{pop('🦆',3);ducksDesk(3);cap("IT'S DUCKS.\nIT'S ALWAYS BEEN DUCKS.")}],
+ 31:['Denise, a regular human lady',()=>{pop('🦆',1);cap('A REGULAR HUMAN LADY.\nNOTHING TO SEE HERE.')}],
+ 32:['Judge Berber dismisses everything',()=>{cap('CASE DISMISSED.');Object.entries(wins).forEach(([id,w])=>{if(id!=='tv'&&!w.querySelector('.ok'))w.classList.add('hide')});tasks()}],
+ 33:['A regular lawyer',()=>cap('A REGULAR LAWYER.\nNOTHING HAPPENS.')],
+ 34:['The Yakuza Frogs cut the deck',()=>{layer('<i class="slash"></i>',1200);cap('THAT WAS THE GAME.')}],
+ 35:['Three llamas, one seat',()=>{across('🦙<br>🦙<br>🦙',{y:8,d:4,size:'clamp(22px,5vw,44px)'});cap('ONE SEAT, PLEASE.')}],
+ 36:['Mall Cop on patrol',()=>{across('🛴',{y:62,d:2.2});cap('RESPECT.')}],
+ 37:['The Jester Anteater juggles',juggle],
+ 38:['Form 9 by five',()=>{fireWater(1);cap('FORM 9. BY FIVE.')}],
+ 39:['The unicorn gallops by',()=>across('🦄',{y:55,d:2.4})],
+ 40:['The Police pull you over',()=>{layer('<i class="siren"></i>',2500);cap('PULL OVER.\nTHREE DOLLARS IS FINE.')}],
+ 41:['Pancake Man has a mortgage',()=>{layer('<div class="drip" style="--c:#b8701a"></div>',2500);across('🍴🍴',{y:40,d:1.8,dir:-1});cap("I'M A PERSON!\nI HAVE A MORTGAGE!")}],
+ 42:['Brenda says next',()=>{cap('NEXT.');setTimeout(()=>{if(chans[i].id===42)go(i+1,true)},1500)}],
+ 43:['Burgers crash',()=>{tick('BURGERS ▲▲▲ +400% ··· BURGERS ▲▲▲ ··· BURGERS ▼▼▼ 0.00 ··· ');setTimeout(()=>{big('💥');cap('ALL IN ON BURGERS.')},1800)}],
+ 44:["Chief Eel takes Shrimp's badge",()=>{const s=$('shrimp');s.classList.add('benched');say('The Chief took my badge again. I will be back in ten seconds.');setTimeout(()=>s.classList.remove('benched'),10000)}],
+ 45:['Taco Shoes Guy skates by',()=>across('🌮🛹🌮',{y:64,d:2})],
+ 46:['Todd has a nice day',()=>cap('NOTHING HAPPENED.\nHAVE A NICE DAY.')],
+ 47:['Dot is not surprised',()=>cap('NOTHING SURPRISES DOT.')],
+ 48:['Linda, a cherry',()=>pop('🍒',2)],
+ 49:['The Goosepaste Family',()=>rain('🪥🦀',10)],
+ 50:['The exhibits were eaten',()=>cap('EXHIBIT A HAS BEEN EATEN.\nSO HAS EXHIBIT B.')],
+ 51:['Gold Suit Man falls apart',fallApart],
+ 52:['Kevin: fire, water, fire, water',()=>{fireWater(3);cap('FIRE! WATER!')}],
+ 53:['The Fire Chief',()=>{fireWater(2);setTimeout(()=>cap('AND WHO PUT IT OUT?'),1600)}],
+ 54:['Nug gets dipped',()=>{wob($('show'),'dip',1600);cap('FREEDOM. IT SMELLS LIKE...\nPARKING.')}],
+ 55:["Business Meh won't reach",()=>{mehUntil=Date.now()+4000;cap('BUSINESS.\n(The remote is too far away.)',3000)}],
+ 56:['Salandra',()=>{rain('💕🌸',10);say("Salandra. I'm working. Don't look at me like that.")}],
+ 57:['Melikoi is too cool',()=>{big('😎',1400);setTimeout(()=>say('Nobody should be allowed to be that cool. That is a crime. I am the police.',[['Shoot the TV','shoot'],['OK','bye']]),900)}],
+ 58:['The other pearls',()=>{rain('⚪',12);cap('THESE ARE MY\nOTHER PEARLS.')}],
+ 59:['The Eye Witness sees everything',()=>{const L=$$('.icons .dicon .g');const old=L.map(g=>g.textContent);L.forEach(g=>g.textContent='👁️');setTimeout(()=>L.forEach((g,k)=>g.textContent=old[k]),2800);cap('I SAW...\nEVERYTHING.')}],
+ 60:['The Meatball sweats sauce',()=>{layer('<div class="drip" style="--c:#a3321a"></div>',2500);cap('...')}],
+ 61:['The Hot Dog Vendor fixes someone',()=>{const v=[...spaghettied];if(v.length){const id=pick(v);spaghettied.delete(id);say(`Mustard and one twist. ${C.get(id)?.name||'Someone'} is back. It's not rocket science.`)}else cap("IT'S NOT ROCKET SCIENCE.\nIT'S JUST SPAGHETTI.")}],
+ 62:['The Experts do rocket science',()=>{layer('<b class="rocket">🚀</b>',2000);cap('THIS... IS\nROCKET SCIENCE!')}],
+ 63:['Fry knows about the dip',()=>{wob($('show'),'dip',1600);cap('KID. NOBODY ADOPTS\nA SIX-PIECE.')}],
+ 64:['Dylan mops',()=>across('🧹',{y:70,d:2})],
+ 65:['The Seagull steals an icon',gullSteal],
+ 66:['The spinning chair',()=>{wob(wins.tv,'spin',1200);cap("IT'S IN MY MOUTH!")}],
+ 67:['Granny pedals backwards',()=>across('🚲',{y:60,d:3,dir:-1})],
+ 68:['Gym Guy goes nowhere',()=>cap('STATIONARY BIKE.\nDAY 400.')],
+ 69:['Mail for you',gotMail],
+ 70:['The Kicker kicks the remote',()=>{wob($('remote'),'kicked',1600);cap('NINTENDO, MAN.\nPORTABILITY.')}],
+ 71:['The Tourist',()=>cap('SHOULD I GO?')],
+ 72:['The Bailiff',()=>cap('ORDER. MOSTLY.')],
+ 73:['No outside food',()=>{pop('🦆',1);cap('SIR.\nNO OUTSIDE FOOD.')}],
+ 74:["Nelson's whites",()=>{rain('🥩',8);cap('MY WHITES!')}],
+ 75:['Kaylee says nope',()=>{cap('NOPE. NO, NO, NO, NO, NO.');setTimeout(()=>{if(chans[i].id===75)go(i-1,true)},1000)}],
+ 76:['The FBI comes through the wall',()=>{layer('<i class="crack"></i>',2600);rain('🔺',16);cap('FBI!\n(WRONG BOWL)')}],
+ 77:['The Bowl Announcer',()=>tick("AND THEY'RE ALL RIDING THE BOWL ··· EVERYONE AT ONCE ··· THIS IS UNPRECEDENTED ··· IT IS A BOWL ··· ")],
+ 78:['Close the fridge door',()=>{layer('<i class="frost"></i>',3000);cap('CLOSE THE DOOR.')}]};
+function runEgg(c){if(!c||!wins.tv||tvOff||spaghettied.has(c.id))return;const e=EGGS[c.id];if(!e)return;const k='c'+c.id;if(found.has(k)&&Math.random()>.45)return;try{e[1]()}catch(err){}egg(k,e[0])}
+/* secret channels: numbers nobody lives on */
+const SECRET={
+ 0:['Channel zero',()=>layer('<div class="test"><div class="c"><i style="background:#fff"></i><i style="background:#ff0"></i><i style="background:#0ff"></i><i style="background:#0f0"></i><i style="background:#f0f"></i><i style="background:#f00"></i><i style="background:#00f"></i></div><p>PLEASE STAND BY</p></div>',3200)],
+ 100:['The population counter',()=>cap(`POPULATION: ${D.characters.length}\nSPAGHETTI: ${tally}\n(NOT COUNTED)`,3200)],
+ 123:['Too easy',()=>say('One, two, three. Too easy. I suspect you.',[['Shoot something','shoot'],['OK','bye']])],
+ 404:['Citizen not found',()=>{cap('404\nCITIZEN NOT FOUND');setTimeout(()=>say('Somebody is missing. I suspect everybody.'),900)}],
+ 666:['The haunted appliances',()=>{layer('<i class="haunt"></i>',2700);pop('🍞',1);setTimeout(()=>pop('👻',2),300);cap('THE APPLIANCES\nARE AWAKE.')}],
+ 789:['Seven ate nine',()=>{big('7️⃣🍴9️⃣',1600);cap('SEVEN ATE NINE.\nThe Cheeto Clown has been charged.',3000)}],
+ 888:['Always channel 8',()=>cap("IT'S CHANNEL 8.\nIT'S ALWAYS BEEN CHANNEL 8.")],
+ 911:['The fire department is on its way',()=>{fireWater(2);cap('HELP IS ON THE WAY.\nTHEY WILL START A FIRE FIRST.',3000)}],
+ 999:['The fire department is on its way',()=>{fireWater(2);cap('HELP IS ON THE WAY.\nTHEY WILL START A FIRE FIRST.',3000)}]};
+function runSecret(n){$('lcd').textContent='CH '+pad(n);staticBurst(300);const s=SECRET[n];setTimeout(()=>{try{s[1]()}catch(e){}egg('s'+n,s[0])},320)}
+/* sequences: Konami on the keyboard or CH▶ CH▶ ◀CH ◀CH INFO on the remote; type beans or sushi */
+const KON=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kseq=[],letters='',rseq=[];
+function everyoneSpaghetti(){openTV();chans.forEach(c=>{if(!spaghettied.has(c.id)){spaghettied.add(c.id);bump()}});render();gunAt();egg('konami','Everybody is spaghetti');say('Everybody is spaghetti. I am going to need a bigger bin.',[['Undo all of it','unall'],['OK','bye']])}
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  kseq=[...kseq,e.key.length===1?e.key.toLowerCase():e.key].slice(-KON.length);if(kseq.join()===KON.join())everyoneSpaghetti();
+  if(/^[a-z]$/i.test(e.key)){letters=(letters+e.key.toLowerCase()).slice(-8);
+    if(letters.endsWith('beans')){openTV();beans();egg('beans','You typed beans')}
+    if(letters.endsWith('sushi')){fly(Math.random()<.5?1:-1);egg('sushi','You called Sushi Man by name')}}});
+function remoteSeq(k){rseq=[...rseq,k].slice(-5);if(rseq.join()==='up,up,down,down,info'){rseq=[];everyoneSpaghetti()}}
+$('eyebtn').addEventListener('dblclick',()=>{const p=$('pupil');p.style.visibility='hidden';setTimeout(()=>p.style.visibility='',1500);egg('eye','The Eye Witness blinked')});
+const EGGN=Object.keys(EGGS).length+Object.keys(SECRET).length+7;
+
+/* ---------- share cards ---------- */
+const SITE='https://kenwheadon.github.io/TheWonderfulTownOfCranberryHills/docs/';
+function loadImg(src){return new Promise(r=>{if(!src)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})}
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function wrap(x,t,maxW){const out=[];let line='';for(const w of String(t).split(/\s+/)){const tt=line?line+' '+w:w;if(x.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt}if(line)out.push(line);return out}
+const EMOJIFONT='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+async function drawCard(o){
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;let x=null;try{x=cv.getContext('2d')}catch(e){}if(!x)return null;
+  try{await Promise.all(['400 80px Bungee','400 60px VT323','400 60px "Gochi Hand"'].map(f=>document.fonts?.load?.(f)))}catch(e){}
+  const im=await loadImg(o.img);
+  x.fillStyle='#008080';x.fillRect(0,0,1080,1350);
+  x.textAlign='center';x.fillStyle='#ffffff26';x.font='400 118px Bungee';x.fillText('CRANBERRY',540,150);
+  x.fillStyle='#7a4a24';rr(x,60,190,960,760,50);x.fill();x.fillStyle='#2a1a0e';rr(x,92,222,896,696,40);x.fill();
+  const SX=124,SY=254,SW=832,SH=632;
+  x.save();rr(x,SX,SY,SW,SH,70);x.clip();
+  x.fillStyle=o.bgc||'#1f8a80';x.fillRect(SX,SY,SW,SH);
+  x.save();x.translate(SX+SW*.7,SY+SH*1.1);x.fillStyle='#ffffff16';for(let a=0;a<23;a++){x.rotate(Math.PI/11.5);x.beginPath();x.moveTo(0,0);x.lineTo(1600,-70);x.lineTo(1600,70);x.fill()}x.restore();
+  x.fillStyle='#ffffff40';x.beginPath();x.arc(SX+SW*.7,SY+SH*.4,SW*.2,0,7);x.fill();
+  if(im){const h=SH*.9,w=Math.min(SW*.62,im.width*h/im.height),hh=w*im.height/im.width;x.shadowColor='#0008';x.shadowBlur=24;x.shadowOffsetY=12;x.drawImage(im,SX+SW-w-SW*.05,SY+SH-hh,w,hh);x.shadowColor='#0000';x.shadowBlur=0;x.shadowOffsetY=0}
+  else if(o.emoji){const [b,h,it]=o.emoji;x.fillStyle='#000';x.shadowColor='#0007';x.shadowBlur=20;x.shadowOffsetY=10;x.textAlign='center';x.textBaseline='alphabetic';const cx=SX+SW*.68,base=SY+SH*.86;x.font=`360px ${EMOJIFONT}`;x.fillText(b,cx,base);if(h){x.font=`180px ${EMOJIFONT}`;x.fillText(h,cx,base-300)}if(it){x.font=`140px ${EMOJIFONT}`;x.fillText(it,cx+210,base-30)}x.shadowColor='#0000';x.shadowBlur=0;x.shadowOffsetY=0}
+  x.textAlign='left';x.textBaseline='alphabetic';
+  x.font='400 96px VT323';x.fillStyle='#3f3';x.shadowColor='#3f3';x.shadowBlur=14;x.fillText(o.num||'',SX+44,SY+100);x.shadowBlur=0;x.shadowColor='#0000';
+  x.font='400 38px Bungee';x.fillStyle='#ffffffcc';x.textAlign='right';x.fillText('CH8',SX+SW-40,SY+66);x.textAlign='left';
+  let fs=64;x.font=`400 ${fs}px Bungee`;while(x.measureText(o.name).width>SW-120&&fs>26){fs-=2;x.font=`400 ${fs}px Bungee`}
+  const nw=x.measureText(o.name).width,ny=SY+SH-210;
+  x.save();x.transform(1,0,-.14,1,0,0);x.translate(ny*.14,0);x.fillStyle='#0008';x.fillRect(SX+44,ny-fs-4,nw+40,fs+30);x.fillStyle='#ffc72c';x.fillRect(SX+36,ny-fs-12,nw+40,fs+30);x.fillStyle='#111';x.fillText(o.name,SX+56,ny);
+  if(o.line){x.font='400 42px VT323';const ls=wrap(x,'“'+o.line+'”',SW-150).slice(0,2);ls.forEach((l,k)=>{const w=x.measureText(l).width;x.fillStyle='#111';x.fillRect(SX+36,ny+22+k*46,w+30,46);x.fillStyle='#fff';x.fillText(l,SX+51,ny+56+k*46)})}
+  x.restore();
+  x.fillStyle='#c8102e';x.fillRect(SX,SY+SH-62,SW,62);x.fillStyle='#fff';x.fillRect(SX,SY+SH-62,140,62);x.fillStyle='#c8102e';x.font='400 30px Bungee';x.fillText('LIVE',SX+28,SY+SH-20);
+  x.fillStyle='#fff';x.font='400 36px VT323';x.fillText((o.ticker||'').slice(0,60),SX+160,SY+SH-20);
+  for(let y=SY;y<SY+SH;y+=6){x.fillStyle='#0000001c';x.fillRect(SX,y,SW,3)}
+  x.restore();
+  x.fillStyle='#fff';x.textAlign='center';x.font='400 50px "Gochi Hand"';
+  (L=>{if(L.length>3){L=L.slice(0,3);L[2]=L[2].replace(/[\s,;:.…]*\S*$/,'')+'…'}return L})(wrap(x,o.fact||'',900)).forEach((l,k)=>x.fillText(l,540,1030+k*58));
+  x.font='400 36px VT323';x.fillStyle='#e0fff8';x.fillText(o.foot||`The Wonderful Town of Cranberry Hills · Population ${D.characters.length} (approximately)`,540,1240);
+  x.fillStyle='#ffffffb0';x.fillText(SITE.replace('https://',''),540,1290);
+  return await new Promise(r=>{try{cv.toBlob(b=>r(b),'image/png')}catch(e){r(null)}});
+}
+const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'citizen';
+let lastUrl=null;
+async function shareWin(o){
+  win('share','Share - '+o.name,`<div class="sharecard"><p id="shmsg" style="text-align:center">Printing your card…</p></div>`,{w:420,auto:true});
+  const blob=await drawCard(o);const box=wins.share?.querySelector('.sharecard');if(!box)return;
+  const url=o.url||SITE;const text=o.text||`${o.name}, a citizen of Cranberry Hills.`;
+  if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=blob?URL.createObjectURL(blob):null;
+  const fname=`cranberry-hills-${slug(o.name)}.png`;const file=blob&&typeof File==='function'?new File([blob],fname,{type:'image/png'}):null;
+  const canFiles=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+  box.innerHTML=`${lastUrl?`<img src="${lastUrl}" alt="Share card for ${esc(o.name)}">`:'<p>This browser can\'t draw the card, but you can still share the link.</p>'}
+   <div class="btns">${canFiles||navigator.share?'<button id="shgo">📤 Share</button>':''}${lastUrl?`<button id="shdl">💾 Save picture</button>`:''}<button id="shcp">🔗 Copy link</button></div><p id="shmsg" style="text-align:center;min-height:1.2em" aria-live="polite"></p>`;
+  const msg=t=>{const m=box.querySelector('#shmsg');if(m)m.textContent=t};
+  box.querySelector('#shgo')?.addEventListener('click',async()=>{try{if(canFiles)await navigator.share({files:[file],title:o.name,text:text+' '+url});else await navigator.share({title:o.name,text,url});msg('Shared. Shrimp is suspicious of whoever gets it.')}catch(e){if(e&&e.name!=='AbortError')msg('Sharing did not work here. Save the picture instead.')}});
+  box.querySelector('#shdl')?.addEventListener('click',()=>{const a=document.createElement('a');a.href=lastUrl;a.download=fname;document.body.append(a);a.click();a.remove();msg('Saved as '+fname)});
+  box.querySelector('#shcp')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);msg('Link copied.')}catch(e){msg(url)}});
+  egg('share','You printed a share card');
+}
+function shareCitizen(id){const c=C.get(id);if(!c)return;const ce=c.episodeIds.map(x=>E.get(x)).filter(Boolean).sort((a,b)=>a.number-b.number);
+  shareWin({name:c.name,num:pad(c.id),line:c.catchphrase,img:c.pic||null,emoji:c.emoji?[c.emoji.b,c.emoji.h,c.emoji.x]:null,bgc:bg(c),
+    fact:c.custom?short(c.bio,150):short((c.bio||'').replace(/\s*\((Creator's notes|ep)[^)]*\)\.?/gi,''),150),
+    ticker:c.custom?'NEW CITIZEN REGISTERED AT TOWN HALL':ce.length?`IN EPISODE${ce.length>1?'S':''} ${ce.map(e=>e.number).join(', ')}`:'NOW SHOWING ON CHANNEL 8',
+    url:c.custom?SITE:SITE+'#c'+c.id,text:c.custom?`I moved to Cranberry Hills. I'm ${c.name}.`:`Meet ${c.name}, a citizen of Cranberry Hills.`})}
+document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-share]');if(b){ev.preventDefault();ev.stopPropagation();shareCitizen(+b.dataset.share)}},true);
+
+/* ---------- Town Hall: make your own citizen ---------- */
+const BODY=[['🥞','pancakes'],['🦆','ducks'],['🍖','ham'],['🥫','a can of beans'],['🍞','toast'],['🦐','shrimp'],['🐸','frog'],['🐌','snail'],['🦓','zebra'],['🐷','pig'],['🍗','nuggets'],['👁️','one big eye'],['🍝','spaghetti'],['🧀','cheese'],['🦙','llama'],['🐟','fish'],['🌮','tacos'],['🍔','cheeseburger'],['🥚','an egg'],['🧦','a sock']];
+const HATS=['','🎩','🤠','👒','🧢','🎓','👑','⛑️','🪖','🎀'];
+const ITEMS=['','💼','☂️','🎮','🌷','📿','🔔','🍬','🧻','🪕','📎','🕯️'];
+const JOBS=['Works returns at Mega Mart','Prosecutes rug pulling in Rug Court','Teller at the bank that only does cheeseburgers','Firefighter who starts the fires first','Detective (unlicensed)','Professional witness','Haunts a kitchen appliance','Runs a hot dog cart','Sells rugs as an investment','Night manager at the laundromat','Plays cards with frogs','Mayor (nobody voted)'];
+const QUIRKS=['Has never been turned into spaghetti. Yet.','Keeps hearing someone in the house.','Owes Sushi Man money.','Is suspicious. Everyone is suspicious.','Was in the background of three episodes and nobody noticed.','Once returned a shopping cart all the way.','Is not allowed in the Bowl.','Has a mortgage.','Has seen the beans in the bathroom.','Was questioned under a desk lamp and said nothing.'];
+const CP1=["It's","That's","This is","I'm","Nobody","Respect the"],CP2=['always','never','probably','not','just','definitely'],CP3=['ducks','beans','business','spaghetti','the rug','portable','a person','evidence','my house','rocket science'];
+const catchGen=()=>`${pick(CP1)} ${pick(CP2)} ${pick(CP3)}.`.replace(/^./,m=>m.toUpperCase());
+let mine=store.get('ch8citizens',[]);if(!Array.isArray(mine))mine=[];
+function addMine(m){const c={id:m.id,name:m.name,custom:true,emoji:{b:m.b,h:m.h,x:m.x},bgc:m.bgc,status:'confirmed',catchphrase:m.cp,personality:m.job,bio:`${m.name} is made of ${(BODY.find(z=>z[0]===m.b)||[,'something'])[1]}. ${m.job}. ${m.q}`,episodeIds:[],visualNotes:'',voiceNotes:''};C.set(c.id,c);if(!chans.some(z=>z.id===c.id))chans.push(c);return c}
+mine.forEach(m=>{try{if(m&&m.id&&m.name&&m.b)addMine(m)}catch(e){}});
+function removeMine(id){mine=mine.filter(m=>m.id!==id);store.set('ch8citizens',mine);const k=idxOf(id);if(k>=0)chans.splice(k,1);C.delete(id);spaghettied.delete(id);if(i>=chans.length)i=0;closeWin('file');render();if(wins.list){closeWin('list');openList()}}
+function emoHtml(e){return `<span class="emo">${e.h?`<i class="h">${e.h}</i>`:''}<i class="b">${e.b}</i>${e.x?`<i class="x">${e.x}</i>`:''}</span>`}
+function openReg(){
+  if(wins.reg){wins.reg.classList.remove('hide');focus('reg');return}
+  const st={name:'',b:pick(BODY)[0],h:pick(HATS),x:pick(ITEMS),job:pick(JOBS),cp:catchGen(),bgc:pick(colors)};
+  const grid=(k,L,lbl)=>`<div class="grid" role="group" aria-label="${lbl}">${L.map(v=>{const val=Array.isArray(v)?v[0]:v,name=Array.isArray(v)?v[1]:(v||'nothing');return `<button type="button" data-k="${k}" data-v="${esc(val)}" aria-label="${esc(name)}" aria-pressed="${st[k]===val}">${val||'∅'}</button>`}).join('')}</div>`;
+  win('reg','Town Hall - Form 9: New citizen',`<div class="reg"><p class="lede">Move to Cranberry Hills. Fill in Form 9 and you get your own channel on Channel 8, on this device. Dennis will process it. Dennis may eat it.</p><div class="cols"><div>
+   <fieldset><legend>1. Name</legend><div class="row3"><input id="rname" maxlength="24" placeholder="Your citizen's name" autocomplete="off"><button type="button" id="rrand" title="Fill in everything at random">🎲 Random</button></div></fieldset>
+   <fieldset><legend>2. What are you made of?</legend>${grid('b',BODY,'Body')}</fieldset>
+   <fieldset><legend>3. Hat</legend>${grid('h',HATS,'Hat')}</fieldset>
+   <fieldset><legend>4. Always carrying</legend>${grid('x',ITEMS,'Carrying')}</fieldset>
+   <fieldset><legend>5. Job in town</legend><select id="rjob" style="width:100%">${JOBS.map(j=>`<option${j===st.job?' selected':''}>${esc(j)}</option>`).join('')}</select></fieldset>
+   <fieldset><legend>6. Catchphrase</legend><div class="row3"><input id="rcp" maxlength="60" value="${esc(st.cp)}"><button type="button" id="rcpg" aria-label="Suggest a catchphrase">🎲</button></div></fieldset>
+   <fieldset><legend>7. Studio colour</legend><div class="grid">${colors.map(c=>`<button type="button" class="sw" data-k="bgc" data-v="${c}" style="--c:${c}" aria-label="Colour ${c}" aria-pressed="${st.bgc===c}"></button>`).join('')}</div></fieldset>
+   </div><div class="prev"><div class="minitv" id="rprev"></div><p style="font-size:11px;margin:6px 0">${mine.length?`You have ${mine.length} citizen${mine.length>1?'s':''} in town.`:'Your citizen stays on this device. Share the card to show people.'}</p>
+   <button type="button" id="rfile" style="width:100%;font-weight:bold">📨 File with Town Hall</button></div></div></div>`,{w:700,h:600});
+  const box=wins.reg;
+  const draw=()=>{st.name=$('rname').value.trim();st.cp=$('rcp').value.trim();st.job=$('rjob').value;
+    $('rprev').style.setProperty('--bg',st.bgc);$('rprev').innerHTML=`<div class="studio"></div>${emoHtml(st)}<div class="lower"><span class="name" style="font-size:16px">${esc(st.name||'YOUR NAME')}</span><span class="sub" style="font-size:14px">${esc(st.cp?'“'+st.cp+'”':'')}</span></div>`;
+    $$('[data-k]',box).forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v))};
+  box.addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(b){st[b.dataset.k]=b.dataset.v;draw()}});
+  $('rname').oninput=draw;$('rcp').oninput=draw;$('rjob').onchange=draw;
+  $('rcpg').onclick=()=>{$('rcp').value=catchGen();draw()};
+  $('rrand').onclick=()=>{const first=['Gerald','Big','Little','Detective','Mrs.','Sir','Captain','Regular','Doug','Agnes'],last=['Bagel','Rug','Nugget','Toaster','Teaspoon','Puddle','Hamhock','Noodle','Mothball','Pickle'];$('rname').value=`${pick(first)} ${pick(last)}`;st.b=pick(BODY)[0];st.h=pick(HATS);st.x=pick(ITEMS);st.bgc=pick(colors);$('rjob').value=pick(JOBS);$('rcp').value=catchGen();draw()};
+  $('rfile').onclick=()=>{draw();if(!st.name){$('rname').focus?.();return alertBox('Form 9','Town Hall needs a name. Even the Snail gave a name. (It was "the vase".)','📋')}
+    if(mine.length>=12)return alertBox('Town Hall','Cranberry Hills is full. Move somebody out first: open their file and press "Move out of town".','🏚️');
+    const id=Math.max(499,...mine.map(m=>m.id))+1;const m={id,name:st.name,b:st.b,h:st.h,x:st.x,job:st.job,cp:st.cp||catchGen(),bgc:st.bgc,q:pick(QUIRKS)};
+    $('rfile').disabled=true;$('rfile').textContent='Dennis is processing it…';
+    setTimeout(()=>{mine.push(m);store.set('ch8citizens',mine);addMine(m);closeWin('reg');if(mobile()){Object.entries(wins).forEach(([k,w])=>{if(k!=='tv')w.classList.add('hide')});tasks()}tuneTo(id);egg('register','You moved to Cranberry Hills');
+      setTimeout(()=>say(`New citizen on channel ${pad(id)}: ${m.name}. I have questions. Where were you on the night of the beans?`,[['Share my card','share'+id],['Shoot them','shoot'],['Welcome them','welcome']]),900)},calm.matches?100:1400)};
+  draw();
+}
+
+/* ---------- Interrogation room: the lineup ---------- */
+const LQ=QS.filter(c=>c.pic&&c.h),LS=D.characters.filter(c=>c.pic&&c.h);
+const useLine=LQ.length>=6&&LS.length>=8;
+let round=null;
+const RANKS=[[0,'Suspect','The detective would like a word with you.'],[1,'Rookie','You handed in a badge and a sandwich.'],[3,'Detective','Case mostly closed.'],[4,'Detective first class','Shrimp is suspicious of how good you are.'],[5,'Chief Eel material','Do not take his badge.']];
+const rankOf=s=>RANKS.filter(r=>s>=r[0]).pop();
+function openQuiz(){
+  if(wins.quiz){wins.quiz.classList.remove('hide');focus('quiz');return}
+  win('quiz','Interrogation room: who said it?',`<p class="lede">Five lines, one lineup each. Pick the citizen who said it. Pick wrong and the detective handles it. The Eye Witness will help once per round.</p><div id="qbody"></div>`,{w:600,auto:true});
+  newRound();
+}
+function newRound(){round={n:0,score:0,hint:true,used:new Set()};nextLine()}
+function nextLine(){
+  const b=$('qbody');if(!b)return;
+  if(round.n>=5){const [,r,t]=rankOf(round.score);b.innerHTML=`<div class="qres"><img src="${esc(C.get(3)?.pic||'')}" alt="" style="height:120px"><b>${esc(r)}</b><p>${round.score} of 5 solved. ${esc(t)}</p><div class="btns" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button id="qagain">Another round</button><button id="qshare">📤 Share my badge</button></div></div>`;
+    $('qagain').onclick=newRound;$('qshare').onclick=()=>shareWin({name:r.toUpperCase(),num:`${round.score}/5`,line:t,img:C.get(3)?.pic||null,bgc:'#2b2b38',fact:`I solved ${round.score} of 5 in the Cranberry Hills interrogation room. Can you beat Shrimp?`,ticker:'INTERROGATION ROOM RESULTS',url:SITE+'#quiz',text:`I'm "${r}" in the Cranberry Hills interrogation room.`});
+    if(round.score===5)egg('perfect','A perfect round in the interrogation room');return}
+  const pool=(useLine?LQ:QS).filter(c=>!round.used.has(c.id));let who=pick(pool.length?pool:(useLine?LQ:QS));round.used.add(who.id);
+  const others=(useLine?LS:D.characters.filter(face)).filter(c=>c.id!==who.id);const set=[who];let guard=0;
+  while(set.length<4&&guard++<200){const o=pick(others);if(!set.includes(o))set.push(o)}
+  set.sort(()=>Math.random()-.5);
+  const ce=who.episodeIds.map(x=>E.get(x)).filter(Boolean).sort((a,b)=>a.number-b.number);
+  const sus=useLine?`<div class="lineup ql"><div class="row2" id="suspects">${set.map((c,k)=>`<button type="button" data-s="${c.id}" aria-label="Suspect ${k+1}: ${esc(c.name)}"><img src="${esc(c.pic)}" alt="" style="--h:${Math.min(c.h,2.4)}"><span>${esc(c.name)}</span><i class="plac">${k+1}</i></button>`).join('')}</div></div>`
+    :`<div class="sus" id="suspects" style="grid-template-columns:repeat(4,1fr)">${set.map(c=>`<button type="button" data-s="${c.id}"><span class="f">${c.pic?`<img src="${esc(c.pic)}" alt="">`:`<img class="still" src="${esc(c.still)}" alt="">`}</span><b>${esc(c.name)}</b></button>`).join('')}</div>`;
+  b.innerHTML=`<p class="qline" id="qline">“${esc(who.catchphrase)}”</p>${sus}<div class="qhud"><span id="qmsg" aria-live="polite"></span><span>Line ${round.n+1} of 5 · ${round.score} solved</span><button id="qhint" ${round.hint&&ce.length?'':'disabled'}>👁️ Ask the Eye Witness</button><button id="qnext" disabled>Next line</button></div>`;
+  $('suspects').dataset.who=who.id;
+  $('qhint').onclick=()=>{round.hint=false;$('qhint').disabled=true;const e=ce[0];$('qmsg').textContent=e?`The Eye Witness saw them in episode ${e.number}, “${e.title}”.`:'The Eye Witness saw nothing. Suspicious.'};
+  $('suspects').onclick=ev=>{const bt=ev.target.closest('[data-s]');if(!bt||bt.disabled)return;const ok=+bt.dataset.s===who.id;if(ok)round.score++;round.n++;
+    $$('#suspects button').forEach(x=>{x.disabled=true;x.classList.add(+x.dataset.s===who.id?'right':'wrong')});
+    $('qmsg').textContent=ok?pick(['Correct. Case closed.','Confession obtained.','You have a gift. Possibly a curse.','The Eye Witness agrees.']):`Wrong. It was ${who.name}.`;
+    $('qnext').disabled=false;$('qnext').textContent=round.n>=5?'See my rank':'Next line';$('qnext').focus?.();
+    if(!ok)setTimeout(()=>shootEl(useLine?bt:bt.querySelector('.f'),pick(['Wrong suspect. Still dinner.','Mistakes were made. Delicious ones.','Case reopened. Suspect closed.'])),250)};
+  $('qnext').onclick=nextLine;
+}
+
 /* ---------- links in, clock, start ---------- */
-const OLD={characters:'list',episodes:'guide',threads:'threads',town:'town',radio:'radio','map-s':'map',map:'map',shrimp:'arc',quiz:'quiz',continuity:'continuity'};
+const OLD={characters:'list',episodes:'guide',threads:'threads',town:'town',radio:'radio','map-s':'map',map:'map',shrimp:'arc',quiz:'quiz',continuity:'continuity',townhall:'reg',register:'reg'};
 function route(){const h=location.hash;let m;
   if(m=h.match(/^#c(\d+)$/)){const id=+m[1];if(C.get(id)){i=idxOf(id);render();showFile(id)}}
   else if(m=h.match(/^#e(\d+)$/))goEp(+m[1]);
