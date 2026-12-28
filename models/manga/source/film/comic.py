@@ -15,6 +15,7 @@ def render(pid):
     t0=time.time(); p=PANELS[pid]; s=BY[p['s']]; s={k:(dict(v) if isinstance(v,dict) else list(v) if isinstance(v,list) else v) for k,v in s.items()}
     for k in p.get('drop',()): s.pop(k,None)
     st_=p.get('set',{}); merge(s,st_() if callable(st_) else st_)      # callable: when it needs something from shots.py
+    if 'mk' in p: p['mk'](s)      # changes that need Blender's own types
     if 'cam' in p: s['cam']={**s['cam'],**p['cam']}
     if BOOK=='3': import shots as SS; SS.BS=p.get('bs',1.25)      # size of the giant hands
     f=round(p['t']*24)+1; R=F.build(s,'final',[f]); sc=R.sc; R.go(f); r=sc.render; w,h=[int(x*SC) for x in p['res']]; r.resolution_x,r.resolution_y=w,h; r.resolution_percentage=100
