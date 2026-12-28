@@ -1173,7 +1173,7 @@ Episodes: 4, 16, 17, 25, 45
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel).
 - [Rug Pull 2: The Dip](../models/films/rug-pull-2/): The clown and Manhole Man meet Sushi Man, whose mat nobody can pull. Made and scripted, not on the playlist.
 - [Noise Complaint](../models/films/noise-complaint/): Detective Shrimp works through four hundred noise complaints and runs out of bullets in front of the one man who is really too loud. First draft, not on the playlist yet.
-- [Fresh Pasta](../models/films/fresh-pasta/): Melikoi at seven, on picture day. His cereal, the school photographer's camera, the rubber birdie and the photographer all turn into spaghetti, and his mom turns his school photo into spaghetti too: she has the same eyes. First draft, not on the playlist yet.
+- [Fresh Pasta](../models/films/fresh-pasta/): Melikoi at seven, on picture day, with one rule: don't stare. The school photographer keeps telling him to look at the camera until he does, then settles for eyes shut, until the flash goes off. His mom turns the school photo into spaghetti too: she has the same eyes. First draft, not on the playlist yet.
 
 ## Continuity desk
 

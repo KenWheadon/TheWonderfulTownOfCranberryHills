@@ -11,7 +11,7 @@ def face(h,a,fr,vo,who,T):
     import lips
     for f in fr:
         t=T(f); v,loud=lips.mouth(vo,t,who); val={k:x*1.1 for k,x in v.items()}; cl=max(v['mm'],v['ff']); val['aa']=max(val['aa'],.5*loud*(1-cl)*(1-.7*v['oo'])); bl=min(1,max([0]+[1-abs(t-b)/.10 for b in a.get('blinks',[])])*1.4)
-        if 'shut' in a: bl=max(bl,smooth((t-a['shut'])/.12))
+        if 'shut' in a: bl=max(bl,smooth((t-a['shut'])/.12)*(1-smooth((t-a['open'])/.05) if 'open' in a else 1))
         for k,c in a.get('face',{}).items():
             if c: val[k]=val.get(k,0)+curve(c,t)
         val['blink']=min(1,bl)
