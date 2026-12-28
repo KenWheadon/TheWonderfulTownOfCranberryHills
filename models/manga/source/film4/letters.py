@@ -86,10 +86,10 @@ L={
 '28b':[b((.70,.90),'THAT COULD BE ANYBODY.','s',size=66,tail=.35)],
 '29a':[],'0a':[]}
 def title(C):
-    C.sfx((1000,2440),'ANGEL HAIR',400,rot=-4,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text((1000,2720),'A DETECTIVE SHRIMP MYSTERY','talk',64,Wh,stroke=11,sfill=K)
+    C.sfx((1000,2440),'ANGEL HAIR',400,rot=-4,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text((1000,2720),'A SHRIMP DETECTIVE MYSTERY','talk',64,Wh,stroke=11,sfill=K)
 def cover(C):
-    C.sfx((1000,330),'ANGEL HAIR',440,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text((1000,620),'A DETECTIVE SHRIMP MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption((90,2650),'CHAPTER 4',size=74,dark=True)
+    C.sfx((1000,330),'ANGEL HAIR',440,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text((1000,620),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption((90,2650),'CHAPTER 4',size=74,dark=True)
 def end(C):
     C.sfx((1000,560),'TO BE CONTINUED',215,rot=-3,fill=Wh,edge=K,halo=R,seed=3); C.d.rectangle([v*C.k for v in(210,2470,1790,2810)],fill=Wh,outline=K,width=6*C.k)
-    C.text((1000,2570),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hill','talk',62,K,gap=1.2); C.text((1000,2735),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
+    C.text((1000,2570),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text((1000,2735),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
 FX={'03':[title],'00':[cover],'29':[end]}

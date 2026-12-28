@@ -79,11 +79,11 @@ L={
 def door(C):      # the lettering on the glass
     C.text((1000,430),'SHRIMP','talk',112,K); C.text((1000,530),'DETECTIVE','talk',68,K)
 def title(C):
-    C.sfx((1000,2560),'AL DENTE',330,rot=0,fill=R,edge=K,halo=Wh,seed=5,jit=.06); C.text((1000,2790),'A DETECTIVE SHRIMP MYSTERY','talk',62,Wh,stroke=9,sfill=K)
+    C.sfx((1000,2560),'AL DENTE',330,rot=0,fill=R,edge=K,halo=Wh,seed=5,jit=.06); C.text((1000,2790),'A SHRIMP DETECTIVE MYSTERY','talk',62,Wh,stroke=9,sfill=K)
 def cover(C):
-    C.sfx((1000,330),'AL DENTE',500,rot=3,fill=Wh,edge=K,halo=R,seed=5,jit=.07); C.text((1000,640),'A DETECTIVE SHRIMP MYSTERY','talk',74,Wh,stroke=12,sfill=K)
+    C.sfx((1000,330),'AL DENTE',500,rot=3,fill=Wh,edge=K,halo=R,seed=5,jit=.07); C.text((1000,640),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K)
     C.sfx((1640,2560),'アルデンテ',150,vert=False,fn='jp',fill=Wh,edge=K,halo=None,jit=.03) if 0 else None; C.caption((90,2650),'EVERYTHING IS A CRIME.',size=74,dark=True)
 def end(C):
     C.sfx((1000,560),'THE END',300,rot=-3,fill=Wh,edge=K,halo=R,seed=3); C.d.rectangle([v*C.k for v in(210,2470,1790,2810)],fill=Wh,outline=K,width=6*C.k)
-    C.text((1000,2570),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hill','talk',62,K,gap=1.2); C.text((1000,2735),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
+    C.text((1000,2570),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text((1000,2735),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
 FX={'07':[door],'02':[title],'00':[cover],'21':[end]}

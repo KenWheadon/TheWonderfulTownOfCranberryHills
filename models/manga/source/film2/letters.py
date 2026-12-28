@@ -25,7 +25,7 @@ def bill(C,w,h,PT):        # the banknote he holds out
     C.d.polygon(q(1,1),fill=Wh); C.d.line(q(1,1)+q(1,1)[:2],fill=K,width=int(9*C.k),joint='curve'); C.d.line(q(.88,.78)+q(.88,.78)[:2],fill=K,width=int(4*C.k),joint='curve')
     C.d.polygon([f(.34*math.cos(i/6),.62*math.sin(i/6)) for i in range(38)],fill=K); C.text((x,y),'$',"sfx",H*1.1,Wh); [C.text((x+u*W*.68*c,y+u*W*.68*s),'100','talk',H*.42,K) for u in(-1,1)]
 def cover(C):
-    C.sfx((1000,430),'THE CUT',640,rot=0,fill=Wh,edge=K,halo=R,seed=9,jit=.05); C.text((1000,830),'A DETECTIVE SHRIMP MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption((90,2650),'CHAPTER 2',size=74,dark=True)
+    C.sfx((1000,430),'THE CUT',640,rot=0,fill=Wh,edge=K,halo=R,seed=9,jit=.05); C.text((1000,830),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption((90,2650),'CHAPTER 2',size=74,dark=True)
     im=C.im.copy(); k=C.k; W,H=im.size; A,B=(0,640*k),(W,250*k); up=Image.new('L',im.size,0); ImageDraw.Draw(up).polygon([(0,0),(W,0),B,A],fill=255); g=26*k; dx=int(70*k)
     top=Image.new('RGB',im.size,R); top.paste(im,(-dx,int(dx*.195)-int(g))); m=Image.new('L',im.size,0); ImageDraw.Draw(m).polygon([(0,0),(W,0),(W,B[1]-g),(0,A[1]-g)],fill=255); C.im.paste(top,(0,0),m)
     C.d.polygon([(0,A[1]-g),(W,B[1]-g),(W,B[1]+2*k),(0,A[1]+2*k)],fill=Wh); C.d.line([(0,A[1]-g),(W,B[1]-g)],fill=K,width=int(6*k)); C.d.line([A,B],fill=K,width=int(6*k))
@@ -105,5 +105,5 @@ L={
 def last(C):       # the lights go out on the final shot
     x0,y0,x1,y1=80,1950,1920,2820; C.focus((1000,2330),330,1500,120,5,(60,60,60),14) if 0 else None
     C.burst((1000,2270),180,480,17,5,Wh,K,0,.62,core=R); C.sfx((1000,2270),'BANG!',310,rot=-5)
-    C.text((1000,2660),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hill','talk',52,Wh,gap=1.2); C.text((1000,2775),'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.','talk',30,Wh)
+    C.text((1000,2660),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',52,Wh,gap=1.2); C.text((1000,2775),'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.','talk',30,Wh)
 FX={'21':[last],'00':[cover]}
