@@ -132,7 +132,7 @@ def make(g):
             else: C.focus(c,w*.30,h*1.3,190,7,INK,34); C.focus(c,w*.5,h*1.3,60,9,RED,30)
             B.paste(a,(0,0),A); a=B; C=Pg(a)
         if P[id].get('ground'):      # the figure on flat black, red or white: nothing else to look at
-            G={'black':INK,'red':RED,'white':PAPER}[P[id]['ground']]; A=Image.open(D+id+'_a.png').resize(a.size,Image.LANCZOS); B=Image.new('RGB',a.size,G); C=Pg(B); run(C,[i for i in L.get(id,[]) if i[0] in BEHIND],w,h,PT,'in'); o=P[id].get('halo',9); 
+            G={'black':INK,'red':RED,'white':PAPER,'blue':(24,98,222)}[P[id]['ground']]; A=Image.open(D+id+'_a.png').resize(a.size,Image.LANCZOS); B=Image.new('RGB',a.size,G); C=Pg(B); run(C,[i for i in L.get(id,[]) if i[0] in BEHIND],w,h,PT,'in'); o=P[id].get('halo',9); 
             if o: B.paste(P[id].get('halofill',INK if P[id]['ground']!='black' else PAPER),(0,0),grow(A,o))
             B.paste(a,(0,0),A); a=B; C=Pg(a); run(C,[i for i in L.get(id,[]) if i[0] not in BEHIND],w,h,PT,'in')
         elif P[id].get('bang') and not P[id].get('look') and os.path.exists(D+id+'_a.png'):   # impact lines go behind the people

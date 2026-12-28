@@ -34,10 +34,16 @@ def gunner(d):
         if 'glasses' in d and d['glasses'].get('hand',1): import mel; r.update(mel.shade_hand(d['glasses'])(t,a))
         return r
     return go
+def inkable(x):
+    """beams and the ball in mid-air, drawn and not filmed: thicker noodles, each eighth one an object of its own (melt.split)"""
+    if hasattr(x,'nood'): x.nood.g.rad=.0115; x.core.g.rad=.0085
+    else:
+        x.sk.g.rad=x.tails.g.rad=.0115; x.sk.o['per']=44*6; x.tails.o['per']=18*6
+    return x
 def build(shot,mode,frames):
     bpy.ops.wm.read_factory_settings(use_empty=True); addon_utils.enable('cycles')
     import bank as BK, gown, eel as EE, food as FD, base, gear as G, actor as X, props as K, people as Q, street as ST, noir as N, shrimp as S, spag, mel as ME
-    K._c.clear(); FD.reset(); base.reset(); sc=bpy.context.scene; q_=QUALITY[mode]; sc.render.fps=FPS; NF=round(shot['s']*FPS); fr=list(range(0,NF+2)) if frames is None else sorted({f+d for f in frames for d in(-1,0,1)}); T=lambda f:(f-1)/FPS; vo=shot.get('vo',[]); set_=shot['set']; TICK=[]; R=Cam(); R.tick=TICK; link=Q.link; new=lambda n,me=None:link(bpy.data.objects.new(n,me)); W=shot.get('world',{})
+    K._c.clear(); FD.reset(); base.reset(); sc=bpy.context.scene; q_=QUALITY[mode]; sc.render.fps=FPS; NF=round(shot['s']*FPS); fr=list(range(0,NF+2)) if frames is None else sorted({f+d for f in frames for d in(-1,0,1)}); T=lambda f:(f-1)/FPS; vo=shot.get('vo',[]); set_=shot['set']; TICK=[]; R=Cam(); ink=inkable; R.tick=TICK; link=Q.link; new=lambda n,me=None:link(bpy.data.objects.new(n,me)); W=shot.get('world',{})
     def key(o,M,f,s=1.):
         o.rotation_mode='QUATERNION'; l,r,sc_=M.decompose()
         if o.get('q') is not None and Quaternion(o['q']).dot(r)<0: r.negate()
@@ -123,7 +129,7 @@ def build(shot,mode,frames):
             for o,m in zip(L,M0): key(o,Matrix.Translation((.0035*math.sin(t*140)*on,0,(.004+.010*(o.name.startswith('handset')))*abs(math.sin(t*95))*on))@m,f)
     if 'noodle' in shot:
         class Strand:                # a few noodles between two moving places
-            def __init__(s_,fn,n): s_.fn=fn; P=fn(0.); me=bpy.data.meshes.new('strand'); s_.sg=object.__new__(spag.Spag); s_.sg.sides=8; s_.sg.rad=.0046; v,F=s_.sg.skin(np.array(P,float)); me.from_pydata(v.tolist(),[],F.tolist()); me.shade_smooth(); me.materials.append(spag.pasta()); at=me.attributes.new('sauce','FLOAT','POINT'); at.data.foreach_set('value',np.full(len(v),shot['noodle'].get('sauce',-.1),np.float32)); s_.o=link(bpy.data.objects.new('runner_strand',me))
+            def __init__(s_,fn,n): s_.fn=fn; P=fn(0.); me=bpy.data.meshes.new('strand'); s_.sg=object.__new__(spag.Spag); s_.sg.sides=8; s_.sg.rad=.0075; v,F=s_.sg.skin(np.array(P,float)); me.from_pydata(v.tolist(),[],F.tolist()); me.shade_smooth(); me.materials.append(spag.pasta()); at=me.attributes.new('sauce','FLOAT','POINT'); at.data.foreach_set('value',np.full(len(v),shot['noodle'].get('sauce',-.1),np.float32)); s_.o=link(bpy.data.objects.new('runner_strand',me)); s_.o['per']=len(P[0])*8
             def tick(s_,t): s_.o.data.vertices.foreach_set('co',s_.sg.skin(np.array(s_.fn(t),float))[0].astype(np.float32).ravel()); s_.o.data.update()
         k=shot['noodle']; a=A['s']; fk=None
         if k['kind']=='phone':
@@ -169,11 +175,11 @@ def build(shot,mode,frames):
                     if 'back' in b: bk=b['back'](t) if callable(b['back']) else V(b['back']); P.append(bk+V((sx*.05,0,0)))
                     out.append(P)
                 return out
-            TICK.append(ME.Beams(path,b['t0'],b['t1'],b.get('speed',16.),b.get('light',60)))
+            TICK.append(ink(ME.Beams(path,b['t0'],b['t1'],b.get('speed',16.),b.get('light',60))))
     if 'rays' in shot:            # beams whose owner is out of the picture
-        for b in shot['rays']: TICK.append(ME.Beams(lambda t,b=b:[[V(p)+V((sx*.069,0,0)) if j==0 else V(p)+V((sx*b.get('gap',.05)*.5,0,0)) if j<len(b['pts'])-1 or not b.get('shades') else ME.headm(A['s'],t)@V((-sx*.069,-.185,.263)) for j,p in enumerate(b['pts'])] for sx in(-1,1)],b['t0'],b['t1'],b.get('speed',16.),b.get('light',60)))
+        for b in shot['rays']: TICK.append(ink(ME.Beams(lambda t,b=b:[[V(p)+V((sx*.069,0,0)) if j==0 else V(p)+V((sx*b.get('gap',.05)*.5,0,0)) if j<len(b['pts'])-1 or not b.get('shades') else ME.headm(A['s'],t)@V((-sx*.069,-.185,.263)) for j,p in enumerate(b['pts'])] for sx in(-1,1)],b['t0'],b['t1'],b.get('speed',16.),b.get('light',60))))
     if 'ball' in shot:
-        k=shot['ball']; bl=ME.Ball(k['at'],(lambda t,k=k:curve(k['R'],t)),k.get('t0',-9),k.get('t1',99)); TICK.append(bl)
+        k=shot['ball']; bl=ME.Ball(k['at'],(lambda t,k=k:curve(k['R'],t)),k.get('t0',-9),k.get('t1',99),n=170); ink(bl); TICK.append(bl)
         if 't1' in k:
             pts=bl.points(k['t1']); pts=np.concatenate([pts]*2); TICK.append(spag.Spag(pts,k['at'][:2],k['t1'],floor=k.get('floor',N.DT),hold=.05,seed=8,**k.get('k',{})))
     if 's' in A and 'glasses' in A['s'].d:
@@ -210,5 +216,5 @@ def build(shot,mode,frames):
                 if m.type=='SUBSURF': m.render_levels=min(1,m.render_levels)
     r.use_motion_blur=False; v=sc.view_settings; v.view_transform='AgX'; v.look='AgX - Medium High Contrast'; v.exposure=shot.get('exposure',.6 if set_=='street' else .85 if set_=='lair' else .4 if set_=='title' else .85); r.image_settings.file_format='PNG'; r.image_settings.compression=15
     def tick(f): sc.frame_set(f); [x.tick(T(f)) for x in TICK]
-    R.A=A; R.T=T; R.hits=[(*(k.get('at') or tuple(A[k['what']].at)[:2]),k.get('z',0)+k.get('mid',.9)) for k in shot.get('hit',[])]; R.go=tick; R.N=NF; R.sc=sc; R.anim=bool(shot.get('hit')) or bool((A['s'].d.get('gun') or {}).get('shots') if 's' in A else 0) or 'dim' in shot or 'beams' in shot or 'ball' in shot or 'rays' in shot or 'charge' in shot; return R
+    R.A=A; R.THING=THING; R.bag=bag; R.T=T; R.hits=[(*(k.get('at') or tuple(A[k['what']].at)[:2]),k.get('z',0)+k.get('mid',.9)) for k in shot.get('hit',[])]; R.go=tick; R.N=NF; R.sc=sc; R.anim=bool(shot.get('hit')) or bool((A['s'].d.get('gun') or {}).get('shots') if 's' in A else 0) or 'dim' in shot or 'beams' in shot or 'ball' in shot or 'rays' in shot or 'charge' in shot; return R
 if __name__=='__main__': NS.BUILD[0]=build; NS.main()
