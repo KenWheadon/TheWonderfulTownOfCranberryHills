@@ -1,0 +1,413 @@
+{
+ "spaghetti-hands": {
+  "code": ".",
+  "copy": [
+   [
+    "spaghetti-hands/film",
+    "."
+   ]
+  ],
+  "voices": "tts.py",
+  "test": [
+   "v/bin/python shots.py test s01 40"
+  ],
+  "picture": "out, or /tmp/test for test pictures"
+ },
+ "sewer-man": {
+  "code": ".",
+  "copy": [
+   [
+    "sewer-man/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python film.py test 4 s1@.5"
+  ],
+  "picture": "t_s1_.5.jpg",
+  "prep": [
+   "v/bin/python voices_gnomes.py"
+  ]
+ },
+ "bean-can-woman": {
+  "code": ".",
+  "copy": [
+   [
+    "bean-can-woman/film",
+    "."
+   ]
+  ],
+  "voices": "tts3.py",
+  "test": [
+   "v/bin/python film.py test b01 40"
+  ],
+  "picture": "fr, or /tmp/test for test pictures",
+  "prep": [
+   "v/bin/python sim.py"
+  ]
+ },
+ "fish-businessman": {
+  "code": ".",
+  "copy": [
+   [
+    "fish-businessman/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python film.py test 4 640 4 wide@.5"
+  ],
+  "picture": "t/wide_.5.jpg"
+ },
+ "the-other-side": {
+  "code": ".",
+  "copy": [
+   [
+    "the-other-side/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python film.py test 4 640 4 f1@1"
+  ],
+  "picture": "t/f1_1.jpg"
+ },
+ "on-fire": {
+  "code": ".",
+  "copy": [
+   [
+    "on-fire/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python film.py test 640 4 ext@.5",
+   "v/bin/python fx.py still ext_.5"
+  ],
+  "picture": "t/ext_.5.jpg"
+ },
+ "in-my-way": {
+  "code": ".",
+  "copy": [
+   [
+    "in-my-way/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python film.py test 640 4 cu1@.5",
+   "v/bin/python fx.py still cu1_.5"
+  ],
+  "picture": "t/cu1_.5.jpg",
+  "prep": [
+   "v/bin/python film.py x"
+  ]
+ },
+ "dry-eye-eel": {
+  "code": ".",
+  "copy": [
+   [
+    "dry-eye-eel/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python film.py test 4 640 4 intro@1"
+  ],
+  "picture": "t/intro_1.jpg"
+ },
+ "gummy-money": {
+  "code": ".",
+  "copy": [
+   [
+    "gummy-money/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python film.py test 4 640 4 wide@1"
+  ],
+  "picture": "t/wide_1.jpg"
+ },
+ "gummy-hoard": {
+  "code": "s",
+  "copy": [
+   [
+    "gummy-hoard/film",
+    "s"
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "../v/bin/python film.py test 640 4 4 wide@1"
+  ],
+  "picture": "t/wide_1.jpg"
+ },
+ "burger-crash": {
+  "code": ".",
+  "copy": [
+   [
+    "burger-crash/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python film.py test 640 4 f1@.5",
+   "v/bin/python fx.py still f1_.5"
+  ],
+  "picture": "t/f1_.5.jpg"
+ },
+ "goose-toothpaste": {
+  "code": "s",
+  "copy": [
+   [
+    "goose-toothpaste/film",
+    "s"
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "../v/bin/python film.py test 640 4 4 wide@1"
+  ],
+  "picture": "t/wide_1.jpg"
+ },
+ "one-seat": {
+  "code": "s",
+  "copy": [
+   [
+    "one-seat/film",
+    "s"
+   ],
+   [
+    "one-seat/posters",
+    "tex"
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "../v/bin/python film.py test 640 4 4 ask@1"
+  ],
+  "picture": "t/ask_1.jpg"
+ },
+ "force-of-habit": {
+  "code": "s",
+  "copy": [
+   [
+    "force-of-habit/film",
+    "s"
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "../v/bin/python film.py test 640 4 4 walk@1"
+  ],
+  "picture": "t/walk_1.jpg"
+ },
+ "eel-cave": {
+  "code": ".",
+  "copy": [
+   [
+    "eel-cave/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "v/bin/python cv.py test 640 4 walk@.5",
+   "v/bin/python fx.py still walk_.5"
+  ],
+  "picture": "t/walk_.5.jpg"
+ },
+ "final-form": {
+  "code": ".",
+  "voices": "voices.py",
+  "copy": [
+   [
+    "burger-crash/film",
+    "."
+   ],
+   [
+    "final-form/film/kit",
+    "."
+   ],
+   [
+    "in-my-way/film/world.py",
+    "world.py"
+   ],
+   [
+    "gummy-hoard/film/sets.py",
+    "gummy_hoard_sets.py"
+   ],
+   [
+    "bean-can-woman/film/bath.py",
+    "bath.py"
+   ],
+   [
+    "final-form/film/assemble.py",
+    "assemble.py"
+   ],
+   [
+    "final-form/film/shimmer.py",
+    "shimmer.py"
+   ],
+   [
+    "final-form/film/steady.py",
+    "steady.py"
+   ],
+   [
+    "final-form/film/voices.py",
+    "voices.py"
+   ]
+  ],
+  "groups": {
+   "1": {
+    "copy": [
+     [
+      "final-form/film/group1",
+      "."
+     ]
+    ],
+    "test": [
+     "v/bin/python c0.py test 640 4 c_est@.5",
+     "v/bin/python fx.py still c_est_.5"
+    ],
+    "picture": "t/c_est_.5.jpg"
+   },
+   "2": {
+    "copy": [
+     [
+      "final-form/film/group2",
+      "."
+     ]
+    ],
+    "test": [
+     "SCN=s1 v/bin/python s1/s1.py test 640 4 est@.5",
+     "SCN=s1 v/bin/python gfx.py still est_.5"
+    ],
+    "picture": "s1/t/est_.5.jpg"
+   },
+   "3": {
+    "copy": [
+     [
+      "final-form/film/group3",
+      "."
+     ]
+    ],
+    "test": [
+     "v/bin/python film3.py test 640 4 kart@.5",
+     "v/bin/python fx.py still kart_.5"
+    ],
+    "picture": "t/kart_.5.jpg"
+   },
+   "4": {
+    "copy": [
+     [
+      "final-form/film/group4",
+      "."
+     ]
+    ],
+    "test": [
+     "v/bin/python g4_s6.py test 640 4 fridge@1",
+     "v/bin/python g4grade.py s6 test fridge_1"
+    ],
+    "picture": "g4/s6/t/fridge_1.jpg"
+   },
+   "5": {
+    "copy": [
+     [
+      "final-form/film/group5",
+      "g5"
+     ]
+    ],
+    "test": [
+     "v/bin/python g5/s7.py test 640 4 est@.5",
+     "v/bin/python fx.py still est_.5"
+    ],
+    "picture": "t/est_.5.jpg",
+    "dirs": [
+     "s7a",
+     "s9",
+     "s11"
+    ]
+   },
+   "6": {
+    "copy": [
+     [
+      "final-form/film/group7",
+      "share/src/group7"
+     ],
+     [
+      "final-form/film/group6",
+      "g6"
+     ]
+    ],
+    "test": [
+     "SCENE=s8 v/bin/python g6/s8.py test 640 est@.5",
+     "cd g6; SCENE=s8 ../v/bin/python fx.py still est_.5"
+    ],
+    "picture": "g6/s8/t/est_.5.jpg",
+    "dirs": [
+     "g6/out"
+    ]
+   },
+   "7": {
+    "copy": [
+     [
+      "final-form/film/group7",
+      "."
+     ]
+    ],
+    "test": [
+     "WHO=FN v/bin/python g7s.py test 640 4 last@.5",
+     "v/bin/python fx.py still last_.5"
+    ],
+    "picture": "t/last_.5.jpg"
+   },
+   "tag": {
+    "copy": [
+     [
+      "sewer-man/film",
+      "sm"
+     ],
+     [
+      "burger-crash/film/render.py",
+      "sm/render.py"
+     ],
+     [
+      "final-form/film/group6/tag",
+      "sm"
+     ]
+    ],
+    "test": [
+     "cd sm; ../v/bin/python film.py test 640 4 wide@.5; ../v/bin/python fx.py still wide_.5"
+    ],
+    "picture": "sm/t/wide_.5.jpg",
+    "dirs": [
+     "sm/t",
+     "sm/ex",
+     "sm/fr",
+     "sm/cl",
+     "sm/tex"
+    ],
+    "links": [
+     [
+      "tts",
+      "sm/tts"
+     ],
+     [
+      "v",
+      "sm/v"
+     ]
+    ]
+   }
+  }
+ }
+}

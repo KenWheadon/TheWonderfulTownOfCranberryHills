@@ -9,9 +9,10 @@ Everything needed to rebuild, change and extend the Cranberry Hills films: chara
 | You want | Go to |
 |---|---|
 | To make a film with an AI assistant, or you are one | [AGENTS.md](AGENTS.md) |
+| The films with Mr. Finley, Dry Eye Eel and the Tracksuit Crab, which work differently | [AVATAR-FILMS.md](AVATAR-FILMS.md) |
 | A character, and the code that builds it | [CHARACTERS.md](CHARACTERS.md) |
 | A place, prop or effect | [SETS-AND-PROPS.md](SETS-AND-PROPS.md) |
-| Every function, with its arguments | [CODE-INDEX.md](CODE-INDEX.md) |
+| Every function, with its arguments | [CODE-INDEX.md](CODE-INDEX.md), for the avatar films [AVATAR-CODE-INDEX.md](AVATAR-CODE-INDEX.md) |
 | One film: code, storyboard, shot list, recordings | [films/](films/README.md) |
 | To record new lines in the same voices | [VOICES.md](VOICES.md) |
 | The sound effects list | [SOUNDS.md](SOUNDS.md) |
@@ -33,7 +34,7 @@ cd workspace/al-dente/film
 ../../../venv/bin/python film.py board --shot S01
 ```
 
-The picture lands in `workspace/al-dente/out/board/S01/`. `setup_film.py --list` names the other films. On Windows use `venv\Scripts\python`; the Python parts work there, the `.sh` helper scripts need WSL or Git Bash. The code was written and tested on Linux.
+The picture lands in `workspace/al-dente/out/board/S01/`. `setup_film.py --list` names the other films. The 16 [avatar films](AVATAR-FILMS.md) have their own tool, `setup_avatar_film.py`. On Windows use `venv\Scripts\python`; the Python parts work there, the `.sh` helper scripts need WSL or Git Bash. The code was written and tested on Linux.
 
 The helper scripts look for `venv` or `.venv` inside the film's workspace. Link or copy yours there before you use them.
 
@@ -44,7 +45,7 @@ The helper scripts look for `venv` or `.venv` inside the film's workspace. Link 
 - `assets/`: files that several films share, painted animals, a car
 - `music/`: the Detective Shrimp theme. The other tunes are played by code in each film's `mix.py`
 - `manga/`: finished chapters as PDF, and the code that inks them
-- `tools/`: `setup_film.py` builds a working folder, `code_index.py` rebuilds the code index
+- `tools/`: `setup_film.py` and `setup_avatar_film.py` build a working folder, `code_index.py` rebuilds the code indexes
 - `examples/`: one character in one picture, in 30 lines
 
 The characters are made by code, so there are no `.blend` files. To get one, add `bpy.ops.wm.save_as_mainfile(filepath='x.blend')` after a scene is built, or export with `bpy.ops.export_scene.gltf`.

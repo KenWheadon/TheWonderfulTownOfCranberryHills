@@ -1,0 +1,1 @@
+cd ~/w/s; E=$((SECONDS+$1)); rm -rf ../cl; for i in 0 1;do KONLY=1 ../v/bin/python film.py batch $i $1 > ../lk$i.txt 2>&1 & done; wait; rm -rf ../cl; for i in 0 1;do ../v/bin/python film.py batch $i $((E-SECONDS)) > ../lb$i.txt 2>&1 & done; wait; grep -h -A9 Traceback ../l?[01].txt; ls ../fr | wc -l

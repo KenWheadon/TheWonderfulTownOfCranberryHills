@@ -54,25 +54,31 @@ Film: [rug-pull](../models/films/rug-pull/)
 
 Manhole Man orders one large pepperoni pizza and is repeatedly served the wrong thing — pineapple, a shoe, a sewer grate with pepperoni. When a correct pizza finally arrives after a 40-minute wait, the gnomes eat all of it, and he orders again.
 
-*Establishes two running gags: he can never get the right order, and gnomes run in and eat his food. No script supplied for this episode.*
+*Establishes two running gags: he can never get the right order, and gnomes run in and eat his food.*
 
 Citizens: Manhole Man, Gnomes
 
+Film: [sewer-man](../models/films/sewer-man/)
+
 ### 6. [Bathroom beans](https://www.youtube.com/watch?v=iWJZdtLuZqk&list=PLNmQumVO6xuE)
 
-Beans keep appearing in a bathroom, and everyone involved insists there are no beans. A dog is blamed, a news voice announces 'This just in: beans,' and the episode ends with a plea not to come in.
+Beans keep appearing in a bathroom, and everyone involved insists there are no beans. A dog is blamed, a news anchor, dragged in with his whole desk, announces 'This just in: beans,' and the episode ends with a plea not to come in.
 
-*Bean Can Woman's bean-dripping and denial routine; the Channel 8 news voice appears to report on the beans.*
+*Bean Can Woman's bean-dripping and denial routine; the Channel 8 News Anchor reports on the beans until they reach his desk.*
 
 Citizens: Bean Can Woman, Channel 8 News Anchor
 
+Film: [bean-can-woman](../models/films/bean-can-woman/)
+
 ### 7. [Speg hands](https://www.youtube.com/watch?v=mZz1JAjhctg&list=PLNmQumVO6xuE)
 
-A man with spaghetti for hands is pulled over and asked for his license and registration. Captions are sparse; per the creator's notes, he was driving erratically because of the spaghetti hands.
+A man with spaghetti for hands is pulled over and asked for his license and registration. He starts the car with his toes, steers with his teeth, and cannot open the glove box. He screams, the spaghetti falls off, and there are real fingers underneath.
 
 *Introduces Spaghetti Hands, whose hands Shrimp shot ten years earlier for waving (ep. 47). A film called 'Spaghetti Hands 2' exists by episode 31.*
 
 Citizens: Spaghetti Hands, The Police
+
+Film: [spaghetti-hands](../models/films/spaghetti-hands/)
 
 ### 8. [Portability nintendo man](https://www.youtube.com/watch?v=VH_9DOkyty8&list=PLNmQumVO6xuE)
 
@@ -86,17 +92,23 @@ Film: [portable](../models/films/portable/)
 
 ### 9. [Pen time](https://www.youtube.com/watch?v=lsVLCLDEaQ8&list=PLNmQumVO6xuE)
 
-Mr. Finley must sign a contract by five but cannot keep hold of a working pen: his good pen is lost, the replacements are defective, one turns out to be his lunch. He signs at last with a pen he was warned not to touch, then immediately asks if anyone has a pen.
+Mr. Finley must sign a contract by five but cannot keep hold of a working pen: his good pen snaps, the replacements snap, and one comes out of Dave's sandwich. He signs at last with a pen he was warned not to touch, is yanked through the ceiling by it, comes back, and asks if anyone has a pen.
 
 *Captions confirm the Fishheaded Businessman's workplace name as Mr. Finley. Establishes that he is really bad with pens.*
 
 Citizens: Mr. Finley
 
+Film: [fish-businessman](../models/films/fish-businessman/)
+
 ### 10. [Crossing streets af](https://www.youtube.com/watch?v=OsXQSTGPb9I&list=PLNmQumVO6xuE)
 
-A resident whose office is right across the street tries to cross, but the traffic is fast and the crossing button seems to make things worse. After screaming, yielding, and further confusion, he is still not across.
+Mr. Finley's office is right across the street, but the traffic is far too fast and a car takes his briefcase. An old lady strolls across untouched. He finally gets there behind a chicken, for whom every car stops, and finds a notice: the office has moved directly across the street.
 
-*Cranberry Hills traffic is a recurring hazard; see also episode 21.*
+*The film is called The Other Side. The chicken comes back in episode 38, waving the fire engine through. Cranberry Hills traffic is a recurring hazard; see also episode 21.*
+
+Citizens: Mr. Finley
+
+Film: [the-other-side](../models/films/the-other-side/)
 
 ### 11. [Tandem bike pig](https://www.youtube.com/watch?v=8Zd0n_rerHg&list=PLNmQumVO6xuE)
 
@@ -208,6 +220,8 @@ Mr. Finley smokes his 40th cigarette of the day in the office, takes one last on
 
 Citizens: Mr. Finley
 
+Film: [on-fire](../models/films/on-fire/)
+
 ### 21. [In my way](https://www.youtube.com/watch?v=kT6c1O0o1p8&list=PLNmQumVO6xuE)
 
 Mr. Finley's commute is a gauntlet of people in his way and spilled coffee, repeated until he arrives late and informs his boss that now the boss is in his way. Smoking is not permitted on the train; he is, however, on fire.
@@ -216,9 +230,11 @@ Mr. Finley's commute is a gauntlet of people in his way and spilled coffee, repe
 
 Citizens: Mr. Finley
 
+Film: [in-my-way](../models/films/in-my-way/)
+
 ### 22. [Gummy bears on sale](https://www.youtube.com/watch?v=zM70gdecTyM&list=PLNmQumVO6xuE)
 
-Fourteen dollars and a tooth are spent entirely on gummy bears, no refunds. The gummies turn out to be boogers — dry, but eaten anyway.
+Dry Eye Eel fishes fourteen dollars and a tooth out of the drains and spends all of it on gummy bears, no refunds. The gummies turn out to be Gummy Boogers. Then Tracksuit Crab rises behind the bench, takes the eel for gummies and eats him. Bit dry.
 
 *Start of the Gummy Booger Incident: the gummy supply has been replaced with boogers.*
 
@@ -226,15 +242,19 @@ Citizens: Gummy Bears, Tracksuit Crab, Dry Eye Eel
 
 Threads: The Gummy Booger Incident
 
+Film: [gummy-money](../models/films/gummy-money/)
+
 ### 23. [No more food](https://www.youtube.com/watch?v=PWGRGbmx8h4&list=PLNmQumVO6xuE)
 
-Tracksuit Crab tells his family there is no food and they must fend for themselves, then retreats to the back room to be sad with a secret hoard of gummies. The hoard proves too much: something drowns, and what remains is described as soup, but still gummies, and still his.
+Tracksuit Crab tells his family there is no food and they must fend for themselves, then retreats to the back room to be sad with a secret hoard of gummies. The gummies stick to him, cover him, and he melts into a puddle. The family opens the door. Is that soup? Still gummies, says the puddle, and still his.
 
 *Tracksuit Crab hoards the gummy boogers while his family goes hungry; he ends up liquefied.*
 
 Citizens: Tracksuit Crab
 
 Threads: The Burger Crash, The Gummy Booger Incident
+
+Film: [gummy-hoard](../models/films/gummy-hoard/)
 
 ### 24. [Crispy burgers](https://www.youtube.com/watch?v=HvDw3Sgr8QU&list=PLNmQumVO6xuE)
 
@@ -245,6 +265,8 @@ The liquefied Tracksuit Crab is taken to lunch. The burger place has crashed out
 Citizens: Tracksuit Crab, Mr. Finley, Dry Eye Eel
 
 Threads: The Burger Crash, The Gummy Booger Incident
+
+Film: [burger-crash](../models/films/burger-crash/)
 
 ### 25. [Parking court](https://www.youtube.com/watch?v=AGc0Yqy3VQw&list=PLNmQumVO6xuE)
 
@@ -278,6 +300,8 @@ Dry Eye Eel introduces himself: very dry, these are his eyes, this is his tracks
 
 Citizens: Dry Eye Eel
 
+Film: [dry-eye-eel](../models/films/dry-eye-eel/)
+
 ### 28. [The cut](https://www.youtube.com/watch?v=L33NtEauMN0&list=PLNmQumVO6xuE)
 
 In the back of a bar, the Yakuza Frogs cut the deck in half with a sword and take the tourist's wallet; that was the game. Shrimp arrests a loitering stool, falls for the same cut himself, and wins the card-throwing standoff — big frog, small frog, dealer's tongue, boss's sword, and finally the boss, who counted six shots. Miscounting is a crime. The tourist's thanks is bribery; Shrimp's recovered wallet is full of spaghetti. Counterfeit. (Script: The Cut.)
@@ -292,11 +316,13 @@ Film: [the-cut](../models/films/the-cut/) · Manga: [chapter 2](../models/manga/
 
 ### 29. [Goosepaste](https://www.youtube.com/watch?v=uSWuVsNTnBY&list=PLNmQumVO6xuE)
 
-Out of toothpaste, a father teaches his kids the old way: a goose is full of toothpaste. Step one is politeness, step two a gentle tickle; the stripe is extra whitening, and the goose has teeth because it brushes.
+Out of toothpaste, Tracksuit Crab teaches his kids the old way: a goose is full of toothpaste. Step one is politeness, step two a gentle tickle; the stripe is extra whitening, and the goose has teeth because it brushes.
 
 *Goosepaste is a naturally occurring household staple in Cranberry Hills.*
 
-Citizens: Goosepaste, Goosepaste Family
+Citizens: Goosepaste, Goosepaste Family, Tracksuit Crab
+
+Film: [goose-toothpaste](../models/films/goose-toothpaste/)
 
 ### 30. [Duty free](https://www.youtube.com/watch?v=hkYiVkcDssI&list=PLNmQumVO6xuE)
 
@@ -310,11 +336,13 @@ Film: [duty-free](../models/films/duty-free/)
 
 ### 31. [Llama stack](https://www.youtube.com/watch?v=Ax0_5aBV_rc&list=PLNmQumVO6xuE)
 
-Three llamas in a stack try to buy one ticket to 'Spaghetti Hands 2' on the grounds that they will take up one seat. The ticket seller is unmoved — the pricing says each — and they pay $12 for three tickets.
+Three llamas in a stack try to buy one ticket to 'Spaghetti Hands 2' on the grounds that they will take up one seat. The ticket seller is unmoved — the pricing says each — and says twelve dollars a llama. The stack climbs onto one seat to prove its point, and collapses. Then a giraffe gets in on one ticket.
 
-*A Spaghetti Hands film franchise exists. The middle llama is the legs.*
+*A Spaghetti Hands film franchise exists. The bottom llama is the legs.*
 
 Citizens: Llama(s), Stack of Three Llamas
+
+Film: [one-seat](../models/films/one-seat/)
 
 ### 32. [Force of habbit](https://www.youtube.com/watch?v=cinZWl7DcWU&list=PLNmQumVO6xuE)
 
@@ -323,6 +351,8 @@ The Jester Anteater declares himself cured — only his own three balls today �
 *Per creator's notes, dropped non-ball items explode into whipped cream and salmon.*
 
 Citizens: Jester Anteater
+
+Film: [force-of-habit](../models/films/force-of-habit/)
 
 ### 33. [My house](https://www.youtube.com/watch?v=pIL5hS6pD7c&list=PLNmQumVO6xuE)
 
@@ -354,15 +384,19 @@ Citizens: Tracksuit Crab, Mr. Finley, Fire Department, Dry Eye Eel
 
 Threads: The Form
 
+Film: [final-form](../models/films/final-form/)
+
 ### 36. [The Form - Part 2](https://www.youtube.com/watch?v=ivwEUxm705k&list=PLNmQumVO6xuE)
 
-Dry Eye Eel is taken to the Bureau of Forms to be put in a new one, alongside the still-liquefied Tracksuit Crab. The queue is endless, a shoe and a ladder are accepted as forms of shoe and ladder, and the burger crash means everything is basically free.
+Dry Eye Eel is taken to the Bureau of Forms to be put in a new one, alongside the still-liquefied Tracksuit Crab. The queue loops through the whole building and is one man: Manhole Man, there since Thursday, with a coupon. At Window One, Bean Can Woman hands him a shoe, which is a form of shoe, and a ladder, which is a form of ladder.
 
-*The Bureau of Forms processes people as paperwork; the line may be a single person since Thursday.*
+*The Bureau of Forms processes people as paperwork; the line is a single person since Thursday.*
 
-Citizens: Tracksuit Crab, Dry Eye Eel
+Citizens: Tracksuit Crab, Dry Eye Eel, Mr. Finley, Manhole Man, Spaghetti Hands, Bean Can Woman
 
 Threads: The Form
+
+Film: [final-form](../models/films/final-form/)
 
 ### 37. [The Form - Part 3](https://www.youtube.com/watch?v=SicVx_2BZzQ&list=PLNmQumVO6xuE)
 
@@ -370,19 +404,23 @@ Directions at the Bureau of Forms involve window two in the basement and followi
 
 *Bean denial reaches the Bureau of Forms. The eel/crab grievance is aired directly.*
 
-Citizens: Bean Can Woman, Channel 8 News Anchor, Tracksuit Crab, Mr. Finley, Dry Eye Eel
+Citizens: Bean Can Woman, Channel 8 News Anchor, Tracksuit Crab, Mr. Finley, Dry Eye Eel, Manhole Man
 
 Threads: The Form
+
+Film: [final-form](../models/films/final-form/)
 
 ### 38. [The Form - Part 4](https://www.youtube.com/watch?v=UAnDxj-4k0E&list=PLNmQumVO6xuE)
 
-The Form arc resolves in a montage of callbacks: gummy boogers, the eaten pizza, a form filed under pantry because box one was left blank, and Mr. Finley explaining that 'businessman' is what he does and 'on fire' is just what's happening. Dry Eye Eel closes slightly damp, having nearly been a crab, and a crab nearly him.
+Gnomes eat every form in the building except Box 1: what are you? The crab comes out of the mould as a six-foot gummy bear, and Dry Eye Eel, jaws open, lets him go because he is somebody's dad. The clerk left her own box blank and was filed under Pantry. 'Businessman' is what Mr. Finley does, she says, and 'on fire' is just what's happening. With a minute to go, the eel's first tear puts out the burning form and he writes: Still Mr. Finley. Dry Eye Eel closes slightly damp, having nearly been a crab, and a crab nearly him.
 
-*Finley's classification is settled in practice. A cherry named Linda appears; she is somebody's dad. The pepperoni order is placed one final time.*
+*Finley's classification is settled in practice. The captions hear a Linda; the script says lint. The pepperoni order is placed one final time.*
 
-Citizens: Tracksuit Crab, Mr. Finley, Spaghetti Hands, Linda, Dry Eye Eel
+Citizens: Tracksuit Crab, Mr. Finley, Spaghetti Hands, Linda, Dry Eye Eel, Manhole Man, Gnomes, Bean Can Woman, Channel 8 News Anchor, Fire Department
 
 Threads: The Form
+
+Film: [final-form](../models/films/final-form/)
 
 ### 39. [Short stack](https://www.youtube.com/watch?v=_vegxk-8bdE&list=PLNmQumVO6xuE)
 
@@ -396,11 +434,13 @@ Film: [short-stack](../models/films/short-stack/)
 
 ### 40. [Cave diving](https://www.youtube.com/watch?v=Tb5S1oP4J_w&list=PLNmQumVO6xuE)
 
-Dry Eye Eel goes cave diving with a companion who serves as the flashlight. The moisture does not help; the gummy bears turn out to be rugs, which is close enough. Stalactites get on somebody's good suit, the divers feel they are becoming part of the cave, and somebody in the dark wants their dad to finally come home, having not seen him since they were a baby. It ends with the question of whether there is somebody inside somebody. (Summary from auto-captions; no script on file.)
+Dry Eye Eel goes into a cave with Mr. Finley, who is the flashlight. Moisture does not help. The gummy bears turn out to be rocks, which is close enough. Stone grows on the eel's arm and Mr. Finley's good suit, a bat flies out of the eel's mouth, and he swells until he is the cave: Dry Eye Eel Cave. Good thing I don't have a family, says Mr. Finley. In a dining room in sight of the cave, a fish-headed family eats beside an empty chair. One child wants Dad to finally come home. He hasn't seen the other since that one was a baby.
 
-*No script supplied for this episode. The unseen-dad line echoes Mr. Finley's son, whom he has not seen since the son was a baby; captions do not name the speaker.*
+*Mr. Finley's family appears for the first time: his wife and two children, with Dad's portrait on the wall and a drawing called My Dad with a question mark for a face. The captions heard rugs for rocks.*
 
-Citizens: Dry Eye Eel
+Citizens: Dry Eye Eel, Mr. Finley
+
+Film: [eel-cave](../models/films/eel-cave/)
 
 ### 41. [Business is good](https://www.youtube.com/watch?v=AAV8s7GER7o&list=PLNmQumVO6xuE)
 
@@ -518,7 +558,7 @@ Film: [second-opinion](../models/films/second-opinion/) · Manga: [chapter 6](..
 
 Her lower half is a giant can of beans. She is often dripping beans places and tries to hide them, since people don't like the mess: she has rolled a rug over the beans, placed a dog over the beans, and once dragged a Channel 8 news anchor over the beans. Name provisional. (Creator's notes.)
 
-- Episodes: 6, 37
+- Episodes: 6, 36, 37, 38
 
 ### Brenda the Teller
 
@@ -547,7 +587,7 @@ Greets Business Meh every morning and sails past in her spinning chair when the 
 
 Reports on whatever he sees. He is not very good at it, but he does his best. Once dragged over a spill of beans by the Bean Can Woman. Name provisional. (Creator's notes.)
 
-- Episodes: 6, 37
+- Episodes: 6, 37, 38
 
 ### Cheeto Clown
 
@@ -642,7 +682,7 @@ Chief of the fire department, thirty years' experience. Sets the fires, is shock
 Responded to Mr. Finley, who filed the report on himself, and required Form 9 by five. Per Job Security, the crew (Chief, Kevin, Brenda) sets most of the fires it puts out — but at least they're doing a job.
 
 - Catchphrase: At least we're doing a job.
-- Episodes: 35, 43
+- Episodes: 35, 38, 43
 
 ### Fry
 
@@ -670,7 +710,7 @@ Called Granny crusty. Woke the whole kitchen, was unplugged, trapped in an empty
 
 Little tiny things who love eating stuff. They run in and eat whatever they can. It happens to the Sewer Grate Guy a lot, but they are separate characters and it does not only happen to him. (Creator's notes.)
 
-- Episodes: 5
+- Episodes: 5, 38
 
 ### Gold Suit Man
 
@@ -686,7 +726,7 @@ A man in a gold suit, disco glasses, and pointed teeth, made of ham. Runs down t
 
 ### Goosepaste Family (unconfirmed)
 
-A father and his kids. Out of toothpaste, he teaches them the old way: a goose is full of toothpaste, obtained by politeness and a gentle tickle. The goose has teeth because it brushes. (From captions; no script supplied.)
+Tracksuit Crab and his two kids; the film is made with the same three characters as No more food. Out of toothpaste, he teaches them the old way: a goose is full of toothpaste, obtained by politeness and a gentle tickle. The goose has teeth because it brushes.
 
 - Episodes: 29
 
@@ -749,7 +789,7 @@ Firefighter. Helps with fire, then water, then fire, then water. When there is n
 
 ### Linda (unconfirmed)
 
-A cherry. Appears in The Form - Part 4; Dry Eye Eel is warned not to eat her because she is somebody's dad. Name from captions only, not yet confirmed by script.
+A cherry. Appears in The Form - Part 4. In the captions, Dry Eye Eel does not eat somebody's dad, and then there is Linda, a cherry. Name from captions only. The script has no Linda: see the Continuity desk.
 
 - Visual: A cherry.
 - Episodes: 38
@@ -772,7 +812,7 @@ An absurdly long man who lives under a manhole cover, which he wears like a hat;
 
 - Catchphrase: They just... keep... getting pulled.
 - Visual: Snake-long body in a suit, manhole cover worn as a hat, single shoe.
-- Episodes: 4, 5, 18, 19, 41, 45
+- Episodes: 4, 5, 18, 19, 36, 37, 38, 41, 45
 
 ### Melikoi
 
@@ -794,11 +834,11 @@ A moray eel in a pinstripe suit. Went all in on burgers at First National and ex
 
 ### Mr. Finley
 
-The fishheaded businessman. Surname confirmed by captions; first name unknown (creator's notes: F. Finley, Fishy Finley, or Frankie Finley). Really bad with pens. Smoked his 40th cigarette of the day, took one last one, and permanently caught fire; it does not hurt, it is quite cozy, though he misses curtains. Commutes through people in his way. Extracted Dry Eye Eel from the liquefied Tracksuit Crab with free burgers during the crash. Has a wife, daughter, and a son he has not seen since the son was a baby (creator's notes). 'Businessman' is what he does; 'on fire' is just what's happening.
+The fishheaded businessman. Surname confirmed by captions; first name unknown (creator's notes: F. Finley, Fishy Finley, or Frankie Finley). Really bad with pens. Smoked his 40th cigarette of the day, took one last one, and permanently caught fire; it does not hurt, it is quite cozy, though he misses curtains. Commutes through people in his way. Extracted Dry Eye Eel from the liquefied Tracksuit Crab with free burgers during the crash. Has a wife, daughter, and a son he has not seen since the son was a baby (creator's notes); they eat dinner beside his empty chair in sight of Dry Eye Eel Cave (ep. 40). 'Businessman' is what he does; 'on fire' is just what's happening.
 
 - Catchphrase: You're in my way.
 - Visual: Orange fish head, suit, permanently on fire.
-- Episodes: 9, 20, 21, 24, 35, 37, 38
+- Episodes: 9, 10, 20, 21, 24, 35, 36, 37, 38, 40
 
 ### Nana
 
@@ -886,7 +926,7 @@ A man with spaghetti for hands, in white tie and tails. Once a concert pianist, 
 
 - Catchphrase: Ten years ago, you shot my hands! I was a concert pianist!
 - Visual: Tails and white cuffs; two limp handfuls of spaghetti, sometimes a meatball.
-- Episodes: 7, 38, 47
+- Episodes: 7, 36, 38, 47
 
 ### Stack of Three Llamas (unconfirmed)
 
@@ -1035,7 +1075,7 @@ Works returns at Mega Mart. Unblinking in the face of a haunted blender, a wrest
 
 Has a wife, a daughter, and a son. Name provisional. (Creator's notes.) He once ate Dry Eye Eel, thinking he was gummies; he was not gummies, which really upset him. He then stole a bunch of gummies that were actually gummy boogers — gummies were all sold out — and, with no food for his family, hoarded them all for himself. He ended up liquefied; the Fishheaded Businessman extracted Dry Eye Eel from him, and he remains liquefied until a future event. (Creator's notes.)
 
-- Episodes: 22, 23, 24, 35, 36, 37, 38
+- Episodes: 22, 23, 24, 29, 35, 36, 37, 38
 
 ### Unicorn
 
@@ -1106,13 +1146,13 @@ Episodes: 12, 23, 24, 25
 
 ### The Form
 
-Mr. Finley must be classified — person on fire (medical) or fire shaped like a person (fire department) — and file Form 9, the final form, by five, while Dry Eye Eel and the liquefied Tracksuit Crab are processed by the Bureau of Forms. Threads converge: burger crash, gummy boogers, beans that do not exist, and a form filed under pantry. (From captions; no scripts supplied.)
+Mr. Finley must be classified — person on fire (medical) or fire shaped like a person (fire department) — and file Form 9, the final form, by five, while Dry Eye Eel and the liquefied Tracksuit Crab are processed by the Bureau of Forms. Threads converge: burger crash, gummy boogers, beans that do not exist, and a form filed under pantry. (Script: models/films/final-form/SCRIPT.md)
 
 Episodes: 35, 36, 37, 38
 
 ### The Gummy Booger Incident
 
-Tracksuit Crab ate Dry Eye Eel thinking he was gummies, then stole a hoard of gummies that were actually gummy boogers and kept them from his hungry family until he liquefied. During the burger crash, Mr. Finley used free burgers and fries to extract Dry Eye Eel; the crab remains liquefied until a future event. (Creator's notes and captions; no scripts supplied.)
+Tracksuit Crab ate Dry Eye Eel thinking he was gummies, then stole a hoard of gummies that were actually gummy boogers and kept them from his hungry family until he liquefied. During the burger crash, Mr. Finley used free burgers and fries to extract Dry Eye Eel; the crab remains liquefied until a future event. (Creator's notes and the film scripts.)
 
 Episodes: 22, 23, 24
 
@@ -1155,11 +1195,13 @@ Where the sources disagree. Open items wait on Ken; fixed items say what the wik
 
 **Names still marked provisional.** Ken's notes: Names are rough: Bean Can Woman, Channel 8 News Anchor, Gnomes, Jester Anteater, Tracksuit Crab, Goosepaste family, Linda the cherry, Regular Lawyer; Mr. Finley's first name may be F., Fishy or Frankie. Wiki: Shows these as unconfirmed. Question: Any real names for these?
 
-**The voice in the cave (ep. 40).** Cave diving captions: Somebody in the dark wants their dad to come home, not seen since they were a baby. Ken's notes: Mr. Finley has not seen his son since the son was a baby. Wiki: Flags it as an echo only. Question: Is that Finley's son?
+**Linda the cherry (ep. 38).** Captions, ep. 38: "It's Linda." "A cherry." Final Form script: The four-year-old: "It's lint." It is a gummy bear. The eel eats it: "Cherry." The somebody's dad he does not eat is Tracksuit Crab. Ken's notes: List Linda the cherry among the rough names. Wiki: Still lists her, marked unconfirmed. Question: Is there a Linda at all, or should her entry go?
 
 **Rug Pull 2: The Dip.** Films and scripts: Made and scripted: the clown and Manhole Man meet Sushi Man. Playlist: Not published. Wiki: Listed under films not on the playlist. Question: Is it coming out, or cut?
 
 ### Fixed
+
+**The voice in the cave (ep. 40).** Dry Eye Eel Cave script: Mr. Finley's family at dinner. The first child: "I want Dad to finally come home." The second: "He hasn't seen me since I was a baby." Ken's notes: Mr. Finley has not seen his son since the son was a baby. Old wiki: A voice in the dark, speaker unknown. Wiki: Now names Mr. Finley and his family. The script does not say which child is the son.
 
 **Shrimp's wife's name.** Second Opinion script, voice files, character code: Salandra. YouTube captions: Celandra or Candra. Wiki: Now Salandra, taken from the script; the captions are machine transcripts.
 
@@ -1172,3 +1214,5 @@ Where the sources disagree. Open items wait on Ken; fixed items say what the wik
 **Cast missing from episode lists.** Film voice tables and shot lists: Cheeto Clown and Dennis in ep. 48, the client with the pearls, Eye Witness, the meatball, the hot dog vendor and the experts, Fry, Dylan, the seagull, Moray Eel in ep. 46, Brenda in eps. 12 and 44, Granny, the gym guy, the mailman, the kicker, the tourist, the bailiff, the waiter, Nelson, Kaylee, the FBI, the Bowl announcer, the haunted fridge. Wiki: All added, with 21 new entries.
 
 **Notes that fell behind.** Wiki entry: Job Security and Business Is Good called in production, though they are episodes 41 and 43. sources/loose-ends.md: 43 episodes and 53 citizens; Rug Pull 3 unmatched, though it is episode 45. sources/scripts.md: An In production heading over three published films, and no scripts for the six newest films. sources/character-roster-research.md: 38 episodes, no video links. models/manga/README.md: Titled Detective Shrimp, though the covers now say Shrimp Detective. Wiki: Wording updated; the old research file and scripts file now point to the wiki and the film folders.
+
+**Nineteen episodes without film notes.** Film folders and scripts for eps. 5, 6, 7, 9, 10, 20 to 24, 27, 29, 31, 32, 35 to 38 and 40: Full scripts, code and storyboards. Old wiki: Summaries guessed from captions, no film links. Wiki: All linked to their films, and corrected where the captions had it wrong: ep. 10 is Mr. Finley, ep. 29 is Tracksuit Crab's family, the bottom llama is the legs in ep. 31, and ep. 40 has rocks, not rugs.

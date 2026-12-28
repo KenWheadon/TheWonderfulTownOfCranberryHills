@@ -1,6 +1,10 @@
 # Voices
 
-All speech was made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character, so a new line can be recorded in the same voice. You need your own ElevenLabs account, and a library voice can be withdrawn by its owner. `voices.json` is the same table for programs.
+Two sets of films, two ways to speak. 33 films use ElevenLabs. The 16 [avatar films](AVATAR-FILMS.md) use Kokoro, which is free, see [below](#voices-made-with-kokoro).
+
+## Voices made with ElevenLabs
+
+Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character, so a new line can be recorded in the same voice. You need your own ElevenLabs account, and a library voice can be withdrawn by its owner. `voices.json` is the same table for programs.
 
 The finished recordings are in each film under `vo/`. Tone is steered by tags in the text, such as `[deadpan]` or `[whispering]`, and by the punctuation.
 
@@ -81,6 +85,46 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 
 A few ids serve two characters. An empty voice name means that only the id was kept.
 
+## Voices made with Kokoro
+
+[Kokoro](https://pypi.org/project/kokoro-onnx/) is an open speech model that runs on your own computer. The recordings are not in this repository, because `setup_avatar_film.py` makes them again from each film's `voices.py`. Speed 1 is normal. Pitch is in semitones, by playing the recording faster or slower.
+
+| Character | Kokoro voice | Speed | Pitch | Films |
+|---|---|---|---|---|
+| Mr. Finley | `am_onyx` | .75 to .92, shouting 1.1 | | fish-businessman, the-other-side, on-fire, in-my-way, burger-crash, eel-cave, final-form |
+| His boss | `bf_emma` | .90 to .95 | | fish-businessman, on-fire, in-my-way, final-form |
+| Dave | `am_liam` | .90 | | fish-businessman, on-fire, in-my-way |
+| Mr. Finley's children | `af_nova`, `af_bella` | .92, .90 | +3.2, +5.5 | eel-cave |
+| Dry Eye Eel | `bm_lewis` | .75 to .88 | -1.3 | dry-eye-eel, gummy-money, burger-crash, eel-cave, final-form |
+| Tracksuit Crab | `bm_lewis` | .92 | -2.5 | gummy-money, gummy-hoard, burger-crash, goose-toothpaste, final-form |
+| The crab's wife | `bf_isabella` | .92 | | gummy-hoard, final-form |
+| Teen crab | `bm_daniel` | .95 | +2 | gummy-hoard, goose-toothpaste, final-form |
+| Four-year-old crab | `bf_lily` | .92 | +4.5 | gummy-hoard, goose-toothpaste, final-form |
+| Manhole Man, called Sewer Man here | `bm_george` | .80 to .95 | | sewer-man, final-form |
+| Deb, at every counter | `af_kore` | .95 | | sewer-man, dry-eye-eel, gummy-money, one-seat, final-form |
+| Gnomes | `am_puck`, `am_fenrir`, `bm_fable`, `am_echo`, `bm_lewis` | .85 | played faster | sewer-man |
+| The gnome who speaks | `bm_fable` | .95 | +7 | final-form |
+| Spaghetti Hands | `am_michael` | .70 to .88 | | spaghetti-hands, final-form |
+| The cop | `am_onyx` | .86 | | spaghetti-hands |
+| Bean Can Woman | `af_heart` | .80 to .92 | | bean-can-woman, final-form |
+| Her husband | `am_puck` | .95 | | bean-can-woman |
+| Channel 8 News Anchor | `bm_george` | .86 to .92 | | bean-can-woman, final-form |
+| Old lady at the crossing | `bf_isabella` | .72 | | the-other-side |
+| Woman on the roof, train passenger | `af_nova` | .90 | | on-fire, in-my-way |
+| Train announcer | `af_kore` | .90 | | in-my-way, final-form |
+| Llamas: top, middle, bottom | `am_michael`, `am_puck`, `am_onyx` | 1, 1, .92 | +1, +3.5, -3 | one-seat |
+| Giraffe | `bm_george` | .92 | -1.5 | one-seat |
+| Jester Anteater | `bm_fable` | .98, in panic 1.12 | +.8, in panic +3.5 | force-of-habit |
+| Baker | `bf_isabella` | .92 | | force-of-habit |
+| Guard | `am_michael` | 1 | -1 | force-of-habit |
+| Man with the chicken | `bm_daniel` | 1 | | force-of-habit |
+| Mother, baby | `bf_emma`, `af_bella` | .98, .90 | baby +6.5 | force-of-habit |
+| The king | `bm_george` | .90 | -2.5 | force-of-habit |
+| Firefighter | `am_fenrir` | .80 to .95 | | final-form |
+| Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
+
+`voices.json` has only the ElevenLabs voices. In the 33 films, Manhole Man and Spaghetti Hands have ElevenLabs voices, so they sound different there.
+
 ## Cutting recordings
 
 - The word times in a transcript can run up to 0.4 s late. Find where the voice starts from its loudness, cut 0.05 s before that, and check that the recording is silent just before each cut. `cutvo.py` and `gaps.py` in `served-cold` do this.
@@ -89,4 +133,4 @@ A few ids serve two characters. An empty voice name means that only the id was k
 
 ## Terms
 
-The recordings are ElevenLabs output, so their use falls under the [ElevenLabs terms](https://elevenlabs.io/terms-of-use) and its prohibited use policy. See [CREDITS.md](CREDITS.md).
+The recordings in `vo/` are ElevenLabs output, so their use falls under the [ElevenLabs terms](https://elevenlabs.io/terms-of-use) and its prohibited use policy. The Kokoro model and voices are under Apache-2.0. See [CREDITS.md](CREDITS.md).

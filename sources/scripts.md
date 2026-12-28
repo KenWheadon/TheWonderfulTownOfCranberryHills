@@ -2,6 +2,8 @@
 
 The scripts for the six newest films (The Nugget Who Knew Too Much, Business Meh, Finger Food, Angel Hair, Served Cold, Second Opinion) are not in this file. Their shot lists, with every line, are in each film's README under [`models/films/`](../models/films/README.md).
 
+The scripts of the 16 avatar films (Mr. Finley, Dry Eye Eel, the Tracksuit Crab, Sewer Man, the llamas, the jester and others) are also in their READMEs, see the [list](../models/films/README.md#avatar-films). The 15-minute episode has its own [script page](../models/films/final-form/SCRIPT.md).
+
 Scripts for the 24 films made so far, in roughly the order they were made. After them come three films that were in production when this file was written and are now episodes 41 to 43, then scenes and versions that were cut or replaced.
 
 Each shot has its number, length and framing, then the action, then the dialogue. Shot numbers match the storyboards. Lengths include the end card where there is one.

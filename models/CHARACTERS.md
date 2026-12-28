@@ -53,6 +53,36 @@ Each entry gives the code that builds the character and the film to copy it from
 | Businessman, foodie, trucker in the diner | `cust.py` | business-meh |
 | Officers, guards, mall cop | `uniform.py` | business-meh |
 
+## In the avatar films
+
+These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed with the modules above without work. People there are `cast.Actor`.
+
+| Character | Code | Copy from |
+|---|---|---|
+| Mr. Finley | `cast.Fin`, his head `fish.FishHead` | burger-crash |
+| Mr. Finley on fire, and his cigarettes | `burn.burning()`, `burn.Cig`, painted by `fx.py` | burger-crash |
+| Mr. Finley's family | `home.family()` | eel-cave |
+| His boss, Dave | `cast.people()` | burger-crash |
+| Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws` | burger-crash; final-form |
+| Dry Eye Eel as a cave | `cave.py` | eel-cave |
+| Tracksuit Crab and his family | `crab.Crab('dad')`, `'mum'`, `'teen'`, `'kid'` | gummy-hoard |
+| Tracksuit Crab as a puddle | `puddle2.Puddle`; in a bucket, `bear.Bucket` | burger-crash; final-form |
+| Tracksuit Crab as a gummy bear | `bear.BearCrab` | final-form |
+| Manhole Man, called Sewer Man here | `cast2.SewerMan` | final-form |
+| Gnomes | `cast2.Gnomes`, `cast2.Gnome` | final-form |
+| Bean Can Woman | `cast2.Clerk`; in the bathroom, `bath.py` and `cast.make_woman()` | final-form; bean-can-woman |
+| Channel 8 News Anchor | `cast2.Anchor` | final-form |
+| Spaghetti Hands in a polo shirt | `chars.make_man()`, `noodles.Noodles`; as the notary, `cast2.Notary` | spaghetti-hands; final-form |
+| The cop | `chars.make_cop()` | spaghetti-hands |
+| Firefighters | `crew.crew()` | final-form |
+| Deb, shopkeeper and cashier | `props.deb()` | gummy-money |
+| Three llamas, the giraffe | `llama.py` | one-seat |
+| Jester Anteater | `jester.Jester` | force-of-habit |
+| Baker, guard, mother, king, man with a chicken; the baby | `people.py`; `people.Baby` | force-of-habit |
+| Toothpaste goose | `goose.Goose` | goose-toothpaste |
+| White hen | `chicken.Chicken` | the-other-side |
+| Terrier | `dog.py` | bean-can-woman |
+
 ## Animals
 
 `assets/animals/` has painted meshes: bear, dachshund, duck, frog, goat, goose, llama, pig, raccoon, rooster, tortoise, and a seal. `animals.animal('goat')` loads one, `animals.soldier('goat')` gives it a helmet (tandem, omakase and the-bowl have the module). They have no walk cycle, so they turn, nod and hop. `ox.py` has an ox that walks, and `sea.py` in a-regular-day has koi and an octopus.

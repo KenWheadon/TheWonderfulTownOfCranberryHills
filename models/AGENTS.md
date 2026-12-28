@@ -1,6 +1,8 @@
 # Guide for AI assistants (and patient humans)
 
-You are looking at a working film studio in Python. It has made 33 short films. This page tells you how to make the next one without learning everything the hard way.
+You are looking at a working film studio in Python. It has made 49 films. This page is about 33 of them. The other 16, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
+
+This page tells you how to make the next one without learning everything the hard way.
 
 ## The world
 
@@ -78,6 +80,7 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - With a graphics card, set `scene.cycles.device='GPU'` in the renderer and everything changes for the better. This is untested here.
 
 **Sound**
+- Most people listen on a phone. [AVATAR-FILMS.md](AVATAR-FILMS.md#sound-that-works-on-a-phone) has a mixing recipe that keeps voices clear and the film loud.
 - Shot start times must add up rounded picture counts, or the sound drifts.
 - Cut voice lines by loudness, not by transcript times. See [VOICES.md](VOICES.md).
 - In a two-pass ffmpeg encode, give both passes the same number of frames, and feed a numbered image sequence. A list file lost the last frames.

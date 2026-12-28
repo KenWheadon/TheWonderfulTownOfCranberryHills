@@ -5,7 +5,7 @@ Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts 
 ## Explicitly left open
 - **Tracksuit Crab is still liquefied** — Dry Eye Eel was extracted from him during the burger crash; Crab stays liquefied "until a future event." His wife was heard speaking in ep. 35.
 - **The Navy SEALs can come back** — Sushi Man turned them into eight animals (llama, pig, duck, tortoise, frog, seal, goat, rooster); Ken noted they can return at some point.
-- **Mr. Finley's son** — Finley has a wife, daughter, and a son he hasn't seen since the son was a baby. First name still unconfirmed. Ep. 40, Cave diving, adds a voice in the dark wanting their dad to finally come home, not having seen him since babyhood — flagged in the wiki as an echo, not confirmed as the son.
+- **Mr. Finley's son** — Finley has a wife, daughter, and a son he hasn't seen since the son was a baby. First name still unconfirmed. Ep. 40, Cave diving, shows the family at dinner beside an empty chair: one child wants Dad to finally come home, the other says he hasn't seen them since they were a baby. The [script](../models/films/eel-cave/README.md) settles that they are his; which child is the son is not said.
 - **Sushi Man can fly** by flapping his arms, and denies it whenever asked.
 
 ## Recurring engines (no resolution needed, they just run)
@@ -18,7 +18,7 @@ Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts 
 - Yakuza Frogs' card-cutting wallet scam; Snail stealing slowly while insisting he is the object; Zebra defending his house; Jester Anteater's non-ball juggled items exploding into whipped cream and salmon.
 
 ## Just landed (2026-12-27)
-- 40. Cave diving (no script on file) · 41. Business is good · 42. Well, well, well · 43. Job secur (title truncated on YouTube; script: Job Security). All three former in-production scripts are now published and matched in the wiki.
+- 40. Cave diving · 41. Business is good · 42. Well, well, well · 43. Job secur (title truncated on YouTube; script: Job Security). All three former in-production scripts are now published and matched in the wiki.
 
 ## Scripts with no matching playlist episode
 - Last Light (the first test scene) · Rug Pull 2: The Dip
@@ -27,3 +27,4 @@ Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts 
 ## Added 2026-12-28
 - 44 to 50 are published. The Shrimp arc (47 to 50) is settled in the scripts: Spaghetti Hands, Salandra, Melikoi and the hot dog vendor who fixes her.
 - Still open after the arc: Melikoi is spaghetti, and nothing says whether he stays that way. The meatball from Angel Hair survived surgery.
+- Scripts, code and storyboards for the 16 avatar films (eps. 5, 6, 7, 9, 10, 20 to 24, 27, 29, 31, 32, 35 to 38, 40) are now in [`models/films/`](../models/films/README.md#avatar-films). Tracksuit Crab ends The Form as a gummy bear, no longer a puddle, so the note above about him being liquefied stops at ep. 38.

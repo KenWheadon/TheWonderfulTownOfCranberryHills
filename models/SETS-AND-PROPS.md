@@ -1,6 +1,6 @@
 # Sets, props and effects
 
-Copy the module from the film named here, with the modules it imports. Arguments are in [CODE-INDEX.md](CODE-INDEX.md).
+Copy the module from the film named here, with the modules it imports. Arguments are in [CODE-INDEX.md](CODE-INDEX.md), and for the [avatar films](AVATAR-FILMS.md), which are the last rows of each table, from spaghetti-hands on, in [AVATAR-CODE-INDEX.md](AVATAR-CODE-INDEX.md).
 
 ## Places
 
@@ -35,6 +35,23 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Fast food restaurant, lobby, car park at sunset | `rest.py` | nugget |
 | Corner office, boardroom | `office.py` | business-meh |
 | Concert stage with a grand piano, sunny street | `concert.py` | finger-food |
+| Suburban street, red hatchback inside and out, police car | `env.py`, `car.py` | spaghetti-hands |
+| Pizza shop | `shop.py` | sewer-man |
+| Sunny bathroom, news desk | `bath.py` | bean-can-woman |
+| Mr. Finley's office | `office.py` | fish-businessman |
+| Two sides of a busy street, cars, fish truck | `street.py`, `car.py` | the-other-side |
+| Office roof at dusk | `film.py` | on-fire |
+| Subway concourse, escalators, platform, train, go-kart | `world.py` | in-my-way |
+| City pavement, corner shop, bin, traffic cone | `sets.py`, `street.py` | dry-eye-eel |
+| Drains with money in them, candy shop | `props.py` | gummy-money |
+| Crab family kitchen, back room full of gummies | `sets.py` | gummy-hoard |
+| Closed burger restaurant kitchen | `sets.py`, `cfroom.py` | burger-crash |
+| Pond in the park at sunset | `park.py` | goose-toothpaste |
+| Cinema lobby with box office | `lobby.py` | one-seat |
+| Medieval street, throne room | `town.py` | force-of-habit |
+| Cave, stone eel mountain, Finley family dining room | `cave.py`, `home.py` | eel-cave |
+| Bureau of Forms: lobby, basement, marble steps | `kit/bureau.py` | final-form |
+| Mr. Finley's apartment | `group1/flat.py` | final-form |
 
 ## Effects
 
@@ -57,10 +74,18 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Explosions, debris, puffs | `food.py` | shell-company |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
+| Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
+| Limp spaghetti that falls over things | `noodles.Noodles` | spaghetti-hands |
+| Beans, one by one and as a flood | `bath.py`, `sim.py` | bean-can-woman |
+| Heaps of gummy bears | `gummy.Gummies` | gummy-hoard |
+| A person melted into a talking puddle | `puddle2.Puddle` | burger-crash |
+| Striped toothpaste, in a curl and as a jet | `film.py` | goose-toothpaste |
+| Explosions of whipped cream and fish | `film.py`, `props.py` | force-of-habit |
+| Stone growing over a person | `cave.Stone` | eel-cave |
 
 ## Music, played by code
 
-Each `mix.py` plays its own tunes from scratch, so you can change the notes.
+Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scratch, so you can change the notes.
 
 | Style | Film |
 |---|---|
@@ -82,3 +107,6 @@ Each `mix.py` plays its own tunes from scratch, so you can change the notes.
 | Heroic march | job-security |
 | Smug business jazz, weeping violin | business-meh |
 | Sunny rag and piano | finger-food |
+| Walking bass, Mr. Finley's tune | fish-businessman, on-fire, in-my-way, burger-crash |
+| Lute, recorder and drum | force-of-habit |
+| Tired waltz, love theme, jingles, gnome chase | final-form |

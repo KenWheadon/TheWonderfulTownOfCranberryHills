@@ -37,3 +37,26 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Angel Hair](angel-hair/) | 42 | 2:25 | [48. Angel Hair](https://www.youtube.com/watch?v=dRahS0_6o4w&list=PLNmQumVO6xuE) | Somebody turned Detective Shrimp's wife into spaghetti. He questions everyone, and shoots the witnesses. |
 | [Served Cold](served-cold/) | 40 | 2:23 | [49. Served cold](https://www.youtube.com/watch?v=BUgEWo8oj74&list=PLNmQumVO6xuE) | Detective Shrimp hunts Melikoi, a jealous blue shrimp with spaghetti eye beams, who is standing right behind him. |
 | [Second Opinion](second-opinion/) | 47 | 2:37 | [50. Second Opinion](https://www.youtube.com/watch?v=1u8NDWISGxg&list=PLNmQumVO6xuE) | Detective Shrimp takes his spaghetti wife to every expert there is. The hot dog vendor fixes her. |
+
+## Avatar films
+
+These 16 use other bodies and other voices than the films above, and their own setup tool. Start with the [avatar film guide](../AVATAR-FILMS.md). `layout-avatar.json` lists what the tool puts together.
+
+| Film | Shots | Length | Episode | Story |
+|---|---|---|---|---|
+| [Spaghetti Hands](spaghetti-hands/) | 17 | 0:54 | [7. Speg hands](https://www.youtube.com/watch?v=mZz1JAjhctg&list=PLNmQumVO6xuE) | A man with spaghetti for hands drives with his teeth. A police officer asks for his licence and registration. |
+| [Sewer Man](sewer-man/) | 25 | 1:05 | [5. Pizza grate](https://www.youtube.com/watch?v=HM_-tUbdUZ4&list=PLNmQumVO6xuE) | A very long man with a sewer grate on his head orders one large pepperoni pizza. The wiki calls him Manhole Man. |
+| [Bean Can Woman](bean-can-woman/) | 18 | 1:05 | [6. Bathroom beans](https://www.youtube.com/watch?v=iWJZdtLuZqk&list=PLNmQumVO6xuE) | There are no beans in this bathroom. |
+| [Fish-Headed Businessman](fish-businessman/) | 26 | 1:10 | [9. Pen time](https://www.youtube.com/watch?v=lsVLCLDEaQ8&list=PLNmQumVO6xuE) | Mr. Finley has to sign a contract by five. No pen survives him. |
+| [The Other Side](the-other-side/) | 22 | 1:06 | [10. Crossing streets af](https://www.youtube.com/watch?v=OsXQSTGPb9I&list=PLNmQumVO6xuE) | Mr. Finley's office is right across the street. The traffic only stops for a chicken. |
+| [Final Form, the short](on-fire/) | 26 | 1:13 | [20. Fishheaded businessman on fire origin](https://www.youtube.com/watch?v=slitiXVGnZM&list=PLNmQumVO6xuE) | Mr. Finley smokes his fortieth cigarette of the day, then one last one, and catches fire for good. It is quite cozy. |
+| [In My Way](in-my-way/) | 27 | 1:05 | [21. In my way](https://www.youtube.com/watch?v=kT6c1O0o1p8&list=PLNmQumVO6xuE) | Mr. Finley commutes by go-kart. There are people in his way. |
+| [Dry Eye Eel](dry-eye-eel/) | 19 | 1:06 | [27. Dry eye eel](https://www.youtube.com/watch?v=ghmrZEKvfZ0&list=PLNmQumVO6xuE) | Dry Eye Eel introduces himself. He is looking for gummy bears. |
+| [Gummy Money](gummy-money/) | 24 | 1:12 | [22. Gummy bears on sale](https://www.youtube.com/watch?v=zM70gdecTyM&list=PLNmQumVO6xuE) | Dry Eye Eel fishes money out of the drains and spends all of it on gummy bears. They are not gummy bears. |
+| [The Gummy Hoard](gummy-hoard/) | 21 | 1:13 | [23. No more food](https://www.youtube.com/watch?v=PWGRGbmx8h4&list=PLNmQumVO6xuE) | There is no food, says the Tracksuit Crab. There is a back room full of gummies, and it is all his. |
+| [Burger Crash](burger-crash/) | 26 | 1:06 | [24. Crispy burgers](https://www.youtube.com/watch?v=HvDw3Sgr8QU&list=PLNmQumVO6xuE) | Burgers are worth nothing now, so Mr. Finley feeds them to a puddle to get an eel out of it. |
+| [Goose Toothpaste](goose-toothpaste/) | 19 | 1:00 | [29. Goosepaste](https://www.youtube.com/watch?v=uSWuVsNTnBY&list=PLNmQumVO6xuE) | Out of toothpaste, the Tracksuit Crab shows his children the old way: you use the goose. |
+| [One Seat](one-seat/) | 18 | 1:00 | [31. Llama stack](https://www.youtube.com/watch?v=Ax0_5aBV_rc&list=PLNmQumVO6xuE) | Three llamas stand on each other to go to the cinema on one ticket. |
+| [Force of Habit](force-of-habit/) | 28 | 1:20 | [32. Force of habbit](https://www.youtube.com/watch?v=cinZWl7DcWU&list=PLNmQumVO6xuE) | A jester who is cured. He only juggles his own three balls. And a pie, a hat, a chicken, a baby and the king. |
+| [Dry Eye Eel Cave](eel-cave/) | 21 | 1:11 | [40. Cave diving](https://www.youtube.com/watch?v=Tb5S1oP4J_w&list=PLNmQumVO6xuE) | Dry Eye Eel and Mr. Finley walk into a cave and become part of it. Somewhere, a family has an empty chair. |
+| [Final Form, the episode](final-form/) |  | 15:00 | [35](https://www.youtube.com/watch?v=GQ7wHO9lm5s&list=PLNmQumVO6xuE), [36](https://www.youtube.com/watch?v=ivwEUxm705k&list=PLNmQumVO6xuE), [37](https://www.youtube.com/watch?v=SicVx_2BZzQ&list=PLNmQumVO6xuE), [38](https://www.youtube.com/watch?v=UAnDxj-4k0E&list=PLNmQumVO6xuE). The Form, parts 1 to 4 | Mr. Finley has to file Form 9 by five, or be put out. Box 1 asks: "What are you?" |
