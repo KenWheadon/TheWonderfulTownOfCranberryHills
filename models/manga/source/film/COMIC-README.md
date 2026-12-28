@@ -1,4 +1,4 @@
-# Film to manga (Detective Shrimp chapters 1 and 2)
+# Film to manga (Shrimp Detective chapters 1 and 2)
 Each comic panel is a fresh camera set up inside the film's own Blender scene, turned into ink.
 - `film/panels.py`, `film2/panels.py`: pages, panels, which film shot and second, camera (at, look, lens)
 - `film/letters.py`, `film2/letters.py`: every bubble, caption, sound effect and drawn extra

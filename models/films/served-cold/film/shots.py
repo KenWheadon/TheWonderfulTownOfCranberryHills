@@ -1,4 +1,4 @@
-"""SERVED COLD (Detective Shrimp hunts Melikoi). 24 pictures a second, metres and seconds. s = Detective Shrimp, m = Melikoi, the blue one. v = Shrimp's narration."""
+"""SERVED COLD (Shrimp Detective hunts Melikoi). 24 pictures a second, metres and seconds. s = Shrimp Detective, m = Melikoi, the blue one. v = Shrimp's narration."""
 import math
 from mathutils import Vector
 from motion import curve, smooth

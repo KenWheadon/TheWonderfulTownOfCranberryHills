@@ -1,6 +1,6 @@
 # The Cut
 
-Detective Shrimp, part 2. He walks in on the Yakuza Frogs and their card game.
+Shrimp Detective, part 2. He walks in on the Yakuza Frogs and their card game.
 
 Episode 28 in the [wiki](../../../wiki/README.md): [The cut](https://www.youtube.com/watch?v=L33NtEauMN0&list=PLNmQumVO6xuE)
 
@@ -28,7 +28,7 @@ python film.py board --shot S01
 | Frog dealer | `OTMqA7lryJHXgAnPIQYt` |
 | Big frog | `RsWhJadjwfxA0DsrtYJe` |
 | Tourist | `n27L8GNoVt7SPUboEQb7` |
-| Detective Shrimp | `cymHWdiF8WjUCg6vvFxx` |
+| Shrimp Detective | `cymHWdiF8WjUCg6vvFxx` |
 
 ## Shots
 

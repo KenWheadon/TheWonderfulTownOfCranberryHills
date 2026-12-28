@@ -97,27 +97,28 @@ L={
 '29a':[RAIN(150,3),cap((.09,.08),'THEN I FOUND ONE MORE.',size=70),jp((.90,.34),'ゴゴゴゴ',200,grow=.3)],
 '30a':[],
 '30b':[jp((.10,.45),'パチッ',100)],
-'30c':[SPEED('w',760,120),fx((.22,.12),'FWOP!',260,rot=-8),b((.80,.62),'I SAW...','w',size=64,tail=.4),b((.70,.88),'...EVERYTHING.','w',size=80,tail=.35)],
-'31a':[b((.27,.20),'NAME.','s',size=56,tail=.5)],
-'31b':[b((.66,.84),'WITNESS.','w',size=56,tail=.4)],
-'31c':[b((.26,.18),'FIRST NAME.','s',size=56,tail=.5)],
-'31d':[b((.68,.84),'EYE.','w',size=60,tail=.4)],
-'31e':[b((.23,.20),'STARING.','s',size=72,tail=.5),jp((.90,.26),'チャキッ',140)],
-'32a':[fx((.24,.24),'CLICK.',170,rot=-6,fill=Wh)],
-'32b':[fx((.76,.22),'CLICK.',170,rot=6,fill=Wh),fx((.26,.80),'CLICK.',170,rot=-5,fill=Wh)],
-'32c':[jp((.90,.42),'……',110,jit=0)],
-'33a':[('fn',lambda C,w,h,PT:barrel(C,w,h))],
-'33b':[b((.76,.78),'GO ON.','s',size=70,tail=.45)],
-'34a':[b((.20,.30),'IT WAS...','w',size=62,tail=.4)],
-'34b':[b((.24,.78),'...A SHRIMP.','w',size=66,tail=.35)],
-'34c':[b((.68,.88),'IN A TRENCH COAT.','w',size=74,tail=.12),jp((.90,.22),'ドン',220)],
-'35a':[b((.26,.15),'A SHRIMP.','s',size=84,tail=.5),b((.74,.66),'IN A\nTRENCH COAT.','s',size=84,tail=.4)],
-'36a':[jp((.91,.46),'ジー',110,jit=.02)],
-'36b':[],'36c':[],'36d':[],
-'36e':[jp((.90,.44),'！？',170,jit=0,fill=R)],
-'37a':[jp((.92,.46),'ムムム',90,grow=.3)],
-'37b':[b((.34,.88),'THAT COULD BE ANYBODY.','s',size=72,tail=.3)],
-'38a':[]}
+'30c':[b((.24,.26),'I SAW...','w',size=70,tail=.45)],
+'31a':[SPEED('w',980,120),fx((.30,.13),'FWOP!',430,rot=-8),b((.66,.88),'...EVERYTHING.','w',size=96,tail=.25)],
+'32a':[b((.27,.20),'NAME.','s',size=56,tail=.5)],
+'32b':[b((.66,.84),'WITNESS.','w',size=56,tail=.4)],
+'32c':[b((.26,.18),'FIRST NAME.','s',size=56,tail=.5)],
+'32d':[b((.68,.84),'EYE.','w',size=60,tail=.4)],
+'32e':[b((.23,.20),'STARING.','s',size=72,tail=.5),jp((.90,.26),'チャキッ',140)],
+'33a':[fx((.24,.24),'CLICK.',170,rot=-6,fill=Wh)],
+'33b':[fx((.76,.22),'CLICK.',170,rot=6,fill=Wh),fx((.26,.80),'CLICK.',170,rot=-5,fill=Wh)],
+'33c':[jp((.90,.42),'……',110,jit=0)],
+'34a':[('fn',lambda C,w,h,PT:barrel(C,w,h))],
+'34b':[b((.76,.78),'GO ON.','s',size=70,tail=.45)],
+'35a':[b((.20,.30),'IT WAS...','w',size=62,tail=.4)],
+'35b':[b((.24,.78),'...A SHRIMP.','w',size=66,tail=.35)],
+'35c':[b((.68,.88),'IN A TRENCH COAT.','w',size=74,tail=.12),jp((.90,.22),'ドン',220)],
+'36a':[b((.26,.15),'A SHRIMP.','s',size=84,tail=.5),b((.74,.66),'IN A\nTRENCH COAT.','s',size=84,tail=.4)],
+'37a':[jp((.91,.46),'ジー',110,jit=.02)],
+'37b':[],'37c':[],'37d':[],
+'37e':[jp((.90,.44),'！？',170,jit=0,fill=R)],
+'38a':[jp((.92,.46),'ムムム',90,grow=.3)],
+'38b':[b((.34,.88),'THAT COULD BE ANYBODY.','s',size=72,tail=.3)],
+'39a':[]}
 def barrel(C,w,h):
     """what the gun sees: a round hole with everything else black, and the grooves inside"""
     k=C.k; r=h*.47; n=Image.new('L',C.im.size,255); d=ImageDraw.Draw(n); d.ellipse([(w/2-r)*k,(h/2-r)*k,(w/2+r)*k,(h/2+r)*k],fill=0); C.im.paste(K,(0,0),n)
@@ -130,5 +131,5 @@ def cover(C):
     C.sfx(at(1000,330),'ANGEL HAIR',430,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,620),'A SHRIMP DETECTIVE MYSTERY','talk',76,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'CHAPTER 4',size=74,dark=True)
 def end(C):
     C.sfx(at(1000,560),'TO BE CONTINUED',215,rot=-3,fill=Wh,edge=K,halo=R,seed=3); (x0,y0),(x1,y1)=at(210,2460),at(1790,2800); C.d.rectangle([v*C.k for v in(x0,y0,x1,y1)],fill=Wh,outline=K,width=6*C.k)
-    C.text(at(1000,2560),'From the mind of Ken Wheadon,\nthe wonderful town of Cranberry Hills','talk',62,K,gap=1.2); C.text(at(1000,2725),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
-FX={'03':[title],'00':[cover],'38':[end]}
+    C.text(at(1000,2560),'From the mind of Ken Wheadon,\nThe Wonderful Town of Cranberry Hills','talk',62,K,gap=1.2); C.text(at(1000,2725),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
+FX={'03':[title],'00':[cover],'39':[end]}
