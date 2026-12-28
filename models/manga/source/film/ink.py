@@ -51,6 +51,7 @@ def ink(pid,save=True):
     glow=(E>.12)&~sky; cov[glow|M('LitPane')]=0; cov[sky]=p.get('sky',1.)
     c2=cv2.medianBlur((cov*255).astype(np.uint8),9 if SC==1 else 5); cov=np.where(pasta|bead|M('EelEye','EelPupil'),cov,c2/255.)
     if BOOK=='': cov=np.where(M('Badge'),np.where(M('BadgeInk'),1.,.0),cov)
+    if BOOK=='2': cov=np.where(M('Steel')&~M('SteelTop'),0,cov)      # the sword is white, or it is lost in the dark room
     if D2: cov=np.where(M('Beef'),np.minimum(cov,.34),cov); cov=np.where(pasta,np.minimum(cov,.13),cov)      # noodles stay pale, in any light
     if BOOK=='5': cov=np.where(pasta,np.minimum(cov,.18),cov); cov=np.where(M('BeamNoodle','BeamCore','TagCard','CardStock'),0,cov)
     if BOOK=='3':      # a black tailcoat with a rim of light, a white shirt, grey hair
