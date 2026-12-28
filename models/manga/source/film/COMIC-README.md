@@ -57,3 +57,15 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - `screenbook.py OUT.pdf TITLE ~/w/pages5 5` keeps Melikoi's blue in the PDF.
 - The fire hydrant is red (`ink.py`), and `HATON` sets his hat on it.
 - The last line is "I paid forty.", after the $9.99 tag. The film still says "I know."
+- The inked pictures are in [`print-art/chapter-5`](../../print-art/), so the words can change without a render.
+
+## Chapter 6, draft 2
+`film6/panels.py`, `film6/letters.py` and `film6/turns.py` hold draft 2: 38 pages, 94 panels, every word of draft 1. Draft 1, its PDF and its panels are in the git history. `film6/` also needs links to `melt.py`, `spag.py`, `trim.py` and `screenbook.py` from `film/`.
+
+- `turns.cu(who, az, el, dist, lens)` puts the camera round a face, a hand (`('b','Right')`) or a thing (`'@bowl'`), so a close-up needs no coordinates.
+- `turns.tidy` runs on every panel and refills Salandra's bowl with combed noodles (`nest`), some over the rim. The film's own pile inks as crumpled paper.
+- `turns.rise` is the way back from spaghetti: somebody whole above a cut, noodles from there down into the bowl.
+- On a flat ground, take away what stands in front (`set=dict(cart=0)`), or it cuts holes in the noodles.
+- `fgr=('bowl','hotdog')` in a panel keeps things made of parts on a flat ground. `set` may be a function, for a person the film shot does not have.
+- Panels on the street take about three minutes each at full size, the others about one.
+- The inked pictures are in [`print-art/chapter-6`](../../print-art/), so the words can change without a render.
