@@ -3,10 +3,13 @@
 Usage: python3 wiki/build_site.py
 
 Writes docs/index.html (wiki/site.html with the wiki data filled in) and
-docs/thumbs/<videoId>.jpg, small copies of sources/thumbnails. Run it again
-after any change to wiki.json or site.html. Needs Pillow for the thumbnails.
+docs/thumbs/<videoId>.jpg, small copies of sources/thumbnails, and copies
+wiki/art (rendered portraits and cameo sprites, see wiki/render/README.md)
+to docs/art. Run it again after any change to wiki.json, site.html or the art.
+Needs Pillow for the thumbnails.
 """
 import json
+import shutil
 from pathlib import Path
 
 from PIL import Image
@@ -16,6 +19,7 @@ WIKI = ROOT / "wiki" / "wiki.json"
 TEMPLATE = ROOT / "wiki" / "site.html"
 THUMBS = ROOT / "sources" / "thumbnails"
 OUT = ROOT / "docs"
+ART = ROOT / "wiki" / "art"
 
 KEEP = {
     "characters": ["id", "name", "status", "bio", "catchphrase", "personality",
@@ -44,12 +48,28 @@ def main():
             im.save(dest, "JPEG", quality=78, optimize=True)
         ep["thumb"] = f"thumbs/{dest.name}"
 
+    # portraits: a render where one exists, otherwise a still from the first episode
+    if (OUT / "art").exists():
+        shutil.rmtree(OUT / "art")
+    shutil.copytree(ART, OUT / "art", ignore=shutil.ignore_patterns("*.json"))
+    heights = json.loads((ART / "heights.json").read_text())
+    eps = {e["id"]: e for e in data["episodes"]}
+    for c in data["characters"]:
+        if (ART / "people" / f"{c['id']}.webp").exists():
+            c["pic"] = f"art/people/{c['id']}.webp"
+            c["h"] = heights.get(str(c["id"]))
+        else:
+            first = sorted((eps[i] for i in c["episodeIds"] if i in eps and "thumb" in eps[i]), key=lambda e: e["number"])
+            if first:
+                c["still"] = first[0]["thumb"]
+
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/", blob)
     (OUT / "index.html").write_text(html, encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     print(f"docs/index.html: {len(data['characters'])} citizens, "
-          f"{len(data['episodes'])} episodes, {sum('thumb' in e for e in data['episodes'])} thumbnails")
+          f"{len(data['episodes'])} episodes, {sum('thumb' in e for e in data['episodes'])} thumbnails, "
+          f"{sum('pic' in c for c in data['characters'])} portraits")
 
 
 if __name__ == "__main__":

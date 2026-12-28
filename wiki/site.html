@@ -4,147 +4,217 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cranberry Hills wiki</title>
-<meta name="claude:search" content="A fan wiki for an animated shorts series set in a strange little town. Browse every citizen with their bio, catchphrase and episodes, an episode guide with thumbnails and video links, the story threads, a relationship map for the detective arc, and a list of facts the sources disagree on. Cranberry red pages with a mosaic of episode stills, like a show wiki or episode guide.">
+<meta name="claude:search" content="A fan wiki for an animated shorts series set in a strange little town. Every citizen has a rendered portrait in a police line-up and a mugshot card, with bio, catchphrase and episodes, plus an episode guide, story threads, a relationship map and a list of facts the sources disagree on. Cranberry red and pancake yellow, deliberately odd: a sushi chef flies past as you scroll, a shrimp detective turns things into spaghetti, a snail steals letters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Gochi+Hand&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#16090d);--ink:light-dark(#1d1013,#fbecef);--mute:light-dark(#6b4d55,#c9a9b1);
---cran:light-dark(#9b1236,#ff6f93);--deep:#5e0a20;--pink:light-dark(#ffe3e9,#2b1118);--line:light-dark(#f1c9d3,#47202b);
---hot:light-dark(#e2521d,#ff8a52);--navbg:light-dark(#9b1236,#7a1030);--card:light-dark(#fff,#1f0d12)}
+--bg:light-dark(#ffe9ee,#1a0509);--ink:light-dark(#22060f,#fde9ee);--mute:light-dark(#6f3d4b,#d7aab6);
+--cran:light-dark(#b3123f,#ff5f8a);--deep:#4a0617;--yolk:#ffcf3d;--sauce:#ff5a1f;--paper:light-dark(#fffaf0,#2a0b12);
+--line:light-dark(#efb7c5,#57202f);--card:light-dark(#fffdf8,#250910);--chart:light-dark(rgba(74,6,23,.16),rgba(255,207,61,.14))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,5vw,48px);color:var(--cran)}
-h3{font-size:22px}
+h1,h2,h3{font-family:Chango,"Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,50px);color:var(--cran);display:inline-block;transform:rotate(-1.5deg)}
+h3{font-size:20px}
 a{color:var(--cran)}
 img{max-width:100%;display:block}
 button,input,select{font:inherit;font-size:16px}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.lede{max-width:70ch;color:var(--mute);margin:10px 0 22px}
-/* hero */
-header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
-.mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px;opacity:.38;transform:rotate(-4deg) scale(1.15)}
-.mosaic img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.hero{position:relative;padding-block:clamp(48px,9vw,120px)}
-.hero h1{font-size:clamp(40px,8vw,84px);max-width:12ch;text-shadow:0 3px 0 #2a0410}
-.hero p{max-width:52ch;font-size:18px;margin:16px 0 26px;text-shadow:0 1px 3px #2a0410}
-.stats{display:flex;flex-wrap:wrap;gap:12px}
-.stats a{background:#fff;color:var(--deep);text-decoration:none;border-radius:14px;padding:10px 16px;min-height:44px}
-.stats b{font:28px "Lilita One",sans-serif;display:block;line-height:1}
-nav{position:sticky;top:0;z-index:5;background:var(--navbg);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
-nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:500}
-nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.18)}
+.lede{max-width:68ch;color:var(--mute);margin:12px 0 22px}
+.scrawl{font-family:"Gochi Hand",cursive;font-size:22px;line-height:1.2;color:var(--sauce)}
+:focus-visible{outline:3px solid var(--sauce);outline-offset:2px}
+/* hero: the line-up */
+header{background:var(--cran);color:#fff;position:relative;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(36px,7vw,78px);max-width:13ch;text-shadow:4px 4px 0 var(--deep)}
+header h1 span{display:inline-block}
+.sign{background:#1f6b45;color:#fff;border:4px solid #fff;outline:3px solid #1f6b45;border-radius:12px;padding:10px 16px;font-weight:700;line-height:1.25;transform:rotate(2deg);max-width:290px}
+.sign b{font:24px Chango,sans-serif;display:block}
+.sign small{font-weight:400;opacity:.9}
+.lineup{--m:clamp(110px,17vw,175px);position:relative;margin-top:22px;overflow-x:auto;background:var(--deep);border-radius:18px 18px 0 0;
+ background-image:repeating-linear-gradient(to top,rgba(255,255,255,.22) 0 2px,transparent 2px calc(var(--m)*.5));background-position:0 -32px}
+.row{display:flex;align-items:flex-end;gap:clamp(4px,1.4vw,18px);padding:30px 56px 0;min-width:max-content;height:calc(var(--m)*2.4 + 64px)}
+.row button{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;flex:none}
+.row img{height:calc(var(--m)*var(--h));width:auto;max-width:none}
+.row button span{font:13px/20px Rubik,sans-serif;color:var(--yolk);height:32px;padding:4px 2px 8px;white-space:nowrap}
+.marks{position:absolute;left:8px;bottom:0;top:0;pointer-events:none}
+.marks i{position:absolute;left:0;font:500 13px Rubik,sans-serif;font-style:normal;color:rgba(255,255,255,.7);transform:translateY(50%)}
+.under{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stats a{background:var(--yolk);color:var(--deep);text-decoration:none;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:500;box-shadow:3px 3px 0 var(--deep)}
+.stats b{font:24px Chango,sans-serif;display:block;line-height:1.1}
+header .scrawl{color:var(--yolk)}
+nav{position:sticky;top:0;z-index:20;background:var(--deep);display:flex;gap:4px;align-items:center;overflow-x:auto;padding:6px max(5vw,16px)}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.16)}
+nav .tally{flex:none;margin-left:auto;color:var(--yolk);font-size:14px;padding:0 8px;white-space:nowrap}
+.call{flex:none;background:var(--sauce);color:#fff;border:0;border-radius:10px;padding:10px 14px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
 /* controls */
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .tools input,.tools select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink)}
 .tools input{flex:1 1 240px}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .count{align-self:center;color:var(--mute)}
-/* characters */
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
-.cc{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:44px}
-.cc:hover{border-color:var(--cran)}
-.cc strong{font-size:18px}
-.cc small{color:var(--mute);font-size:14px}
-.cc q{font-style:italic;color:var(--cran);font-size:15px}
-.tag{display:inline-block;font-size:13px;border-radius:99px;padding:2px 9px;background:var(--pink);color:var(--ink);white-space:nowrap}
-.tag.warn{background:var(--hot);color:#fff}
+/* mugshot cards */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px 14px}
+.cc{position:relative;text-align:left;border:0;background:var(--card);color:var(--ink);border-radius:6px;padding:0;cursor:pointer;display:flex;flex-direction:column;box-shadow:0 0 0 2px var(--line),4px 5px 0 var(--line);transform:rotate(var(--r,0deg))}
+.cc .shot{height:210px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:6px 6px 0 0;background:var(--paper) repeating-linear-gradient(to top,var(--chart) 0 1px,transparent 1px 21px)}
+.cc .shot img{max-height:200px;width:auto;object-fit:contain}
+.cc .shot img.still{width:100%;height:100%;max-height:none;object-fit:cover}
+.cc .plate{background:var(--deep);color:#fff;padding:8px 10px 10px;border-radius:0 0 6px 6px;flex:1;display:flex;flex-direction:column;gap:2px}
+.cc .plate small{font-size:13px;color:var(--yolk)}
+.cc strong{font-size:17px;line-height:1.2}
+.cc q{font-style:italic;font-size:14px;color:#ffd6e0}
+.stamp{position:absolute;top:10px;right:-6px;background:var(--sauce);color:#fff;font:15px "Gochi Hand",cursive;padding:2px 8px;transform:rotate(6deg);border-radius:4px}
+.stamp.grey{background:#6f3d4b}
+.tag{display:inline-block;font-size:13px;border-radius:99px;padding:2px 9px;background:var(--yolk);color:var(--deep);white-space:nowrap}
+.tag.warn{background:var(--sauce);color:#fff}
 /* episodes */
+.epband{background:var(--yolk);color:#22060f;--mute:#5d3a12;--line:#e7ad1d;--card:#fff7da;--ink:#22060f;--cran:#a10f38}
+.epband h2{color:#a10f38}
 .eps{display:grid;gap:14px}
-.ep{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;border-top:2px solid var(--line);padding-top:14px}
-.ep img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
-.ep h3 span{color:var(--mute);font-family:Rubik,sans-serif;font-size:16px;font-weight:500;margin-right:6px}
+.ep{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;border-top:3px dotted var(--line);padding-top:14px}
+.ep img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%;border:5px solid #22060f}
+.ep h3 span{font-family:Rubik,sans-serif;font-size:16px;font-weight:700;margin-right:6px;background:#22060f;color:var(--yolk);border-radius:6px;padding:1px 7px;vertical-align:3px}
 .ep p{margin:6px 0;max-width:75ch}
 .bits{color:var(--mute);font-style:italic}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{border:0;border-radius:99px;padding:6px 12px;background:var(--pink);color:var(--ink);cursor:pointer;font-size:14px;min-height:32px;text-decoration:none}
+.chip{border:0;border-radius:99px;padding:3px 12px 3px 3px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px;min-height:32px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.chip img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:top;background:var(--paper)}
+.chip.noimg{padding-left:12px}
 .chip:hover{background:var(--cran);color:#fff}
-.chip.t{background:transparent;border:2px solid var(--cran);color:var(--cran)}
+.chip.t{background:transparent;border:2px solid var(--cran);color:var(--cran);padding-left:12px}
+.epband .chip{background:#fff7da}
 .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:15px}
 @media(max-width:600px){.ep{grid-template-columns:1fr}.ep img{max-width:320px}}
 /* threads */
-.threads{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
-.th{background:var(--pink);border-radius:18px;padding:18px}
+.threads{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.th{background:var(--card);border-radius:4px;padding:18px;box-shadow:0 0 0 2px var(--line);position:relative}
+.th::before{content:"";position:absolute;top:-10px;left:50%;width:80px;height:22px;background:rgba(255,207,61,.75);transform:translateX(-50%) rotate(-3deg)}
 .th p{margin:8px 0}
 .strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:10px}
 .strip a{flex:none;width:96px;text-decoration:none;color:var(--ink);font-size:13px}
 .strip img{border-radius:8px;aspect-ratio:4/3;object-fit:cover}
 /* map */
 .mapband{background:var(--deep);color:#fff}
-.mapband h2{color:#fff}.mapband .lede{color:#f6cdd8}
+.mapband h2{color:var(--yolk)}.mapband .lede{color:#f6cdd8}
 .mapwrap{overflow-x:auto;background:#fff1f4;border-radius:20px}
 #mapsvg{display:block;width:100%;min-width:960px;height:auto}
 #mapsvg .n{cursor:pointer}
-#mapsvg .n circle{stroke:#5e0a20;stroke-width:3}
-#mapsvg .n text{font:600 15px Rubik,sans-serif;fill:#1d1013}
-#mapsvg .e{stroke:#9b1236;stroke-width:2.5;fill:none}
-#mapsvg .e.q{stroke-dasharray:7 6;stroke:#e2521d}
-#mapsvg .el{font:13px Rubik,sans-serif;fill:#5e0a20}
-#mapsvg .n:hover circle,#mapsvg .n:focus circle{stroke:#e2521d;stroke-width:5}
+#mapsvg .n circle{stroke:#4a0617;stroke-width:4}
+#mapsvg .n text{font:600 15px Rubik,sans-serif;fill:#22060f}
+#mapsvg .e{stroke:#b3123f;stroke-width:2.5;fill:none}
+#mapsvg .e.q{stroke-dasharray:7 6;stroke:#ff5a1f}
+#mapsvg .el{font:13px Rubik,sans-serif;fill:#4a0617}
+#mapsvg .n:hover circle,#mapsvg .n:focus circle{stroke:#ff5a1f;stroke-width:7}
 /* shrimp arc */
-.arc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;counter-reset:s}
-.step{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.arc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.step{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 2px var(--line)}
 .step img{aspect-ratio:4/3;object-fit:cover}
 .step div{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.step b{font:20px "Lilita One",sans-serif}
+.step b{font:18px Chango,sans-serif}
 .step small{color:var(--mute);font-size:14px}
 .step .links{margin-top:auto}
+.shrimphead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.shrimphead img{height:220px;width:auto}
+@media(max-width:600px){.shrimphead{grid-template-columns:1fr}.shrimphead img{height:160px}}
 /* continuity */
+.deskband{background:var(--paper);position:relative}
 .desk{display:grid;gap:12px}
-.ci{border-left:6px solid var(--hot);background:var(--card);border-radius:0 16px 16px 0;padding:14px 18px;box-shadow:0 0 0 2px var(--line) inset}
+.ci{border-left:8px solid var(--sauce);background:var(--card);border-radius:0 16px 16px 0;padding:14px 18px;box-shadow:0 0 0 2px var(--line) inset}
 .ci.fixed{border-left-color:var(--cran)}
-.ci h3{font-size:20px}
+.ci h3{font-size:19px}
 .ci ul{margin:8px 0;padding-left:20px}
 .ci li{margin:3px 0}
 .ci li b{font-weight:500}
-.ci .q{font-weight:700;color:var(--hot)}
+.ci .q{font-weight:700;color:var(--sauce)}
+.moth{position:absolute;top:18px;right:max(5vw,16px);width:clamp(90px,14vw,150px);pointer-events:none}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--cran)}
 footer{background:var(--deep);color:#f6cdd8;font-size:15px}
 footer a{color:#fff}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+footer p{flex:1 1 300px;margin:0}
+#eye{width:96px;height:96px;flex:none}
 /* dialog */
-dialog{border:0;border-radius:22px;padding:0;max-width:min(720px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(40,4,14,.6)}
-.dh{background:var(--cran);color:#fff;padding:22px 24px;display:flex;justify-content:space-between;gap:12px;align-items:start}
-.dh h3{font-size:34px}
+dialog{border:0;border-radius:10px;padding:0;max-width:min(800px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:8px 10px 0 var(--deep)}
+dialog::backdrop{background:rgba(40,4,14,.7)}
+.dh{background:var(--cran);color:#fff;padding:20px 22px;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dh h3{font-size:clamp(24px,4vw,34px)}
 .dh button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:12px;min-width:44px;min-height:44px;font-size:22px;cursor:pointer}
-.db{padding:20px 24px 26px}
+.dg{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;padding:20px 22px 26px}
+.dpic{background:var(--paper) repeating-linear-gradient(to top,var(--chart) 0 1px,transparent 1px 21px);border-radius:8px;display:flex;align-items:flex-end;justify-content:center;min-height:260px;padding-top:10px;align-self:start}
+.dpic img{max-height:320px;width:auto}
+.dpic img.still{width:100%;max-height:none;border-radius:8px}
+.dpic figcaption{font-size:13px;color:var(--mute);padding:6px}
+.dpic figure{margin:0;width:100%}
 .db dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:14px 0}
 .db dt{color:var(--mute)}.db dd{margin:0}
 .db h4{margin:18px 0 6px;font-size:15px;color:var(--mute);font-weight:500}
-@media (prefers-reduced-motion:no-preference){.cc,.chip{transition:background .15s,border-color .15s}}
+.db>p:first-child{margin-top:0}
+@media(max-width:640px){.dg{grid-template-columns:1fr}.dpic{min-height:0;max-width:240px}.dpic img{max-height:220px}}
+/* the weird stuff */
+.fx{position:fixed;z-index:30;pointer-events:none;left:0;top:0}
+.fly{width:clamp(170px,26vw,300px)}
+.snail{width:clamp(120px,16vw,190px);pointer-events:auto;cursor:pointer;bottom:0;top:auto}
+.snail .loot{position:absolute;left:12%;top:28%;font:22px Chango,sans-serif;color:var(--deep);background:var(--yolk);border-radius:6px;padding:0 6px}
+.shrimp{height:clamp(150px,22vw,230px)}
+.shrimp img{height:100%;width:auto}
+.flash{position:absolute;width:46px;height:46px;margin:-23px 0 0 -10px;background:radial-gradient(circle,#fff 0 18%,#ffcf3d 19% 42%,#ff5a1f 43% 60%,transparent 61%);border-radius:50%;clip-path:polygon(50% 0,62% 34%,100% 30%,70% 55%,92% 92%,52% 70%,14% 96%,32% 58%,0 34%,40% 34%)}
+.pile{position:absolute;z-index:15;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
+.pile img{max-width:100%;max-height:100%;width:auto}
+.gone{visibility:hidden}
+.say{position:fixed;z-index:31;font:24px "Gochi Hand",cursive;background:#fff;color:#22060f;border:3px solid #22060f;border-radius:16px;padding:6px 14px;max-width:min(320px,80vw);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ .cc{transition:transform .2s}
+ .cc:hover{transform:rotate(calc(var(--r,0deg)*-2)) scale(1.03)}
+ .row button:hover img{animation:hop .5s}
+ .moth{animation:flutter 7s ease-in-out infinite alternate}
+ header h1 span:hover{animation:wob .6s}
+}
+@keyframes hop{40%{transform:translateY(-18px)}}
+@keyframes wob{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes flutter{0%{transform:translate(0,0) rotate(-6deg) scaleX(1)}20%{transform:translate(-40px,12px) rotate(4deg) scaleX(.92)}45%{transform:translate(-90px,-6px) rotate(-3deg) scaleX(1)}70%{transform:translate(-30px,20px) rotate(7deg) scaleX(.9)}100%{transform:translate(-120px,4px) rotate(-5deg) scaleX(1)}}
 </style>
 </head>
 <body>
 <header>
-  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
-  <div class="hero band"><div class="wrap">
-    <h1>The Wonderful Town of Cranberry Hills</h1>
-    <p>Every citizen, every episode and every story thread, from the bank that only does cheeseburgers to the detective who turns crime into spaghetti.</p>
-    <div class="stats" id="stats"></div>
+  <div class="band" style="padding-bottom:0"><div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="title" aria-label="The Wonderful Town of Cranberry Hills">The Wonderful Town of Cranberry Hills</h1>
+        <p class="scrawl" style="margin:12px 0 0">None of these people did it. Probably.</p>
+      </div>
+      <div class="sign" id="sign"><b>Cranberry Hills</b>Population: <span id="pop"></span><br><small>Spaghetti is not counted.</small></div>
+    </div>
+    <div class="lineup" id="lineup"><div class="marks" id="marks"></div><div class="row" id="row"></div></div>
   </div></div>
 </header>
 <nav aria-label="Sections">
   <a href="#characters">Citizens</a><a href="#episodes">Episodes</a><a href="#threads">Threads</a><a href="#map">Shrimp's web</a><a href="#shrimp">Shrimp Detective</a><a href="#continuity">Continuity desk</a>
+  <span class="tally" id="tally" aria-live="polite">Spaghetti incidents: 0</span>
+  <button class="call" id="call" type="button">Call the detective</button>
 </nav>
 
 <main>
 <section class="band" id="characters"><div class="wrap">
-  <h2>Citizens</h2>
-  <p class="lede">Tap anyone to open their entry. Names marked unconfirmed are working names from the creator's notes or the captions.</p>
+  <div class="under" style="margin:0 0 4px">
+    <h2>Citizens</h2>
+    <div class="stats" id="stats"></div>
+  </div>
+  <p class="lede">Tap anyone to open their file. Every picture is rendered from the films' own character code; the few citizens with no 3D model yet show a still from their first episode. Names marked unconfirmed are working names from the creator's notes or the captions.</p>
   <div class="tools">
     <input id="cq" type="search" placeholder="Search names, bios, catchphrases" aria-label="Search citizens">
-    <select id="cs" aria-label="Sort citizens"><option value="name">A to Z</option><option value="eps">Most episodes</option></select>
+    <select id="cs" aria-label="Sort citizens"><option value="name">A to Z</option><option value="eps">Most episodes</option><option value="tall">Tallest</option></select>
     <select id="cf" aria-label="Filter citizens"><option value="">Everyone</option><option value="confirmed">Confirmed names</option><option value="unconfirmed">Unconfirmed names</option></select>
     <span class="count" id="cn"></span>
   </div>
   <div class="cgrid" id="cgrid"></div>
 </div></section>
 
-<section class="band" id="episodes" style="background:var(--pink)"><div class="wrap">
+<section class="band epband" id="episodes"><div class="wrap">
   <h2>Episode guide</h2>
   <p class="lede">In playlist order. Each entry links the video, and where they exist, the film's source folder and the manga chapter.</p>
   <div class="tools">
@@ -163,19 +233,19 @@ dialog::backdrop{background:rgba(40,4,14,.6)}
 
 <section class="band mapband" id="map-s"><div class="wrap">
   <h2 id="map">Shrimp's web</h2>
-  <p class="lede">Who Shrimp has shot, married, been copied by, and been rescued by. The dashed line is a question the sources leave open. Tap a name to open the entry.</p>
+  <p class="lede">Who Shrimp has shot, married, been copied by, and been rescued by. The dashed line is a question the sources leave open. Tap a face to open the file.</p>
   <div class="mapwrap"><svg id="mapsvg" viewBox="0 0 1100 680" role="img" aria-label="Relationship map of the Shrimp Detective arc"></svg></div>
 </div></section>
 
 <section class="band" id="shrimp"><div class="wrap">
-  <h2>Shrimp Detective</h2>
-  <p class="lede" id="shrimplede"></p>
+  <div class="shrimphead"><div><h2>Shrimp Detective</h2><p class="lede" id="shrimplede"></p></div><img src="art/cameo/gun.webp" alt="Detective Shrimp aiming his revolver" width="236" height="300"></div>
   <div class="arc" id="arc"></div>
 </div></section>
 
-<section class="band" id="continuity" style="background:var(--pink)"><div class="wrap">
+<section class="band deskband" id="continuity"><div class="wrap">
+  <img class="moth" src="art/people/21.webp" alt="" aria-hidden="true">
   <h2>Continuity desk</h2>
-  <p class="lede">Where the episodes, scripts, film notes and manga disagree. Open items wait on a call from the creator; the wiki follows what the newest script says until then.</p>
+  <p class="lede">Where the episodes, scripts, film notes and manga disagree. Open items wait on a call from the creator; the wiki follows what the newest script says until then. Dennis is handling it.</p>
   <div class="desk" id="open"></div>
   <details style="margin-top:20px"><summary id="fixedsum">Fixed in this pass</summary><div class="desk" id="fixed"></div></details>
   <div id="unpub" style="margin-top:26px"></div>
@@ -183,10 +253,11 @@ dialog::backdrop{background:rgba(40,4,14,.6)}
 </main>
 
 <footer class="band"><div class="wrap">
-  <p>Built from <a href="https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/main/wiki/wiki.json">wiki.json</a> in <a href="https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY 4.0; code is MIT.</p>
+  <svg id="eye" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fffdf8" stroke="#ffcf3d" stroke-width="5"/><g id="pupil"><circle cx="50" cy="50" r="20" fill="#3d8f7a"/><circle cx="50" cy="50" r="10" fill="#120207"/><circle cx="44" cy="44" r="4" fill="#fff"/></g></svg>
+  <p>The Eye Witness saw you read all of this. Built from <a href="https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/main/wiki/wiki.json">wiki.json</a> in <a href="https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY 4.0; code is MIT.</p>
 </div></footer>
 
-<dialog id="dlg" aria-labelledby="dname"><div class="dh"><div><h3 id="dname"></h3><div id="dtags" class="chips"></div></div><button id="dclose" aria-label="Close">×</button></div><div class="db" id="dbody"></div></dialog>
+<dialog id="dlg" aria-labelledby="dname"><div class="dh"><div><h3 id="dname"></h3><div id="dtags" class="chips"></div></div><button id="dclose" aria-label="Close">×</button></div><div class="dg"><div class="dpic" id="dpic"></div><div class="db" id="dbody"></div></div></dialog>
 
 <script type="application/json" id="data">/*DATA*/</script>
 <script>
@@ -195,13 +266,21 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const REPO='https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const C=new Map(D.characters.map(c=>[c.id,c])), E=new Map(D.episodes.map(e=>[e.id,e])), T=new Map(D.threads.map(t=>[t.id,t]));
 const eps=[...D.episodes].sort((a,b)=>a.number-b.number);
 const thumb=e=>e&&e.thumb?`<img src="${esc(e.thumb)}" alt="" loading="lazy" width="320" height="240">`:'';
 const epName=e=>`${e.number}. ${e.title}`;
+const face=c=>c.pic||c.still||'';
+const chip=c=>`<button class="chip${face(c)?'':' noimg'}" data-c="${c.id}">${face(c)?`<img src="${esc(face(c))}" alt="" loading="lazy">`:''}${esc(c.name)}</button>`;
+const tilt=id=>((id*37)%7-3)*.5;
 
-/* hero */
-$('mosaic').innerHTML=eps.concat(eps).map(e=>e.thumb?`<img src="${esc(e.thumb)}" alt="">`:'').join('');
+/* hero: title letters, sign, line-up */
+$('title').innerHTML=$('title').textContent.split(' ').map(w=>`<span aria-hidden="true">${esc(w)}</span>`).join(' ');
+$('pop').textContent=`${D.characters.length} (approximately)`;
+const LINE=[23,3,29,55,12,14,41,28,57,7,4,1,59,22];
+$('row').innerHTML=LINE.map(i=>C.get(i)).filter(c=>c&&c.pic&&c.h).map(c=>`<button data-c="${c.id}" aria-label="${esc(c.name)}"><img src="${esc(c.pic)}" alt="" style="--h:${Math.min(c.h,2.35)}"><span>${esc(c.name)}</span></button>`).join('');
+$('marks').innerHTML=[.5,1,1.5,2].map(m=>`<i style="bottom:calc(var(--m)*${m} + 32px)">${m} m</i>`).join('');
 const open=D.continuity.filter(c=>c.status==='open');
 $('stats').innerHTML=[[D.characters.length,'citizens','#characters'],[eps.length,'episodes','#episodes'],[D.threads.length,'threads','#threads'],[open.length,'open questions','#continuity']].map(([n,l,h])=>`<a href="${h}"><b>${n}</b>${l}</a>`).join('');
 
@@ -210,9 +289,10 @@ const epCount=c=>c.episodeIds.length;
 function drawC(){
   const q=$('cq').value.trim().toLowerCase(),f=$('cf').value,s=$('cs').value;
   let L=D.characters.filter(c=>(!f||(f==='confirmed')===(c.status==='confirmed'))&&(!q||[c.name,c.bio,c.catchphrase,c.visualNotes].join(' ').toLowerCase().includes(q)));
-  L.sort(s==='eps'?(a,b)=>epCount(b)-epCount(a)||a.name.localeCompare(b.name):(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
+  L.sort(s==='eps'?(a,b)=>epCount(b)-epCount(a)||a.name.localeCompare(b.name):s==='tall'?(a,b)=>(b.h||0)-(a.h||0)||a.name.localeCompare(b.name):(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
   $('cn').textContent=`${L.length} of ${D.characters.length}`;
-  $('cgrid').innerHTML=L.map(c=>`<button class="cc" data-c="${c.id}"><strong>${esc(c.name)}</strong>${c.catchphrase?`<q>${esc(c.catchphrase)}</q>`:''}<small>${epCount(c)} episode${epCount(c)===1?'':'s'}${c.status!=='confirmed'?' · <span class="tag warn">unconfirmed name</span>':''}</small></button>`).join('')||'<p>No one matches that.</p>';
+  $('cgrid').innerHTML=L.map(c=>`<button class="cc" data-c="${c.id}" style="--r:${tilt(c.id)}deg"><div class="shot">${c.pic?`<img src="${esc(c.pic)}" alt="" loading="lazy">`:c.still?`<img class="still" src="${esc(c.still)}" alt="" loading="lazy">`:''}</div>${c.pic?'':'<span class="stamp grey">no 3D model yet</span>'}${c.status!=='confirmed'?'<span class="stamp" style="top:44px">name unconfirmed</span>':''}<div class="plate"><small>No. ${String(c.id).padStart(3,'0')} · ${epCount(c)} episode${epCount(c)===1?'':'s'}${c.h?` · ${c.h.toFixed(2)} m`:''}</small><strong>${esc(c.name)}</strong>${c.catchphrase?`<q>${esc(c.catchphrase)}</q>`:''}</div></button>`).join('')||'<p id="none" class="scrawl">No one matches that. Suspicious.</p>';
+  if(!L.length&&q.length>2)setTimeout(()=>$('none')&&shoot($('none'),'The search came up empty. So did the suspect.'),500);
 }
 ['cq','cf','cs'].forEach(i=>$(i).addEventListener('input',drawC));
 
@@ -223,7 +303,7 @@ function drawE(){
   const q=$('eq').value.trim().toLowerCase(),t=+$('et').value;
   const L=eps.filter(e=>(!t||e.threadIds.includes(t))&&(!q||[e.title,e.summary,e.storyBits].join(' ').toLowerCase().includes(q)));
   $('en').textContent=`${L.length} of ${eps.length}`;
-  $('eps').innerHTML=L.map(e=>`<article class="ep" id="e${e.id}">${thumb(e)}<div><h3><span>${e.number}</span>${esc(e.title)}</h3><p>${esc(e.summary)}</p>${e.storyBits?`<p class="bits">${esc(e.storyBits)}</p>`:''}<div class="chips">${e.threadIds.map(i=>`<a class="chip t" href="#threads" data-t="${i}">${esc(T.get(i).title)}</a>`).join('')}${e.characterIds.map(i=>C.get(i)).filter(Boolean).map(c=>`<button class="chip" data-c="${c.id}">${esc(c.name)}</button>`).join('')}</div><div class="links">${epLinks(e)}</div></div></article>`).join('')||'<p>No episode matches that.</p>';
+  $('eps').innerHTML=L.map(e=>`<article class="ep" id="e${e.id}">${thumb(e)}<div><h3><span>${e.number}</span>${esc(e.title)}</h3><p>${esc(e.summary)}</p>${e.storyBits?`<p class="bits">${esc(e.storyBits)}</p>`:''}<div class="chips">${e.threadIds.map(i=>`<a class="chip t" href="#threads">${esc(T.get(i).title)}</a>`).join('')}${e.characterIds.map(i=>C.get(i)).filter(Boolean).map(chip).join('')}</div><div class="links">${epLinks(e)}</div></div></article>`).join('')||'<p class="scrawl">No episode matches that.</p>';
 }
 ['eq','et'].forEach(i=>$(i).addEventListener('input',drawE));
 
@@ -231,17 +311,16 @@ function drawE(){
 const castOf=ids=>{const m=new Map();ids.forEach(i=>(E.get(i)?.characterIds||[]).forEach(c=>m.set(c,(m.get(c)||0)+1)));return [...m].sort((a,b)=>b[1]-a[1]).map(([c])=>C.get(c)).filter(Boolean)};
 $('thr').innerHTML=[...D.threads].sort((a,b)=>b.episodeIds.length-a.episodeIds.length||a.title.localeCompare(b.title)).map(t=>{
   const te=t.episodeIds.map(i=>E.get(i)).filter(Boolean).sort((a,b)=>a.number-b.number);
-  return `<div class="th"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><div class="strip">${te.map(e=>`<a href="#e${e.id}" data-e="${e.id}">${thumb(e)}${esc(epName(e))}</a>`).join('')}</div><div class="chips">${castOf(t.episodeIds).slice(0,10).map(c=>`<button class="chip" data-c="${c.id}">${esc(c.name)}</button>`).join('')}</div></div>`}).join('');
+  return `<div class="th"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><div class="strip">${te.map(e=>`<a href="#e${e.id}" data-e="${e.id}">${thumb(e)}${esc(epName(e))}</a>`).join('')}</div><div class="chips">${castOf(t.episodeIds).slice(0,10).map(chip).join('')}</div></div>`}).join('');
 
 /* map: curated edges, each backed by an episode */
 const N=[[3,560,340,'Shrimp',58],[56,880,210,'Salandra',40],[57,900,520,'Melikoi',40],[61,1020,60,'Hot dog vendor',30],[60,700,70,'The Meatball',30],[44,230,190,'Chief Eel',36],[43,80,50,'Moray Eel',28],[18,190,520,'Spaghetti Hands',36],[58,420,610,'Client with the pearls',30],[12,720,610,'Cheeto Clown',30],[21,250,370,'Dennis',26],[34,440,70,'Yakuza Frogs',30]];
 const EDG=[[3,56,'married; finds her as spaghetti (48)'],[57,56,'eye beams turned her (49)'],[57,3,'copycat; beams bounced back (49)'],[61,56,'mustard and one twist (50)',0,.6],[60,56,'found on top of her (48)',0,.7],[3,44,'shot for taking his badge (26)',0,.55],[44,43,'same eel?',1],[3,18,'shot his hands, ten years ago (47)',0,.55],[3,58,'shot twice (26, 48)'],[3,12,'shot twice (26, 48)'],[3,21,'shot for being too normal (48)',0,.55],[3,34,'card standoff (28)']];
 const P=new Map(N.map(n=>[n[0],n]));
 function drawMap(){
-  const svg=$('mapsvg');
   const lines=EDG.map(([a,b,l,q,t=.5])=>{const A=P.get(a),B=P.get(b),mx=A[1]+(B[1]-A[1])*t,my=A[2]+(B[2]-A[2])*t;return `<line class="e${q?' q':''}" x1="${A[1]}" y1="${A[2]}" x2="${B[1]}" y2="${B[2]}"/><text class="el" x="${mx}" y="${my-6}" text-anchor="middle" paint-order="stroke" stroke="#fff1f4" stroke-width="5">${esc(l)}</text>`}).join('');
-  const nodes=N.map(([id,x,y,name,r])=>`<g class="n" data-c="${id}" tabindex="0" role="button" aria-label="${esc(name)}"><circle cx="${x}" cy="${y}" r="${r}" fill="${id===3?'#ff8a52':id===57?'#7fb4ff':'#ffd2dc'}"/><text x="${x}" y="${y+r+18}" text-anchor="middle" paint-order="stroke" stroke="#fff1f4" stroke-width="4">${esc(name)}</text></g>`).join('');
-  svg.innerHTML=lines+nodes;
+  const nodes=N.map(([id,x,y,name,r])=>{const c=C.get(id),src=c?face(c):'';return `<g class="n" data-c="${id}" tabindex="0" role="button" aria-label="${esc(name)}"><clipPath id="k${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><circle cx="${x}" cy="${y}" r="${r}" fill="${id===3?'#ffcf3d':id===57?'#9cc7ff':'#ffd2dc'}"/>${src?`<image href="${esc(src)}" x="${x-r*1.2}" y="${y-r*.95}" width="${r*2.4}" height="${r*4.2}" preserveAspectRatio="xMidYMin slice" clip-path="url(#k${id})"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="none"/><text x="${x}" y="${y+r+18}" text-anchor="middle" paint-order="stroke" stroke="#fff1f4" stroke-width="4">${esc(name)}</text></g>`}).join('');
+  $('mapsvg').innerHTML=lines+nodes;
 }
 drawMap();
 
@@ -258,18 +337,19 @@ $('fixed').innerHTML=fixed.map(ci).join('');
 $('fixedsum').textContent=`Fixed in this pass (${fixed.length})`;
 if(D.unpublishedFilms?.length)$('unpub').innerHTML=`<h3>Made but not on the playlist</h3><ul>${D.unpublishedFilms.map(f=>`<li><a href="${REPO}tree/main/models/films/${esc(f.film)}">${esc(f.title)}</a>: ${esc(f.note)}</li>`).join('')}</ul>`;
 
-/* character dialog */
+/* character file */
 const dlg=$('dlg');
 function showC(id){
   const c=C.get(id);if(!c)return;
   $('dname').textContent=c.name;
-  $('dtags').innerHTML=(c.status!=='confirmed'?'<span class="tag warn">unconfirmed name</span>':'')+(c.socialHandle?`<span class="tag">${esc(c.socialHandle)}</span>`:'');
+  $('dtags').innerHTML=(c.status!=='confirmed'?'<span class="tag warn">unconfirmed name</span>':'')+(c.socialHandle?`<span class="tag">${esc(c.socialHandle)}</span>`:'')+(c.h?`<span class="tag">${c.h.toFixed(2)} m tall, hat included</span>`:'');
   const ce=c.episodeIds.map(i=>E.get(i)).filter(Boolean).sort((a,b)=>a.number-b.number);
+  $('dpic').innerHTML=c.pic?`<img src="${esc(c.pic)}" alt="${esc(c.name)}, rendered from the films' character code">`:c.still?`<figure><img class="still" src="${esc(c.still)}" alt=""><figcaption>No 3D model yet. Still from episode ${ce[0]?.number??''}.</figcaption></figure>`:'';
   const thr=[...new Set(ce.flatMap(e=>e.threadIds))].map(i=>T.get(i));
   const co=new Map();ce.forEach(e=>e.characterIds.forEach(o=>o!==id&&co.set(o,(co.get(o)||0)+1)));
   const with_=[...co].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([o])=>C.get(o)).filter(Boolean);
   const facts=[['Catchphrase',c.catchphrase],['Personality',c.personality],['Look',c.visualNotes],['Voice',c.voiceNotes]].filter(f=>f[1]);
-  $('dbody').innerHTML=`<p>${esc(c.bio)||'<i>No bio yet.</i>'}</p>${facts.length?`<dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}<h4>Episodes</h4><div class="strip">${ce.map(e=>`<a href="#e${e.id}" data-e="${e.id}">${thumb(e)}${esc(epName(e))}</a>`).join('')||'None listed.'}</div>${thr.length?`<h4>Threads</h4><div class="chips">${thr.map(t=>`<a class="chip t" href="#threads">${esc(t.title)}</a>`).join('')}</div>`:''}${with_.length?`<h4>Often on screen with</h4><div class="chips">${with_.map(o=>`<button class="chip" data-c="${o.id}">${esc(o.name)}</button>`).join('')}</div>`:''}`;
+  $('dbody').innerHTML=`<p>${esc(c.bio)||'<i>No bio yet.</i>'}</p>${facts.length?`<dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}<h4>Episodes</h4><div class="strip">${ce.map(e=>`<a href="#e${e.id}" data-e="${e.id}">${thumb(e)}${esc(epName(e))}</a>`).join('')||'None listed.'}</div>${thr.length?`<h4>Threads</h4><div class="chips">${thr.map(t=>`<a class="chip t" href="#threads">${esc(t.title)}</a>`).join('')}</div>`:''}${with_.length?`<h4>Often on screen with</h4><div class="chips">${with_.map(chip).join('')}</div>`:''}`;
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;
   if(location.hash!=='#c'+id)history.replaceState(null,'','#c'+id);
@@ -286,6 +366,82 @@ document.addEventListener('click',ev=>{
 $('mapsvg').addEventListener('keydown',ev=>{const g=ev.target.closest('[data-c]');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();showC(+g.dataset.c)}});
 function route(){const h=location.hash;let m;if(m=h.match(/^#c(\d+)$/))showC(+m[1]);else if(m=h.match(/^#e(\d+)$/))goEp(+m[1])}
 addEventListener('hashchange',route);
+
+/* ---------- the weird stuff ---------- */
+const sprite=(cls,html)=>{const d=document.createElement('div');d.className='fx '+cls;d.setAttribute('aria-hidden','true');d.innerHTML=html;document.body.append(d);return d};
+const say=(txt,x,y,ms=2600)=>{const b=document.createElement('div');b.className='say';b.textContent=txt;document.body.append(b);const w=b.offsetWidth;b.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';b.style.top=Math.max(64,y)+'px';setTimeout(()=>b.remove(),ms)};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* 1. Sushi Man flies past now and then as you scroll */
+const FLY=[1,2,3,4].map(i=>`art/cameo/fly${i}.webp`);FLY.forEach(s=>{new Image().src=s});
+let flying=false,travelled=0,lastY=scrollY;
+function fly(dir=1){
+  if(flying||calm.matches)return;flying=true;
+  const s=sprite('fly',`<img src="${FLY[0]}" alt="">`),img=s.firstChild,w=s.offsetWidth||260,y=80+Math.random()*(innerHeight-260);
+  let f=0;const tick=setInterval(()=>{img.src=FLY[++f%4]},110);
+  const from=dir>0?-w:innerWidth,to=dir>0?innerWidth:-w,flip=dir>0?1:-1;
+  const a=s.animate([{transform:`translate(${from}px,${y}px) scaleX(${flip}) rotate(-4deg)`},{transform:`translate(${(from+to)/2}px,${y-50}px) scaleX(${flip}) rotate(3deg)`},{transform:`translate(${to}px,${y+10}px) scaleX(${flip}) rotate(-4deg)`}],{duration:3400,easing:'linear'});
+  a.onfinish=()=>{clearInterval(tick);s.remove();flying=false};
+}
+addEventListener('scroll',()=>{const d=scrollY-lastY;lastY=scrollY;travelled+=Math.abs(d);if(travelled>2600){travelled=0;fly(d>=0?1:-1)}},{passive:true});
+$('row').addEventListener('click',ev=>{if(ev.target.closest('[data-c="1"]'))setTimeout(()=>fly(1),300)},true);
+
+/* 2. Detective Shrimp turns things into spaghetti */
+let tally=0;
+const LINES=['Case closed.','It had it coming.','That was evidence. Now it is dinner.','Freeze. Too late.','Other... pearls.','Justice, al dente.','Nobody move. Except the noodles.'];
+function shoot(el,line){
+  if(!el||el.classList.contains('gone'))return;
+  const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const s=sprite('shrimp','<img src="art/cameo/gun.webp" alt="">'),h=s.offsetHeight||200,w=h*236/300;
+  const gy=Math.min(Math.max(r.top+r.height/2,70+h*.26),innerHeight-h*.74);
+  const x=Math.max(-w*.25,Math.min(r.left-w-30,innerWidth*.35)),y=gy-h*.263;
+  const mx=x+w*.98,my=gy;
+  const fire=()=>{
+    const fl=document.createElement('div');fl.className='flash';fl.style.left=(w*.98)+'px';fl.style.top=(h*.263)+'px';s.append(fl);setTimeout(()=>fl.remove(),140);
+    const p=document.createElement('div');p.className='pile';const ar=el.getBoundingClientRect();
+    const ph=Math.max(60,Math.min(ar.height,180));
+    Object.assign(p.style,{left:(ar.left+scrollX)+'px',top:(ar.bottom+scrollY-ph)+'px',width:ar.width+'px',height:ph+'px'});
+    p.innerHTML='<img src="art/cameo/spag.webp" alt="">';document.body.append(p);el.classList.add('gone');
+    tally++;$('tally').textContent=`Spaghetti incidents: ${tally}`;
+    say(line||pick(LINES),mx-40,y-50);
+    setTimeout(()=>{p.remove();el.classList.remove('gone')},7000);
+  };
+  if(calm.matches){s.style.transform=`translate(${x}px,${y}px)`;setTimeout(fire,300);setTimeout(()=>s.remove(),1600);return}
+  const a=s.animate([{transform:`translate(${-w}px,${y}px)`},{transform:`translate(${x}px,${y}px)`,offset:.25},{transform:`translate(${x}px,${y}px)`,offset:.75},{transform:`translate(${-w}px,${y}px)`}],{duration:2600,easing:'ease-in-out'});
+  setTimeout(fire,900);a.onfinish=()=>s.remove();
+}
+const targets=()=>[...document.querySelectorAll('main h2,.cc,.ep img,.step,.th h3,.stats a,.lede')].filter(el=>{const r=el.getBoundingClientRect();return r.top>70&&r.bottom<innerHeight&&r.left>140&&!el.classList.contains('gone')});
+$('call').addEventListener('click',()=>{const t=targets();if(t.length)shoot(pick(t));else say('Nothing suspicious on screen. For now.',innerWidth/2-120,90)});
+
+/* 3. The Snail crawls along the bottom and steals a letter from a heading; click it to get the letter back */
+let snailing=false;
+function snail(){
+  if(snailing||calm.matches||document.hidden)return;snailing=true;
+  const s=sprite('snail','<img src="art/cameo/snail.webp" alt=""><span class="loot" hidden></span>');s.removeAttribute('aria-hidden');s.setAttribute('role','button');s.setAttribute('aria-label','The Snail');s.tabIndex=0;
+  const w=s.offsetWidth||170,loot=s.querySelector('.loot');let held=null;
+  const a=s.animate([{transform:`translateX(${-w}px)`},{transform:`translateX(${innerWidth}px)`}],{duration:Math.max(40000,innerWidth*45),easing:'linear'});
+  const steal=()=>{
+    if(held)return;
+    const pool=[...document.querySelectorAll('main h2'),...$('title').querySelectorAll('span')].filter(el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&el.textContent.trim().length>3});
+    const el=pick(pool);if(!el)return;
+    const t=el.textContent,i=1+Math.floor(Math.random()*(t.length-2));if(t[i]===' ')return;
+    held={el,t};el.textContent=t.slice(0,i)+t.slice(i+1);loot.textContent=t[i];loot.hidden=false;
+    say(`The Snail took the "${t[i]}". Click the Snail to get it back.`,innerWidth/2-160,innerHeight-260,3600);
+  };
+  const giveBack=()=>{if(!held){say('The Snail has nothing to declare.',innerWidth/2-130,innerHeight-240);return}held.el.textContent=held.t;held=null;loot.hidden=true;a.playbackRate=6;say('Fine. The Snail returns it and leaves.',innerWidth/2-140,innerHeight-240)};
+  s.addEventListener('click',giveBack);s.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();giveBack()}});
+  const st=setTimeout(steal,Math.max(40000,innerWidth*45)*.35);
+  a.onfinish=()=>{clearTimeout(st);s.remove();snailing=false};
+}
+setTimeout(snail,15000);setInterval(snail,150000);
+
+/* 4. Idle? something happens */
+let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{const r=Math.random();if(r<.45)fly(1);else{const t=targets();t.length?shoot(pick(t)):fly(-1)}},45000)};
+['scroll','pointerdown','keydown'].forEach(e=>addEventListener(e,poke,{passive:true}));poke();
+
+/* 5. The Eye Witness watches the pointer */
+const pupil=$('pupil'),eye=$('eye');
+addEventListener('pointermove',ev=>{const r=eye.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;const dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(22,d/12);pupil.setAttribute('transform',`translate(${dx/d*k} ${dy/d*k})`)},{passive:true});
 
 drawC();drawE();route();
 }
