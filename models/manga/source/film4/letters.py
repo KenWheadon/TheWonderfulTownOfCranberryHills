@@ -5,8 +5,8 @@ from trim import at
 R=(226,52,38); K=(9,9,9); Wh=(255,255,255)
 b=lambda at,t,tip=None,**k:('bubble',at,t,dict(tip=tip,**k)); cap=lambda at,t,**k:('caption',at,t,k); fx=lambda at,t,size,**k:('sfx',at,t,size,k); RAIN=lambda n,seed=1:('rain',n,dict(seed=seed))
 def jp(at,t,size,**k): k={**dict(fn='jp',fill=Wh,edge=K,halo=None,w1=.07,vert=True),**k}; return('sfx',at,t,size,k)
-def bang(word,at,size,rot,ja,jat,js,n=130,r0=520,r1=2700,burst=130,**k):
-    return [('focus','hit',r0,r1,n,dict(fill=K,seed=4,wd=17)),('burst','gun',burst*.42,burst*1.5,12,dict(core=R,w=6)),jp(jat,ja,js,seed=7),fx(at,word,size,rot=rot,**k)]
+def bang(word,at,size,rot,ja,jat,js,n=130,r0=520,r1=2700,burst=130,gun='gun',**k):
+    return [('focus','hit',r0,r1,n,dict(fill=K,seed=4,wd=17)),('burst',gun,burst*.42,burst*1.5,12,dict(core=R,w=6)),jp(jat,ja,js,seed=7),fx(at,word,size,rot=rot,**k)]
 F=lambda col,at=(.5,.46),r0=700,n=130,**k:('focus',at,r0,3000,n,{**dict(fill=col,seed=6,wd=17),**k})      # speed lines on a flat ground
 fall=lambda *I,**k:[('trail',f'u{i}',dict(tip=f'm{i}',rim=f'r{i}',seed=n,**{**dict(fill=Wh),**k})) for n,i in enumerate(I)]      # behind something that falls
 land=lambda at=(.5,.40),r0=380,r1=600,sq=.62:[('ticks',at,r0,r1,34,dict(fill=K,wd=9,sq=sq)),('focus',at,r0*1.9,2200,70,dict(fill=K,seed=2,wd=10,sq=sq))]      # round something that has just landed
@@ -77,17 +77,17 @@ L={
 '20b':[jp((.13,.40),'ヒソヒソ',85)],
 '20c':[b((.74,.80),'IT WAS-','l',size=34,tail=.4)],
 '20d':[b((.73,.76),'WHISPERING.','s',size=62,tail=.4)],
-'21a':bang('BLAM!',(.24,.72),290,-6,'バン',(.88,.28),170),
+'21a':bang('BLAM!',(.24,.72),290,-6,'バン',(.88,.28),170,gun=(.845,.77)),
 '21b':[F(Wh,r0=760,n=150,wd=18),fx((.60,.90),'SHLUPP!',380,rot=-5,fill=Wh,halo=K),jp((.12,.26),'スパッ',220)],
 '22a':[F(K,r0=620,n=90,wd=12),jp((.14,.40),'ズルズル',115)],
 '22b':[*fall(0,1,2,'t'),jp((.85,.28),'ヒュー',130)],
 '22c':[fx((.76,.22),'CLINK!',190,rot=6)],
-'23a':[b((.27,.14),'GOOD EVENING.','d',size=58,tail=.55),b((.28,.80),'I SAW HIM\nVERY CLEARLY.','d',size=58,tail=.45)],
+'23a':[b((.27,.14),'GOOD EVENING.','d',size=58,tail=.8),b((.28,.80),'I SAW HIM\nVERY CLEARLY.','d',size=58,tail=.75)],
 '23b':[b((.22,.74),'IT WAS-','d',size=58,tail=.4)],
 '24a':[jp((.13,.42),'ジーッ',110,jit=.02)],
 '24b':[],
 '24c':[b((.70,.84),'TOO NORMAL.','s',size=76,tail=.35)],
-'25a':bang('BANG!',(.24,.66),260,5,'バン',(.88,.32),150),
+'25a':bang('BANG!',(.77,.66),270,5,'バン',(.12,.34),150),
 '25b':[F(K,r0=800,n=150,wd=20),fx((.46,.90),'FLOOMPH!',360,rot=4,fill=Wh,halo=K),jp((.90,.20),'バサァ',220)],
 '26a':[F(Wh,r0=900,n=60,wd=9),jp((.90,.66),'ヒラヒラ',140)],
 '26b':[*land(),fx((.80,.76),'SPLORT!',200,rot=6)],
@@ -112,7 +112,7 @@ L={
 '35a':[b((.20,.30),'IT WAS...','w',size=62,tail=.4)],
 '35b':[b((.24,.78),'...A SHRIMP.','w',size=66,tail=.35)],
 '35c':[b((.68,.88),'IN A TRENCH COAT.','w',size=74,tail=.12),jp((.90,.22),'ドン',220)],
-'36a':[b((.26,.15),'A SHRIMP.','s',size=84,tail=.5),b((.74,.66),'IN A\nTRENCH COAT.','s',size=84,tail=.4)],
+'36a':[b((.26,.15),'A SHRIMP.','s',size=84,tail=.85),b((.74,.66),'IN A\nTRENCH COAT.','s',size=84,tail=.4)],
 '37a':[jp((.91,.46),'ジー',110,jit=.02)],
 '37b':[],'37c':[],'37d':[],
 '37e':[jp((.90,.44),'！？',170,jit=0,fill=R)],
