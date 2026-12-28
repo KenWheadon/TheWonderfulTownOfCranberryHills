@@ -44,6 +44,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint |
 | Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint |
 | The cricket | `noise.cricket()` | noise-complaint |
+| The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
+| Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |
 | Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two |
 | Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two |
 | Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |

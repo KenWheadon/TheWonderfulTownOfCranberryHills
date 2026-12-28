@@ -65,6 +65,8 @@ The town is big, and its citizens have their own business. Let it carry on behin
 - **A citizen on an errand of their own.** The Snail makes off with the zebra's lamp, very slowly, while the zebra announces that nobody is in his house. The Cyclops is next in line at returns, so he holds Nana's purse, and he still has it at the end.
 - **Signs that take it all seriously.** PLEASE DO NOT SQUEEZE THE GEESE. NOTHING IN HERE. TONIGHT: DUCK A L'ORANGE, on a date between a vending machine full of ducks and a coat full of ducks.
 
+- **A last word from the background.** The janitor in Fresh Pasta mops up the photographer's camera, now spaghetti, and later tastes it with a fork: "Mmm. Oh, that's good." Then he thinks about it: "Tastes like fettuccine. On rice." (Creator, on Fresh Pasta)
+
 **Do** give the background story a beginning and an end. **Don't** let it wink at us, get explained, or pull the eye away from the line that matters.
 
 ### 7. Nothing is fatal, and nothing is forgotten (Reading)
@@ -87,11 +89,17 @@ Somebody may lose their mind, as long as the other side stays calm. "MUSTARD! Wh
 
 Each step asks more of the same idea. The Snail explains a vase on a smoke break, a lamp on a morning stroll, a toilet on a bathroom break, and then a cash machine that has to hand over forty dollars. The jester juggles a pie, a hat, a chicken, a baby and the king. Noise Complaint goes from a man with bongos to a mime to a cricket.
 
+Give every step a payoff we can see, and a new place. In the first Mood Lighting the offers of fire were mostly talked about, and it fell flat until the lighter and the blowtorch went off in somebody's face. In Wanted the posters had to leave the notice board for a tree, a car, a shop door and a billboard. (Creator)
+
 **Do** finish with something we have already seen: the pig's four legs meet a two-for-one shoe sale. **Don't** repeat a step with a new prop, or bring in a new idea to escape the ending.
+
+Don't let the audience see the gag coming. If we know what happens when he looks, make him try hard not to, have somebody push, and let something else (a flash) make it happen. (Creator, on Fresh Pasta)
 
 ### 10. Stop at the funniest point (Creator)
 
 On My Break lost its last thirteen shots because the best joke came before them. Short Stack ends on "Ew. That's disgusting" and not a second later.
+
+Mood Lighting ends on "Chapter one. Nobody paid for the hotel." An officer who turned up at the door after that was cut, because the police had already chased them. Wanted ends on "So the law can be bought." (Creator)
 
 **Do** end on a dry last word, a reversal, or a problem left open. **Don't** gather the cast to compare notes. To test an ending, cover the last scene. If the film still works, leave it out.
 
@@ -101,17 +109,30 @@ Half of all lines are four words or fewer. Nine in ten are eight or fewer. "This
 
 **Do** give the look its time. **Don't** write banter.
 
+Every line has to be easy to hear and worth hearing. A mumbled "Hm" is neither: give the moment a line that is funny to hear, like the photographer looking at his camera, now spaghetti: "That was a rental." (Creator, on Fresh Pasta)
+
 ### 12. Film it as if it were serious (Pattern)
 
 Pick a real genre and do it properly: nature film, courtroom drama, kaiju movie, heist, noir. A Regular Day is lovely, with fog and koi and red maples, and that is why the mailman becoming an ox is funny. Use real places, natural light and a live-action camera.
 
 **Do** get names, counts and prices exactly right. **Don't** let the camera tell us it is a comedy.
 
+When the camera stays on one person through a beat, film it as one shot. Two cuts of the same framing show as small jumps between them and look wrong. (Creator, on Fresh Pasta)
+
 ### 13. Nobody swears (Creator)
 
 Nobody in Cranberry Hills swears or says anything inappropriate, however bad their day gets. That includes anything that only sounds like it. A line can be clean on the page and rude once it is spoken, and so can a noise or a nonsense word.
 
 **Do** listen to every finished voice line, or transcribe it, and reword or re-record any that could be misheard. **Don't** trust the script alone, or keep a line because the word was meant to be clean.
+
+### 14. Make every gag easy to follow (Creator)
+
+If the audience has to work out what happened, the joke is gone. Show the setup, the thing itself and the result, in that order, and let the cause happen in front of us.
+
+- Mom first held up a poster that was already burnt. It got funnier when she holds up a fresh one, and Mr. Finley reads it, says "Oh", burns it, and looks at her through the hole: "Never seen him in my life."
+- Small print is a joke only if the headline is huge, the print is really tiny, somebody mentions it, and then the camera goes in and stays until we have read it. Once. Going in again on every poster was too much.
+
+**Do** cut to the thing somebody is talking about. **Don't** explain in a line what the picture should have shown.
 
 ## Check a new idea or script
 
@@ -129,6 +150,9 @@ Answer yes or no. Fix each no before you draw anything.
 10. Is somebody in the background busy with their own life?
 11. Is every line and every scene needed? Try the film without each one.
 12. Is every word clean, on the page and read aloud?
+13. Can every line be understood the first time, and is each one funny to hear?
+14. Could the audience guess the next beat? Then make the character fight it, and let something else tip it over.
+15. Would somebody who sees each gag once, without the script, know what happened and why?
 
 ## Pitch an episode in eight lines
 

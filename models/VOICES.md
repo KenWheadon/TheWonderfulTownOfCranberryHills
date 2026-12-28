@@ -1,6 +1,26 @@
 # Voices
 
-**Record new lines with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), in every film.** It is free and runs on your own computer, without an account or a key. ElevenLabs is only how the finished recordings of 34 older films were made. You do not need it, and nobody has to connect it.
+**Which engine.**
+
+- **Background, minor and new characters:** [Kokoro](https://github.com/thewh1teagle/kokoro-onnx). It is free and runs on your own computer, without an account or a key.
+- **Characters who already have an ElevenLabs voice** (the table [below](#voices-made-with-elevenlabs), `voices.json` for programs): first check whether ElevenLabs is connected and has enough credits left for the lines. If it does, record them with their ElevenLabs voice. If not, use their Kokoro voice from `voices-kokoro.json`, and tell the person you work for that ElevenLabs was not available.
+
+```
+venv/bin/python models/tools/record_line.py --elevenlabs-check "Melikoi" "Every line this character says in the film."
+venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened. So there's a tree." --character "Shrimp Detective" --elevenlabs
+```
+
+The check needs the key in `ELEVENLABS_API_KEY`, or an ElevenLabs connector that does the same. It exits 0 when that character can be recorded now. Never make an account, buy credits or ask anyone to. Use one engine per character within a film, and say in the film's README which lines are ElevenLabs.
+
+**With the ElevenLabs connector** (an AI assistant that has `creative_generate_speech`), in place of the key:
+
+1. `account_get_usage`: credits left are `character_limit` minus `character_count`. A line costs about 15 credits a word.
+2. `creative_list_voices` with the character's voice name: use the id only if it matches the one in `voices.json`.
+3. `creative_generate_speech` with that `voice_id`, model `eleven_v4` and `generations_count` 1. One take per line, and never call it again to retry, because each call is charged. An audio tag at the start, such as `[wistful, remembering]`, sets the delivery and is not spoken.
+4. Download the file as `vo/NAME.mp3`. The result gives a start and end for each word: leave out the tag's words and write the rest to `words.json` as one `[start, end, "words"]` per sentence.
+5. Add the film to that character's `films` in `voices.json`, and say in the film's README which lines are ElevenLabs, with the prompt.
+
+Fresh Pasta's `v1` was made this way.
 
 ## Record a new line
 
@@ -14,13 +34,13 @@ venv/bin/python models/tools/record_line.py workspace/new-film v1 "Tree-ripened.
 
 The first run downloads the voice model, about 350 MB, from GitHub. The name of the line (`v1`) is what `shots.py` and `mix.py` call it.
 
-**Which voice.** `--character` looks the name up in [`voices-kokoro.json`](voices-kokoro.json), which has a voice for every character of the first 33 ElevenLabs films, also listed [below](#the-elevenlabs-cast-in-kokoro). The new people in `noise-complaint` have none yet. To change a character's voice for good, change it there. For a new character, give `--voice`, `--speed`, `--pitch` and `--lift` yourself, then add the choice to the file. A Kokoro voice does not sound the same as the old recordings, so use one or the other for a character within a film, and say so if a film mixes the two.
+**Which voice.** `--character` looks the name up in [`voices-kokoro.json`](voices-kokoro.json), which has a voice for every character of the first 33 ElevenLabs films, also listed [below](#the-elevenlabs-cast-in-kokoro). The two officers and the noisy man of `noise-complaint` got theirs in `root-cause`; the other new people in it have none yet. To change a character's voice for good, change it there. For a new character, give `--voice`, `--speed`, `--pitch` and `--lift` yourself, then add the choice to the file. A Kokoro voice does not sound the same as the old recordings, so use one or the other for a character within a film, and say so if a film mixes the two.
 
 If something stops you from recording, such as a blocked download, tell the person you work for at once, and what would fix it.
 
 ## Voices made with ElevenLabs
 
-Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character, as a record of what was used. New lines are recorded [with Kokoro](#record-a-new-line). `voices.json` is the same table for programs.
+Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character. New lines for these characters use these voices when ElevenLabs is connected with credits left, and their Kokoro voice otherwise; see [which engine](#voices). `voices.json` is the same table for programs.
 
 The finished recordings are in each film under `vo/`. Tone is steered by tags in the text, such as `[deadpan]` or `[whispering]`, and by the punctuation.
 
@@ -140,10 +160,19 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
 | Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two |
+| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause |
+| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause |
+| The noisy man | `am_puck+am_fenrir` | .85 | 1, lift 4.5 | root-cause |
+| The bullet tree | `bf_isabella+bf_emma` | .92 | -3 | root-cause |
+| Burglar | `am_puck` | 1.05 | 1.5 | root-cause |
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |
+| Melikoi at seven | `am_puck` | .82 | +2.5, lift +2 | fresh-pasta |
+| His mom | `af_nicole` | .85 | | fresh-pasta |
+| School photographer | `bm_george` | .85 | | fresh-pasta |
+| School janitor | `am_michael` | .88 | | fresh-pasta |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 

@@ -1173,9 +1173,11 @@ Episodes: 4, 16, 17, 25, 45
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel).
 - [Rug Pull 2: The Dip](../models/films/rug-pull-2/): The clown and Manhole Man meet Sushi Man, whose mat nobody can pull. Made and scripted, not on the playlist.
 - [Noise Complaint](../models/films/noise-complaint/): Detective Shrimp works through four hundred noise complaints and runs out of bullets in front of the one man who is really too loud. First draft, not on the playlist yet.
+- [Root Cause](../models/films/root-cause/): Shrimp Detective is out of bullets, so he visits the bullet tree and digs down to its roots to find out why it is dry. Part 2 of Noise Complaint. Not on the playlist yet.
 - [Lunch Ends at Two](../models/films/lunch-ends-at-two/): Mr. Noon, a gunslinger with a clock for a head, winds time back to get a bowl of soup from Doreen before lunch ends. Not on the playlist yet.
 - [Mood Lighting](../models/films/mood-lighting/): Fat Rat and Disco Toad need a matchbook, not a lighter, to light one candle and read a lovely book. It is for the ambiance. Not on the playlist yet.
 - [Wanted](../models/films/wanted/): Mr. Finley's family puts up wanted posters to get him home. He thinks the law is after him and burns every one. Not on the playlist yet.
+- [Fresh Pasta](../models/films/fresh-pasta/): Melikoi at seven, on picture day, with one rule: don't stare. The school photographer keeps telling him to look at the camera until he does, then settles for eyes shut, until the flash goes off. His mom turns the school photo into spaghetti too: she has the same eyes. First draft, not on the playlist yet.
 
 ## Continuity desk
 

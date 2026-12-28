@@ -5,6 +5,10 @@
  "The client with the pearls": {"voice": "af_heart+bf_lily", "speed": 0.72},
  "Eye Witness": {"voice": "af_nicole", "speed": 0.88, "pitch": -1.0},
  "Melikoi": {"voice": "am_liam", "speed": 0.72},
+ "Young Melikoi": {"voice": "am_puck", "speed": 0.82, "pitch": 2.5, "lift": 2.0},
+ "Melikoi's mom": {"voice": "af_nicole", "speed": 0.85},
+ "School photographer": {"voice": "bm_george", "speed": 0.85},
+ "School janitor": {"voice": "am_michael", "speed": 0.88},
  "Spaghetti Hands": {"voice": "am_fenrir+am_santa", "speed": 0.78},
  "Salandra": {"voice": "af_jessica+af_kore", "speed": 0.72},
  "Hot dog vendor": {"voice": "am_eric+bm_lewis", "speed": 1.05},
@@ -75,5 +79,10 @@
  "Doreen": {"voice": "af_sarah+af_kore", "speed": 0.9, "pitch": -1.0},
  "Fat Rat": {"voice": "bm_fable", "speed": 0.9, "pitch": 1.5},
  "Disco Toad": {"voice": "am_onyx+am_michael", "speed": 0.8, "pitch": -3.0},
- "Hotel clerk": {"voice": "bf_emma", "speed": 0.95}
+ "Hotel clerk": {"voice": "bf_emma", "speed": 0.95},
+ "First officer": {"voice": "am_eric", "speed": 1.12, "pitch": 1.0, "lift": 3.0},
+ "Second officer": {"voice": "af_sky+bf_lily", "speed": 1.05, "lift": 2.5},
+ "The noisy man": {"voice": "am_puck+am_fenrir", "speed": 0.85, "pitch": 1.0, "lift": 4.5},
+ "The bullet tree": {"voice": "bf_isabella+bf_emma", "speed": 0.92, "pitch": -3.0},
+ "Burglar": {"voice": "am_puck", "speed": 1.05, "pitch": 1.5}
 }
