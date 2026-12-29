@@ -52,6 +52,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 |---|---|---|---|---|---|
 | [Tony's Pizza](tonys-pizza/) | 8 | 0:20 | Tony's Pizza | The cook shouts about free spit and half-price floor pizza, and allows no substitutions. Approved by Ken, not published yet, with the video in the folder. | From the side, gun out |
 | [Rug Exchange](rug-exchange/) | 8 | 0:20 | Rug Exchange | A salesman in a loose hairpiece sells rugs that are pulled by hand, out from under his customers. All sales final. Approved by Ken, not published yet, with the video in the folder. | From the side, gun out, the same as Tony's. Ken kept it |
+| [Dennis, Attorney at Law](dennis-attorney-at-law/) | 10 | 0:20 | Dennis, Attorney at Law | A moth lawyer wins every case by eating the evidence, and gets rounder each time. Approved by Ken, not published yet, with the video in the folder. | He is only walking past in the background. Dennis calls him nosy and bites his trench coat |
 
 ## Avatar films
 

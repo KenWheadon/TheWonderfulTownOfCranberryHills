@@ -6,7 +6,7 @@ Made by reading the code; signatures are exact. `python models/tools/code_index.
 
 ## actor
 
-[`films/farty-boys/film/actor.py`](films/farty-boys/film/actor.py) (in 37 films)
+[`films/farty-boys/film/actor.py`](films/farty-boys/film/actor.py) (in 38 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -64,7 +64,7 @@ Animals as single meshes with painted colours, facing -Y, standing on the floor.
 
 ## bank
 
-[`films/farty-boys/film/bank.py`](films/farty-boys/film/bank.py) (in 24 films)
+[`films/farty-boys/film/bank.py`](films/farty-boys/film/bank.py) (in 25 films)
 
 First National Bank: the street front, the marble hall, the teller's window, and the giant burger ticker.
 
@@ -84,7 +84,7 @@ First National Bank: the street front, the marble hall, the teller's window, and
 
 ## base
 
-[`films/farty-boys/film/base.py`](films/farty-boys/film/base.py) (in 32 films)
+[`films/farty-boys/film/base.py`](films/farty-boys/film/base.py) (in 33 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -111,7 +111,7 @@ Shared helpers: materials, boxes, imports, skinned creatures.
 
 ## bike
 
-[`films/farty-boys/film/bike.py`](films/farty-boys/film/bike.py) (in 20 films)
+[`films/farty-boys/film/bike.py`](films/farty-boys/film/bike.py) (in 21 films)
 
 The tandem: modelled in metres, front towards -Y, wheels on z=0. key(frame, matrix, metres rolled, crank angle).
 
@@ -164,7 +164,7 @@ The stunt bowl: a wooden wall-of-death bowl with a flat floor, a curved transiti
 
 ## cast
 
-[`films/farty-boys/film/cast.py`](films/farty-boys/film/cast.py) (in 39 films)
+[`films/farty-boys/film/cast.py`](films/farty-boys/film/cast.py) (in 40 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -203,7 +203,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/farty-boys/film/character.py`](films/farty-boys/film/character.py) (in 43 films)
+[`films/farty-boys/film/character.py`](films/farty-boys/film/character.py) (in 44 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -268,7 +268,7 @@ The past: a concert grand on a dark stage, and the sunny street where he once wa
 
 ## court
 
-[`films/farty-boys/film/court.py`](films/farty-boys/film/court.py) (in 15 films)
+[`films/farty-boys/film/court.py`](films/farty-boys/film/court.py) (in 16 films)
 
 Rug Court: walnut panels, a high bench, a witness stand, twelve rolled-up rugs in the jury box, exhibits that can be eaten, and a lamp.
 
@@ -325,7 +325,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/farty-boys/film/crowd.py`](films/farty-boys/film/crowd.py) (in 31 films)
+[`films/farty-boys/film/crowd.py`](films/farty-boys/film/crowd.py) (in 32 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -354,7 +354,7 @@ The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
 ## cyclops
 
-[`films/farty-boys/film/cyclops.py`](films/farty-boys/film/cyclops.py) (in 29 films)
+[`films/farty-boys/film/cyclops.py`](films/farty-boys/film/cyclops.py) (in 30 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -428,6 +428,13 @@ The back room: the sushi bar's shell turned gambling den, a green table under a 
 - class `Tongue(path, nood=None, r=0.017, tip=0.03)`, methods tick: path(t) -> list of points from the mouth to the tip, or None; nood(t) -> 0..1, how much of it, from the tip back, is already pasta
 - `lash(a, b, u, sag=0.1, wob=0.0, t=0.0, n=40)`: points from a towards b, stretched u of the way
 
+## dennis_vo
+
+[`films/dennis-attorney-at-law/film/dennis_vo.py`](films/dennis-attorney-at-law/film/dennis_vo.py) (in 1 films)
+
+dennis_vo.py ASSETS : Dennis as a lawyer on local TV. Kokoro says the lines in his own stand-in voice (free, on this computer), then each is pushed by shout.push's method: bigger melody, brighter, some vowels held.
+
+
 ## diner
 
 [`films/lunch-ends-at-two/film/diner.py`](films/lunch-ends-at-two/film/diner.py) (in 5 films)
@@ -486,7 +493,7 @@ Customers' hands that pick nuggets up, and the chosen nugget: dipped head first,
 
 ## eel
 
-[`films/farty-boys/film/eel.py`](films/farty-boys/film/eel.py) (in 26 films)
+[`films/farty-boys/film/eel.py`](films/farty-boys/film/eel.py) (in 27 films)
 
 The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and head of a laced moray.
 
@@ -500,7 +507,7 @@ The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and
 
 ## ew
 
-[`films/rug-exchange/film/ew.py`](films/rug-exchange/film/ew.py) (in 7 films)
+[`films/dennis-attorney-at-law/film/ew.py`](films/dennis-attorney-at-law/film/ew.py) (in 8 films)
 
 Eye Witness: a nervous man in a suit and a bow tie whose whole head is one eye. h=witness() -> a Folk (faces -Y, feet at h.ground). Shape keys on the lids: blinkA (half shut) then blink (shut), one after the other so the lid stays round; shock, frown, worry, aa ee oo mm (the lids do the talking). h.gaze(frames,T,fn): fn(t) -> (right, up) in degrees, where the pupil points; h.pupil(frames,T,fn): fn(t) -> size, 1 is normal.
 
@@ -550,7 +557,7 @@ flamesim.py : makes fire, smoke and water spray once and stores them as picture 
 
 ## folk
 
-[`films/farty-boys/film/folk.py`](films/farty-boys/film/folk.py) (in 35 films)
+[`films/farty-boys/film/folk.py`](films/farty-boys/film/folk.py) (in 36 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -576,7 +583,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/farty-boys/film/food.py`](films/farty-boys/film/food.py) (in 26 films)
+[`films/farty-boys/film/food.py`](films/farty-boys/film/food.py) (in 27 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -671,7 +678,7 @@ Gary: a vending machine with eyes, a flap for a mouth, a bow tie, and nothing bu
 
 ## gear
 
-[`films/farty-boys/film/gear.py`](films/farty-boys/film/gear.py) (in 34 films)
+[`films/farty-boys/film/gear.py`](films/farty-boys/film/gear.py) (in 35 films)
 
 The POCKETMAX: a handheld the size of a television, its rubber neck strap, the X-ray spine, and the living room.
 
@@ -713,7 +720,7 @@ The contraband: bread, bananas, a lamp in a tie, a gnome in a pram, one carton o
 
 ## gown
 
-[`films/farty-boys/film/gown.py`](films/farty-boys/film/gown.py) (in 15 films)
+[`films/farty-boys/film/gown.py`](films/farty-boys/film/gown.py) (in 16 films)
 
 Judge Berber and the prosecutor. The wig is the only judge's wig in the world made of pure wool.
 
@@ -779,7 +786,7 @@ hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the m
 
 ## home
 
-[`films/farty-boys/film/home.py`](films/farty-boys/film/home.py) (in 10 films)
+[`films/farty-boys/film/home.py`](films/farty-boys/film/home.py) (in 11 films)
 
 Shrimp's dining room, his wife (spaghetti), and the evidence. home(door) builds the room; Wife(...) is a person-shaped figure of noodles that can slump into a pile on her chair; burns() are the two marks on the wall; suspect() is a meatball.
 
@@ -862,7 +869,7 @@ Granny's kitchen and its haunted appliances. Back wall y=2.6, front wall y=-3.4,
 
 ## kitset
 
-[`films/farty-boys/film/kitset.py`](films/farty-boys/film/kitset.py) (in 31 films)
+[`films/farty-boys/film/kitset.py`](films/farty-boys/film/kitset.py) (in 32 films)
 
 film.py PROJECT.json MODE [--shot ID] [--frames A-B] MODE: board (one or more stills per shot) | animatic (rough video frames) | still | final
 
@@ -901,6 +908,27 @@ The laundromat: washers, dryers, folding table, counter, and the change machine 
 - `spin(fr, T, rate=lambda n, t: 1.0)`
 - `light()`
 
+## law
+
+[`films/dennis-attorney-at-law/film/law.py`](films/dennis-attorney-at-law/film/law.py) (in 1 films)
+
+Dennis's commercial: the courtroom, three exhibits that can be eaten, an empty stand, and the book.
+
+- `view()`
+- `join(L, name)`
+- `court(far=False)`
+- `eat(objs, bites, t0, fr, T, rag=0.03, rest=False)`: bites: [(x,y,z,r)] in the world. objs must not move
+- `card(txt, w=0.62, h=0.2, s=0.105)`: an exhibit card, facing -Y, on its own origin
+- `stand(x, y, T=1.72, letter=None)`: a brass post with a clip on top
+- `plinth(x, y, h=1.06, w=0.52)`
+- `knit(name, col)`
+- `skimask(at, s=1.0)`
+- `crowbar(length=0.62, bitten=False)`: lies along X, middle at the origin; bitten: only the hook end is left
+- `car(at, turn=90, s=0.93)`
+- `scrap(w=0.17, h=0.15)`
+- `book(piles=None)`
+- `extras(shot, A, fr, T, key, hide, THING)`
+
 ## lensspit
 
 [`films/tonys-pizza/film/lensspit.py`](films/tonys-pizza/film/lensspit.py) (in 1 films)
@@ -936,7 +964,7 @@ Every spoken line of FARTY BOYS. | is a pause. Drafts for Ken to change. The son
 
 ## lips
 
-[`films/farty-boys/film/lips.py`](films/farty-boys/film/lips.py) (in 39 films)
+[`films/farty-boys/film/lips.py`](films/farty-boys/film/lips.py) (in 40 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1012,7 +1040,7 @@ What Market Price adds to Root Cause: a street in flames, the price of spaghetti
 
 ## mel
 
-[`films/farty-boys/film/mel.py`](films/farty-boys/film/mel.py) (in 10 films)
+[`films/farty-boys/film/mel.py`](films/farty-boys/film/mel.py) (in 11 films)
 
 Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spaghetti eye beams, his shrine office, a business card, sunglasses, a ball of noodles in mid-air.
 
@@ -1037,7 +1065,7 @@ Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spagh
 
 ## mocap
 
-[`films/farty-boys/film/mocap.py`](films/farty-boys/film/mocap.py) (in 37 films)
+[`films/farty-boys/film/mocap.py`](films/farty-boys/film/mocap.py) (in 38 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
@@ -1046,7 +1074,7 @@ Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. C
 
 ## moth
 
-[`films/farty-boys/film/moth.py`](films/farty-boys/film/moth.py) (in 15 films)
+[`films/farty-boys/film/moth.py`](films/farty-boys/film/moth.py) (in 16 films)
 
 Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth head that talks, chews and blinks, big amber eyes, feather antennae and wings.
 
@@ -1071,7 +1099,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/farty-boys/film/motion.py`](films/farty-boys/film/motion.py) (in 43 films)
+[`films/farty-boys/film/motion.py`](films/farty-boys/film/motion.py) (in 44 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1129,7 +1157,7 @@ Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
 ## noir
 
-[`films/farty-boys/film/noir.py`](films/farty-boys/film/noir.py) (in 13 films)
+[`films/farty-boys/film/noir.py`](films/farty-boys/film/noir.py) (in 14 films)
 
 Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's office, a rotary phone, the client, pearls, a badge, a fork, muzzle flashes.
 
@@ -1157,7 +1185,7 @@ Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's
 
 ## noise
 
-[`films/farty-boys/film/noise.py`](films/farty-boys/film/noise.py) (in 8 films)
+[`films/farty-boys/film/noise.py`](films/farty-boys/film/noise.py) (in 9 films)
 
 NOISE COMPLAINT: the people who were (or looked) too loud, the one-man band, two cops and their car, the library, papers, notebook, cricket, loading the revolver. MAKE[letter](d) builds a person; b bongos, c chips, l librarian, q mime, u loud look, h loud shirt, p bread, e elbows, k j cops, n the noisy man.
 
@@ -1288,7 +1316,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/farty-boys/film/oldcast.py`](films/farty-boys/film/oldcast.py) (in 31 films)
+[`films/farty-boys/film/oldcast.py`](films/farty-boys/film/oldcast.py) (in 32 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -1309,7 +1337,7 @@ The clown and the manhole man. Both start from the same CC0 human data as the fi
 
 ## opinion
 
-[`films/farty-boys/film/opinion.py`](films/farty-boys/film/opinion.py) (in 9 films)
+[`films/farty-boys/film/opinion.py`](films/farty-boys/film/opinion.py) (in 10 films)
 
 SECOND OPINION: the wife in her bowl, Salandra, the experts, the hot dog vendor, and the places they work. Bowl(): a mixing bowl of spaghetti with a red hat and pearls, one empty to move. MAKE[letter]() builds a person. clinic, theatre, hall, couch, lab, pad, space, cart: the sets.
 
@@ -1417,7 +1445,7 @@ The pancake man: a stack of pancakes for a body, a big sweaty human face, human 
 
 ## pasta
 
-[`films/rug-exchange/film/pasta.py`](films/rug-exchange/film/pasta.py) (in 4 films)
+[`films/dennis-attorney-at-law/film/pasta.py`](films/dennis-attorney-at-law/film/pasta.py) (in 5 films)
 
 FRESH PASTA: young Melikoi, his mom, the school photographer and the janitor; the kitchen, picture day, the fridge photo. MAKE[letter](d) builds a person; m Melikoi aged seven (or Mom, with who='mom', when she is the one whose eyes glow), o Mom, p the photographer, j the janitor.
 
@@ -1474,7 +1502,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/farty-boys/film/people.py`](films/farty-boys/film/people.py) (in 40 films)
+[`films/farty-boys/film/people.py`](films/farty-boys/film/people.py) (in 41 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -1502,7 +1530,7 @@ The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuma
 
 ## pizza
 
-[`films/rug-exchange/film/pizza.py`](films/rug-exchange/film/pizza.py) (in 3 films)
+[`films/dennis-attorney-at-law/film/pizza.py`](films/dennis-attorney-at-law/film/pizza.py) (in 4 films)
 
 I SAW THAT: Eye Witness orders a pizza at Tony's, where the kitchen is open and he can see everything. MAKE[letter](d) builds a person: e Eye Witness, c the pizza cook, p Pig Man. pizza() builds the shop; title() the pizza box card. The things that move (the dough, the trash-can lid, the raccoon, spit, mud) are set per shot and played by extras().
 
@@ -1598,7 +1626,7 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 
 ## props
 
-[`films/farty-boys/film/props.py`](films/farty-boys/film/props.py) (in 35 films)
+[`films/farty-boys/film/props.py`](films/farty-boys/film/props.py) (in 36 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -1679,7 +1707,7 @@ Chez Bernard: a small candle-lit restaurant at night. Also the waiter, the bag o
 
 ## rider
 
-[`films/farty-boys/film/rider.py`](films/farty-boys/film/rider.py) (in 20 films)
+[`films/farty-boys/film/rider.py`](films/farty-boys/film/rider.py) (in 21 films)
 
 Seats, stands and pedals a person. pose(t) returns, in the space of a moving frame M (front = -Y, floor = z 0): M, hips, pelvis=(forward, yaw, roll) degrees, spine (total bend), feet {side: (ball of foot, heel-up degrees, toe-out)}, knee (outward spread), head (yaw, nod, roll), hands (world targets as in actor.py), look (world point, weight), grow
 
@@ -1767,7 +1795,7 @@ ROOT CAUSE: the woods, the bullet tree, the hole, the roots and the pot they gro
 
 ## rugs
 
-[`films/rug-exchange/film/rugs.py`](films/rug-exchange/film/rugs.py) (in 1 films)
+[`films/dennis-attorney-at-law/film/rugs.py`](films/dennis-attorney-at-law/film/rugs.py) (in 2 films)
 
 RUG EXCHANGE, the commercial. The shop front from Rug Pull in daylight, its salesman (a loud suit and a loose toupee), and rugs that get pulled out from under people. MAKE[letter](d) builds a person: r the salesman, p Pig Man, g Granny, b the gym guy, s Shrimp Detective. book() is the end card, extras() plays the rugs.
 
@@ -1870,7 +1898,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/farty-boys/film/setpieces.py`](films/farty-boys/film/setpieces.py) (in 40 films)
+[`films/farty-boys/film/setpieces.py`](films/farty-boys/film/setpieces.py) (in 41 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -1959,7 +1987,7 @@ MOOD LIGHTING: the front room, the hotel by night, its lobby, and everything tha
 
 ## shout
 
-[`films/tonys-pizza/film/shout.py`](films/tonys-pizza/film/shout.py) (in 1 films)
+[`films/dennis-attorney-at-law/film/shout.py`](films/dennis-attorney-at-law/film/shout.py) (in 2 films)
 
 shout.py ASSETS : Tony's lines as a man who sells pizza by shouting. Kokoro says them (free, on this computer), then the voice is pushed: higher and wider melody, a bright pressed tone, long vowels, a little overload.
 
@@ -1967,7 +1995,7 @@ shout.py ASSETS : Tony's lines as a man who sells pizza by shouting. Kokoro says
 
 ## shrimp
 
-[`films/farty-boys/film/shrimp.py`](films/farty-boys/film/shrimp.py) (in 22 films)
+[`films/farty-boys/film/shrimp.py`](films/farty-boys/film/shrimp.py) (in 23 films)
 
 Shrimp Detective: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
 
@@ -2042,7 +2070,7 @@ song.py KOKORO_FOLDER : the Farty Boys song, sung by Kokoro voices. Each syllabl
 
 ## spag
 
-[`films/farty-boys/film/spag.py`](films/farty-boys/film/spag.py) (in 22 films)
+[`films/farty-boys/film/spag.py`](films/farty-boys/film/spag.py) (in 23 films)
 
 Shot things turn to spaghetti. Spag(objects or points, at, t0) : the victim stands for a moment as itself, made of noodles, then slumps into a pile with sauce and meatballs. Call .tick(t) before every picture. .top(t) is the height of the pile, so a hat can land on it.
 
@@ -2094,7 +2122,7 @@ Dylan (17, checked out) and Brenda (manager, 23 years of this), and customers' l
 
 ## sticks
 
-[`films/farty-boys/film/sticks.py`](films/farty-boys/film/sticks.py) (in 30 films)
+[`films/farty-boys/film/sticks.py`](films/farty-boys/film/sticks.py) (in 31 films)
 
 sticks.py out.png clip[:t0:t1] ... : stick-figure strips, 14 poses each, with times in seconds
 
@@ -2115,7 +2143,7 @@ MEGA MART: the returns desk, the wall of things people brought back, and the ais
 
 ## street
 
-[`films/farty-boys/film/street.py`](films/farty-boys/film/street.py) (in 31 films)
+[`films/farty-boys/film/street.py`](films/farty-boys/film/street.py) (in 32 films)
 
 The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags and Cheetos.
 
@@ -2141,7 +2169,7 @@ strip.py OUT.jpg STEP S01 S02 ...: finished frames of a shot, every STEP frames
 
 ## supers
 
-[`films/rug-exchange/film/supers.py`](films/rug-exchange/film/supers.py) (in 2 films)
+[`films/dennis-attorney-at-law/film/supers.py`](films/dennis-attorney-at-law/film/supers.py) (in 3 films)
 
 The words on the picture, as a local TV ad would set them. draw(im,sup,t) -> im with the words that show at t.
 
@@ -2244,7 +2272,7 @@ Main Street: BAKERY, FIRE EXTINGUISHERS, ICE, FIREWORKS ... street(); engine(at,
 
 ## troupe
 
-[`films/farty-boys/film/troupe.py`](films/farty-boys/film/troupe.py) (in 26 films)
+[`films/farty-boys/film/troupe.py`](films/farty-boys/film/troupe.py) (in 27 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -2330,7 +2358,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/farty-boys/film/uniform.py`](films/farty-boys/film/uniform.py) (in 18 films)
+[`films/farty-boys/film/uniform.py`](films/farty-boys/film/uniform.py) (in 19 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 
@@ -2376,7 +2404,7 @@ Every rider with their ride. A Unit hangs under one empty that follows the wall;
 
 ## veh
 
-[`films/farty-boys/film/veh.py`](films/farty-boys/film/veh.py) (in 9 films)
+[`films/farty-boys/film/veh.py`](films/farty-boys/film/veh.py) (in 10 films)
 
 Things to ride, in metres, front towards -Y, wheels on z=0. Each is a class with .root (an empty) and .roll(frame, metres).
 
