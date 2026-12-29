@@ -22,4 +22,4 @@ Needs `numpy pillow opencv-python img2pdf`.
 
 `chapter-8/` holds the same for Root Cause. Its commands are the same with `film8`, `~/w/art8`, `~/w/pages8`, `8` and `Root Cause`.
 
-`chapter-9/` will hold the same for Market Price; it is not drawn at print size until Ken says he is ready. Its commands are the same with `film9`, `~/w/art9`, `~/w/pages9`, `9` and `Market Price`.
+`chapter-9/` will hold the same for Market Price; it is not drawn at print size until Ken gives the word. Its commands are the same with `film9`, `~/w/art9`, `~/w/pages9`, `9` and `Market Price`.
