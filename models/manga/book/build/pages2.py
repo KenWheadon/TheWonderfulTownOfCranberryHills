@@ -8,16 +8,16 @@ d.text((W/2,330),'NEXT TIME IN CRANBERRY HILLS',font=BANG(96),fill=R,anchor='mm'
 y=470
 for t in ['Four hundred noise complaints.','Six shots. Reload. There are always more in the pocket.','Until there aren\'t.']:
     d.text((W/2,y),t,font=CB(58),fill=WH,anchor='mm'); y+=95
-a=Image.open(ART+'shrimp.png').convert('RGBA'); a=a.crop(a.getbbox()); s_=1700/a.width; a=a.resize((int(a.width*s_),int(a.height*s_)),Image.LANCZOS)
-im.paste(a,(int(W/2-a.width/2),2380-a.height),a)
+a=Image.open(ART+'shrimp.png').convert('RGBA'); a=a.crop(a.getbbox()); s_=min(1500/a.height,1700/a.width); a=a.resize((int(a.width*s_),int(a.height*s_)),Image.LANCZOS)
+im.paste(a,(int(W/2-a.width/2),2330-a.height),a)      # fits between the top lines (to y 700) and the box
 # the click
 sfx=Image.new('RGBA',(900,400),(0,0,0,0)); sd=ImageDraw.Draw(sfx); sd.text((450,200),'カチッ',font=DELA(230),fill=WH,anchor='mm',stroke_width=14,stroke_fill=K)
-sfx=sfx.rotate(12,resample=Image.BICUBIC,expand=True); im.paste(sfx,(1180,820),sfx)
-d.text((1690,1290),'click',font=CI(54),fill=WH,anchor='mm')
-box(im,(260,2440,1878,2700),fill=WH,w=12)
-para(im,"What does a detective do when he can't shoot the problem?",300,2490,1538,BANG(84),fill=K,lead=1.1,align='center')
-d.text((W/2,2790),'SHRIMP DETECTIVE WILL RETURN.',font=BANG(110),fill=R,anchor='mm')
-d.text((W/2,2885),'Volume 2: Noise Complaint and Root Cause',font=CB(44),fill=WH,anchor='mm')
+sfx=sfx.rotate(12,resample=Image.BICUBIC,expand=True); im.paste(sfx,(1200,900),sfx)
+d.text((1710,1370),'click',font=CI(54),fill=WH,anchor='mm')
+box(im,(260,2370,1878,2610),fill=WH,w=12)
+para(im,"What does a detective do when he can't shoot the problem?",300,2410,1538,BANG(84),fill=K,lead=1.1,align='center')
+d.text((W/2,2690),'SHRIMP DETECTIVE WILL RETURN.',font=BANG(110),fill=R,anchor='mm')
+d.text((W/2,2790),'Volume 2: Noise Complaint and Root Cause',font=CB(44),fill=WH,anchor='mm')      # clear of the page number box (y 2879)
 num(im,P['teaser']); im.save(OUT+'teaser.png')
 
 # ---- thank you, with the films' playlist

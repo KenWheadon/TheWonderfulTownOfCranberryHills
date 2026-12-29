@@ -2,7 +2,7 @@
 
 Three bonus pages of fake in-world ads for the collected edition. Each page holds several small local ads and has its own layout, built from the town's characters, shops and running jokes. Ken asked for finished, print-ready graphics to review, not wireframes.
 
-Status (2026-12-29): **not started on the art.** Research is done (print setup, style, art to reuse, ad concepts below). Paused because of usage limits. Nothing has been rendered yet.
+Status (2026-12-29): **all three pages drawn** by `ads.py` (`python ads.py 138`, `176`, `257`) into `../pages/ad-PAGE.png`, and placed in the book build. The copy below is used as written, plus a few extra lines; all of it is draft for Ken to cut or change. Page 3 sits on book page 257.
 
 ## The three pages
 
@@ -10,7 +10,7 @@ Status (2026-12-29): **not started on the art.** Research is done (print setup, 
 |---|---|---|---|
 | 1 | after Angel Hair (ch. 4) | 138 | left (even) |
 | 2 | after Served Cold (ch. 5) | 176 | left (even) |
-| 3 | back extras | not fixed yet, ask the review-book thread | either |
+| 3 | back extras | 257 | right (odd) |
 
 Ken (2026-12-29): the ads are bonus pages, and any other leftover bonus page also gets filled with ads. So the build should take the book page number as an argument, so a page can move or a fourth can be added.
 
