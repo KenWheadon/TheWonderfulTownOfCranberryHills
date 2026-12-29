@@ -11,7 +11,7 @@
 | 7 | [Noise Complaint](noise-complaint-chapter-7.pdf) | [noise-complaint](../films/noise-complaint/) |
 | 8 | [Root Cause](root-cause-chapter-8.pdf) | [root-cause](../films/root-cause/) |
 | 9 | [Market Price](market-price-chapter-9-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [market-price](../films/market-price/) |
-| 10 | [Crime of Fashion](crime-of-fashion-chapter-10-rough.pdf), script and rough pages. First notes are in, waiting for the next | [storyboard](source/film10/storyboard/), no film |
+| 10 | [Crime of Fashion](crime-of-fashion-chapter-10-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [storyboard](source/film10/storyboard/), no film |
 | 11 | [Joy Ride](joy-ride-chapter-11-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | no film |
 | 12 | [Bench Warrant](bench-warrant-chapter-12-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [timed storyboard](source/film12/storyboard/bench-warrant-storyboard.mp4), no film |
 | 13 | [Smoking Gun](smoking-gun-chapter-13-rough.pdf), script and rough pages, the first chapter of Volume 3. Waiting for notes | no film |

@@ -2,7 +2,7 @@
 
 A one-off after Market Price (chapter 9), before Joy Ride (chapter 11).
 
-**Rough pages, waiting for Ken's notes. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, approved by Ken on December 29, 2026. The 300 dpi render is on hold: do not start it until Ken asks for it.**
 
 ## Ken's story, in his own words
 
