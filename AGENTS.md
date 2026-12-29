@@ -9,6 +9,7 @@ This repository holds the Cranberry Hills films, their code, the wiki and the Sh
 | Make or change a film | [models/AGENTS.md](models/AGENTS.md). For Mr. Finley, Dry Eye Eel and the Tracksuit Crab also [models/AVATAR-FILMS.md](models/AVATAR-FILMS.md) |
 | Record a voice line | [models/VOICES.md](models/VOICES.md#record-a-new-line) |
 | Work on the manga | [The steps](#from-an-idea-to-a-graphic-novel), then [models/manga/PANEL-GUIDE.md](models/manga/PANEL-GUIDE.md) for how to stage a page, [models/manga/README.md](models/manga/README.md) for the rest |
+| Put a chapter into a printed volume | [When a chapter goes into a volume](models/manga/PANEL-GUIDE.md#when-a-chapter-goes-into-a-volume): its end notes and credits come out |
 | Write about a character or an episode | [wiki/README.md](wiki/README.md) and [sources/scripts.md](sources/scripts.md) |
 
 ## From an idea to a graphic novel

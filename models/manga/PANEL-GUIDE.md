@@ -69,6 +69,14 @@ Do this on the small roughs, before the full-size render. Fix each no.
 8. Is any panel only a repeat of the one before? Take it out.
 9. Is the last page the strongest picture, and the last line the best one?
 
+## When a chapter goes into a volume
+
+**Take the end notes out of every chapter.** That is "From the mind of Ken Wheadon, The Wonderful Town of Cranberry Hills" and the motion capture credit. The volume says all of that once, on its copyright page, so check that it is there.
+
+- If the note has a page to itself, leave that page out. If it sits on the last story page, letter that page again without it. "To be continued" is part of the story and stays.
+- Do this in the volume's own copy of the page. The chapter on its own keeps its notes, because there they are the only credit.
+- Do it for rough pages too, and look at the last page of every chapter before you send the book.
+
 ## Notes and page numbers
 
 - Save the inked pictures in [`print-art/`](print-art/) with every chapter, so that a change of words needs no render.
