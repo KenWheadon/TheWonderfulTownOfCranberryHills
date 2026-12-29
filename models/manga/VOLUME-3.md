@@ -20,3 +20,10 @@ The creator's ideas for the third Shrimp Detective volume, in the creator's own 
 - **Cast:** Shrimp Detective and the Yakuza frogs. The frogs exist already: look them up in [CHARACTERS.md](../CHARACTERS.md) before you draw them.
 - **New rule of the world:** the spaghetti comes from his gun, not from his bullets. Keep to it in every later chapter.
 - **State:** the [script and rough pages](shell-game-chapter-14-rough.pdf) are waiting for notes. Working title: Shell Game. Code: [`source/film14`](source/film14/HANDOFF.md).
+
+## The last chapter (18): Salandra wants the detective back
+
+> And finally, the last chapter has to be about Salandra trying to convince Shrimp Detective, currently Shrimp Husband, to go back to being a detective. Because yes, he's a great husband, but he's a greater detective.
+
+- **Cast:** Shrimp Detective, Salandra, Chief Eel, the two burglars, the hot dog vendor, and the cart man and the unicorn from the end of the grocery chapter. Nobody is new.
+- **State:** script and rough pages in progress. Working title: House Arrest. Code: [`source/film18`](source/film18/SCRIPT.md).
