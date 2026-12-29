@@ -1,4 +1,4 @@
-"""build.py REPO OUT.pdf DPI QUALITY : the interior of Shrimp Detective, Volume 1 (KDP 7 x 10 in, 264 pages).
+"""build.py REPO OUT.pdf DPI QUALITY : the interior of Shrimp Detective, Volume 1 (KDP 7 x 10 in, 262 pages).
 
     python models/manga/book/build/build.py . shrimp-detective-volume-1.pdf 300 92    # full quality
     python models/manga/book/build/build.py . review.pdf 150 80                          # lighter, to read
@@ -10,7 +10,7 @@ here and never in the chapter folders:
   - chapter page numbers are repainted to their place in the book (renum.py; full-bleed art is left alone)
   - The Cut's last story page loses its end credit (it moved to the copyright page)
   - back-matter pages get their page-number box with the right number
-  - page 264 is pure white
+  - the last page (262) is pure white
 Writes log.json beside this script with the page map. A fourth argument (old style, a draft json) is
 still accepted and ignored.
 """
@@ -48,8 +48,8 @@ for d, t in CH:
     if d == 'angel-hair': PLAN.append(bk('ad-138'))
     if d == 'served-cold': PLAN.append(bk('ad-176'))
     if d == 'second-opinion': PLAN.append(bk('tally'))
-PLAN += [bk('res1'), bk('res2'), bk('lineup1'), bk('lineup2'), bk('case2'), bk('ad-257'), bk('teaser'), bk('author'),
-         bk('thanks'), bk('note'), bk('sfx1'), bk('sfx2'), ('blank', 'blank', None)]
+PLAN += [bk('res1'), bk('res2'), bk('lineup1'), bk('lineup2'), bk('case2'), bk('teaser'), bk('author'),
+         bk('thanks'), bk('sfx1'), bk('sfx2'), ('blank', 'blank', None)]      # Dec 29, Ken: no author's note, so no ad page at the back
 
 # ---- checks against the plan
 where = {}
@@ -57,10 +57,10 @@ for i, p in enumerate(PLAN, 1):
     if p[0] == 'ch': where.setdefault(p[1], i)
     else: where[p[1]] = i
 START = {'al-dente': 5, 'the-cut': 31, 'finger-food': 61, 'angel-hair': 97, 'served-cold': 139, 'second-opinion': 177, 'fresh-pasta': 223}
-FIXED = {'case1': 96, 'ad-138': 138, 'ad-176': 176, 'tally': 222, 'res1': 252, 'lineup1': 254, 'case2': 256, 'ad-257': 257,
-         'teaser': 258, 'author': 259, 'thanks': 260, 'note': 261, 'sfx1': 262, 'blank': 264}
+FIXED = {'case1': 96, 'ad-138': 138, 'ad-176': 176, 'tally': 222, 'res1': 252, 'lineup1': 254, 'case2': 256,
+         'teaser': 257, 'author': 258, 'thanks': 259, 'sfx1': 260, 'blank': 262}
 bad = [f'{k} on {where.get(k)}, plan says {v}' for k, v in {**START, **FIXED}.items() if where.get(k) != v]
-if len(PLAN) != 264: bad.append(f'{len(PLAN)} pages, plan says 264')
+if len(PLAN) != 262: bad.append(f'{len(PLAN)} pages, plan says 262')
 if bad: sys.exit('Page plan is off:\n  ' + '\n  '.join(bad))
 missing = [p[2] for p in PLAN if p[2] and not os.path.exists(p[2])]
 if missing: sys.exit('Missing pages:\n  ' + '\n  '.join(missing))

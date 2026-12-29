@@ -32,6 +32,10 @@ Read this before you plan panels. It comes from the creator's notes on the redra
 
 **12. Do not copy the film's camera.** Look from the floor or the ceiling, put the gun in our face, go in to one eye, tilt, slant the gutters, let figures break the border. Rules 5 to 8 still come first.
 
+**13. The page is white. Black or grey is for memories.** Gutters and the page around the panels are white (`bg='white'`, the default). A black or grey page tells the reader that this is a memory, a flashback or thinking back, so use it only there. A dark picture inside a panel is fine; a dark page is a signal. (Creator's note, Dec 29: the black pages in chapters 1 to 6 were confusing, and were made white.)
+
+**14. Every word stays inside the safe area, balloon and all.** That is 150 px (0.5 in) in from every edge of the file at print size: the cut on three sides and the spine on the fourth. `page.py` moves the whole balloon, outline included, inside it; lettering drawn any other way must be checked by eye. Only pictures may run to the edge.
+
 ## Words
 
 - The manga may differ from the film, and may add a line when a picture needs it. Say so in the chapter's notes.

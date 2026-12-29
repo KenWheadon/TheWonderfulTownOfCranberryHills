@@ -1,6 +1,6 @@
 # Cranberry Hills ad pages (Shrimp Detective print book)
 
-Two pages of the town's own newspaper, THE CRANBERRY HILLS CLASSIFIEDS, for the collected edition: **138** (after Angel Hair) and **176** (after Served Cold). The third page, 257 in the back of the book, was dropped; its layout is still in `ads.py` but is not used.
+Two pages of the town's own newspaper, THE CRANBERRY HILLS CLASSIFIEDS, for the collected edition: **138** (after Angel Hair) and **176** (after Served Cold). The third page, in the back of the book, was dropped.
 
 Status: redone, waiting for Ken's look. The words are draft for Ken to cut or change.
 

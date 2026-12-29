@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from design import *
 import qrcode
-P=dict(teaser=258,thanks=260,note=261)
+P=dict(teaser=257,thanks=259,note=261)
 # ---- teaser: black page, Shrimp with an empty gun
 im=blank(K); d=ImageDraw.Draw(im)
 sc=dots((W,H),step=22,r=4,col=(60,60,60)); im.paste(sc,(0,0),sc)
