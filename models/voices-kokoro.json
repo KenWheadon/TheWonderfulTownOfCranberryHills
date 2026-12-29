@@ -84,5 +84,6 @@
  "Second officer": {"voice": "af_sky+bf_lily", "speed": 1.05, "lift": 2.5},
  "The noisy man": {"voice": "am_puck+am_fenrir", "speed": 0.85, "pitch": 1.0, "lift": 4.5},
  "The bullet tree": {"voice": "bf_isabella+bf_emma", "speed": 0.92, "pitch": -3.0},
- "Burglar": {"voice": "am_puck", "speed": 1.05, "pitch": 1.5}
+ "Burglar": {"voice": "am_puck", "speed": 1.05, "pitch": 1.5},
+ "Pizza cook": {"voice": "am_fenrir+am_onyx", "speed": 0.86, "pitch": -1.0}
 }
