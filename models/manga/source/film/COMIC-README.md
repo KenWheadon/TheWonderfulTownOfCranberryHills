@@ -134,13 +134,14 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - `page.py` keeps whole balloons inside the safe area for this chapter, not only their words.
 
 ## Farty Boys, the second bonus comic
-32 pages with the cover, 71 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
+32 pages with the cover, 73 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 
 - **What is sung is on a red ribbon with notes, what is spoken is in a bubble.** `('song', place, words, size, dict(tip=who, rot=, notes=))` in `letters.py`, drawn by `song()` in `page.py`. Words made of spaces give an empty ribbon: that is the mime singing.
 - The words of the song are Ken's, with his commas. Do not add to them or put them in another order.
 - `rim=('k','j')` in a panel draws a white edge round these people. Black uniforms vanish in front of the black band without it. Dancers also read well on flat white or red `ground`.
 - Sides: while the police listen, she is on the left and he is on the right. Once they dance, he is on the left and she is on the right, as in the film.
 - `crowd()`, `finale()` and `lastset()` in `panels.py` move everybody closer together, so that seven people fit on a tall page.
+- The police car bounces on page 16 in three panels side by side: down, up, down (Ken, December 29: one picture of the car was not enough). The camera stays where it is. `bounce()` in `panels.py` lifts, tilts and flattens the car and puts its shadow on the road, which is what shows how high it is.
 - His tail reads as a tail only from the side with the whole fan in the picture (page 22). From behind it reads as something else, so it is hidden on page 20.
 - Lines the film does not have: "He was exactly as loud as ever.", "So the police went to say something.", and "Two verses.", which answers "One verse."
 - It has the last place in `SPAN` in `trim.py`, after Fresh Pasta, so no other page number moved.
