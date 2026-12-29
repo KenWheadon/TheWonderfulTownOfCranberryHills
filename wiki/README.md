@@ -1304,6 +1304,7 @@ Episodes: 4, 16, 17, 25, 45, 57
 ## Films not on the playlist
 
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
+- [Farty Boys](../models/films/farty-boys/): A bonus film to Noise Complaint (ep. 51). The officers tell the Noisy Man about the noise complaint; he has written a song. They allow one verse, and by the second they are twerking. Shrimp Detective comes to complain about the noise, his tail joins in, and he withdraws the complaint.
 
 ## Continuity desk
 

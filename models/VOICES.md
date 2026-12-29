@@ -38,6 +38,15 @@ The first run downloads the voice model, about 350 MB, from GitHub. The name of 
 
 If something stops you from recording, such as a blocked download, tell the person you work for at once, and what would fix it.
 
+## A song
+
+Kokoro speaks but does not sing. For [Farty Boys](films/farty-boys/), [`song.py`](films/farty-boys/film/song.py) records each syllable once and puts it on its note and its beat with WORLD (`pip install pyworld`). The song is one list, `U`: beat, length in beats, syllable, sounds, MIDI note. It also writes the times for the lips. The result is clear but sounds like a robot with autotune. What helped the words come through:
+
+- Make an F louder and the syllable before it shorter. "Farty" was first heard as "varsity".
+- Say the T in "farty" as a soft D, the way people sing it.
+- Keep one voice well in front. A choir at the same level turns the words to mush.
+- Check the finished mix with speech recognition, not only the voice on its own.
+
 ## Voices made with ElevenLabs
 
 Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character. New lines for these characters use these voices when ElevenLabs is connected with credits left, and their Kokoro voice otherwise; see [which engine](#voices). `voices.json` is the same table for programs.

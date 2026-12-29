@@ -30,7 +30,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | City on fire | `hunt.city()` | root-cause |
 | Reading room at night, hotel front, hotel lobby with a desk and key rack | `sets2.py` | mood-lighting |
 | Diner by day, from both sides, with a door, a hatch and a street outside | `room.build()` | lunch-ends-at-two |
-| One-man band with speakers, gong, megaphones and a chainsaw, on the night street | `noise.Band` | noise-complaint |
+| One-man band with speakers, gong, megaphones and a chainsaw, on the night street | `noise.Band` | noise-complaint; farty-boys, where it plays on the beat and `sign=` and `head=` change the neon and the drum |
 | Gambling den | `den.py` | the-cut |
 | Border post, shopping street, mall | `places.py` | duty-free |
 | Museum, Nana's living room | `rooms.py` | on-my-break |
@@ -80,7 +80,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Long carpet pulled along any path | `run.Runner` | no-standing |
 | Explosions, debris, puffs | `food.py` | shell-company |
 | Revolver loaded bullet by bullet | `noise.loading` | noise-complaint |
-| Police car with flashing lights | `noise.police` | noise-complaint |
+| Police car with flashing lights | `noise.police` | noise-complaint; farty-boys, where `hop=` makes it bounce |
 | Flip clock that also runs backwards | `noon.Flip` | lunch-ends-at-two |
 | Disco light spots, candle, book, matchbooks, lighter, blowtorch, telephone | `sets2.py` | mood-lighting |
 | Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |

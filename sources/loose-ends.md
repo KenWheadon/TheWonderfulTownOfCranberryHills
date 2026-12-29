@@ -26,6 +26,7 @@ Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts 
 - Root Cause (Shrimp Detective), part 2 of Noise Complaint. It ends when he comes back to a burning city with one bullet. The noisy man is still playing.
 - Lunch Ends at Two (Mr. Noon). It is still two o'clock: he is holding both hands of his own clock, and his soup is too hot.
 - Mood Lighting (Fat Rat and Disco Toad). The police, the hotel clerk and the fire department were after them, and nobody paid for the hotel. Fat Rat calls that chapter one.
+- Farty Boys (the noisy man and the two officers), a bonus film with a song. Nothing is left open: Shrimp Detective withdraws the complaint.
 - Rug Pull 3: The Omega Thread is now published as episode 45, Omega thread.
 
 ## Added 2026-12-28
