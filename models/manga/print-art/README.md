@@ -18,4 +18,6 @@ Needs `numpy pillow opencv-python img2pdf`.
 
 `fresh-pasta/` holds the same for the bonus comic. Its commands are the same with `filmfp`, `~/w/artfp`, `~/w/pagesfp` and `fp`.
 
+`farty-boys/` holds the same for the second bonus comic. Its commands are the same with `filmfb`, `~/w/artfb`, `~/w/pagesfb` and `fb`.
+
 `chapter-8/` holds the same for Root Cause. Its commands are the same with `film8`, `~/w/art8`, `~/w/pages8`, `8` and `Root Cause`.
