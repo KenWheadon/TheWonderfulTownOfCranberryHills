@@ -146,6 +146,12 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - Frog eyes are inked as white with a black pupil lying down, so close-ups can act.
 - His gun is nickel, theirs is `loot.blackgun()`. Bullets (`RedBrass`, `RedLead`) are always red.
 
+## Chapter 15, Tunnel Vision
+`film15/` stands on Root Cause's film, with people from Business Is Good and Noise Complaint, and Mr. Finley from chapter 13. 38 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film15/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='15'` lines in `ink.py`.
+
+- **A reflection** is a mirrored copy of the person behind the window (`scenes.mirror()`), and a balloon with `kind='mirror'` is printed the wrong way round.
+- **Black clothes in a black tunnel** need `rim=(...)` in the panel: a white edge round those people.
+
 ## Farty Boys, the second bonus comic
 32 pages with the cover, 73 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 

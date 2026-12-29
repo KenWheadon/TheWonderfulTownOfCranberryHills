@@ -21,7 +21,20 @@ The creator's ideas for the third Shrimp Detective volume, in the creator's own 
 - **New rule of the world:** the spaghetti comes from his gun, not from his bullets. Keep to it in every later chapter.
 - **State:** the [script and rough pages](shell-game-chapter-14-rough.pdf) are waiting for notes. Working title: Shell Game. Code: [`source/film14`](source/film14/HANDOFF.md).
 
-## The closing arc: the house husband chapter
+## Chapter 3: the subway
+
+> Chapter 3 should be a shrimp detective going through the subway system, and he actually is really scared of subways because he hears that subway tunnels are full of crime, but whenever he goes in the subway, it's too dark. It goes by too fast to see it. Crime could be anywhere, but he's gone blind to it.
+
+- **State:** the [script and rough pages](tunnel-vision-chapter-15-rough.pdf) are waiting for notes. Working title: Tunnel Vision. Code: [`source/film15`](source/film15/HANDOFF.md).
+- **A door for later:** the subway line goes on after the last stop, and nobody has ever stayed on. That is an addition, not the creator's; use it or drop it.
+
+## The last three chapters: hang up his hat?
+
+One story over the last three chapters of the volume. 
+
+> I think the last 3 chapters in this volume should be a 3-chapter arc, where essentially after everything that's happened, he knows he's needed, but he questions whether life's worth living as a shrimp detective, or if he should hang up his hat and start being more of a shrimp husband.
+
+### The house husband chapter
 
 It belongs to the last three chapters of the volume, in which he wonders whether to hang up his hat and be a shrimp husband. It comes first of the three, before the grocery chapter; the number is not settled.
 
