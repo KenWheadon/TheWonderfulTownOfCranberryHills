@@ -20,3 +20,15 @@ The creator's ideas for the third Shrimp Detective volume, in the creator's own 
 - **Cast:** Shrimp Detective and the Yakuza frogs. The frogs exist already: look them up in [CHARACTERS.md](../CHARACTERS.md) before you draw them.
 - **New rule of the world:** the spaghetti comes from his gun, not from his bullets. Keep to it in every later chapter.
 - **State:** the [script and rough pages](shell-game-chapter-14-rough.pdf) are waiting for notes. Working title: Shell Game. Code: [`source/film14`](source/film14/HANDOFF.md).
+
+## Chapter 3: the subway
+
+> Chapter 3 should be a shrimp detective going through the subway system, and he actually is really scared of subways because he hears that subway tunnels are full of crime, but whenever he goes in the subway, it's too dark. It goes by too fast to see it. Crime could be anywhere, but he's gone blind to it.
+
+- **State:** the script and rough pages are being drawn. Working title: Tunnel Vision. Code: `source/film15`.
+
+## The last three chapters: hang up his hat?
+
+One story over the last three chapters of the volume. This is the idea only: there is no script and there are no pages yet.
+
+> I think the last 3 chapters in this volume should be a 3-chapter arc, where essentially after everything that's happened, he knows he's needed, but he questions whether life's worth living as a shrimp detective, or if he should hang up his hat and start being more of a shrimp husband.
