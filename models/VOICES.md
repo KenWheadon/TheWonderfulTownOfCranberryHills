@@ -165,6 +165,8 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The noisy man | `am_puck+am_fenrir` | .85 | 1, lift 4.5 | root-cause |
 | The bullet tree | `bf_isabella+bf_emma` | .92 | -3 | root-cause |
 | Burglar | `am_puck` | 1.05 | 1.5 | root-cause |
+| Second burglar | `am_adam` | 1.02 | -1 | market-price |
+| The man in the coat | `am_echo` | .92 | -1.5 | market-price |
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |

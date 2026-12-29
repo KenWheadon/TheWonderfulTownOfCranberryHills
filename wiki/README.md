@@ -556,7 +556,7 @@ Film: [second-opinion](../models/films/second-opinion/) · Manga: [chapter 6](..
 
 This city never sleeps. Shrimp found out why: four hundred noise complaints, and nobody was doing anything about it, so he did. The bongos were the bongos. A shush was the loudest he ever heard. Six shots, then he reloads; there's always more in the pocket. By midnight he was out of complaints and went by looks — a loud shirt, a crusty baguette, the elbows of a drummer. Finally, quiet. Then a man who really is far too loud, and Shrimp is out of bullets. (Film: Noise Complaint.)
 
-*Part 1 of 2; continues in Root Cause (ep. 55). Shrimp's bullets are finite and come from somewhere.*
+*Part 1 of 3; continues in Root Cause (ep. 55) and Market Price. Shrimp's bullets are finite and come from somewhere.*
 
 Citizens: Shrimp, The Noisy Man
 
@@ -598,7 +598,7 @@ Film: [lunch-ends-at-two](../models/films/lunch-ends-at-two/)
 
 The Noisy Man is still playing and Shrimp is out of bullets. There is only one place to get more: the bullet tree, which is a fairy tale. Shrimp leaves the officers to hold him off with 'Freeze' and a spoken bang, interrogates four hundred trees, and finds the bullet tree dry, in a pot, ten years without a letter. He digs past the dirt, past the rocks, past lunch: the noise shakes the pot, the pot goes dry, the tree goes dry. It was a noise complaint the whole time. One drop would do. A detective thinks of something sad — that mime, he never said goodbye — and cries one bullet. One. Close enough. He was gone one night. (Film: Root Cause.)
 
-*Part 2 of Noise Complaint (ep. 51). Bullets grow on a tree; the tree is a potted plant. We don't talk about it.*
+*Part 2 of 3, after Noise Complaint (ep. 51); ends in Market Price. Bullets grow on a tree; the tree is a potted plant. We don't talk about it.*
 
 Citizens: Shrimp, The Noisy Man, The Bullet Tree
 
@@ -1304,6 +1304,7 @@ Episodes: 4, 16, 17, 25, 45, 57
 ## Films not on the playlist
 
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
+- [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
 
 ## Continuity desk
 

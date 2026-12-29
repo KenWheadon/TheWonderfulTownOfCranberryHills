@@ -2,7 +2,7 @@
 
 Shrimp Detective is out of bullets, and the noisy man is still playing. There is only one place to get more: the bullet tree. He finds it dry, and digs down to the roots to see who is drinking it.
 
-It is part 2 of the noise complaint story and starts where [Noise Complaint](../noise-complaint/) stops. Not on the playlist yet. Watch it here: [root-cause.mp4](root-cause.mp4), 3:17, 768x432.
+It is part 2 of the noise complaint story and starts where [Noise Complaint](../noise-complaint/) stops. It is [episode 55 on YouTube](https://www.youtube.com/watch?v=LQr4No15u6Y&list=PLNmQumVO6xuE). The file is here too: [root-cause.mp4](root-cause.mp4), 3:17, 768x432.
 
 ## Set it up
 
