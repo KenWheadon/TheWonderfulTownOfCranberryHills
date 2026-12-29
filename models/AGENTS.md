@@ -17,14 +17,14 @@ Tone rules from the creator:
 
 ## How a film is made
 
-The film is the middle of three steps: [storyboard, film, graphic novel](../AGENTS.md#storyboard-then-film-then-graphic-novel). A story that is meant for the manga becomes a film first.
+These steps are for a story that is asked for as a film. An idea for the graphic novel needs no film: [its steps](../AGENTS.md#from-an-idea-to-a-graphic-novel).
 
 1. **Cast check, script and shot list.** First [look for everybody in the idea](../AGENTS.md), families too, and reuse them. Then per shot: number, name, seconds, framing, action, lines.
 2. **Rough storyboard.** One quick still per shot, with its lines and its seconds. Show it to the person you work for before the long render. Change lines, order, timing and pacing here, as often as it takes.
 3. **Voices.** Record background, minor and new characters with Kokoro, which is free and runs on your own computer: `python models/tools/record_line.py`, see [VOICES.md](VOICES.md#record-a-new-line). Characters who already have an ElevenLabs voice use it when `record_line.py --elevenlabs-check` says ElevenLabs is connected with credits left, and Kokoro otherwise. Both write the word timings to `words.json`.
 4. **Draft.** 768x432, 24 pictures a second.
 5. **Sound, then the movie.** `mix.py`, then `join.sh`.
-6. **Watch it for pace and laughs, and fix single shots.** A shot is data, so change it and render only that one. Go on until the person you work for says that it is funny. Only then can it become a chapter of the [manga](manga/PANEL-GUIDE.md).
+6. **Watch it for pace and laughs, and fix single shots.** A shot is data, so change it and render only that one. Go on until the person you work for says that it is funny.
 
 ## Start a new film
 
