@@ -1,6 +1,6 @@
 # Chapter 11, JOY RIDE: hand-off
 
-December 29, 2026: the script and rough, lettered pages of the whole chapter are done. Nothing has been rendered at full size. The film comes first now, see Next. Work goes on from this branch, `manga-chapter-11`. No PR, no merge to main.
+December 29, 2026: the script and rough, lettered pages of the whole chapter are done. Nothing has been rendered at full size. Work goes on from this branch, `manga-chapter-11`. No PR, no merge to main.
 
 ## Ken's story, in his own words
 
@@ -21,13 +21,12 @@ Chapter 10, in the same message, is "just like a one-off after chapter 9's concl
 - `scenes.py` (what stands where), `panels.py` (pages, panels, cameras), `letters.py` (every word and sound), `film.py`, `nest.py`, and the ink rules for chapter 11 in `../film/ink.py`.
 - Rough pages of the whole chapter, checked against the list in PANEL-GUIDE.md.
 
-## Next: the film, not the full-size pages
+## Next: Ken's edits on these roughs
 
-On December 29, 2026, after these roughs, Ken set the order for every story: rough storyboard, then film, then graphic novel. So the pages wait.
+On December 29, 2026 Ken set a new order for every story (storyboard, film, graphic novel), and then said to edit Joy Ride "as it is for now". So this chapter goes on without a film.
 
-1. Storyboard: these roughs and SCRIPT.md are a start. Work on lines, timing and pacing with Ken.
-2. Film. `park.py` and `scenes.py` have the sets and people, but nothing in them moves yet.
-3. When Ken finds the film funny, redo these pages from it, show roughs again, and render at full size only after his okay. Then put the inked pictures in `print-art/` and the pages in `models/manga/pages/joy-ride/` at 2138 x 3075, `00.png` is the cover, and tell the Volume 2 book thread.
+1. His notes, on the roughs. The first one, written about chapter 12: Shrimp Detective does not say "he" or "she" about people, he says "it". His lines on pages 1, 14 and 23 are changed. That is our reading of the note; Ken has not confirmed it.
+2. After his okay and not before, full size: `cd ~/w; bash film11/render.sh $(python film11/panels.py)`, then `python film11/page.py`. Put the inked pictures in `print-art/` and the pages in `models/manga/pages/joy-ride/` at 2138 x 3075, `00.png` is the cover, and tell the Volume 2 book thread.
 
 ## Choices made in the draft (mine, not Ken's; he can change any of them)
 

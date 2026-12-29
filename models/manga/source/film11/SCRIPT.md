@@ -21,7 +21,7 @@ Everybody keeps their side: Salandra left, Shrimp Detective in the middle, whoev
 
 **00, cover.** The two of them in a roller coaster car. Her hands are up. His gun is out. JOY RIDE.
 
-**1, full page (dark, a memory).** A bowl of spaghetti with a red hat and pearls. *Last month, my wife was spaghetti. / She took it well. / Still, I owed her a night out.*
+**1, full page (dark, a memory).** A bowl of spaghetti with a red hat and pearls. *Last month, my wife was spaghetti. / Took it well. / Still, I owed my wife a night out.*
 **2, full page.** Gate, wheel, coaster, lights, the two of them small in front. Title.
 **3.** Salandra: "One nice evening." / "No clues. No shooting. No crimes." / Shrimp: "No crimes."
 **4.** "Promise?" / "I promise." / His eyes slide to the right.
@@ -36,7 +36,7 @@ Everybody keeps their side: Salandra left, Shrimp Detective in the middle, whoev
 **11.** "...a crime." BANG! / The operator: !?
 **12, full page.** Half operator, half spaghetti. SHLORP!
 **13.** The noodles fall over the lever and drag it down. FLOP. / CLACK! It is on DON'T.
-**14.** The wheel spins. WHIRRRRR! / "You promised." "He was loitering."
+**14.** The wheel spins. WHIRRRRR! / "You promised." "It was loitering."
 **15.** The bolt shoots out. PING! / The axle jumps out of its stand. CRACK!
 **16, full page.** The wheel rolls away through the park. RUMBLE RUMBLE.
 **17.** It knocks a piece out of the coaster's track. CRUNCH! / In their car, upside down: "I can see our house."
@@ -47,7 +47,7 @@ Everybody keeps their side: Salandra left, Shrimp Detective in the middle, whoev
 **20, full page.** The whole coaster. *Then, the roller coaster.*
 **21.** Its operator, delighted: "Wallets, phones and jewelry in the box!" / The box, full. VALUABLES. / Shrimp's eye twitches.
 **22.** "Hands up, everybody!" / "Wheee!" Everybody's hands go up. All but his.
-**23.** Clack, clack, clack, up the hill. / "He took their wallets. Then he said 'hands up.'"
+**23.** Clack, clack, clack, up the hill. / "It took their wallets. Then it said 'hands up.'"
 **24.** The very top. Silence. / "That's a robbery." "It's a roller coaster."
 **25.** "And that's..." / She shuts her eyes. "Please don't." / The gun comes out.
 **26, full page.** Down they go. "...a crime!" BANG!
