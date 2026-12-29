@@ -96,6 +96,7 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - `bigcricket` enlarges the cricket twelve times before it turns, because the noodles are made for people. `rounds()` says how far each bullet still sticks out of the cylinder.
 - Red is noise: the bag of chips, the loud shirt, the noisy man's shirt, drums and megaphones. The officers are solid black, so their close-ups are on white or red ground. All of this is under `BOOK=='7'` in `ink.py`.
 - The light pass is smaller than in the other chapters (`lp` in `comic.py`), which halves the time.
+- Ken's changes to the words: "You just did." comes from off panel in the BANG picture on page 23, and on page 24 the man says "Hi there!" before "Loud shirt." goes with the shot. The film has neither.
 - Words that the film does not have: "That noise.", "Better.", "Lint. A button. One noodle.", and "There's always more in the pocket." a second time, over the empty hand. The officer says "Shrimp Detective! Thank God!"; the recording has it the other way round.
 - The last page has the noisy man still playing behind him. Chapter 8 starts there.
 - The inked pictures are in [`print-art/chapter-7`](../../print-art/), so the words can change without a render.

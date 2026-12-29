@@ -81,9 +81,9 @@ L={
 # ---- going by looks
 '23a':[b((.24,.24),'YOU LOOK LOUD.','s',size=60,tail=.45)],
 '23b':[b((.23,.26),"I... I HAVEN'T\nSAID ANYTHING.",'u',size=58,tail=.4)],
-'23c':[RUSH((.5,.44),560,2400,130,seed=6,wd=16),fx((.27,.84),'BANG!',300,rot=-7,fill=Wh,halo=K,edge=K),jp((.92,.30),'ドロッ',150)],
-'24a':[b((.24,.18),'LOUD SHIRT.','s',size=64,tail=.45),shake((.60,.30),3,flip=1)],
-'24b':[RUSH((.6,.44),620,2700,140,Wh,seed=6,wd=17),star(),fx((.30,.88),'BANG!',330,rot=-7),jp((.92,.24),'ドバァ',180)],
+'23c':[RUSH((.5,.44),560,2400,130,seed=6,wd=16),fx((.27,.84),'BANG!',300,rot=-7,fill=Wh,halo=K,edge=K),jp((.92,.30),'ドロッ',150),b((.205,.17),'YOU JUST DID.',(.0,.44),size=58,tail=1.)],      # from off panel, where Shrimp Detective stands
+'24a':[b((.76,.13),'HI THERE!','h',size=64,tail=.28),shake((.60,.30),3,flip=1)],
+'24b':[RUSH((.6,.44),620,2700,140,Wh,seed=6,wd=17),star(),fx((.30,.88),'BANG!',330,rot=-7),jp((.92,.24),'ドバァ',180),b((.40,.13),'LOUD SHIRT.','s',size=64,tail=.6)],
 '25a':[b((.34,.86),"IT'S... IT'S\nJUST BREAD.",'p',size=54,tail=.45)],
 '25b':[b((.52,.86),'SOUNDS CRUSTY.','s',size=54,tail=.4)],
 '25c':[RUSH((.5,.44),620,2700,140,seed=6,wd=17),fx((.30,.88),'BANG!',330,rot=-7,fill=Wh,halo=K,edge=K),jp((.92,.24),'バラッ',180)],
