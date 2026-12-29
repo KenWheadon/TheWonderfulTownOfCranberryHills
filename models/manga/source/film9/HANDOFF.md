@@ -2,11 +2,13 @@
 
 **Approved on December 29, 2026: all 36 pages and every line, as in [the rough PDF](../../market-price-chapter-9-rough.pdf). The 300 dpi render is on hold: do not start it until Ken asks for it. It is part of the final stage, one pass for everything.**
 
+After that approval Ken asked for one change, an officer's face (last note below). It is drawn; Ken has not seen it yet.
+
 ## Done
 
 - The story is the finished film's ([market-price](../../../films/market-price/)): a cover and 35 pages, 89 panels.
 - `panels.py` (pages, panels, cameras), `letters.py` (every word, sound and drawn effect), `film.py`, `hunt.py`, `market.py`, `turns.py`, and the ink rules for chapter 9 in `../film/ink.py`. How to set it up, and what is special about it, is under Chapter 9 in [COMIC-README.md](../film/COMIC-README.md).
-- Rough pages of the whole chapter, checked against the list in PANEL-GUIDE.md, then redrawn once from Ken's notes.
+- Rough pages of the whole chapter, checked against the list in PANEL-GUIDE.md, then redrawn from Ken's notes.
 
 ## Ken's notes on the first rough pages, all done
 
@@ -15,6 +17,7 @@
 - The two burglars beside Shrimp on the first page must not look merged together.
 - The gun at the microphone is a close, angled shot, with the microphone clear against the background.
 - Buildings get a lighter halftone, and nobody's skin has the same dots as the building behind.
+- The darker-skinned officer's features have to be clear on every page she is on (108, 110, 111). `face` in `panels.py`. The other officer's face on 124 is drawn the same way.
 
 ## Next, when Ken asks for it and not before
 

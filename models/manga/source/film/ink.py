@@ -206,6 +206,25 @@ def ink(pid,save=True):
             if st_[j_,4]<.2*st_[1:,4].max(): continue
             R_=st_[1:,2:4].max()/2; c_=tuple(int(round(v)) for v in ce_[j_]); e_=np.zeros((H,W),np.uint8); cv2.circle(e_,c_,int(R_*.60),1,max(2,int(R_*.10)),cv2.LINE_AA); cv2.circle(e_,c_,int(R_*.24),1,-1,cv2.LINE_AA); K=np.where((e_>0)&ey,1,K)
     if BOOK=='9': K=np.where(cw>0,0,K)
+    if BOOK=='9':      # `face` in a panel: a face drawn by its form, not by the light in the scene. {material: tone of the skin}; finer dots than any wall, black features, white eyes and lights
+        for k_,t_ in p.get('face',{}).items():
+            fm=np.isin(mi,[i for i,n in enumerate(names) if n==k_]); u_=(max(.45,SC))*p.get('fs',1.); g_=lambda q,s:cv2.GaussianBlur(q.astype(np.float32),(0,0),max(.5,s*u_)); suf=k_[4:]; own=lambda *q:np.isin(mi,[i for i,n in enumerate(names) if n in[x+suf for x in q]])
+            if not fm.any(): continue
+            wt=np.maximum(g_(fm,3.),1e-3); ns=np.stack([g_(nm[...,c]*fm,3.)/wt for c in range(3)],2); ns/=np.linalg.norm(ns,axis=2,keepdims=True)+1e-6; ld=np.array(p.get('flight',(-.45,.55,.70)),np.float32); ld/=np.linalg.norm(ld)
+            if p.get('fdbg'): print(pid,k_,[np.percentile(ns[fm][:,c],(5,50,95)).round(2) for c in range(3)])
+            nl=(ns*ld).sum(2); lo,hi2=p.get('fcut',(.18,.93)); tone=np.where(nl<lo,min(1.,t_*1.9 if t_ else .18),t_); tone=np.where(nl>hi2,0.,tone)
+            wA=np.maximum(g_(fm,22.),1e-3); base=g_(A*fm,22.)/wA; rel=g_(A*fm,1.2)/np.maximum(g_(fm,1.2),1e-3)/np.maximum(base,1e-3);
+            ey_=own('Eye'); yy=np.mgrid[0:H,0:W][0]
+            if t_ and ey_.any():      # on dark skin: no white light below the eyes, so the lips never turn white; they are a step darker than the skin
+                r_,c_=np.where(ey_); ew_=max(6,np.percentile(c_,98)-np.percentile(c_,2)); yb=np.median(r_)+1.1*ew_; tone=np.where((tone==0)&(yy>yb),t_,tone); bg=g_(alb[...,2]*fm,1.8)/np.maximum(g_(alb[...,1]*fm,1.8),1e-4); inn=cv2.erode(fm.astype(np.uint8),np.ones((max(3,int(9*u_)|1),)*2))>0
+                lip=inn&(yy>yb)&(yy<yb+3.2*ew_)&(bg>np.median(bg[fm])*p.get('flip',1.16)); lip=cv2.morphologyEx(lip.astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3)))>0; tone=np.where(lip,.62,tone)
+            tone=np.where(rel<p.get('fdark',.55),1.,tone); tone=np.where((tone>.97)|(tone<.01),tone,g_(tone,.8))
+            kf=screen(H,W,tone.astype(np.float32),p.get('pitch',7)*(p.get('fpitch',.85) if SC<1 else 1.4)); kf=np.where(tone<=.01,0,np.where(tone>=.97,1,kf))
+            n1=np.stack([g_(nm[...,c],.9) for c in range(3)],2); n1/=np.linalg.norm(n1,axis=2,keepdims=True)+1e-6; d_=max(2,int(round(3*u_))); c1=np.maximum(1-(n1*np.roll(n1,-d_,0)).sum(2),1-(n1*np.roll(n1,-d_,1)).sum(2)); cl_=line(c1>p.get('fcr',.10),1.4,.24)&fm
+            K=np.where(fm,np.maximum(kf,(I&~(wl>0))|cl_),K); ed=fm&(cv2.erode((fm|own('Eye','eyebrows','eyelashes')).astype(np.uint8),np.ones((3,3)))==0); K=np.where(ed,1,K)
+            K=np.where(own('eyebrows','eyelashes'),1,K); ey_=own('Eye'); wr=(cv2.dilate(ey_.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(max(3,int(round(p.get('few',7)*u_))|1),)*2))>0)&(fm|own('eyelashes')); K=np.where(wr,0,K); K=np.where(ey_,np.where(g_(A,.3)<p.get('feye',.06),1,0),K)
+            if p.get('fhair') is not None: ha=own('hair'); hs=A/np.maximum(g_(A*ha,14.)/np.maximum(g_(ha,14.),1e-3),1e-3); K=np.where(ha,np.where(g_(hs,.7)>p['fhair'],0,1),K)
+            red=np.where(fm|own('Eye'),0,red); K=K.astype(np.float32)
     if BOOK=='9':      # red is him, his bullet, the noisy man's things, fire, and the red ink on the chart, the price board and the dial
         ra=cv2.GaussianBlur((alb[...,0]-alb[...,1]).astype(np.float32),(0,0),max(.6,1.2*SC)); shirt=M('outfit_male_casualsuit04'); rd=M('DrumRed','MegaR','ConeCap','SawOrange','Brass','Lead','RipeBrass','RipeLead','FireSkin','FireBall','PanelRed','TagInk')|(shirt&(ra>.42))|(print9&(ra>.22)); red=np.where(rd,1,red); K=np.where(rd,np.where((I|(V<q[0]*.30))&~M('FireSkin','FireBall','PanelRed','TagInk')&~print9,1,0),K)
         sh_=shirt&(cv2.GaussianBlur(alb[...,0].astype(np.float32),(0,0),max(.6,1.2*SC))>.75); red=np.where(sh_|M('BagInk','FireCore'),0,red); K=np.where(M('BagInk','FireCore')|sh_,0,K)
