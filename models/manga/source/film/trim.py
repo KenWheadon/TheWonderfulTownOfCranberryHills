@@ -27,8 +27,9 @@ SPAN={'':28,
 
       '8':42,
 
-      'fp':30}      # the bonus comic, Fresh Pasta, always last
+      'fp':30}      # the bonus comic, Fresh Pasta, always last in Volume 1
 FIRST={k:5+sum(list(SPAN.values())[:i]) for i,k in enumerate(SPAN)}      # the book page each chapter's cover falls on
+FIRST['11']=169      # Volume 2 has its own plan (book-2/build/plan.py); this is chapter 11's place in it
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
 def cut(n):

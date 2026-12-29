@@ -37,11 +37,11 @@ def bulbs(P,r=.07,parent=None,name='bulbs'):
     for p in P:
         i=len(v); v+=[V(p)+V((math.sin(pi*a/k)*math.cos(2*pi*b/n),math.sin(pi*a/k)*math.sin(2*pi*b/n),math.cos(pi*a/k)))*r for a in range(k+1) for b in range(n)]; f+=[(i+a*n+b,i+(a+1)*n+b,i+(a+1)*n+(b+1)%n,i+a*n+(b+1)%n) for a in range(k) for b in range(n)]
     return base.mesh(name,v,f,m('PkBulb'),True,parent)
-def shell(rings,mt,name,parent=None,n=48,e=4.,thick=.03,cy=0.):
+def shell(rings,mt,name,parent=None,n=48,e=4.,thick=.03,cap=True):
     """rings: (half width, half depth, z, shift in y). A tub with rounded corners, open at the top"""
     P=[]; c=lambda a:math.copysign(abs(math.cos(a))**(2/e),math.cos(a)); s=lambda a:math.copysign(abs(math.sin(a))**(2/e),math.sin(a))
     for w,d,z,dy in rings: P+=[(w*c(2*pi*j/n),dy+d*s(2*pi*j/n),z) for j in range(n)]
-    F=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(len(rings)-1) for j in range(n)]+[tuple(range(n))[::-1]]
+    F=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(len(rings)-1) for j in range(n)]+([tuple(range(n))[::-1]] if cap else [])
     o=base.mesh(name,P,F,m(mt),True,parent); o.data.set_sharp_from_angle(angle=.7)
     if thick: o.modifiers.new('s','SOLIDIFY').thickness=thick
     return o
@@ -54,12 +54,12 @@ def canopy(w,d,h,parent,z=0,n=64,parts=16,name='canopy',sag=.05):
     F=[(0,1+j,1+(j+1)%n) for j in range(n)]+[(1+(i-1)*n+j,1+i*n+j,1+i*n+(j+1)%n,1+(i-1)*n+(j+1)%n) for i in range(1,k+1) for j in range(n)]
     o=base.mesh(name,P,F,m('PkR'),True,parent); o.data.materials.append(m('PkW')); o.data.polygons.foreach_set('material_index',[((i if i<n else (i-n)%n)*parts//n)%2 for i in range(len(F))]); o.modifiers.new('s','SOLIDIFY').thickness=.012; return o
 # ------------------------------------------------------------------ the wheel
-WR=7.2; WN=10; HUB=8.95; DROP=1.95; WD=.95      # radius, number of cars, height of the hub, floor of a car under its axle, half the width of the wheel
+WR=7.2; WN=10; HUB=9.55; DROP=1.95; WD=.95      # radius, number of cars, height of the hub, floor of a car under its axle, half the width of the wheel
 def car(M,i,bar=1,full=True):
     """a car of the wheel, hung from M. Its people face -Y, and stand on z=-DROP"""
     g=root(f'car{i}',M); z=-DROP
     shell([(.70,.42,z-.02,0),(.86,.54,z+.06,0),(.93,.60,z+.34,0),(.95,.62,z+.62,0),(.97,.64,z+.66,0)],'PkR','tub',g)
-    shell([(.985,.655,z+.62,0),(.985,.655,z+.69,0)],'PkW','rimw',g,thick=.02)
+    shell([(.985,.655,z+.62,0),(.985,.655,z+.69,0)],'PkW','rimw',g,thick=.02,cap=False)
     cube((0,.36,z+.24),(1.60,.42,.42),'PkG','bench',g); cube((0,.56,z+.78),(1.70,.07,.62),'PkW','backrest',g,bevel=.05)
     rods([((sx*.93,.50,z+.6),(sx*.93,.12,-.02),.028) for sx in(-1,1)]+[((sx*.93,-.36,z+.6),(sx*.93,-.10,-.02),.028) for sx in(-1,1)],'PkW','posts',8,g)
     canopy(1.16,.86,.34,g,.0); ball((0,0,.38),.16,'PkW','knob',g)
@@ -68,19 +68,19 @@ def car(M,i,bar=1,full=True):
     if full: ball((0,-.625,z+.36),(.34,.05,.34),'PkW','plate',g); words(str(i%WN+1),(0,-.662,z+.35),.24,parent=g)
     return g
 def rimpoint(phase,i): a=math.radians(phase)+2*pi*i/WN; return V((WR*math.sin(a),0,-WR*math.cos(a)))
-def wheel(M=None,phase=0.,swing=0.,cars=True,skip=(),broken=0,lit=1):
+def wheel(M=None,phase=0.,swing=0.,cars=True,skip=(),broken=0,lit=1,front=True):
     """M: where the hub is and how the wheel leans. phase in degrees: car 0 hangs at the bottom at 0 and moves to the right. swing 0: cars hang straight, 1: they stand out like spokes. Returns the places of the cars"""
     M=Tr((0,0,HUB)) if M is None else M; g=root('wheel',M); L=[]; S=[]; n=60; rg=random.Random(4)
-    for y in(-WD,WD):
+    for y in(-WD,WD) if front else (WD,):      # front=False: nothing between us and the people in a car
         for r,q in((WR,.075),(WR-.75,.045)): c=[(r*math.sin(2*pi*j/n),y,-r*math.cos(2*pi*j/n)) for j in range(n)]; L+=[(c[j],c[(j+1)%n],q) for j in range(n) if not(broken and rg.random()<.10)]
         for i in range(WN):
             p=rimpoint(phase,i)
             if broken and rg.random()<.3: S.append(((p.x*.5,y,p.z*.5),(p.x,y,p.z),.042)); continue
             S.append(((0,y*.6,0),(p.x,y,p.z),.042)); a=math.radians(phase)+2*pi*(i+.5)/WN; S.append(((p.x*.52,y*.8,p.z*.52),((WR-.75)*math.sin(a),y,-(WR-.75)*math.cos(a)),.026)); a-=2*pi/WN; S.append(((p.x*.52,y*.8,p.z*.52),((WR-.75)*math.sin(a),y,-(WR-.75)*math.cos(a)),.026))
-    for i in range(WN): p=rimpoint(phase,i); S.append(((p.x,-WD,p.z),(p.x,WD,p.z),.05))
+    for i in range(WN) if front else (): p=rimpoint(phase,i); S.append(((p.x,-WD,p.z),(p.x,WD,p.z),.05))
     rods(L,'PkW','rim',8,g); rods(S,'PkS','spokes',6,g); h=base.lathe([(0,-1.05),(.35,-1.05),(.62,-.98),(.62,-.80),(.30,-.76),(.30,.76),(.62,.80),(.62,.98),(.35,1.05),(0,1.05)],m('PkR'),40,'hub',g); h.rotation_euler=(pi/2,0,0)
     st=[(.40*(1 if k%2 else .42)*math.sin(2*pi*k/10),-1.075,.40*(1 if k%2 else .42)*math.cos(2*pi*k/10)) for k in range(10)]; base.mesh('star',st+[(0,-1.10,0)],[(k,(k+1)%10,10) for k in range(10)],m('PkW'),False,g)
-    if lit: bulbs([(r*math.sin(2*pi*j/40),-WD-.09,-r*math.cos(2*pi*j/40)) for r in(WR,) for j in range(40)]+[(rimpoint(phase,i)*u+V((0,-WD*(.6+.4*u)-.08,0))) for i in range(WN) for u in(.3,.5,.7)],.075,g)
+    if lit and front: bulbs([(r*math.sin(2*pi*j/40),-WD-.09,-r*math.cos(2*pi*j/40)) for r in(WR,) for j in range(40)]+[(rimpoint(phase,i)*u+V((0,-WD*(.6+.4*u)-.08,0))) for i in range(WN) for u in(.3,.5,.7)],.075,g)
     bpy.context.view_layer.update(); G=[]
     for i in range(WN):
         p=rimpoint(phase,i); a=math.degrees(math.atan2(p.x,-p.z)); Q=M@Tr(p); R3=M.to_3x3(); up=Tr(Q.translation)@Matrix.Rotation(math.atan2(R3[1][0],R3[0][0]),4,'Z')
@@ -99,8 +99,8 @@ LV=dict(SLOW=-48,FAST=2,DONT=52)
 def lever(at,pos='SLOW',yaw=0,name='lever'):
     """a post with a plate that says SLOW, FAST, DON'T, and a handle with a red ball. pos: a name from LV, or degrees"""
     g=root(name,Tr(at)@Rz(yaw)); a=LV.get(pos,pos); cube((0,.02,.48),(.30,.26,.96),'PkG','post',g,bevel=.02); cube((0,-.06,1.12),(.86,.10,.56),'PkW','platebig',g,bevel=.03); cube((0,-.02,1.12),(.92,.10,.62),'PkK','plateb',g,bevel=.03)
-    for s,q in(('SLOW',-48),('FAST',2),("DON'T",52)): r=.335; x,z=r*math.sin(math.radians(q)),r*math.cos(math.radians(q)); words(s,(x*1.0,-.118,.93+z*.98),.088 if s!="DON'T" else .092,'PkInkR' if s=="DON'T" else 'PkInk',parent=g); rods([((x*.60,-.115,.93+z*.60),(x*.74,-.115,.93+z*.74),.008)],'PkInk','tick',6,g)
-    h=root('handle',None); h.parent=g; h.location=(0,-.13,.93); h.rotation_euler=(0,math.radians(a),0); rods([((0,0,0),(0,-.02,.20),.020),((0,-.02,.20),(0,-.16,.30),.020)],'PkK','stick',10,h); ball((0,-.18,.315),.105,'PkR','grip',h); ball((0,0,0),(.09,.06,.09),'PkK','pivot',h)
+    for s,q in(('SLOW',-48),('FAST',2),("DON'T",52)): r=.375; x,z=r*math.sin(math.radians(q)),r*math.cos(math.radians(q)); words(s,(x*1.0,-.118,.93+z*.98),.088 if s!="DON'T" else .092,'PkInkR' if s=="DON'T" else 'PkInk',parent=g); rods([((x*.66,-.115,.93+z*.66),(x*.76,-.115,.93+z*.76),.006)],'PkInk','tick',6,g)
+    h=root('handle',None); h.parent=g; h.location=(0,-.13,.93); h.rotation_euler=(0,math.radians(a),0); rods([((0,0,0),(0,-.02,.14),.020),((0,-.02,.14),(0,-.10,.20),.020)],'PkK','stick',10,h); ball((0,-.12,.21),.095,'PkR','grip',h); ball((0,0,0),(.09,.06,.09),'PkK','pivot',h)
     return g
 # ------------------------------------------------------------------ the coaster
 def path(K,n=400):
@@ -139,8 +139,8 @@ def cart(M,i=0,bar=1,nose=True):
     """a coaster car. Front to -Y, people on z=0, seats at x -.36 and .36"""
     g=root(f'cart{i}',M)
     shell([(.52,.66,-.16,.05),(.66,.82,-.06,.02),(.74,.92,.22,.0),(.75,.94,.52,.0),(.77,.96,.60,.0)],'PkR','cbody',g,e=3.2)
-    shell([(.785,.975,.56,.0),(.785,.975,.63,.0)],'PkW','crim',g,e=3.2,thick=.02)
-    if nose: ball((0,-.90,.20),(1.24,.62,.62),'PkR','cnose',g,40); ball((0,-1.17,.24),(.30,.14,.30),'PkBulb','lamp',g)
+    shell([(.785,.975,.56,.0),(.785,.975,.63,.0)],'PkW','crim',g,e=3.2,thick=.02,cap=False)
+    if nose: ball((0,-.86,.16),(1.24,.50,.56),'PkR','cnose',g,40); ball((0,-1.09,.20),(.26,.12,.26),'PkBulb','lamp',g)
     cube((0,.44,.24),(1.30,.44,.44),'PkG','cbench',g); cube((0,.70,.66),(1.36,.10,.92),'PkK','cback',g,bevel=.05)
     for x in(-.52,.52): [ball((x,y,-.28),(.12,.26,.26),'PkK','cwheel',g,18) for y in(-.5,.55)]
     if bar: rods([((-.68,-.18,.84),(.68,-.18,.84),.036),((-.68,-.18,.84),(-.68,-.50,.60),.030),((.68,-.18,.84),(.68,-.50,.60),.030)],'PkW','cbar',10,g)
@@ -188,9 +188,9 @@ def bear(M,k=1.,name='bear',tied=0,tag=0,face=0.):
     g=root(name,M@Matrix.Scale(k,4)); s=20 if k<.5 else 44; f='PkFur'; B=lambda *a,**q:ball(*a,name=name+'_part',parent=g,seg=s,**q)
     B((0,.06,.74),(1.42,1.16,1.46),f); B((0,-.02,1.72),(1.22,1.08,1.08),f)
     for x in(-1,1): B((x*.47,.02,2.16),(.44,.26,.44),f); B((x*.47,-.09,2.16),(.27,.10,.27),'PkPad'); B((x*.74,-.22,.92),(.44,.50,.96),f,rot=(-.55,x*-.40,0)); B((x*.46,-.66,.27),(.52,1.02,.52),f,rot=(0,0,x*.22)); B((x*.57,-1.13,.29),(.38,.12,.40),'PkPad',rot=(0,0,x*.22))
-    B((0,-.50,1.56),(.56,.40,.42),'PkPad'); B((0,-.70,1.66),(.21,.13,.15),'PkK'); rods([((0,-.700,1.60),(0,-.690,1.50),.012),((0,-.69,1.50),(-.10,-.665,1.44),.012),((0,-.69,1.50),(.10,-.665,1.44),.012)],'PkK',name+'_mouth',6,g)
+    B((0,-.50,1.56),(.56,.40,.42),'PkPad'); B((0,-.70,1.66),(.21,.13,.15),'PkK'); rods([((0,-.700,1.60),(0,-.705,1.49),.012),((0,-.705,1.49),(-.09,-.685,1.53),.012),((0,-.705,1.49),(.09,-.685,1.53),.012)],'PkK',name+'_mouth',6,g)
     for x in(-1,1):
-        c=V((x*.25,-.475,1.86)); o=base.lathe([(0,-.02),(.085,-.02),(.110,-.005),(.112,.012),(.098,.022),(.080,.012),(0,.012)],m('PkK'),28,name+'_eye',g); o.rotation_euler=(pi/2+.12,0,x*.20); o.location=c
+        c=V((x*.25,-.535,1.87)); o=base.lathe([(0,-.02),(.085,-.02),(.110,-.005),(.112,.012),(.098,.022),(.080,.012),(0,.012)],m('PkK'),28,name+'_eye',g); o.rotation_euler=(pi/2+.12,0,x*.20); o.location=c
         for a,b in((-1,-1),(1,1)): rods([(c+V((a*.024,-.022,b*.024)),c+V((-a*.024,-.022,-b*.024)),.007)],'PkW',name+'_thread',6,g); rods([(c+V((a*.024,-.024,-b*.024)),c+V((-a*.024,-.024,b*.024)),.007)],'PkW',name+'_thread',6,g)
     for x in(-1,1): B((x*.24,-.52,1.25),(.44,.13,.32),'PkR',rot=(0,x*.18,0))
     B((0,-.57,1.25),(.14,.13,.16),'PkR')
@@ -231,7 +231,8 @@ def stall(at,w=2.,yaw=0,name='stall'):
     for i in range(n): cube((-w/2+w*(i+.5)/n,0,.55),(w/n,w*.7,1.1),'PkR' if i%2 else 'PkW','sfront',g,bevel=.003)
     rods([((sx*w*.48,sy*w*.33,1.1),(sx*w*.48,sy*w*.33,2.3),.035) for sx in(-1,1) for sy in(-1,1)],'PkW','sp',8,g); canopy(w*.75,w*.6,.7,g,2.3); return g
 def moon(at,r):
-    o=base.lathe([(0,0),(1,0)],m('PkMoon'),90,'moon',None,False); d=V(at)*1.; return o
+    """a flat disc that faces -Y"""
+    o=base.lathe([(0,0),(r,0)],m('PkMoon'),120,'moon',None,False); o.rotation_euler=(pi/2,0,0); o.location=at; return o
 def valuables(M=None):
     """the operator's box: wallets, phones, watches, a string of pearls"""
     g=root('valuables',M); cube((0,0,.0),(.50,.34,.02),'PkW','vbot',g)
@@ -241,3 +242,57 @@ def valuables(M=None):
     for i,(x,y) in enumerate(((-.12,.02),(.10,-.05),(.16,.07))): p=root('phone_',None); p.parent=g; p.location=(x,y,.265+.01*i); p.rotation_euler=(.7-.5*i,.5*i-.4,.6*i); cube((0,0,0),(.072,.145,.010),'PkK','ph',p,bevel=.008); cube((0,0,.006),(.062,.125,.002),'PkS','phs',p,bevel=.002)
     for x,y,r in((-.02,-.07,.036),(.05,.05,.034)): w=base.lathe([(r-.004,-.010),(r,-.010),(r,.010),(r-.004,.010)],m('PkK'),24,'strap',g,False); w.location=(x,y,.285); w.rotation_euler=(1.2,.3,0); o=base.lathe([(0,.0),(.022,0),(.022,.010),(0,.010)],m('PkW'),20,'dial',g); o.location=(x,y-r-.004,.292); o.rotation_euler=(1.4,0,0)
     return g
+
+# ------------------------------------------------------------------ the people who work here. All three wear a straw hat with a red band and a red bow tie
+def uniform(h,bow=True,hat=True):
+    import people as Q
+    sk=h.sk; z=sk['top']-.045; y=sk['y']; k=sk['w']/.078
+    if hat:
+        a=base.lathe([(.0,.092),(.094,.092),(.098,.086),(.099,.006),(.172,.004),(.174,-.002),(.170,-.006),(.092,-.004)],m('PkPaper'),48,'boater',None,False); b=base.lathe([(.1005,.010),(.1005,.046)],m('PkR'),48,'boaterband',None,False)
+        for o in(a,b): o.scale=(k*1.0,k*1.14,1); o.location=(0,y,z); o.rotation_euler=(.07,0,0)
+        bpy.context.view_layer.update(); h.rigid('Head',[a,b],'boater')
+    if bow:
+        n=h.rig.data.bones['Neck'].head_local; g=h.garments.get(h.gn) if hasattr(h,'gn') else None; zz=n.z-.012; yy=-.10
+        if g is not None: q=g[0]; f=q[(np.abs(q[:,2]-zz)<.03)&(np.abs(q[:,0])<.05)]; yy=float(f[:,1].min()) if len(f) else yy
+        L=[ball((x*.038,yy-.018,zz),(.070,.026,.050),'PkR','bow',rot=(0,x*.18,0)) for x in(-1,1)]+[ball((0,yy-.024,zz),(.024,.026,.030),'PkR','bow')]; bpy.context.view_layer.update(); h.rigid('Spine2',L,'bow')
+    return h
+def tache(h,w=.05,curl=.022):
+    c=V(h.sk_mouth)+V((0,-.012,.016)); L=[]
+    for x in(-1,1): q=[c+V((x*w*u,.018*u*u,-.010*math.sin(pi*u)+curl*u**3)) for u in np.linspace(0,1,9)]; L.append(base.tube([tuple(p) for p in q],[.0075*(1-.75*u) for u in np.linspace(0,1,9)],m('PkK'),8,'tache'))
+    bpy.context.view_layer.update(); h.rigid('Head',L,'tache'); return h
+def wheelman():
+    import noise as NO,folk as FO
+    h=NO.man('caucasian',.9,'average','skin_old_caucasian_male.jpg','hair_short02','outfit_male_elegantsuit01',(.80,.80,.78),'eyes_blue.png','eyebrows_eyebrow008',{'head/head-oval':.5,'nose/nose-scale-depth-incr':.6},{'eye-left-slit':.45,'eye-right-slit':.45}); FO.grey_hair(h); return uniform(h)
+def coasterman():
+    import noise as NO
+    h=NO.man('caucasian',.10,'average','skin_young_caucasian_male.jpg','hair_short04',NO.CS(1),(.80,.80,.78),'eyes_green.png','eyebrows_eyebrow011',{'chin/chin-prominent-incr':.5,'head/head-rectangular':.6,'mouth/mouth-scale-horiz-incr':.6},{'mouth-corner-puller':.6}); return uniform(h)
+def barker():
+    import noise as NO
+    h=NO.man('caucasian',.5,'max','skin_middleage_caucasian_male.jpg','hair_short01','outfit_male_elegantsuit01',NO.zoned(NO.stripes,(.014,.014,.018),.95),'eyes_brown.png','eyebrows_eyebrow003',{'head/head-round':.6,'stomach/stomach-pregnant-incr':.5},{'mouth-corner-puller':.4}); return tache(uniform(h))
+def _f(mod,fn): return lambda:getattr(__import__(mod),fn)()
+PEOPLE=dict(wheelman=wheelman,coasterman=coasterman,barker=barker,granny=_f('crowd','granny'),cyclops=_f('cyclops','cyclops'),librarian=_f('noise','librarian'),bongoman=_f('noise','bongoman'),chips=_f('noise','chips'),elbows=_f('noise','elbows'))
+# ------------------------------------------------------------------ spaghetti
+def pile(at,R=.55,H=.32,n=520,rad=.0072,meat=5,seed=3,floor=0.):
+    import spag; return spag.Spag(None,at,-9,R=R,H=H,n=n,rad=rad,meat=meat,seed=seed,still=True,floor=floor)
+def drape(a,over,b,n=26,rad=.0125,spread=.10,seed=2,arc=.18,k=34):
+    """noodles thrown from a, over a thing at `over`, hanging down to b"""
+    import melt; rg=np.random.default_rng(seed); A=[]
+    from scipy.interpolate import CubicSpline
+    for i in range(n):
+        o=rg.normal(0,spread,3)*[1,.6,.5]; q=rg.normal(0,spread*.35,3); e=rg.normal(0,spread*1.2,3)*[1,.7,1]; P=np.array([np.array(a)+o,(np.array(a)+np.array(over))/2+[0,0,arc]+o*.6,np.array(over)+q+[0,0,.02],(np.array(over)+np.array(b))/2+[.02,0,.03]+e*.5,np.array(b)+e]); A.append(CubicSpline([0,.3,.55,.78,1],P)(np.linspace(0,1,k)))
+    return melt.tubes(A,rad)
+def splash(at,n=70,L=(.4,1.2),up=(.1,1.),seed=4,rad=.0125,floor=0.):
+    import melt; rg=np.random.default_rng(seed); d=rg.normal(0,1,(n,3)); d[:,2]=rg.uniform(*up,n); d/=np.linalg.norm(d,axis=1,keepdims=True); return melt.tubes(list(melt.burst(np.array(at)+rg.normal(0,.08,(n,3)),d,34,rg.uniform(*L,n),rg,.08,.45,floor)),rad)
+def boater(at,tilt=(0,0,0)):
+    """a straw hat without a head"""
+    a=base.lathe([(.0,.092),(.094,.092),(.098,.086),(.099,.006),(.172,.004),(.174,-.002),(.170,-.006),(.092,-.004)],m('PkPaper'),48,'boaterair',None,False); b=base.lathe([(.1005,.010),(.1005,.046)],m('PkR'),48,'boaterair',None,False)
+    for o in(a,b): o.matrix_world=Tr(at)@Rx(tilt[0])@Ry(tilt[1])@Rz(tilt[2])@Matrix.Scale(1.25,4)
+def boothsign(at=(0,.9,0),up=0.):
+    """the booth's sign, still up when the booth is gone"""
+    s=root('bsign',Tr(at)@Tr((0,0,up))); cube((0,.0,3.86),(4.5,.10,1.02),'PkK','sboard',s,bevel=.03); cube((0,-.03,3.86),(4.36,.10,.90),'PkPaper','sface',s,bevel=.02); words('KNOCK EVERYTHING DOWN.',(0,-.09,4.07),.295,'PkInk',parent=s); words('WIN THE BIG ONE.',(0,-.09,3.66),.345,'PkInkR',parent=s); bulbs([(x,-.06,z) for x in np.linspace(-2.35,2.35,20) for z in(3.30,4.42)],.05,s); rods([((sx*2.0,.06,-up),(sx*2.0,.06,3.5),.06) for sx in(-1,1)],'PkW','sposts',10,s); return s
+def button(M,r=.11):
+    """a sewn button eye, faces -Y"""
+    g=root('button',M); o=base.lathe([(0,-.18*r),(.76*r,-.18*r),(r,-.05*r),(1.02*r,.11*r),(.89*r,.20*r),(.73*r,.11*r),(0,.11*r)],m('PkK'),36,'btn',g); o.rotation_euler=(pi/2,0,0)
+    q=.22*r; rods([(V((-q,-.20*r,-q)),V((q,-.20*r,q)),.065*r),(V((-q,-.22*r,q)),V((q,-.22*r,-q)),.065*r)],'PkW','thread',6,g); return g
+def bowtie(M,k=1.):
+    g=root('bowbig',M@Matrix.Scale(k,4)); [ball((x*.24,0,0),(.44,.13,.32),'PkR','bowb',g,rot=(0,x*.18,0)) for x in(-1,1)]; ball((0,-.05,0),(.14,.13,.16),'PkR','bowb',g)

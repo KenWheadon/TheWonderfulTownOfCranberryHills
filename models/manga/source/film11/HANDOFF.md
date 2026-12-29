@@ -1,6 +1,6 @@
 # Chapter 11, JOY RIDE: hand-off
 
-Stopped on December 29, 2026, before any picture was rendered. Work goes on from this branch, `manga-chapter-11` (from `main` at 6f9d7a1). No PR, no merge to main.
+December 29, 2026: the script and rough, lettered pages of the whole chapter are done and wait for Ken's okay. Nothing has been rendered at full size. Work goes on from this branch, `manga-chapter-11`. No PR, no merge to main.
 
 ## Ken's story, in his own words
 
@@ -16,17 +16,16 @@ Chapter 10, in the same message, is "just like a one-off after chapter 9's concl
 
 ## Done
 
-- [SCRIPT.md](SCRIPT.md): a complete first draft, 45 pages with the cover, page by page, with a table of what is planted and where it comes back. **Ken has not seen it.**
+- [SCRIPT.md](SCRIPT.md): 45 pages with the cover, page by page, with a table of what is planted and where it comes back. It says what the pages say.
+- [park.py](park.py): the park, run in Blender and looked at. Also the three operators: `wheelman`, `coasterman` and `barker`, new people in straw hats and red bow ties.
+- `scenes.py` (what stands where), `panels.py` (pages, panels, cameras), `letters.py` (every word and sound), `film.py`, `nest.py`, and the ink rules for chapter 11 in `../film/ink.py`.
+- Rough pages of the whole chapter, checked against the list in PANEL-GUIDE.md.
 
-## Half done
+## Next, after Ken's okay and not before
 
-- [park.py](park.py): code for the Ferris wheel, its stand and cars, the operator's lever, the coaster's track, cars and platform, the booth, the plush bear and its label, the arch, signs, stalls and the box of valuables. **It passes a syntax check and nothing more: it has never been run in Blender or looked at.** Expect mistakes in sizes, directions and facing.
-
-## Not started
-
-- `film.py`, `shots.py`, `panels.py`, `letters.py`, `turns.py`, `render.sh` and `inkall.sh` for this chapter.
-- The ink rules for `BOOK=='11'` in `film/ink.py`, for the material names at the top of `park.py`. Also `'11'` in the list in `film/comic.py`, and a line for it in `film/trim.py`.
-- The three operators, the rough pages, the check of the roughs, the PDF.
+1. His notes, on the roughs.
+2. Full size: `cd ~/w; bash film11/render.sh $(python film11/panels.py)`, then `python film11/page.py`. Put the inked pictures in `print-art/` and the pages in `models/manga/pages/joy-ride/` at 2138 x 3075, `00.png` is the cover.
+3. Tell the Volume 2 book thread that the pages are there. The chapter starts at book page 169 and has an odd number of pages.
 
 ## Choices made in the draft (mine, not Ken's; he can change any of them)
 
@@ -39,14 +38,14 @@ Chapter 10, in the same message, is "just like a one-off after chapter 9's concl
 - The plush is a bear. Its label says MADE BY KIDS, FOR KIDS. AGES 3 AND UP. The joke stays on the label: no child is shown or hurt.
 - Six shots: wheel 1, coaster 1, booth 3, and the last one is hers.
 - Sides: Salandra left, Shrimp Detective in the middle, whoever is shot on the right. On the coaster, side views work better with him in the seat nearer the camera. At the end he is left, she is in the middle, the plush is right.
-- Cast ideas, not settled: `folk.gymbro()` as the coaster's operator, `folk.granny()` and the Cyclops as riders. The wheel's operator and the barker would be new.
+- Cast: Granny, the Cyclops, the librarian and the bongo man ride behind them on the coaster. The three operators are new.
 - 45 pages is an odd number on purpose. The Volume 2 plan assumes an odd length here (37) to keep left and right pages true, so the page numbers after this chapter move.
 
 **To check:** chapter 8 leaves him with one bullet. This draft gives him a full gun. Chapters 9 and 10 were not available here, so check it against them.
 
 ## Notes for building it
 
-- There is no film for this chapter, so the scenes have to be built. Root Cause is a good base: `python models/tools/setup_film.py root-cause --to ~/w`, then rename `film/` to `film11/`, lay this folder over it, and link the shared scripts from `../film/` into it (`comic pack exr ink seams page book contact melt spag trim screenbook sheets`).
+- There is no film for this chapter. The base is Root Cause: `python models/tools/setup_film.py root-cause --to ~/w`, then rename `film/` to `film11/`, lay this folder over it, and link the shared scripts from `../film/` into it (`comic pack exr ink seams page book contact melt spag trim screenbook sheets`).
 - It has Salandra (`opinion.salandra()`), Shrimp Detective (`shrimp.shrimp()`), the revolver, and `rider.Rider`, which seats people with their feet on a floor. That is meant for the wheel's cars and the coaster.
 - Poly Haven was blocked in the sandbox used here. Nothing planned for the park needs it.
 
