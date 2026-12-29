@@ -1,0 +1,50 @@
+"""lineup.py : the line-up spread (pages/lineup1.png, lineup2.png). Takes the inked `lineup2` shot (../print-art/lineup2.png, mask lineup2_a.png;
+staged in book_panels.py) and draws the rest: a wall that measures loudness, the title, plates 1 to 10, and the cricket from chapter 7.
+Nobody stands in the fold: five on the left page, four and the cricket on the right."""
+import sys, os
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../book/build']
+from design import *
+import plan
+PB = plan.BOOK + '/print-art/'; art_ = Image.open(PB + 'lineup2.png').convert('RGB'); m2 = Image.open(PB + 'lineup2_a.png').convert('L').resize(art_.size, Image.LANCZOS); A = np.asarray(m2) > 128
+SW = 2 * W; F = 2560; cols = A.sum(0)
+def cut_at(lo, hi): return lo + int(np.argmin(cols[lo:hi]))
+C = [round(v / 1260 * art_.width) for v in (103, 247, 370, 475, 632, 750, 853, 1003, 1118)]      # where each of the nine stands
+E = [0] + [cut_at(a + 40, b - 40) for a, b in zip(C, C[1:])] + [art_.width]
+# the librarian and the mime, and the shirt and the bread, touch: cut them apart by connected pieces instead of a straight line
+import cv2
+n, lb, st, ce = cv2.connectedComponentsWithStats(A.astype(np.uint8)); figs = []
+def piece(i):
+    x0, x1 = E[i], E[i + 1]; k = np.zeros_like(A)
+    for j in range(1, n):
+        if st[j, 4] < 60: continue
+        a, b = st[j, 0], st[j, 0] + st[j, 2]; cx = ce[j][0]
+        whole = sum(a <= c <= b for c in C) <= 1      # a piece with one person in it stays whole, even where it leans over the line
+        if whole:
+            if min(range(9), key=lambda q: abs(C[q] - cx) - (0 if q != 8 else 160)) == i: k |= lb == j
+        else: q = lb == j; q = q.copy(); q[:, :x0] = False; q[:, x1:] = False; k |= q
+    ys, xs = np.nonzero(k); bb = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1); f = art_.crop(bb).convert('RGBA'); f.putalpha(Image.fromarray((np.asarray(m2) * k).astype(np.uint8)).crop(bb)); return f, bb
+P = [piece(i) for i in range(9)]; foot = np.median([bb[3] for _, bb in P[1:8]]); tall = foot - P[8][1][1]; K_ = 1180 / tall
+im = Image.new('RGB', (SW, H), WH); d = ImageDraw.Draw(im)
+# ---- the wall: it measures loudness, by eye
+L = ['SILENT', 'POLITE', 'A LIBRARY', 'MEDIUM', 'CHIPS', 'A SHIRT', 'VERY', 'TOO LOUD']; FT = 182
+for k, t in enumerate(L, 1):
+    y = F - k * FT; d.line((0, y, SW, y), fill=K, width=6 if k % 2 == 0 else 3)
+    d.text((165, y - 8), t, font=BANG(52), fill=R if k == 8 else K, anchor='ls'); d.text((SW - 165, y - 8), t, font=BANG(52), fill=R if k == 8 else K, anchor='rs')
+    for x0 in (0, SW - 120, W - 60): d.line((x0, y + FT // 2, x0 + 120, y + FT // 2), fill=K, width=3)
+d.rectangle((0, F, SW, H), fill=K); fl = dots((SW, H - F), step=20, r=5, col=(70, 70, 70)); im.paste(fl, (0, F), fl); d.line((0, F, SW, F), fill=WH, width=6)
+X = [520, 880, 1200, 1560, 1925, 2370, 2725, 3075, 3415]
+for (f, bb), c, x in zip(P, C, X):
+    f = f.resize((round(f.width * K_), round(f.height * K_)), Image.LANCZOS); off = (bb[0] - c) * K_; im.paste(f, (int(x + off), int(F + 10 - (foot - bb[1]) * K_)), f)
+sx = X[8] + 288      # the words on the sack, lettered by hand: the render's own fill in
+d.ellipse((sx - 118, F - 215, sx + 118, F - 28), fill=WH); d.text((sx, F - 158), 'NOT', font=CB(76), fill=K, anchor='mm'); d.text((sx, F - 82), 'MINE', font=CB(76), fill=K, anchor='mm')
+# ---- the cricket, very small
+import json
+c7 = Image.open(plan.M + '/print-art/chapter-7/29c.png').convert('RGB'); cr = c7.crop((740, 520, 3080, 2360)); q = np.asarray(cr).astype(int); g = q.sum(2)
+box_ = (3905, 2300, 4110, 2466); cw, ch = box_[2] - box_[0], box_[3] - box_[1]; cr = cr.resize((cw, int(cr.height * cw / cr.width)), Image.LANCZOS)
+# he gets a small picture of his own, on a stand, so that somebody can see him
+d.rectangle((box_[0] - 8, F - 300, box_[2] + 8, F - 300 + cr.height + 16), fill=K); im.paste(cr, (box_[0], F - 292)); by = F - 300 + cr.height + 16; d.rectangle((4000, by, 4016, F + 6), fill=K); d.rectangle((3950, F - 14, 4066, F + 6), fill=K)
+for i, x in enumerate(X + [4008]):
+    r = (x - 80, F + 50, x + 80, F + 190); d.rectangle(r, fill=WH, outline=K, width=8); d.text((x, F + 122), str(i + 1), font=BANG(104), fill=R if i == 9 else K, anchor='mm')
+title(im, 'THE LINE-UP', 760, 330, 230, rot=-3)
+d.text((SW - 165, 290), 'CRANBERRY HILLS POLICE DEPT.', font=BANG(80), fill=K, anchor='rm'); d.text((SW - 165, 380), 'Which of these people looks the loudest? Take your time.', font=CI(46), fill=K, anchor='rm'); d.text((SW - 165, 445), 'Number 10 is not asleep. That is his picture.', font=CI(46), fill=K, anchor='rm')
+im.crop((0, 0, W, H)).save(plan.BOOK + '/pages/lineup1.png', dpi=(300, 300), optimize=True); im.crop((W, 0, SW, H)).save(plan.BOOK + '/pages/lineup2.png', dpi=(300, 300), optimize=True); im.resize((SW // 3, H // 3)).save('/tmp/lineup.png'); print('lineup1 lineup2')
