@@ -6,6 +6,8 @@ A bonus film with the people of [Noise Complaint](../noise-complaint/). Not on t
 
 The words of the song are Ken's. The melody, the beat, the spoken lines and the sign are drafts for him to change.
 
+There is also a comic of it: [farty-boys-bonus.pdf](../../manga/farty-boys-bonus.pdf).
+
 ## The song
 
 > I'm a farty boy, you a farty boy, we're all farty boys, yeah,

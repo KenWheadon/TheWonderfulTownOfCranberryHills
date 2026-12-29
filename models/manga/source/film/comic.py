@@ -1,7 +1,7 @@
 """comic.py PANEL [PANEL..] : renders the art passes of one comic panel to ~/w/art/PANEL_{b,g}.exr (b: light and colour, g: crisp geometry for the ink lines)"""
 import bpy,sys,os,copy,time
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
-if os.path.basename(H)[4:] in('3','4','5','6','7','8'): os.environ['FILM_VO']=os.path.expanduser(f'~/w/c{os.path.basename(H)[4:]}/vo/')      # its recordings share names with chapter 2's
+if os.path.basename(H)[4:] in('3','4','5','6','7','8','12'): os.environ['FILM_VO']=os.path.expanduser(f'~/w/c{os.path.basename(H)[4:]}/vo/')      # its recordings share names with chapter 2's
 import film as F
 from shots import SHOTS
 from panels import PANELS
@@ -51,7 +51,7 @@ def render(pid):
     gu=getattr(R,'gun',None)
     if gu: pr('gun',gu.muzzle(p['t']))
     if 'hit' in p: pr('hit',p['hit'])
-    if 's' in R.A and 'gun' in R.A['s'].d: pr('gun',S.gun_matrix(R.A['s'],p['t'])@S.MUZZLE)
+    if 's' in R.A and R.A['s'].d.get('gun'): pr('gun',S.gun_matrix(R.A['s'],p['t'])@S.MUZZLE)
     for i,q in enumerate(getattr(R,'hits',[])): pr('hit',q)
     for k_,q in R.PT.items(): pr(k_,q)
     who=set(o.name for a in R.A.values() for o in a.p.parts.values()); fg=[o.name for o in bpy.data.objects if o.name in who or o.name.startswith(('half_','runner_','bag','revolver','gun','pearls','badge','fork')+tuple(p.get('fgx',())))]; no=set(o.name for w in p.get('nofg',()) if w in R.A for o in R.A[w].p.parts.values())|({'revolver'} if p.get('nofg') else set()); fg=[n for n in fg if n not in no]
@@ -59,10 +59,10 @@ def render(pid):
     fg+=[o.name for o in bpy.data.objects if p.get('fgr') and root(o).startswith(tuple(p['fgr']))]      # things made of parts: a bowl, a hot dog, a rocket
     for o in bpy.data.objects:
         if any(m and m.name.startswith(('PuffS','Wisp')) for m in getattr(o.data,'materials',[]) or []) or o.name.startswith('muzzle'): o.animation_data_clear(); o.hide_render=True
-    import json; json.dump(dict(fg=fg,pt=PT,mat={i+1:m.name for i,m in enumerate(bpy.data.materials)},ob={i+1:o.name for i,o in enumerate(bpy.data.objects)}),open(D+pid+'.json','w'))
+    import json; json.dump(dict(rim=[o.name for w in p.get('rim',()) if w in R.A for o in R.A[w].p.parts.values()],fg=fg,pt=PT,mat={i+1:m.name for i,m in enumerate(bpy.data.materials)},ob={i+1:o.name for i,o in enumerate(bpy.data.objects)}),open(D+pid+'.json','w'))
     vl=sc.view_layers[0]; vl.use_pass_z=vl.use_pass_normal=vl.use_pass_object_index=vl.use_pass_material_index=vl.use_pass_diffuse_color=vl.use_pass_diffuse_direct=vl.use_pass_diffuse_indirect=vl.use_pass_glossy_direct=vl.use_pass_emit=True
     im=r.image_settings; im.media_type='MULTI_LAYER_IMAGE'; im.file_format='OPEN_EXR_MULTILAYER'; im.color_depth='16'; r.use_persistent_data=False; cy=sc.cycles
-    lp=.45 if BOOK=='7' else .6; r.resolution_x,r.resolution_y=int(w*lp),int(h*lp); cy.samples=p.get('spp',8 if BOOK=='7' else 10) if SC==1 else 8; cy.use_denoising=False; cy.max_bounces=3; cy.diffuse_bounces=1; cy.use_adaptive_sampling=False; cy.use_light_tree=True; r.threads_mode='FIXED'; r.threads=2
+    lp=.45 if BOOK in('7','12','fb') else .6; r.resolution_x,r.resolution_y=int(w*lp),int(h*lp); cy.samples=p.get('spp',8 if BOOK in('7','12','fb') else 10) if SC==1 else 8; cy.use_denoising=False; cy.max_bounces=3; cy.diffuse_bounces=1; cy.use_adaptive_sampling=False; cy.use_light_tree=True; r.threads_mode='FIXED'; r.threads=2
     r.use_motion_blur=False; r.filepath=D+pid+'_b.exr'; bpy.ops.render.render(write_still=True)
     vl.use_pass_diffuse_direct=vl.use_pass_diffuse_indirect=vl.use_pass_glossy_direct=vl.use_pass_emit=False; cy.samples=1; cy.use_denoising=False; cy.pixel_filter_type='BOX'; cy.filter_width=.01; cy.max_bounces=1; r.resolution_x,r.resolution_y=w*2,h*2; im.color_depth='32'
     for o in bpy.data.objects:

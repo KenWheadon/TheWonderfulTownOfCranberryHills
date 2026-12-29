@@ -1,6 +1,6 @@
 # Chapter 11, JOY RIDE: hand-off
 
-December 29, 2026: the script and rough, lettered pages of the whole chapter are done. Nothing has been rendered at full size. Work goes on from this branch, `manga-chapter-11`. No PR, no merge to main.
+**Approved on December 29, 2026: script, title, all 45 pages and every line, as in [the rough PDF](../../joy-ride-chapter-11-rough.pdf). No changes. The 300 dpi render is on hold: do not start it until Ken asks for it.**
 
 ## Ken's story, in his own words
 
@@ -21,14 +21,13 @@ Chapter 10, in the same message, is "just like a one-off after chapter 9's concl
 - `scenes.py` (what stands where), `panels.py` (pages, panels, cameras), `letters.py` (every word and sound), `film.py`, `nest.py`, and the ink rules for chapter 11 in `../film/ink.py`.
 - Rough pages of the whole chapter, checked against the list in PANEL-GUIDE.md.
 
-## Next: Ken's edits on these roughs
+## Next, when Ken asks for it and not before
 
-On December 29, 2026 Ken set a new order for every story (storyboard, film, graphic novel), and then said to edit Joy Ride "as it is for now". So this chapter goes on without a film.
+Full size: `cd ~/w; bash film11/render.sh $(python film11/panels.py)`, then `python film11/page.py`. Put the inked pictures in `print-art/` and the pages in `models/manga/pages/joy-ride/` at 2138 x 3075, `00.png` is the cover, and tell the Volume 2 book thread.
 
-1. His notes, on the roughs. The first one, written about chapter 12: Shrimp Detective uses "he" and "she" for people, never "it". His lines here already do.
-2. After his okay and not before, full size: `cd ~/w; bash film11/render.sh $(python film11/panels.py)`, then `python film11/page.py`. Put the inked pictures in `print-art/` and the pages in `models/manga/pages/joy-ride/` at 2138 x 3075, `00.png` is the cover, and tell the Volume 2 book thread.
+Shrimp Detective uses "he" and "she" for people, never "it" (Ken).
 
-## Choices made in the draft (mine, not Ken's; he can change any of them)
+## Choices made in the draft (not in Ken's story; approved with the pages)
 
 - Title: **Joy Ride**, a ride and a crime. Two others: **Fair Game**, **Date Night**.
 - The setup: she asks for one evening with no crimes, and he promises. He breaks it three times, and then she does the last one herself.

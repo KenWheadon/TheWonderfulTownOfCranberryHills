@@ -33,7 +33,7 @@ class Pg:
         s.rec.append(dict(kind=kind,text=t,box=[round(v) for v in(o[0]+box[0],o[1]+box[1],o[0]+box[2],o[1]+box[3])],size=round(size,1),moved=[round(o[0]-x),round(o[1]-y)])); return tuple(o)
     def size(s,t,fn,size,gap=1.02): f=font(fn,size*S); ls=t.split('\n'); return max(f.getlength(l) for l in ls)/S,size*gap*len(ls)
     def bubble(s,at,t,tip=None,size=44,kind='say',tail=.62,seed=1,**k):
-        size*=1.14; fn='talk'; w,h=s.size(t,fn,size); n=t.count('\n')+1; a=w/2*1.18+size*.62; b=h/2*1.22+size*.62; inv=kind=='mirror'; F,E=(INK,PAPER) if inv else (PAPER,INK); r=random.Random(seed); cx,cy=s.keep('bubble',t,at,(-w/2,-h/2,w/2,h/2),size); q=[]
+        size*=1.14; fn='talk'; w,h=s.size(t,fn,size); n=t.count('\n')+1; a=w/2*1.18+size*.62; b=h/2*1.22+size*.62; inv=kind=='mirror'; F,E=(INK,PAPER) if inv else (PAPER,INK); r=random.Random(seed); g=(1.10*1.42 if kind=='shout' else 1.10*1.2 if kind=='phone' else 1.)*1.0; ga=a*g+size*.07; gb=b*g*(1.16/1.10 if kind in('shout','phone') else 1)+size*.07; cx,cy=s.keep('bubble',t,at,(-ga,-gb,ga,gb),size); q=[]      # the whole balloon, outline included, stays inside the safe area (Ken, Dec 29), not only its words
         if kind in('shout','phone'):
             m=15 if kind=='shout' else 19; a*=1.10; b*=1.16
             for i in range(m*2): an=math.pi*i/m+r.uniform(-.05,.05); e=(1.0 if i%2 else r.uniform(1.20,1.42) if kind=='shout' else r.uniform(1.10,1.2)); q.append((cx+a*e*math.cos(an),cy+b*e*math.sin(an)))
@@ -75,6 +75,28 @@ class Pg:
             if c is None: continue
             if squash!=1: M=M.resize((M.width,int(M.height*squash)),Image.LANCZOS)
             M=M.rotate(rot,Image.BICUBIC,expand=True); s.im.paste(Image.new('RGB',M.size,c),(int(at[0]*S-M.width/2),int(at[1]*S-M.height/2)),M)
+    def song(s,at,t,size,rot=0,tip=None,tail=.55,fill=RED,seed=2,notes=2):
+        """words that are sung: they ride on a waving ribbon with notes at its ends (notes: 2 both, 1 left, -1 right, 0 none). A text of spaces is a ribbon with nothing on it"""
+        z=size*S; f=font('sfx',z); sung=bool(t.strip()); w=f.getlength(t)*1.06 if sung else z*.24*len(t); A=z*.13; h=z*.66; q=max(w*1.02,z*2.6); pad=int(z*2.2); W,H=int(w+2*pad),int(z*4.4); cy=H/2; Y=lambda x:cy+A*math.sin(6.2832*(x-pad)/q+seed*1.3); Sl=lambda x:math.atan(A*6.2832/q*math.cos(6.2832*(x-pad)/q+seed*1.3))
+        x0,x1=pad-z*.55,W-pad+z*.55; X=[x0+(x1-x0)*i/60 for i in range(61)]; band=[(x,Y(x)-h) for x in X]+[(x1-z*.32,Y(x1))]+[(x,Y(x)+h) for x in X[::-1]]+[(x0+z*.32,Y(x0))]
+        im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); lw=int(z*.10)
+        for wd,c in((lw*3.4,PAPER),(lw*1.5,INK)): d.line(band+band[:2],fill=c+(255,),width=int(wd),joint='curve')
+        d.polygon(band,fill=(fill if sung else PAPER)+(255,)); x=pad
+        for c in t if sung else '':
+            a=f.getlength(c)*1.06; m=int(z*2); g=Image.new('L',(m,m),0); e=Image.new('L',(m,m),0); ImageDraw.Draw(g).text((m/2,m/2),c,font=f,fill=255,anchor='ms' if 0 else 'mm'); ImageDraw.Draw(e).text((m/2,m/2),c,font=f,fill=255,anchor='mm',stroke_width=int(z*.07)); r_=-math.degrees(Sl(x+a/2)); o=(int(x+a/2-m/2),int(Y(x+a/2)-m/2))
+            im.paste(INK+(255,),o,e.rotate(r_,Image.BICUBIC)); im.paste(PAPER+(255,),o,g.rotate(r_,Image.BICUBIC)); x+=a
+        def note(x,y,k,two):
+            P=[(x,y)]+([(x+k*1.25,y-k*.22)] if two else [])
+            for gr,c in((k*.20,PAPER),(k*.075,INK),(0,fill)):
+                for px,py in P: d.ellipse([px-k*.36-gr,py-k*.27-gr,px+k*.36+gr,py+k*.27+gr],fill=c+(255,)); d.rectangle([px+k*.24-gr,py-k*1.45-gr,px+k*.36+gr,py+gr],fill=c+(255,))
+                if two: X0,Y0=x+k*.24,y-k*1.45; X1,Y1=x+k*1.61,y-k*1.67; d.polygon([(X0-gr,Y0-gr),(X1+gr,Y1-gr),(X1+gr,Y1+k*.34+gr),(X0-gr,Y0+k*.34+gr)],fill=c+(255,))
+                else: d.polygon([(x+k*.30-gr,y-k*1.45-gr*1.5),(x+k*.95+gr,y-k*.75),(x+k*.80+gr,y-k*.35+gr),(x+k*.30-gr,y-k*.95+gr)],fill=c+(255,))
+        if notes>0: note(x0-z*.05,Y(x0)-h*.75,z*.52,True)
+        if notes in(2,-1): note(x1-z*.05,Y(x1)-h*.80,z*.55,False)
+        im=im.rotate(rot,Image.BICUBIC,expand=True); bx=im.getbbox(); at=s.keep('song',t,at,((bx[0]-im.width/2)/S,(bx[1]-im.height/2)/S,(bx[2]-im.width/2)/S,(bx[3]-im.height/2)/S),size)
+        if tip:      # to the mouth it comes from
+            dx,dy=tip[0]-at[0],tip[1]-at[1]; D_=math.hypot(dx,dy) or 1; ux,uy=dx/D_,dy/D_; e=size*.5+(D_-size*.5)*tail; k=size*.34; T=[(at[0]-uy*k,at[1]+ux*k),(at[0]+ux*e,at[1]+uy*e),(at[0]+uy*k,at[1]-ux*k)]; up=[(x*S,y*S) for x,y in T]; s.d.line(up+up[:2],fill=PAPER,width=int(lw*3.4),joint='curve'); s.d.line(up+up[:2],fill=INK,width=int(lw*1.5),joint='curve'); s.d.polygon(up,fill=fill)
+        s.im.paste(im.convert('RGB'),(int(at[0]*S-im.width/2),int(at[1]*S-im.height/2)),im.getchannel('A'))
     def burst(s,at,r0,r1,n=13,seed=1,fill=PAPER,edge=INK,w=7,sq=1.,core=None):
         r=random.Random(seed); q=[]
         for i in range(2*n): a=math.pi*i/n+r.uniform(-.06,.06); e=r1*r.uniform(.72,1.15) if i%2 else r0; q.append(((at[0]+e*math.cos(a))*S,(at[1]+e*sq*math.sin(a))*S))
@@ -158,7 +180,7 @@ def make(g):
 def run(C,items,w,h,PT,when,x0=0,y0=0):
     X=lambda p:((PT[p][0]+x0,PT[p][1]+y0) if isinstance(p,str) else (PT[p[0]][0]+x0+p[1]*w,PT[p[0]][1]+y0+p[2]*h) if isinstance(p[0],str) else (p[0]*w+x0,p[1]*h+y0)) if p is not None else None
     for it in items:
-        k,at,*a=it; kw=a.pop() if a and isinstance(a[-1],dict) else {}; kw=dict(kw); over=kw.pop('over',k in('bubble','caption','sfx'))
+        k,at,*a=it; kw=a.pop() if a and isinstance(a[-1],dict) else {}; kw=dict(kw); over=kw.pop('over',k in('bubble','caption','sfx','song'))
         if over!=(when=='over'): continue
         for z in('tip','rim'):
             if z in kw:
