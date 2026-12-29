@@ -71,6 +71,16 @@ y = max(y, 1660)
 field('WARNING', 'No part of this book may be copied, stored or shared in any form without written permission from the author, except for short quotes in a review.', width=1440, fnt=CB(46))
 field('STATEMENT', 'This is a work of fiction. Any resemblance to real shrimp is a crime.', width=1440, fnt=CI(48))
 field('ALSO AT THE SCENE', 'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. Human models: MakeHuman community (CC0). Scenery and props: Poly Haven (CC0). Lettering: Comic Neue, Bangers, Dela Gothic One and Yuji Boku (SIL Open Font License). Brand names in the jokes belong to their owners, who have not endorsed this book.', width=1440, fnt=CB(40))
-d.text((W - 360, 2820), 'LOGGED BY: CHIEF EEL', font=CI(40), fill=K, anchor='rm')
+d.text((W - 360, y), 'LOGGED BY: CHIEF EEL', font=CI(38), fill=K, anchor='rm')
+# the dedication (Ken, Dec 29): its own quiet box at the foot of the log, away from the stamp and the jokes
+import math
+r = (300, y + 80, W - 300, 2900); d.rectangle(r, fill=WH, outline=K, width=6); d.rectangle((r[0] + 14, r[1] + 14, r[2] - 14, r[3] - 14), outline=R, width=3)
+cy = r[1] + 70; d.text((W / 2, cy), 'FOR JESSY-JEAN KAFKA', font=BANG(76), fill=R, anchor='mm')
+yy = para(im, 'My wonderful and loving partner. Thank you for always being so incredibly supportive, and for keeping my soul full.', r[0] + 90, cy + 60, r[2] - r[0] - 180, CI(42), lead=1.25, align='center')
+hx, hy, hs = W / 2 - 150, yy + 36, 26
+d.polygon([(hx + hs * 16 * math.sin(t) ** 3 / 17, hy - hs * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 17) for t in [k * math.pi / 60 for k in range(121)]], fill=R)
+d.text((W / 2 + 20, yy + 36), 'Love, Ken', font=CI(46), fill=K, anchor='mm')
+print('dedication box', r, 'text ends', yy + 70)
 im.save(OUT + 'copyright.png', dpi=(300, 300))
 print('bottom of log text', y)
+

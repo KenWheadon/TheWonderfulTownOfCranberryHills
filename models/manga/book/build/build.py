@@ -41,7 +41,7 @@ def chapter(d):
 def bk(key, numbered=True): return ('bk', key, BK + key + '.png', numbered)
 
 # ---- the 264-page plan (TODO.md)
-PLAN = [bk('title', False), bk('copyright', False), bk('contents'), bk('splash', False)]
+PLAN = [bk('title', False), bk('copyright', False), bk('contents'), bk('splash', False)]      # page 2 holds the copyright and the dedication
 for d, t in CH:
     PLAN += chapter(d)
     if d == 'finger-food': PLAN.append(bk('case1'))
@@ -58,7 +58,7 @@ for i, p in enumerate(PLAN, 1):
     else: where[p[1]] = i
 START = {'al-dente': 5, 'the-cut': 31, 'finger-food': 61, 'angel-hair': 97, 'served-cold': 139, 'second-opinion': 177, 'fresh-pasta': 223}
 FIXED = {'case1': 96, 'ad-138': 138, 'ad-176': 176, 'tally': 222, 'res1': 252, 'lineup1': 254, 'case2': 256,
-         'teaser': 257, 'author': 258, 'thanks': 259, 'sfx1': 260, 'blank': 262}
+         'teaser': 257, 'author': 258, 'thanks': 259, 'sfx1': 260, 'copyright': 2, 'blank': 262}
 bad = [f'{k} on {where.get(k)}, plan says {v}' for k, v in {**START, **FIXED}.items() if where.get(k) != v]
 if len(PLAN) != 262: bad.append(f'{len(PLAN)} pages, plan says 262')
 if bad: sys.exit('Page plan is off:\n  ' + '\n  '.join(bad))

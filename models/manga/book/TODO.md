@@ -31,10 +31,10 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 - Melikoi off the page-4 splash: he gives the story away (`build/splash_fix.py`, `wel_nomel` in `build/book_panels.py`).
 - Title page and copyright page redesigned (`build/pages1.py`).
 - Margins: every word, balloon outline included, inside the safe area (150 px from every edge of the file). `page.py` now keeps the whole balloon inside; chapters 2–6 and Fresh Pasta were lettered again from `print-art/`. Chapter 1's inked panels at this version are not in the repo, so its four balloons that crossed the line were moved in the page files (`build/balloons_ch1.py`). The gingham back pages were pulled inside with `build/fitsafe.py`.
-- Backgrounds: white, never black, except for memories. `bg='black'` became `'white'` in chapters 2–6 and Fresh Pasta; chapter 1 pages 01 and 10 were changed in the files (`build/gutters_ch1.py`). The rule is now rule 13 in `../PANEL-GUIDE.md`. The "ten years ago" pages in Finger Food are memories on white; Ken may want them dark.
+- Backgrounds: white, never black, except for memories. `bg='black'` became `'white'` in chapters 2–6 and Fresh Pasta; chapter 1 pages 01 and 10 were changed in the files (`build/gutters_ch1.py`). The rule is now rule 13 in `../PANEL-GUIDE.md`. Ken then asked for flashbacks to be dark wherever possible: Finger Food's "ten years ago" pages (book 83 and 84) have black page backgrounds; book 82 is one full-bleed picture, so it has no page background to change. Angel Hair's one-panel flashback (book 109) got a dark caption. Fresh Pasta is told as a memory from start to finish, so Ken asked for all of it dark: every page with a page background in `source/filmfp/panels.py` now has `bg='black'` (full-page splash pictures have none to change).
 - Spaghetti tally: Shrimp shot three witnesses in Angel Hair; only Eye Witness himself got the empty clicks (`build/pages3.py`). The other numbers on that page were not all checked against the chapters.
 - No author's note, and no ad page at the back: 262 pages. Cover refit to 262 (spine 0.590 in, PASS).
-- Ads: Ken moved them to his Movies project. Leave `ads/` and `pages/ad-*.png` to that work.
+- Ads: redone in Ken's Movies project (branch `claude/project-thread-pikwfb`, 11 ads) and merged here on Dec 29 at Ken's word.
 - One light review PDF only (about 110 dpi). The 300 dpi print PDF only once Ken is happy.
 
 ## Page plan (262 pages)
@@ -42,7 +42,7 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 | Page | What | Source | State |
 |---|---|---|---|
 | 1 | Title page | `pages/title.png` | redesigned Dec 29 (full-page picture, logo over it), for Ken's look |
-| 2 | Copyright and credits | `pages/copyright.png` | redesigned Dec 29 as a police evidence log, for Ken's look |
+| 2 | Copyright, credits and dedication | `pages/copyright.png` | police evidence log; dedication to Jessy-jean Kafka in its own box at the foot (Ken, Dec 29), for his look |
 | 3 | Contents | `pages/contents.png` | done (bottom line updated, `build/pages3.py`) |
 | 4 | Splash: Welcome to Cranberry Hills | `pages/splash.png` | done; Melikoi taken out Dec 29 (spoiler) |
 | 5–30 | Ch 1 Al Dente | `pages/al-dente/` | chapter |
@@ -50,9 +50,9 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 | 61–95 | Ch 3 Finger Food | `pages/finger-food/` | chapter |
 | 96 | Case reports, cases 1–3 | `pages/case1.png` | done |
 | 97–137 | Ch 4 Angel Hair | `pages/angel-hair/` | chapter |
-| 138 | Ad: the classifieds | `pages/ad-138.png` | being redone in Ken's Movies project (Dec 29) |
+| 138 | Ad: the classifieds | `pages/ad-138.png` | redone in Ken's Movies project, merged Dec 29 |
 | 139–175 | Ch 5 Served Cold | `pages/served-cold/` | chapter |
-| 176 | Ad: the weekend classifieds | `pages/ad-176.png` | being redone in Ken's Movies project (Dec 29) |
+| 176 | Ad: the morning classifieds | `pages/ad-176.png` | redone in Ken's Movies project, merged Dec 29 |
 | 177–221 | Ch 6 Second Opinion | `pages/second-opinion/` | chapter |
 | 222 | Spaghetti tally | `pages/tally.png` | done; the build repaints its number |
 | 223–251 | Bonus: Fresh Pasta | `pages/fresh-pasta/` | chapter (no end page to drop, odd span is fine) |
@@ -60,7 +60,7 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 | 254–255 | The Line-up (spread) | `pages/lineup1.png`, `pages/lineup2.png` | done (`build/lineup.py`) |
 | 256 | Case reports, cases 4–6 | `pages/case2.png` | done (retitled CASE REPORTS) |
 | 257 | Teaser: next volume | `pages/teaser.png` | fixes done, for Ken's look |
-| 258 | About the author | `pages/author.png` | needs Ken's photo and the cat photos |
+| 258 | About the author | `pages/author.png` | done: Ken's photo and Squidward, Mortimer, Optimus and Hamantha (the stray); cropped photos in `photos/`, placed by `build/author_photos.py`. Ken okayed them for the public repo |
 | 259 | Thank you / Case closed | `pages/thanks.png` | first draft |
 | 260–261 | How to read the sounds (sound effects guide) | `pages/sfx1.png`, `pages/sfx2.png` | done; page refs checked |
 | 262 | Blank | | pure white, no number |
@@ -123,9 +123,9 @@ Fixed (Dec 29): the Shrimp art is shrunk to fit between the top lines and the bo
 
 Drawn by `build/pages2.py`.
 
-### About the author, page 259: needs Ken's photos
+### About the author, page 258: done
 
-`pages/author.png` still has the "PHOTO OF KEN GOES HERE" and "CAT PHOTO" boxes. Ken has to supply both photos.
+Ken's photo and his four cats, named: Squidward and Mortimer (hairless), Optimus (the Maine Coon), Hamantha (the stray). `build/author_photos.py` places the cropped photos from `photos/` on the page.
 
 ### Thank you, page 260: first draft
 
@@ -164,6 +164,5 @@ Refit to 262 pages on Dec 29 (`python cover.py 262` in `models/manga/cover/`): s
 
 ## Still open
 
-- **About the author, page 259:** needs Ken's photo and the cat photos.
 - **Ken's look** at the redesigned title and copyright pages, the teaser, thank you and the line-up.
 - The chapter PNGs' own page numbers, once Ken okays changing them.
