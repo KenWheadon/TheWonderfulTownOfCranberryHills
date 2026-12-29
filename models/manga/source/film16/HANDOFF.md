@@ -1,0 +1,28 @@
+# HOUSE SPECIAL: hand-off
+
+The house husband chapter of Volume 3's closing arc. It is drawn as chapter 16; the number is not settled.
+
+**Rough pages, waiting for Ken's notes. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+
+## Ken's story, in his own words
+
+> There's maybe a chapter where he tries to be a house husband, and he tries to clean up the house, except he'll bump into something and he'll shoot it and it turns into spaghetti. He's like, oh, so then he has to hide the spaghetti under the rug so that Salandra doesn't see. And then the big finale is that, oh man, Moray Eel, your boss, is coming over for dinner, you need to cook him something good. And Fish-Headed Businessman's son is playing in Shrimp Detective's backyard and knocks something over, and Shrimp Detective's trying to cook in the kitchen. He just reflexively shoots out the window and hits the kid, and then he looks back at his food, and Moray Eel's coming down the driveway, and he looks at his food, it's all burnt, and he looks at the spaghetti outside that's just fresh, and it's all steamy and looks great. And then it jumps to them, Salandra, Shrimp Detective, now Shrimp Husband, and the Moray Eel boss all sitting around the dinner table eating spaghetti, and Salandra's like, wait, isn't this Fish-Headed Businessman's kid? And the moray eel's like, we don't talk about it.
+
+## Done
+
+- [SCRIPT.md](SCRIPT.md): 30 pages with the cover, what is planted, and which lines are not Ken's.
+- `house.py`: his living room, kitchen, yard and front path, and everything in them (rug with a lump, vase, vacuum cleaner, coat stand, dinner table, plates of spaghetti, ketchup, red apron). Later chapters use it too.
+- `avatars/bake_kid.py`: Mr. Finley's son from Wanted as plain meshes, in five poses.
+- `scenes.py` (what stands where), `panels.py` (pages and cameras), `letters.py` (every word and sound), `film.py`, `review.py` (the light PDF), and the ink rules for `16` in `../film/ink.py`.
+
+## How it is built
+
+1. Build `~/w` as in [chapter 14](../film14/HANDOFF.md#how-it-is-built), but as `~/w/film16/`, with `park.py` from `film13`.
+2. The boy: `setup_avatar_film.py wanted --to ~/av/wanted`, then run `avatars/bake_kid.py` with `PYTHONPATH=film13/avatars`. It writes `~/w/av16/kid.blend`, which is not in the repository.
+3. `cd ~/w; SC=.4 bash film16/render.sh 1a 1b` draws and inks roughs, `SC=.4 python film16/page.py 01` letters a page. Without `SC` it is full size.
+
+## Rules of this chapter
+
+- In the house he is on the left and what he shoots is on the right. In the kitchen and the yard he is on the right and the boy on the left.
+- No hat, and a plain red apron over the trench coat, from the first page to the last.
+- `trim.FIRST['16']` is 121 for now. Change it when the chapters before it are settled. It must stay odd.
