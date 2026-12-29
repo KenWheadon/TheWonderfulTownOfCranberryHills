@@ -133,6 +133,12 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - Materials that start with `Pk` belong to the park and are printed flat. `thin` is the distance from which the rides get no outline, so that thin white bars stay white on the night.
 - `page.py` keeps whole balloons inside the safe area for this chapter, not only their words.
 
+## Chapter 13, Smoking Gun
+`film13/` also stands on Root Cause's film and has no film of its own. 36 pages with the cover, all roughs so far. [Its hand-off](../film13/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='13'` lines in `ink.py`.
+
+- **People from the avatar films** (Mr. Finley, Dry Eye Eel) have another body system. `film13/avatars/` poses them in their own film and saves plain meshes that any comic can load with `town.guest()`. They can turn to spaghetti like everybody else.
+- Materials that start with `Tn` are the street. Shop glass is one light tone, so that black suits stand out from it; only the upper windows are black.
+
 ## Farty Boys, the second bonus comic
 32 pages with the cover, 73 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 
