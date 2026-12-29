@@ -1,6 +1,6 @@
 # Guide for AI assistants (and patient humans)
 
-You are looking at a working film studio in Python. It has made 58 films. This page is about 41 of them. The other 17, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
+You are looking at a working film studio in Python. It has made 58 films and a commercial. This page is about 41 of the films, and the commercial. The other 17, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
 
 This page tells you how to make the next one without learning everything the hard way.
 
@@ -17,6 +17,8 @@ Tone rules from the creator:
 
 ## How a film is made
 
+A commercial for a business in the town is made the same way, but it has its own shape, pace and ending: read the [commercial guide](../COMMERCIAL-GUIDE.md) first.
+
 1. **Cast check, script and shot list.** First [look for everybody in the idea](../AGENTS.md), families too, and reuse them. Then per shot: number, name, seconds, framing, action, lines.
 2. **Storyboard.** One rendered still per shot. Show it to the person you work for before the long render.
 3. **Voices.** Record background, minor and new characters with Kokoro, which is free and runs on your own computer: `python models/tools/record_line.py`, see [VOICES.md](VOICES.md#record-a-new-line). Characters who already have an ElevenLabs voice use it when `record_line.py --elevenlabs-check` says ElevenLabs is connected with credits left, and Kokoro otherwise. Both write the word timings to `words.json`.
@@ -31,7 +33,7 @@ Tone rules from the creator:
 3. Bring in other characters and sets by copying their module from the film named in [CODE-INDEX.md](CODE-INDEX.md), with the modules it imports. Prefer the newest film that has it.
 4. Add branches to `build()` in `film.py` for new sets and actions.
 
-Good starting points: `second-opinion` for Shrimp Detective, night streets and offices; `noise-complaint` for townspeople, a library and the police; `root-cause` for outdoors at night, caves and a talking tree; `farty-boys` for a song, singing and dancing on the beat; `market-price` for flames, a shock wave, raining spaghetti, noodles that get slurped and a face in horror; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
+Good starting points: `second-opinion` for Shrimp Detective, night streets and offices; `noise-complaint` for townspeople, a library and the police; `root-cause` for outdoors at night, caves and a talking tree; `farty-boys` for a song, singing and dancing on the beat; `tonys-pizza` for a commercial, a shouting seller, a camera that never stands still and big words on the picture; `market-price` for flames, a shock wave, raining spaghetti, noodles that get slurped and a face in horror; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
 
 ## Files in a film folder
 

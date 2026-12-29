@@ -5,6 +5,7 @@ This repository holds the Cranberry Hills films, their code, the wiki and the Sh
 | Before you | Read |
 |---|---|
 | Come up with an episode, write a script or judge an idea | [STORY-GUIDE.md](STORY-GUIDE.md) |
+| Make a commercial for a business in the town | [COMMERCIAL-GUIDE.md](COMMERCIAL-GUIDE.md), then [models/AGENTS.md](models/AGENTS.md) for the building |
 | Make or change a film | [models/AGENTS.md](models/AGENTS.md). For Mr. Finley, Dry Eye Eel and the Tracksuit Crab also [models/AVATAR-FILMS.md](models/AVATAR-FILMS.md) |
 | Record a voice line | [models/VOICES.md](models/VOICES.md#record-a-new-line) |
 | Work on the manga | [models/manga/PANEL-GUIDE.md](models/manga/PANEL-GUIDE.md) for how to stage a page, [models/manga/README.md](models/manga/README.md) for the rest |
