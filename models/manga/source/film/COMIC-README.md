@@ -99,3 +99,15 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - Words that the film does not have: "That noise.", "Better.", "Lint. A button. One noodle.", and "There's always more in the pocket." a second time, over the empty hand. The officer says "Shrimp Detective! Thank God!"; the recording has it the other way round.
 - The last page has the noisy man still playing behind him. Chapter 8 starts there.
 - The inked pictures are in [`print-art/chapter-7`](../../print-art/), so the words can change without a render.
+
+## Fresh Pasta, the bonus comic
+30 pages with the cover, in `filmfp/`, made from the finished film's scenes in the style of the redrawn chapters. Set up `fresh-pasta` with `setup_film.py`, rename its `film/` to `filmfp/`, lay `source/filmfp/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py` and `trim.py` too). Put `source/film6/` beside it: the bowl uses its `nest()`. `BOOK` is `fp`, and its ink rules are the `BOOK=='fp'` lines in `ink.py`.
+
+- **The school photo is a panel of its own.** Render and ink `ph` first and save it as `filmfp/gen/kidphoto.png` (a copy is in `source/filmfp/kidphoto.png`). `ink.py` prints it as it is on the fridge panels.
+- `pasta.py` gives the boy's shirt and bow tie their own materials, so that the shirt is white and the tie red. The tripod camera's parts are called `cam_...`.
+- Sides: Mom left and the boy right in the kitchen; the boy left and the photographer right in the gym, close-ups too.
+- Four things turn into spaghetti, each in beats: the cereal (page 5), the camera (14 and 15), the photographer (22 and 23, from the head down, because the beams hit his face) and the photo (27).
+- Lines the film does not have: "You're staring." (3 and 28), "I looked at the floor / the ceiling / the wall.", "It was a very good wall.", "So I looked at it.", "I rented two.", "The camera was fine.", "That night."
+- The boy is on the last page, which he is not in the film: Mom's own rule comes back at her. `who='kid'` on role `o` makes him there.
+- It has the last place in `SPAN` in `trim.py`. When chapters are added before it, run `page.py` again for the page numbers; nothing needs a render.
+- The inked pictures are in [`print-art/fresh-pasta`](../../print-art/), so the words can change without a render.

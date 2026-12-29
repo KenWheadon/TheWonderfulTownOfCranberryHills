@@ -1,6 +1,6 @@
 # Shrimp Detective, the book cover
 
-[`shrimp-detective-cover.pdf`](shrimp-detective-cover.pdf) is the wrap for the Amazon KDP paperback: back, spine and front in one page, 7 x 10 in book, 600 dpi, CMYK. This one is for **190 pages** (spine 0.428 in).
+[`shrimp-detective-cover.pdf`](shrimp-detective-cover.pdf) is the wrap for the Amazon KDP paperback: back, spine and front in one page, 7 x 10 in book, 600 dpi, CMYK. This one is for **246 pages** (spine 0.554 in): the six chapters, 4 front pages, the bonus page after chapter 1 and 22 back pages.
 
 ![The cover](shrimp-detective-cover-preview.jpg)
 

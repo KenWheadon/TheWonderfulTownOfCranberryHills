@@ -9,6 +9,7 @@
 | 5 | [Served Cold](served-cold-chapter-5.pdf) | [served-cold](../films/served-cold/) |
 | 6 | [Second Opinion](second-opinion-chapter-6.pdf) | [second-opinion](../films/second-opinion/) |
 | 7 | [Noise Complaint](noise-complaint-chapter-7.pdf) | [noise-complaint](../films/noise-complaint/) |
+| Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 
 **Before you plan or change a page, read [PANEL-GUIDE.md](PANEL-GUIDE.md):** how to stage it so that a glance is enough.
 
@@ -16,7 +17,7 @@ The finished pages of the redrawn chapters are in [`pages/`](pages/) at print si
 
 The book's wraparound cover is in [`cover/`](cover/), with a script that refits it to any page count.
 
-Pages read left to right. The style is black ink, solid blacks and dot screens, with red as the one spot colour. Chapter 5 adds blue for Melikoi only.
+Pages read left to right. The style is black ink, solid blacks and dot screens, with red as the one spot colour. Chapter 5 adds blue for Melikoi only, and the bonus comic for him and his mom.
 
 No drawing AI is involved. Every panel is a new camera inside the film's Blender scene, and `ink.py` turns the picture and its geometry into lines, blacks and dots. [`source/film/COMIC-README.md`](source/film/COMIC-README.md) explains the steps, so any film here can become a chapter.
 
