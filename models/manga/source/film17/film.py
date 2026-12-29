@@ -56,6 +56,9 @@ class Set:
         a=X.Actor(h,clip,at=at,yaw=yaw,t0=2.+abs(at[0]*1.7)%2 if t0 is None else t0,time=0.,lean=lambda t:lean,z=z,plant=True,**kw); v=a.c.sample(a.ct(0))[1][0]@np.array([0,-1,0]); a.turn=-(math.atan2(v[1],v[0])+math.pi/2); a._memo.clear(); a.d=dict(yaw=yaw,at=at)
         if not tail and 'tail' in h.parts: h.parts['tail'].hide_render=True
         return s.put(k,h,a,face)
+    def noodle(s,k,cut,hit=None,away=(-.5,0,.1),**kw):
+        """half a person: spaghetti below the height `cut`, still himself above it. hit: where the bullet went in"""
+        import melt; a=s.A[k]; bpy.context.view_layer.update(); hit=hit or (*a.d['at'],cut); melt.melt(s.R,list(a.p.parts.values()),melt.below(cut),tuple(hit),away,**{'n':420,'fly':80,'fl':(.35,.95),**kw}); s.PT['hit']=tuple(hit); s.R.PT['hit']=tuple(hit)
     def sit(s,k,who,M,x,y=.30,z=.55,look=None,R=None,L=None,face={},pelvis=(-4,0,0),spine=6,twist=0,feet=((.10,-.20,0),(.10,-.20,0)),w=1.,head=(0,0,0),tail=False,knee=.12):
         """seated in a frame M whose floor is z=0 and whose front is -Y. x: which seat"""
         import rider as RD
