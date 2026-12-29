@@ -36,12 +36,12 @@ L={
 '9a':[cap((.05,.09),'I LOOKED AT THE FLOOR.',size=58)],
 '9b':[cap((.05,.86),'I LOOKED AT THE CEILING.',size=58)],
 '10a':[b((.23,.24),'UP HERE, BUDDY.\nAT THE CAMERA.','p',size=60,tail=.4)],
-'10b':[b((.44,.86),'LOOK AT THE BIRDIE!','p',kind='shout',size=52,tail=.4)],
+'10b':[b((.52,.86),'LOOK AT THE BIRDIE!','p',kind='shout',size=52,tail=.4)],
 '10c':[('focus',(.5,.5),380,2200,110,dict(fill=K,seed=8,wd=14)),fx((.50,.14),'SQUEAK!',170,rot=-6,fill=Wh)],
 '11a':[cap((.05,.05),'I LOOKED AT THE WALL.',size=62),fx((.76,.20),'SQUEAK!',190,rot=7,fill=Wh),fx((.80,.36),'SQUEAK!',150,rot=-5,fill=Wh),cap((.05,.90),'IT WAS A VERY GOOD WALL.',size=62)],
 '12a':[b((.21,.26),'LOOK AT IT.','p',size=58,tail=.45)],
 '12b':[b((.20,.20),'LOOK AT IT.','p',size=70,tail=.45)],
-'12c':[SPEED('p',640,120),b((.27,.13),'LOOK AT IT!','p',kind='shout',size=96,tail=.4)],
+'12c':[SPEED('p',640,120),b((.32,.13),'LOOK AT IT!','p',kind='shout',size=96,tail=.4)],
 '13a':[('focus','m',760,3000,150,dict(fill=Wh,seed=6,wd=18)),cap((.10,.86),'SO I LOOKED AT IT.',size=96),jp((.88,.22),'ゴゴゴゴ',220,grow=.3)],
 '14a':[fx((.34,.86),'ZZZAP!',300,rot=-5,fill=B),jp((.92,.24),'ビビビ',140)],
 '14b':[('focus',(.5,.4),640,2600,120,dict(fill=K,seed=6,wd=15)),fx((.74,.86),'SPROING!',230,rot=-6),jp((.11,.36),'ドバァ',200)],
@@ -82,7 +82,7 @@ L={
 def title(C):
     C.sfx(at(1000,2540),'FRESH PASTA',340,rot=-4,fill=B,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2775),'A SHRIMP DETECTIVE BONUS COMIC','talk',66,Wh,stroke=11,sfill=K)
 def cover(C):
-    C.sfx(at(1000,280),'FRESH PASTA',400,rot=-3,fill=Wh,edge=K,halo=B,seed=9,jit=.07); C.text(at(1000,620),'MELIKOI, AGED SEVEN','talk',78,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'BONUS COMIC',size=74,dark=True)
+    C.sfx(at(1000,280),'FRESH PASTA',385,rot=-3,fill=Wh,edge=K,halo=B,seed=9,jit=.07); C.text(at(1000,620),'MELIKOI, AGED SEVEN','talk',78,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'BONUS COMIC',size=74,dark=True)
 def end(C):
     C.sfx(at(1000,480),'THE END',300,rot=-3,fill=Wh,edge=K,halo=R,seed=3); (x0,y0),(x1,y1)=at(210,2460),at(1790,2800); C.d.rectangle([v*C.k for v in(x0,y0,x1,y1)],fill=Wh,outline=K,width=6*C.k)
     C.text(at(1000,2560),'From the mind of Ken Wheadon,\nThe Wonderful Town of Cranberry Hills','talk',62,K,gap=1.2); C.text(at(1000,2725),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.25)
