@@ -33,7 +33,7 @@ His story is the prices that turn out to be cheaper per milliliter, "that feels 
 | 10 | TODD: Sir. You can't shoot the merchandise unless you're gonna pay for it. / SHRIMP: I don't need that much spaghetti. / He walks away. TODD: Sir. Nana Suplex arrives with a cart. |
 | 11 | Twelve eggs, $3.00, 25¢ each. SHRIMP: A dozen. Honest. / Eighteen eggs, $5.40, 30¢ each. SHRIMP: The value pack. |
 | 12 | SHRIMP: The value pack costs more. / Whose value? / BANG! The eggs' view. |
-| 13 | SPLURP! / TODD: Sir. The merchandise. SHRIMP, walking away: I don't need that much spaghetti. Nana's cart fills up. |
+| 13 | Half eggs, half spaghetti. SPLURP! / TODD: Sir. The merchandise. SHRIMP, walking away: I don't need that much spaghetti. Nana's cart fills up. |
 | 14 | Full page. A pyramid of beans, BUY ONE GET ONE FREE. SHRIMP: Which one is free? TODD: Either one. |
 | 15 | SHRIMP: So they're all free. / TODD: No. / SHRIMP: Somebody in this pile is lying. |
 | 16 | The gun comes out. / BANG! |

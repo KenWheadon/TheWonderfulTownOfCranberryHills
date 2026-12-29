@@ -29,7 +29,7 @@ A stroke / is a new panel.
 | 07 | He looks from the spaghetti to the rug. / He sweeps it under. / He stands on the lump. "CLEAN." |
 | 08 | He vacuums. "THEN I NOTICED SOMEBODY WAS FOLLOWING ME." / The vacuum cleaner looks at him. / "BACK OFF." |
 | 09 | BANG! From behind the vacuum cleaner. / Its lower half is spaghetti already. SHLORP! / "OH." |
-| 10 | "THEN I SAW HIM." His own hat and coat, in the corner. / "NOBODY MOVE." / The coat stand does not move. / "HE'S GOOD." |
+| 10 | "THEN I SAW HIM." His own hat and coat, in the corner. / "NOBODY MOVE." / The coat stand does not move. / "HIM AGAIN." |
 | 11 | Full page, over the shoulder of the man in the hat: BANG! |
 | 12 | The hat is in the air, and the coat is half spaghetti. SHLORP! / A heap of spaghetti with his hat on it. / "I KNEW THAT GUY." |
 | 13 | The rug is a hill now, and he stamps on it. / "I'M HOME." |
