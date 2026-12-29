@@ -109,6 +109,7 @@ def ink(pid,save=True):
     # where it is black, lines turn white so shapes still read
     dark=cov>=.97; dk=cv2.erode(dark.astype(np.uint8),np.ones((7,7)))>0; wl=line((depth|(ido>0)|crease)&~pasta,WHITE[0],WHITE[1])&dk&~sky; I&=~dk
     if not p.get('wl',1): wl[:]=False
+    if p.get('felt'): cov=np.where(M('Felt')&~dark,.02,cov)      # a white hat against a grey wall
     K=screen(H,W,cov,p.get('pitch',7)*2); K=np.where(dark,1,K); K=np.where(cov<=.01,0,K); K=np.where(I,1,K); K=np.where(wl,0,K)
     if BOOK=='2':
         from seams import seams; K=np.where(cv2.dilate(seams(alb,oi,M('outfit'),k=max(.45,SC)).astype(np.uint8),np.ones((3,3)))>0,1,K)
