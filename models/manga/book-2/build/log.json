@@ -1,20 +1,20 @@
 {
  "total": 296,
- "in_this_pdf": 221,
+ "in_this_pdf": 256,
  "open_slots": [
-  9,
   10
  ],
  "rough": [
+  "Market Price",
   "Joy Ride",
   "Bench Warrant"
  ],
  "numbers": {
   "no number": 3,
-  "number": 17,
-  "none": 9,
-  "busy": 51,
-  "ok": 139,
+  "number": 16,
+  "none": 11,
+  "busy": 57,
+  "ok": 167,
   "blank": 2
  },
  "pages": [
@@ -740,11 +740,291 @@
   },
   {
    "page": 91,
-   "stands_for": 36,
-   "kind": "open",
-   "what": "9",
-   "file": "book-2/pages/open-9.png",
-   "number": "number"
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/00.png",
+   "number": "ok"
+  },
+  {
+   "page": 92,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/01.png",
+   "number": "ok"
+  },
+  {
+   "page": 93,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/02.png",
+   "number": "busy"
+  },
+  {
+   "page": 94,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/03.png",
+   "number": "ok"
+  },
+  {
+   "page": 95,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/04.png",
+   "number": "ok"
+  },
+  {
+   "page": 96,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/05.png",
+   "number": "ok"
+  },
+  {
+   "page": 97,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/06.png",
+   "number": "busy"
+  },
+  {
+   "page": 98,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/07.png",
+   "number": "ok"
+  },
+  {
+   "page": 99,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/08.png",
+   "number": "ok"
+  },
+  {
+   "page": 100,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/09.png",
+   "number": "ok"
+  },
+  {
+   "page": 101,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/10.png",
+   "number": "ok"
+  },
+  {
+   "page": 102,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/11.png",
+   "number": "ok"
+  },
+  {
+   "page": 103,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/12.png",
+   "number": "ok"
+  },
+  {
+   "page": 104,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/13.png",
+   "number": "busy"
+  },
+  {
+   "page": 105,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/14.png",
+   "number": "ok"
+  },
+  {
+   "page": 106,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/15.png",
+   "number": "ok"
+  },
+  {
+   "page": 107,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/16.png",
+   "number": "none"
+  },
+  {
+   "page": 108,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/17.png",
+   "number": "ok"
+  },
+  {
+   "page": 109,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/18.png",
+   "number": "ok"
+  },
+  {
+   "page": 110,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/19.png",
+   "number": "ok"
+  },
+  {
+   "page": 111,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/20.png",
+   "number": "ok"
+  },
+  {
+   "page": 112,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/21.png",
+   "number": "none"
+  },
+  {
+   "page": 113,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/22.png",
+   "number": "ok"
+  },
+  {
+   "page": 114,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/23.png",
+   "number": "ok"
+  },
+  {
+   "page": 115,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/24.png",
+   "number": "ok"
+  },
+  {
+   "page": 116,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/25.png",
+   "number": "busy"
+  },
+  {
+   "page": 117,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/26.png",
+   "number": "ok"
+  },
+  {
+   "page": 118,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/27.png",
+   "number": "ok"
+  },
+  {
+   "page": 119,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/28.png",
+   "number": "busy"
+  },
+  {
+   "page": 120,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/29.png",
+   "number": "busy"
+  },
+  {
+   "page": 121,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/30.png",
+   "number": "ok"
+  },
+  {
+   "page": 122,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/31.png",
+   "number": "ok"
+  },
+  {
+   "page": 123,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/32.png",
+   "number": "ok"
+  },
+  {
+   "page": 124,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/33.png",
+   "number": "ok"
+  },
+  {
+   "page": 125,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/34.png",
+   "number": "ok"
+  },
+  {
+   "page": 126,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "market-price",
+   "file": "book-2/rough/market-price/35.png",
+   "number": "ok"
   },
   {
    "page": 127,

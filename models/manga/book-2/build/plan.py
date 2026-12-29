@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); BOOK = os.path.dirname(HERE);
 CHAPTERS = [
     dict(n=7, dir='noise-complaint', title='Noise Complaint', src='7'),
     dict(n=8, dir='root-cause', title='Root Cause', src='8'),
-    dict(n=9, dir=None, title='Market Price', state='The film is done. The pages are planned, but not drawn yet.', assume=36),
+    dict(n=9, dir='market-price', title='Market Price', src='9', rough='market-price-chapter-9-rough.pdf'),
     dict(n=10, dir=None, title=None, state='It is being made.', assume=41, like='chapter 4'),
     dict(n=11, dir='joy-ride', title='Joy Ride', src='11', rough='joy-ride-chapter-11-rough.pdf'),
     dict(n=12, dir='bench-warrant', title='Bench Warrant', src='12', rough='bench-warrant-chapter-12-rough.pdf'),

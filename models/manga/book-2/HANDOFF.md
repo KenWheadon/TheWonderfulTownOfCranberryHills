@@ -8,12 +8,12 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 - A plan for six chapters (7 to 12) and a bonus comic: 296 pages for now, in `build/plan.py`.
 - Chapters 7, Noise Complaint (book pages 5-48), and 8, Root Cause (49-90), are in. 23 of their pages are lettered again in `chapters/` so whole balloons stay inside KDP's safe area. The originals in `../pages/` are untouched.
 - Drawn new for this book: title, copyright form, contents, splash, two case report pages, two classified ad pages with ten pictures, spaghetti tally, two residents pages, the line-up spread, teaser, thank you, two pages on noises. The author page is Volume 1's, used as it is.
-- Chapters 11, Joy Ride (171-215), and 12, Bench Warrant (217-253), are in, in their approved rough pages, taken from the rough PDFs by `build/rough.py`. Finished pages in `../pages/joy-ride/` and `../pages/bench-warrant/` replace them by themselves.
+- Chapters 9, Market Price (91-126), 11, Joy Ride (171-215), and 12, Bench Warrant (217-253), are in, in their approved rough pages, taken from the rough PDFs by `build/rough.py`. Finished pages in `../pages/market-price/`, `../pages/joy-ride/` and `../pages/bench-warrant/` replace them by themselves.
 - Marked slots for everything that is missing. The review PDF (221 pages, standing for the 296) was looked through as small page images. The PDF is not in the repository; the command below makes it in seconds.
 
 ## Half done
 
-- `pages/contents.png`, `case1`, `case2`, `tally`, `res2` and `teaser` have dashed gaps for what is missing: chapters 9 and 10, and Volume 3's hook. (`res2` is full now.) They are filled in `build/pages.py`.
+- `pages/contents.png`, `case1`, `case2`, `tally`, `res2` and `teaser` have dashed gaps for what is missing: chapter 10, and Volume 3's hook. (`res2` is full now.) They are filled in `build/pages.py`.
 - The sound guide has noises from 7 and 8 only.
 - The dedication box on page 2 is empty on purpose. It is Ken's to write.
 - Ken has the first review copy (December 29). His notes so far: page 1 is him slurping a noodle, and a cover wrap with the bongo player and the mime. Both done. Every new joke is a draft.
@@ -34,7 +34,7 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 
 ## Left to do
 
-1. Chapter 9, Market Price (branch `manga-chapter-9`: page plan and lettering, no drawn pages yet) and chapter 10 (nothing in yet): lay each in as `TODO.md`, Adding a chapter, says. Chapters 11 and 12: the 300 dpi render, when Ken asks for it.
+1. Chapter 10 (nothing in yet): lay it in as `TODO.md`, Adding a chapter, says. Chapters 9, 11 and 12: the 300 dpi render, when Ken asks for it.
 2. The bonus comic, Farty Boys, is in (December 29).
 3. Fill the gaps listed above, then Volume 3's hook on page 291.
 4. Show Ken the review PDF. After his okay: the 300 dpi interior, then the cover in `cover/` again (first version made December 29), whose spine width depends on the final page count.

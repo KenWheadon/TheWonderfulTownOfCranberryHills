@@ -90,7 +90,7 @@ def copyright_():
 def contents():
     im = ging(); d = ImageDraw.Draw(im); title(im, 'MORE CASE FILES', W / 2, 340, 250, rot=-2)
     gx, gy = 36, 40; cw = (S1 - S0 - 40 - 2 * gx) // 3; ch = 985; x0, y0 = S0 + 20, 560
-    art_ = {7: ('chapter-7/0a', .5, .47, .92), 8: ('chapter-8/14a', .40, .57, .62), 11: ('page:joy-ride/00', .5, .59, .74), 12: ('page:bench-warrant/00', .49, .595, .86)}
+    art_ = {7: ('chapter-7/0a', .5, .47, .92), 8: ('chapter-8/14a', .40, .57, .62), 9: ('page:market-price/00', .5, .575, .78), 11: ('page:joy-ride/00', .5, .59, .74), 12: ('page:bench-warrant/00', .49, .595, .86)}
     for i, c in enumerate(CHAPTERS[:6]):
         x, y = x0 + (i % 3) * (cw + gx), y0 + (i // 3) * (ch + gy); box(im, (x, y, x + cw, y + ch), w=12); q = (x + 6, y + 6, cw - 12, 700)
         if c['n'] in art_:
@@ -132,6 +132,7 @@ def open_():
 CASES = {
  7: dict(art=('chapter-7/0a', .5, .40, .66), crime='Noise. Four hundred counts.', suspects='Bongos, chips, a librarian, a mime, a cricket and four people who looked loud.', result='Very quiet. Then very loud.', note='The mime had nothing to say for himself.', stamp='LOUDER'),
  8: dict(art=('chapter-8/20a', .46, .42, .42), crime='A tree with no bullets on it.', suspects='Four hundred trees. One of them cracked.', result='One tear. One bullet. One city, on fire.', note='You were gone for one night.', stamp='WATERED'),
+ 9: dict(art=('page:market-price/35', .53, .53, .62), crime='All of them. He was gone for one night.', suspects='The whole city. A man with noodles in his coat.', result='One bullet, one microphone. Then it rained spaghetti.', note="We don't talk about it.", stamp='FREE'),
  11: dict(art=('page:joy-ride/26', .52, .52, .74), crime='Loitering. Robbery. Kidnapping. All of it at the fun park.', suspects='A wheel with no place to be. A man who said "hands up". A bear.', result='Two rides, one booth, and a very big prize. All pasta.', note='It was his night off.', stamp='WINNER'),
  12: dict(art=('page:bench-warrant/22', .5, .53, .74), crime='He was the crime. He took the case.', suspects='Six benches. One of them had been listening.', result='Not charged. There was nothing left to charge him with.', note='Next time, say which one.', stamp='NO BENCH')}
 def cases(key, ns):
@@ -163,23 +164,23 @@ def case2(): cases('case2', [10, 11, 12])
 def tally():
     """Turned into spaghetti, with the page: bongo player 12, woman with chips 16, librarian 20, mime 24, quiet man 28, loud shirt 29, bread 30, elbows 31, cricket 36.
     Shots fired: one for each of the nine. 'Bang' said out loud: page 59. The tear: page 84. The bullet: page 85.
-    Joy Ride, by the chapter's own page: wheel man 12, coaster man 27, barker 36 (and two shots for the shelves). The bear, 43, is Salandra's. Bench Warrant: benches 11, 16, 18 (three), the judge's own 22."""
-    rows = [('BONGO PLAYERS', 1), ('PEOPLE EATING CHIPS', 1), ('LIBRARIANS', 1), ('MIMES', 1), ('PEOPLE WHO LOOKED LOUD', 4), ('CRICKETS', 1), ('MEN IN STRAW HATS', 3), ('BENCHES', 6)]; tot = sum(v for _, v in rows)
+    Market Price: one bullet into the microphone, page 28 of the chapter. Joy Ride, by the chapter's own page: wheel man 12, coaster man 27, barker 36 (and two shots for the shelves). The bear, 43, is Salandra's. Bench Warrant: benches 11, 16, 18 (three), the judge's own 22."""
+    rows = [('BONGO PLAYERS', 1), ('PEOPLE EATING CHIPS', 1), ('LIBRARIANS', 1), ('MIMES', 1), ('PEOPLE WHO LOOKED LOUD', 4), ('CRICKETS', 1), ('CRIMINALS, ALL AT ONCE', 'ALL'), ('MEN IN STRAW HATS', 3), ('BENCHES', 6)]; tot = sum(v for _, v in rows if v != 'ALL')      # Market Price: one bullet, every criminal in the city, nobody counted
     im = ging(); d = ImageDraw.Draw(im); title(im, 'SPAGHETTI TALLY', W / 2, 345, 250, rot=-2); x0, x1 = S0 + 25, S1 - 25; box(im, (x0, 545, x1, 2180), w=12)
     d.text((x0 + 50, 578), 'TURNED INTO SPAGHETTI BY SHRIMP, THIS TIME', font=CI(46), fill=K); y = 660; h = 150
     for t, v in rows:
-        d.line((x0 + 40, y, x1 - 40, y), fill=(190, 190, 190), width=3); d.text((x0 + 50, y + h / 2), t, font=CB(62), fill=K, anchor='lm'); d.text((x1 - 90, y + h / 2), str(v), font=BANG(104), fill=R, anchor='mm'); rg = np.random.default_rng(v + len(t))
+        d.line((x0 + 40, y, x1 - 40, y), fill=(190, 190, 190), width=3); d.text((x0 + 50, y + h / 2), t, font=CB(62), fill=K, anchor='lm'); d.text((x1 - 90, y + h / 2), str(v), font=BANG(104), fill=R, anchor='mm'); v = 7 if v == 'ALL' else v; rg = np.random.default_rng(v + len(t))
         for i in range(v):      # noodle strokes
             x = x0 + 1120 + i * 62; P = [(x + 9 * math.sin(k * .9 + i) + rg.uniform(-2, 2), y + 18 + k * (h - 36) / 14) for k in range(15)]; d.line(P, fill=K, width=22, joint='curve'); d.line(P, fill=R, width=11, joint='curve')
         y += h
     for c in CHAPTERS[2:6]:
         d.line((x0 + 40, y, x1 - 40, y), fill=(190, 190, 190), width=3)
         if not c['dir']: dash(d, (x0 + 50, y + 16, x1 - 40, y + h - 14), w=5, col=GREY); d.text(((x0 + x1) / 2, y + h / 2), f"CHAPTER {c['n']}: NOT COUNTED YET", font=CB(50), fill=(110, 110, 110), anchor='mm')
-        elif c['n'] in (11, 12): continue      # counted above
+        elif c['n'] in (9, 11, 12): continue      # counted above
         else: print('   ! count chapter', c['n'], 'and add its rows to tally()')
         y += h
-    a = (x0, 2215, x0 + 640, 2840); box(im, a, w=12); d.text(((a[0] + a[2]) / 2, 2300), 'SO FAR', font=BANG(92), fill=K, anchor='mm'); d.text(((a[0] + a[2]) / 2, 2560), str(tot), font=BANG(360), fill=R, anchor='mm')
-    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['COMPLAINTS: 400', 'COMPLAINTS ABOUT THE MIME: 11', 'TREES QUESTIONED: 400', f'BULLETS SPENT: {tot + 2}', 'TIMES HE JUST SAID "BANG": 1', 'TEARS: 1', 'BEARS, BY HIS WIFE: 1', 'BULLETS LEFT: 0']
+    a = (x0, 2215, x0 + 640, 2840); box(im, a, w=12); d.text(((a[0] + a[2]) / 2, 2300), 'SO FAR', font=BANG(92), fill=K, anchor='mm'); d.text(((a[0] + a[2]) / 2, 2535), str(tot), font=BANG(330), fill=R, anchor='mm'); d.text(((a[0] + a[2]) / 2, 2765), 'AND ALL THE CRIMINALS', font=CB(46), fill=K, anchor='mm')
+    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['COMPLAINTS: 400', 'COMPLAINTS ABOUT THE MIME: 11', 'TREES QUESTIONED: 400', f'BULLETS SPENT: {tot + 3}', 'TIMES HE JUST SAID "BANG": 1', 'TEARS: 1', 'BEARS, BY HIS WIFE: 1', 'BULLETS LEFT: 0']
     for i, t in enumerate(L): d.text(((b[0] + b[2]) / 2, 2272 + i * 73), t, font=CB(48), fill=R if i == len(L) - 1 else K, anchor='mm')
     save(im, 'tally')
 
@@ -188,13 +189,13 @@ RES = [
  [('SHRIMP DETECTIVE', 'every chapter', 'Took four hundred noise complaints personally. Has cried once, for work.', 'OUT OF BULLETS', ('chapter-8/35a', .47, .49, .80)),
   ('THE BONGO PLAYER', 'Noise Complaint, Joy Ride, Farty Boys', 'Loudness: medium. Tuesdays only. Would have stopped if somebody had asked. Somebody asked.', 'SPAGHETTI', ('chapter-7/5b', .52, .22, .26)),
   ('THE WOMAN WITH THE CHIPS', 'Noise Complaint, Root Cause', 'Extra crunch. Did not hear the complaint over the chips.', 'SPAGHETTI, STILL CRUNCHY', ('chapter-7/10b', .57, .52, .30)),
-  ('THE LIBRARIAN', 'Noise Complaint, Joy Ride, Bench Warrant, Farty Boys', 'Asked for silence. It was the loudest thing in the building.', 'SPAGHETTI, OVERDUE', ('chapter-7/14a', .57, .52, .34)),
-  ('THE MIME', 'Noise Complaint, Root Cause, Bench Warrant, Farty Boys', 'Eleven complaints. Denied nothing.', 'SPAGHETTI, QUIETLY', ('chapter-7/18a', .45, .27, .34)),
-  ('THE FOUR WHO LOOKED LOUD', 'Noise Complaint, one loaf in Bench Warrant', "A shirt, a loaf, some elbows, and a man who hadn't said anything yet.", 'THEY COULD HAVE', 'four')],
+  ('THE LIBRARIAN', 'Noise Complaint, Market Price, Joy Ride, Bench Warrant, Farty Boys', 'Asked for silence. It was the loudest thing in the building.', 'SPAGHETTI, OVERDUE', ('chapter-7/14a', .57, .52, .34)),
+  ('THE MIME', 'Noise Complaint, Root Cause, Market Price, Bench Warrant, Farty Boys', 'Eleven complaints. Denied nothing.', 'SPAGHETTI, QUIETLY', ('chapter-7/18a', .45, .27, .34)),
+  ('THE FOUR WHO LOOKED LOUD', 'Noise Complaint, one loaf in Market Price and Bench Warrant', "A shirt, a loaf, some elbows, and a man who hadn't said anything yet.", 'THEY COULD HAVE', 'four')],
  [('THE CRICKET', 'Noise Complaint', 'Chirped. It was very quiet at the time, so everybody noticed.', 'VERY SMALL SPAGHETTI', ('chapter-7/29c', .57, .50, .56)),
-  ('THE OFFICERS', 'Noise Complaint, Root Cause, Bench Warrant, Farty Boys', 'Hands over their ears since Tuesday. Nobody has been able to tell them anything.', 'WHAT?!', ('chapter-7/42c', .72, .48, .30)),
-  ('THE NOISY MAN', 'Noise Complaint, Root Cause, Farty Boys', 'Plays everything, in front of the bank, all night. Was told that everyone had complained. Nodded. Got louder.', 'LOUD', ('chapter-7/37c', .53, .54, .62)),
-  ('THE BURGLAR', 'Root Cause', 'Was told to freeze. Gave it a minute. Carries a sack that is not his. It says so.', 'GONE', ('chapter-8/10b', .58, .42, .74)),
+  ('THE OFFICERS', 'Noise Complaint, Root Cause, Market Price, Bench Warrant, Farty Boys', 'Hands over their ears since Tuesday. Nobody has been able to tell them anything.', 'WHAT?!', ('chapter-7/42c', .72, .48, .30)),
+  ('THE NOISY MAN', 'Noise Complaint, Root Cause, Market Price, Farty Boys', 'Plays everything, in front of the bank, all night. Was told that everyone had complained. Nodded. Got louder.', 'LOUD', ('chapter-7/37c', .53, .54, .62)),
+  ('THE BURGLAR', 'Root Cause, Market Price', 'Was told to freeze. Gave it a minute. Carries a sack that is not his. It says so.', 'GONE', ('chapter-8/10b', .58, .42, .74)),
   ('THE BULLET TREE', 'Root Cause', 'Used to be dripping with ammunition. Ten years without a letter. Technically a potted plant.', 'WATERED, ONCE', ('chapter-8/20a', .46, .42, .44)),
   ('SALANDRA', 'Joy Ride', 'Asked for one nice evening. No clues, no shooting, no crimes. Then she read a label.', 'ARMED', ('page:joy-ride/33', .36, .535, .33))]]
 def residents(key, head, L):
@@ -221,7 +222,7 @@ def teaser():
     im = blank(K); d = ImageDraw.Draw(im); sc = dots((W, H), step=22, r=4, col=(60, 60, 60)); im.paste(sc, (0, 0), sc); d.text((W / 2, 300), 'NEXT TIME IN CRANBERRY HILLS', font=BANG(110), fill=R, anchor='mm')
     a = crop('chapter-7/41a', .66, .42, .66, (1560, 1500)); r = (289, 470); im.paste(a, r); d.rectangle((r[0] - 8, r[1] - 8, r[0] + 1568, r[1] + 1508), outline=WH, width=10)
     f_ = CI(62); t = "THERE'S ALWAYS MORE IN THE POCKET."; w = d.textlength(t, font=f_); d.rectangle((W / 2 - w / 2 - 40, 520, W / 2 + w / 2 + 40, 620), fill=WH, outline=K, width=8); d.text((W / 2, 571), t, font=f_, fill=K, anchor='mm')
-    held(im, (289, 2070, 1849, 2470), "SPOT HELD FOR VOLUME 3'S HOOK", 'Chapters 9 and 10 come first.'); d.text((W / 2, 2640), 'SHRIMP DETECTIVE WILL RETURN.', font=BANG(120), fill=R, anchor='mm'); d.text((W / 2, 2760), 'He is getting his hat.', font=CB(52), fill=WH, anchor='mm'); save(im, 'teaser')
+    held(im, (289, 2070, 1849, 2470), "SPOT HELD FOR VOLUME 3'S HOOK", 'Chapter 10 comes first.'); d.text((W / 2, 2640), 'SHRIMP DETECTIVE WILL RETURN.', font=BANG(120), fill=R, anchor='mm'); d.text((W / 2, 2760), 'He is getting his hat.', font=CB(52), fill=WH, anchor='mm'); save(im, 'teaser')
 
 # ---------------------------------------------------------------- thank you
 @page

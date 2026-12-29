@@ -5,15 +5,15 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 ## Where it stands
 
 - Six chapters planned, 7 to 12, then a bonus comic. **7, Noise Complaint, and 8, Root Cause, are in.**
-- **11, Joy Ride, and 12, Bench Warrant, are in, in their approved rough pages** (Ken asked for them, December 29). `build/rough.py` takes them out of the two rough PDFs. The finished 300 dpi pages wait for Ken's word and replace the rough ones by themselves once they are in `../pages/joy-ride/` and `../pages/bench-warrant/`.
-- 9 is Market Price. Its film is done. On the branch `manga-chapter-9` are its page plan, cameras and lettering (36 pages), no drawn pages yet. 10, the one about the fashion police, has not come in.
+- **9, Market Price, 11, Joy Ride, and 12, Bench Warrant, are in, in their approved rough pages** (Ken asked for them, December 29). `build/rough.py` takes them out of the rough PDFs. The finished 300 dpi pages wait for Ken's word and replace the rough ones by themselves once they are in `../pages/market-price/`, `../pages/joy-ride/` and `../pages/bench-warrant/`.
+- 10, the one about the fashion police, has not come in.
 - Chapters 11 (Joy Ride) and 12 (Bench Warrant) carry on as comics without a film first. From the next story on: storyboard, then film, then graphic novel. (Ken, December 29)
 - The bonus comic, **Farty Boys**, is in (December 29): 31 pages. Its last page is only the credit, so it is left out.
 - A first cover wrap is in `cover/`, for the planned 296 pages. No 300 dpi render of the inside. One light review PDF only.
 
 ## Page plan: 296 pages for now
 
-`python build/plan.py` prints it. The length of 9 is from its page plan; 10 is assumed, the chapter in the same place in Volume 1.
+`python build/plan.py` prints it. Only the length of 10 is assumed, the chapter in the same place in Volume 1.
 
 | Page | What | State |
 |---|---|---|
@@ -23,15 +23,15 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | 4 | Splash: Welcome back to Cranberry Hills | draft |
 | 5-48 | Ch 7 Noise Complaint, 44 pages | in |
 | 49-90 | Ch 8 Root Cause, 42 pages | in |
-| 91-126 | Ch 9 Market Price, 36 pages | open slot; planned, not drawn |
-| 127 | Case reports 7, 8, 9 | 9 is a marked gap |
+| 91-126 | Ch 9 Market Price, 36 pages | in, rough pages |
+| 127 | Case reports 7, 8, 9 | draft |
 | 128 | Blank, so that 10 starts on the right | could take an ad or a splash |
 | 129-169 | Ch 10 | open slot, 41 assumed |
 | 170 | Classifieds, evening edition | draft |
 | 171-215 | Ch 11 Joy Ride, 45 pages | in, rough pages |
 | 216 | Classifieds, weekend edition | draft |
 | 217-253 | Ch 12 Bench Warrant, 37 pages | in, rough pages |
-| 254 | Spaghetti tally | counted for 7, 8, 11 and 12, gaps for the rest |
+| 254 | Spaghetti tally | counted, but for a gap for 10 |
 | 255-285 | Bonus: Farty Boys, 31 pages | in |
 | 286-287 | Noisy residents of Cranberry Hills | full; Salandra took the last place |
 | 288-289 | The line-up | draft, people from 7 and 8 |
@@ -60,7 +60,9 @@ In `chapters/`, made by `build/letter.py`; the chapter files themselves are unto
 
 In Farty Boys, pages 256, 257, 258 and 285 are lettered again for the same reason: whole balloons inside the safe line.
 
-Chapters 11 and 12 come from their rough PDFs, so they are not lettered again yet. Check the safe line when their finished pages arrive: add them to `build/letter.py` if needed. Their pictures on the contents, case reports and residents are cut from rough pages (`page:` in `build/pages.py`); change them to inked pictures then.
+Chapter 9's last page (126) still carries the "From the mind of" credit, which chapters 7 and 8 lost for the book: letter it again without it when its finished art is here.
+
+Chapters 9, 11 and 12 come from their rough PDFs, so they are not lettered again yet. Check the safe line when their finished pages arrive: add them to `build/letter.py` if needed. Their pictures on the contents, case reports and residents are cut from rough pages (`page:` in `build/pages.py`); change them to inked pictures then.
 
 ## Files
 
@@ -101,4 +103,4 @@ None of Volume 1's ads is used again, and nothing gives away a chapter.
 
 - The dedication on page 2, if he wants one.
 - All the new jokes are drafts: title line, complaint form, splash, case reports, tally, residents, line-up, ads, teaser, thank you, noises.
-- Volume 3's hook on page 291, once 9 to 12 are settled.
+- Volume 3's hook on page 291, once 10 is settled.
