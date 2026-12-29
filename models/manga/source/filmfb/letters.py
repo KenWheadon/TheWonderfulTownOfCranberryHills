@@ -57,7 +57,10 @@ L={
 # ---- second verse
 '15a':[song((.44,.09),"I'M A FARTY BOY,",160,rot=-4,notes=1),song((.57,.215),'YOU A FARTY BOY,',160,rot=-4,seed=3,notes=-1),fx((.30,.93),'BOOM!',260,rot=-6),fx((.72,.94),'TSSS!',220,rot=5,fill=Wh)],
 '16a':[song((.50,.86),"WE'RE ALL FARTY BOYS,",140,rot=-3)],
-'16b':[song((.28,.16),'YEAH,',150,rot=5),fx((.72,.86),'BOING!',230,rot=-6)],
+# the car: down, up, down
+'16b':[song((.52,.13),'YEAH,',150,rot=-4),('ticks',(.47,.64),(200),(290),11,dict(sq=.62,span=(.35,2.79),wd=11,seed=3)),fx((.50,.88),'BWOMP!',150,rot=-6)],
+'16c':[('trail',(.50,.62),dict(tip=(.50,.38),rim=(.86,.38),n=8,ghosts=0,seed=4,w=.55)),fx((.50,.16),'BOING!',185,rot=-8,fill=Wh)],
+'16d':[('ticks',(.47,.64),(200),(290),11,dict(sq=.62,span=(.35,2.79),wd=11,seed=8)),fx((.50,.88),'BWOMP!',150,rot=5)],
 '17a':[fx((.24,.24),'SLAP!',220,rot=-8)],
 '17b':[song((.50,.13),'WE LIKE TO FARTY,',140,rot=-3)],
 '18a':[RUSH((.5,.55),860,3000,150,seed=6,wd=20),song((.44,.085),"WE'RE THE BOYS,",170,rot=-4,notes=1),song((.74,.215),'WOO,',170,rot=-4,seed=4,notes=-1),fx((.30,.90),'BWOMP!',300,rot=-7),fx((.72,.95),'BWOMP!',250,rot=5)],
