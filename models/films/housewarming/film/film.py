@@ -11,7 +11,7 @@ def pig(d_,fr,T,soot=False):
     hd=d_.get('head')
     def head(t):
         if not hd: return (0,-3,2*osc(t,.4))
-        p=V(hd(t)[0]); L=M(t).inverted()@p; return (max(-80,min(80,math.degrees(math.atan2(L.x,-L.y)))),-3,0)
+        p=V(hd(t)[0]); L=M(t).inverted()@p; return (max(-80,min(80,math.degrees(math.atan2(L.x,-L.y)))),-3+(d_['nod'](t) if d_.get('nod') else 0),0)
     moving=lambda t:abs(dist(t+.05)-dist(t))>1e-4
     def pose(t): return RD.seat_pose(M(t),0,an(t),h,lean=14+1.5*osc(t,.5)*moving(t),head=head(t))
     def legs(t):

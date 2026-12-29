@@ -41,7 +41,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Root Cause](root-cause/) | 52 | 3:17 |  | Shrimp Detective is out of bullets, so he visits the bullet tree and digs down to its roots to find out why it is dry. Part 2 of Noise Complaint. Not published yet, with the video in the folder. |
 | [Lunch Ends at Two](lunch-ends-at-two/) | 41 | 1:57 |  | Mr. Noon, a gunslinger with a clock for a head, wants a bowl of soup. Soup is ready at 2:00, lunch ends at 2:00, and he winds time back until he fits in between. Not published yet, with the video in the folder. |
 | [Mood Lighting](mood-lighting/) | 30 | 1:35 |  | Fat Rat and Disco Toad want to light a candle and read a lovely book, and will only do it with a matchbook. Not published yet, with the video in the folder. |
-| [Housewarming](housewarming/) | 20 | 1:16 |  | The Fire Chief comes home to an empty living room and orders furniture. A throw pillow is thrown, a nightstand is a hot dog stand at night, and a two-seater is Pig Man on his tandem. Then the vendor needs a light. Storyboard and a quick preview, not rendered in full yet. |
+| [Housewarming](housewarming/) | 22 | 1:22 |  | The Fire Chief comes home to an empty living room and orders furniture. A throw pillow is thrown, the nightstand is the hot dog vendor ("It's night." "I'm standing."), the love seat is Pig Man, who loves his seat. All it needs now is a fireplace. Storyboard and a quick preview, not rendered in full yet. |
 
 ## Avatar films
 

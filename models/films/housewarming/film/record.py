@@ -4,12 +4,12 @@ import subprocess,sys,os
 R=os.environ.get('REPO') or sys.exit('Set REPO to the folder of the repository.')
 W=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CH=dict(c='Fire Chief',d='Delivery man',v='Hot dog vendor',g='Pig Man')
-L=dict(c1="Long shift.",c2="I need furniture.",c3="Start small. One throw pillow.",d1="Throw pillow.",d2="Sign here.",
- c4="A nightstand.",c5="I said a NIGHT stand.",v1="It's night.",c6="Go big. A two-seater.",g1="Two seats... One me.",
- c7="One me.",g2="Perfect.",c8="Ahhh. Home.",v2="Got a light?",c9="Allow me.",c10="Oh my God... FIRE!",
- d3="Same time tomorrow?",c11="Same time tomorrow.")
-P=dict(g1=.45,c3=.45,c6=.45,c10=.5,c8=.45)
-SP=dict(d1=.86,d2=.88,d3=.86,v1=.84,g2=.80,c7=.88,c11=.90,c2=.92)
+L=dict(c1="Thirty years of fires.",c2="Tonight, I just want to sit down.",c3="I need furniture.",c4="Furniture? I need everything. Start small.",
+ d1="Evening, Chief. Same as last night?",c5="I've never ordered furniture in my life.",d2="One throw pillow.",c6="A nightstand.",d3="One nightstand.",
+ c7="That's a hot dog stand.",v1="It's night.",v2="I'm standing.",c8="A love seat.",d4="One love seat.",c9="I ordered a love seat.",g1="I love this seat.",
+ c10="Close enough.",c11="All it needs now... is a fireplace.",c12="Fire.",c13="Place.",c14="Oh my God... FIRE!",d5="Same time tomorrow, Chief?")
+P=dict(c4=.45,d1=.45,c11=.55,c14=.5)
+SP=dict(c1=.92,c2=.92,c3=.92,d2=.88,d3=.88,d4=.88,d5=.88,v1=.82,v2=.80,g1=.86,c10=.88,c12=.80,c13=.80,c5=.95)
 def one(k):
     a=[sys.executable,f'{R}/models/tools/record_line.py',W,k,L[k],'--assets',f'{R}/workspace/avatar-assets','--redo','--pause',str(P.get(k,.35)),'--character',CH[k[0]]]+(['--speed',str(SP[k])] if k in SP else [])
     r=subprocess.run(a,capture_output=True,text=True); print(r.stdout.strip(),r.stderr.strip()[-400:])

@@ -84,20 +84,18 @@ def steps(c,t0,t1,rate=1.36/.73,g=.20):
     t=t0
     while t<t1: step(c,t,g,soft=False); t+=1/rate
 # S01: the door, his boots, the door shuts
-creak('S01',.15,.65,.09); steps('S01',.75,3.6); thud('S01',3.92,.30)
-# S03, S07, S10: the phone, a few beeps before he speaks
-for c in('S03','S07','S10'): [beep(c,.05+.10*i,(1209,1336,1477)[i%3]) for i in range(3)]
-doorbell('S04',.12); creak('S04',.45,.55,.08,610)
-whoosh('S05',.62,.40,.14,700); flop('S05',1.0,.40); flop('S05',1.42,.18)
-for i in range(4): beep('S06',1.0+.12*i,(1209,1477,1336,1209)[i])
-handbell('S08',.15); roll('S08',.35,2.3,.13)
-bikebell('S11',.18); freewheel('S11',.35,3.3,.10,13.); roll('S11',.35,3.3,.05,5.); squeal('S11',3.15,.55,.07)
-for t in(.25,.65): flint('S15',t)
-jet_('S16',1.15,.65,.28); whomp('S16',1.42,1.0)
-fire_bed('S16',1.45,1.4,.45,.3,.1); fire_bed('S17',0,3.6,.14,.05,.1); fire_bed('S18',0,2.6,.25,.05,1.6)
-hose('S18',0,3.0,.26); sizzle('S18',.4,2.8,.14)
-sizzle('S19',0,3.0,.07); drip('S19',1.4); drip('S19',3.1,.09); drip('S20',1.9,.07)
-scribble('S20',2.45,.95,.10)
+creak('S01',.15,.65,.09); steps('S01',.75,2.9); thud('S01',3.92,.30)
+# S04: the phone, a few beeps before he speaks
+[beep('S04',.05+.10*i,(1209,1336,1477)[i%3]) for i in range(3)]
+doorbell('S05',.0); creak('S05',.12,.5,.08,610)
+whoosh('S07',1.40,.40,.14,700); flop('S07',1.78,.40); flop('S07',2.2,.18)
+handbell('S09',.95); roll('S09',.75,2.3,.13)
+bikebell('S14',.95); freewheel('S14',.85,3.4,.10,13.); roll('S14',.85,3.4,.05,5.); squeal('S14',3.65,.55,.07)
+jet_('S18',.8,.75,.16); whomp('S18',1.0,.8); fire_bed('S18',1.05,2.35,.12,.3,.1)
+fire_bed('S19',0,3.6,.14,.05,.1); fire_bed('S20',0,2.6,.25,.05,1.6)
+hose('S20',0,3.0,.26); sizzle('S20',.4,2.8,.14)
+sizzle('S21',0,2.6,.07); drip('S21',1.2); drip('S22',1.9,.07)
+scribble('S22',2.25,.9,.10)
 # room tone: a quiet house at night
 put(amb,loopn(TOTAL+END,60,260,4)*.035,0.)
 # ---------------------------------------------------------------- music. Each delivery lifts the plucked theme one semitone
@@ -105,10 +103,10 @@ def chord(ms,d,g): return sum(pno(m,d,g) for m in ms)
 o=np.zeros((int(9*SR),2))
 for i,(t,ms) in enumerate(((0,(48,55,64)),(2.1,(45,52,60)),(4.2,(41,48,57)),(6.3,(43,50,59)))): ad(o,chord(ms,2.6,.20),t,1.)
 bake(C('S01',.3),C('S02',3.4),o[:int((C('S02',3.4)-C('S01',.3))*SR)],.02,1.2)
-sneak(C('S04',.12),C('S06',2.8),.55,0,0); sneak(C('S08',.15),C('S09',4.6),.55,1,1); sneak(C('S11',.18),C('S13',3.6),.6,2,2)
-o=np.zeros((int(5*SR),2)); ad(o,chord((48,55,60,64),3.6,.16),.1,1.); ad(o,pno(72,2.5,.10),.9,1.); bake(C('S14',.9),C('S14',4.2),o,.02,.8)
+sneak(C('S05',.0),C('S08',2.8),.55,0,0); sneak(C('S09',.95),C('S10',2.9),.55,1,1); sneak(C('S14',.95),C('S15',3.8),.6,2,2)
+o=np.zeros((int(5*SR),2)); ad(o,chord((48,55,60,64),3.6,.16),.1,1.); ad(o,pno(72,2.5,.10),.9,1.); bake(C('S16',.7),C('S17',4.2),o,.02,.8)
 # the end: a little sting on the last word, then the end card
-o=np.zeros((int(4*SR),2)); [ad(o,pizz(m,.5),i*.14,.35) for i,m in enumerate((60,64,67,72))]; ad(o,chord((48,60,64,67),2.8,.18),.6,1.); bake(C('S20',4.55),TOTAL+END,o,.005,1.5)
+o=np.zeros((int(4*SR),2)); [ad(o,pizz(m,.5),i*.14,.35) for i,m in enumerate((60,64,67,72))]; ad(o,chord((48,60,64,67),2.8,.18),.6,1.); bake(C('S22',5.15),TOTAL+END,o,.005,1.5)
 
 exec(open(H+'/score_tail.py').read(),globals())
 vx=room(vo,.3,.05); bd=room(fx,.4,.12)*.62*(1-.80*ev)+room(mu,.35,.10)*.62*(1-.83*ev)+amb*(1-.5*ev)

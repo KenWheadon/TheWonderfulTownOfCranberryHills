@@ -5,7 +5,7 @@ from shots import SHOTS
 from PIL import Image,ImageDraw,ImageFont
 I='/usr/share/fonts/opentype/inter/Inter-%s.otf'; f=lambda w,s:ImageFont.truetype(I%w,s); W,PH,TH,M,C=384,216,64,16,4
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/out/'; MODE=(sys.argv[2:] or ['board'])[0]
-CAP=['Home. "Long shift."','Nothing. "I need furniture."','"Start small. One throw pillow."','Ding-dong.','"Throw pillow."','"Sign here."','"A nightstand."','A bell. A hot dog stand.','"I said a NIGHT stand." "It\'s night."','"Go big. A two-seater."','Ring ring. Pig Man, four legs.','"Two seats... One me."','"One me." "Perfect."','"Ahhh. Home."','Click. Click. "Got a light?"','"Allow me." FWOOSH.','"Oh my God... FIRE!"','The other hose.','Out. The old marks are still there.','"Same time tomorrow?"']
+CAP=['Home. "Thirty years of fires."','"Tonight, I just want to sit down."','Nothing. "I need furniture."','"I need everything. Start small."','"Evening, Chief. Same as last night?"','"I\'ve never ordered furniture in my life."','"One throw pillow." Thrown.','"A nightstand."','"One nightstand." A cart bell.','"That\'s a hot dog stand."','"It\'s night."','"I\'m standing."','"A love seat."','"One love seat." Ring ring.','"I love this seat."','"Close enough."','"All it needs now... is a fireplace."','"Fire." FWOOSH. "Place."','"Oh my God... FIRE!"','The other hose.','Out. The old marks are still there.','"Same time tomorrow, Chief?"']
 assert len(CAP)==len(EDL)
 BY={s['id']:s for s in SHOTS}
 def pic(x):

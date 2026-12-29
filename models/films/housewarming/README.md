@@ -1,19 +1,19 @@
 # Housewarming
 
-The Fire Chief comes home after a long shift to a living room with nothing in it. He orders furniture, and everything he orders arrives at once, exactly as he said it: a throw pillow, thrown; a nightstand, which is a hot dog stand at night; a two-seater, which is Pig Man on his tandem. At last he has somewhere to sit. Then the vendor needs a light.
+The Fire Chief comes home after thirty years of fires and just wants to sit down, but his living room is empty. He orders furniture, and the delivery man brings exactly what he ordered: a throw pillow, thrown; a nightstand, which is the hot dog vendor ("It's night." "I'm standing."); a love seat, which is Pig Man on his tandem ("I love this seat."). All it needs now is a fireplace.
 
-Not on the playlist yet. A quick preview with sound is here: [housewarming-preview.mp4](housewarming-preview.mp4), 640x360, rendered with few samples to check the motion and the timing. The full draft has not been rendered yet.
+Not on the playlist yet. A quick preview with sound is here: [housewarming-preview.mp4](housewarming-preview.mp4), 640x360, rendered with few samples to check the motion and the timing. The full draft has not been rendered yet. This is the second version: the first one lacked setup and real jokes, so every order now gets a stated want, a literal answer and a reaction.
 
 ## The story
 
 - **Citizen:** the Fire Chief, thirty years' experience. He sets the fires, is shocked by them, and puts them out.
-- **Want:** somewhere to sit down after work.
-- **Impossible fact:** whatever he orders arrives in seconds, exactly as worded.
-- **Practical objection:** the delivery man needs a signature. The vendor points out that it is night.
-- **Steps:** a throw pillow (thrown in his face), a nightstand (a hot dog stand, it's night), a two-seater (Pig Man and his tandem: "Two seats... One me." "One me." "Perfect.").
-- **Turn:** the vendor's lighter will not light. The Chief is happy to help, with the fire hose, then with the water hose.
-- **Last beat:** "Same time tomorrow?" "Same time tomorrow." The two black marks on the floor in the first shot, the shape of a couch and an armchair, were the last two times.
-- **In the background:** the delivery man holds out his clipboard from his first shot to the last, and gets his signature at the very end. The vendor tries to light his grill.
+- **Want:** "Tonight, I just want to sit down."
+- **Impossible fact:** the furniture shop delivers in seconds, and exactly what the words say.
+- **Practical objection:** the Chief objects to each delivery. Each one is correct.
+- **Steps:** a throw pillow (thrown in his face), a nightstand (the hot dog vendor: "It's night." "I'm standing."), a love seat (Pig Man: "I love this seat." "Close enough."), and the one he makes himself, a fireplace ("Fire." FWOOSH. "Place.").
+- **Turn:** at the door the delivery man asks "Same as last night?", and the Chief says he has never ordered furniture in his life. The two black marks on the floor in the first shot are the couch and the armchair.
+- **Last beat:** "Same time tomorrow, Chief?" "I've never ordered furniture in my life."
+- **In the background:** the delivery man holds out his clipboard from the pillow to the end, and gets his signature at last.
 
 ## Set it up
 
@@ -39,10 +39,10 @@ All recorded [with Kokoro](../../VOICES.md#record-a-new-line) by [`record.py`](f
 
 | Character | Lines | Name in `voices-kokoro.json` |
 |---|---|---|
-| Fire Chief | `c1` to `c11` | Fire Chief |
-| Delivery man | `d1` to `d3` | Delivery man (new) |
+| Fire Chief | `c1` to `c14` (`c5` is said twice) | Fire Chief |
+| Delivery man | `d1` to `d5` | Delivery man (new) |
 | Hot dog vendor | `v1`, `v2` | Hot dog vendor |
-| Pig Man | `g1`, `g2` | Pig Man |
+| Pig Man | `g1` | Pig Man |
 
 ## Credits
 
@@ -50,27 +50,29 @@ Motion data from mocap.cs.cmu.edu. The database was created with funding from NS
 
 ## Shots
 
-20 shots, 72 seconds, 76 with the end card.
+22 shots, 78 seconds, 82 with the end card.
 
 | Shot | Name | Seconds | What happens |
 |---|---|---|---|
-| S01 | Long shift | 5.0 | Night. The Fire Chief walks into an empty room: bare boards, one bare bulb, two black marks on the floor the shape of a couch and an armchair. "Long shift." Title. |
-| S02 | Nothing to sit on | 3.6 | He turns to sit down. Nothing. "I need furniture." |
-| S03 | Start small | 4.0 | The phone. "Start small. One throw pillow." |
-| S04 | Ding-dong | 2.6 | Before he has hung up, the doorbell. A delivery man with a throw pillow. |
-| S05 | Throw pillow | 3.6 | He throws it into the Chief's face. "Throw pillow." |
-| S06 | Sign here | 2.8 | A clipboard. "Sign here." The Chief is already dialing. |
-| S07 | A nightstand | 2.6 | "A nightstand." |
-| S08 | Ding | 3.0 | A cart bell. A hot dog stand rolls up to the front door. |
-| S09 | It's night | 4.6 | The stand is in the living room. "I said a NIGHT stand." The vendor looks at the dark window. "It's night." |
-| S10 | Go big | 3.0 | "Go big. A two-seater." |
-| S11 | Ring ring | 4.4 | A bicycle bell. Pig Man rides his tandem in through the front door, four legs pedaling, and parks in the living room. |
-| S12 | Two seats | 3.6 | He looks at the empty back seat. "Two seats... One me." |
-| S13 | One me | 3.8 | The Chief, hand on his chest: "One me." Pig Man: "Perfect." |
-| S14 | Home | 4.2 | On the back seat. "Ahhh. Home." The vendor's lighter will not light. The clipboard is still out. |
-| S15 | Got a light? | 2.6 | Click. Click. "Got a light?" |
-| S16 | Allow me | 2.8 | The Chief raises the fire hose. "Allow me." FWOOSH. |
-| S17 | FIRE | 3.6 | The living room is on fire. "Oh my God... FIRE!" Pig Man does not move. |
-| S18 | And who put it out | 3.0 | The other hose, on everything. |
-| S19 | Out | 4.0 | Black and smoking. Everyone calm. The old marks are still there. |
-| S20 | Same time tomorrow | 5.4 | "Same time tomorrow?" He signs. "Same time tomorrow." End card. |
+| S01 | Thirty years | 4.8 | Night. The Fire Chief comes home with both hoses to an empty room: one bare bulb, two black marks the shape of a couch and an armchair. "Thirty years of fires." Title. |
+| S02 | Sit down | 4.2 | "Tonight, I just want to sit down." He turns to sit. Nothing. |
+| S03 | Nothing | 2.8 | "I need furniture." |
+| S04 | Start small | 4.6 | The phone. "Furniture? I need everything. Start small." |
+| S05 | Same as last night | 4.0 | The doorbell at once. A delivery man with a clipboard and a pillow. "Evening, Chief. Same as last night?" |
+| S06 | Never | 3.0 | "I've never ordered furniture in my life." |
+| S07 | One throw pillow | 3.6 | "One throw pillow." He throws it into the Chief's face. |
+| S08 | A nightstand | 2.8 | The pillow drops. "A nightstand." |
+| S09 | One nightstand | 3.4 | "One nightstand." A cart bell. A hot dog stand rolls up to the door. |
+| S10 | Hot dog stand | 3.0 | "That's a hot dog stand." |
+| S11 | It's night | 2.8 | The vendor looks at the dark window. "It's night." |
+| S12 | I'm standing | 2.6 | A beat. "I'm standing." |
+| S13 | A love seat | 2.4 | "A love seat." |
+| S14 | One love seat | 4.6 | "One love seat." Ring ring. Pig Man rides his tandem in through the front door and parks in the living room. |
+| S15 | I love this seat | 3.8 | "I ordered a love seat." Pig Man looks down at his saddle. "I love this seat." |
+| S16 | Close enough | 3.2 | The Chief on the back seat. "Close enough." |
+| S17 | All it needs now | 4.2 | He looks round. "All it needs now... is a fireplace." |
+| S18 | Fire. Place. | 3.4 | The fire hose at the floor. "Fire." FWOOSH. "Place." |
+| S19 | FIRE | 3.6 | The whole room is on fire. "Oh my God... FIRE!" |
+| S20 | And who put it out | 3.0 | The other hose, on everything. |
+| S21 | Out | 2.8 | Black and smoking. Everyone calm. The old marks are still there. |
+| S22 | Same time tomorrow | 5.6 | "Same time tomorrow, Chief?" He signs. "I've never ordered furniture in my life." End card. |
