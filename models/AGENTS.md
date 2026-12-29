@@ -79,6 +79,15 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - Mood Lighting was cut three times. Shots of 4.3 seconds on average did not hit, 2.5 was too tight, and about 3 was right. Cut the talk around a gag, and leave a second after it.
 - When you are told to study another film, take its structure, not its surface. Noise Complaint has sudden loud jumps because it is about noise. Copied into Mood Lighting with added explosion sounds, they had to come out again.
 
+**Cutting to music** (optional, for a film with a song or a strong beat; from [Farty Boys](films/farty-boys/), whose energy and timing the creator loved)
+- Choose a tempo that comes out in whole pictures. At 120 beats a minute a beat is 12 pictures and a bar is 2 seconds, so shots of 2 and 4 seconds always cut on the beat. Its song shots last 2.8 seconds on average.
+- Write and time the song first, then the shots around it. Moving a cut later is easy; moving a note moves every mouth.
+- Put everything on the same beat: hips, lights, speaker cones, sparks, the bouncing car. Separate clocks look like noise, one clock looks like energy.
+- Go wide when the whole body is the joke. Alternate with 2-second close-ups and inserts (a shoe, a face), so the wide shots stay fresh.
+- Give two dancers the same step a quarter or half a beat apart. In perfect unison they look copied.
+- Dance steps are in [`moves.py`](films/farty-boys/film/moves.py), for any `Actor`. How the song was made: [VOICES.md](VOICES.md#a-song).
+- Leave the band out of the silence completely, and hold it for a second or more before the small sound.
+
 **Getting notes back**
 - Listen to every line on its own before the render. A high-pitched child's voice and a short grunt ("Hm") were the two lines the creator could not make out in Fresh Pasta. Give every moment a real line, and keep a child's voice slow, at most +2.5 semitones.
 - Open with one plain line that says what is at stake ("When I was seven, I had one rule."). The first draft's opening, without it, was not understood.
@@ -88,7 +97,7 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 
 **Speed**, measured on a 4-core machine with no graphics card
 - A draft picture takes 2 to 10 seconds. A 90-second film takes 2 to 4 hours.
-- Render three shots at once. Five ran out of memory with 16 GB. Water, crowds and animals need 4 to 7 GB each.
+- Render three shots at once. Five ran out of memory with 16 GB. Water, crowds and animals need 4 to 7 GB each, and so do shots with seven or more people.
 - With a locked camera, render only the part that moves over one clean still (`region` in `film.py`). Render the whole picture when a flash lights the room or something fast crosses it.
 - Never render the same shot twice at once: both write to the same temporary file.
 - With a graphics card, set `scene.cycles.device='GPU'` in the renderer and everything changes for the better. This is untested here.
