@@ -15,7 +15,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Shrimp Detective | `shrimp.shrimp()`, revolver `shrimp.revolver()` | second-opinion |
 | Salandra, his wife | `opinion.salandra()`; as noodles, `home.Wife` | second-opinion |
 | Melikoi, the blue shrimp | `mel.melikoi()`, eye beams `mel.Beams` | second-opinion |
-| Dennis the moth lawyer | `moth.dennis()`, wings `moth.Wings` | second-opinion |
+| Dennis the moth lawyer | `moth.dennis()`, wings `moth.Wings` | second-opinion; eating the evidence in dennis-attorney-at-law |
 | Judge Berber, the Prosecutor | `gown.judge()`, `gown.prosecutor()` | second-opinion |
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
 | Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh |

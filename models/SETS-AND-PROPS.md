@@ -73,6 +73,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Slime, tears, bubbles, floods | `slime.py` | business-meh |
 | Sauce or cement poured over a person | `pancakeman.goo` | short-stack |
 | Bites that stay bitten | `eaten.py`, `film.bitten` | nugget, rug-court |
+| Bites out of a car, a knitted mask or a coat somebody is wearing | `law.eat()` | dennis-attorney-at-law |
 | Eye beams that bend and bounce | `mel.Beams` | served-cold |
 | Flying chips, a sea of chips | `chips.py` | the-bowl |
 | Rubble, dust, flying rugs, diamond hands | `fx.py` | rugnarok |
