@@ -91,6 +91,10 @@ Each step asks more of the same idea. The Snail explains a vase on a smoke break
 
 Give every step a payoff we can see, and a new place. In the first Mood Lighting the offers of fire were mostly talked about, and it fell flat until the lighter and the blowtorch went off in somebody's face. In Wanted the posters had to leave the notice board for a tree, a car, a shop door and a billboard. (Creator)
 
+Pay off what you set up. In Market Price, Shrimp Detective gives his button for one four-thousand-dollar noodle, and at first we never saw the noodle again. Now he slurps it down while the chief is shouting at him. If somebody buys, steals or is handed a thing, we have to see what becomes of it. (Creator)
+
+Let each beat cause the next. A policeman holds off a burglar with a noodle, and in the next scene the noodle was simply gone. Now the burglar slurps it out of his hand and says "Yummy!" That is a joke, and it explains why the police have nothing left. (Creator)
+
 **Do** finish with something we have already seen: the pig's four legs meet a two-for-one shoe sale. **Don't** repeat a step with a new prop, or bring in a new idea to escape the ending.
 
 Don't let the audience see the gag coming. If we know what happens when he looks, make him try hard not to, have somebody push, and let something else (a flash) make it happen. (Creator, on Fresh Pasta)
@@ -101,6 +105,8 @@ On My Break lost its last thirteen shots because the best joke came before them.
 
 Mood Lighting ends on "Chapter one. Nobody paid for the hotel." An officer who turned up at the door after that was cut, because the police had already chased them. Wanted ends on "So the law can be bought." (Creator)
 
+Market Price went on for five more shots after its big bang: free spaghetti the next morning, then the chief with a pile of new complaints. All of it went. Now everybody turns into spaghetti, the drummer says "That was... a little loud.", Shrimp Detective says "Shhh.", and it is over. (Creator)
+
 **Do** end on a dry last word, a reversal, or a problem left open. **Don't** gather the cast to compare notes. To test an ending, cover the last scene. If the film still works, leave it out.
 
 ### 11. Say very little (Pattern)
@@ -108,6 +114,12 @@ Mood Lighting ends on "Chapter one. Nobody paid for the hotel." An officer who t
 Half of all lines are four words or fewer. Nine in ten are eight or fewer. "This is a shoe." "It's a large." A pause is a line too.
 
 **Do** give the look its time. **Don't** write banter.
+
+Cut a line that says what the picture already shows, or that gives away what comes next. These went from Market Price, and nobody misses them (Creator):
+
+- "This is crime. This is when you left.", with a pointing finger. The chart on the wall behind the chief is enough.
+- "How many bullets have you got?" It doesn't matter in that scene, and the police ask it soon after.
+- "It was loud.", after "Then I had an idea." Stop at the idea and cut to him doing it.
 
 Every line has to be easy to hear and worth hearing. A mumbled "Hm" is neither: give the moment a line that is funny to hear, like the photographer looking at his camera, now spaghetti: "That was a rental." (Creator, on Fresh Pasta)
 
@@ -133,6 +145,20 @@ If the audience has to work out what happened, the joke is gone. Show the setup,
 - Small print is a joke only if the headline is huge, the print is really tiny, somebody mentions it, and then the camera goes in and stays until we have read it. Once. Going in again on every poster was too much.
 
 **Do** cut to the thing somebody is talking about. **Don't** explain in a line what the picture should have shown.
+
+- Two burglars in Market Price shouted "Give me your sack!" and "No, give me YOUR sack!", and then they just had each other's sacks. Now we watch both sacks change hands in one shot. If a line promises an action, show the action.
+
+### 15. Go in close when it hits them (Creator)
+
+Calm is the normal state here, so the one moment when somebody is not calm needs the whole screen. When Shrimp Detective asks the noisy man how loud it goes, he answers "Nobody's ever... asked me that." At first he looked touched, from a polite distance. Now the smile goes, the camera goes in until there is only his face, he sweats, and his voice shakes, because he knows what is coming. The fear on his face makes us wait for the bang.
+
+**Do** choose the one or two moments that deserve it. **Don't** play them in a wide shot, or go in this close on every line.
+
+While one person makes a speech, give the listener something to do. Shrimp Detective eats a noodle through his own telling-off, and both halves get funnier. (Creator)
+
+### 16. A sequel starts where the last one stopped (Creator)
+
+Pick up the problem the last film left open, with the same energy, framing and voices. Write new lines for it. The first Root Cause was built around old recordings, forgot the noisy man, and was thrown out: it "doesn't have the same soul".
 
 ## Things you can try
 
@@ -168,6 +194,26 @@ Answer yes or no. Fix each no before you draw anything.
 13. Can every line be understood the first time, and is each one funny to hear?
 14. Could the audience guess the next beat? Then make the character fight it, and let something else tip it over.
 15. Would somebody who sees each gag once, without the script, know what happened and why?
+16. Does everything that somebody buys, takes or is given get used, in front of us?
+17. Does each scene cause the next one, or explain what has changed since?
+18. Read each line next to its picture. Does the line add something that the picture does not show?
+19. Is there a moment of real feeling, and is the camera close enough for it?
+
+## What two rounds of notes did to one film
+
+[Market Price](models/films/market-price/) went from 47 shots and 2:28 to 41 shots and 2:06. Both rounds made it shorter and clearer. Do this to your own draft before you show it.
+
+| Before | After | Why |
+|---|---|---|
+| Ended on an office scene, a day after the bang | Ends on "Shhh.", seconds after it | The best joke is the last one |
+| Sacks change owner between two shots | We see the swap | Show what the line promises |
+| The chief explains his chart | The chart hangs behind him | The picture had said it |
+| The noodle is bought and forgotten | He slurps it while the chief talks | Pay off the set-up |
+| The police lose their noodle off screen | A burglar eats it: "Yummy!" | One beat causes the next |
+| "How many bullets?" is asked twice | Asked once, where it matters | Every line has a job |
+| "Then I had an idea. It was loud." | "Then I had an idea.", and cut | Don't give it away |
+| The drummer is touched, seen from afar | Pure horror, face filling the screen | Go in close when it hits them |
+| "Shhh" read out as letters, "One." unclear | A real shush, a clear word | Every sound is heard and checked |
 
 ## Pitch an episode in eight lines
 
