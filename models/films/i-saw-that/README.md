@@ -2,7 +2,7 @@
 
 Eye Witness orders one large pepperoni at Tony's Pizza, where the kitchen is open and he can see everything. The cook spits on the dough. "I saw that!" So the cook makes it again, and it lands in a mud puddle. "I saw that!" Then he fishes the first one back out of the trash, and something in the trash can looks out. "I SAW THAT!" So the cook has him turn around and face the window. Behind his back, a raccoon kneads his dough. Pig Man, next in line, orders a large with everything on it, gets the whole trash can tipped onto the counter, and asks for extra spit.
 
-This is a first draft, not yet published. Watch it here: [i-saw-that-draft.mp4](i-saw-that-draft.mp4), 1:20, 768x432.
+Ken approved this cut as is on Dec 29, 2026. It is not on the playlist yet. Watch it here: [i-saw-that-draft.mp4](i-saw-that-draft.mp4), 1:20, 768x432.
 
 ## Set it up
 
