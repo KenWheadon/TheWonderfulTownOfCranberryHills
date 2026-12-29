@@ -14,7 +14,7 @@ Not Ken's: the title, the three victims, the map where every string leads to ME,
 
 His notes on the first roughs (December 29, 2026), all in: "Their feelings" on page 2; no face before the sandals; "No" on the three close-ups and no group picture before them; "But their shoes were incredible"; the bait's outfit in big close-ups on plain red and black, without the line about the worst dressed man; "I blended in and waited", "And it didn't take long"; "Oh, Friday too"; the page about the eleven victims is cut, because the Fashion Police need no deeper reason; "And that one, too" and coat after coat, each a year older, down to 1982; "If you won't take it off, we'll cut it off"; the radio's new fashion update, with all expiry tags null and void; "Do it! Just not the shoes." The rules that follow from them are in [PANEL-GUIDE.md](../../PANEL-GUIDE.md#every-panel-earns-its-place).
 
-**Open:** he also dictated "Cease to exist" at "Do it!" (page 36), and it is not clear yet who says it. The lines in `shots.py` are still the storyboard's; SCRIPT.md and `letters.py` are right.
+"Cease to exist", which he dictated at "Do it!" (page 36), stays out: he was asked. The lines in `shots.py` are still the storyboard's; SCRIPT.md and `letters.py` are right.
 
 ## Done
 
