@@ -10,11 +10,10 @@
  ],
  "numbers": {
   "no number": 3,
-  "number": 16,
+  "number": 17,
   "none": 19,
   "busy": 63,
-  "ok": 194,
-  "blank": 1
+  "ok": 194
  },
  "pages": [
   {
@@ -1037,9 +1036,9 @@
    "page": 128,
    "stands_for": 1,
    "kind": "bk",
-   "what": "blank",
-   "file": null,
-   "number": "blank"
+   "what": "loud",
+   "file": "book-2/pages/loud.png",
+   "number": "number"
   },
   {
    "page": 129,

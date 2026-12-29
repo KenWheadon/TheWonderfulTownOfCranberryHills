@@ -1,4 +1,4 @@
-"""lineup.py : the line-up spread (pages/lineup1.png, lineup2.png). Takes the inked `lineup2` shot (../print-art/lineup2.png, mask lineup2_a.png;
+"""lineup.py : the line-up spread (pages/lineup1.png, lineup2.png) and page 128, the four who looked loud (pages/loud.png). Takes the inked `lineup2` shot (../print-art/lineup2.png, mask lineup2_a.png;
 staged in book_panels.py) and draws the rest: a wall that measures loudness, the title, plates 1 to 10, and the cricket from chapter 7.
 Nobody stands in the fold: five on the left page, four and the cricket on the right.
 Number 5 is the man in the barrel and number 8 the man in the tie, both from chapter 10 (`lineup3`, book_panels10.py). The Fashion Police (`window3`) look on from behind the glass."""
@@ -62,3 +62,22 @@ for i, x in enumerate(X + [4008]):
 title(im, 'THE LINE-UP', 760, 330, 230, rot=-3)
 d.text((SW - 165, 215), 'CRANBERRY HILLS POLICE DEPT.', font=BANG(80), fill=K, anchor='rm'); d.text((SW - 165, 302), 'Which of these people looks the loudest? Take your time.', font=CI(46), fill=K, anchor='rm'); d.text((SW - 165, 362), 'Number 10 is not asleep. That is his picture.', font=CI(46), fill=K, anchor='rm')
 im.crop((0, 0, W, H)).save(plan.BOOK + '/pages/lineup1.png', dpi=(300, 300), optimize=True); im.crop((W, 0, SW, H)).save(plan.BOOK + '/pages/lineup2.png', dpi=(300, 300), optimize=True); im.resize((SW // 3, H // 3)).save('/tmp/lineup.png'); print('lineup1 lineup2')
+
+# ---- page 128: the four who looked loud, on the same wall (Ken, December 29: two of them had to leave the line-up, and the page was blank)
+im = Image.new('RGB', (W, H), WH); d = ImageDraw.Draw(im); F = 1990; FT = 160; S = 1.06
+for k, t in enumerate(L, 1):
+    y = F - k * FT; d.line((0, y, W, y), fill=K, width=6 if k % 2 == 0 else 3); d.text((165, y - 8), t, font=BANG(50), fill=R if k == 8 else K, anchor='ls')
+    for x0 in (0, W - 120): d.line((x0, y + FT // 2, x0 + 120, y + FT // 2), fill=K, width=3)
+d.rectangle((0, F, W, H), fill=K); im.paste(dots((W, H - F), step=20, r=5, col=(70, 70, 70)), (0, F), dots((W, H - F), step=20, r=5, col=(70, 70, 70))); d.line((0, F, W, F), fill=WH, width=6)
+WHO = [(4, 'THE QUIET ONE', "Hadn't said anything.", '"I haven\'t said anything."'), (5, 'THE SHIRT', 'A shirt. It was loud.', '"Hi there!"'), (6, 'THE BREAD', 'It sounded crusty.', '"It\'s just bread."'), (7, 'THE ELBOWS', "A drummer's, by the look of them.", 'Nothing. Nobody asked.')]
+for (i, *_), x in zip(WHO, (590, 965, 1370, 1735)):
+    f, bb = P[i]; q = K_ * S; f = f.resize((round(f.width * q), round(f.height * q)), Image.LANCZOS); im.paste(f, (int(x + (bb[0] - C[i]) * q), int(F + 10 - (foot - bb[1]) * q)), f)
+title(im, 'THEY LOOKED LOUD', W / 2, 330, 235, rot=-2); d.text((W / 2, 545), 'Nobody complained about these four. Shrimp Detective went by looks.', font=CI(58), fill=K, anchor='mm')
+g = 24; cw_, ch_ = (W - 330 - g) // 2, 352
+for j, (_, n, ev, said) in enumerate(WHO):
+    x, y = 165 + (j % 2) * (cw_ + g), 2060 + (j // 2) * (ch_ + g); d.rectangle((x, y, x + cw_, y + ch_), fill=WH, outline=K, width=8); d.text((x + 34, y + 22), n, font=BANG(84), fill=R)
+    for lab, t, yy in (('EVIDENCE', ev, y + 132), ('HE SAID', said, y + 238)):
+        d.text((x + 34, yy), lab, font=BANG(42), fill=K); s_ = 46
+        while d.textlength(t, font=CB(s_)) > cw_ - 64: s_ -= 1
+        d.text((x + 34, yy + 44), t, font=CB(s_), fill=K)
+im.save(plan.BOOK + '/pages/loud.png', dpi=(300, 300), optimize=True); print('loud')

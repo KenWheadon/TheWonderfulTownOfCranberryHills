@@ -23,6 +23,7 @@ CHAPTERS = [
 DROP_END = {'farty-boys'}      # chapters whose last page is only the "From the mind of" credit
 FRONT = ['title', 'copyright', 'contents', 'splash']
 AFTER = {9: 'case1', 10: 'ad-1', 11: 'ad-2', 12: 'tally'}      # the page between this chapter and the next
+FILL = {10: 'loud'}      # what stands on the page that is needed before a chapter so that it starts on the right; without one it is blank
 BACK = ['res1', 'res2', 'res3', 'case2', 'lineup1', 'lineup2', 'teaser', 'author', 'sfx1', 'sfx2', 'thanks']
 SPREADS = [('res1', 'res2'), ('lineup1', 'lineup2'), ('sfx1', 'sfx2')]
 NONUM = {'title', 'copyright', 'splash', 'blank'}
@@ -46,7 +47,8 @@ def make():
         P.append(dict(page=n, kind=kind, key=key, file=f, span=span)); n += span
     for k in FRONT: add('bk', k)
     for i, c in enumerate(CHAPTERS):
-        if n % 2 == 0: add('bk', 'blank'); notes.append(f"a page is needed before chapter {c['n']}, so that it starts on the right: page {n - 1} is blank for now")
+        if n % 2 == 0 and c['n'] in FILL: add('bk', FILL[c['n']])
+        elif n % 2 == 0: add('bk', 'blank'); notes.append(f"a page is needed before chapter {c['n']}, so that it starts on the right: page {n - 1} is blank for now")
         c['start'] = n
         if c['dir']:
             L = files(c); c['pages'] = len(L)

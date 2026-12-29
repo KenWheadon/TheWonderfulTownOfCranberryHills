@@ -25,7 +25,7 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | 49-90 | Ch 8 Root Cause, 42 pages | in |
 | 91-126 | Ch 9 Market Price, 36 pages | in, rough pages |
 | 127 | Case reports 7, 8, 9 | draft |
-| 128 | Blank, so that 10 starts on the right | could take an ad or a splash |
+| 128 | They looked loud: the four from chapter 7, on the line-up's wall | draft; Ken asked for them on the blank page (December 29). Drawn by `build/lineup.py` |
 | 129-169 | Ch 10 Crime of Fashion, 41 pages | in, rough pages |
 | 170 | Classifieds, evening edition | draft |
 | 171-215 | Ch 11 Joy Ride, 45 pages | in, rough pages |
