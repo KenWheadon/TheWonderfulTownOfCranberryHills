@@ -112,7 +112,7 @@ L={
 # ---- 5. the loudest bang there is
 '29a':[wave((.515,.50),430,step=265,n=6,w=34,fill=Wh,edge=K,ry=.92),fx((.50,.88),'BANG BANG BANG BANG',190,rot=-3,fill=Wh)],
 '30a':[RUSH((.60,.50),600,2600,130,seed=6,wd=17),jp((.90,.22),'ドロッ',180)],
-'30b':[jp((.13,.22),'ドロ ドロ',110)],
+'30b':[jp((.19,.24),'ドロ ドロ',110)],
 '30c':[fx((.32,.17),'PLOP. PLOP.',110,rot=-5),TICK((.5,.62),420,600,26)],
 '31a':[b((.26,.16),'GIVE ME BACK\nMY SACK!','g',kind='shout',size=54,tail=.3),b((.78,.80),'WHICH ONE?','w',size=54,tail=.35)],
 '31b':[RUSH((.55,.50),620,2600,140,seed=6,wd=17),jp((.92,.24),'ドロッ',180)],
