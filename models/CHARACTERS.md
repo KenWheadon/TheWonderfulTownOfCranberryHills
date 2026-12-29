@@ -12,6 +12,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Sushi Man | `people.chef()`, knife and sushi in `props.py` | second-opinion |
 | Pig Man | `folk.pig()`, extra legs `folk.pig_legs`, tandem `bike.Tandem` | second-opinion |
 | Pig Man in a shower cap and trunks | `wpig.py` | well-well-well |
+| Pig Man with a second head, or lying in a sandwich | `folk.pig_head()`, `folk.neck_tube()`; `prone_pose` in `film.py` | lunch-run |
 | Shrimp Detective | `shrimp.shrimp()`, revolver `shrimp.revolver()` | second-opinion |
 | Salandra, his wife | `opinion.salandra()`; as noodles, `home.Wife` | second-opinion |
 | Melikoi, the blue shrimp | `mel.melikoi()`, eye beams `mel.Beams` | second-opinion |

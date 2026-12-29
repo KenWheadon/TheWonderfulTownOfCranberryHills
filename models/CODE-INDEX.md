@@ -6,7 +6,7 @@ Made by reading the code; signatures are exact. `python models/tools/code_index.
 
 ## actor
 
-[`films/hold-the-pastrami/film/actor.py`](films/hold-the-pastrami/film/actor.py) (in 40 films)
+[`films/hold-the-pastrami/film/actor.py`](films/hold-the-pastrami/film/actor.py) (in 41 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -107,7 +107,7 @@ Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon
 
 ## base
 
-[`films/farty-boys-promo/film/base.py`](films/farty-boys-promo/film/base.py) (in 34 films)
+[`films/farty-boys-promo/film/base.py`](films/farty-boys-promo/film/base.py) (in 35 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -134,7 +134,7 @@ Shared helpers: materials, boxes, imports, skinned creatures.
 
 ## bike
 
-[`films/farty-boys-promo/film/bike.py`](films/farty-boys-promo/film/bike.py) (in 22 films)
+[`films/farty-boys-promo/film/bike.py`](films/farty-boys-promo/film/bike.py) (in 23 films)
 
 The tandem: modelled in metres, front towards -Y, wheels on z=0. key(frame, matrix, metres rolled, crank angle).
 
@@ -187,7 +187,7 @@ The stunt bowl: a wooden wall-of-death bowl with a flat floor, a curved transiti
 
 ## cast
 
-[`films/hold-the-pastrami/film/cast.py`](films/hold-the-pastrami/film/cast.py) (in 42 films)
+[`films/hold-the-pastrami/film/cast.py`](films/hold-the-pastrami/film/cast.py) (in 43 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -226,7 +226,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/hold-the-pastrami/film/character.py`](films/hold-the-pastrami/film/character.py) (in 46 films)
+[`films/hold-the-pastrami/film/character.py`](films/hold-the-pastrami/film/character.py) (in 47 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -494,7 +494,7 @@ The diner. The counter runs along X at y=0, its top at Z0. The kitchen is at -Y,
 
 ## ducks
 
-[`films/business-meh/film/ducks.py`](films/business-meh/film/ducks.py) (in 3 films)
+[`films/business-meh/film/ducks.py`](films/business-meh/film/ducks.py) (in 4 films)
 
 Ducks in five colours that quack, look about, nod and fly, and Denise: a trench coat full of them. All face -Y.
 
@@ -590,7 +590,7 @@ flamesim.py : makes fire, smoke and water spray once and stores them as picture 
 
 ## folk
 
-[`films/hold-the-pastrami/film/folk.py`](films/hold-the-pastrami/film/folk.py) (in 38 films)
+[`films/hold-the-pastrami/film/folk.py`](films/hold-the-pastrami/film/folk.py) (in 39 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -807,7 +807,7 @@ The haunted blender. Origin at the middle of its foot, Z up, its face looks alon
 
 ## hear
 
-[`films/hold-the-pastrami/film/hear.py`](films/hold-the-pastrami/film/hear.py) (in 2 films)
+[`films/hold-the-pastrami/film/hear.py`](films/hold-the-pastrami/film/hear.py) (in 3 films)
 
 hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the mix, and in the mix as a phone in a noisy room plays it
 
@@ -997,7 +997,7 @@ Every line of the FARTY BOYS promo. | is a pause. The promise is Ken's: "Come do
 
 ## lips
 
-[`films/hold-the-pastrami/film/lips.py`](films/hold-the-pastrami/film/lips.py) (in 42 films)
+[`films/hold-the-pastrami/film/lips.py`](films/hold-the-pastrami/film/lips.py) (in 43 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1022,6 +1022,31 @@ What he steals, each standing on z=0 with its front to -Y: vase, lamp, toilet, a
 - `atm()`
 - `shell()`
 - `smoke(src, fr, T, seed=0, h=1.1, w=0.16, strength=0.55)`: a lazy curl of smoke from a moving point src(t): soft upright ribbons that drift
+
+## lrset
+
+[`films/lunch-run/film/lrset.py`](films/lunch-run/film/lrset.py) (in 1 films)
+
+Sets for LUNCH RUN: home-made grass, trees, sky, lamps and shop fronts (no downloads), the country road from Tandem, and a street that can run downhill.
+
+- `tex_png(name, fn)`: small tiling pictures made once with numpy
+- `leafmat(name, c0, c1, trans=0.35)`
+- `tuft(i)`
+- `dandelion(i)`
+- `leaves(pts, size, m, seed, name)`: a cloud of small two-sided leaf sprays
+- `tree(seed, kind=0)`: trunk, forked limbs and leaf clumps on them; about five metres tall
+- `shrub(seed)`
+- `asset(n, part=None)`
+- `clear()`
+- `lamp()`
+- `hydrant()`
+- `bin_()`
+- `planter()`
+- `cover()`: a cast-iron manhole cover and its frame
+- `imported(path, at, turn=0, scale=1, keep=None)`: stands in for setpieces.imported: a fresh copy of one of the things above
+- `sky(res, spp, sun=SUN, energy=4.4, clouds=0.52, strength=0.95)`
+- `panel(lines, at, w, h, col, turn=0, frame=(0.86, 0.86, 0.82), depth=0.03, parent=None)`: a painted board facing -Y; lines=[(text,size,z,colour)]
+- `billboard(at, turn=0)`
 
 ## make_flora
 
@@ -1098,7 +1123,7 @@ Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spagh
 
 ## mocap
 
-[`films/hold-the-pastrami/film/mocap.py`](films/hold-the-pastrami/film/mocap.py) (in 40 films)
+[`films/hold-the-pastrami/film/mocap.py`](films/hold-the-pastrami/film/mocap.py) (in 41 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
@@ -1132,7 +1157,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/hold-the-pastrami/film/motion.py`](films/hold-the-pastrami/film/motion.py) (in 46 films)
+[`films/hold-the-pastrami/film/motion.py`](films/hold-the-pastrami/film/motion.py) (in 47 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1569,7 +1594,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/hold-the-pastrami/film/people.py`](films/hold-the-pastrami/film/people.py) (in 43 films)
+[`films/hold-the-pastrami/film/people.py`](films/hold-the-pastrami/film/people.py) (in 44 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -1693,7 +1718,7 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 
 ## props
 
-[`films/hold-the-pastrami/film/props.py`](films/hold-the-pastrami/film/props.py) (in 38 films)
+[`films/hold-the-pastrami/film/props.py`](films/hold-the-pastrami/film/props.py) (in 39 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -1774,7 +1799,7 @@ Chez Bernard: a small candle-lit restaurant at night. Also the waiter, the bag o
 
 ## rider
 
-[`films/farty-boys-promo/film/rider.py`](films/farty-boys-promo/film/rider.py) (in 22 films)
+[`films/farty-boys-promo/film/rider.py`](films/farty-boys-promo/film/rider.py) (in 23 films)
 
 Seats, stands and pedals a person. pose(t) returns, in the space of a moving frame M (front = -Y, floor = z 0): M, hips, pelvis=(forward, yaw, roll) degrees, spine (total bend), feet {side: (ball of foot, heel-up degrees, toe-out)}, knee (outward spread), head (yaw, nod, roll), hands (world targets as in actor.py), look (world point, weight), grow
 
@@ -1965,7 +1990,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/hold-the-pastrami/film/setpieces.py`](films/hold-the-pastrami/film/setpieces.py) (in 43 films)
+[`films/hold-the-pastrami/film/setpieces.py`](films/hold-the-pastrami/film/setpieces.py) (in 44 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -2006,7 +2031,7 @@ The sushi bar at night: hinoki counter, cedar walls, paper windows, lanterns. Me
 
 ## sets
 
-[`films/well-well-well/film/sets.py`](films/well-well-well/film/sets.py) (in 4 films)
+[`films/well-well-well/film/sets.py`](films/well-well-well/film/sets.py) (in 5 films)
 
 The country road (runs along X, the bike rides towards +X, the camera stays on the -Y side) and the city street with the shoe shop.
 
@@ -2210,7 +2235,7 @@ MEGA MART: the returns desk, the wall of things people brought back, and the ais
 
 ## street
 
-[`films/farty-boys-promo/film/street.py`](films/farty-boys-promo/film/street.py) (in 33 films)
+[`films/farty-boys-promo/film/street.py`](films/farty-boys-promo/film/street.py) (in 34 films)
 
 The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags and Cheetos.
 
@@ -2325,7 +2350,7 @@ Everything they try on. Each maker returns objects placed in the frame of Jack's
 
 ## town
 
-[`films/mood-lighting/film/town.py`](films/mood-lighting/film/town.py) (in 3 films)
+[`films/mood-lighting/film/town.py`](films/mood-lighting/film/town.py) (in 4 films)
 
 Main Street: BAKERY, FIRE EXTINGUISHERS, ICE, FIREWORKS ... street(); engine(at,yaw); balloons, banner, cake.
 

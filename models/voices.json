@@ -42,6 +42,15 @@
   "delivery": ""
  },
  {
+  "character": "The duck on the tandem",
+  "voice_name": "Jacob L. - Gritty Mobster",
+  "id": "HL5gV63zyFQqj0CXhajI",
+  "films": [
+   "lunch-run"
+  ],
+  "delivery": ""
+ },
+ {
   "character": "Sushi Man",
   "voice_name": "Taro - Calm Japanese Narrator",
   "id": "ytNLoGZJqcxJdw5TwXea",
@@ -75,7 +84,8 @@
    "the-bowl",
    "no-standing",
    "well-well-well",
-   "i-saw-that"
+   "i-saw-that",
+   "lunch-run"
   ],
   "delivery": ""
  },

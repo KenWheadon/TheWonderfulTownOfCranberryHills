@@ -1583,5 +1583,29 @@
    "yank": 3.0,
    "yeah": 1.1
   }
+ },
+ "lunch-run": {
+  "sfx": {
+   "bell": 2.0,
+   "birds": 25.1,
+   "boom": 4.0,
+   "brakes": 3.0,
+   "chain": 15.0,
+   "clang": 3.0,
+   "crash": 5.0,
+   "crunch": 10.0,
+   "duck": 5.0,
+   "impact": 3.0,
+   "oink": 1.0,
+   "poof": 3.0,
+   "pop": 6.0,
+   "quack": 5.0,
+   "rustle": 3.0,
+   "scrape": 5.0,
+   "slither": 15.0,
+   "thud": 1.5,
+   "whoosh": 2.0,
+   "yank": 3.0
+  }
  }
 }

@@ -64,9 +64,10 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Cheeto Clown | Alan Ace | `1riC9LCgsmhq4ZULTvAz` |  | rug-pull, rug-pull-2, rug-pull-3, tandem, rug-court, rugnarok, ghost-toasters, the-bowl, no-standing, al-dente, well-well-well, angel-hair |
 | Manhole Man | Jacob L. - Gritty Mobster | `HL5gV63zyFQqj0CXhajI` |  | rug-pull, rug-pull-2, rug-pull-3, ghost-toasters, the-bowl |
 | Denise's bottom duck | Jacob L. - Gritty Mobster | `HL5gV63zyFQqj0CXhajI` |  | duck-machine |
+| The duck on the tandem | Jacob L. - Gritty Mobster | `HL5gV63zyFQqj0CXhajI` |  | lunch-run |
 | Sushi Man | Taro - Calm Japanese Narrator | `ytNLoGZJqcxJdw5TwXea` | deadpan, few words | a-regular-day, rug-pull-2, rugnarok, ghost-toasters, the-bowl, hold-the-pastrami |
 | Mailman | Carlos | `u3TCgVDXAlLxqcxccagG` |  | a-regular-day |
-| Pig Man | Quibble | `8BzjalMgEzfm9kp80AYY` |  | tandem, rugnarok, ghost-toasters, the-bowl, no-standing, well-well-well |
+| Pig Man | Quibble | `8BzjalMgEzfm9kp80AYY` |  | tandem, rugnarok, ghost-toasters, the-bowl, no-standing, well-well-well, lunch-run |
 | Granny |  | `vFLqXa8bgbofGarf6fZh` |  | tandem, loose-change, ghost-toasters |
 | Gym guy | Knox | `cgLpYGyXZhkyalKZ0xeZ` |  | tandem |
 | The Gamer | Sheldon | `ujcXHLWtGPYXnqBoMBgg` |  | portable, the-bowl |

@@ -382,6 +382,47 @@
    "street"
   ]
  },
+ "lunch-run": {
+  "code": "film",
+  "shared": {
+   "film/gen/bag.png": "bag.png",
+   "film/gen/clown_skin.png": "clown_skin.png",
+   "film/gen/rug_cream.png": "rug_cream.png",
+   "film/gen/rug_persian.png": "rug_persian.png",
+   "film/gen/rug_plum.png": "rug_plum.png",
+   "film/gen/rug_teal.png": "rug_teal.png",
+   "film/gen/runner.png": "runner.png",
+   "film/gen/runner_open.png": "runner_open.png",
+   "film/gen/tatami.png": "tatami.png"
+  },
+  "polyhaven": [],
+  "mocap": [],
+  "modules": [
+   "actor",
+   "base",
+   "bike",
+   "cast",
+   "character",
+   "cutvo",
+   "ducks",
+   "film",
+   "folk",
+   "hear",
+   "lips",
+   "lrset",
+   "mix",
+   "mocap",
+   "motion",
+   "people",
+   "props",
+   "rider",
+   "setpieces",
+   "sets",
+   "storyboard",
+   "street",
+   "town"
+  ]
+ },
  "loose-change": {
   "code": "film",
   "shared": {},
