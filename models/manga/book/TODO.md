@@ -123,9 +123,9 @@ Fixed (Dec 29): the Shrimp art is shrunk to fit between the top lines and the bo
 
 Drawn by `build/pages2.py`.
 
-### About the author, page 259: needs Ken's photos
+### About the author, page 258: done
 
-`pages/author.png` still has the "PHOTO OF KEN GOES HERE" and "CAT PHOTO" boxes. Ken has to supply both photos.
+Ken's photo and his four cats, named: Squidward and Mortimer (hairless), Optimus (the Maine Coon), Hamantha (the stray). `build/author_photos.py` places the cropped photos from `photos/` on the page.
 
 ### Thank you, page 260: first draft
 
