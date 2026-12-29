@@ -33,6 +33,7 @@ FIRST={k:5+sum(list(SPAN.values())[:i]) for i,k in enumerate(SPAN)}      # the b
 FIRST['12']=207      # chapter 12 is in Volume 2, which numbers its own pages
 FIRST['9']=91         # so is chapter 9
 FIRST['11']=169      # and so is chapter 11 (book-2/build/plan.py on shrimp-detective-volume-2)
+FIRST['13']=5      # chapter 13 opens Volume 3, which numbers its own pages: after the title pages, as in Volume 1
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
 def cut(n):

@@ -62,6 +62,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company |
 | Dot, Nelson, Kaylee | `crowd.py` | loose-change |
 | Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
+| Mr. Finley in his go-kart, Dry Eye Eel, as plain meshes for the manga | `town.guest()`, made by `avatars/bake_fin.py` and `bake_eel.py` | manga chapter 13, `manga/source/film13` |
+| Crab family and Manhole Man in a manga street | `town.crab()`, `town.snake()` | manga chapter 13 |
 | Giant plush bear | `park.bear()` | manga chapter 11 |
 | Granny, gym guy | `folk.granny()`, `folk.gymbro()` | second-opinion |
 | Navy SEALs | `people.seal()` | omakase |
