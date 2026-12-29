@@ -32,7 +32,7 @@ L={
 # ---- 1. somebody is hurting people
 '1a':[RAIN(150,ln=(60,260)),cap((.09,.10),'SOMEBODY IN THIS CITY',size=62),cap((.16,.17),'WAS HURTING PEOPLE.',size=62)],
 '1b':[RAIN(60,2),jp((.90,.40),'コツ コツ',100),cap((.06,.10),'NOT THEIR BODIES.',size=62)],
-'2a':[RAIN(110,3),cap((.12,.08),'THEIR OUTFITS.',size=96)],
+'2a':[RAIN(110,3),cap((.12,.08),'THEIR FEELINGS.',size=96)],
 '3a':[b((.70,.13),'HE SHINED A LIGHT\nON MY FEET.','a',size=60,tail=.45)],
 '3b':[b((.76,.17),'AND HE\nLOOKED AT ME.','a',size=60,tail=.4)],
 '4a':[b((.28,.13),'AND HE SAID...',(.62,-.1),size=66,tail=.5)],

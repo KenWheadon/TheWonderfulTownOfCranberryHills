@@ -14,7 +14,7 @@ People: Shrimp Detective; a man in socks and sandals; a woman wrapped in crime s
 |---|---|
 | 00 | Cover. A spotlight, his hands up, and a pair of enormous golden scissors at his collar. |
 | 01 | Night. Shrimp Detective walks. "Somebody in this city was hurting people." / His feet on the pavement. "Not their bodies." |
-| 02 | Full page: his face. "Their outfits." Title. |
+| 02 | Full page: his face. "Their feelings." Title. |
 | 03 | His office. A badly shaken man. "He shined a light on my feet." / "And he looked at me." |
 | 04 | The feet. Socks. Sandals. "And he said..." / His face. "No." |
 | 05 | "Just 'no'?" / His eyes fill. "He said it..." |

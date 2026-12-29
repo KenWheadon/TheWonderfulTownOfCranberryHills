@@ -25,7 +25,7 @@ flap=hands(R=H([.50,.10,-.10],(.8,.4,-.1),(0,-.1,-1),6,pole=(.3,-.5,-1)),L=H([.5
 # ------------------------------------------------ 1. somebody is hurting people
 SH('Somebody in this city',4.0,'Wide','Night. A wet street. Shrimp walks. "Somebody in this city was hurting people."',say=[('v','Somebody in this city was hurting people.')],set='street',**F0,hero=WLK((7.7,1.35),90,.05,clip='37_01',time=.75,z=WK,look=at_(20,.6,1.5,w=.5)),fill=[((9.2,-1.4,3.0),(9.4,1.4,1.1),1.1,110,(1.,.76,.5))],cam=dict(at=(13.2,-1.1,.60),look=(9.6,1.55,1.36),lens=30,fstop=8,focus=(9.4,1.4,1.3)),board=[2.7])
 SP=(10.25,1.35)
-SH('Their outfits',3.4,'Close-up','"Not their bodies. Their outfits."',say=[('v','Not their bodies. Their outfits.')],set='street',**F0,hero=ST(SP,75,look=at_(12.6,-.4,1.66),face={'frown':[[0,.45]]}),fill=FL(SP,75,-35),cam=CU(SP,75,-28))
+SH('Their feelings',3.4,'Close-up','"Not their bodies. Their feelings."',say=[('v','Not their bodies. Their feelings.')],set='street',**F0,hero=ST(SP,75,look=at_(12.6,-.4,1.66),face={'frown':[[0,.45]]}),fill=FL(SP,75,-35),cam=CU(SP,75,-28))
 AC=(1.50,.62); SD=(-.45,1.42)
 def SO_(**k): return P(**{**dict(at=SD,yaw=YW(SD,AC)-28,look=at_(*AC,1.62)),**k})
 def AA(**k): return P(**{**dict(at=AC,yaw=YW(AC,SD)+30,look=at_(*SD,1.72),hands=wring,face={'frown':[[0,.2]]}),**k})
