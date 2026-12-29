@@ -32,7 +32,14 @@ SPAN={'':28,
 FIRST={k:5+sum(list(SPAN.values())[:i]) for i,k in enumerate(SPAN)}      # the book page each chapter's cover falls on
 FIRST['12']=217      # chapter 12 is in Volume 2, which numbers its own pages
 FIRST['9']=91         # so is chapter 9
-FIRST['11']=171      # and so is chapter 11 (book-2/build/plan.py on shrimp-detective-volume-2)
+FIRST['10']=129      # chapter 10 too: 41 pages
+FIRST['11']=171      # and so is chapter 11 (book-2/build/plan.py)
+FIRST['13']=5      # chapter 13 opens Volume 3, which numbers its own pages: after the title pages, as in Volume 1
+FIRST['14']=41     # chapter 14 follows it (36 pages); may still move with chapter 13
+FIRST['15']=83     # and chapter 15 follows that one (42 pages)
+FIRST['16']=121    # chapter 16, after the subway chapter; moves with the chapters before it. Must stay odd
+FIRST['17']=151    # chapter 17, the grocery shopping, after that one; moves with the chapters before it. Must stay odd
+FIRST['18']=187    # chapter 18, the last of Volume 3 (44 pages); moves with the chapters before it. Must stay odd
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
 def cut(n):

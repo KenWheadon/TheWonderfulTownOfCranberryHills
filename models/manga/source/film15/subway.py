@@ -1,0 +1,225 @@
+"""subway.py : the subway of chapter 15. Metres, Z up. The train runs along X, we look towards +Y. Its floor is z=0, and so is the platform's.
+entrance() the stairs in the street, gates() the way in, platform() with the tunnel mouth at the right, car() the inside and outside of the train, tunnel() what it drives through, linemap() the map.
+The signs are the ones of the film In My Way. Names of materials decide how ink.py prints them: Sb... are flat tones, PkR is red, and red means Shrimp Detective or a crime."""
+import bpy,math,random,os,json,numpy as np
+from mathutils import Vector as V,Matrix
+import park as PK,base
+from park import Tr,Rx,Ry,Rz,m,rods,ball,cube,words,root
+pi=math.pi; AV=os.path.expanduser('~/w/av13/')
+PK.COL.update(SbTile=(.80,.80,.79),SbBand=(.10,.10,.11),SbGrout=(.35,.35,.35),SbFloor=(.45,.45,.45),SbDark=(.004,.004,.004),SbCar=(.70,.70,.70),SbStripe=(.08,.08,.09),SbIn=(.82,.82,.80),SbSeat=(.20,.20,.21),SbFl=(.30,.30,.30),SbCeil=(.75,.75,.75),SbLamp=(.95,.95,.95),SbWall=(.10,.10,.10),SbEdge=(.88,.88,.86),SbRail=(.6,.6,.6),SbStreet=(.4,.4,.4),SbHouse=(.7,.7,.7),SbWin=(.05,.05,.05),PkBul=(.75,.72,.62),FlR=(.75,.06,.01),FlW=(.95,.85,.55),SbGlassK=(.004,.004,.004),SbMapW=(.92,.92,.90),PkMeat=(.75,.25,.22),PkFat=(.9,.8,.75))
+def quad(P,mt,name='q'): return base.mesh(name,[tuple(p) for p in P],[(0,1,2,3)],m(mt),False)
+def box(x0,x1,y0,y1,z0,z1,mt,name='b',bevel=0,parent=None): return cube(((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),(x1-x0,y1-y0,z1-z0),mt,name,parent,bevel=bevel)
+def board(lines,at,w,h,size,yaw=0,bg='PkPaper',ink='PkInk',frame=1,name='bd',gap=1.12,tilt=0):
+    """a sign on a wall. lines: words, or (words, share of the size). at: its middle, faces -Y at yaw 0"""
+    g=root(name,Tr(at)@Rz(yaw)@Rx(tilt))
+    if frame: cube((0,.02,0),(w+.07,.04,h+.07),'PkK',name+'f',g,bevel=.005)
+    cube((0,0,0),(w,.05,h),bg,name+'p',g,bevel=.004); L=[(l,1.) if isinstance(l,str) else l for l in lines]; H=sum(k for _,k in L)*size*gap; z=H/2
+    for l,k in L: words(l,(0,-.032,z-k*size*gap/2),size*k,ink,parent=g); z-=k*size*gap
+    return g
+RULES=['HOLD THE HANDRAIL','STAND TO THE RIGHT',('NO GO-KARTS',1.25)]
+WALK=[('WALK.',2.),"It's a subway."]
+SMOKE=['NO SMOKING',('ANYWHERE. EVER.',.75)]
+FISH=[('FRESH FISH',1.2),('grilled daily',.9)]
+def tiles(x0,x1,y,z0,z1,band=(1.0,1.25),step=.62,k=.012,name='tile'):
+    """a tiled wall that faces -Y, with a dark band. The lines between the tiles are thin boxes"""
+    box(x0,x1,y,y+.1,z0,z1,'SbTile',name); box(x0,x1,y-.012,y,z0+band[0],z0+band[1],'SbBand',name+'band'); G=[]; z=z0; r=0
+    while z<z1:
+        if not(band[0]-.01<z-z0<band[1]+.01): G.append(((x0,y-.003,z),(x1,y-.003,z),k/2))
+        for i in range(int((x1-x0)/step)+1):
+            x=x0+(i+.5*(r%2))*step
+            if x<x1 and not(band[0]-.32<z-z0<band[1]): G.append(((x,y-.003,z),(x,y-.003,min(z1,z+.31)),k/2))
+        z+=.31; r+=1
+    rods(G,'SbGrout',name+'grout',4)
+# ------------------------------------------------------------------ the street, and the stairs down
+def entrance(night=0):
+    """a hole in the pavement with stairs, a rail round it and a sign over it. The stairs go away from us, down and to +Y"""
+    S=60; W=1.5; L=5.2; N=17; D=3.9
+    for a in((-S,-W,-S,S),(W,S,-S,S),(-W,W,-S,0),(-W,W,L,S)): quad([(a[0],a[2],0),(a[1],a[2],0),(a[1],a[3],0),(a[0],a[3],0)],'SbStreet','ground')
+    for i in range(N): y=i*L/N; z=-(i+1)*D/N; box(-W,W,y,y+L/N+.02,z-.25,z,'SbDark' if i>8 else 'SbFl' if i>4 else 'SbTile','step'); box(-W,W,y,y+.05,z-.002,z+.004,'SbEdge' if i<9 else 'SbDark','nose')
+    for sx in(-1,1): quad([(sx*W,0,0),(sx*W,L,0),(sx*W,L,-6),(sx*W,0,-6)],'SbDark','swall')
+    quad([(-W,L,0),(W,L,0),(W,L,-6),(-W,L,-6)],'SbDark','swall')
+    for sx in(-1,1): box(sx*W-.09,sx*W+.09,-.1,L+.1,0,.95,'SbTile','para',.02); box(sx*W-.13,sx*W+.13,-.14,L+.14,.95,1.05,'SbEdge','cope',.02)
+    box(-W,W,L-.05,L+.13,0,.95,'SbTile','para',.02); rods([((sx*W,-.05,0),(sx*W,-.05,3.0),.06) for sx in(-1,1)],'PkK','post',12); g=board([('SUBWAY',1.)],(0,-.05,2.72),3.3,.74,.62,name='sub',bg='PkK',ink='PkPaper',frame=0)
+    for sx in(-1,1): ball((sx*W,-.05,3.18),.36,'SbLamp','globe')
+    rg=random.Random(3); x=-24
+    while x<24:
+        w=rg.uniform(3.6,5.4); h=rg.uniform(6,11); box(x,x+w-.05,11,14,0,h,'SbHouse','house'); n=max(2,round(w/1.4))
+        for k in range(int((h-3.4)/1.9)): [box(x+w*(i+.5)/n-.33,x+w*(i+.5)/n+.33,10.94,11,3.2+k*1.9,4.4+k*1.9,'SbWin','hw') for i in range(n)]
+        box(x+.3,x+w-.35,10.93,11,.4,2.3,'SbWin','hw'); x+=w
+# ------------------------------------------------------------------ the gate
+GX=0.
+def gate(x=0.,y=0.,bar=1):
+    """one lane of the turnstiles: two cabinets along X and an arm between them. People walk to +X"""
+    for sy in(-1,1): box(x-.55,x+.55,y+sy*.52-.13,y+sy*.52+.13,0,1.0,'SbCar','cab',.03); box(x-.57,x+.57,y+sy*.52-.15,y+sy*.52+.15,1.0,1.05,'PkK','cabt',.01); box(x-.42,x-.30,y+sy*.52-.05,y+sy*.52+.05,1.05,1.056,'PkPaper','slot')
+    if bar: rods([((x,y-.39,.92),(x,y+.36,.92),.030),((x,y-.39,.92),(x+.28,y+.12,.55),.025),((x,y-.39,.92),(x-.28,y+.12,.55),.025)],'SbRail','arm',12); ball((x,y-.39,.90),.15,'PkK','hubb')
+def gates(sign=1):
+    quad([(-30,-12,0),(30,-12,0),(30,3.2,0),(-30,3.2,0)],'SbFloor','ground'); tiles(-14,14,3.2,0,3.6); box(-30,30,-12,3.4,3.6,3.7,'SbCeil','ceil')
+    for y in(-1.56,-.52,.52,1.56): pass
+    gate(0,0); gate(0,1.04,1); box(-.55,.55,1.96,3.2,0,1.0,'SbCar','cab',.03)
+    if sign: board([('PAY HERE. ONE COIN.',1.15),'NOT PAYING IS A CRIME.'],(0.15,3.12,2.42),3.5,.98,.32,name='pay')
+    board(RULES,(-3.6,3.12,2.0),2.1,.95,.20,name='rules'); board(['TRAINS'],(4.2,3.12,2.4),1.7,.5,.36,name='trn')
+# ------------------------------------------------------------------ the platform
+PF=-1.62      # its edge
+MOUTH=9.
+def platform(mouth=1,track=1,sign_='PLATFORM 2',x0=-22,ads=1,stop=None):
+    """the platform is between us and the train. The tunnel starts at x=MOUTH, to the right"""
+    x1=MOUTH if mouth else 22; quad([(x0,-12,0),(x1,-12,0),(x1,PF,0),(x0,PF,0)],'SbFloor','ground'); box(x0,x1,PF-.34,PF,-.02,.006,'SbEdge','edge'); quad([(x0,PF,0),(x1,PF,0),(x1,PF,-1.1),(x0,PF,-1.1)],'SbDark','pit'); quad([(x0,PF,-1.1),(40,PF,-1.1),(40,2.2,-1.1),(x0,2.2,-1.1)],'SbDark','pit')
+    rods([((x0,y,-.98),(40,y,-.98),.05) for y in(-.75,.75)],'SbRail','rail',8); tiles(x0,x1,2.2,-1.1,3.7,band=(2.1,2.35)); box(x0,x1,-12,2.3,3.7,3.8,'SbCeil','ceil')
+    for i in range(int((x1-x0)/4)+1): box(x0+i*4-.75,x0+i*4+.75,-4.6,-4.42,3.6,3.7,'SbLamp','lamp')
+    if ads:
+        for i,(L,x) in enumerate(((WALK,-11.6),(SMOKE,-7.4),(FISH,-2.8),(RULES,1.6),(SMOKE,5.8))): board(L,(x,2.15,1.95),1.9 if i!=3 else 2.3,1.0,.24 if i!=3 else .22,name='ad')
+    if sign_: board([sign_],(-1.6,-4.0,3.1),3.0,.52,.36,name='psign',bg='PkK',ink='PkPaper',frame=0); rods([((x,-4.0,3.3),(x,-4.0,3.75),.03) for x in(-2.8,-.4)],'PkK','hang',8)
+    if mouth: mouthwall()
+def mouthwall(x=MOUTH):
+    """the wall across the end, with the round black hole of the tunnel"""
+    n=40; R=1.95; cy=.0; cz=1.0; P=[]; A=[]
+    for i in range(n+1): a=-.30+(pi+.60)*i/n; A.append((cy+R*math.cos(a),cz+R*math.sin(a)))
+    A=[(A[0][0],-1.1)]+A+[(A[-1][0],-1.1)]
+    out=[]
+    for y,z in A: # push to the frame of the wall
+        d=V((y-cy,z-cz)); k=9./max(abs(d.x),abs(d.y),1e-6); q=V((cy,cz))+d*k; out.append((q.x,max(-1.1,q.y)))
+    k=len(A); base.mesh('mwall',[(x,y,z) for y,z in A]+[(x,y,z) for y,z in out],[(i,i+1,k+i+1,k+i) for i in range(k-1)],m('SbTile'),False)
+    rods([((x-.02,*A[i]),(x-.02,*A[i+1]),.11) for i in range(k-1)],'SbStripe','mring',10)
+    base.mesh('mblack',[(x+.6,-9,-1.2),(x+.6,9,-1.2),(x+.6,9,8),(x+.6,-9,8)],[(0,1,2,3)],m('SbDark'),False)
+# ------------------------------------------------------------------ the train
+CH=2.35; HW=1.4; DOORS=(-6.6,-2.2,2.2,6.6); WZ=(.92,1.86)
+def car(x0=-9,x1=9,near=0,far=1,poles=(-3.4,-1.0,1.0,3.4),seats=1,glass='black',rail=1,ads=1,open_=(),strip=1,ndoors=None,hole=None,ends=1,lamp=1,off=(),seatsn=0,opensky=0):
+    """near: the wall on our side, seen from outside. far: the wall behind them. glass 'black' in the far windows. open_: doors on our side that stand open. hole: number of the far window whose glass is gone. off: things that somebody has carried away: 'seat1', 'pole2'"""
+    quad([(x0,-HW,0),(x1,-HW,0),(x1,HW,0),(x0,HW,0)],'SbFl','cfloor')
+    if not opensky: quad([(x0,-HW,CH),(x1,-HW,CH),(x1,HW,CH),(x0,HW,CH)],'SbCeil','cceil')
+    if lamp and not opensky:
+        for i in range(int((x1-x0)/2.2)): box(x0+.5+i*2.2,x0+2.0+i*2.2,-.10,.10,CH-.05,CH-.01,'SbLamp','clamp')
+    if ends:
+        for x in(x0,x1): quad([(x,-HW,0),(x,HW,0),(x,HW,CH),(x,-HW,CH)],'SbIn','cend')
+    def wall(y,s,out):
+        """s: 1 far, -1 near. Between two doors there are two windows"""
+        D=[d for d in DOORS if x0<d<x1]; E=[x0]+[v for d in D for v in(d-.72,d+.72)]+[x1]; a,b=(y,y+.09) if s>0 else (y-.09,y); mt='SbCar' if out else 'SbIn'; n=0
+        for i in range(0,len(E),2):
+            p,q=E[i],E[i+1]
+            if q-p<.3: continue
+            w=(q-p)/2; box(p,q,a,b,-.35 if out else 0,WZ[0],mt,'cw'); box(p,q,a,b,WZ[1],CH+(.45 if out else 0),mt,'cw')
+            for j in(0,1):
+                l,r=p+j*w,p+(j+1)*w; box(l,l+.10,a,b,WZ[0],WZ[1],mt,'cw'); box(r-.10,r,a,b,WZ[0],WZ[1],mt,'cw'); wx=(l+r)/2
+                if glass=='black' and s>0 and n!=hole: quad([(l+.1,y+.05,WZ[0]),(r-.1,y+.05,WZ[0]),(r-.1,y+.05,WZ[1]),(l+.1,y+.05,WZ[1])],'SbGlassK','pane')
+                rods([((l+.1,y-.012*s,z),(r-.1,y-.012*s,z),.018) for z in WZ]+[((xx,y-.012*s,WZ[0]),(xx,y-.012*s,WZ[1]),.018) for xx in(l+.1,r-.1)],'SbSeat','wfr',6); n+=1
+            if out: box(p,q,a-.012,a,.35,.62,'SbStripe','cstr')
+        for d in D:
+            op=(d in open_) and s<0
+            for k in(-1,1):
+                l,r=(d+k*.36-.36+k*(.66 if op else 0),d+k*.36+.36+k*(.66 if op else 0)); aa,bb=(a+.02,b-.02) if not op else (a-.05,a-.01)
+                box(l,r,aa,bb,0,.80,mt,'cd'); box(l,r,aa,bb,WZ[1],2.06,mt,'cd'); box(l,l+.13,aa,bb,.80,WZ[1],mt,'cd'); box(r-.13,r,aa,bb,.80,WZ[1],mt,'cd')
+                if s>0: quad([(l+.13,bb,.80),(r-.13,bb,.80),(r-.13,bb,WZ[1]),(l+.13,bb,WZ[1])],'SbGlassK','pane')
+            box(d-.72,d+.72,a,b,2.06,CH+(.45 if out else 0),mt,'cd')
+            if not op: rods([((d,a if s<0 else y-.005,0),(d,a if s<0 else y-.005,2.06),.012)],'SbSeat','cdl',6)
+    if far: wall(HW,1,0)
+    if near: wall(-HW,-1,1)
+    D=[d for d in DOORS if x0<d<x1]; E=[x0]+[v for d in D for v in(d-.72,d+.72)]+[x1]
+    if seats:
+        k=0
+        for i in range(0,len(E),2):
+            p,q=E[i]+.12,E[i+1]-.12
+            if f'seat{k}' not in off: box(p,q,HW-.52,HW-.02,.38,.47,'SbSeat','seat',.03); box(p,q,HW-.10,HW-.02,.47,.90,'SbSeat','seat',.02); box(p+.1,q-.1,HW-.42,HW-.04,0,.38,'SbIn','seatb')
+            k+=1
+    for i,x in enumerate(poles):
+        if f'pole{i}' not in off: rods([((x,-.15,0),(x,-.15,CH),.021)],'SbRail','pole',14)
+    if rail: rods([((x0,y,1.98),(x1,y,1.98),.016) for y in((.72,) if near==0 else (-.72,.72))],'SbRail','hrail',10)
+    if ads and far:
+        for i,x in enumerate((-7.7,-5.5,-3.3,-1.1,1.1,3.3,5.5,7.7)):
+            if x0<x<x1: board([('NO SMOKING',1.) if i%2 else ("WALK. IT'S A SUBWAY.",.72)],(x,HW-.03,2.09),1.5,.30,.17,name='cad',frame=0)
+BZ=HW-.27
+def seat(x): return dict(M=Tr((x,BZ+.02,0)))
+# ------------------------------------------------------------------ the tunnel on our side of the train
+def tunnel(lamps=(0,),y=-6.):
+    """a floor of dark gravel, a rail, and the pillars that rush past"""
+    quad([(-40,-14,-.62),(40,-14,-.62),(40,-HW-.12,-.62),(-40,-HW-.12,-.62)],'SbWall','gravel'); box(-40,40,-2.05,-1.75,-.62,-.12,'SbDark','ledge'); box(-9.5,9.5,-1.45,1.45,-.8,-.35,'SbDark','under')
+    quad([(-90,1.6,-1),(90,1.6,-1),(90,1.6,60),(-90,1.6,60)],'SbDark','tback'); rods([((-40,y,TZ+.09),(40,y,TZ+.09),.045) for y in(-2.45,-3.85)],'SbRail','trail',8); [box(-7+i*.8,-6.72+i*.8,-4.25,-2.1,TZ,TZ+.05,'SbDark','sleeper') for i in range(18)]; streaks()
+def streaks(n=26,seed=4):
+    """the train goes by: thin black strokes along its side, above and below the windows"""
+    r=random.Random(seed); P=[];F=[]
+    for i in range(n):
+        x=r.uniform(-7,6); l=r.uniform(.8,3.2); z=r.uniform(-.25,.84) if i%5<3 else r.uniform(1.96,2.72); w=r.uniform(.008,.022); y=-HW-.13; j=len(P); P+=[(x,y,z),(x+l*.75,y,z-w),(x+l,y,z),(x+l*.75,y,z+w)]; F.append((j,j+1,j+2,j+3))
+    base.mesh('streaks',P,F,m('SbDark'),False)
+TZ=-.62      # where people in the tunnel stand
+# ------------------------------------------------------------------ the map
+STOPS=('FIRST STREET','SECOND STREET','THIRD STREET','LAST STREET')
+def linemap(at=(0,1.30,1.45),w=2.6,h=.95):
+    """the map over the seats: four stops, and a line that goes on past the last one, off the edge"""
+    g=root('map',Tr(at)); cube((0,.02,0),(w+.06,.04,h+.06),'PkK','mapf',g,bevel=.004); cube((0,0,0),(w,.05,h),'SbMapW','mapp',g,bevel=.003); X=[-w*.40,-w*.17,w*.06,w*.27]; Z=[h*.20,h*.08,-h*.04,-h*.16]
+    P=[(x,-.034,z) for x,z in zip(X,Z)]+[(w*.5,-.034,-h*.46)]; rods([(P[i],P[i+1],.022) for i in range(4)],'PkInk','mapl',8,g)
+    for (x,y,z),s in zip(P,STOPS): ball((x,y,z),(.095,.03,.095),'PkInk','mapd',g); ball((x,y-.012,z),(.058,.03,.058),'PkPaper','mapd',g); a,b=s.split(' '); words(a,(x+.02,-.03,z+.155),.088,parent=g); words(b,(x+.02,-.03,z+.075),.060,parent=g)
+    return g
+# ------------------------------------------------------------------ people
+def _f(mod,fn): return lambda:getattr(__import__(mod),fn)()
+def inspector():
+    """the ticket inspector: new in this chapter"""
+    import uniform as U,folk as FO
+    CS1='outfit_male_casualsuit01'; h=U.man('caucasian',.8,'min','skin_old_caucasian_male.jpg','hair_short02',CS1,(.020,.020,.024),'eyes_grey.png','eyebrows_eyebrow008',{'head/head-rectangular':.6,'nose/nose-scale-depth-incr':.6},{'mouth-corner-puller':-.15}); FO.grey_hair(h,(.10,.09,.085),(.50,.48,.45),.6); U.cap(h,(.020,.020,.024)); U.dress(h,CS1,'TICKETS',(.95,.95,.95),size=.034); return h
+PEOPLE=dict(cyclops=_f('cyclops','cyclops'),librarian=_f('noise','librarian'),chips=_f('noise','chips'),elbows=_f('noise','elbows'),bread=_f('noise','bread'),mime=_f('noise','mime'),pig=_f('folk','pig'),granny=_f('folk','granny'),cop=_f('uniform','cop'),inspector=inspector,office=_f('uniform','office'),burglar0=lambda:__import__('hunt').burglar(0),burglar1=lambda:__import__('hunt').burglar(1),burglar2=lambda:__import__('hunt').burglar(2))
+# ------------------------------------------------------------------ Mr. Finley, from chapter 13's avatars
+class Doll:
+    def __init__(s,objs,mouth,yaw=0,at=(0,0),M=None): s.M=M or Matrix(); s._m=V(mouth); s.d=dict(yaw=yaw,at=at); s.p=type('P',(),{})(); s.p.parts={o.name:o for o in objs}; s.meta={}
+    def mouth(s,t=0): return s._m
+    def world(s,t=0): return s.M
+def load(f,prefix,M):
+    with bpy.data.libraries.load(AV+f+'.blend') as (a,b): b.objects=[n for n in a.objects if n.startswith(prefix+'~')]
+    for o in b.objects: bpy.context.scene.collection.objects.link(o); o.matrix_world=M@o.matrix_world
+    return list(b.objects)
+def finley(M,pose='fall'):
+    J=json.load(open(AV+'fin.json'))[pose]; O=load('fin','fin_'+pose,M)+load('fin','kart_'+pose,M); d=Doll(O,M@V(J['lip']),0,tuple(M.translation)[:2],M); d.meta=J; return d
+def tongue_(o,d,p,L,w,k,ph,n=16):
+    A=[];B=[]
+    for i in range(n+1): t=i/n; c=o+d*L*t+p*k*L*.16*math.sin(ph+t*4.2)*t; q=w*(math.sin(pi*min(1.,.32+t*.68)))**.9*(1-.25*t); A.append(c+p*q); B.append(c-p*q)
+    return A+B[::-1]
+def flames(R,at,size,wind=(0,0,0),seed=1,n=9):
+    """fire round a head, always turned to the camera (chapter 13's)"""
+    cam=R.sc.camera; q=cam.matrix_world.to_quaternion(); X,Y,Z=q@V((1,0,0)),q@V((0,1,0)),q@V((0,0,1)); C=V(at); w=V(wind); d=V((0,0,1))+w; d=(X*d.dot(X)+Y*d.dot(Y)); g=max(.6,d.length); d=d.normalized() if d.length>.05 else Y; p=Z.cross(d).normalized()
+    for mt,k,dep,sd,N in(('FlR',1.,size*.75,seed,n),('FlW',.74,size*.66,seed+7,n-2)):
+        s=random.Random(sd); P=[];F=[]; o0=C-Z*dep
+        for i in range(24): a=2*pi*i/24; P.append(o0+(X*math.cos(a)+Y*math.sin(a))*size*.60*k)
+        F.append(tuple(range(24)))
+        for i in range(N):
+            u=2*(i+.5)/N-1+s.uniform(-.06,.06); L=size*k*g**.5*(2.0-1.05*abs(u)**1.3)*s.uniform(.72,1.12); T=tongue_(o0+p*u*size*.62*k+d*size*k*(-.45+.25*abs(u)),(d+p*u*.22).normalized(),p,L,size*k*.21,1 if i%2 else -1,s.uniform(0,6.28)); j=len(P); P+=T; n_=len(T)//2; F+=[(j+a,j+a+1,j+2*n_-2-a,j+2*n_-1-a) for a in range(n_-1)]
+        base.mesh('fire_'+mt,[tuple(v) for v in P],F,m(mt),False)
+# ------------------------------------------------------------------ things
+def loot_(name,M,k=1.):
+    import loot as LO
+    t=LO.MAKE[name](); t.root.matrix_world=M@Matrix.Scale(k,4); return t
+def sack(M,k=1.):
+    import hunt as H; o=H.sack(); o.matrix_world=M@Matrix.Scale(k,4); return o
+def bread_(M,k=1.):
+    import goods as G; o=G.bread(); o.matrix_world=M@Matrix.Scale(k,4); return o
+def cane(M):
+    import deli as D; o=D.cane(); o.matrix_world=M; return o
+def pastrami(M,k=1.,seed=1):
+    import deli as D; o=D.slice_obj(seed); o.matrix_world=M@Matrix.Scale(k,4); o.name='pastrami'; return o
+def cuffs(A,B,da,db):
+    """handcuffs round two wrists. da, db: the way the forearms run"""
+    L=[]; E=[]
+    for c,d,o in((V(A),V(da),V(B)),(V(B),V(db),V(A))):
+        d.normalize(); n=24; x=(o-c); x=(x-d*x.dot(d)).normalized(); y=d.cross(x); P=[c+(x*math.cos(2*pi*i/n)+y*math.sin(2*pi*i/n))*.050 for i in range(n)]; L+=[(P[i],P[(i+1)%n],.0125) for i in range(n)]; E.append(c+x*.06)
+    a,b=E; Q=[a.lerp(b,i/6)-V((0,0,.035*math.sin(pi*i/6))) for i in range(7)]; L+=[(Q[i],Q[i+1],.010) for i in range(6)]; return rods(L,'SbRail','badgecuffs',10)
+def bullet(at,d,k=1.):
+    d=V(d).normalized(); o=base.lathe([(0,-.55),(.24,-.55),(.24,.12),(.21,.32),(.13,.50),(0,.58)],m('PkBul'),32,'bullet',None); o.matrix_world=Tr(at)@d.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Scale(k,4); return o
+def tongue(P,r=.017):
+    """a frog's tongue along a line of points"""
+    from people import mat
+    mt=mat('Tongue',(.80,.10,.10),.3); rods([(P[i],P[i+1],r*(1.+.25*math.sin(i*2.))) for i in range(len(P)-1)],'PkR','bagtongue',12); ball(P[-1],r*3.4,'PkR','bagtongue')
+def curtain(x0,x1,y=HW+.02,z=WZ[1],L=.95,n=90,seed=2,wind=-.35,cut=None):
+    """a window that is spaghetti: noodles that hang from the frame and blow"""
+    import melt; r=random.Random(seed); A=[]
+    for i in range(n):
+        x=x0+(x1-x0)*(i+.5)/n+r.uniform(-.01,.01); l=L*r.uniform(.7,1.25); ph=r.uniform(0,6); P=[]
+        for j in range(26): u=j/25; P.append((x+wind*u**1.6*.5+.022*math.sin(u*9+ph),y-.10*u-.26*u*u*r.uniform(.9,1.1)+.012*math.cos(u*8+ph),z-l*u*(1-.10*u)))
+        A.append(np.array(P))
+    return melt.tubes(A,.0098)
+
+def hit(x,z,r=.21,y=HW+.02,n=46,seed=5):
+    """a pane that has just been shot: cracks, and a hole whose rim is spaghetti already"""
+    import melt; g=random.Random(seed); C=[]; A=[]
+    for i in range(13):
+        a=2*pi*i/13+g.uniform(-.12,.12); p=V((x+r*math.cos(a),y,z+r*math.sin(a))); l=g.uniform(.10,.30); q=p+V((math.cos(a+.25)*l,0,math.sin(a+.25)*l*.8)); q.z=min(WZ[1]-.04,max(WZ[0]+.04,q.z)); w=q+V((math.cos(a-.2)*l,0,math.sin(a-.2)*l*.7)); w.z=min(WZ[1]-.03,max(WZ[0]+.03,w.z)); C+=[(p,q,.006),(q,w,.0035)]
+    rods(C,'PkPaper','crack',6)
+    for i in range(n):
+        a=2*pi*i/n; q=r*g.uniform(.92,1.10); o=V((x+q*math.cos(a),y,z+q*math.sin(a))); l=g.uniform(.16,.42); ph=g.uniform(0,6); A.append(np.array([(o.x+.02*math.sin(u*8+ph)-.10*u*u,y-.03-.09*u,o.z-l*u*u) for u in[k/18 for k in range(19)]]))
+    for t in range(5): A.append(np.array([(x+(r+.012*math.sin(3*a+t))*math.cos(a),y-.02-.01*t,z+(r+.012*math.cos(4*a+t))*math.sin(a)) for a in[1.6*pi*k/18+t for k in range(19)]]))
+    return melt.tubes(A,.0098)

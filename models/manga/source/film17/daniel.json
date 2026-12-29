@@ -1,0 +1,61 @@
+{
+ "shape": {
+  "macrodetails/african-male-young": 0.7,
+  "macrodetails/african-male-old": 0.3,
+  "macrodetails/universal-male-young-averagemuscle-averageweight": 0.7,
+  "macrodetails/universal-male-old-averagemuscle-averageweight": 0.3,
+  "macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions": 0.5
+ },
+ "expression_set": "african",
+ "expressions": {
+  "blink": {
+   "eye-left-closure": 1,
+   "eye-right-closure": 1
+  },
+  "smile": {
+   "mouth-corner-puller": 0.9,
+   "eye-left-slit": 0.35,
+   "eye-right-slit": 0.35,
+   "mouth-part-later": 0.2
+  },
+  "soften": {
+   "eyebrows-left-inner-up": 0.6,
+   "eyebrows-right-inner-up": 0.6,
+   "eyebrows-left-up": 0.35,
+   "eyebrows-right-up": 0.35
+  },
+  "shock": {
+   "eyebrows-left-up": 1.0,
+   "eyebrows-right-up": 1.0,
+   "eyebrows-left-inner-up": 0.7,
+   "eyebrows-right-inner-up": 0.7,
+   "eye-left-opened-up": 1.0,
+   "eye-right-opened-up": 1.0,
+   "mouth-open": 0.55
+  },
+  "think": {
+   "eyebrows-left-down": 0.55,
+   "eyebrows-right-down": 0.35,
+   "mouth-compression": 0.7,
+   "eyebrows-right-extern-up": 0.4
+  },
+  "grin": {
+   "mouth-corner-puller": 1.0,
+   "mouth-retraction": 0.35,
+   "eye-left-slit": 0.45,
+   "eye-right-slit": 0.45,
+   "eyebrows-left-up": 0.45,
+   "eyebrows-right-up": 0.45,
+   "eyebrows-left-inner-up": 0.35,
+   "eyebrows-right-inner-up": 0.35
+  }
+ },
+ "skin": "skin_middleage_african_male.jpg",
+ "eye_colour": "eyes_darkbrown.png",
+ "outfit": "outfit_male_casualsuit01",
+ "shoes": "shoes_shoes01",
+ "eyes": "eyes_high-poly",
+ "eyebrows": "eyebrows_eyebrow001",
+ "eyelashes": "eyelashes_eyelashes01",
+ "teeth": "teeth_teeth_base"
+}

@@ -12,6 +12,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Sushi Man | `people.chef()`, knife and sushi in `props.py` | second-opinion |
 | Pig Man | `folk.pig()`, extra legs `folk.pig_legs`, tandem `bike.Tandem` | second-opinion |
 | Pig Man in a shower cap and trunks | `wpig.py` | well-well-well |
+| Pig Man with a second head, or lying in a sandwich | `folk.pig_head()`, `folk.neck_tube()`; `prone_pose` in `film.py` | lunch-run |
 | Shrimp Detective | `shrimp.shrimp()`, revolver `shrimp.revolver()` | second-opinion |
 | Salandra, his wife | `opinion.salandra()`; as noodles, `home.Wife` | second-opinion |
 | Melikoi, the blue shrimp | `mel.melikoi()`, eye beams `mel.Beams` | second-opinion |
@@ -44,13 +45,14 @@ Each entry gives the code that builds the character and the film to copy it from
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
 | Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint |
-| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys |
+| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo |
 | The cricket | `noise.cricket()` | noise-complaint |
 | The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
 | Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |
 | A man who sells spaghetti out of his coat | `market.dealer()`, `market.Coat` | market-price |
 | Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two |
 | Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two |
+| The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`; as a man `film.py`, `specs` | hold-the-pastrami |
 | Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
 | Disco Toad, warty and covered in mirror tiles | `toad.toad()`, `toad.twinkle()` | mood-lighting |
 | Hotel clerk in a red cap | `sets2.clerk()` | mood-lighting |
@@ -62,6 +64,18 @@ Each entry gives the code that builds the character and the film to copy it from
 | Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company |
 | Dot, Nelson, Kaylee | `crowd.py` | loose-change |
 | Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
+| Mr. Finley in his go-kart, Dry Eye Eel, as plain meshes for the manga | `town.guest()`, made by `avatars/bake_fin.py` and `bake_eel.py` | manga chapter 13, `manga/source/film13` |
+| Crab family and Manhole Man in a manga street | `town.crab()`, `town.snake()` | manga chapter 13 |
+| Captain Couture and Officer Cuff, the Fashion Police | `fashion.captain()`, `fashion.officer()`, boots `fashion.boots()`, car `fashion.car()` | manga chapter 10, `manga/source/film10` |
+| Socks and sandals man, woman wrapped in tape, man in a tiny barrel, the worst dressed man in the city | `fashion.sockman()`, `stripewoman()` with `wrap()`, `barrelman()`, `worst()` | manga chapter 10 |
+| Golden scissors, empty boots, pile of trench coats, fashion ticket, pink radio | `fashion.py` | manga chapter 10 |
+| The frogs' black revolver, red bullets, gun permit, loose police cap, his hat without him | `loot.py` | manga chapter 14, `manga/source/film14` |
+| Ticket inspector (cap, dark uniform with TICKETS on it) | `subway.inspector()` | manga chapter 15, `manga/source/film15` |
+| Shrimp Detective's living room, kitchen, yard and front path; his red apron, feather duster, vacuum cleaner, coat stand, rug, dinner table | `house.py` | manga chapter 16, `manga/source/film16` |
+| Mr. Finley's son as plain meshes, in five poses | `house.kid()`, made by `avatars/bake_kid.py` | manga chapter 16, `manga/source/film16` |
+| Mane Street Market, its parking lot, carts and cart return; Daniel, the unicorn and Shrimp Detective in a red apron for the manga | `lot.daniel()`, `lot.unicorn()`, `lot.apron()` and the rest of `lot.py` | manga chapter 17, `manga/source/film17` |
+| Cookie jar with a gun in it, crayon hundred, fridge, hat peg, rope, handcuffs, ironing board, iron, crime scene tape, and the wind as spaghetti | `arrest.py`; the house with a street window that empties, `home18.room(gone=0..4)` | manga chapter 18, `manga/source/film18` |
+| Supermarket shelves, price tags, ketchup, eggs, spaghetti boxes, a pyramid of beans, his shopping list | `shop.py` | manga chapter 17 |
 | Giant plush bear | `park.bear()` | manga chapter 11 |
 | Granny, gym guy | `folk.granny()`, `folk.gymbro()` | second-opinion |
 | Navy SEALs | `people.seal()` | omakase |

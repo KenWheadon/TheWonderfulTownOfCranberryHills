@@ -1,6 +1,6 @@
 # Guide for AI assistants (and patient humans)
 
-You are looking at a working film studio in Python. It has made 58 films and three commercials. This page is about 41 of the films, and the commercials. The other 17, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
+You are looking at a working film studio in Python. It has made 59 films and three commercials. This page is about 42 of the films, and the commercials. The other 17, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
 
 This page tells you how to make the next one without learning everything the hard way.
 
@@ -116,6 +116,7 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - Master every render for a phone, recuts and single fixed shots too: voices clear above music and effects, the whole film even and loud, about -14 LUFS. [AVATAR-FILMS.md](AVATAR-FILMS.md#sound-that-works-on-a-phone) has the recipe. Older `mix.py` files aim for -15 and do not check each line, so do not copy their last step.
 - Very short lines get lost. "That's when they raid." could not be understood; "That's when, they raid the house.", slower, could. If you cannot listen, transcribe each finished line with a speech recognizer if you have one, and say in your report that nobody has heard it.
 - Run the speech recogniser over the finished mix too, scene by scene, not only over the single lines.
+- Do that for every line in the finished mix, before anybody watches the film, and fix each line that comes back wrong or rude. [`hear.py`](films/lunch-ends-at-two/film/hear.py) from Lunch Ends at Two does it: it checks each line alone, in the mix, and as a phone in a noisy room plays it. Put your own film's lines in its `SAY` list. In that film a cuckoo's call sounded like a swear word, and the check caught it only after somebody had watched the first cut.
 - `mix.py` prints how loud voices, effects and music are in each shot. An effect that carries a joke must not be far below the crowd: the first "Yummy" slurp was 17 dB under it and could not be heard.
 - Shot start times must add up rounded picture counts, or the sound drifts.
 - Cut long voice recordings by loudness, not by transcript times. See [VOICES.md](VOICES.md).

@@ -11,9 +11,12 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Rug Exchange, ticker, street with a real manhole | `street.py` | rug-pull-3 |
 | Brick tunnel, stone chamber, glowing thread | `under.py` | rug-pull-3 |
 | Sushi bar at night | `setroom.py` | omakase |
+| Sushi bar with a long counter, signs and a door to the night street | `bar.room()` | hold-the-pastrami |
 | Misty koi garden, house, market street, rice-field road | `place.py` | a-regular-day |
 | Living room with a giant console | `gear.py` | portable |
 | Country road, shoe shop street | `sets.py` | tandem |
+| Country road with a billboard, trees and sky, all made in code | `sets.py`, `lrset.py` | lunch-run |
+| Shop street by day that can run downhill | `town.town()` | lunch-run |
 | Laundromat | `laundro.py` | loose-change |
 | Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
 | Big store with a returns desk | `store.py` | return-window |
@@ -31,6 +34,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Street with small fires, spaghetti price board, dial that goes past LOUD, shock wave, spaghetti rain | `market.py` | market-price |
 | Reading room at night, hotel front, hotel lobby with a desk and key rack | `sets2.py` | mood-lighting |
 | Diner by day, from both sides, with a door, a hatch and a street outside | `room.build()` | lunch-ends-at-two |
+| Tower with twenty numbered floors, a night skyline, the moon, and a roof at the top | `party.tower`, `party.skyline`, `party.moon`, `party.ledge` | farty-boys-promo |
 | One-man band with speakers, gong, megaphones and a chainsaw, on the night street | `noise.Band` | noise-complaint; farty-boys, where it plays on the beat and `sign=` and `head=` change the neon and the drum |
 | Gambling den | `den.py` | the-cut |
 | Border post, shopping street, mall | `places.py` | duty-free |
@@ -60,6 +64,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Wanted posters that burn from the middle, town notice board, staple gun, milk carton | `posters.py` | wanted |
 | Bureau of Forms: lobby, basement, marble steps | `kit/bureau.py` | final-form |
 | Mr. Finley's apartment | `group1/flat.py` | final-form |
+| Subway: street entrance, coin gate, platform with a tunnel mouth, train from inside and outside, tunnel, line map, handcuffs | `manga/source/film15/subway.py` | manga chapter 15 |
 
 ## Effects
 
@@ -82,10 +87,13 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Long carpet pulled along any path | `run.Runner` | no-standing |
 | Explosions, debris, puffs | `food.py` | shell-company |
 | Revolver loaded bullet by bullet | `noise.loading` | noise-complaint |
+| Pink convertible with FARTY BOYS on the doors and a tuba for an exhaust. People stand in it and go where it goes | `party.put_car`, `party.seat` | farty-boys-promo |
 | Police car with flashing lights | `noise.police` | noise-complaint; farty-boys, where `hop=` makes it bounce |
 | Flip clock that also runs backwards | `noon.Flip` | lunch-ends-at-two |
 | Disco light spots, candle, book, matchbooks, lighter, blowtorch, telephone | `sets2.py` | mood-lighting |
 | Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |
+| Rugs yanked out from under somebody at full speed, a pile on the back seat, a pig sandwich | `town.yanked`, `town.slab`, `Load` in `film.py` | lunch-run |
+| Nigiri on trays, in pyramids and in a boat; a whole salmon that flaps, droops and wraps round a face; car keys; a goat in a sports car | `bar.tray`, `bar.pyramid`, `bar.boat`, `bar.salmon`, `bar.car_keys`, `bar.goat_car` | hold-the-pastrami |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -106,8 +114,9 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Noir jazz quartet | al-dente, second-opinion, noise-complaint |
 | Bar blues, spaghetti western | the-cut |
 | Showdown western, made in code | lunch-ends-at-two |
+| Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
 | Court orchestra and lobby organ | no-standing |
-| Banjo, tuba and whistle | tandem |
+| Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |
 | Surf rock | shell-company |
 | Muzak, wrestling rock | return-window |

@@ -64,9 +64,10 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Cheeto Clown | Alan Ace | `1riC9LCgsmhq4ZULTvAz` |  | rug-pull, rug-pull-2, rug-pull-3, tandem, rug-court, rugnarok, ghost-toasters, the-bowl, no-standing, al-dente, well-well-well, angel-hair |
 | Manhole Man | Jacob L. - Gritty Mobster | `HL5gV63zyFQqj0CXhajI` |  | rug-pull, rug-pull-2, rug-pull-3, ghost-toasters, the-bowl |
 | Denise's bottom duck | Jacob L. - Gritty Mobster | `HL5gV63zyFQqj0CXhajI` |  | duck-machine |
-| Sushi Man | Taro - Calm Japanese Narrator | `ytNLoGZJqcxJdw5TwXea` | deadpan, few words | a-regular-day, rug-pull-2, rugnarok, ghost-toasters, the-bowl |
+| The duck on the tandem | Jacob L. - Gritty Mobster | `HL5gV63zyFQqj0CXhajI` |  | lunch-run |
+| Sushi Man | Taro - Calm Japanese Narrator | `ytNLoGZJqcxJdw5TwXea` | deadpan, few words | a-regular-day, rug-pull-2, rugnarok, ghost-toasters, the-bowl, hold-the-pastrami |
 | Mailman | Carlos | `u3TCgVDXAlLxqcxccagG` |  | a-regular-day |
-| Pig Man | Quibble | `8BzjalMgEzfm9kp80AYY` |  | tandem, rugnarok, ghost-toasters, the-bowl, no-standing, well-well-well |
+| Pig Man | Quibble | `8BzjalMgEzfm9kp80AYY` |  | tandem, rugnarok, ghost-toasters, the-bowl, no-standing, well-well-well, lunch-run |
 | Granny |  | `vFLqXa8bgbofGarf6fZh` |  | tandem, loose-change, ghost-toasters |
 | Gym guy | Knox | `cgLpYGyXZhkyalKZ0xeZ` |  | tandem |
 | The Gamer | Sheldon | `ujcXHLWtGPYXnqBoMBgg` |  | portable, the-bowl |
@@ -183,6 +184,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Second burglar | `am_adam` | 1.02 | -1 | market-price |
 | The man in the coat | `am_echo` | .92 | -1.5 | market-price |
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two |
+| Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |

@@ -67,6 +67,8 @@ The town is big, and its citizens have their own business. Let it carry on behin
 
 - **A last word from the background.** The janitor in Fresh Pasta mops up the photographer's camera, now spaghetti, and later tastes it with a fork: "Mmm. Oh, that's good." Then he thinks about it: "Tastes like fettuccine. On rice." (Creator, on Fresh Pasta)
 
+One side story with an ending beats several without. In Lunch Ends at Two an eel hits a ketchup bottle, and nothing comes out. Later time stops, the ketchup hangs in the air, and the waitress slides his plate under it on her way past. (Reading)
+
 **Do** give the background story a beginning and an end. **Don't** let it wink at us, get explained, or pull the eye away from the line that matters.
 
 ### 7. Nothing is fatal, and nothing is forgotten (Reading)
@@ -106,6 +108,8 @@ On My Break lost its last thirteen shots because the best joke came before them.
 Mood Lighting ends on "Chapter one. Nobody paid for the hotel." An officer who turned up at the door after that was cut, because the police had already chased them. Wanted ends on "So the law can be bought." (Creator)
 
 Market Price went on for five more shots after its big bang: free spaghetti the next morning, then the chief with a pile of new complaints. All of it went. Now everybody turns into spaghetti, the drummer says "That was... a little loud.", Shrimp Detective says "Shhh.", and it is over. (Creator)
+
+One exception: when the picture is the punchline, one short, silent look may follow the last line. Lunch Ends at Two ends on "Give it a minute.", and then on a man who cannot touch his soup, looking at it. That look is the last beat, and nothing comes after it. (Reading)
 
 **Do** end on a dry last word, a reversal, or a problem left open. **Don't** gather the cast to compare notes. To test an ending, cover the last scene. If the film still works, leave it out.
 
@@ -198,6 +202,8 @@ Answer yes or no. Fix each no before you draw anything.
 17. Does each scene cause the next one, or explain what has changed since?
 18. Read each line next to its picture. Does the line add something that the picture does not show?
 19. Is there a moment of real feeling, and is the camera close enough for it?
+20. Which moment would you retell to a friend? If you cannot name one, the answer is no.
+21. Does it work on a phone with the sound off? Whatever the joke depends on has to be big enough to see.
 
 ## What two rounds of notes did to one film
 
