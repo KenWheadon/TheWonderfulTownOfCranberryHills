@@ -46,6 +46,15 @@ def render(pid):
         if o.type=='MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name=='LitPane' and abs((o.matrix_world@V(o.bound_box[0])).x-1.32)<.3: o.hide_render=True
     for o in bpy.data.objects:
         if o.name.startswith(tuple(p.get('hide',()))or('~',)): o.animation_data_clear(); o.hide_render=True
+    if BOOK in('9','10','11','12') and 'box' in p:      # no word near the cut: a sign that runs over the safe line loses its letters (Ken, December 29: nothing to read in the bleed)
+        import trim; bx,by=p['box']; pw,ph=p['res']
+        for o in bpy.data.objects:
+            if o.type!='FONT' or o.hide_render: continue
+            q=[wc(sc,sc.camera,o.matrix_world@V(c)) for c in o.bound_box]
+            if min(c.z for c in q)<=0: continue
+            X=[(1-c.x if p.get('flip') else c.x)*pw for c in q]; Y=[(1-c.y)*ph for c in q]; x0,x1,y0,y1=max(min(X),0),min(max(X),pw),max(min(Y),0),min(max(Y),ph)
+            if x1<=x0 or y1<=y0: continue
+            if x0+bx<trim.SAFE-6 or y0+by<trim.SAFE-6 or x1+bx>trim.PW-trim.SAFE+6 or y1+by>trim.PH-trim.SAFE+6: o.animation_data_clear(); o.hide_render=True; print('EDGETEXT',pid,repr(o.data.body))
     def pr(k,q): c=wc(sc,sc.camera,V(q)); PT[k]=((1-c.x if p.get('flip') else c.x)*w,(1-c.y)*h,c.z)
     for k,a in R.A.items(): pr(k,a.mouth(p['t']))
     gu=getattr(R,'gun',None)

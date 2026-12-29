@@ -1,4 +1,4 @@
-"""ads.py [1|2] : Volume 2's two pages of THE CRANBERRY HILLS CLASSIFIEDS, into ../pages/ad-1.png and ad-2.png.
+"""ads.py [1|2|3] : Volume 2's two pages of THE CRANBERRY HILLS CLASSIFIEDS, into ../pages/ad-1.png and ad-2.png.
 One business to an ad, and the words sell that business. Nothing from chapters 7 to 12 is given away. Every line is a draft for Ken.
 The pictures in art/ are new pictures of the finished shorts' own scenes (jobs.py, shoot.py, ink_ad.py). None of Volume 1's ads is used again."""
 import os, sys, importlib.util
@@ -34,3 +34,28 @@ def two():
     return im
 for k, f in (('1', one), ('2', two)):
     if len(sys.argv) < 2 or k in sys.argv[1:]: f().save(plan.BOOK + f'/pages/ad-{k}.png', dpi=(300, 300), optimize=True); print('ad', k)
+
+# ---- page 296, near the end of the book, so here the people of chapters 7 to 12 may be met again: the personals (Ken, December 29)
+M_ = plan.M + '/print-art/'
+def cut(name, cx, cy, w, size):
+    """a cut from an inked picture: centre and width as shares of the picture's width"""
+    a = Image.open((plan.BOOK + '/print-art/' + name[6:] if name.startswith('book2/') else M_ + name) + '.png').convert('RGB'); ww = w * a.width; hh = ww * size[1] / size[0]
+    x = min(max(cx * a.width - ww / 2, 0), max(a.width - ww, 0)); y = min(max(cy * a.height - hh / 2, 0), max(a.height - hh, 0)); return a.crop((int(x), int(y), int(x + ww), int(y + hh))).resize(size, Image.LANCZOS)
+PERSONALS = [
+    (('book2/lineup3', .262, .40, .215), ['MAN IN BARREL', 'seeks woman', 'with a saw.'], 'Careful with the saw.'),
+    (('chapter-7/25a', .48, .22, .50), ['MAN WITH BREAD', 'seeks woman', 'with butter.'], "It's just bread."),
+    (('chapter-7/37a', .50, .62, .44), ['ONE-MAN BAND', 'seeks', 'second man.'], 'Must like me.'),
+    (('chapter-7/18a', .45, .30, .40), ['MIME', '', ''], ''),
+    (('chapter-8/10c', .50, .42, .74), ['BURGLAR', 'seeks somebody with', 'a very nice house.'], 'Tell me when you are out.'),
+    (('chapter-7/31b', .50, .46, .60), ['SPAGHETTI', 'Used to be a person.', 'Still a good listener.'], 'No forks.'),
+    (('book2/lineup3', .738, .385, .22), ['MAN IN TIE', 'seeks woman', 'in tie.'], 'I can bring the ties.'),
+    (('chapter-7/37b', .50, .45, .80), ['YOU RAN.', 'I was behind you.', 'I have more questions.'], 'Shrimp Detective. Married.')]
+def three():
+    im = blank(); A.masthead(im, 'LONELY EDITION  ·  PRICE: DINNER FOR TWO  ·  REPLIES GO TO THE PERSON NEXT TO THE WORDS'); ImageDraw.Draw(im).rectangle((400, 240, W - 400, 412), fill=WH); A.ctext(im, 'PERSONALS', W / 2, 322, BANG(180)); c = (X1 - X0 - G) // 2; y0, y1, g = 542, 2850, 28; h = (y1 - y0 - 3 * g) // 4; pw = 350; d = ImageDraw.Draw(im)
+    for i, (p, L, small) in enumerate(PERSONALS):
+        x, y = X0 + (i % 2) * (c + G), y0 + (i // 2) * (h + g); box_(im, (x, y, x + c, y + h), w=12); q = (x + 26, y + 26, x + 26 + pw, y + h - 26); im.paste(cut(*p, (pw, h - 52)), q[:2]); d.rectangle(q, outline=K, width=8)
+        I = [(L[0], BANG, 104, R)] + [(t, CB, 54, K) for t in L[1:] if t] + ([(small, CI, 44, K)] if small else [])
+        if len(I) > 1: stack(im, I, q[2] + 24, x + c - 30, y + 20, y + h - 20)
+        else: stack(im, I, q[2] + 24, x + c - 30, y + 20, y + 190)      # the mime does not say what he is looking for
+    return im
+if len(sys.argv) < 2 or '3' in sys.argv[1:]: three().save(plan.BOOK + '/pages/personals.png', dpi=(300, 300), optimize=True); print('personals')

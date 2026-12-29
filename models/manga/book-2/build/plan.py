@@ -24,7 +24,7 @@ DROP_END = {'farty-boys'}      # chapters whose last page is only the "From the 
 FRONT = ['title', 'copyright', 'contents', 'splash']
 AFTER = {9: 'case1', 10: 'ad-1', 11: 'ad-2', 12: 'tally'}      # the page between this chapter and the next
 FILL = {10: 'loud'}      # what stands on the page that is needed before a chapter so that it starts on the right; without one it is blank
-BACK = ['res1', 'res2', 'res3', 'case2', 'lineup1', 'lineup2', 'teaser', 'author', 'sfx1', 'sfx2', 'thanks']
+BACK = ['res1', 'res2', 'res3', 'case2', 'lineup1', 'lineup2', 'teaser', 'author', 'sfx1', 'sfx2', 'personals', 'thanks']      # the plan adds a blank page at the end when the number is odd: the very last page is blank (Ken, December 29)
 SPREADS = [('res1', 'res2'), ('lineup1', 'lineup2'), ('sfx1', 'sfx2')]
 NONUM = {'title', 'copyright', 'splash', 'blank'}
 
