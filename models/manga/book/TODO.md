@@ -32,9 +32,10 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 - Title page and copyright page redesigned (`build/pages1.py`).
 - Margins: every word, balloon outline included, inside the safe area (150 px from every edge of the file). `page.py` now keeps the whole balloon inside; chapters 2–6 and Fresh Pasta were lettered again from `print-art/`. Chapter 1's inked panels at this version are not in the repo, so its four balloons that crossed the line were moved in the page files (`build/balloons_ch1.py`). The gingham back pages were pulled inside with `build/fitsafe.py`.
 - Backgrounds: white, never black, except for memories. `bg='black'` became `'white'` in chapters 2–6 and Fresh Pasta; chapter 1 pages 01 and 10 were changed in the files (`build/gutters_ch1.py`). The rule is now rule 13 in `../PANEL-GUIDE.md`. Ken then asked for flashbacks to be dark wherever possible: Finger Food's "ten years ago" pages (book 83 and 84) have black page backgrounds; book 82 is one full-bleed picture, so it has no page background to change. Angel Hair's one-panel flashback (book 109) got a dark caption. Fresh Pasta is told as a memory from start to finish, so Ken asked for all of it dark: every page with a page background in `source/filmfp/panels.py` now has `bg='black'` (full-page splash pictures have none to change).
-- Spaghetti tally: Shrimp shot three witnesses in Angel Hair; only Eye Witness himself got the empty clicks (`build/pages3.py`). The other numbers on that page were not all checked against the chapters.
+- Spaghetti tally: Shrimp shot three witnesses in Angel Hair; only Eye Witness himself got the empty clicks (`build/pages3.py`).
 - No author's note, and no ad page at the back: 262 pages. Cover refit to 262 (spine 0.590 in, PASS).
 - Ads: redone in Ken's Movies project (branch `claude/project-thread-pikwfb`, 11 ads) and merged here on Dec 29 at Ken's word.
+- Every reference inside the book checked against the 262 pages (contents, the 20 sound effects, case reports, tally, residents, printed numbers). Two fixed with `build/refs.py`: the contents page now calls the sound guide by its printed title, HOW TO READ THE NOISES, and Melikoi's entry on page 253 says he is also in Fresh Pasta. The tally's numbers were all counted and are right.
 - One light review PDF only (about 110 dpi). The 300 dpi print PDF only once Ken is happy.
 
 ## Page plan (262 pages)
@@ -62,7 +63,7 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 | 257 | Teaser: next volume | `pages/teaser.png` | fixes done, for Ken's look |
 | 258 | About the author | `pages/author.png` | done: Ken's photo and Squidward, Mortimer, Optimus and Hamantha (the stray); cropped photos in `photos/`, placed by `build/author_photos.py`. Ken okayed them for the public repo |
 | 259 | Thank you / Case closed | `pages/thanks.png` | first draft |
-| 260–261 | How to read the sounds (sound effects guide) | `pages/sfx1.png`, `pages/sfx2.png` | done; page refs checked |
+| 260–261 | How to read the noises (sound effects guide) | `pages/sfx1.png`, `pages/sfx2.png` | done; page refs checked |
 | 262 | Blank | | pure white, no number |
 
 Chapter starts are odd pages: 5, 31, 61, 97, 139, 177, 223. The back runs 252–262. If the page count changes, check that this still holds.
@@ -141,7 +142,7 @@ Ken's photo and his four cats, named: Squidward and Mortimer (hairless), Optimus
 
 ### Contents bottom line: done
 
-`build/pages3.py` repainted it. The bottom line reads "FRESH PASTA: PAGE 223. RESIDENTS AND MORE: PAGE 252. HOW TO READ THE SOUNDS: PAGE 262". The six chapter page numbers on it are already right. Repaint the bottom strip (x 162–1976, y 2710–2774) white and redraw the line in Comic Neue Bold 38, centred at (1069, 2742).
+`build/pages3.py` repainted it. The bottom line reads "FRESH PASTA: PAGE 223. RESIDENTS AND MORE: PAGE 252. HOW TO READ THE NOISES: PAGE 260". The six chapter page numbers on it are already right. Repaint the bottom strip (x 162–1976, y 2710–2774) white and redraw the line in Comic Neue Bold 38, centred at (1069, 2742).
 
 ## Build
 
