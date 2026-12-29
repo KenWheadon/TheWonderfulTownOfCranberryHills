@@ -95,11 +95,11 @@ def copyright_():
 def contents():
     im = ging(); d = ImageDraw.Draw(im); title(im, 'EVEN MORE CASE FILES', W / 2, 340, 215, rot=-2); gx, gy = 36, 40; cw = (S1 - S0 - 40 - 2 * gx) // 3; ch = 985; x0, y0 = S0 + 20, 560
     A = {13: (.5, .56, .74), 14: (.5, .59, .74), 15: (.36, .55, .66), 16: (.52, .58, .72), 17: (.60, .53, .66), 18: (.5, .58, .76)}
-    for i, c in enumerate(CHAPTERS):
+    for i, c in enumerate(CHAPTERS[:6]):
         x, y = x0 + (i % 3) * (cw + gx), y0 + (i // 3) * (ch + gy); box(im, (x, y, x + cw, y + ch), w=12); im.paste(crop(f"{c['n']}/00", *A[c['n']], (cw - 12, 700)), (x + 6, y + 6)); d.line((x, y + 706, x + cw, y + 706), fill=K, width=10)
         t = c['title'].upper(); d.text((x + cw / 2, y + 760), f"CASE {c['n']}", font=CB(40), fill=K, anchor='mm'); d.text((x + cw / 2, y + 836), t, font=fit(t, BANG, cw - 76, 98), fill=R, anchor='mm'); d.text((x + cw / 2, y + 922), f"PAGE {c['start']}", font=CB(50), fill=K, anchor='mm')
     box(im, (S0 + 20, 2610, S1 - 20, 2830), w=12); d.text((W / 2, 2664), 'OTHER EVIDENCE', font=BANG(66), fill=R, anchor='mm')
-    d.text((W / 2, 2730), f"SPAGHETTI TALLY: PAGE {PAGE['tally']}.  RESIDENTS: PAGE {PAGE['res1']}.", font=CB(42), fill=K, anchor='mm'); d.text((W / 2, 2786), f"CASE REPORTS: PAGE {PAGE['case1']}.  STRANGE NOISES: PAGE {PAGE['sfx1']}.", font=CB(42), fill=K, anchor='mm'); save(im, 'contents')
+    d.text((W / 2, 2730), f"BONUS COMIC, {CH['bonus']['title'].upper()}: PAGE {CH['bonus']['start']}.  RESIDENTS: PAGE {PAGE['res1']}.", font=CB(42), fill=K, anchor='mm'); d.text((W / 2, 2786), f"TALLY: PAGE {PAGE['tally']}.  CASE REPORTS: PAGE {PAGE['case1']}.  STRANGE NOISES: PAGE {PAGE['sfx1']}.", font=CB(42), fill=K, anchor='mm'); save(im, 'contents')
 
 # ---------------------------------------------------------------- 4. splash: the town in front of the subway
 @page
@@ -138,16 +138,16 @@ def case2(): cases('case2', [16, 17, 18])
 @page
 def tally():
     """Turned into spaghetti by him, by the chapter's own page: 13: the cigarette 9, four crabs 16 and 17, Dry Eye Eel 21. 14: the frogs 33, 35, 36, 40 (dreams do not count).
-    15: the train window 24. 16: the vase 5, the vacuum cleaner 9, the coat stand 12, the boy 20. 17: ketchup 9, eggs 13, beans 17, spaghetti 19, the man with the cart 31. 18: the wind 36.
-    His shots: 13 six, 14 four (button, chip, bread, permit), 15 one, 16 four, 17 five, 18 one = 21, and four of them were not bullets."""
-    rows = [('CIGARETTES', 1), ('CRABS, ONE FAMILY OF', 4), ('EELS WITH DRY EYES', 1), ('YAKUZA FROGS, ONCE AGAIN', 4), ('SUBWAY WINDOWS', 1), ('THINGS IN HIS OWN HOUSE', 3), ('BOYS, AGE SEVEN', 1), ('GROCERIES, BY THE SHOT', 4), ('MEN WHO RETURNED THE CART', 1), ('THE WIND', 1)]; tot = sum(v for _, v in rows)
-    im = ging(); d = ImageDraw.Draw(im); title(im, 'SPAGHETTI TALLY', W / 2, 345, 250, rot=-2); x0, x1 = S0 + 25, S1 - 25; box(im, (x0, 545, x1, 2180), w=12); d.text((x0 + 50, 578), 'TURNED INTO SPAGHETTI BY SHRIMP, THIS TIME', font=CI(46), fill=K); y = 660; h = 150
+    15: the train window 24. 16: the vase 5, the vacuum cleaner 9, the coat stand 12, the boy 20. 17: ketchup 9, eggs 13, beans 17, spaghetti 19, the man with the cart 31. 18: the wind 36. Floppy Business: the table 4.
+    His shots: 13 six, 14 four (button, chip, bread, permit), 15 one, 16 four, 17 five, 18 one, the bonus one = 22, and four of them were not bullets."""
+    rows = [('CIGARETTES', 1), ('CRABS, ONE FAMILY OF', 4), ('EELS WITH DRY EYES', 1), ('YAKUZA FROGS, ONCE AGAIN', 4), ('SUBWAY WINDOWS', 1), ('THINGS IN HIS OWN HOUSE', 3), ('BOYS, AGE SEVEN', 1), ('GROCERIES, BY THE SHOT', 4), ('MEN WHO RETURNED THE CART', 1), ('THE WIND', 1), ('THE TABLE HE WAS SITTING AT', 1)]; tot = sum(v for _, v in rows)
+    im = ging(); d = ImageDraw.Draw(im); title(im, 'SPAGHETTI TALLY', W / 2, 345, 250, rot=-2); x0, x1 = S0 + 25, S1 - 25; box(im, (x0, 545, x1, 2180), w=12); d.text((x0 + 50, 578), 'TURNED INTO SPAGHETTI BY SHRIMP, THIS TIME', font=CI(46), fill=K); y = 656; h = 137
     for t, v in rows:
         d.line((x0 + 40, y, x1 - 40, y), fill=(190, 190, 190), width=3); d.text((x0 + 50, y + h / 2), t, font=CB(62), fill=K, anchor='lm'); d.text((x1 - 90, y + h / 2), str(v), font=BANG(104), fill=R, anchor='mm'); rg = np.random.default_rng(v + len(t))
         for i in range(v): x = x0 + 1290 + i * 62; P = [(x + 9 * math.sin(k * .9 + i) + rg.uniform(-2, 2), y + 18 + k * (h - 36) / 14) for k in range(15)]; d.line(P, fill=K, width=22, joint='curve'); d.line(P, fill=R, width=11, joint='curve')
         y += h
     a = (x0, 2215, x0 + 640, 2840); box(im, a, w=12); cx = (a[0] + a[2]) / 2; d.text((cx, 2300), 'SO FAR', font=BANG(92), fill=K, anchor='mm'); d.text((cx, 2535), str(tot), font=BANG(330), fill=R, anchor='mm'); d.text((cx, 2765), 'DREAMS NOT INCLUDED', font=CB(46), fill=K, anchor='mm')
-    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 21', 'SHOTS THAT WERE BULLETS: 17', 'SHOTS THAT WERE A BUTTON: 1', 'PARKING SPACES LEFT: 0', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'COOKIES STOLEN, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'THE BOTTOM: NOT FOUND']
+    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 22', 'SHOTS THAT WERE BULLETS: 18', 'SHOTS THAT WERE A BUTTON: 1', 'PARKING SPACES LEFT: 0', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'COOKIES STOLEN, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'THE BOTTOM: NOT FOUND']
     for i, t in enumerate(L): d.text(((b[0] + b[2]) / 2, 2264 + i * 66), t, font=CB(46), fill=R if i == len(L) - 1 else K, anchor='mm')
     save(im, 'tally')
 

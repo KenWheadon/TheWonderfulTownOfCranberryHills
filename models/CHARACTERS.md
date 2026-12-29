@@ -36,7 +36,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | The seagull | `gull.Gull` | nugget |
 | Dylan and Brenda, restaurant crew | `staff.dylan()`, `staff.brenda()` | nugget |
 | Pancake Man | `pancakeman.py`, class `Stack` | short-stack |
-| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good |
+| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good, the manga's Floppy Business |
+| Bernard, who owns the restaurant Chez Bernard; his waiter is from duck-machine | `bern.bernard()`, `bern.waiter()` in [`manga/source/filmfl`](manga/source/filmfl/bern.py) | the manga's Floppy Business |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food |
 | Eye Witness | `ew.witness()` | second-opinion |

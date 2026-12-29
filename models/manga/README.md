@@ -22,6 +22,7 @@
 | 18 | [House Arrest](house-arrest-chapter-18-rough.pdf), script and rough pages, the last chapter of Volume 3; the number is not settled. Waiting for notes | no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
+| Bonus | [Floppy Business](floppy-business-bonus-rough.pdf), script and rough pages, for Volume 3. Waiting for notes | no film |
 
 **Ideas for the chapters of Volume 3** are in [VOLUME-3.md](VOLUME-3.md). The rough book, chapters 13 to 18 with the pages around them, is in [`book-3/`](book-3/TODO.md).
 
