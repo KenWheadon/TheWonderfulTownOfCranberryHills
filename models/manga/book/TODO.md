@@ -31,7 +31,7 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 - Melikoi off the page-4 splash: he gives the story away (`build/splash_fix.py`, `wel_nomel` in `build/book_panels.py`).
 - Title page and copyright page redesigned (`build/pages1.py`).
 - Margins: every word, balloon outline included, inside the safe area (150 px from every edge of the file). `page.py` now keeps the whole balloon inside; chapters 2–6 and Fresh Pasta were lettered again from `print-art/`. Chapter 1's inked panels at this version are not in the repo, so its four balloons that crossed the line were moved in the page files (`build/balloons_ch1.py`). The gingham back pages were pulled inside with `build/fitsafe.py`.
-- Backgrounds: white, never black, except for memories. `bg='black'` became `'white'` in chapters 2–6 and Fresh Pasta; chapter 1 pages 01 and 10 were changed in the files (`build/gutters_ch1.py`). The rule is now rule 13 in `../PANEL-GUIDE.md`. Ken then asked for flashbacks to be dark wherever possible: Finger Food's "ten years ago" pages (book 83 and 84) have black page backgrounds; book 82 is one full-bleed picture, so it has no page background to change. Angel Hair's one-panel flashback (book 109) got a dark caption. Fresh Pasta is told as a memory from start to finish and stays white unless Ken says otherwise.
+- Backgrounds: white, never black, except for memories. `bg='black'` became `'white'` in chapters 2–6 and Fresh Pasta; chapter 1 pages 01 and 10 were changed in the files (`build/gutters_ch1.py`). The rule is now rule 13 in `../PANEL-GUIDE.md`. Ken then asked for flashbacks to be dark wherever possible: Finger Food's "ten years ago" pages (book 83 and 84) have black page backgrounds; book 82 is one full-bleed picture, so it has no page background to change. Angel Hair's one-panel flashback (book 109) got a dark caption. Fresh Pasta is told as a memory from start to finish, so Ken asked for all of it dark: every page with a page background in `source/filmfp/panels.py` now has `bg='black'` (full-page splash pictures have none to change).
 - Spaghetti tally: Shrimp shot three witnesses in Angel Hair; only Eye Witness himself got the empty clicks (`build/pages3.py`). The other numbers on that page were not all checked against the chapters.
 - No author's note, and no ad page at the back: 262 pages. Cover refit to 262 (spine 0.590 in, PASS).
 - Ads: redone in Ken's Movies project (branch `claude/project-thread-pikwfb`, 11 ads) and merged here on Dec 29 at Ken's word.
@@ -60,7 +60,7 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 | 254–255 | The Line-up (spread) | `pages/lineup1.png`, `pages/lineup2.png` | done (`build/lineup.py`) |
 | 256 | Case reports, cases 4–6 | `pages/case2.png` | done (retitled CASE REPORTS) |
 | 257 | Teaser: next volume | `pages/teaser.png` | fixes done, for Ken's look |
-| 258 | About the author | `pages/author.png` | photos in place in the review copy; the page with photos is kept out of this public repo until Ken says (copy in the project's shared folder) |
+| 258 | About the author | `pages/author.png` | done: Ken's photo and Squidward, Mortimer, Optimus and Hamantha (the stray); cropped photos in `photos/`, placed by `build/author_photos.py`. Ken okayed them for the public repo |
 | 259 | Thank you / Case closed | `pages/thanks.png` | first draft |
 | 260–261 | How to read the sounds (sound effects guide) | `pages/sfx1.png`, `pages/sfx2.png` | done; page refs checked |
 | 262 | Blank | | pure white, no number |
@@ -164,6 +164,5 @@ Refit to 262 pages on Dec 29 (`python cover.py 262` in `models/manga/cover/`): s
 
 ## Still open
 
-- **About the author, page 259:** needs Ken's photo and the cat photos.
 - **Ken's look** at the redesigned title and copyright pages, the teaser, thank you and the line-up.
 - The chapter PNGs' own page numbers, once Ken okays changing them.
