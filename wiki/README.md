@@ -556,7 +556,7 @@ Film: [second-opinion](../models/films/second-opinion/) · Manga: [chapter 6](..
 
 This city never sleeps. Shrimp found out why: four hundred noise complaints, and nobody was doing anything about it, so he did. The bongos were the bongos. A shush was the loudest he ever heard. Six shots, then he reloads; there's always more in the pocket. By midnight he was out of complaints and went by looks — a loud shirt, a crusty baguette, the elbows of a drummer. Finally, quiet. Then a man who really is far too loud, and Shrimp is out of bullets. (Film: Noise Complaint.)
 
-*Part 1 of 3; continues in Root Cause (ep. 55) and Market Price. Shrimp's bullets are finite and come from somewhere.*
+*Part 1 of 3; continues in Root Cause (ep. 55) and Market Price. Shrimp's bullets are finite and come from somewhere. Manga chapter 7.*
 
 Citizens: Shrimp, The Noisy Man
 
