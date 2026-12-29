@@ -25,10 +25,20 @@ The creator's ideas for the third Shrimp Detective volume, in the creator's own 
 
 > Chapter 3 should be a shrimp detective going through the subway system, and he actually is really scared of subways because he hears that subway tunnels are full of crime, but whenever he goes in the subway, it's too dark. It goes by too fast to see it. Crime could be anywhere, but he's gone blind to it.
 
-- **State:** the script and rough pages are being drawn. Working title: Tunnel Vision. Code: `source/film15`.
+- **State:** the [script and rough pages](tunnel-vision-chapter-15-rough.pdf) are waiting for notes. Working title: Tunnel Vision. Code: [`source/film15`](source/film15/HANDOFF.md).
+- **A door for later:** the subway line goes on after the last stop, and nobody has ever stayed on. That is an addition, not the creator's; use it or drop it.
 
 ## The last three chapters: hang up his hat?
 
-One story over the last three chapters of the volume. This is the idea only: there is no script and there are no pages yet.
+One story over the last three chapters of the volume. 
 
 > I think the last 3 chapters in this volume should be a 3-chapter arc, where essentially after everything that's happened, he knows he's needed, but he questions whether life's worth living as a shrimp detective, or if he should hang up his hat and start being more of a shrimp husband.
+
+### The house husband chapter
+
+It belongs to the last three chapters of the volume, in which he wonders whether to hang up his hat and be a shrimp husband. It comes first of the three, before the grocery chapter; the number is not settled.
+
+> There's maybe a chapter where he tries to be a house husband, and he tries to clean up the house, except he'll bump into something and he'll shoot it and it turns into spaghetti. He's like, oh, so then he has to hide the spaghetti under the rug so that Salandra doesn't see. And then the big finale is that, oh man, Moray Eel, your boss, is coming over for dinner, you need to cook him something good. And Fish-Headed Businessman's son is playing in Shrimp Detective's backyard and knocks something over, and Shrimp Detective's trying to cook in the kitchen. He just reflexively shoots out the window and hits the kid, and then he looks back at his food, and Moray Eel's coming down the driveway, and he looks at his food, it's all burnt, and he looks at the spaghetti outside that's just fresh, and it's all steamy and looks great. And then it jumps to them, Salandra, Shrimp Detective, now Shrimp Husband, and the Moray Eel boss all sitting around the dinner table eating spaghetti, and Salandra's like, wait, isn't this Fish-Headed Businessman's kid? And the moray eel's like, we don't talk about it.
+
+- **Cast:** Shrimp Detective, Salandra, Chief Eel, Mr. Finley's son from Wanted. All of them exist already.
+- **State:** the [script and rough pages](house-special-chapter-16-rough.pdf) are waiting for notes. Working title: House Special. Code: [`source/film16`](source/film16/HANDOFF.md).
