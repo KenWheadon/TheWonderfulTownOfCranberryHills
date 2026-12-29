@@ -9,7 +9,7 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | Page | What | State |
 |---|---|---|
 | 1 | Title: Shrimp Detective dives down the shaft at the reader and the town comes after him. "Nobody's ever asked." is a draft subtitle | approved December 29; rough picture, `print-art/dive.png` |
-| 2 | Copyright and credits, as a parking ticket | draft; the dedication is open, for Ken's words; check the year before print |
+| 2 | Copyright and credits, as a parking ticket | draft; the dedication to his cats and chinchillas is in, close to his own words (December 29); check the year before print |
 | 3 | Contents | fills itself from `plan.py` |
 | 4 | Splash: the town in front of the subway | approved December 29; rough picture, `print-art/welcome.png` |
 | 5-40 | Ch 13 Smoking Gun, 36 pages | rough |
@@ -31,7 +31,7 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 ## Open
 
 - **No bonus comic.** Volume 1 has Fresh Pasta and Volume 2 has Farty Boys; nothing is chosen for this one. It goes after the tally.
-- No ads, line-up or teaser, and no cover wrap.
+- No ads, line-up or teaser.
 - A chapter that changes length moves the ones after it: `plan.py` then says which `FIRST` in `../source/film/trim.py` is wrong.
 
 ## Run it
@@ -53,3 +53,7 @@ The chapters come out of their rough PDFs (`build/rough.py`). Finished pages in 
     python build/pages.py title splash
 
 `town=1` on a panel is a rule in `../source/film/ink.py`: a white coat, black trousers, a black suit for the Chief and a red dress.
+
+## The cover wrap
+
+`python cover/cover.py` writes the KDP wrap (back, spine, front, 600 dpi, CMYK) and its preview, takes the page count from `build/plan.py` and checks KDP's rules. Run it again when the page count changes. Volume 1 is black on red, Volume 2 red on black, this one red on white. The figures are the panels `cv_s`, `cv_f` and `cv_w`; `python build/pull_art.py ~/w/art15 cover` cuts them out. The words on the back are a draft.

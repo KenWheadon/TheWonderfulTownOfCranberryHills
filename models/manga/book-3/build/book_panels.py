@@ -58,3 +58,11 @@ def shift(v):
 p('welcome',welcome,(0,-8.05,1.52),(0,0,1.52),34,town=1)
 p('dive',dive,(0,-1.0,0),(0,3,0),22,shift(.08),town=1,set=dict(sun=(.3,-.8,.6)))
 P['welcome'].update(box=(0,0),res=(2138,2170),sky=0.,fig=14); P['dive'].update(box=(0,0),res=(2138,3075),sky=0.,fig=14)
+# ------------------------------------------------------------------ the cover: he comes out of the hole at us, and Mr. Finley comes with him. One picture for each figure, cut out by pull_art.py
+COVER=dict(sun=(.3,-.8,.6))
+def cv_s(S):
+    S.fires=[]; body('s','shrimp',(0,.62,0),60,roll=-8,f=dict(gape=.8,aa=.9,frown=1.),tail=False,look=(0,-3,.0),R=lambda a:S.aim((-.16,-2.2,-.02),.62)(a),L=H((.52,.10,.34),(.9,.1,.5),(0,1,0),4))(S); S.shoot('s'); S.lamp((-1.6,-3.,2.6),(0,.6,0),120,1.6); coats(S)
+def cv_f(S): S.fires=[]; kart(None,0,1.,'fall',Tr((0,1.2,0))@Ry(20)@Rx(48))(S); S.lamp((-1.6,-3.,2.6),(0,1.,0),120,1.6)
+def cv_w(S): S.fires=[]; body('w','salandra',(0,1.2,0),50,roll=26,f='joy',tail=True)(S); S.lamp((-1.6,-3.,2.6),(0,1.,0),120,1.6)
+p('cv_s',cv_s,(.06,-1.0,.06),(.06,3,.06),25,town=1,set=COVER); p('cv_f',cv_f,(-.1,-1.9,.12),(-.1,3,.12),44,town=1,set=COVER); p('cv_w',cv_w,(.12,-1.9,.12),(.12,3,.12),44,town=1,set=COVER)
+P['cv_s'].update(box=(0,0),res=(2400,2400),sky=0.,fig=14); P['cv_f'].update(box=(0,0),res=(1500,1700),sky=0.,fig=14); P['cv_w'].update(box=(0,0),res=(1500,1500),sky=0.,fig=14)

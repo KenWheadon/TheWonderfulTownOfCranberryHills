@@ -83,7 +83,12 @@ def copyright_():
     cell(X0, 1640, X1, 1850, 'STATEMENT', 'This is a work of fiction. Any resemblance to a real parking space is a coincidence. Any resemblance to real shrimp is still a crime.', CI(46))
     cell(X0, 1850, X1, 2200, 'ALSO AT THE SCENE', 'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. Human models: MakeHuman community (CC0). Scenery and props: Poly Haven (CC0). Lettering: Comic Neue, Bangers and Dela Gothic One (SIL Open Font License). Brand names in the jokes belong to their owners, who have not endorsed this book.', CB(38))
     cell(X0, 2200, X1, 2400, 'FINE', 'Fine.', CI(46)); d.text((X1 - 30, 2350), 'PAY HERE: ONE COIN.', font=CI(40), fill=K, anchor='rm')
-    held(im, (X0, 2450, X1, 2915), 'DEDICATION', 'waiting for your words'); save(im, 'copyright')
+    r = (X0, 2450, X1, 2915); d.rectangle(r, fill=WH, outline=K, width=6); d.rectangle((r[0] + 14, r[1] + 14, r[2] - 14, r[3] - 14), outline=R, width=3); d.text((W / 2, 2526), 'FOR MY WONDERFUL ANIMALS', font=BANG(84), fill=R, anchor='mm')      # Ken's dedication (December 29), close to his own words
+    y = para(im, 'My four cats, Squidward, Mortimer, Optimus and Hamantha.', X0 + 90, 2590, X1 - X0 - 180, CB(50), lead=1.24, align='center')
+    y = para(im, "And my two chinchillas, Juggernaut and Tsunami, who normally don't get as much publicity and love.", X0 + 90, y + 12, X1 - X0 - 180, CB(50), lead=1.24, align='center')
+    y = para(im, 'Thank you all for a really loving and awesome environment.', X0 + 90, y + 14, X1 - X0 - 180, CB(54), fill=R, align='center')
+    if y > r[3] - 14: print('   ! dedication overfull', y)
+    save(im, 'copyright')
 
 # ---------------------------------------------------------------- 3. contents
 @page
