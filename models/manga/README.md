@@ -13,6 +13,8 @@
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 
+**A new chapter starts as a storyboard, then becomes a film, and is drawn only when the film is approved.** The steps are in [AGENTS.md](../../AGENTS.md#storyboard-then-film-then-graphic-novel).
+
 **Before you plan or change a page, read [PANEL-GUIDE.md](PANEL-GUIDE.md):** how to stage it so that a glance is enough.
 
 The finished pages of the redrawn chapters are in [`pages/`](pages/) at print size, 300 dpi with bleed.
