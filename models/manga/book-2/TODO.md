@@ -18,7 +18,7 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | Page | What | State |
 |---|---|---|
 | 1 | Title: Shrimp Detective slurps a noodle (Ken, December 29) | draft; "There's been a complaint." is a draft subtitle |
-| 2 | Copyright and credits, as a noise complaint form | draft; spot held for Ken's dedication; check the year before print |
+| 2 | Copyright and credits, as a noise complaint form | draft; Ken's dedication to his development team is in, in his words (December 29); check the year before print |
 | 3 | Contents | fills itself from `plan.py` |
 | 4 | Splash: Welcome back to Cranberry Hills | draft |
 | 5-48 | Ch 7 Noise Complaint, 44 pages | in |
@@ -102,6 +102,5 @@ None of Volume 1's ads is used again, and nothing gives away a chapter.
 
 ## For Ken
 
-- The dedication on page 2, if he wants one.
 - All the new jokes are drafts: title line, complaint form, splash, case reports, tally, residents, line-up, ads, teaser, thank you, noises.
 - Volume 3's hook on page 291, once 10 is settled.

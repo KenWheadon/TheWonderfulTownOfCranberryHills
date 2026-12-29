@@ -83,7 +83,12 @@ def copyright_():
     cell(X0, 1640, X1, 1850, 'STATEMENT', 'This is a work of fiction. Any resemblance to a real noise is a coincidence. Any resemblance to real shrimp is still a crime.', CI(46))
     cell(X0, 1850, X1, 2200, 'ALSO AT THE SCENE', 'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. Human models: MakeHuman community (CC0). Scenery and props: Poly Haven (CC0). Lettering: Comic Neue, Bangers and Dela Gothic One (SIL Open Font License). Brand names in the jokes belong to their owners, who have not endorsed this book.', CB(38))
     cell(X0, 2200, X1, 2400, 'WHAT SHOULD WE DO ABOUT IT', 'Turn the page.', CI(46)); d.text((X1 - 30, 2350), 'RECEIVED BY: NOBODY. HE WAS OUT.', font=CI(40), fill=K, anchor='rm')
-    held(im, (X0, 2470, X1, 2900), 'SPOT HELD FOR A DEDICATION', 'Ken writes this one.'); save(im, 'copyright')
+    r = (X0, 2450, X1, 2915); d.rectangle(r, fill=WH, outline=K, width=6); d.rectangle((r[0] + 14, r[1] + 14, r[2] - 14, r[3] - 14), outline=R, width=3); d.text((W / 2, 2526), 'FOR MY DEVELOPMENT TEAM AT WORK', font=BANG(84), fill=R, anchor='mm')      # Ken's dedication (December 29); the names are spelled as he spelled them
+    y = para(im, 'You have really helped fuel my creativity, and given me a space to share, to grow, and to experience a lot of joy.', X0 + 90, 2586, X1 - X0 - 180, CB(50), lead=1.24, align='center')
+    y = para(im, 'Thank you, Tal, Carlie, Ann, Zainab and Emily.', X0 + 90, y + 16, X1 - X0 - 180, CB(60), fill=R, lead=1.2, align='center')
+    y = para(im, 'Also, shout out to Bobby, because he acknowledged me.', X0 + 90, y + 14, X1 - X0 - 180, CI(48), align='center')
+    if y > r[3] - 14: print('   ! dedication overfull', y)
+    save(im, 'copyright')
 
 # ---------------------------------------------------------------- 3. contents
 @page

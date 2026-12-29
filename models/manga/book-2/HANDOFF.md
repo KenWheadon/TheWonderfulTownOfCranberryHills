@@ -15,7 +15,6 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 
 - `pages/contents.png`, `case1`, `case2`, `tally`, `res2` and `teaser` have dashed gaps for what is missing: chapter 10, and Volume 3's hook. (`res2` is full now.) They are filled in `build/pages.py`.
 - The sound guide has noises from 7 and 8 only.
-- The dedication box on page 2 is empty on purpose. It is Ken's to write.
 - Ken has the first review copy (December 29). His notes so far: page 1 is him slurping a noodle, and a cover wrap with the bongo player and the mime. Both done. Every new joke is a draft.
 
 ## Run it again
