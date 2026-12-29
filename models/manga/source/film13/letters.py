@@ -56,14 +56,15 @@ L={
 '15b':[SAY((.36,.11),'FAMILY. I GOT BAD NEWS.','dad',62)],
 '15c':[SAY((.74,.16),"THERE'S NO FOOD.",'dad',62)],
 '16a':[('trail','b1',dict(tip='b0',rim='br',fill=K,n=5,ghosts=0)),SAY((.68,.13),'WHAT ARE WE GONNA EAT?','kid',58)],
-'16b':[RUSH('hit',620,2300,110,Wh,wd=13),fx((.55,.13),'SHLORP!',330,rot=-5)],
-'17a':[fx((.20,.30),'SHLORP!',170,rot=-6),fx((.46,.36),'SHLORP!',160,rot=5),fx((.71,.32),'SHLORP!',150,rot=-4),fx((.88,.40),'SHLOP.',100,rot=6),SAY((.62,.70),"DAD? THERE'S FOOD.",'p3',66),SAY((.24,.83),'...MINE.','p0',72)],
+'16b':[RUSH('hit',620,2300,110,Wh,wd=13),fx((.28,.88),'SHLORP!',240,rot=-5)],
+'16c':[fx((.76,.86),'SHLORP!',230,rot=5)],
+'17a':[fx((.71,.32),'SHLORP!',150,rot=-4),fx((.88,.40),'SHLOP.',100,rot=6),SAY((.62,.70),"DAD? THERE'S FOOD.",'p3',66),SAY((.24,.83),'...MINE.','p0',72)],
 '18a':[SAY((.62,.14),"THAT'S ON HIM.",'s',66)],
 '18b':[SH((.74,.17),'ANY SPOTS\nOPEN?','f',66)],
 '18c':[jp((.90,.40),'ギロッ',140)],
 '19a':[SAY((.72,.17),"HE'LL BE BACK.",'s',60)],
 '19b':[fx((.25,.82),'CLUNK!',190,rot=-6),SAY((.90,.60),'OW.',(.74,.95),58,tail=.8)],
-'19c':[flash(150,0),fx((.62,.86),'BANG!',360,rot=-6)],
+'19c':[flash(150,0),fx((.27,.86),'BANG!',270,rot=-6)],
 '20a':[('trail','b1',dict(tip='b0',rim='br',fill=K,n=5,ghosts=0)),cap((.05,.08),"HE WAS THERE. THEN HE WASN'T.",size=54)],
 '20b':[SAY((.26,.17),'FINALLY.\nEYE DROPS.','e',66)],
 '20c':[jp((.90,.40),'プルプル',130)],
@@ -91,13 +92,13 @@ L={
 '31a':[('cloud',(.62,.66),60,8,3),('cloud',(.66,.52),85,8,5),('cloud',(.70,.34),110,9,7),SAY((.66,.12),'HE PARKED.','s',66)],
 '31b':[SAY((.44,.09),'NOBODY PARKS IN THERE.','m',56),SAY((.48,.44),'HOW DEEP\nIS IT?','s',56),SAY((.66,.88),"I'M SEVEN METERS LONG.\nI'VE NEVER TOUCHED THE BOTTOM.",'m',52)],
 '32a':[flash(150),SAY((.52,.12),"LET'S FIND OUT.",'s',62),fx((.72,.86),'BANG!',320,rot=-6)],
-'32b':[jp((.48,.42),'シーン',130,jit=.02)],
-'32c':[jp((.48,.42),'シーン……',110,jit=.02)],
+'32b':[jp((.50,.50),'シーン',100,jit=.02)],
+'32c':[jp((.56,.42),'シーン……',110,jit=.02)],
 '33a':[SAY((.27,.12),'NO SPLAT.','s',66),SAY((.74,.86),'NOPE.','m',66)],
 '33b':[SAY((.72,.82),"WHAT'S DOWN THERE?",'s',62)],
 '34a':[SAY((.27,.16),"NOBODY'S\nEVER ASKED.",'m',66)],
 '34b':[cap((.05,.07),'A MAN WAS ON FIRE. NOBODY ASKED.',size=54),cap((.05,.87),'FOUR CRABS TURNED INTO LUNCH. NOBODY ASKED.',size=54)],
-'35a':[SAY((.50,.80),'SOMEBODY SHOULD GET\nTO THE BOTTOM OF THIS.',(.19,.50),74,tail=.5)]}
+'35a':[SAY((.50,.865),'SOMEBODY SHOULD GET\nTO THE BOTTOM OF THIS.',(.17,.50),74,tail=.5)]}
 def title(C):
     C.sfx(at(1000,2430),'SMOKING GUN',345,rot=-3,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2730),'A SHRIMP DETECTIVE MYSTERY','talk',64,Wh,stroke=11,sfill=K)
 def cover(C):
