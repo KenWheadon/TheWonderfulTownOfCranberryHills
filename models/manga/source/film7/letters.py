@@ -135,9 +135,9 @@ L={
 }
 # places on whole pages are written for a 2000 x 2900 sheet; at() puts them on the print page
 def title(C):
-    C.sfx(at(1000,2560),'NOISE COMPLAINT',300,rot=-3,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2780),'A SHRIMP DETECTIVE MYSTERY','talk',64,Wh,stroke=11,sfill=K)
+    C.sfx(at(1000,2560),'NOISE COMPLAINT',286,rot=-3,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2780),'A SHRIMP DETECTIVE MYSTERY','talk',64,Wh,stroke=11,sfill=K)
 def cover(C):
-    C.sfx(at(1000,320),'NOISE COMPLAINT',300,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,560),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'CHAPTER 7',size=74,dark=True)
+    C.sfx(at(1000,320),'NOISE COMPLAINT',286,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,560),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'CHAPTER 7',size=74,dark=True)
 def end(C):
     C.sfx(at(1000,2230),'DUUUUN!',520,rot=-5,fill=R,edge=K,halo=Wh,seed=3); (x0,y0),(x1,y1)=at(210,2500),at(1790,2820); C.d.rectangle([v*C.k for v in(x0,y0,x1,y1)],fill=Wh,outline=K,width=6*C.k)
     C.text(at(1000,2565),'TO BE CONTINUED','talk',74,K); C.text(at(1000,2662),'From the mind of Ken Wheadon, The Wonderful Town of Cranberry Hills','talk',46,K); C.text(at(1000,2750),'Motion capture data from mocap.cs.cmu.edu,\ncreated with funding from NSF EIA-0196217.','talk',36,K,gap=1.2)
