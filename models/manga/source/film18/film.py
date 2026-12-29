@@ -10,6 +10,21 @@ class Lazy:      # hands that are worked out once the body is posed
     def items(s): return s.fn().items()
     def __bool__(s): return True
 def grip_at(at,dir,palm,grip,pole,world=True): return dict(at=at,dir=dir,palm=palm,grip=grip,pole=pole)
+def named(h,who):
+    """everybody's skin, eyes and hair get his own name, so that ink.py can draw one face at a time; clothes that need a tone of their own too"""
+    if who=='chief':
+        for o in h.parts.values():
+            for q in o.data.materials:
+                if q and q.name.startswith('outfit'): q.name='ChiefSuit'
+        return h
+    if who in('shrimp','husband','bare','bare2','chief') or who=='salandra': return h
+    for o in h.parts.values():
+        for q in o.data.materials:
+            if not q or q.name.endswith('_'+who): continue
+            b=q.name.split('.')[0]
+            if b in('Skin','Eye','hair','eyebrows','eyelashes'): q.name=b+'_'+who
+            elif b.startswith('outfit') and who in('daniel','guard','todd'): q.name=dict(daniel='DanSuit',guard='GuardSuit',todd='ToddSuit')[who]
+    return h
 class Set:
     def __init__(s,sc,shot): s.sc=sc; s.shot=shot; s.A={}; s.F=Matrix.Identity(4); s.PT={}; s.gun=None; s.stars=[]
     # ------------------------------------------------ people
@@ -33,7 +48,7 @@ class Set:
         """who: shrimp (as always), husband (no hat, an apron), bare (no hat, no apron), salandra, chief, burglar0 to 2, vendor, daniel, or anybody from park.PEOPLE"""
         import shrimp as S,opinion as O
         if who=='shrimp': return S.shrimp()
-        if who=='bare': return S.shrimp(hat=False)
+        if who in('bare','bare2'): return S.shrimp(hat=False)
         if who=='husband': import look18 as LK; return LK.husband()
         if who=='salandra': return O.salandra()
         if who=='chief': import eel; return eel.eel()
@@ -43,7 +58,7 @@ class Set:
         import park as PK; return PK.PEOPLE[who]()
     def stand(s,k,who,at,yaw,look=None,R=None,L=None,lean=(0,0),face={},t0=None,z=0,clip='77_02',w=1.,tail=True,fling=None):
         import actor as X
-        h=s.make(who); hk={}; kw={}
+        h=named(s.make(who),who); hk={}; kw={}
         if R or L: kw['hands']=lambda t,a:s.arms(a,R,L)
         if look is not None: kw['look']=lambda t:(V(look),w)
         if fling: kw['fling']=lambda t:fling
@@ -56,7 +71,7 @@ class Set:
     def sit(s,k,who,M,x,y=.30,z=.55,look=None,R=None,L=None,face={},pelvis=(-4,0,0),spine=6,twist=0,feet=((.10,-.20,0),(.10,-.20,0)),w=1.,head=(0,0,0),tail=False,knee=.12):
         """seated in a frame M whose floor is z=0 and whose front is -Y. x: which seat"""
         import rider as RD
-        h=s.make(who); f={S:((x+sx*q[0],q[1],q[2]),4,6) for S,sx,q in(('Right',-1,feet[0]),('Left',1,feet[1]))}; d=dict(M=M,hips=(x,y,z),pelvis=pelvis,spine=spine,twist=twist,feet=f,knee=knee,head=head,curl=(24,24))
+        h=named(s.make(who),who); f={S:((x+sx*q[0],q[1],q[2]),4,6) for S,sx,q in(('Right',-1,feet[0]),('Left',1,feet[1]))}; d=dict(M=M,hips=(x,y,z),pelvis=pelvis,spine=spine,twist=twist,feet=f,knee=knee,head=head,curl=(24,24))
         if look is not None: d['look']=(V(look),w)
         a=RD.Rider(h,lambda t:d); d['hands']=Lazy(lambda:s.arms(a,R,L)); a.turn=0
         fw=M.to_3x3()@V((0,-1,0)); a.d=dict(yaw=math.degrees(math.atan2(fw.x,-fw.y)),at=tuple(M.translation)[:2])

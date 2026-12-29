@@ -67,9 +67,9 @@ def rope(c,rx,ry,z0,z1,n=5,r=.013,yaw=0,name='rope'):
 def cuffs(a,b,Da,Db,r=.040):
     """handcuffs round two wrists. a, b: places, Da, Db: the way each forearm points"""
     for i,(c,d) in enumerate(((a,Da),(b,Db))):
-        c,d=V(c),V(d).normalized(); x=d.orthogonal().normalized(); y=d.cross(x); P=[tuple(c+(x*math.cos(t)+y*math.sin(t))*r) for t in np.linspace(0,2*pi,33)]; o=base.tube(P,.0075,m('ArPale'),10); o.name='cuff%d'%i
+        c,d=V(c),V(d).normalized(); x=d.orthogonal().normalized(); y=d.cross(x); P=[tuple(c+(x*math.cos(t)+y*math.sin(t))*r) for t in np.linspace(0,2*pi,33)]; o=base.tube(P,.0125,m('ArPale'),10); o.name='cuff%d'%i
     A,B=V(a),V(b); d=(B-A).normalized(); A,B=A+d*r,B-d*r; n=7
-    for i in range(n): t=(i+.5)/n; c=A.lerp(B,t)-V((0,0,.05*math.sin(pi*t))); P=[]; u=d; v=V((0,0,1)) if i%2 else d.cross(V((0,0,1))).normalized(); o=base.tube([tuple(c+u*.014*math.cos(q)+v*.008*math.sin(q)) for q in np.linspace(0,2*pi,17)],.0028,m('ArPale'),6); o.name='cuffchain'
+    for i in range(n): t=(i+.5)/n; c=A.lerp(B,t)-V((0,0,.05*math.sin(pi*t))); P=[]; u=d; v=V((0,0,1)) if i%2 else d.cross(V((0,0,1))).normalized(); o=base.tube([tuple(c+u*.014*math.cos(q)+v*.008*math.sin(q)) for q in np.linspace(0,2*pi,17)],.0050,m('ArPale'),6); o.name='cuffchain'
 def ruler(a,b,w=.05):
     a,b=V(a),V(b); d=b-a; L=d.length; g=root('ruler',Matrix.Translation(a)@Rz(math.degrees(math.atan2(d.y,d.x)))); cube((L/2,0,.004),(L,w,.006),'ArWhite','ruler_b',g,bevel=0); n=12
     for i in range(n+1): h=w*(.62 if i%2==0 else .36); cube((L*i/n*.96+L*.02,w/2-h/2,.0085),(.0035,h,.002),'PkInk','ruler_t',g,bevel=0)

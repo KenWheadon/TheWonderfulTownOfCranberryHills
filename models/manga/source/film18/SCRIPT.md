@@ -51,7 +51,7 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 | 13 | Two burglars climb in, with a sack that says NOT MINE. SHRIMP: Shoes off, please. / SALANDRA: They're robbing us! / SHRIMP: Less to dust. |
 | 14 | Full page. Chief Eel tied to a chair. SALANDRA: I kidnapped your boss! |
 | 15 | CHIEF: It's true. She did. / Shrimp looks at him. SALANDRA: And that's... / SHRIMP: ...one more for dinner. |
-| 16 | At the table, Chief Eel still tied up. CHIEF: Is it spaghetti? / SHRIMP: I don't make that anymore. / Nobody says anything. |
+| 16 | Chief Eel, still tied up, looks at the plate. CHIEF: Is it spaghetti? / SHRIMP: I don't make that anymore. / Nobody says anything. |
 | 17 | Night, the room nearly empty. SALANDRA: You're a great husband. / SHRIMP: Thank you. / SALANDRA: But you're a greater detective. |
 | 18 | The hat on its peg. / SHRIMP: I saw a crime that wasn't there. / SHRIMP: What kind of detective does that? |
 | 19 | SALANDRA: The only one who looks. / SALANDRA: A man was on fire. People asked if he was parking. / SALANDRA: You asked why. |
@@ -65,7 +65,7 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 | 27 | He measures: Six inches. / SHRIMP, to the cart: Who did this to you? / SQUEAK. SHRIMP: It's scared. |
 | 28 | SHRIMP: No footprints. / SHRIMP: No fingerprints. / He licks a finger and holds it up. |
 | 29 | The finger. / His eyes go right: Somebody's breathing. / A newspaper goes by. |
-| 30 | Full page. WHOOSH! His hat flies, leaves, papers, her dress, the unicorn's mane. |
+| 30 | Full page. WHOOSH! His hat flies, leaves, papers, both of them with their arms up. |
 | 31 | SALANDRA: He took your hat! / The cart rolls out by itself. SQUEAK. / Both of them stare: It was the wind. |
 | 32 | SHRIMP: He moved the cart. He let another man take the fall. / SALANDRA: And that's... / SHRIMP, hat on, gun out: ...a crime. |
 | 33 | SHRIMP: Freeze! / The wind blows on. / SHRIMP: He's getting away. |
@@ -77,5 +77,5 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 | 39 | He pushes it in again. CLINK. / Nobody breathes. It stays. / The unicorn has stopped crying. |
 | 40 | The front door opens: Honey, we're home. / An empty house, and Chief Eel on his chair: They took everything. |
 | 41 | Almost everything. The bill on the floor. SHRIMP: Counterfeit. / SHRIMP: Cookie crumbs. / SHRIMP, at the rope: And a kidnapping. |
-| 42 | SHRIMP: Three crimes. One suspect. / Salandra's face: Who? |
+| 42 | SHRIMP: Three crimes. One suspect. / SALANDRA: Who? / He looks at her. |
 | 43 | Full page. Handcuffs. SHRIMP: You're under arrest. SALANDRA: Oh... Shrimp Detective! I've missed you so much! |

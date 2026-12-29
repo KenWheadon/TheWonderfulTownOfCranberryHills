@@ -59,4 +59,5 @@ The second of the three, after the house husband and before the last one; the nu
 > And finally, the last chapter has to be about Salandra trying to convince Shrimp Detective, currently Shrimp Husband, to go back to being a detective. Because yes, he's a great husband, but he's a greater detective.
 
 - **Cast:** Shrimp Detective, Salandra, Chief Eel, the two burglars, the hot dog vendor, and the cart man and the unicorn from the end of the grocery chapter. Nobody is new.
-- **State:** script and rough pages in progress. Working title: House Arrest. Code: [`source/film18`](source/film18/SCRIPT.md).
+- **State:** the [script and rough pages](house-arrest-chapter-18-rough.pdf) are waiting for notes. Working title: House Arrest. Code: [`source/film18`](source/film18/HANDOFF.md).
+- **Additions, not the creator's:** she commits three crimes at home to win him back, the wind moved the cart and becomes spaghetti, Daniel comes back, and he arrests her at the end.
