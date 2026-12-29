@@ -37,31 +37,31 @@ Shrimp Detective; the Blind Cyclops, whose words come out as pastrami, with what
 | 07 | Full page. He leans out and shouts into the black tunnel. SHRIMP: Any crime in there? |
 | 08 | The tunnel. Silence. / A VOICE: ...No. / SHRIMP: He's lying. |
 | 09 | The train comes in. WHOOOOSH! / The doors open. ANNOUNCER: Mind the gap. |
-| 10 | He points his gun at the gap. SHRIMP: Why? What did it do? / The gap. Silence. |
+| 10 | He points his gun at the gap. SHRIMP: Why? What did it do? / The gap, seen from above, with the tips of his shoes at its edge. Silence. |
 | 11 | Full page. The train. Everybody sits quietly. He has both arms round a pole. "Five passengers. No crime. Suspicious." |
 | 12 | "Then we went in. I looked for crime." The windows are black. He has his face against one. / From outside, his eyes. SHRIMP: It's too dark. |
 | 13 | Full page, in the tunnel. Two burglars go by with a sack that says NOT MINE, and wave. BURGLAR: Evening. He looks straight over their heads. |
 | 14 | SHRIMP: Did you see that? / CYCLOPS, and a slice of pastrami: (See what?) / SHRIMP: Exactly. |
-| 15 | Full page, in the tunnel. The frogs run with armfuls of bread. The dealer's tongue goes in through the window and takes the baguette. "It was also too fast." |
-| 16 | SHRIMP: Did something go by? BREAD MAN, with an empty hand: My bread. / SHRIMP: Besides that. |
-| 17 | Full page, in the tunnel. "Then one came by that was faster than all the others." The Snail, with a cash machine on his back: Go. Go. Go. |
+| 15 | Full page, from the ground in the tunnel. A frog's tongue goes in through the window, over Shrimp Detective's hat, and takes the baguette. Another frog already has an armful. "It was also too fast." |
+| 16 | SHRIMP: Did something go by? BREAD MAN, holding up an empty hand: My bread. / SHRIMP: Besides that. |
+| 17 | Full page, from the rails. "Then one came by that was faster than all the others." The Snail, with a cash machine on his back: Go. Go. Go. |
 | 18 | SHRIMP, thrown back from the glass: What was THAT?! / CYCLOPS: (What was what?) / SHRIMP: He's quick. |
 | 19 | "Then I saw him." A man looks in through the black window. / "Trench coat. Hat down low. Shifty eyes." / "I knew that face. I'd shot it before." |
-| 20 | He draws. The man draws. SHRIMP: Nobody move. / They stand there. / SHRIMP: He's good. |
+| 20 | He draws. The man draws. SHRIMP: Nobody move. / Over his own gun: the man in the window points one back. / SHRIMP: He's good. |
 | 21 | The light goes out. Black page, eyes, voices. SHRIMP: Who turned off the lights? / Is this yours? / Not anymore. / Excuse me. / Got it. / Sorry. |
-| 22 | Full page. BANG! For one moment the shot lights up the train. Everybody is stealing something. His eyes are shut. |
+| 22 | Full page, seen from the window he shoots at. BANG! For one moment the shot lights up the train. Everybody is stealing something. His eyes are shut. |
 | 23 | The light is back. Everybody sits quietly, and there is less train. SHRIMP: Did anybody see anything? / No. No. (No.) No. / SHRIMP: Me neither. I had my eyes shut. |
-| 24 | The window is spaghetti. SHRIMP: Got him, though. / He puts his head through it. SHRIMP: Now I'll see everything. |
+| 24 | The hole in the window has started to turn into spaghetti. / Now all of it is. SHRIMP: Got him, though. / He puts his head through it. SHRIMP: Now I'll see everything. |
 | 25 | FWUMP! The wind pulls his hat down over his eyes. SHRIMP: Who's there? / Something red comes down the tunnel. |
 | 26 | Full page. Mr. Finley falls past, on fire, and lights the whole tunnel. It is full of crime, from one end to the other. FINLEY: I'm late! SHRIMP: It got warm. |
 | 27 | Dark again. He pushes up his hat. SHRIMP: Did I miss anything? / CYCLOPS: (I couldn't say.) |
-| 28 | He sits down next to him. "Crime could be anywhere down here." / SHRIMP: I look right at it, and I don't see it. / SHRIMP: I've gone blind to it. |
+| 28 | He sits down next to him. "Crime could be anywhere down here." / SHRIMP: I look right at it, and I don't see it. / From the tunnel: a burglar carries the red sack past his window. SHRIMP: I've gone blind to it. |
 | 29 | Full page. The Cyclops gives him a slice of pastrami. CYCLOPS: (You get used to it.) |
 | 30 | The map. The line goes on after LAST STREET, off the edge. SHRIMP: It keeps going. / LAST STREET. Everybody gets off with a piece of the train. He holds the door. SHRIMP: Have a nice evening. |
 | 31 | INSPECTOR: End of the line. / SHRIMP: Where does it go? INSPECTOR: Down. / SHRIMP: How far down? |
 | 32 | INSPECTOR: Nobody's ever stayed on. / SHRIMP: Then I'm staying on. |
-| 33 | INSPECTOR: Ticket, please. / SHRIMP: What ticket? / INSPECTOR: Riding without one is a crime. |
+| 33 | INSPECTOR: Ticket, please. / Over the inspector's shoulder, both hands empty. SHRIMP: What ticket? / INSPECTOR: Riding without one is a crime. |
 | 34 | Full page. His face. SHRIMP: A crime? |
 | 35 | "Literally three stops ago." He creeps under the bar. / The man in the window. SHRIMP: It was him. |
 | 36 | SHRIMP: You're under arrest. THE REFLECTION: You're under arrest. / CLICK. CLICK. His own handcuffs, his own wrists. |
-| 37 | Full page. He leads himself away. Behind him the empty train goes on into the dark. INSPECTOR: Sir, it's one coin. SHRIMP: He can tell that to the judge. |
+| 37 | Full page, from low down. He leads himself away in handcuffs. Behind him the empty train goes on into the dark. INSPECTOR: Sir, it's one coin. SHRIMP: He can tell that to the judge. |

@@ -15,7 +15,7 @@ Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 ## How it is built
 
 1. Make the workspace as in [chapter 17's hand-off](../film17/HANDOFF.md#how-it-is-built), with the folder `~/w/film18/`.
-2. From `../film17/` take `lot.py`, `unicorn.py`, `daniel.json`, `town.py`, `park.py` and `nest.py`, from `../film16/` take `house.py`, then lay this folder over it. Add `unicorn.npz` and `bill.png` from Mane Street.
+2. From `../film17/` take `lot.py`, `unicorn.py`, `daniel.json`, `town.py`, `park.py` and `nest.py`, from `../film16/` take `house.py`, then lay this folder over it. Add `unicorn.npz` and `bill.png` from Mane Street. Page 19 needs Mr. Finley: `~/w/av13/fin.blend` and `.json` from `../film13/avatars/bake_fin.py`.
 3. `cd ~/w; SC=.4 W=3 N=1 sh film18/render.sh 1a 2a` draws and inks roughs, `SC=.4 python film18/page.py 01` letters a page. Without `SC` it is full size. All roughs take about ten minutes on four cores.
 4. `PYTHONPATH=film18 python film18/review.py OUT.pdf SCRIPT.md` makes the PDF (it wants a folder `/tmp/pdf`).
 

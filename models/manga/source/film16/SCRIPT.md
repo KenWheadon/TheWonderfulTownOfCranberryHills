@@ -28,10 +28,10 @@ A stroke / is a new panel.
 | 06 | A heap of spaghetti with flowers in it. "OH." / "THAT WAS HER MOTHER'S." |
 | 07 | He looks from the spaghetti to the rug. / He sweeps it under. / He stands on the lump. "CLEAN." |
 | 08 | He vacuums. "THEN I NOTICED SOMEBODY WAS FOLLOWING ME." / The vacuum cleaner looks at him. / "BACK OFF." |
-| 09 | BANG! / "OH." |
+| 09 | BANG! From behind the vacuum cleaner. / Its lower half is spaghetti already. SHLORP! / "OH." |
 | 10 | "THEN I SAW HIM." His own hat and coat, in the corner. / "NOBODY MOVE." / The coat stand does not move. / "HE'S GOOD." |
-| 11 | Full page: BANG! |
-| 12 | A heap of spaghetti with his hat on it. / "I KNEW THAT GUY." |
+| 11 | Full page, over the shoulder of the man in the hat: BANG! |
+| 12 | The hat is in the air, and the coat is half spaghetti. SHLORP! / A heap of spaghetti with his hat on it. / "I KNEW THAT GUY." |
 | 13 | The rug is a hill now, and he stamps on it. / "I'M HOME." |
 | 14 | "WHERE IS THE VASE?" "I CLEANED IT." / "THE RUG LOOKS... FULLER." / "I FLUFFED IT." |
 | 15 | "THE CHIEF IS COMING TO DINNER." / "MY BOSS?" / "COOK HIM SOMETHING GOOD." |
@@ -42,10 +42,10 @@ A stroke / is a new panel.
 | 20 | The bullet is on its way. "OOPS." / "AW, MAN." SHLORP! |
 | 21 | Full page: the spaghetti in the yard, with the boy's red tie on it, and Shrimp Detective at the window. "OH." |
 | 22 | His roast is burnt. / "OH." / "SIX O'CLOCK." Chief Eel comes up the front path with a bottle of ketchup. |
-| 23 | The burnt roast. / The fresh spaghetti, steaming. / He looks from one to the other. / The Chief is closer. |
+| 23 | The burnt roast, from above. / The fresh spaghetti, steaming. / He looks from one to the other. / The Chief is closer, and he has brought ketchup. |
 | 24 | Full page: the spaghetti has never looked so good. |
 | 25 | "COME IN, CHIEF." "SOMETHING SMELLS GOOD." / The yard is empty: only the ball is left. |
 | 26 | Full page: Salandra, Shrimp Detective and Chief Eel at the table, eating spaghetti. "THIS IS GOOD." The rug is still a hill. |
 | 27 | "WHAT'S IN IT?" / "IT'S LOCAL." / Salandra finds a red tie on her fork. |
 | 28 | "WAIT. ISN'T THIS THE FISH-HEADED BUSINESSMAN'S KID?" / Shrimp Detective sweats. / Chief Eel stops chewing. |
-| 29 | Full page: "WE DON'T TALK ABOUT IT." |
+| 29 | Full page, from the empty side of the table: "WE DON'T TALK ABOUT IT." |

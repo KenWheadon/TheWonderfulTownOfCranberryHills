@@ -97,13 +97,13 @@ def burglars(x=0,y=-3.0,yaw=80,wave=1,z=TZ):
         S.stand('b1','burglar2',(x-.75,y+.05),yaw,look=(x+3,y,1.),R=H((.20,.36,.0),(0,1,.2),(-1,0,0),30),L=H((.20,.36,.0),(0,1,.2),(-1,0,0),30),face=E('calm'),clip='09_01',t0=.95,z=z)
         M=S.A['b0'].grip('Right',0).translation; W.sack(Tr((x+.18,y-.12,M.z+.02))@Rz(0),1.55)
     return g
-def loafers(x=0,y=-3.0,grab=None,z=TZ,who='dbq'):
+def loafers(x=0,y=-3.0,grab=None,z=TZ,who='dbq',bow=.16):
     """the frogs, in the bread business. grab: where the dealer's tongue ends"""
     def g(S):
         if 'd' in who:
             S.stand('d','deal',(x-.75,y+.05),112 if grab else 60,look=grab or (x+3,y,1.),R=REST,L=REST,face=dict(aa=1.,gape=.6,shock=.5) if grab else {},z=z)
             if grab:
-                a=V(S.A['d'].mouth(0)); b=V(grab); W.tongue([a.lerp(b,i/16)+V((.05*math.sin(i*.7),0,.16*math.sin(pi*i/16))) for i in range(17)],.022)
+                a=V(S.A['d'].mouth(0)); b=V(grab); W.tongue([a.lerp(b,i/16)+V((.05*math.sin(i*.7),0,bow*math.sin(pi*i/16))) for i in range(17)],.022)
         if 'b' in who: S.stand('b','boss',(x+.45,y-.1),20,look=(x+.2,y-4,1.1),R=H((.12,.36,-.22),(-.3,1,.1),(0,0,1),12),L=H((.12,.36,-.22),(-.3,1,.1),(0,0,1),12),face=dict(smile=1.),z=z); armful(S,'b')
         if 'q' in who: S.stand('q','big',(x+1.45,y+.1),-10,look=(x+1.2,y-4,1.1),R=H((.12,.36,-.22),(-.3,1,.1),(0,0,1),12),L=H((.12,.36,-.22),(-.3,1,.1),(0,0,1),12),face=dict(croak=1.),z=z); armful(S,'q')
         if 'k' in who: S.stand('k','small',(x+2.2,y),30,look=(x,y-3,1.),face=dict(smile=1.,shock=.6),z=z)
