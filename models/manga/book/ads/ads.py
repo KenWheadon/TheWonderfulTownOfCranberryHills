@@ -1,20 +1,21 @@
 """ads.py PAGE [OUT.png] : one of the Cranberry Hills ad pages for the Shrimp Detective print book.
 
     python ads.py 138    # page 1, after Angel Hair: the classifieds
-    python ads.py 176    # page 2, after Served Cold: magazine back page with coupons
+    python ads.py 176    # page 2, after Served Cold: the classifieds again, another layout
     python ads.py 257    # page 3, back extras: posters on a wall
 
 PAGE is the book page the ad sits on. It decides the layout (LAYOUT below), the bleed side and the
 printed page number, so a page can move, or a fourth can be added, by changing LAYOUT only.
 Writes ../pages/ad-PAGE.png at print size (2138 x 3075, 300 dpi, bleed on all sides of the file,
-lettering kept 150 px in from every edge). Art comes from print-art/ (chapters 1 to 6 and Fresh Pasta
-only) and cover/art/. Colours: ink, paper and red; Melikoi's blue only on his own ad.
+lettering kept 150 px in from every edge). The pictures on 138 and 176 are in art/: each is one business from a
+finished short, rendered again for its ad (README.md). Page 257 was dropped from the book. Colours: ink, paper and red; Melikoi's blue only on his own ad.
 """
 import os, sys, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build'))
 from design import *
 from PIL import ImageChops
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 PA = M + '/print-art/'
 BLUE = (24, 98, 222)
 LUCK = lambda s: f('LuckiestGuy-Regular.ttf', s)
@@ -81,121 +82,68 @@ def tape(im, cx, cy, rot, w=230, h=70):
     d.rectangle((0, 0, w - 1, h - 1), outline=(9, 9, 9, 90), width=2)
     t = t.rotate(rot, resample=Image.BICUBIC, expand=True); im.paste(t, (int(cx - t.width / 2), int(cy - t.height / 2)), t)
 
-# ------------------------------------------------------------------ page 1: the classifieds (after Angel Hair)
+# ------------------------------------------------------------------ the classifieds, pages 138 and 176
+def shot(im, name, r, fy=.5, border=8):
+    """a picture from ads/art (made by shoot.py and ink_ad.py from the finished shorts), cover-fit into box r"""
+    a = Image.open(os.path.join(HERE, 'art', name + '.png')).convert('RGB'); bw, bh = r[2] - r[0], r[3] - r[1]
+    s = max(bw / a.width, bh / a.height); a = a.resize((max(bw, round(a.width * s)), max(bh, round(a.height * s))), Image.LANCZOS)
+    x, y = (a.width - bw) // 2, int((a.height - bh) * fy); im.paste(a.crop((x, y, x + bw, y + bh)), (r[0], r[1]))
+    ImageDraw.Draw(im).rectangle(r, outline=K, width=border)
+
+def masthead(im, edition):
+    d = ImageDraw.Draw(im); X0, X1 = 170, W - 170
+    ctext(im, 'THE CRANBERRY HILLS', W / 2, 205, BANG(70)); ctext(im, 'CLASSIFIEDS', W / 2, 322, BANG(180))
+    d.rectangle((X0, 418, X1, 432), fill=K); d.rectangle((X0, 442, X1, 446), fill=K)
+    ctext(im, edition, W / 2, 477, CB(34)); d.rectangle((X0, 507, X1, 511), fill=K)
+
+def stack(im, items, x0, x1, y0, y1):
+    """centred lines, spread evenly between y0 and y1. items: (text, font function, size, colour)"""
+    d = ImageDraw.Draw(im); L = []
+    for t, fn, size, col in items:
+        fo = fit(t, fn, x1 - x0, size); b = d.textbbox((0, 0), t, font=fo); L.append((t, fo, col, b[1], b[3] - b[1]))
+    gap = (y1 - y0 - sum(l[4] for l in L)) / (len(L) + 1); y = y0 + gap
+    for t, fo, col, top, h in L: d.text(((x0 + x1) / 2, y - top), t, font=fo, fill=col, anchor='ma'); y += h + gap
+
+def ad(im, r, name, h, items, fy=.5):
+    """picture on top, words below"""
+    box(im, r, w=12); q = (r[0] + 26, r[1] + 26, r[2] - 26, r[1] + 26 + h); shot(im, name, q, fy); stack(im, items, r[0] + 36, r[2] - 36, q[3] + 2, r[3] - 14)
+
 def classifieds(n):
-    im = blank(); d = ImageDraw.Draw(im)
-    X0, X1 = 170, W - 170
-    # masthead
-    ctext(im, 'THE CRANBERRY HILLS', W / 2, 225, BANG(70))
-    ctext(im, 'CLASSIFIEDS', W / 2, 345, BANG(190))
-    d.rectangle((X0, 445, X1, 459), fill=K); d.rectangle((X0, 471, X1, 475), fill=K)
-    ctext(im, 'LATE EDITION  ·  PRICE: ONE MEATBALL  ·  PLEASE DO NOT STAND STILL WHILE READING', W / 2, 507, CB(34))
-    d.rectangle((X0, 538, X1, 542), fill=K)
-
-    # big ad: Tony's Pizza with the Eye Witness
-    r = (X0, 580, X1, 1390); box(im, r, w=12)
-    pic(im, 'chapter-4/34b', (r[0] + 30, r[1] + 30, r[0] + 820, r[3] - 30), fx=.5, fy=.42, zoom=1.0)
-    tx = r[0] + 870; tw = r[2] - 40 - tx
-    title(im, "TONY'S PIZZA", tx + tw / 2, r[1] + 140, 140, rot=-2)
-    y = lines(im, [('We have an open kitchen.', CB(66), K), ('You can see everything.', CB(66), R)], tx, r[1] + 270, tw, align='center')
-    d.line((tx + 60, y + 20, tx + tw - 60, y + 20), fill=K, width=5)
-    y = lines(im, [('Slices. Pies. Witnesses.', CI(48), K), ('Open till late. Booths by the window.', CB(40), K)], tx, y + 55, tw, align='center')
-    box(im, (tx + 20, r[3] - 190, tx + tw - 20, r[3] - 45), w=6)
-    para(im, 'Small print: do not watch the kitchen. Face the window.', tx + 45, r[3] - 168, tw - 90, CB(36), align='center')
-
-    # two middle ads
-    a = (X0, 1430, 1049, 2170); b = (1089, 1430, X1, 2170)
-    box(im, a, w=12)
-    pic(im, 'chapter-4/25b', (a[0] + 25, a[1] + 25, a[2] - 25, a[1] + 380), fx=.42, fy=.4, zoom=1.15)
-    ctext(im, 'DENNIS', (a[0] + a[2]) / 2, a[1] + 450, BANG(104))
-    ctext(im, 'ATTORNEY AT LAW', (a[0] + a[2]) / 2, a[1] + 530, CB(44), fill=R)
-    lines(im, [('"Objection! ...Lamp."', CI(46), K), ('Payment accepted in wool.', CB(40), K)], a[0] + 40, a[1] + 580, a[2] - a[0] - 80, align='center')
-
-    box(im, b, fill=R, w=12)
-    ctext(im, 'FIRST', (b[0] + b[2]) / 2, b[1] + 110, BANG(110), fill=WH, stroke=6, sfill=K)
-    ctext(im, 'NATIONAL BANK', (b[0] + b[2]) / 2, b[1] + 220, BANG(96), fill=WH, stroke=6, sfill=K)
-    ib = (b[0] + 45, b[1] + 300, b[2] - 45, b[3] - 45); box(im, ib, w=8)
-    lines(im, [('We just do cheeseburgers now.', BANG(76), K), ('Line forms on the left.', CB(42), K), ('"Next." —Brenda', CI(48), R)], ib[0] + 30, ib[1] + 40, ib[2] - ib[0] - 60, align='center')
-
-    # three small ads
-    cw = (X1 - X0 - 2 * 30) // 3; ys = (2210, 2640)
-    small = [("THE RUG EXCHANGE", [("Persian down forty.", CB(44), K), ("Buy the dip.", BANG(64), R)]),
-             ("MEGA MART RETURNS", [("Haunted?", BANG(64), R), ("Return it.", CB(44), K), ("Have a nice day.", CI(40), K)]),
-             ("LOST AND FOUND", [("Pearls.", BANG(64), R), ("Not those ones. The other pearls.", CB(40), K)])]
-    for i, (h, body) in enumerate(small):
-        x0 = X0 + i * (cw + 30); r = (x0, ys[0], x0 + cw, ys[1]); box(im, r, w=9)
-        d.rectangle((r[0], r[1], r[2], r[1] + 84), fill=K)
-        ctext(im, h, (r[0] + r[2]) / 2, r[1] + 44, fit(h, BANG, cw - 50, 58), fill=WH)
-        lines(im, body, r[0] + 30, r[1] + 120, cw - 60, align='center')
-    # pearls for the lost and found
-    for k in range(8):
-        cx = X0 + 2 * (cw + 30) + (cw - 7 * 64) // 2 + k * 64; cy = ys[1] - 52 + int(10 * math.sin(k))
-        d.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), fill=WH, outline=K, width=5); d.ellipse((cx - 12, cy - 13, cx - 4, cy - 5), fill=K)
-
-    # classified strip
-    d.rectangle((X0, 2680, X1, 2684), fill=K)
-    ads = ['FOR SALE: one stool. Innocent.', 'WANTED: a quiet night. Will pay.', 'FREE TO GOOD HOME: six bullets. Mostly used.']
-    cw2 = (X1 - X0) // 3
-    for i, t in enumerate(ads):
-        para(im, t, X0 + i * cw2 + 20, 2705, cw2 - 40, CB(34), align='center')
-        if i: d.line((X0 + i * cw2, 2700, X0 + i * cw2, 2820), fill=K, width=4)
+    im = blank(); X0, X1, G = 170, W - 170, 32
+    masthead(im, 'LATE EDITION  ·  PRICE: ONE MEATBALL  ·  PLEASE DO NOT STAND STILL WHILE READING')
+    # Tony's Pizza, full width
+    r = (X0, 542, X1, 1276); box(im, r, w=12); shot(im, 'pizza', (r[0] + 26, r[1] + 26, r[0] + 1026, r[3] - 26))
+    a, b = r[0] + 1060, r[2] - 40; title(im, "TONY'S PIZZA", (a + b) / 2, r[1] + 130, 126)
+    stack(im, [('We have an open kitchen.', CB, 60, K), ('YOU CAN SEE', BANG, 128, R), ('EVERYTHING.', BANG, 128, R), ('Please face the window.', CB, 60, K), ('No substitutions.', CI, 48, K)], a, b, r[1] + 225, r[3] - 30)
+    # the Rug Exchange and Dennis
+    ad(im, (X0, 1308, 1310, 2048), 'rugs', 470, [('PERSIAN DOWN FORTY. BUY THE DIP.', BANG, 100, R), ('Shag, Berber, bath mats. All sales final.', CB, 48, K)])
+    ad(im, (1310 + G, 1308, X1, 2048), 'dennis', 452, [('DENNIS', BANG, 104, K), ('ATTORNEY AT LAW', BANG, 62, R), ('Payment accepted in wool.', CB, 44, K)], fy=.9)
+    # three small ones
+    cw = (X1 - X0 - 2 * G) // 3; y0, y1 = 2080, 2842
+    for i, (name, items) in enumerate([
+        ('mart', [('MEGA MART RETURNS', BANG, 78, R), ('30 days. No exceptions.', CB, 46, K), ('Not even you.', CB, 46, K), ('Have a nice day.', CI, 44, K)]),
+        ('laundry', [('SUDS & DUDS', BANG, 98, R), ('LAUNDROMAT', BANG, 58, K), ('Wash $1.50. Quarters only.', CB, 44, K), ('Change machine: behind you.', CI, 44, K)]),
+        ('shoes', [('SOLE MATES SHOES', BANG, 84, R), ('Buy one pair, get one free.', CB, 46, K), ('Four feet? Perfect.', CB, 46, K), ('Today only.', CI, 44, K)])]):
+        x = X0 + i * (cw + G); ad(im, (x, y0, x + cw, y1), name, 368, items)
     return im
 
-# ------------------------------------------------------------------ page 2: magazine back page (after Served Cold)
 def magazine(n):
-    im = blank(K); d = ImageDraw.Draw(im)
-    sc = dots((W, H), step=22, r=4, col=(60, 60, 60)); im.paste(sc, (0, 0), sc)
-    X0, X1, G = 170, W - 170, 34
-
-    # Melikoi, full width, his blue
-    r = (X0, 170, X1, 1180); box(im, r, w=12)
-    pic(im, 'chapter-5/15a', (r[0] + 25, r[1] + 25, r[0] + 860, r[3] - 25), fx=.48, fy=.43, zoom=1.25)
-    tx = r[0] + 900; tw = r[2] - 30 - tx
-    ctext(im, 'MELIKOI', tx + tw / 2, r[1] + 150, fit('MELIKOI', BANG, tw, 230), fill=BLUE, stroke=8, sfill=K)
-    ctext(im, 'ALSO A DETECTIVE', tx + tw / 2, r[1] + 300, fit('ALSO A DETECTIVE', BANG, tw - 20, 100), fill=K)
-    d.line((tx + 40, r[1] + 375, tx + tw - 40, r[1] + 375), fill=BLUE, width=8)
-    y = lines(im, [('14 Brine Street, 2nd floor.', CB(52), K), ('Whatever it was:', CB(52), K), ('I did it.', BANG(120), BLUE)], tx, r[1] + 420, tw, align='center')
-    para(im, 'Walk-ins welcome. Confessions while you wait.', tx + 10, r[3] - 120, tw - 20, CI(40), align='center')
-
-    # two rows of two
-    cw = (X1 - X0 - G) // 2; r1 = (1214, 1760); r2 = (1794, 2340)
-    # Dot's Laundromat
-    a = (X0, r1[0], X0 + cw, r1[1]); box(im, a, fill=R, w=12)
-    ctext(im, "DOT'S", (a[0] + a[2]) / 2, a[1] + 105, BANG(130), fill=WH, stroke=7, sfill=K)
-    ctext(im, 'LAUNDROMAT', (a[0] + a[2]) / 2, a[1] + 225, BANG(100), fill=WH, stroke=7, sfill=K)
-    ib = (a[0] + 45, a[1] + 300, a[2] - 45, a[3] - 45); box(im, ib, w=8)
-    lines(im, [('Open all night.', CB(46), K), ('The change machine is behind you.', BANG(58), R)], ib[0] + 25, ib[1] + 30, ib[2] - ib[0] - 50, align='center')
-    # Gary's Vending
-    b = (X0 + cw + G, r1[0], X1, r1[1]); box(im, b, w=12)
-    ctext(im, "GARY'S VENDING", (b[0] + b[2]) / 2, b[1] + 95, fit("GARY'S VENDING", BANG, cw - 60, 110))
-    for k in range(5):          # a row of vending buttons
-        cx = b[0] + 120 + k * (cw - 240) / 4; d.rounded_rectangle((cx - 52, b[1] + 175, cx + 52, b[1] + 245), radius=14, fill=R if k == 2 else WH, outline=K, width=6)
-        ctext(im, 'ABCDE'[k] + '1', cx, b[1] + 210, CB(38), fill=WH if k == 2 else K)
-    lines(im, [("It's ducks.", BANG(92), K), ("It's always been ducks.", CB(48), R)], b[0] + 40, b[1] + 300, cw - 80, align='center')
-
-    # Bureau of Forms
-    a = (X0, r2[0], X0 + cw, r2[1]); box(im, a, w=12)
-    d.rectangle((a[0], a[1], a[2], a[1] + 120), fill=K)
-    ctext(im, 'BUREAU OF FORMS', (a[0] + a[2]) / 2, a[1] + 62, fit('BUREAU OF FORMS', BANG, cw - 60, 100), fill=WH)
-    y = lines(im, [('Form 9 is due by five.', CB(50), K), ('Window two. Basement.', CB(50), K), ('Follow the beans.', BANG(80), R)], a[0] + 40, a[1] + 160, cw - 80, align='center')
-    stamp(im, 'RECEIVED', a[2] - 150, a[3] - 70, 60, rot=-9)
-    # Fire Department, with the hydrant
-    b = (X0 + cw + G, r2[0], X1, r2[1]); box(im, b, w=12)
-    pic(im, 'chapter-5/3c', (b[0] + 25, b[1] + 25, b[0] + 330, b[3] - 25), fx=.5, fy=.55, zoom=1.0)
-    tx = b[0] + 360; tw = b[2] - 30 - tx
-    ctext(im, 'CRANBERRY HILLS', tx + tw / 2, b[1] + 70, fit('CRANBERRY HILLS', BANG, tw, 70), fill=R)
-    ctext(im, 'FIRE DEPT.', tx + tw / 2, b[1] + 160, fit('FIRE DEPT.', BANG, tw, 120))
-    lines(im, [('We started it.', CB(44), K), ('We put it out.', CB(44), K), ("At least we're doing a job.", CI(42), R)], tx, b[1] + 250, tw, align='center')
-
-    # coupon
-    c = (X0, 2400, X1, 2830); box(im, c, w=0); d.rectangle(c, fill=WH)
-    dashed(im, (c[0] + 18, c[1] + 18, c[2] - 18, c[3] - 18)); scissors(im, c[0] + 18, c[1] + 120, 1.1, rot=-90)
-    d.rectangle((c[0] + 60, c[1] + 60, c[0] + 560, c[3] - 60), fill=R)
-    ctext(im, 'NOW', c[0] + 310, c[1] + 160, BANG(120), fill=WH, stroke=6, sfill=K)
-    ctext(im, 'SHOWING', c[0] + 310, c[1] + 275, BANG(110), fill=WH, stroke=6, sfill=K)
-    tx = c[0] + 600; tw = c[2] - 60 - tx
-    ctext(im, 'SPAGHETTI HANDS 2', tx + tw / 2, c[1] + 110, fit('SPAGHETTI HANDS 2', BANG, tw, 130))
-    lines(im, [('Twelve dollars a llama.', CB(56), R), ('Clip this coupon. Save nothing. Act natural.', CB(40), K)], tx, c[1] + 190, tw, align='center')
+    im = blank(); X0, X1, G = 170, W - 170, 32
+    masthead(im, 'MORNING EDITION  ·  PRICE: STILL ONE MEATBALL  ·  NO LOITERING NEAR THIS NEWSPAPER')
+    # the vending machine, a tall one down the left, with a close look at the goods
+    m = X0 + 660; r = (X0, 542, m, 1882); box(im, r, w=12); shot(im, 'gary', (r[0] + 26, r[1] + 26, r[2] - 26, r[1] + 716), .12); shot(im, 'ducks', (r[0] + 26, r[1] + 742, r[2] - 26, r[1] + 1050))
+    stack(im, [("GARY'S SNACKS", BANG, 108, R), ('Chips. Candy. Water.', CB, 50, K), ("It's ducks. It's always been ducks.", CI, 44, K)], r[0] + 36, r[2] - 36, r[1] + 1052, r[3] - 14)
+    # Melikoi: his blue
+    r = (m + G, 542, X1, 1212); box(im, r, w=12); shot(im, 'melikoi', (r[0] + 26, r[1] + 26, r[0] + 586, r[3] - 26)); a, b = r[0] + 612, r[2] - 34
+    ctext(im, 'MELIKOI', (a + b) / 2, r[1] + 110, fit('MELIKOI', BANG, b - a - 20, 170), fill=BLUE, stroke=7, sfill=K)
+    stack(im, [('ALSO A DETECTIVE', BANG, 66, K), ('Whatever it was:', CB, 50, K), ('I DID IT.', BANG, 140, BLUE), ('14 Brine Street,', CB, 46, K), ('2nd floor', CB, 46, K), ('Come hunt me.', CI, 46, K)], a, b, r[1] + 190, r[3] - 24)
+    # the bank
+    r = (m + G, 1244, X1, 1882); box(im, r, w=12); shot(im, 'bank', (r[2] - 586, r[1] + 26, r[2] - 26, r[3] - 26)); a, b = r[0] + 34, r[2] - 612
+    stack(im, [('FIRST', BANG, 120, R), ('NATIONAL BANK', BANG, 92, R), ('Your money is safe.', CB, 50, K), ('You cannot have it.', CB, 50, K), ('One window open.', CI, 44, K), ('"NEXT."', BANG, 90, K)], a, b, r[1] + 20, r[3] - 20)
+    # sushi bar and diner
+    cw = (X1 - X0 - G) // 2; y0, y1 = 1914, 2842
+    ad(im, (X0, y0, X0 + cw, y1), 'sushi', 580, [('OMAKASE SUSHI BAR', BANG, 104, R), ('You do not order. He decides.', CB, 56, K), ('Eight seats. One knife.', CI, 50, K)])
+    ad(im, (X1 - cw, y0, X1, y1), 'diner', 580, [("DOREEN'S DINER", BANG, 104, R), ('Lunch ends at 2:00. Soup is ready at 2:00.', CB, 56, K), ("Don't be late.", CI, 50, K)])
     return im
 
 # ------------------------------------------------------------------ page 3: posters on a wall (back extras)
