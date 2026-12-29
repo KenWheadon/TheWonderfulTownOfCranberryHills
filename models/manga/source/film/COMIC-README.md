@@ -111,3 +111,15 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - The boy is on the last page, which he is not in the film: Mom's own rule comes back at her. `who='kid'` on role `o` makes him there.
 - It has the last place in `SPAN` in `trim.py`. When chapters are added before it, run `page.py` again for the page numbers; nothing needs a render.
 - The inked pictures are in [`print-art/fresh-pasta`](../../print-art/), so the words can change without a render.
+
+## Chapter 8, Root Cause
+`film8/` is laid over the film's own `film/` (`setup_film.py root-cause`), with links to the shared scripts in `film/`. 42 pages, 94 panels. Its ink rules are the `BOOK=='8'` lines in `ink.py`. Changed film files: `film.py` (`R.A`, `R.T`, `R.hits`) and `hunt.py` (thicker noodles, so they read in print).
+
+- Red is for him, his bullets, the noisy man's things (T-shirt, drums, speaker caps, megaphones), the last word on the label, and the fire.
+- `turns.tidy` runs on every panel, `turns.mow` takes away grass that stands in front, `turns.only` leaves the people and what you name, `turns.hidden` takes a person out. `turns.cu` also takes `'gun'` and `'@visage'`, the tree's face.
+- Lines keep away from printed words (label, sack, book), or small type fills in.
+- His tail reads as something else when it hangs straight behind or under him. Turn him, or hide it (`notail` in `panels.py`).
+- The tear is drawn in `letters.py` (`tear()`), because the film's own is too small for ink.
+- Three full-size renders at once need about 11 GB. Do not ink at the same time on a 16 GB machine.
+- The inked pictures are in [`print-art/chapter-8`](../../print-art/), so the words can change without a render.
+- Words that differ from the film: "First, I got my hat back." and "That was the easy part." (chapter 7 ends without his hat), "A minute later.", "Literally one chapter ago." with a picture of the mime from Noise Complaint. The ending is in another order: the three "Dun!"s come first, and "I was gone one night." has the last page to itself.

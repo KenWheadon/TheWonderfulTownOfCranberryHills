@@ -1,7 +1,7 @@
 """comic.py PANEL [PANEL..] : renders the art passes of one comic panel to ~/w/art/PANEL_{b,g}.exr (b: light and colour, g: crisp geometry for the ink lines)"""
 import bpy,sys,os,copy,time
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
-if os.path.basename(H)[4:] in('3','4','5','6','7'): os.environ['FILM_VO']=os.path.expanduser(f'~/w/c{os.path.basename(H)[4:]}/vo/')      # its recordings share names with chapter 2's
+if os.path.basename(H)[4:] in('3','4','5','6','7','8'): os.environ['FILM_VO']=os.path.expanduser(f'~/w/c{os.path.basename(H)[4:]}/vo/')      # its recordings share names with chapter 2's
 import film as F
 from shots import SHOTS
 from panels import PANELS

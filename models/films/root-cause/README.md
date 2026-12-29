@@ -16,6 +16,7 @@ python film.py board --shot S01
 - Storyboard: [storyboard.jpg](storyboard.jpg)
 - Every line and voice setting: [`lines.py`](film/lines.py). Voice recordings: [`vo/`](vo/), one file per line
 - Word timings for lip sync: [`words.json`](film/words.json)
+- Manga: [chapter 8](../../manga/root-cause-chapter-8.pdf), 42 pages
 - Notes from the build: [`film/README.md`](film/README.md)
 - The bullet tree and its face, the hill, the woods, the tunnel, the cave and digging: [`roots.py`](film/roots.py)
 - The burglars, the tree's tears and the burning city: [`hunt.py`](film/hunt.py)

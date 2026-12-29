@@ -17,3 +17,5 @@ Needs `numpy pillow opencv-python img2pdf`.
 `chapter-3/` holds the same for Finger Food. Its commands are the same with `film3`, `~/w/art3`, `~/w/pages3` and `3`. `33a.npz` says which pixels are hands, for the motion blur of the wave.
 
 `fresh-pasta/` holds the same for the bonus comic. Its commands are the same with `filmfp`, `~/w/artfp`, `~/w/pagesfp` and `fp`.
+
+`chapter-8/` holds the same for Root Cause. Its commands are the same with `film8`, `~/w/art8`, `~/w/pages8`, `8` and `Root Cause`.
