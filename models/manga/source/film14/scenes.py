@@ -129,6 +129,19 @@ def game(o='smile',d={},extra=None,victim=1,pile=0,top=None,**k):
         if pile: q=LT.pile((0,.62),.46,.40,seed=9)
         if extra: extra(s)
     return f
+def beat(n):
+    """the big one's dream, before the mountain: one policeman, one heap, a hill"""
+    @env(**FLAT)
+    def f(s):
+        T=(.95,0,1.22); frogs(s,'g',None,'calm',dict(g=dict(at=(-1.05,0),yaw=90,look=(1.,0,1.3),face=dict(smile=1.4,croak=.7),aim=T,L=REST['L']))); LT.napkin(s.A['g'].p); s.A['g'].bake([1])
+        if n==0: s.stand('o','o',(.95,0),-90,look=(-1,0,1.5),face=E['shock'],**UP); sling(s,0,None,T,.5,'bullet',2.6)
+        if n==1: q=LT.pile((1.,0),.50,.44,seed=5); LT.cap((.98,-.02,q.top()-.02),(8,-14,60),k=1.4)
+        if n==2:
+            q=LT.pile((1.45,.2),1.0,1.05,n=1000,meat=8,seed=8,rad=.0085); r=random.Random(4)
+            for a,u in((-112,.10),(-60,.55),(-120,.62)): R=1.0*u; z=1.05*max(0,1-u**2.1)**.85; LT.cap((1.45+R*math.cos(math.radians(a)),.2+R*math.sin(math.radians(a)),z+.03),(18*u+10,r.uniform(-20,20),r.uniform(-50,50)),k=1.6)
+    return f
+@env(**FLAT)
+def onebutton(s): LT.button(Tr((0,0,1.2))@Rx(78)@Ry(12),30)
 @env(**FLAT)
 def feast(s):
     """a mountain of spaghetti that was a police department, and one diner"""
@@ -181,6 +194,7 @@ def gunshow(kind):
         import shrimp as S
         B=Tr((0,0,1.2))@Rz(-90)@Matrix.Scale(4,4)
         if kind=='permit': S.revolver().matrix_world=B; LT.roll(B@Tr((0,-.375,.074)),.10,.0135); return
+        if kind=='crust': S.revolver().matrix_world=B; LT.slice_(B@Tr((0,-.355,.074))@Rz(90)@Rx(4),4*.32); return
         g,c=S.revolver(True); g.matrix_world=B; C=B@Tr((.052,-.066,.040)); c.matrix_world=C; LT.button(C@Tr((.0205*math.cos(pi/6),.078,.0205*math.sin(pi/6)+.004))@Rx(-72),1.5)
     return f
 OVER=dict(R=H((.10,.14,.52),(-.25,.1,1),(-1,0,.1),18,(1,.1,.0)),L=H((.10,.14,.52),(-.25,.1,1),(-1,0,.1),18,(1,.1,.0)))
