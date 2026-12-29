@@ -107,12 +107,19 @@ def ink(pid,save=True):
         Al=cv2.GaussianBlur(A,(0,0),max(.6,2.*SC)); sk=M('Skin','skin'); hr=M('hair','eyebrows'); wear=M('outfit_male_casualsuit','outfit_female_casualsuit','outfit_male_elegantsuit'); sh=V<q[0]*.9
         cov=np.where(M('PkW','PkPaper','PkPad','PkRope','PkS','PkFur','PkSteel'),np.where(sh,.13,0.),cov); cov=np.where(M('PkG'),np.where(sh,.62,.34),cov); cov=np.where(M('PkK','PkInk','PkBack'),1.,cov); cov=np.where(M('PkGround'),np.where(sh,.62,p.get('floor',.18)),cov); cov=np.where(M('PkBulb','PkMoon'),0.,cov)
         cov=np.where(wear,np.where(Al<.050,1.,np.where(Al<.10,.55,np.where(Al<.22,.30,np.where(V<q[0]*.7,.18,0)))),cov); cov=np.where(sk&(Al<.19),np.maximum(cov,.30),cov); cov=np.where(hr,np.where(Al<.055,1.,np.where(Al<.13,.55,.13)),cov); cov=np.where(M('Petal','Pearl'),0.,cov); cov=np.where(pasta,np.minimum(cov,.13),cov)
-    if BOOK in('13','18'):      # the street by day: a white sky, pale houses with black windows, a grey road. Fire is red
+    if BOOK=='13':      # the street by day: a white sky, pale houses with black windows, a grey road. Fire is red
         bl=lambda q,s:cv2.GaussianBlur(q.astype(np.float32),(0,0),max(.6,s*SC)); sh=V<q[0]*.9; far=dep>p.get('far',30)
         for n,v in dict(TnWall=np.where(sh,.24,p.get('wall',0.)),TnTrim=np.where(sh,.18,0.),TnWin=1.,TnGlass=p.get('glass',.13),PkAwn=.34,TnRoad=np.where(sh,.50,p.get('floor',.13)),TnWalk=np.where(sh,.24,0.),PkW=np.where(sh,.13,0.),PkPaper=np.where(sh,.13,0.),PkS=np.where(sh,.34,.13),PkG=np.where(sh,.62,.34),PkBul=0.,PkTear=0.,PkSmoke=0.,PkMoon=0.,FlW=0.,
             crust=.24,eelskin=np.where(sh,.50,.24),eel_skin=np.where(sh,.50,.24),dryfin=.50,flake=0.,gum=.34,tooth=0.,lid=.34,finmale=np.where(V<q[2],1.,.72),finshoes=1.,mouth=1.,throat=1.,kfr=.62,sdst=.13,ssteel=np.where(sh,.34,.0),s_plate=0.).items(): m_=M(n); cov=np.where(m_,v,cov)
         cov=np.where(M('PkK','PkInk','PkHole','PkBack','srub','sdark'),1.,cov); cov=np.where(pasta,np.minimum(cov,.13),cov)
         for k_,v_ in p.get('flat',{}).items(): cov=np.where(M(k_),v_,cov)
+    if BOOK in('17','18'):      # the market and its parking lot by day: white sky, pale walls, a light grey road. Everybody's own clothes
+        Al=cv2.GaussianBlur(A,(0,0),max(.6,2.*SC)); sh=V<q[0]*.9; sk=M('Skin','skin'); hr=M('hair','eyebrows'); wear=M('outfit_male_casualsuit','outfit_female_casualsuit','outfit_male_elegantsuit','outfit_female_sportsuit')
+        for n,v in dict(TnWall=np.where(sh,.18,p.get('wall',0.)),TnTrim=np.where(sh,.18,0.),TnWin=1.,TnGlass=p.get('glass',.13),TnRoad=np.where(sh,.34,p.get('floor',.05)),TnWalk=np.where(sh,.24,0.),PkW=np.where(sh,.13,0.),PkPaper=np.where(sh,.13,0.),LtW=0.,PkS=np.where(sh,.34,.13),PkG=np.where(sh,.62,.34),PkBul=0.,PkTear=0.,PkWood=np.where(sh,.34,.18),
+            LtGrey=np.where(sh,.50,.30),LtPale=np.where(sh,.24,.08),LtCar0=np.where(sh,.18,0.),LtCar2=np.where(sh,.50,.30),Coat=np.where(sh,.13,0.),Horn=np.where(sh,.18,0.),Egg=np.where(sh,.13,0.),ShTile=np.where(sh,.18,p.get('tile',.06)),ShBoard=np.where(sh,.34,.13),ShBack=p.get('back',.24),ShW=np.where(sh,.13,0.),ShL=np.where(sh,.30,.13),ShG=np.where(sh,.50,.34)).items(): cov=np.where(M(n),v,cov)
+        cov=np.where(wear,np.where(Al<.050,1.,np.where(Al<.10,.55,np.where(Al<.22,.30,np.where(V<q[0]*.7,.18,0)))),cov); cov=np.where(sk&(Al<.19),np.maximum(np.where(sh,.46,.30),.30),cov); cov=np.where(hr,np.where(Al<.055,1.,np.where(Al<.13,.55,.13)),cov); cov=np.where(M('Petal','Pearl','CopWhite','BadgeGold','TagW','Tag')&~M('TagInk','TagRed'),0.,cov)
+        bl_=cv2.GaussianBlur((alb[...,2]-alb[...,0]).astype(np.float32),(0,0),max(.8,3*SC)); cov=np.where(M('DanSuit'),np.where(bl_>p.get('shirt',.035),np.where(sh,.18,0.),np.where(sh,.55,.34)),cov); cov=np.where(M('GuardSuit'),np.where(sh,1.,.72),cov); cov=np.where(M('ToddSuit'),np.where(sh,.24,.0),cov)
+        cov=np.where(M('PkK','PkInk','PkBack','LtWire','LtWheel','LtCar1','LtCarW','LtDoor','UEye','ShK','Kit','TagInk'),1.,cov); cov=np.where(pasta,np.minimum(cov,.13),cov); cov=np.where(M('Bill'),np.where(A<.32,1.,0.),cov)
     if BOOK=='18':      # the house by day and the parking lot: pale rooms, so that people stand out. Everybody keeps the tone of their own clothes
         Al=cv2.GaussianBlur(A,(0,0),max(.6,2.*SC)); sk=M('Skin','skin'); hr=M('hair','eyebrows','Tache'); wear=M('outfit_male_casualsuit','outfit_female_casualsuit','outfit_male_elegantsuit'); sh=V<q[0]*.9
         cov=np.where(wear,np.where(Al<.050,1.,np.where(Al<.10,.55,np.where(Al<.22,.30,np.where(V<q[0]*.7,.18,0)))),cov); cov=np.where(sk&(Al<.19),np.maximum(cov,.30),cov); cov=np.where(sk&(Al<.022),1.,cov); cov=np.where(hr,np.where(Al<.055,1.,np.where(Al<.13,.55,.13)),cov)
@@ -166,8 +173,9 @@ def ink(pid,save=True):
     if BOOK=='8': I&=~(cv2.dilate(M('LabelInk','LabelRed','SackInk','BagInk','book').astype(np.uint8),np.ones((max(9,int(17*SC)),)*2))>0)&~(M('LabelWhite')&(cv2.dilate(M('LabelGreen').astype(np.uint8),np.ones((5,5)))>0))
     if BOOK=='11': I&=~(M('Pk')&~M('PkGround')&(dep>p.get('thin',11)))      # far rides are white and red on the night; an outline would eat them
     if BOOK=='11': I&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((max(5,int(9*SC)),)*2))>0)
-    if BOOK in('13','18'):
+    if BOOK=='13':
         I&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((max(5,int(9*SC)),)*2))>0); fw=M('FlW')|M('FlR'); I&=~(cv2.erode(fw.astype(np.uint8),np.ones((3,3)))>0); I|=line(M('FlW')&(idm>0),1.4*lw,.13)
+    if BOOK in('17','18'): I&=~(cv2.dilate(M('PkInk','PkInkR','TagInk','LtW').astype(np.uint8),np.ones((max(7,int(29*SC)|1),)*2))>0); I&=~M('LtWire')&~(M('Bill')&~(ido>0))
     if NC: I&=~(cv2.dilate(M('InkF','BagInk').astype(np.uint8),np.ones((5,5)))>0)&~(M('form','book')&~M('books'))
     if BOOK=='12': I&=~(cv2.dilate(M('InkB','Gilt').astype(np.uint8),np.ones((5,5)))>0)&~M('warrant')
     if BOOK=='14': I&=~M('permit')|(ido>0)
@@ -204,7 +212,10 @@ def ink(pid,save=True):
         g=np.random.default_rng(len(pid)*7+w); st=np.zeros((H,W),np.uint8)
         for x,y,s in zip(g.uniform(0,W,p.get('stars',70)),g.uniform(0,H,p.get('stars',70)),g.uniform(0,1,p.get('stars',70))): cv2.circle(st,(int(x),int(y)),max(1,int((3+7*s**5)*SC)),1,-1,cv2.LINE_AA)
         K=np.where((st>0)&sky,0,K)
-    if BOOK in('13','18'):      # red is the fire, his face, his go-kart and the eel's suit
+    if BOOK in('17','18'):      # red is him, his apron, prices, ketchup, the awnings and the unicorn's mane
+        rd=M('PkR','PkInkR','LtRed','LtApron','UHair','RedFelt','ShR','TagRed','Suit'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.22)&~M('PkInkR')),1,0),K); K=np.where(M('LtWire','UEye'),np.where(M('UEye')&(Gz>1.2),0,1),K)
+    if BOOK=='13':      # red is the fire, his face, his go-kart and the eel's suit
+    if BOOK=='13':      # red is the fire, his face, his go-kart and the eel's suit
         rd=M('FlR','kred','fishskin','fin_skin','PkR','PkInkR','RedFelt')|(M('suit')&~M('suitx')); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.30)&~M('FlR','PkInkR')),1,0),K); K=np.where(wl&rd,0,K); K=np.where(M('FlW')&~I,0,K)
     if BOOK=='18':      # red is him, her dress and hat, the crayon, the apron and the jar's lid
         rd=M('ArRed','outfit_toigo_halter','ApronR','KetB'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|(V<q[0]*.30),1,0),K); K=np.where(wl&rd,0,K); I0=cv2.dilate(M('PkInkR').astype(np.uint8),np.ones((max(3,int(7*SC)),)*2))>0; K=np.where(I0&M('ArWhite'),0,K)
@@ -228,7 +239,7 @@ def ink(pid,save=True):
             if st_[j_,4]<.2*st_[1:,4].max(): continue
             R_=st_[1:,2:4].max()/2; c_=tuple(int(round(v)) for v in ce_[j_]); e_=np.zeros((H,W),np.uint8); cv2.circle(e_,c_,int(R_*.60),1,max(2,int(R_*.10)),cv2.LINE_AA); cv2.circle(e_,c_,int(R_*.24),1,-1,cv2.LINE_AA); K=np.where((e_>0)&ey,1,K)
     if BOOK=='9': K=np.where(cw>0,0,K)
-    if BOOK=='9':      # `face` in a panel: a face drawn by its form, not by the light in the scene. {material: tone of the skin}; finer dots than any wall, black features, white eyes and lights
+    if BOOK in('9','17','18'):      # `face` in a panel: a face drawn by its form, not by the light in the scene. {material: tone of the skin}; finer dots than any wall, black features, white eyes and lights
         for k_,t_ in p.get('face',{}).items():
             fm=np.isin(mi,[i for i,n in enumerate(names) if n==k_]); u_=(max(.45,SC))*p.get('fs',1.); g_=lambda q,s:cv2.GaussianBlur(q.astype(np.float32),(0,0),max(.5,s*u_)); suf=k_[4:]; own=lambda *q:np.isin(mi,[i for i,n in enumerate(names) if n in[x+suf for x in q]])
             if not fm.any(): continue
@@ -275,7 +286,7 @@ def ink(pid,save=True):
         if pi_.any(): K=np.where(pi_,(alb.max(2)<.25)*1.,K); rp=pi_&(alb[...,0]-alb[...,2]>.25); bp=pi_&(alb[...,2]-alb[...,0]>.25); blue|=bp; red=np.where(pi_,(bp|rp)*1.,red)
     if p.get('rim'):      # a white edge round these people, so that black uniforms stand out from a dark band
         fo=set(J.get('rim',[])); pm=np.isin(oi,[i for i,n in enumerate(on) if n in fo]).astype(np.uint8); e=max(5,int(26*SC)|1); r=(cv2.dilate(pm,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(e,e)))>0)&(pm==0)&(dep>.05); K=np.where(r,0,K); red=np.where(r,0,red)
-    if BOOK=='9' and not p.get('ground') and not p.get('solid'):      # a white edge round every person and what he holds, against anything that stands more than a hand behind him, another person too
+    if BOOK in('9','17','18') and not p.get('ground') and not p.get('solid'):      # a white edge round every person and what he holds, against anything that stands more than a hand behind him, another person too
         fo=set(J.get('fg',[])); pm=np.isin(oi,[i for i,n in enumerate(on) if n in fo or n.startswith(p.get('edge',()))])&~thin; e=max(3,int(p.get('ew',17)*SC)|1); far=np.where(sky|(dep<=0),1e3,dep); nd=cv2.erode(np.where(pm,far,1e4).astype(np.float32),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(e,e))); r=(nd<9e3)&(far-nd>.12+.05*nd)&~thin&~shell; K=np.where(r,0,K); red=np.where(r,0,red); blue&=~r
     if p.get('outl'): n=p['outl']; pm=(pasta*1).astype(np.uint8); r=(cv2.dilate(pm,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*n+1,2*n+1)))>0)&~cv2.morphologyEx(pm,cv2.MORPH_CLOSE,np.ones((9,9))).astype(bool); K=np.where(r,1,K)
     if p.get('noblue'): red=np.where(blue,0,red); K=np.where(blue,np.maximum(K,screen(H,W,np.full((H,W),.46,np.float32),p.get('pitch',7)*2)),K); blue[:]=False      # the same memory, seen by somebody who sees no colour
