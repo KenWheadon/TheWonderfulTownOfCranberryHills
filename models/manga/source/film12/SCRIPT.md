@@ -1,8 +1,8 @@
 # Chapter 12, draft script: BENCH WARRANT
 
-First draft. Ken has not seen it. Working title **Bench Warrant**; alternatives **Court Bouillon** (a real broth for poaching shrimp) and **Open and Shut**.
+Second draft, drawn as rough pages. It waits for Ken's okay before the full-size render. Working title **Bench Warrant**; alternatives **Court Bouillon** (a real broth for poaching shrimp) and **Open and Shut**.
 
-36 pages: the cover and 35. Nothing is drawn yet.
+37 pages: the cover and 36.
 
 ## The idea behind the jokes
 
@@ -23,46 +23,47 @@ Shrimp Detective; Judge Berber; the Prosecutor; Dennis the moth, asleep; Eye Wit
 
 | Page | Panels and words |
 |---|---|
-| 00 | Cover. Red ground, white circle. He stands with his gun on a wooden bench. BENCH WARRANT |
-| 01 | His office, night. Two officers in the door. Caption: "THEY SENT TWO OFFICERS." "IT HAD TO BE BIG." / Officer, holding a paper: "WE HAVE A BENCH WARRANT." |
-| 02 | The paper, large: BENCH WARRANT, by order of Pasta Court / His face: "WHAT DID IT DO?" |
-| 03 | The officers look at each other: "...IT'S FOR YOU." / Splash with the title. He takes it: "I'LL TAKE THE CASE." |
-| 04 | Full page. The courtroom down the aisle, sign PASTA COURT. Caption: "THE NEXT MORNING." Officer: "ALL RISE! PASTA COURT IS NOW IN SESSION." |
-| 05 | Judge: "BE SEATED." / Rows of benches over his shoulder / His eyes. Captions: "BENCHES." "A WHOLE ROOM OF THEM." "THE WARRANT DIDN'T SAY WHICH ONE." |
-| 06 | Judge: "YOU ARE ACCUSED OF TURNING HALF THIS TOWN INTO SPAGHETTI." / "IS THE DEFENSE READY?" / Dennis asleep on the table. Shrimp: "THE DEFENSE RESTS." |
-| 07 | Prosecutor and piles with cards: "EXHIBIT A. A MIME." (beret) / "EXHIBIT B. A LIBRARIAN." (glasses) / "EXHIBIT C. A MAN WITH A BAGUETTE." (baguette). All three are from chapter 7 |
-| 08 | "EXHIBIT D. WE DON'T KNOW WHO THIS IS." The hat, the $9.99 tag / Shrimp looks away: "……" / "THAT'S SPAGHETTI." "EXACTLY." / The jury, twelve meatballs, sweating. Caption: "THE JURY LOOKED FAMILIAR." |
-| 09 | The judge lifts the list; it hides his face: "THE BENCH WILL NOW CHARGE THE DEFENDANT." / Shrimp turns: "CHARGE?" / The first bench, whole, alone in its panel |
-| 10 | Stare-off: his eyes / the bench, from below, looming / his hand on the gun. Caption: "IT WAS GOING TO CHARGE." |
-| 11 | BANG, both in one picture, he left and the bench right / The bench, half wood and half noodles, spreading from the hit |
+| 00 | Cover. Red ground, white circle. He stands on a wooden bench with his gun out. BENCH WARRANT |
+| 01 | His office, night. Two officers in the door: "THEY SENT TWO OFFICERS." "IT HAD TO BE BIG." / Officer, holding a paper: "WE HAVE A BENCH WARRANT." |
+| 02 | The paper, large: BENCH WARRANT, by order of Judge Berber. Bring it in. / His face: "WHAT DID IT DO?" |
+| 03 | The officers look at each other: "...IT'S FOR YOU." / He takes it: "I'LL TAKE THE CASE." Title |
+| 04 | Full page, down the aisle, sign PASTA COURT. "THE NEXT MORNING." Officer: "ALL RISE! PASTA COURT IS NOW IN SESSION." |
+| 05 | Judge: "BE SEATED." / The room over his shoulder: "BENCHES." "A WHOLE ROOM OF THEM." / His eyes: "THE WARRANT DIDN'T SAY WHICH ONE." |
+| 06 | Judge: "YOU ARE ACCUSED OF TURNING HALF THIS TOWN INTO SPAGHETTI." "IS THE DEFENSE READY?" / Dennis asleep on the table. Shrimp: "THE DEFENSE RESTS." |
+| 07 | Prosecutor: "EXHIBIT A. A MIME." (beret) / "EXHIBIT B. A LIBRARIAN." (glasses) / "EXHIBIT C. A MAN WITH A BAGUETTE." (baguette). All three are from chapter 7 |
+| 08 | "EXHIBIT D. WE DON'T KNOW WHO THIS IS." The hat, the $9.99 tag / Shrimp looks away: "THAT'S SPAGHETTI." / Prosecutor: "EXACTLY." / Twelve meatballs in the jury box: "THE JURY LOOKED FAMILIAR." |
+| 09 | The judge lifts the list of charges; it hides his face: "THE BENCH WILL NOW CHARGE THE DEFENDANT." / Shrimp turns: "CHARGE?" / The first bench, alone in its panel |
+| 10 | Stare-off: his eyes / the bench from below / his hand on the gun: "IT WAS GOING TO CHARGE." |
+| 11 | BANG, he left and the bench right / the bench, half wood and half noodles |
 | 12 | The collapse / the landing / "SELF-DEFENSE." |
-| 13 | The judge lowers the list: "WASN'T THERE A BENCH THERE?" / Officer: "THERE WAS, YOUR HONOR." / Judge, list up again: "THEN USE THE NEXT ONE." |
+| 13 | Judge: "WASN'T THERE A BENCH THERE?" / Officer: "THERE WAS, YOUR HONOR." / Judge, list up again: "THEN USE THE NEXT ONE." |
 | 14 | From behind the list: "SHRIMP DETECTIVE. APPROACH THE BENCH." / He walks up to the second bench and leans over it |
 | 15 | "WHERE WERE YOU LAST NIGHT?" / The bench says nothing / "THAT'S CONTEMPT OF COURT." |
-| 16 | BANG / the second bench goes, faster this time |
-| 17 | From behind the list: "THE BENCH WILL HEAR YOU NOW." / He turns, slowly, to the third bench: "IT'S BEEN LISTENING?" / "THAT'S WIRETAPPING." |
-| 18 | BANG / BANG BANG, the rest. Caption: "THE REST WERE ACCOMPLICES." |
-| 19 | Full page from above. Heaps in rows. The judge lowers the list: "WHERE ARE MY BENCHES?" |
-| 20 | Prosecutor: "YOUR HONOR, WE CAN'T CHARGE HIM WITHOUT A BENCH." / Judge, a hand on his own: "THEN MY BENCH WILL CHARGE HIM." / His eye. Caption: "IT DIDN'T SAY WHICH ONE." |
-| 21 | The judge's bench from below, enormous, he small in front of it / BANG |
+| 16 | BANG / the second bench goes |
+| 17 | From behind the list: "THE BENCH WILL HEAR YOU NOW." / He turns: "IT'S BEEN LISTENING?" / the third bench / "THAT'S WIRETAPPING." |
+| 18 | BANG / BANG BANG: "THE REST WERE ACCOMPLICES." |
+| 19 | Full page from above, heaps where the benches were. Judge: "WHERE ARE MY BENCHES?" |
+| 20 | Prosecutor: "YOUR HONOR, WE CAN'T CHARGE HIM WITHOUT A BENCH." / Judge, a hand on his own: "THEN MY BENCH WILL CHARGE HIM." / His eyes: "IT DIDN'T SAY WHICH ONE." |
+| 21 | The judge's bench from below / BANG, his sixth and last bullet |
 | 22 | Full page, red. The judge's bench bursts into spaghetti |
 | 23 | The judge still in his chair, knees and socks showing, a heap before him / Gavel: "ORDER!" SPLAT |
-| 24 | Judge: "CLEARLY, IT'S YOU." / Shrimp, the gun still smoking: "WHAT DO YOU MEAN?" |
+| 24 | Judge: "CLEARLY, IT'S YOU." / Shrimp, gun in hand: "WHAT DO YOU MEAN?" |
 | 25 | "ALL THE CRIMES YOU'RE ACCUSED OF..." / "...HAVE YOU TURNING THINGS INTO SPAGHETTI." / Shrimp: "NO. THERE'S ANOTHER GUY." |
-| 26 | Full page, dark, a memory: Melikoi in blue, his eye beams. Caption: "HE ALSO TURNS THINGS INTO SPAGHETTI." |
+| 26 | Full page, dark, a memory: Melikoi in blue, his eye beams. "HE ALSO TURNS THINGS INTO SPAGHETTI." |
 | 27 | Judge: "OH, YEAH? REALLY?" / Shrimp: "YEAH. I HAVE AN EYEWITNESS." |
-| 28 | Officer: "THE DEFENSE CALLS EYE WITNESS." / He is already standing at the back, staring, as he has been all along / he takes the stand |
-| 29 | Judge: "WHAT DID YOU SEE?" / One huge eye: "EVERYTHING." |
-| 30 | "IT WAS A SHRIMP." / Shrimp, being a shrimp / "IN A TRENCH COAT." / Shrimp does up his trench coat |
-| 31 | "HE TURNS THINGS INTO SPAGHETTI." / Shrimp among the heaps, pleased: "SEE?" |
-| 32 | "TELL THEM WHAT COLOR." / The picture of page 26 again, dark, with the blue gone: grey, and exactly like Shrimp / "I DON'T SEE COLOR." |
-| 33 | Judge: "SO... YOU?" / Shrimp: "NO." / The jury sweats |
-| 34 | Judge: "OKAY. WELL, WHERE IS THIS GUY?" / Shrimp: "……" / Judge: "WHY CAN'T HE TAKE THE STAND?" |
-| 35 | Full page. Shrimp in front of a room of spaghetti, everybody staring, Exhibit D and its price tag beside him. "OH, WELL..." "I TURNED HIM INTO SPAGHETTI." Last line, nothing after it |
+| 28 | Officer: "THE DEFENSE CALLS EYE WITNESS." / Shrimp and the judge look to the back of the room |
+| 29 | Full page. Eye Witness, staring: "HE'D BEEN THERE THE WHOLE TIME." |
+| 30 | On the stand. Judge: "WHAT DID YOU SEE?" / One huge eye: "EVERYTHING." |
+| 31 | "IT WAS A SHRIMP." / Shrimp, being a shrimp / "IN A TRENCH COAT." / Shrimp does up his collar |
+| 32 | "HE TURNS THINGS INTO SPAGHETTI." / Shrimp among the heaps, pleased: "SEE?" |
+| 33 | "TELL THEM WHAT COLOR." / The picture of page 26 again with the blue gone: grey, and exactly like Shrimp / "I'M COLORBLIND." |
+| 34 | Judge: "SO... YOU?" / Shrimp: "NO." / The jury |
+| 35 | Judge: "OKAY. WELL, WHERE IS THIS GUY?" / Shrimp: silence / Judge: "WHY CAN'T HE TAKE THE STAND?" |
+| 36 | Full page. Shrimp in a room of spaghetti, everybody staring, Exhibit D beside him. "OH, WELL..." "I TURNED HIM INTO SPAGHETTI." Last line, nothing after it |
 
 ## Lines that are not in Ken's story
 
-The warrant (1 to 3), the exhibits, "The defense rests", the reasons for each bench, "See?", and the color joke (32). Cut any of them if he does not like them. His own beats start at page 9 and keep his order and his last line.
+The warrant (1 to 3), the exhibits, "The defense rests", the reasons for each bench, "See?", and the color joke (33). Cut any of them if he does not like them. His own beats start at page 9 and keep his order and his last line.
 
 ## To check with Ken
 

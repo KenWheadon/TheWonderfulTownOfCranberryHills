@@ -1,6 +1,6 @@
 # Chapter 12: hand-off
 
-Stopped on December 29, 2026, because Ken is moving the work to his Movies project. **Only the script is drafted. No code, no renders, no pages.**
+The script and all 37 rough, lettered pages are drawn. **They wait for Ken's okay; do not start the full-size render before it.**
 
 ## Ken's story, in his own words
 
@@ -8,27 +8,18 @@ Stopped on December 29, 2026, because Ken is moving the work to his Movies proje
 
 ## Done
 
-- Read the guides, the code of the courtroom films, and the pages of chapters 4, 5, 7 and 8.
-- [SCRIPT.md](SCRIPT.md): first draft, 36 pages with every line. Not shown to Ken yet.
+- [SCRIPT.md](SCRIPT.md): every page and line as drawn.
+- All the code for this chapter is in this folder. `court12.py` builds Pasta Court on top of `court.py`: benches as objects of their own (`pew1` to `pew5`, `jbench`), the heaps, the exhibits, the meatball jury, the list of charges, the warrant, the judge sitting without his bench. `poses.py` is `shots_court.py` of the film Noise Complaint. The rules for this chapter in the shared scripts are under `BOOK=='12'`.
 
-## Not started
+## Draw it again
 
-1. `film.py`, `shots.py`, `panels.py`, `letters.py`, `turns.py`, `render.sh`, `inkall.sh` for this folder, and its ink rules (`BOOK=='12'`) and page count in the shared scripts.
-2. The courtroom for the panels, rough pages, the check of the roughs, the light PDF.
+1. `python models/tools/setup_film.py noise-complaint --to ~/w`, plus `pip install bpy opencv-python-headless scikit-image OpenEXR img2pdf pypdf` and the system package `libtbb12`. Poly Haven must be reachable.
+2. Copy `~/w/film` to `~/w/film12`, copy or link the shared scripts from `source/film/` into it, then copy this folder over it. Copy `source/fonts` to `~/w/fonts`.
+3. Rough: `bash film12/rough.sh OUT.jpg 1a 1b ..`, then `SC=.4 python film12/page.py`, then `python film12/review.py OUT.pdf SCRIPT.md` for the light PDF. Full size: `render.sh`, `inkall.sh` and `page.py` without `SC`.
 
-## Plan for the pictures (planned, not tested)
+## After Ken's okay
 
-- **Workspace:** `python models/tools/setup_film.py noise-complaint --to ~/w`. That film has everybody needed: `court.py`, `gown.py` (judge, prosecutor), `moth.py` (Dennis), `ew.py` (Eye Witness), `mel.py` (Melikoi and his hat with the tag), `shrimp.py`, and `noise.py` (the two officers; `keepers()` makes the beret, glasses and baguette). Rename its `film/` to `film12/`, start from `source/film7/film.py`, and link the shared scripts from `source/film/`. `film_court.py` shows how the judge holds his gavel and how Dennis's wings are placed; `shots_court.py` has their poses.
-- **The court:** the sign in `court.room()` says PARKING COURT and must say PASTA COURT. The jury seats are at `JX`, `JY`; put a meatball (`food.blob`, `food.BEEF`) on each instead of the cones. Make every bench one object of its own, so that it can turn. `court.gallery()` joins nothing: its benches are loose boards behind a railing.
-- **Sides:** Shrimp Detective is on the left in every encounter. For the benches, look towards +x (he stands by the tables, the benches are behind him). For the judge and the witness stand, look towards -x.
-- **Turning a bench:** `melt.melt()` takes any list of objects, so it should work for furniture as it does for people.
-- `comic.py` reads the last characters of the folder name and lists chapters by one digit, so `film12` needs adding there (voices folder), in `ink.py` and in `trim.py`.
-
-## What was found about the machine
-
-- `pip install bpy` gave 5.3.1 on Python 3.13; it also needed the system package `libtbb12`. `opencv-python-headless`, `scikit-image`, `OpenEXR` and `img2pdf` install from PyPI.
-- Poly Haven was blocked, so set up with `--no-download` there. The motion capture clips came from GitHub (77_02, 16_15, 37_01, 88_06, 70_05).
-- No test render was made, so whether the courtroom draws without the Poly Haven files is unknown.
+Full-size render, pages into `models/manga/pages/bench-warrant/`, the reading copy, print art, and the pages for Volume 2 (this chapter starts on book page 207 there).
 
 ## The brief this was made to
 
