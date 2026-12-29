@@ -35,6 +35,7 @@ FIRST['9']=91         # so is chapter 9
 FIRST['11']=169      # and so is chapter 11 (book-2/build/plan.py on shrimp-detective-volume-2)
 FIRST['13']=5      # chapter 13 opens Volume 3, which numbers its own pages: after the title pages, as in Volume 1
 FIRST['14']=41     # chapter 14 follows it (36 pages); may still move with chapter 13
+FIRST['17']=159    # chapter 17 is late in Volume 3; a guess until chapters 15 and 16 are settled. Keep it odd
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
 def cut(n):
