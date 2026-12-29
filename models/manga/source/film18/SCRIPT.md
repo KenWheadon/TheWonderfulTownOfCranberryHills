@@ -57,11 +57,11 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 | 19 | SALANDRA: The only one who looks. / What she remembers: Mr. Finley in his go-kart, on fire, and a man who bends down to ask. "A man was on fire. People asked if he was parking." / SALANDRA: You asked why. |
 | 20 | Full page. His face, a tear. SHRIMP: He returned his cart, Salandra. |
 | 21 | SALANDRA: So the cart was in. / SHRIMP: Yes. / SALANDRA: And then it was out. |
-| 22 | SALANDRA: Who took it out? / His eye. Silence. / The eye twitches. |
+| 22 | SALANDRA: Who took it out? / His eye twitches. |
 | 23 | Full page. She holds out his hat with both hands: Your hat, dear. |
 | 24 | The apron falls. / The hat goes on. / The gun comes out of the jar with a cookie on the barrel. CRUNCH. |
 | 25 | He stands in the doorway, a detective again: I have a case. / Chief Eel, alone on his chair: Take your time. |
-| 26 | Full page. The parking lot, the cart, the heap, the unicorn. "The scene of the crime. The unicorn hadn't stopped." |
+| 26 | Full page. The parking lot, the cart, the heap, the unicorn. "The unicorn hadn't stopped." |
 | 27 | He measures: Six inches. / SHRIMP, to the cart: Who did this to you? / SQUEAK. SHRIMP: It's scared. |
 | 28 | From high above. SHRIMP: No footprints. / SHRIMP: No fingerprints. / He licks a finger and holds it up. |
 | 29 | The finger. / His eyes go right: Somebody's breathing. / A newspaper goes by. |

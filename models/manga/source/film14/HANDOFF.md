@@ -29,3 +29,4 @@ It stands on three films:
 - Dreams and the memory of The Cut are on black paper, everything else on white.
 - The bullets are red. The frogs' gun is black with a white grip and his is nickel, so that nobody mixes them up.
 - `trim.FIRST['14']` is 41 for now: chapter 13 has 36 pages and starts at 5. Change it when chapter 13 is settled. It must stay odd.
+- The big one's dream grows: `beat(0..2)` draws one policeman, one heap and a hill on plain black, and page 14 is the mountain. `onebutton` is the button on its own, `gunshow('crust')` the gun with the bread on plain red.

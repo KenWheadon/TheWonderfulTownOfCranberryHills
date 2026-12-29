@@ -38,10 +38,10 @@ Shrimp Detective; Mr. Finley in his go-kart; the Tracksuit Crab, his wife and tw
 | 13 | Over the manhole. CLUNK! "OW." / Signs: NO PARKING. REALLY. NO PARKING. / Shrimp Detective is out of breath |
 | 14 | BANG! Bullet three / The kart drives round it. "EXCUSE ME." |
 | 15 | "IT KEPT GOING." / The crab family. "FAMILY. I GOT BAD NEWS." / "THERE'S NO FOOD." |
-| 16 | "WHAT ARE WE GONNA EAT?" The bullet arrives / SHLORP! Dad first |
-| 17 | Four heaps of spaghetti with eyes. SHLORP! SHLORP! SHLORP! SHLOP. "DAD? THERE'S FOOD." "...MINE." |
+| 16 | "WHAT ARE WE GONNA EAT?" / The bullet arrives. SHLORP! Dad first / SHLORP! Then mum |
+| 17 | SHLORP! / SHLOP. Four heaps of spaghetti with eyes. "DAD? THERE'S FOOD." "...MINE." |
 | 18 | "THAT'S ON HIM." / "ANY SPOTS OPEN?" / A long look |
-| 19 | Behind a mailbox: "HE'LL BE BACK." / CLUNK! "OW." / BANG! Bullet four |
+| 19 | Behind a mailbox: "HE'LL BE BACK." / CLUNK! "OW." / From the bumper of the kart: BANG! Bullet four |
 | 20 | Only flames are left. "HE WAS THERE. THEN HE WASN'T." / Dry Eye Eel: "FINALLY. EYE DROPS." / The drop hangs |
 | 21 | The drop falls, the bullet comes / SPLURP! |
 | 22 | A heap with two dry eyes. The drop lands next to them. PLIP. "STILL DRY." |
@@ -54,7 +54,7 @@ Shrimp Detective; Mr. Finley in his go-kart; the Tracksuit Crab, his wife and tw
 | 29 | An open hole / Mr. Finley: "OH!" / "A SPACE!" |
 | 30 | He parks, nose first. "FINALLY!" |
 | 31 | "HE PARKED." / "NOBODY PARKS IN THERE." "HOW DEEP IS IT?" "I'M SEVEN METERS LONG. I'VE NEVER TOUCHED THE BOTTOM." |
-| 32 | "LET'S FIND OUT." BANG! Bullet six / They listen / They still listen |
+| 32 | "LET'S FIND OUT." BANG! Bullet six / From straight above: two heads and a black hole. Silence / From inside the hole: they still listen |
 | 33 | "NO SPLAT." "NOPE." / "WHAT'S DOWN THERE?" |
 | 34 | "NOBODY'S EVER ASKED." / The street with the heaps. "A MAN WAS ON FIRE. NOBODY ASKED. FOUR CRABS TURNED INTO LUNCH. NOBODY ASKED." |
 | 35 | From the bottom of the hole: a round of daylight and two heads. "SOMEBODY SHOULD GET TO THE BOTTOM OF THIS." |

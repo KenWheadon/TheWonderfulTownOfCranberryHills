@@ -99,7 +99,7 @@ L={
 '26a':[SH((.79,.095),"I'M LATE!",'f',84),SAY((.80,.435),'IT GOT WARM.','s',66,tail=.8)],
 '27a':[SAY((.28,.15),'DID I MISS\nANYTHING?','s',64)],
 '27b':[sub((.5,.87),"(I COULDN'T SAY.)",60)],
-'28a':[cap((.05,.07),'CRIME COULD BE ANYWHERE DOWN HERE.',size=54)],
+'28a':[cap((.05,.83),'CRIME COULD BE ANYWHERE DOWN HERE.',size=54)],
 '28b':[SAY((.70,.18),'I LOOK RIGHT AT IT,\nAND I DON\'T SEE IT.','s',56)],
 '28c':[SAY((.64,.15),"I'VE GONE BLIND TO IT.",'s',62,tail=.8)],
 '29a':[sub((.5,.90),'(YOU GET USED TO IT.)',74)],
@@ -114,13 +114,13 @@ L={
 '33b':[SAY((.20,.17),'WHAT TICKET?','s',62)],
 '33c':[SAY((.30,.82),'RIDING WITHOUT ONE\nIS A CRIME.','i',60)],
 '34a':[SAY((.58,.90),'A CRIME?','s',110)],
-'35a':[cap((.05,.06),'LITERALLY THREE STOPS AGO.',size=56)],
+'35a':[sub((.34,.115),'LITERALLY THREE STOPS AGO.',56)],
 '35b':[SAY((.24,.84),'IT WAS HIM.','s',72)],
 '36a':[SH((.24,.85),"YOU'RE UNDER\nARREST.",'s',62),b((.76,.86),"YOU'RE UNDER\nARREST.",'rm',size=54,kind='mirror',tail=.4)],
 '36b':[fx((.24,.22),'CLICK.',190,rot=-7,fill=Wh),fx((.77,.27),'CLICK.',190,rot=6,fill=Wh)],
 '37a':[SAY((.81,.325),"SIR, IT'S ONE COIN.",'i',56,tail=.7),SAY((.36,.91),'HE CAN TELL THAT\nTO THE JUDGE.','s',84,tail=.35)]}
 def title(C):
-    C.caption(at(170,250),'THE SUBWAY.',size=70); C.sfx(at(1000,2430),'TUNNEL VISION',330,rot=-3,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2730),'A SHRIMP DETECTIVE MYSTERY','talk',64,Wh,stroke=11,sfill=K)
+    C.sfx(at(1000,2430),'TUNNEL VISION',330,rot=-3,fill=R,edge=K,halo=Wh,seed=5,jit=.07); C.text(at(1000,2730),'A SHRIMP DETECTIVE MYSTERY','talk',64,Wh,stroke=11,sfill=K)
 def cover(C):
     eyes([(.80,.405,1.0,(-1,.1)),(.925,.465,.8,(-1,-.2)),(.79,.495,.65,(-1,-.4)),(.61,.375,.7,(-1,.2)),(.105,.41,.6,(1,0))])(C)
     C.sfx(at(1000,330),'TUNNEL VISION',330,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,600),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2650),'CHAPTER 15',size=74,dark=True)

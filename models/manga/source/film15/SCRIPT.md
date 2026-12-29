@@ -29,8 +29,8 @@ Shrimp Detective; the Blind Cyclops, whose words come out as pastrami, with what
 |---|---|
 | 00 | Cover. Shrimp Detective holds on to a pole with one hand and to his gun with the other. The window behind him is black and full of eyes. TUNNEL VISION |
 | 01 | Full page. He stands in front of a flight of stairs that goes into the ground. "There's one place in this town I don't go." |
-| 02 | Full page, from the bottom of the stairs, looking up at him. "The subway." Title |
-| 03 | "Literally this morning." OFFICER: The tunnels are full of crime. / SHRIMP: How full? / OFFICER: Full. |
+| 02 | Full page, from the bottom of the stairs, looking up at him. Title |
+| 03 | Black page. "Literally this morning." OFFICER: The tunnels are full of crime. / SHRIMP: How full? / OFFICER: Full. |
 | 04 | At the top step. "But somebody had to get to the bottom of this town. And the subway goes down." / His face, sweating. "I wasn't scared." |
 | 05 | The gate, with a sign: PAY HERE. ONE COIN. NOT PAYING IS A CRIME. SHRIMP, gun out: Stay low. / He creeps under the bar. "In a place like that, you stay low." |
 | 06 | The platform. People wait for a train. "Everybody was acting normal." / His back to a pillar. "That's how they get you." |
@@ -50,7 +50,7 @@ Shrimp Detective; the Blind Cyclops, whose words come out as pastrami, with what
 | 20 | He draws. The man draws. SHRIMP: Nobody move. / Over his own gun: the man in the window points one back. / SHRIMP: He's good. |
 | 21 | The light goes out. Black page, eyes, voices. SHRIMP: Who turned off the lights? / Is this yours? / Not anymore. / Excuse me. / Got it. / Sorry. |
 | 22 | Full page, seen from the window he shoots at. BANG! For one moment the shot lights up the train. Everybody is stealing something. His eyes are shut. |
-| 23 | The light is back. Everybody sits quietly, and there is less train. SHRIMP: Did anybody see anything? / No. No. (No.) No. / SHRIMP: Me neither. I had my eyes shut. |
+| 23 | The light is back. Everybody sits quietly, and there is less train. SHRIMP, seen from the end of the bench: Did anybody see anything? / No. No. (No.) No. / SHRIMP: Me neither. I had my eyes shut. |
 | 24 | The hole in the window has started to turn into spaghetti. / Now all of it is. SHRIMP: Got him, though. / He puts his head through it. SHRIMP: Now I'll see everything. |
 | 25 | FWUMP! The wind pulls his hat down over his eyes. SHRIMP: Who's there? / Something red comes down the tunnel. |
 | 26 | Full page. Mr. Finley falls past, on fire, and lights the whole tunnel. It is full of crime, from one end to the other. FINLEY: I'm late! SHRIMP: It got warm. |
@@ -62,6 +62,6 @@ Shrimp Detective; the Blind Cyclops, whose words come out as pastrami, with what
 | 32 | INSPECTOR: Nobody's ever stayed on. / SHRIMP: Then I'm staying on. |
 | 33 | INSPECTOR: Ticket, please. / Over the inspector's shoulder, both hands empty. SHRIMP: What ticket? / INSPECTOR: Riding without one is a crime. |
 | 34 | Full page. His face. SHRIMP: A crime? |
-| 35 | "Literally three stops ago." He creeps under the bar. / The man in the window. SHRIMP: It was him. |
+| 35 | "Literally three stops ago." He creeps under the bar. / The man in the window, close. SHRIMP: It was him. |
 | 36 | SHRIMP: You're under arrest. THE REFLECTION: You're under arrest. / CLICK. CLICK. His own handcuffs, his own wrists. |
 | 37 | Full page, from low down. He leads himself away in handcuffs. Behind him the empty train goes on into the dark. INSPECTOR: Sir, it's one coin. SHRIMP: He can tell that to the judge. |

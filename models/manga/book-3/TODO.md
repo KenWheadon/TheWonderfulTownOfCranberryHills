@@ -1,6 +1,6 @@
 # Shrimp Detective, Volume 3: rough book
 
-The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Everything is rough: no page is at 300 dpi, and the chapters still wait for Ken's notes.** Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
+The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Everything is rough: no page is at 300 dpi, and the chapters still wait for Ken's notes.** Rebuilt the same day with the second review of all six chapters. Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
 
 ## Page plan: 240 pages
 
@@ -30,7 +30,6 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 
 ## Open
 
-- **The chapters do not match each other yet.** In chapter 15 his coat is grey and his hat black; everywhere else the coat is white. In chapter 16 his and Salandra's heads are pink in the close-ups; everywhere else they are red. Both are ink rules in `../source/film/ink.py`.
 - **No bonus comic.** Volume 1 has Fresh Pasta and Volume 2 has Farty Boys; nothing is chosen for this one. It goes after the tally.
 - No ads, line-up or teaser, and no cover wrap.
 - A chapter that changes length moves the ones after it: `plan.py` then says which `FIRST` in `../source/film/trim.py` is wrong.
