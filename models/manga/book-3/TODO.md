@@ -8,10 +8,10 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 
 | Page | What | State |
 |---|---|---|
-| 1 | Title: looking up out of the hole. "Nobody's ever asked." is a draft subtitle | draft |
+| 1 | Title: Shrimp Detective dives down the shaft at the reader and the town comes after him. "Nobody's ever asked." is a draft subtitle | rough picture, `print-art/dive.png` |
 | 2 | Copyright and credits, as a parking ticket | draft; the dedication is open, for Ken's words; check the year before print |
 | 3 | Contents | fills itself from `plan.py` |
-| 4 | Splash | stand-in: chapter 15's subway entrance. Wants a picture of its own |
+| 4 | Splash: the town in front of the subway | rough picture, `print-art/welcome.png` |
 | 5-40 | Ch 13 Smoking Gun, 36 pages | rough |
 | 41-82 | Ch 14 Shell Game, 42 pages | rough |
 | 83-120 | Ch 15 Tunnel Vision, 38 pages | rough |
@@ -44,3 +44,13 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
     python build/build.py review.pdf 90 30     # the one light review copy, 19 MB
 
 The chapters come out of their rough PDFs (`build/rough.py`). Finished pages in `../pages/NAME/` replace them by themselves; `build.py` refuses 300 dpi until all six are there. The pictures on the other pages are cut from rough pages too, so check the crops then.
+
+## The two pictures of pages 1 and 4
+
+`build/book_panels.py` stages them with chapter 15's code. In that chapter's workspace (`~/w/film15`, made as [../README.md](../README.md) says) you also need `opinion.py` and `eel.py` from Second Opinion, and Mr. Finley baked in `~/w/av13`. Copy `book_panels.py` there and run it at the end of `panels.py`, just before `PANELS=`, with `exec(open(...).read())`. Then:
+
+    SC=.7 bash film15/render.sh welcome dive        # SC=1 for print, only when Ken asks
+    python build/pull_art.py ~/w/rough15            # or ~/w/art15 after SC=1
+    python build/pages.py title splash
+
+`town=1` on a panel is a rule in `../source/film/ink.py`: a white coat, black trousers, a black suit for the Chief and a red dress.

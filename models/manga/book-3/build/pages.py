@@ -4,6 +4,7 @@ The style and the helpers are Volume 2's and Volume 1's (../../book/build/design
 import sys, os, math, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../book/build']
 from design import *
+from PIL import ImageFilter
 import plan
 from plan import PAGE, CH, CHAPTERS
 OUT3 = plan.BOOK + '/pages/'; S0, S1, T0, T1 = 150, W - 150, 150, H - 150      # the safe area
@@ -40,17 +41,27 @@ def held(im, r, big, small=''):
     cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2; f1 = fit(big, BANG, r[2] - r[0] - 60, 74); d.text((cx, cy - (26 if small else 0)), big, font=f1, fill=GREY, anchor='mm', stroke_width=8, stroke_fill=WH)
     if small: d.text((cx, cy + 44), small, font=fit(small, CB, r[2] - r[0] - 60, 42), fill=(110, 110, 110), anchor='mm', stroke_width=8, stroke_fill=WH)
 
-# ---------------------------------------------------------------- 1. title: looking up out of the hole
+# ---------------------------------------------------------------- 1. title: down the shaft at the reader, and the town after him
+ART = plan.BOOK + '/print-art/'      # inked pictures made for this book by book_panels.py, with a mask of who is in front: ID.png, ID_who.png (0 nobody, 128 the town, 255 Shrimp Detective)
+def art(id):
+    a = Image.open(ART + id + '.png').convert('RGB'); m = Image.open(ART + id + '_who.png').convert('L').resize(a.size); return a, m
+def rays(size, c, n, share, seed, r0, r1, col, bg):
+    """wedges that meet in c: speed lines. They start between r0 and r1 from it"""
+    import random
+    q = random.Random(seed); im = Image.new('RGB', (size[0], size[1]), bg); d = ImageDraw.Draw(im); far = 2 * max(size)
+    for i in range(n):
+        a = 2 * math.pi * (i + q.uniform(-.3, .3)) / n; w = 2 * math.pi / n * share * q.uniform(.35, 1.3) / 2; r = q.uniform(r0, r1); d.polygon([(c[0] + r * math.cos(a), c[1] + r * math.sin(a)), (c[0] + far * math.cos(a - w), c[1] + far * math.sin(a - w)), (c[0] + far * math.cos(a + w), c[1] + far * math.sin(a + w))], fill=col)
+    return im
 @page
 def title_():
-    a = src('13/35'); d = ImageDraw.Draw(a); s = 2100 / 636; ox = 0
-    d.polygon([(int(x * W / 636), int(y * H / 908)) for x, y in [(190, 565), (225, 560), (300, 690), (250, 690)]], fill=WH)      # the balloon's tail out of the daylight
-    cx, cy, r = .4906 * W, .4945 * H, .286 * W
-    m = Image.new('L', a.size, 0); ImageDraw.Draw(m).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255); k = 1.46; q = a.crop([int(v) for v in (cx - r, cy - r, cx + r, cy + r)]); n = int(2 * r * k)
-    im = blank(K); sc = dots((W, H), step=22, r=4, col=(50, 50, 50)); im.paste(sc, (0, 0), sc); y0 = 1010; x0 = (W - n) // 2
-    mk = Image.new('L', (n, n), 0); ImageDraw.Draw(mk).ellipse((4, 4, n - 4, n - 4), fill=255); ImageDraw.Draw(im).ellipse((x0 - 34, y0 - 34, x0 + n + 34, y0 + n + 34), fill=K); im.paste(q.resize((n, n), Image.LANCZOS), (x0, y0), mk)
-    title(im, 'SHRIMP', W / 2 - 60, 330, 330, rot=-5); title(im, 'DETECTIVE', W / 2 + 40, 640, 330, rot=-5); strip(im, "NOBODY'S EVER ASKED.", W / 2 + 60, 900, 92, rot=-5)
-    box(im, (614, 2590, 1524, 2890)); d = ImageDraw.Draw(im); d.text((W / 2, 2670), 'VOLUME 3', font=BANG(120), fill=R, anchor='mm'); d.text((W / 2, 2810), 'BY KEN WHEADON', font=BANG(84), fill=K, anchor='mm'); save(im, 'title')
+    a, m = art('dive'); c = (W // 2, int(H * .5 + .08 * W))
+    im = rays((W, H), c, 150, .42, 7, 760, 1250, WH, K); d = ImageDraw.Draw(im)
+    for r, col in ((790, WH), (752, K), (735, WH)): d.ellipse((c[0] - r, c[1] - r, c[0] + r, c[1] + r), fill=col)
+    mk = Image.new('L', (W, H), 0); ImageDraw.Draw(mk).ellipse((c[0] - 735, c[1] - 735, c[0] + 735, c[1] + 735), fill=255); q = Image.new('RGB', (W, H), WH); sc = dots((W, H), step=20, r=5, col=R); q.paste(sc, (0, 0), sc); im.paste(q, (0, 0), mk)      # daylight, in red dots, so that his white coat stands out
+    halo = m.point(lambda v: 255 if v > 60 else 0).filter(ImageFilter.MaxFilter(17)); im.paste(WH, (0, 0), halo); im.paste(a, (0, 0), m.point(lambda v: 255 if v > 60 else 0))
+    title(im, 'SHRIMP', W / 2 - 60, 2280, 330, rot=-4); title(im, 'DETECTIVE', W / 2 + 20, 2560, 330, rot=-4)
+    strip(im, "NOBODY'S EVER ASKED.", W / 2, 2760, 84, rot=-4)
+    box(im, (S0 + 330, 2822, S1 - 330, 2922), w=10); d = ImageDraw.Draw(im); d.text((W / 2, 2874), 'VOLUME 3  ·  BY KEN WHEADON', font=BANG(74), fill=K, anchor='mm'); save(im, 'title')
 
 # ---------------------------------------------------------------- 2. copyright, on a parking ticket
 @page
@@ -85,10 +96,10 @@ def contents():
     box(im, (S0 + 20, 2610, S1 - 20, 2830), w=12); d.text((W / 2, 2664), 'OTHER EVIDENCE', font=BANG(66), fill=R, anchor='mm')
     d.text((W / 2, 2730), f"SPAGHETTI TALLY: PAGE {PAGE['tally']}.  RESIDENTS: PAGE {PAGE['res1']}.", font=CB(42), fill=K, anchor='mm'); d.text((W / 2, 2786), f"CASE REPORTS: PAGE {PAGE['case1']}.  STRANGE NOISES: PAGE {PAGE['sfx1']}.", font=CB(42), fill=K, anchor='mm'); save(im, 'contents')
 
-# ---------------------------------------------------------------- 4. splash: a stand-in, until there is a picture made for it
+# ---------------------------------------------------------------- 4. splash: the town in front of the subway
 @page
 def splash():
-    im = ging(); a = src('15/01'); a = a.crop((0, 560, W, 2730)); im.paste(a, (0, 0)); d = ImageDraw.Draw(im); d.rectangle((0, 2160, W, 2182), fill=K)
+    im = ging(); a, m = art('welcome'); sk = m.point(lambda v: 255 if v == 0 else 0); b = rays((W, 2170), (W // 2, 1100), 44, 1., 3, 0, 1, R, WH); a.paste(b, (0, 0), sk); im.paste(a, (0, 0)); d = ImageDraw.Draw(im); d.rectangle((0, 2160, W, 2182), fill=K)
     title(im, 'WELCOME BACK DOWN TO', W / 2, 2325, 160, rot=-2); title(im, 'CRANBERRY HILLS', W / 2, 2560, 270, rot=-2); box(im, (470, 2765, W - 470, 2885), w=10); d.text((W / 2, 2826), 'PLEASE MIND THE GAP.', font=CB(70), fill=K, anchor='mm'); save(im, 'splash')
 
 # ---------------------------------------------------------------- case reports
