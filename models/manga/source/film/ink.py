@@ -215,7 +215,6 @@ def ink(pid,save=True):
     if BOOK in('17','18'):      # red is him, his apron, prices, ketchup, the awnings and the unicorn's mane
         rd=M('PkR','PkInkR','LtRed','LtApron','UHair','RedFelt','ShR','TagRed','Suit'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.22)&~M('PkInkR')),1,0),K); K=np.where(M('LtWire','UEye'),np.where(M('UEye')&(Gz>1.2),0,1),K)
     if BOOK=='13':      # red is the fire, his face, his go-kart and the eel's suit
-    if BOOK=='13':      # red is the fire, his face, his go-kart and the eel's suit
         rd=M('FlR','kred','fishskin','fin_skin','PkR','PkInkR','RedFelt')|(M('suit')&~M('suitx')); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.30)&~M('FlR','PkInkR')),1,0),K); K=np.where(wl&rd,0,K); K=np.where(M('FlW')&~I,0,K)
     if BOOK=='18':      # red is him, her dress and hat, the crayon, the apron and the jar's lid
         rd=M('ArRed','outfit_toigo_halter','ApronR','KetB'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|(V<q[0]*.30),1,0),K); K=np.where(wl&rd,0,K); I0=cv2.dilate(M('PkInkR').astype(np.uint8),np.ones((max(3,int(7*SC)),)*2))>0; K=np.where(I0&M('ArWhite'),0,K)
