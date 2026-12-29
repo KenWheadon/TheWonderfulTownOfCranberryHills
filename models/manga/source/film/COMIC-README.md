@@ -139,6 +139,13 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - **People from the avatar films** (Mr. Finley, Dry Eye Eel) have another body system. `film13/avatars/` poses them in their own film and saves plain meshes that any comic can load with `town.guest()`. They can turn to spaghetti like everybody else.
 - Materials that start with `Tn` are the street. Shop glass is one light tone, so that black suits stand out from it; only the upper windows are black.
 
+## Chapter 14, Shell Game
+`film14/` stands on The Cut's film, with the border, Nana and the street from Duty Free and his office from Noise Complaint. 42 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film14/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='14'` lines in `ink.py`; it shares chapter 2's.
+
+- **Under a frog's chin is the mouth of the person he is built on.** In bright light it shows. `Set.make()` in `film14/film.py` cuts it away, use that for any new frog scene.
+- Frog eyes are inked as white with a black pupil lying down, so close-ups can act.
+- His gun is nickel, theirs is `loot.blackgun()`. Bullets (`RedBrass`, `RedLead`) are always red.
+
 ## Farty Boys, the second bonus comic
 32 pages with the cover, 73 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 
