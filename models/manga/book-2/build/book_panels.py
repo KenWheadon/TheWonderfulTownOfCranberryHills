@@ -31,9 +31,15 @@ def town2():
     return D
 P['wel2'] = dict(s='S06', t=1.0, cam=dict(at=(15.3, .20, 1.10), look=(11.9, .87, 1.42), lens=22), set=town2, drop=('b', 'vo'), box=(0, 0), res=(2138, 2200), roll=3, hide=('street_lamp', 'tree_small'))
 
-# page 1, the title: Shrimp Detective asks for quiet
+# page 1, the title: Shrimp Detective slurps one very long noodle (Ken, December 29). The noodle runs from his mouth, down over the coat, round and up to his hand
+def slurped(bpy, R):
+    import numpy as np, mel as ME, spag
+    a = R.A['s']; t = R.pt; m = np.array(a.mouth(t)); h = np.array(a.grip('Right', t).translation); print('MOUTH', m, 'HAND', h)
+    K_ = np.array([m + (-.07, 0, .004), m + (-.02, 0, -.006), m + (.02, -.002, -.022), m + (.055, .012, -.085), m + (.08, .06, -.19), m + (.10, .10, -.31), m + (.11, .05, -.42), m + (.12, -.08, -.45), m + (.12, -.20, -.37), h + (.030, .03, -.10), h + (.012, 0, 0), h + (.0, -.03, .05), h + (.02, -.085, .04), h + (.03, -.110, -.05), h + (.03, -.080, -.13), h + (.03, -.075, -.20), h + (.03, -.105, -.25)])
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(K_, axis=0), axis=1) ** .5)]; from scipy.interpolate import CubicSpline
+    N = 260; P = CubicSpline(d, K_)(np.linspace(0, d[-1], N)); s = ME.Skin((1, N), .0092, spag.pasta(), 14, sauce=-1.); s.put([P])
 def title2():
     import shots as S
-    hush = S.hands(R=S.H([.045, .385, .085], (-.12, .06, 1), (-.8, -.6, 0), 62, pole=(1, .1, -.6), point=1))
-    return dict(vo=[], hero=S.ST((12.4, .75), 90, look=S.at_(14.6, .55, 1.62), hands=hush, face={'frown': [[0, .5]]}))
-P['title2'] = dict(s='S06', t=1.0, cam=dict(at=(13.55, .46, 1.22), look=(12.4, .80, 1.80), lens=30), set=title2, drop=('b', 'vo'), box=(0, 0), res=(2138, 3075), roll=-5, hide=('street_lamp', 'tree_small', 'tail'))
+    pinch = S.hands(R=S.H([.27, .36, .06], (-.05, .45, .9), (-.7, -.5, 0), 58, pole=(1, -.1, -.7)))
+    return dict(vo=[], hero=S.ST((12.4, .75), 90, look=S.at_(14.6, .42, 1.62), hands=pinch, face={'oo': [[0, 1.1]], 'shock': [[0, .3]]}))
+P['title2'] = dict(s='S06', t=1.0, cam=dict(at=(13.52, .50, 1.40), look=(12.4, .68, 1.80), lens=33), set=title2, fn=slurped, drop=('b', 'vo'), box=(0, 0), res=(2138, 3075), roll=-5, hide=('street_lamp', 'tree_small', 'tail'))

@@ -15,7 +15,7 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 
 | Page | What | State |
 |---|---|---|
-| 1 | Title: Shrimp Detective asks for quiet | draft; "There's been a complaint." is a draft subtitle |
+| 1 | Title: Shrimp Detective slurps a noodle (Ken, December 29) | draft; "There's been a complaint." is a draft subtitle |
 | 2 | Copyright and credits, as a noise complaint form | draft; spot held for Ken's dedication; check the year before print |
 | 3 | Contents | fills itself from `plan.py` |
 | 4 | Splash: Welcome back to Cranberry Hills | draft |

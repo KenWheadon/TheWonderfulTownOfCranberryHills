@@ -42,15 +42,16 @@ def held(im, r, big, small=''):
     if small: d.text((cx, cy + 44), small, font=fit(small, CB, r[2] - r[0] - 60, 42), fill=(110, 110, 110), anchor='mm', stroke_width=8, stroke_fill=WH)
 name = lambda c: c['title'] or f"Chapter {c['n']}"
 
-# ---------------------------------------------------------------- 1. title: he asks for quiet
+# ---------------------------------------------------------------- 1. title: he slurps a noodle
 @page
 def title_():
     im = cover_fit(src('book2/title2'), (W, H)); d = ImageDraw.Draw(im); 
-    for j, y in enumerate(range(0, 1250, 14)):      # the wall behind the logo a little darker, fading out
-        r = 5.5 * min(1, max(0, (1250 - y) / 450))
+    for j, y in enumerate(range(0, 1010, 14)):      # the wall behind the logo a little darker, fading out
+        r = 5.5 * min(1, max(0, (1010 - y) / 350))
         if r > .8: [d.ellipse((x - r, y - r, x + r, y + r), fill=K) for x in range(-(j % 2) * 7, W + 14, 14)]
    
     title(im, 'SHRIMP', W / 2 - 60, 330, 330, rot=-5); title(im, 'DETECTIVE', W / 2 + 40, 640, 330, rot=-5); strip(im, "THERE'S BEEN A COMPLAINT.", W / 2 + 60, 895, 92, rot=-5)
+    title(im, 'SLURP!', 1720, 1640, 200, rot=8)
     box(im, (180, 2470, 1090, 2770)); d.text((635, 2550), 'VOLUME 2', font=BANG(120), fill=R, anchor='mm'); d.text((635, 2690), 'BY KEN WHEADON', font=BANG(84), fill=K, anchor='mm')
     t = Image.new('RGBA', (1250, 330), (0, 0, 0, 0)); e = ImageDraw.Draw(t); q = [(60, 0), (1244, 0), (1244, 324), (60, 324), (6, 165)]; e.polygon(q, fill=WH); e.line(q + q[:2], fill=K, width=12); e.ellipse((70, 140, 110, 180), outline=K, width=8)
     e.text((160, 52), 'COMPLAINT', font=BANG(78), fill=R); e.text((590, 66), 'MADE BY:', font=CB(48), fill=K); e.line((160, 262, 1200, 262), fill=K, width=5); put(im, t.resize((820, 216), Image.LANCZOS).rotate(6, resample=Image.BICUBIC, expand=True), 1545, 2620)
