@@ -44,6 +44,15 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Mood Lighting](mood-lighting/) | 30 | 1:35 |  | Fat Rat and Disco Toad want to light a candle and read a lovely book, and will only do it with a matchbook. Not published yet, with the video in the folder. |
 | [Farty Boys](farty-boys/) | 29 | 1:24 |  | The police come about the noise, and the noisy man sings them his song. They end up twerking. A bonus film to Noise Complaint. Not published yet, with the video in the folder. |
 
+## Commercials
+
+12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
+
+| Film | Shots | Length | Business | Story | How Shrimp Detective comes in |
+|---|---|---|---|---|---|
+| [Tony's Pizza](tonys-pizza/) | 8 | 0:20 | Tony's Pizza | The cook shouts about free spit and half-price floor pizza, and allows no substitutions. Approved by Ken, not published yet, with the video in the folder. | From the side, gun out |
+| [Rug Exchange](rug-exchange/) | 8 | 0:20 | Rug Exchange | A salesman in a loose hairpiece sells rugs that are pulled by hand, out from under his customers. All sales final. Approved by Ken, not published yet, with the video in the folder. | From the side, gun out, the same as Tony's. Ken kept it |
+
 ## Avatar films
 
 These 17 use other bodies and other voices than the films above, and their own setup tool. Start with the [avatar film guide](../AVATAR-FILMS.md). `layout-avatar.json` lists what the tool puts together.

@@ -10,12 +10,13 @@
 | 6 | [Second Opinion](second-opinion-chapter-6.pdf) | [second-opinion](../films/second-opinion/) |
 | 7 | [Noise Complaint](noise-complaint-chapter-7.pdf) | [noise-complaint](../films/noise-complaint/) |
 | 8 | [Root Cause](root-cause-chapter-8.pdf) | [root-cause](../films/root-cause/) |
-| 9 | [Market Price](market-price-chapter-9.pdf) | [market-price](../films/market-price/) |
+| 9 | Market Price, in work: script and rough pages; the 300 dpi pages are not made yet | [market-price](../films/market-price/) |
+| 11 | [Joy Ride](joy-ride-chapter-11-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | no film |
 | 12 | [Bench Warrant](bench-warrant-chapter-12-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [timed storyboard](source/film12/storyboard/bench-warrant-storyboard.mp4), no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 
-**A new chapter starts as a storyboard, then becomes a film, and is drawn only when the film is approved.** The steps are in [AGENTS.md](../../AGENTS.md#storyboard-then-film-then-graphic-novel).
+**A new chapter goes from the idea straight to rough, lettered pages.** If there is already a film or a storyboard, it starts from that. The steps are in [AGENTS.md](../../AGENTS.md#from-an-idea-to-a-graphic-novel).
 
 **Before you plan or change a page, read [PANEL-GUIDE.md](PANEL-GUIDE.md):** how to stage it so that a glance is enough.
 

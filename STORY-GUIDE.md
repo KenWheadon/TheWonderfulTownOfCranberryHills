@@ -2,7 +2,7 @@
 
 **In Cranberry Hills the impossible is ordinary, and ordinary errands are deadly serious.** A pig needs a second rider for his tandem, so he grows more legs. A haunted blender threatens to puree your soul, and the clerk asks if you have the receipt.
 
-These are the rules of the town. They hold for every citizen, old or new. What makes one citizen special belongs in the [wiki](wiki/README.md), not here. In a hurry, use the [check](#check-a-new-idea-or-script) at the end. For techniques that are allowed but never required, see [things you can try](#things-you-can-try).
+These are the rules of the town. They hold for every citizen, old or new. What makes one citizen special belongs in the [wiki](wiki/README.md), not here. In a hurry, use the [check](#check-a-new-idea-or-script) at the end. For techniques that are allowed but never required, see [things you can try](#things-you-can-try). For a 12 to 20 second advertisement, see the [commercial guide](COMMERCIAL-GUIDE.md).
 
 Each rule is marked by where it comes from:
 

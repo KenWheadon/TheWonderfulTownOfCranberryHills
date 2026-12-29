@@ -1,6 +1,6 @@
 # Guide for AI assistants (and patient humans)
 
-You are looking at a working film studio in Python. It has made 58 films. This page is about 41 of them. The other 17, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
+You are looking at a working film studio in Python. It has made 58 films and two commercials. This page is about 41 of the films, and the commercials. The other 17, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
 
 This page tells you how to make the next one without learning everything the hard way.
 
@@ -17,14 +17,16 @@ Tone rules from the creator:
 
 ## How a film is made
 
-The film is the middle of three steps: [storyboard, film, graphic novel](../AGENTS.md#storyboard-then-film-then-graphic-novel). A story that is meant for the manga becomes a film first.
+These steps are for a story that is asked for as a film. An idea for the graphic novel needs no film: [its steps](../AGENTS.md#from-an-idea-to-a-graphic-novel).
+
+A commercial for a business in the town is made the same way, but it has its own shape, pace and ending: read the [commercial guide](../COMMERCIAL-GUIDE.md) first.
 
 1. **Cast check, script and shot list.** First [look for everybody in the idea](../AGENTS.md), families too, and reuse them. Then per shot: number, name, seconds, framing, action, lines.
 2. **Rough storyboard.** One quick still per shot, with its lines and its seconds. Show it to the person you work for before the long render. Change lines, order, timing and pacing here, as often as it takes.
 3. **Voices.** Record background, minor and new characters with Kokoro, which is free and runs on your own computer: `python models/tools/record_line.py`, see [VOICES.md](VOICES.md#record-a-new-line). Characters who already have an ElevenLabs voice use it when `record_line.py --elevenlabs-check` says ElevenLabs is connected with credits left, and Kokoro otherwise. Both write the word timings to `words.json`.
 4. **Draft.** 768x432, 24 pictures a second.
 5. **Sound, then the movie.** `mix.py`, then `join.sh`.
-6. **Watch it for pace and laughs, and fix single shots.** A shot is data, so change it and render only that one. Go on until the person you work for says that it is funny. Only then can it become a chapter of the [manga](manga/PANEL-GUIDE.md).
+6. **Watch it for pace and laughs, and fix single shots.** A shot is data, so change it and render only that one. Go on until the person you work for says that it is funny.
 
 ## Start a new film
 
@@ -33,7 +35,7 @@ The film is the middle of three steps: [storyboard, film, graphic novel](../AGEN
 3. Bring in other characters and sets by copying their module from the film named in [CODE-INDEX.md](CODE-INDEX.md), with the modules it imports. Prefer the newest film that has it.
 4. Add branches to `build()` in `film.py` for new sets and actions.
 
-Good starting points: `second-opinion` for Shrimp Detective, night streets and offices; `noise-complaint` for townspeople, a library and the police; `root-cause` for outdoors at night, caves and a talking tree; `farty-boys` for a song, singing and dancing on the beat; `market-price` for flames, a shock wave, raining spaghetti, noodles that get slurped and a face in horror; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
+Good starting points: `second-opinion` for Shrimp Detective, night streets and offices; `noise-complaint` for townspeople, a library and the police; `root-cause` for outdoors at night, caves and a talking tree; `farty-boys` for a song, singing and dancing on the beat; `tonys-pizza` for a commercial, a shouting seller, a camera that never stands still and big words on the picture; `rug-exchange` for people thrown in the air, a rug pulled out from under them and a shop front by day; `market-price` for flames, a shock wave, raining spaghetti, noodles that get slurped and a face in horror; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
 
 ## Files in a film folder
 

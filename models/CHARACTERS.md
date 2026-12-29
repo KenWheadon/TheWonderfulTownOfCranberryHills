@@ -39,7 +39,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food |
 | Eye Witness | `ew.witness()` | second-opinion |
-| Tony's pizza cook, paper hat and mustache | `pizza.cook()` | i-saw-that |
+| Tony's pizza cook, paper hat and mustache | `pizza.cook()` | i-saw-that, with angry eyebrows and shouting in tonys-pizza |
+| Rug Exchange salesman, plaid suit and loose hairpiece | `rugs.MAKE['r']`, hairpiece `rugs.toupee()` | rug-exchange |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
 | Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint |
@@ -60,6 +61,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | The Gamer, the kicker | `cast.gamer()`, `cast.kicker()` | second-opinion |
 | Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company |
 | Dot, Nelson, Kaylee | `crowd.py` | loose-change |
+| Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
+| Giant plush bear | `park.bear()` | manga chapter 11 |
 | Granny, gym guy | `folk.granny()`, `folk.gymbro()` | second-opinion |
 | Navy SEALs | `people.seal()` | omakase |
 | FBI agents | `crew.py` | the-bowl |
