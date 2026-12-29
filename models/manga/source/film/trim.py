@@ -27,7 +27,8 @@ SPAN={'':28,
 
       '8':42,
 
-      'fp':30}      # the bonus comic, Fresh Pasta, always last
+      'fp':30,      # the bonus comics always last: Fresh Pasta
+      'fb':32}      # and Farty Boys
 FIRST={k:5+sum(list(SPAN.values())[:i]) for i,k in enumerate(SPAN)}      # the book page each chapter's cover falls on
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
