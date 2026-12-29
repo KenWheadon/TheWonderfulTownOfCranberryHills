@@ -153,6 +153,28 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - Frog eyes are inked as white with a black pupil lying down, so close-ups can act.
 - His gun is nickel, theirs is `loot.blackgun()`. Bullets (`RedBrass`, `RedLead`) are always red.
 
+## Chapter 15, Tunnel Vision
+`film15/` stands on Root Cause's film, with people from Business Is Good and Noise Complaint, and Mr. Finley from chapter 13. 38 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film15/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='15'` lines in `ink.py`.
+
+- **A reflection** is a mirrored copy of the person behind the window (`scenes.mirror()`), and a balloon with `kind='mirror'` is printed the wrong way round.
+- **Black clothes in a black tunnel** need `rim=(...)` in the panel: a white edge round those people.
+
+## Chapter 17, Shelf Life
+`film17/` stands on Root Cause's film, with Daniel and the unicorn from Mane Street, Todd, Nana and the mall cop from Business Meh, and the props of chapters 11 and 13. 36 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film17/HANDOFF.md) has the steps. Its ink rules are the `BOOK in('17','18')` lines in `ink.py`; chapter 18 shares them and `lot.py`.
+
+- **A shopping cart needs few, thick wires** (`lot.kit()`). The film's cart prints as a black box.
+- **Everybody's skin, hair and suit has its own material name** (`named()` in `film17/film.py`: `Skin_daniel`, `ToddSuit`), so `face={'Skin_daniel':.34}` draws one face and a suit gets one tone.
+- **Words on signs and tags** use `PkInk`, `PkInkR` or `LtW`. The outline stays away from those.
+- A sign behind a face eats the face: on the last page the camera is low, so that the unicorn's head is against the sky.
+
+## Chapter 18, House Arrest
+`film18/` stands on Root Cause's film, with chapter 16's `house.py` and chapter 17's `lot.py`. 44 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film18/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='18'` lines in `ink.py`, after the ones it shares with 17.
+
+- **Two people in the same kind of suit** share a material, and one paints the other. Rename one (`ChiefSuit` in `named()`).
+- **Chief Eel needs a three-quarter view.** From the front his head has no shape.
+- **A full page is tall:** the lens counts for the height, so take a longer one than for a wide panel, or everybody is tiny.
+- **An evening** is `NI` in `panels.py`: darker paper and floor, and a black pane behind the window.
+
 ## Farty Boys, the second bonus comic
 32 pages with the cover, 73 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 
