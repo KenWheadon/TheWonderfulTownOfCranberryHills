@@ -1,6 +1,6 @@
-# Chapter 12, draft script: BENCH WARRANT
+# Chapter 12, script: BENCH WARRANT
 
-Second draft, drawn as rough pages. It waits for Ken's okay before the full-size render. Working title **Bench Warrant**; alternatives **Court Bouillon** (a real broth for poaching shrimp) and **Open and Shut**.
+**Approved on December 29, 2026**, with the rough pages. The 300 dpi render is on hold.
 
 37 pages: the cover and 36.
 
@@ -63,9 +63,9 @@ Shrimp Detective; Judge Berber; the Prosecutor; Dennis the moth, asleep; Eye Wit
 
 ## Lines that are not in Ken's story
 
-The warrant (1 to 3), the exhibits, "The defense rests", the reasons for each bench, "See?", and the color joke (33). Cut any of them if he does not like them. His own beats start at page 9 and keep his order and his last line.
+The warrant (1 to 3), the exhibits, "The defense rests", the reasons for each bench, "See?", and the color joke (33). He has seen and approved them. His own beats start at page 9 and keep his order and his last line.
 
-## To check with Ken
+## Kept on purpose
 
-- Chapter 5 shows Melikoi turned by his own eye beams, bounced off Shrimp Detective's sunglasses. Ken's last line says Shrimp Detective did it. Keep the line. One suggested fix: he puts those sunglasses on as he says it.
+- Chapter 5 shows Melikoi turned by his own eye beams, bounced off Shrimp Detective's sunglasses. Ken's last line says Shrimp Detective did it. Approved as it is.
 - Chapter 4 already has Eye Witness say "a shrimp, in a trench coat", and Shrimp Detective answer "That could be anybody." This chapter echoes that on purpose.
