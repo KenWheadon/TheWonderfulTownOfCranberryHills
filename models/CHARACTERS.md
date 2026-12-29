@@ -37,6 +37,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Pancake Man | `pancakeman.py`, class `Stack` | short-stack |
 | Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
+| The delivery man, brown uniform, PRONTO on his chest, a clipboard | `house.delivery()`, `house.clipboard()`, `house.pillow()` | housewarming |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food |
 | Eye Witness | `ew.witness()` | second-opinion |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
