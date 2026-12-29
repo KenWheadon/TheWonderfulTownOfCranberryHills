@@ -86,3 +86,16 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - `T.welling`, `T.tear` and `T.splash` are the tear, `T.moon` is the moon behind somebody's head.
 - Two full pages on the street at full size need about 3 GB each. Four at once can run out of memory on 16 GB; run two or three.
 - The inked pictures are in [`print-art/chapter-6`](../../print-art/), so the words can change without a render.
+
+## Chapter 7, Noise Complaint
+`film7/panels.py` and `film7/letters.py`: 44 pages, 103 panels, all from the film's own scenes. Set up `noise-complaint` with `setup_film.py --to ~/w`, rename its `film/` to `film7/` and its `vo/` to `c7/vo/`, lay `source/film7/` over it, and link the shared scripts from `film/` into it, `melt.py`, `spag.py`, `trim.py` and `screenbook.py` too.
+
+- Shrimp Detective stands on the left and the person he complains to on the right, in every encounter. The film leaves him out of S22, S26 and S30; `shooter()` and `aim()` put him in.
+- A panel with BANG! is taken a moment before the hit (`t` just under the shot's `hit`), so the person is still whole. The flash is drawn by `bangs` in `letters.py`.
+- `put(name, ...)` moves what somebody wore or held (chips, glasses, beret) into the air or on to the pile. Name it in `fgr`, or it is lost on a flat ground.
+- `bigcricket` enlarges the cricket twelve times before it turns, because the noodles are made for people. `rounds()` says how far each bullet still sticks out of the cylinder.
+- Red is noise: the bag of chips, the loud shirt, the noisy man's shirt, drums and megaphones. The officers are solid black, so their close-ups are on white or red ground. All of this is under `BOOK=='7'` in `ink.py`.
+- The light pass is smaller than in the other chapters (`lp` in `comic.py`), which halves the time.
+- Words that the film does not have: "That noise.", "Better.", "Lint. A button. One noodle.", and "There's always more in the pocket." a second time, over the empty hand. The officer says "Shrimp Detective! Thank God!"; the recording has it the other way round.
+- The last page has the noisy man still playing behind him. Chapter 8 starts there.
+- The inked pictures are in [`print-art/chapter-7`](../../print-art/), so the words can change without a render.

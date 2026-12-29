@@ -556,13 +556,13 @@ Film: [second-opinion](../models/films/second-opinion/) · Manga: [chapter 6](..
 
 This city never sleeps. Shrimp found out why: four hundred noise complaints, and nobody was doing anything about it, so he did. The bongos were the bongos. A shush was the loudest he ever heard. Six shots, then he reloads; there's always more in the pocket. By midnight he was out of complaints and went by looks — a loud shirt, a crusty baguette, the elbows of a drummer. Finally, quiet. Then a man who really is far too loud, and Shrimp is out of bullets. (Film: Noise Complaint.)
 
-*Part 1 of 2; continues in Root Cause (ep. 55). Shrimp's bullets are finite and come from somewhere.*
+*Part 1 of 2; continues in Root Cause (ep. 55). Shrimp's bullets are finite and come from somewhere. Manga chapter 7.*
 
 Citizens: Shrimp, The Noisy Man
 
 Threads: Shrimp Detective
 
-Film: [noise-complaint](../models/films/noise-complaint/)
+Film: [noise-complaint](../models/films/noise-complaint/) · Manga: [chapter 7](../models/manga/noise-complaint-chapter-7.pdf)
 
 ### 52. [Wanted](https://www.youtube.com/watch?v=OH3zopq9CrE&list=PLNmQumVO6xuE)
 
@@ -1255,7 +1255,7 @@ Episodes: 14, 18
 
 ### Shrimp Detective
 
-Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The six films are the six manga chapters. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
+Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The seven films up to Noise Complaint are manga chapters 1 to 7. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
 
 Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56
 

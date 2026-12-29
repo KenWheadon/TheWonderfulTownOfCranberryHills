@@ -8,6 +8,7 @@
 | 4 | [Angel Hair](angel-hair-chapter-4.pdf) | [angel-hair](../films/angel-hair/) |
 | 5 | [Served Cold](served-cold-chapter-5.pdf) | [served-cold](../films/served-cold/) |
 | 6 | [Second Opinion](second-opinion-chapter-6.pdf) | [second-opinion](../films/second-opinion/) |
+| 7 | [Noise Complaint](noise-complaint-chapter-7.pdf) | [noise-complaint](../films/noise-complaint/) |
 
 **Before you plan or change a page, read [PANEL-GUIDE.md](PANEL-GUIDE.md):** how to stage it so that a glance is enough.
 
