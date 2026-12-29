@@ -10,6 +10,7 @@
 | 6 | [Second Opinion](second-opinion-chapter-6.pdf) | [second-opinion](../films/second-opinion/) |
 | 7 | [Noise Complaint](noise-complaint-chapter-7.pdf) | [noise-complaint](../films/noise-complaint/) |
 | 8 | [Root Cause](root-cause-chapter-8.pdf) | [root-cause](../films/root-cause/) |
+| 9 | [Market Price](market-price-chapter-9-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [market-price](../films/market-price/) |
 | 11 | [Joy Ride](joy-ride-chapter-11-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | no film |
 | 12 | [Bench Warrant](bench-warrant-chapter-12-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [timed storyboard](source/film12/storyboard/bench-warrant-storyboard.mp4), no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
@@ -23,7 +24,7 @@ The finished pages of the redrawn chapters are in [`pages/`](pages/) at print si
 
 The book's wraparound cover is in [`cover/`](cover/), with a script that refits it to any page count.
 
-Pages read left to right. The style is black ink, solid blacks and dot screens, with red as the one spot colour. Chapter 5 adds blue for Melikoi only, and the bonus comic for him and his mom.
+Pages read left to right. The style is black ink, solid blacks and dot screens, with red as the one spot colour. Chapter 5 adds blue for Melikoi only, and the bonus comic for him and his mom. Chapter 9 uses blue once, for the spaghetti line on a price chart, where two red lines could not be told apart.
 
 No drawing AI is involved. Every panel is a new camera inside the film's Blender scene, and `ink.py` turns the picture and its geometry into lines, blacks and dots. [`source/film/COMIC-README.md`](source/film/COMIC-README.md) explains the steps, so any film here can become a chapter.
 

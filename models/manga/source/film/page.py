@@ -133,7 +133,8 @@ class Pg:
         r=random.Random(seed)
         for _ in range(n):
             a=r.uniform(*cone); d=R*r.uniform(.45,1.); z=R*r.uniform(.015,.055)*(1.4-d/R); x,y=at[0]+d*math.cos(a),at[1]+d*math.sin(a); c,q=math.cos(a),math.sin(a); s.d.polygon([((x-c*z*4)*S,(y-q*z*4)*S),((x-q*z)*S,(y+c*z)*S),((x+q*z)*S,(y-c*z)*S)],fill=fill); s.d.ellipse([(x-z)*S,(y-z)*S,(x+z)*S,(y+z)*S],fill=fill)
-BEHIND=('focus','trail','ticks')
+BEHIND=('focus','trail','ticks','flash')
+Pg.flash=Pg.burst
 def art(id):
     im=Image.open(D+id+'.png').convert('RGB'); m=P[id].get('mirror')
     if m:
