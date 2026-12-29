@@ -2,7 +2,7 @@
 
 **In Cranberry Hills the impossible is ordinary, and ordinary errands are deadly serious.** A pig needs a second rider for his tandem, so he grows more legs. A haunted blender threatens to puree your soul, and the clerk asks if you have the receipt.
 
-These are the rules of the town. They hold for every citizen, old or new. What makes one citizen special belongs in the [wiki](wiki/README.md), not here. In a hurry, use the [check](#check-a-new-idea-or-script) at the end.
+These are the rules of the town. They hold for every citizen, old or new. What makes one citizen special belongs in the [wiki](wiki/README.md), not here. In a hurry, use the [check](#check-a-new-idea-or-script) at the end. For techniques that are allowed but never required, see [things you can try](#things-you-can-try).
 
 Each rule is marked by where it comes from:
 
@@ -133,6 +133,21 @@ If the audience has to work out what happened, the joke is gone. Show the setup,
 - Small print is a joke only if the headline is huge, the print is really tiny, somebody mentions it, and then the camera goes in and stays until we have read it. Once. Going in again on every poster was too much.
 
 **Do** cut to the thing somebody is talking about. **Don't** explain in a line what the picture should have shown.
+
+## Things you can try
+
+None of these are rules. They are tools for when an idea asks for them, and most episodes will not. They come from [Farty Boys](models/films/farty-boys/), where a noisy man sings to the two officers who came about the noise. Ken called it "absolutely magical", for its "chaos, energy, comedy, good timing". (Creator) Which parts earned that is our explanation. (Reading)
+
+- **Give the whole episode to one song.** Keep the words few and silly, and sing the same verse every time. The words stay the same so that the picture can get worse: he sings alone, then the officers dance, then the whole street does.
+- **Let the people in charge lose, one body part at a time.** Arms folded. One shoe taps. A "WOO!" gets out and he covers his mouth. The hips go while the arms are still folded. Then both of them are twerking. Every step is a small defeat we can see, and nobody says a word about it.
+- **Do the silly thing with a serious face.** The officers twerk like people filling in a form. "We know. We're handling it." If they grinned, the joke would be gone.
+- **Hold somebody back.** When everybody has given in, one person must not. Shrimp Detective stands in the middle of the party and does nothing, while his tail has a lovely time. One still figure makes the chaos look bigger.
+- **Let things join in.** The police car bounces on the beat, for two seconds, once. The sign changes from LOUD to FARTY BOYS and the drum from ME ME ME to US US US. No line points at any of it.
+- **Bring back people we know for the big finish.** The librarian, the mime and the others who complained in Noise Complaint are the ones dancing at the end.
+- **After the loudest moment, stop dead.** The last note, then silence with every arm still in the air, then one very small sound. Every head turns the same way. The quiet is what makes the small sound funny, so do it once.
+- **Make the last line take back the first.** It opens on "Sir, there's been a noise complaint!" and ends on "I'd like to withdraw the complaint."
+
+**When not to:** if the story needs the viewer to follow a mystery or a plan, a song stops it. Don't put dancing into a film because it worked here. Take the slow defeat, the serious faces or the sudden quiet on their own instead: they need no music.
 
 ## Check a new idea or script
 
