@@ -22,6 +22,7 @@ from reportlab.lib.utils import ImageReader
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import renum
+from reportlab import rl_config; rl_config.useA85 = 0      # store the JPEGs as they are, a fifth smaller file, same pictures
 a = [x for x in sys.argv[1:] if not x.endswith('.json')]
 REPO, OUT, DPI, Q = a[0], a[1], int(a[2]), int(a[3])
 M = REPO + '/models/manga'; BK = M + '/book/pages/'
@@ -86,7 +87,7 @@ for n, p in enumerate(PLAN, 1):
             if p[3]: numbox(im, n)
     status[st] = status.get(st, 0) + 1
     log.append(dict(page=n, kind=kind, what=key, file=os.path.relpath(p[2], REPO) if p[2] else None, number=st))
-    w, h = int(PW / inch * DPI), int(PH / inch * DPI)
+    w, h = round(PW / inch * DPI), round(PH / inch * DPI)      # round, not int: at 300 dpi the page stays 2138 wide, not resampled to 2137
     if (w, h) != im.size: im = im.resize((w, h), Image.LANCZOS)
     b = io.BytesIO(); im.save(b, 'JPEG', quality=Q, optimize=True, dpi=(DPI, DPI)); b.seek(0)
     c.drawImage(ImageReader(b), 0, 0, PW, PH); c.showPage()
