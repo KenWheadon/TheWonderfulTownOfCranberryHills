@@ -27,4 +27,4 @@ Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 - The gust is plain to see, but nobody mentions it, and he does not notice it.
 - He wears no hat, and a red apron over his coat. The hat hangs on the hook at home.
 - The last cart sticks out by .15 m, half a foot (`OUT` in `scenes.py`), and stays that way to the last page.
-- `trim.FIRST['17']` is a guess until chapters 15 and 16 are settled. It must stay odd.
+- `trim.FIRST['17']` is 151, after chapter 16's 30 pages. It moves with the chapters before it and must stay odd.

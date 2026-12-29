@@ -20,3 +20,36 @@ The creator's ideas for the third Shrimp Detective volume, in the creator's own 
 - **Cast:** Shrimp Detective and the Yakuza frogs. The frogs exist already: look them up in [CHARACTERS.md](../CHARACTERS.md) before you draw them.
 - **New rule of the world:** the spaghetti comes from his gun, not from his bullets. Keep to it in every later chapter.
 - **State:** the [script and rough pages](shell-game-chapter-14-rough.pdf) are waiting for notes. Working title: Shell Game. Code: [`source/film14`](source/film14/HANDOFF.md).
+
+## Chapter 3: the subway
+
+> Chapter 3 should be a shrimp detective going through the subway system, and he actually is really scared of subways because he hears that subway tunnels are full of crime, but whenever he goes in the subway, it's too dark. It goes by too fast to see it. Crime could be anywhere, but he's gone blind to it.
+
+- **State:** the [script and rough pages](tunnel-vision-chapter-15-rough.pdf) are waiting for notes. Working title: Tunnel Vision. Code: [`source/film15`](source/film15/HANDOFF.md).
+- **A door for later:** the subway line goes on after the last stop, and nobody has ever stayed on. That is an addition, not the creator's; use it or drop it.
+
+## The last three chapters: hang up his hat?
+
+One story over the last three chapters of the volume. 
+
+> I think the last 3 chapters in this volume should be a 3-chapter arc, where essentially after everything that's happened, he knows he's needed, but he questions whether life's worth living as a shrimp detective, or if he should hang up his hat and start being more of a shrimp husband.
+
+### The house husband chapter
+
+It belongs to the last three chapters of the volume, in which he wonders whether to hang up his hat and be a shrimp husband. It comes first of the three, before the grocery chapter; the number is not settled.
+
+> There's maybe a chapter where he tries to be a house husband, and he tries to clean up the house, except he'll bump into something and he'll shoot it and it turns into spaghetti. He's like, oh, so then he has to hide the spaghetti under the rug so that Salandra doesn't see. And then the big finale is that, oh man, Moray Eel, your boss, is coming over for dinner, you need to cook him something good. And Fish-Headed Businessman's son is playing in Shrimp Detective's backyard and knocks something over, and Shrimp Detective's trying to cook in the kitchen. He just reflexively shoots out the window and hits the kid, and then he looks back at his food, and Moray Eel's coming down the driveway, and he looks at his food, it's all burnt, and he looks at the spaghetti outside that's just fresh, and it's all steamy and looks great. And then it jumps to them, Salandra, Shrimp Detective, now Shrimp Husband, and the Moray Eel boss all sitting around the dinner table eating spaghetti, and Salandra's like, wait, isn't this Fish-Headed Businessman's kid? And the moray eel's like, we don't talk about it.
+
+- **Cast:** Shrimp Detective, Salandra, Chief Eel, Mr. Finley's son from Wanted. All of them exist already.
+- **State:** the [script and rough pages](house-special-chapter-16-rough.pdf) are waiting for notes. Working title: House Special. Code: [`source/film16`](source/film16/HANDOFF.md).
+
+### The grocery shopping chapter
+
+The second of the three, after the house husband and before the last one; the number is not settled.
+
+> Next one could be shrimp husband trying to do the grocery shopping, but all the deals just feel like he'll see like a price, then he'll see another price, and it'll be cheaper per milliliter or per unit, and he'll look at the first price and be like, that feels like they're trying to scam me, and it'll like shoot stuff. And people at the store keep being like, sir, you can't shoot the merchandise unless you're gonna pay for it. And he's like, I don't need that much spaghetti. Just keeps walking away.
+
+> And then, and finally, he's escorted out because he's turning everything into spaghetti. And on his way out, he sees somebody not return their cart. Like, the guy almost does. Like, he literally, like, it's the buddy from the very first episode of Cranberry Hills who, like, returns his cart. And he does, except then the wind gusts by and the cart pops back out of the cart corral by, like, half a foot. And a shrimp detective from across the parking lot, like, eagle eyes, like, that man didn't return his cart, and just shoots him. And then it ends with the unicorn crying.
+
+- **Cast:** Shrimp Detective, Salandra, Todd, Nana Suplex, the mall cop, Daniel and the unicorn from Mane Street. All of them exist already.
+- **State:** the [script and rough pages](shelf-life-chapter-17-rough.pdf) are waiting for notes. Working title: Shelf Life. Code: [`source/film17`](source/film17/HANDOFF.md).

@@ -67,6 +67,11 @@ Each entry gives the code that builds the character and the film to copy it from
 | Mr. Finley in his go-kart, Dry Eye Eel, as plain meshes for the manga | `town.guest()`, made by `avatars/bake_fin.py` and `bake_eel.py` | manga chapter 13, `manga/source/film13` |
 | Crab family and Manhole Man in a manga street | `town.crab()`, `town.snake()` | manga chapter 13 |
 | The frogs' black revolver, red bullets, gun permit, loose police cap, his hat without him | `loot.py` | manga chapter 14, `manga/source/film14` |
+| Ticket inspector (cap, dark uniform with TICKETS on it) | `subway.inspector()` | manga chapter 15, `manga/source/film15` |
+| Shrimp Detective's living room, kitchen, yard and front path; his red apron, feather duster, vacuum cleaner, coat stand, rug, dinner table | `house.py` | manga chapter 16, `manga/source/film16` |
+| Mr. Finley's son as plain meshes, in five poses | `house.kid()`, made by `avatars/bake_kid.py` | manga chapter 16, `manga/source/film16` |
+| Mane Street Market, its parking lot, carts and cart return; Daniel, the unicorn and Shrimp Detective in a red apron for the manga | `lot.daniel()`, `lot.unicorn()`, `lot.apron()` and the rest of `lot.py` | manga chapter 17, `manga/source/film17` |
+| Supermarket shelves, price tags, ketchup, eggs, spaghetti boxes, a pyramid of beans, his shopping list | `shop.py` | manga chapter 17 |
 | Giant plush bear | `park.bear()` | manga chapter 11 |
 | Granny, gym guy | `folk.granny()`, `folk.gymbro()` | second-opinion |
 | Navy SEALs | `people.seal()` | omakase |
