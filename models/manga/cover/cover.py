@@ -7,7 +7,7 @@ from lettering import Pg,INK,PAPER,RED,font
 HERE=os.path.dirname(os.path.abspath(__file__))
 Image.MAX_IMAGE_PIXELS=None
 TEXT=dict(
-  title=('SHRIMP','DETECTIVE'), sub='EVERYTHING IS A CRIME.', vol='VOLUME 1', author='KEN WHEADON',
+  title=('SHRIMP','DETECTIVE'), sub='EVERYTHING IS A CRIME.', vol=('VOLUME','1'), author='KEN WHEADON',
   spine=('SHRIMP DETECTIVE','1','WHEADON'),
   hook=('EVERYTHING','IS A CRIME.'),
   blurb=["He\u2019s a shrimp. He\u2019s a detective. He has one gun, one trench\ncoat and one solution, and it comes with meatballs.",
@@ -55,15 +55,23 @@ d.ellipse([(fc-R0-11)*S,(cy-R0-11)*S,(fc+R0+11)*S,(cy+R0+11)*S],fill=INK); d.ell
 paste(*art('shrimp'),fc+140,3040,w=2230)
 big((fc,325),TEXT['title'][0],415,'title 1',rot=2,fill=PAPER,edge=INK,halo=RED,seed=5,jit=.05)
 big((fc,695),TEXT['title'][1],400,'title 2',rot=2,fill=PAPER,edge=INK,halo=RED,seed=11,jit=.05)
+def shape(P,fill,line,halo): # a cut-out shape with a paper edge and an ink line, like the letters
+    Q=[(x*S,y*S) for x,y in P]
+    for w,c in((line+halo,PAPER),(line,INK)):
+        if w: d.line(Q+Q[:2],fill=c,width=round(2*w*S),joint='curve')
+    d.polygon(Q,fill=fill)
+def burst(cx,cy,r0,r1,n,seed):
+    r=random.Random(seed); return [(cx+R*math.cos(a),cy+R*math.sin(a)) for i in range(2*n) for a in[math.pi*(i+r.uniform(-.18,.18))/n] for R in[(r1 if i%2 else r0)*r.uniform(.93,1.07)]]
+# the subtitle is a black slash that opens to the right and runs off the page; it stays clear of the spine
+sy=2050; shape([(SX1+45,sy+185),(SX1+120,sy+105),(SX1+70,sy+45),(PW+60,sy-300),(PW+60,sy+125),(SX1+130,sy+300),(SX1+165,sy+225)],INK,0,16)
+big((fc+26,sy+32),TEXT['sub'],215,'subtitle',rot=6.3,fill=PAPER,edge=INK,halo=None,seed=6,jit=.035,grow=.24,squash=1.22)
+vx,vy=fc+668,1440; shape(burst(vx,vy,285,370,15,4),RED,12,14)
+big((vx,vy-130),TEXT['vol'][0],158,'volume',rot=6,fill=PAPER,edge=INK,halo=None,seed=2,jit=.03); big((vx+12,vy+88),TEXT['vol'][1],400,'volume number',rot=6,fill=PAPER,edge=INK,halo=None,seed=2,jit=.0)
 paste(*art('plate-client'),fc-560,3120,w=930,line=5); paste(*art('plate-hydrant'),fc+720,3130,w=1010,line=5); paste(*art('plate-clown'),fc+40,3190,w=1130,line=5)
 def label(cx,cy,w,h,t,size,rot):
     k=2*S; m=Image.new('RGBA',((w+20)*k,(h+20)*k),(0,0,0,0)); g=ImageDraw.Draw(m); g.rounded_rectangle([10*k,10*k,(w+10)*k,(h+10)*k],h*k*.25,fill=RED,outline=INK,width=5*k); g.text((m.width/2,m.height/2),t,font=font('sfx',size*k),fill=PAPER,anchor='mm',stroke_width=3*k,stroke_fill=INK)
     m=m.rotate(rot,Image.BICUBIC,expand=True); m=m.resize((m.width//2,m.height//2),Image.LANCZOS); sh.paste(m.convert('RGB'),(round(cx*S-m.width/2),round(cy*S-m.height/2)),m.getchannel('A'))
 label(fc+49,2336,196,88,'CHEATO',62,11)      # the bag's own label is too small to read at this size
-def tag(cx,cy,t,size,name,dark=True):
-    w,h=C.size(t,'ital',size); r=[(cx-w/2-size*.55)*S,(cy-h/2-size*.38)*S,(cx+w/2+size*.55)*S,(cy+h/2+size*.38)*S]; d.rectangle(r,fill=INK if dark else PAPER,outline=PAPER if dark else INK,width=5*S); words((cx,cy),t,'ital',size,PAPER if dark else INK,name)
-tag(fc-500,2270,TEXT['sub'],64,'subtitle')
-tag(fc+700,2270,TEXT['vol'],50,'volume')
 big((fc,2835),TEXT['author'],190,'author',fill=PAPER,edge=INK,halo=RED,seed=4,jit=.03)
 # ---------- spine
 sc=(SX0+SX1)/2; safe=SPINE*D-2*.0625*D
