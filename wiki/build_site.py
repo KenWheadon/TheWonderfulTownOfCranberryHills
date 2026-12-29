@@ -8,6 +8,7 @@ wiki/art (rendered portraits and cameo sprites, see wiki/render/README.md)
 to docs/art. Run it again after any change to wiki.json, site.html or the art.
 Needs Pillow for the thumbnails.
 """
+import html as html_lib
 import json
 import shutil
 from pathlib import Path
@@ -101,8 +102,53 @@ def main():
                      for p in sorted((ART / "radio").glob("*.mp3"), key=lambda p: by_film.get(p.stem, {}).get("number", 999))
                      if p.stem in by_film]
 
+    # share image for Open Graph / Twitter cards: Mr. Finley on fire (ep. 52)
+    share_src = by_video.get("OH3zopq9CrE")
+    if share_src:
+        with Image.open(share_src) as im:
+            im.convert("RGB").resize((1200, 675)).save(
+                OUT / "share.jpg", "JPEG", quality=85, optimize=True)
+
+    site = "https://kenwheadon.github.io/TheWonderfulTownOfCranberryHills/docs/"
+    desc = ("Episode guide and citizen registry for The Wonderful Town of "
+            "Cranberry Hills, Ken Wheadon's absurd 3D-animated YouTube Shorts "
+            "series. Shrimp Detective, Sushi Man, Mr. Finley and 80+ more residents.")
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "name": "The Wonderful Town of Cranberry Hills — Wiki",
+             "url": site, "description": desc,
+             "author": {"@type": "Person", "name": "Ken Wheadon"}},
+            {"@type": "TVSeries", "name": "The Wonderful Town of Cranberry Hills",
+             "description": desc, "url": site, "image": site + "share.jpg",
+             "author": {"@type": "Person", "name": "Ken Wheadon"},
+             "numberOfEpisodes": len(data["episodes"]),
+             "sameAs": ["https://youtube.com/playlist?list=PLNmQumVO6xuE",
+                        "https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills"]},
+        ],
+    }
+    esc = html_lib.escape
+    eps = sorted(data["episodes"], key=lambda e: e["number"])
+    noscript = ["<noscript><main>",
+                "<h1>The Wonderful Town of Cranberry Hills</h1>",
+                f"<p>{esc(desc)} {len(eps)} episodes, {len(data['characters'])} "
+                f"citizens, {len(data['threads'])} story threads. Watch on "
+                '<a href="https://youtube.com/playlist?list=PLNmQumVO6xuE">YouTube</a>.</p>',
+                "<h2>Episodes</h2><ol>"]
+    noscript += [f'<li><a href="{esc(e["url"], quote=True)}">'
+                 f'{e["number"]}. {esc(e["title"])}</a> — {esc(e.get("summary", "")[:200])}</li>'
+                 for e in eps]
+    noscript.append("</ol><h2>Citizens</h2><p>" +
+                    ", ".join(esc(c["name"]) for c in
+                              sorted(data["characters"], key=lambda c: c["name"])) +
+                    "</p></main></noscript>")
+
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/", blob)
+    html = (TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/", blob)
+            .replace("<!--JSONLD-->",
+                     '<script type="application/ld+json">' +
+                     json.dumps(jsonld, ensure_ascii=False) + "</script>")
+            .replace("<!--NOSCRIPT-->", "\n".join(noscript)))
     (OUT / "index.html").write_text(html, encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     print(f"docs/index.html: {len(data['characters'])} citizens, "
