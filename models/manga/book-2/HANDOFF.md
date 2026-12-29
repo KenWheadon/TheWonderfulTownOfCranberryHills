@@ -1,16 +1,16 @@
 # Hand-off: Shrimp Detective, Volume 2
 
-Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-detective-volume-2`. No pull request, nothing merged to main. **Newest state, with chapter 10 and main merged in: branch `claude/project-thread-1gn8sx`**, which carries straight on from it. `TODO.md` beside this file has the full page plan, the changes made to chapters 7 and 8, the ads table and the render steps; this is the short version.
+Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-detective-volume-2`. No pull request, nothing merged to main. It holds chapter 10 and everything from `claude/project-thread-1gn8sx` (December 29, evening), so carry on here. `TODO.md` beside this file has the full page plan, the changes made to chapters 7 and 8, the ads table and the render steps; this is the short version.
 
 ## Done
 
 - The branch holds main as of `11cee40` with Volume 1's book build merged in, and everything for this book in `models/manga/book-2/`. Main has since gained a wiki update (`6f9d7a1`), not merged here; it touches no manga.
-- A plan for six chapters (7 to 12) and a bonus comic: 296 pages for now, in `build/plan.py`.
+- A plan for six chapters (7 to 12) and a bonus comic: 298 pages, in `build/plan.py`.
 - Chapters 7, Noise Complaint (book pages 5-48), and 8, Root Cause (49-90), are in. 23 of their pages are lettered again in `chapters/` so whole balloons stay inside KDP's safe area. The originals in `../pages/` are untouched.
 - Drawn new for this book: title, copyright form, contents, splash, two case report pages, two classified ad pages with ten pictures, spaghetti tally, two residents pages, the line-up spread, teaser, thank you, two pages on noises. The author page is Volume 1's, used as it is.
 - Chapters 9, Market Price (91-126), 11, Joy Ride (171-215), and 12, Bench Warrant (217-253), are in, in their approved rough pages, taken from the rough PDFs by `build/rough.py`. Finished pages in `../pages/market-price/`, `../pages/joy-ride/` and `../pages/bench-warrant/` replace them by themselves.
 - Chapter 10, Crime of Fashion (129-169), is in the same way, and so are its people: splash, line-up, a third residents page (288), tally, case report, sound guide. New pictures: `build/book_panels10.py`.
-- No slot is open any more. The review PDF (all 296 pages) was looked through as small page images. The PDF is not in the repository; the command below makes it in seconds.
+- No slot is open any more. The review PDF (all 298 pages) was looked through as small page images. The PDF is not in the repository; the command below makes it in seconds.
 
 ## Half done
 
@@ -33,9 +33,9 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 
 ## Left to do
 
-1. Chapter 10 (nothing in yet): lay it in as `TODO.md`, Adding a chapter, says. Chapters 9, 11 and 12: the 300 dpi render, when Ken asks for it.
+1. Chapters 9 to 12: the 300 dpi render, when Ken asks for it.
 2. The bonus comic, Farty Boys, is in (December 29).
-3. Fill the gaps listed above.
+3. Ken is doing the final copy and pacing review (December 29). His notes come first.
 4. Show Ken the review PDF. After his okay: the 300 dpi interior, then the cover in `cover/` again (first version made December 29), whose spine width depends on the final page count.
 5. Check the copyright year before print.
 

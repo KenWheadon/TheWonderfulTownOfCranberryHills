@@ -1,6 +1,6 @@
 {
- "total": 296,
- "in_this_pdf": 296,
+ "total": 298,
+ "in_this_pdf": 298,
  "open_slots": [],
  "rough": [
   "Market Price",
@@ -10,10 +10,11 @@
  ],
  "numbers": {
   "no number": 3,
-  "number": 17,
+  "number": 18,
   "none": 19,
   "busy": 63,
-  "ok": 194
+  "ok": 194,
+  "blank": 1
  },
  "pages": [
   {
@@ -269,7 +270,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "noise-complaint",
-   "file": "pages/noise-complaint/27.png",
+   "file": "book-2/chapters/noise-complaint/27.png",
    "number": "busy"
   },
   {
@@ -413,7 +414,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "root-cause",
-   "file": "pages/root-cause/01.png",
+   "file": "book-2/chapters/root-cause/01.png",
    "number": "ok"
   },
   {
@@ -469,7 +470,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "root-cause",
-   "file": "pages/root-cause/08.png",
+   "file": "book-2/chapters/root-cause/08.png",
    "number": "ok"
   },
   {
@@ -2237,7 +2238,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "farty-boys",
-   "file": "pages/farty-boys/23.png",
+   "file": "book-2/chapters/farty-boys/23.png",
    "number": "busy"
   },
   {
@@ -2380,9 +2381,25 @@
    "page": 296,
    "stands_for": 1,
    "kind": "bk",
+   "what": "personals",
+   "file": "book-2/pages/personals.png",
+   "number": "number"
+  },
+  {
+   "page": 297,
+   "stands_for": 1,
+   "kind": "bk",
    "what": "thanks",
    "file": "book-2/pages/thanks.png",
    "number": "number"
+  },
+  {
+   "page": 298,
+   "stands_for": 1,
+   "kind": "bk",
+   "what": "blank",
+   "file": null,
+   "number": "blank"
   }
  ]
 }

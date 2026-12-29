@@ -9,9 +9,9 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 - **10, Crime of Fashion, is in, in its approved rough pages** (Ken approved it and asked for it here, December 29). Every chapter is in now. He also asked for its people on the extra pages: the man in the barrel, the bait in the tie, the Fashion Police.
 - Chapters 11 (Joy Ride) and 12 (Bench Warrant) carry on as comics without a film first. From the next story on: storyboard, then film, then graphic novel. (Ken, December 29)
 - The bonus comic, **Farty Boys**, is in (December 29): 31 pages. Its last page is only the credit, so it is left out.
-- A first cover wrap is in `cover/`, for the planned 296 pages. No 300 dpi render of the inside. One light review PDF only.
+- A first cover wrap is in `cover/`, for the planned 298 pages. No 300 dpi render of the inside. One light review PDF only.
 
-## Page plan: 296 pages for now
+## Page plan: 298 pages
 
 `python build/plan.py` prints it. No length is assumed any more.
 
@@ -40,7 +40,9 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | 292 | Teaser | draft, from Ken's idea for Volume 3: he gets to the bottom of Cranberry Hills, why the residents are the way they are (December 29) |
 | 293 | About the author | Volume 1's page, used as it is |
 | 294-295 | How loud is that noise? (sound guide) | page numbers read from the chapters' lettering; two noises from chapter 10 |
-| 296 | Thank you | draft; the last page was blank before. It says "some of the cases" started as films, because 10, 11 and 12 did not |
+| 296 | Personals | draft |
+| 297 | Thank you | draft; the last page was blank before. It says "some of the cases" started as films, because 10, 11 and 12 did not |
+| 298 | Blank | the last page |
 
 ## Adding a chapter
 
@@ -103,4 +105,4 @@ None of Volume 1's ads is used again, and nothing gives away a chapter.
 ## For Ken
 
 - All the new jokes are drafts: title line, complaint form, splash, case reports, tally, residents, line-up, ads, teaser, thank you, noises.
-- The words of the teaser on page 291.
+- The words of the teaser on page 292.
