@@ -160,7 +160,7 @@ The chapter files themselves should get the same page-number fix before the fina
 
 ## Cover
 
-Refit to 262 pages on Dec 29 (`python cover.py 262` in `models/manga/cover/`): spine 0.590 in, full wrap 14.840 × 10.25 in, KDP check PASS. If the count changes again, run it again with the new number.
+Refit to 262 pages on Dec 29 (`python cover.py 262` in `models/manga/cover/`): spine 0.590 in, full wrap 14.840 × 10.25 in, KDP check PASS. If the count changes again, run it again with the new number. The spaghetti car is off the back at Ken's word (Dec 29); the barcode corner is plain red.
 
 ## Still open
 
