@@ -1,0 +1,1 @@
+SHOTS=[dict(id='X')]
