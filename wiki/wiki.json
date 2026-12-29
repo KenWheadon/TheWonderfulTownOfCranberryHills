@@ -31,7 +31,8 @@
         25,
         40,
         45,
-        48
+        48,
+        57
       ],
       "id": 12,
       "name": "Cheeto Clown",
@@ -296,7 +297,8 @@
         45,
         37,
         36,
-        38
+        38,
+        57
       ],
       "id": 11,
       "name": "Manhole Man",
@@ -462,7 +464,8 @@
         3,
         17,
         18,
-        19
+        19,
+        57
       ],
       "id": 1,
       "name": "Sushi Man",
@@ -2619,6 +2622,25 @@
       "title": "Fresh pasta",
       "url": "https://www.youtube.com/watch?v=VaqFVTlJmAk&list=PLNmQumVO6xuE",
       "videoId": "VaqFVTlJmAk"
+    },
+    {
+      "characterIds": [
+        12,
+        11,
+        1
+      ],
+      "film": "rug-pull-2",
+      "id": 57,
+      "number": 57,
+      "storyBits": "Rug Saga installment, published after Rug Pull 3 (ep. 45). Tatami cannot be pulled if you stand on it. The dip is soy sauce. Manhole Man becomes a rug and is pulled; the clown becomes a Cheeto.",
+      "summary": "Every rug on the street has been pulled and the Cheeto Clown sits on bare road: no rug, no savings, just him and his Cheetos. Sushi Man strolls up and unrolls a mat. It is not a rug. It is tatami, and tatami is up four hundred percent. Manhole Man pours out of his hole to demand the secret; Sushi Man stands on it. He is a genius. The mat will not pull, because Sushi Man is standing on it. Asked whether to buy the dip, Sushi Man produces a dish of soy sauce: this is the dip. Manhole Man eats the salmon, turns into a three-metre pinstripe Persian rug with his own face woven in, and asks whether he is up or down. The clown claims his very own rug, which nobody can ever pull. Somebody pulls it. Sushi Man strolls off with it over his shoulder — a regular day, for him, Sushi Man — and the clown, comfort-eating from the bag, finds a piece of sushi where a Cheeto should be and eats it, becoming one enormous Cheeto in a wig. Cheetos are up nine hundred and ninety-nine percent. (Script: Rug Pull 2: The Dip.)",
+      "threadIds": [
+        2,
+        1
+      ],
+      "title": "Rug Pull 2",
+      "url": "https://www.youtube.com/watch?v=_KUxqqRExNo&list=PLNmQumVO6xuE",
+      "videoId": "_KUxqqRExNo"
     }
   ],
   "threads": [
@@ -2675,7 +2697,8 @@
         3,
         17,
         18,
-        19
+        19,
+        57
       ],
       "id": 1,
       "status": "confirmed",
@@ -2741,7 +2764,8 @@
         16,
         17,
         25,
-        45
+        45,
+        57
       ],
       "id": 2,
       "status": "confirmed",
@@ -2751,13 +2775,8 @@
   "unpublishedFilms": [
     {
       "film": "last-light",
-      "note": "The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel).",
+      "note": "The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.",
       "title": "Last Light"
-    },
-    {
-      "film": "rug-pull-2",
-      "note": "The clown and Manhole Man meet Sushi Man, whose mat nobody can pull. Made and scripted, not on the playlist.",
-      "title": "Rug Pull 2: The Dip"
     }
   ]
 }

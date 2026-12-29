@@ -471,3 +471,23 @@ on rice.
 >> Oh, it's lovely.
 I was just looking.
 >> [music]
+
+## 57. Rug Pull 2 (_KUxqqRExNo)
+No rug, no savings. Just me and my
+Cheetos.
+Is that a rug?
+>> Tatami.
+>> Tatami. Tatami's up 400%.
+>> Every rug on this street got pulled, but
+not yours. What's your secret, pal?
+>> I stand on it. He's a genius.
+>> It won't It won't pull.
+Please, Sushi Man, do we buy the dip?
+>> This is the dip.
+>> M. Hey, that's pretty good. Uh-oh.
+>> So, am I up or am I down? A rug. My very
+own rug. And nobody can ever pull it.
+>> Yes. A regular day for me. Sushi man.
+>> Pulled.
+They just keep getting pulled. Huh?
+That's not a Cheeto.

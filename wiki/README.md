@@ -1,6 +1,6 @@
 # Cranberry Hills Wiki
 
-The official registry of The Wonderful Town of Cranberry Hills: 56 episodes, 85 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
+The official registry of The Wonderful Town of Cranberry Hills: 57 episodes, 85 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
 
 ## Episodes
 
@@ -618,6 +618,18 @@ Threads: Shrimp Detective
 
 Film: [fresh-pasta](../models/films/fresh-pasta/)
 
+### 57. [Rug Pull 2](https://www.youtube.com/watch?v=_KUxqqRExNo&list=PLNmQumVO6xuE)
+
+Every rug on the street has been pulled and the Cheeto Clown sits on bare road: no rug, no savings, just him and his Cheetos. Sushi Man strolls up and unrolls a mat. It is not a rug. It is tatami, and tatami is up four hundred percent. Manhole Man pours out of his hole to demand the secret; Sushi Man stands on it. He is a genius. The mat will not pull, because Sushi Man is standing on it. Asked whether to buy the dip, Sushi Man produces a dish of soy sauce: this is the dip. Manhole Man eats the salmon, turns into a three-metre pinstripe Persian rug with his own face woven in, and asks whether he is up or down. The clown claims his very own rug, which nobody can ever pull. Somebody pulls it. Sushi Man strolls off with it over his shoulder — a regular day, for him, Sushi Man — and the clown, comfort-eating from the bag, finds a piece of sushi where a Cheeto should be and eats it, becoming one enormous Cheeto in a wig. Cheetos are up nine hundred and ninety-nine percent. (Script: Rug Pull 2: The Dip.)
+
+*Rug Saga installment, published after Rug Pull 3 (ep. 45). Tatami cannot be pulled if you stand on it. The dip is soy sauce. Manhole Man becomes a rug and is pulled; the clown becomes a Cheeto.*
+
+Citizens: Cheeto Clown, Manhole Man, Sushi Man
+
+Threads: The Rug Saga, Sushi Man
+
+Film: [rug-pull-2](../models/films/rug-pull-2/)
+
 ## Citizens
 
 ### Bean Can Woman (unconfirmed)
@@ -661,7 +673,7 @@ Never stops eating Cheetos; pulls fresh bags from his wig and collar. His whole 
 
 - Catchphrase: They just keep getting PULLED!
 - Visual: Blue curly hair, white face paint, red/yellow polka-dot clown suit.
-- Episodes: 4, 11, 16, 17, 18, 19, 25, 26, 42, 45, 48
+- Episodes: 4, 11, 16, 17, 18, 19, 25, 26, 42, 45, 48, 57
 
 ### Chief Eel
 
@@ -902,7 +914,7 @@ An absurdly long man who lives under a manhole cover, which he wears like a hat;
 
 - Catchphrase: They just... keep... getting pulled.
 - Visual: Snake-long body in a suit, manhole cover worn as a hat, single shoe.
-- Episodes: 4, 5, 18, 19, 36, 37, 38, 41, 45
+- Episodes: 4, 5, 18, 19, 36, 37, 38, 41, 45, 57
 
 ### Melikoi
 
@@ -1046,7 +1058,7 @@ Ninjutsu sushi chef. His magic sushi turns whoever eats it into something else: 
 - Catchphrase: Yes. A regular day in the life for me. Sushi man.
 - Visual: Sushi chef with headband and knife.
 - Voice: Deadpan, few words.
-- Episodes: 2, 3, 17, 18, 19
+- Episodes: 2, 3, 17, 18, 19, 57
 
 ### Taco Shoes Guy
 
@@ -1251,7 +1263,7 @@ Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56
 
 Sushi Man's regular days: magic sushi that turns eaters into animals, objects, and vehicles; diamond hands and never selling; flying by flapping his regular human arms. Everything that happens to him is a regular day in the life for him. (Scripts: Omakase, A Regular Day.)
 
-Episodes: 2, 3, 17, 18, 19
+Episodes: 2, 3, 17, 18, 19, 57
 
 ### The Bowl
 
@@ -1287,12 +1299,11 @@ Episodes: 17
 
 Rugs are an investment market and they just keep getting pulled. Cheeto Clown's retirement is in Persian (down forty percent); Manhole Man brings the news and does some pulling himself. The clown is tried on nine hundred counts, acquitted by moth, becomes the Rug Market kaiju powered by every rug in the world, and is unravelled via the Omega Thread, the one thread every rug hangs from. Later a single courthouse carpet joins a parking trial to a bank loan and is pulled all of it. In ep. 45 the clown finds the Omega Thread itself behind a puzzle door under the street — answer: zero — and, told not to pull it, pulls it; every rug in the world leaves through the manhole. (Scripts: Rug Pull, Rug Court, Rugnarok, No Standing, Rug Pull 3: The Omega Thread.)
 
-Episodes: 4, 16, 17, 25, 45
+Episodes: 4, 16, 17, 25, 45, 57
 
 ## Films not on the playlist
 
-- [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel).
-- [Rug Pull 2: The Dip](../models/films/rug-pull-2/): The clown and Manhole Man meet Sushi Man, whose mat nobody can pull. Made and scripted, not on the playlist.
+- [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
 
 ## Continuity desk
 
