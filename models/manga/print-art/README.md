@@ -15,3 +15,5 @@ For chapter 2, 4 or 5, put that number in place of every 6, and `The Cut`, `Ange
 Needs `numpy pillow opencv-python img2pdf`.
 
 `chapter-3/` holds the same for Finger Food. Its commands are the same with `film3`, `~/w/art3`, `~/w/pages3` and `3`. `33a.npz` says which pixels are hands, for the motion blur of the wave.
+
+`fresh-pasta/` holds the same for the bonus comic. Its commands are the same with `filmfp`, `~/w/artfp`, `~/w/pagesfp` and `fp`.
