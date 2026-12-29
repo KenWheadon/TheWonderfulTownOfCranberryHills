@@ -88,13 +88,13 @@ L={
 '25a':[b((.50,.85),"ALL THE CRIMES\nYOU'RE ACCUSED OF...",'J',size=46,tail=.3)],
 '25b':[b((.50,.85),'...HAVE YOU TURNING\nTHINGS INTO SPAGHETTI.','J',size=40,tail=.25)],
 '25c':[b((.76,.17),"NO. THERE'S\nANOTHER GUY.",'s',size=70,tail=.4)],
-'26a':[cap((.08,.07),'HE ALSO TURNS THINGS',size=70),cap((.38,.88),'INTO SPAGHETTI.',size=70),jp((.12,.30),'ビビビ',210,fill=(24,98,222),edge=K,halo=Wh)],
+'26a':[cap((.08,.07),'IT ALSO TURNS THINGS',size=70),cap((.38,.88),'INTO SPAGHETTI.',size=70),jp((.12,.30),'ビビビ',210,fill=(24,98,222),edge=K,halo=Wh)],
 '27a':[b((.77,.20),'OH, YEAH?\nREALLY?','J',size=70,tail=.4)],
 '27b':[b((.76,.80),'YEAH. I HAVE\nAN EYEWITNESS.','s',size=66,tail=.35)],
 # ---- the eyewitness
 '28a':[b((.24,.20),'THE DEFENSE CALLS\nEYE WITNESS.','k',kind='shout',size=52,tail=.4)],
 '28b':[jp((.92,.40),'！？',170,fill=R,jit=0)],
-'29a':[jp((.13,.34),'じーっ',260,grow=.3),cap((.24,.90),"HE'D BEEN THERE THE WHOLE TIME.",size=58)],
+'29a':[jp((.13,.34),'じーっ',260,grow=.3),cap((.24,.90),'IT HAD BEEN THERE THE WHOLE TIME.',size=58)],
 '30a':[b((.72,.16),'WHAT DID YOU SEE?','J',size=60,tail=.4)],
 '30b':[RUSH((.5,.5),860,2400,120,seed=6,wd=14),b((.50,.88),'EVERYTHING.','W',size=78,tail=.05)],
 '31a':[b((.20,.24),'IT WAS\nA SHRIMP.','W',size=64,tail=.4)],
@@ -113,7 +113,7 @@ L={
 '35a':[b((.50,.86),'OKAY. WELL, WHERE IS THIS GUY?','J',size=60,tail=.2)],
 '35b':[jp((.10,.72),'……',150,jit=0)],
 '35c':[b((.78,.80),"WHY CAN'T HE\nTAKE THE STAND?",'J',size=62,tail=.35)],
-'36a':[b((.26,.12),'OH, WELL...','s',size=78,tail=.62),b((.68,.20),'I TURNED HIM\nINTO SPAGHETTI.','s',size=84,tail=.45)],
+'36a':[b((.26,.12),'OH, WELL...','s',size=78,tail=.62),b((.68,.20),'I TURNED IT\nINTO SPAGHETTI.','s',size=84,tail=.45)],
 }
 # places on whole pages are written for a 2000 x 2900 sheet; at() puts them on the print page
 def title(C):

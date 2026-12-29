@@ -15,6 +15,8 @@ Everything is taken literally.
 - **The plant for the last line:** Exhibit D, a pile wearing a hat with the price tag still on. Nobody knows who it is. It is Melikoi, and it sits in court the whole time.
 - **In the background:** his lawyer Dennis is asleep from first page to last. Eye Witness stands at the back, staring, in every wide picture before he is called.
 
+**How he talks:** Shrimp Detective says "it" for everybody, never he or she (Ken, December 29, 2026). Other people talk normally.
+
 ## Cast
 
 Shrimp Detective; Judge Berber; the Prosecutor; Dennis the moth, asleep; Eye Witness; the two officers from chapters 7 and 8, who also serve as bailiffs; twelve meatballs as the jury; Melikoi in one flashback, in blue.
@@ -49,21 +51,21 @@ Shrimp Detective; Judge Berber; the Prosecutor; Dennis the moth, asleep; Eye Wit
 | 23 | The judge still in his chair, knees and socks showing, a heap before him / Gavel: "ORDER!" SPLAT |
 | 24 | Judge: "CLEARLY, IT'S YOU." / Shrimp, gun in hand: "WHAT DO YOU MEAN?" |
 | 25 | "ALL THE CRIMES YOU'RE ACCUSED OF..." / "...HAVE YOU TURNING THINGS INTO SPAGHETTI." / Shrimp: "NO. THERE'S ANOTHER GUY." |
-| 26 | Full page, dark, a memory: Melikoi in blue, his eye beams. "HE ALSO TURNS THINGS INTO SPAGHETTI." |
+| 26 | Full page, dark, a memory: Melikoi in blue, his eye beams. "IT ALSO TURNS THINGS INTO SPAGHETTI." |
 | 27 | Judge: "OH, YEAH? REALLY?" / Shrimp: "YEAH. I HAVE AN EYEWITNESS." |
 | 28 | Officer: "THE DEFENSE CALLS EYE WITNESS." / Shrimp and the judge look to the back of the room |
-| 29 | Full page. Eye Witness, staring: "HE'D BEEN THERE THE WHOLE TIME." |
+| 29 | Full page. Eye Witness, staring: "IT HAD BEEN THERE THE WHOLE TIME." |
 | 30 | On the stand. Judge: "WHAT DID YOU SEE?" / One huge eye: "EVERYTHING." |
 | 31 | "IT WAS A SHRIMP." / Shrimp, being a shrimp / "IN A TRENCH COAT." / Shrimp does up his collar |
 | 32 | "HE TURNS THINGS INTO SPAGHETTI." / Shrimp among the heaps, pleased: "SEE?" |
 | 33 | "TELL THEM WHAT COLOR." / The picture of page 26 again with the blue gone: grey, and exactly like Shrimp / "I'M COLORBLIND." |
 | 34 | Judge: "SO... YOU?" / Shrimp: "NO." / The jury |
 | 35 | Judge: "OKAY. WELL, WHERE IS THIS GUY?" / Shrimp: silence / Judge: "WHY CAN'T HE TAKE THE STAND?" |
-| 36 | Full page. Shrimp in a room of spaghetti, everybody staring, Exhibit D beside him. "OH, WELL..." "I TURNED HIM INTO SPAGHETTI." Last line, nothing after it |
+| 36 | Full page. Shrimp in a room of spaghetti, everybody staring, Exhibit D beside him. "OH, WELL..." "I TURNED IT INTO SPAGHETTI." Last line, nothing after it |
 
 ## Lines that are not in Ken's story
 
-The warrant (1 to 3), the exhibits, "The defense rests", the reasons for each bench, "See?", and the color joke (33). He has seen and approved them. His own beats start at page 9 and keep his order and his last line.
+The warrant (1 to 3), the exhibits, "The defense rests", the reasons for each bench, "See?", and the color joke (33). He has seen and approved them. His own beats start at page 9 and keep his order; in the last line "him" became "it".
 
 ## Kept on purpose
 
