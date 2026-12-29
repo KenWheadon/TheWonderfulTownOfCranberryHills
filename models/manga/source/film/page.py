@@ -33,7 +33,7 @@ class Pg:
         s.rec.append(dict(kind=kind,text=t,box=[round(v) for v in(o[0]+box[0],o[1]+box[1],o[0]+box[2],o[1]+box[3])],size=round(size,1),moved=[round(o[0]-x),round(o[1]-y)])); return tuple(o)
     def size(s,t,fn,size,gap=1.02): f=font(fn,size*S); ls=t.split('\n'); return max(f.getlength(l) for l in ls)/S,size*gap*len(ls)
     def bubble(s,at,t,tip=None,size=44,kind='say',tail=.62,seed=1,**k):
-        size*=1.14; fn='talk'; w,h=s.size(t,fn,size); n=t.count('\n')+1; a=w/2*1.18+size*.62; b=h/2*1.22+size*.62; inv=kind=='mirror'; F,E=(INK,PAPER) if inv else (PAPER,INK); r=random.Random(seed); cx,cy=s.keep('bubble',t,at,(-w/2,-h/2,w/2,h/2),size); q=[]
+        size*=1.14; fn='talk'; w,h=s.size(t,fn,size); n=t.count('\n')+1; a=w/2*1.18+size*.62; b=h/2*1.22+size*.62; inv=kind=='mirror'; F,E=(INK,PAPER) if inv else (PAPER,INK); r=random.Random(seed); g=(1.10*1.42 if kind=='shout' else 1.10*1.2 if kind=='phone' else 1.)*1.0; ga=a*g+size*.07; gb=b*g*(1.16/1.10 if kind in('shout','phone') else 1)+size*.07; cx,cy=s.keep('bubble',t,at,(-ga,-gb,ga,gb),size); q=[]      # the whole balloon, outline included, stays inside the safe area (Ken, Dec 29), not only its words
         if kind in('shout','phone'):
             m=15 if kind=='shout' else 19; a*=1.10; b*=1.16
             for i in range(m*2): an=math.pi*i/m+r.uniform(-.05,.05); e=(1.0 if i%2 else r.uniform(1.20,1.42) if kind=='shout' else r.uniform(1.10,1.2)); q.append((cx+a*e*math.cos(an),cy+b*e*math.sin(an)))

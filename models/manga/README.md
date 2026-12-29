@@ -10,6 +10,7 @@
 | 6 | [Second Opinion](second-opinion-chapter-6.pdf) | [second-opinion](../films/second-opinion/) |
 | 7 | [Noise Complaint](noise-complaint-chapter-7.pdf) | [noise-complaint](../films/noise-complaint/) |
 | 8 | [Root Cause](root-cause-chapter-8.pdf) | [root-cause](../films/root-cause/) |
+| 12 | [Bench Warrant](bench-warrant-chapter-12-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [timed storyboard](source/film12/storyboard/bench-warrant-storyboard.mp4), no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 
