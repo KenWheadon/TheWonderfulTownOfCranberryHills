@@ -42,3 +42,14 @@ It belongs to the last three chapters of the volume, in which he wonders whether
 
 - **Cast:** Shrimp Detective, Salandra, Chief Eel, Mr. Finley's son from Wanted. All of them exist already.
 - **State:** the [script and rough pages](house-special-chapter-16-rough.pdf) are waiting for notes. Working title: House Special. Code: [`source/film16`](source/film16/HANDOFF.md).
+
+### The grocery shopping chapter
+
+The second of the three, after the house husband and before the last one; the number is not settled.
+
+> Next one could be shrimp husband trying to do the grocery shopping, but all the deals just feel like he'll see like a price, then he'll see another price, and it'll be cheaper per milliliter or per unit, and he'll look at the first price and be like, that feels like they're trying to scam me, and it'll like shoot stuff. And people at the store keep being like, sir, you can't shoot the merchandise unless you're gonna pay for it. And he's like, I don't need that much spaghetti. Just keeps walking away.
+
+> And then, and finally, he's escorted out because he's turning everything into spaghetti. And on his way out, he sees somebody not return their cart. Like, the guy almost does. Like, he literally, like, it's the buddy from the very first episode of Cranberry Hills who, like, returns his cart. And he does, except then the wind gusts by and the cart pops back out of the cart corral by, like, half a foot. And a shrimp detective from across the parking lot, like, eagle eyes, like, that man didn't return his cart, and just shoots him. And then it ends with the unicorn crying.
+
+- **Cast:** Shrimp Detective, Salandra, Todd, Nana Suplex, the mall cop, Daniel and the unicorn from Mane Street. All of them exist already.
+- **State:** the [script and rough pages](shelf-life-chapter-17-rough.pdf) are waiting for notes. Working title: Shelf Life. Code: [`source/film17`](source/film17/HANDOFF.md).
