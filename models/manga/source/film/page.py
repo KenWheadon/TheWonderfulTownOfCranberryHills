@@ -70,7 +70,9 @@ class Pg:
             for M,st in((hm,w1+w2),(em,w1),(fm,0)):
                 g=Image.new('L',(m,m),0); ImageDraw.Draw(g).text((m/2,m/2),c,font=f,fill=255,anchor='mm',stroke_width=int(z*S*st)); g=g.rotate(a+(90 if vert and c in'ー' else 0),Image.BICUBIC); o=(int(sh[0]/2-m/2+r.uniform(0,0)),int(pad+px-m/2)) if vert else (int(pad+px-m/2),int(sh[1]/2-m/2)); M.paste(255,(o[0],o[1]),g)
         if s.rec is not None:
-            M=hm if BOOK in('9','10','11','12') and halo is not None else em; M=M if squash==1 else M.resize((M.width,int(M.height*squash))); M=M.rotate(rot,expand=True); bx=M.getbbox(); at=s.keep('sfx',t,at,((bx[0]-M.width/2)/S,(bx[1]-M.height/2)/S,(bx[2]-M.width/2)/S,(bx[3]-M.height/2)/S),size)
+            M=hm if BOOK in('9','10','11','12') and halo is not None else em; M=M if squash==1 else M.resize((M.width,int(M.height*squash))); M=M.rotate(rot,expand=True); bx=M.getbbox(); wide=(bx[2]-bx[0])/S/(PW-2*trim.SAFE)
+            if wide>1 and BOOK in('9','10','11','12'): return s.sfx(at,t,size*.995/wide,rot,fill,edge,halo,fn,jit,seed,vert,grow,squash,w1,w2)      # too wide for the safe area: a little smaller
+            at=s.keep('sfx',t,at,((bx[0]-M.width/2)/S,(bx[1]-M.height/2)/S,(bx[2]-M.width/2)/S,(bx[3]-M.height/2)/S),size)
         for M,c in((hm,halo),(em,edge),(fm,fill)):
             if c is None: continue
             if squash!=1: M=M.resize((M.width,int(M.height*squash)),Image.LANCZOS)
