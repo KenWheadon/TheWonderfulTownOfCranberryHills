@@ -17,4 +17,4 @@ Nothing here is sacred. Scripts, captions, thumbnails, wiki, 3D models and behin
 
 ## Licence
 
-Characters and stories: [CC BY 4.0](LICENSE-CONTENT.txt). Code: [MIT](LICENSE-CODE.txt). Use them, change them, credit The Wonderful Town of Cranberry Hills by Ken Wheadon. Details and exceptions are in [LICENSE.md](LICENSE.md).
+Characters and stories: [CC BY-NC 4.0](LICENSE-CONTENT.txt), free to use for non-commercial work with credit to Ken Wheadon. Code: [PolyForm Noncommercial 1.0.0](LICENSE-CODE.txt), also non-commercial with credit. The published books are all rights reserved, and the names and characters are trademarks of Ken Wheadon. Details and exceptions are in [LICENSE.md](LICENSE.md).

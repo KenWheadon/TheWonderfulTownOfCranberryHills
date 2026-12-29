@@ -864,7 +864,7 @@ function openMyTown(){
   <div class="stats">${[[D.characters.length,'citizens','list'],[eps.length,'episodes','guide'],[D.threads.length,'threads','threads'],[open.length,'open questions','continuity']].map(([n,l,o])=>`<button data-open="${o}"><b>${n}</b>${l}</button>`).join('')}</div>
   <p style="margin:8px 0 0">🥚 Easter eggs found on this device: <b id="eggct">${found.size}</b> of ${EGGN}. Try every channel, some numbers nobody lives on, and the old cheat codes.</p>
   <h3>The usual suspects</h3><div class="lineup"><div class="row2">${LINE.map(x=>C.get(x)).filter(c=>c&&c.pic&&c.h).map(c=>`<button data-file="${c.id}" aria-label="${esc(c.name)}"><img src="${esc(c.pic)}" alt="" style="--h:${Math.min(c.h,2.35)}"><span>${esc(c.name)}</span></button>`).join('')}</div></div>
-  <p style="margin-top:10px;line-height:1.45">Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY 4.0; code is MIT. The Eye Witness, down by the clock, is watching.</p>`,{w:620,auto:true});
+  <p style="margin-top:10px;line-height:1.45">Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY-NC 4.0 (non-commercial, credit Ken Wheadon); code is PolyForm Noncommercial 1.0.0 (non-commercial, credit Ken Wheadon). The Eye Witness, down by the clock, is watching.</p>`,{w:620,auto:true});
 }
 
 /* ---------- small programs ---------- */
@@ -987,7 +987,7 @@ let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(Math.random(
 /* 4. The Eye Witness watches the pointer from the tray */
 const pupil=$('pupil'),eye=$('eye');
 addEventListener('pointermove',ev=>{const r=eye.getBoundingClientRect();const dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(7,d/30);pupil.setAttribute('transform',`translate(${dx/d*k} ${dy/d*k*.6})`)},{passive:true});
-$('eyebtn').onclick=()=>alertBox('The Eye Witness',`The Eye Witness saw you read all of this. It will not testify. Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY 4.0; code is MIT.`,'👁️','eyebox');
+$('eyebtn').onclick=()=>alertBox('The Eye Witness',`The Eye Witness saw you read all of this. It will not testify. Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY-NC 4.0 (non-commercial, credit Ken Wheadon); code is PolyForm Noncommercial 1.0.0 (non-commercial, credit Ken Wheadon).`,'👁️','eyebox');
 
 /* ---------- Easter eggs ---------- */
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
