@@ -16,7 +16,7 @@ Everything needed to rebuild, change and extend the Cranberry Hills films: chara
 | One film: code, storyboard, shot list, recordings | [films/](films/README.md) |
 | To record new lines, free, with Kokoro | [VOICES.md](VOICES.md#record-a-new-line) |
 | The sound effects list | [SOUNDS.md](SOUNDS.md) |
-| The Shrimp Detective manga, six chapters | [manga/](manga/README.md) |
+| The Shrimp Detective manga, eight chapters | [manga/](manga/README.md) |
 | What you may do with it, and whom to credit | [CREDITS.md](CREDITS.md) |
 
 The stories themselves are in [`wiki/`](../wiki/README.md) and [`sources/scripts.md`](../sources/scripts.md).
