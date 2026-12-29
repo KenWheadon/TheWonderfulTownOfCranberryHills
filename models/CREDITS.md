@@ -1,6 +1,6 @@
 # Credits and licences
 
-This page lists what comes from other people. The rest, meaning the stories, characters, code, storyboards, voice scripts and music, is by Ken Wheadon. Characters, stories, pictures and music are under CC BY 4.0, the code under MIT. See [LICENSE.md](../LICENSE.md) for the wording of the credit.
+This page lists what comes from other people. The rest, meaning the stories, characters, code, storyboards, voice scripts and music, is by Ken Wheadon. Characters, stories, pictures and music are under CC BY-NC 4.0, the code under the PolyForm Noncommercial 1.0.0 licence. See [LICENSE.md](../LICENSE.md) for the wording of the credit.
 
 ## Put this on the end card
 
@@ -25,7 +25,7 @@ Add a line for each of these that appears in your film:
 | Seal, and the horse under the unicorn | `assets/animals/seal.js`, `assets/shared/unicorn.npz` | [3 Dreams of Black](https://github.com/dataarts/3-dreams-of-black), changed for the unicorn | Apache-2.0, `licenses/Apache-2.0.txt` |
 | Concept car | `assets/cars/car.glb` | [Khronos sample assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) | CC BY 4.0, logos excluded |
 | Manga fonts | `manga/source/fonts` | Google Fonts | SIL OFL 1.1; Luckiest Guy is Apache-2.0. Texts in `licenses/` |
-| Pictures on the cinema wall | `films/one-seat/posters` | Our own films | CC BY 4.0 |
+| Pictures on the cinema wall | `films/one-seat/posters` | Our own films | CC BY-NC 4.0 |
 | Voice recordings | `films/*/vo` | ElevenLabs speech in the older films, Kokoro in the [avatar films](AVATAR-FILMS.md) and the newest ones | [ElevenLabs terms](https://elevenlabs.io/terms-of-use); Kokoro is Apache-2.0 |
 
 The animal meshes were converted: scaled, turned, joined into one mesh and saved with their colours.

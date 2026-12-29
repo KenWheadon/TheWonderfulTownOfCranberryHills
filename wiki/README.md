@@ -282,9 +282,9 @@ Film: [no-standing](../models/films/no-standing/)
 
 ### 26. [Shrimp Detective](https://www.youtube.com/watch?v=TMVnT7d_vXM&list=PLNmQumVO6xuE)
 
-Detective Shrimp solves crimes by shooting them into spaghetti: a loitering hydrant, Cheeto Clown for saying good evening, a client with other pearls, his own phone, lamp, and fern. Chief Eel concedes their best month ever but tries to take his badge — theft — and is arrested too. Shrimp then shoots his mirror image and the viewer. Needs garlic. (Script: Al Dente.)
+Shrimp Detective solves crimes by shooting them into spaghetti: a loitering hydrant, Cheeto Clown for saying good evening, a client with other pearls, his own phone, lamp, and fern. Chief Eel concedes their best month ever but tries to take his badge — theft — and is arrested too. Shrimp then shoots his mirror image and the viewer. Needs garlic. (Script: Al Dente.)
 
-*Detective Shrimp part 1; part 2 is The Cut. Manga chapter 1.*
+*Shrimp Detective part 1; part 2 is The Cut. Manga chapter 1.*
 
 Citizens: Shrimp, Cheeto Clown, Chief Eel, The Client with the Pearls
 
@@ -306,7 +306,7 @@ Film: [dry-eye-eel](../models/films/dry-eye-eel/)
 
 In the back of a bar, the Yakuza Frogs cut the deck in half with a sword and take the tourist's wallet; that was the game. Shrimp arrests a loitering stool, falls for the same cut himself, and wins the card-throwing standoff — big frog, small frog, dealer's tongue, boss's sword, and finally the boss, who counted six shots. Miscounting is a crime. The tourist's thanks is bribery; Shrimp's recovered wallet is full of spaghetti. Counterfeit. (Script: The Cut.)
 
-*Detective Shrimp part 2. Four suits, thirteen to a gang: organized crime. Manga chapter 2.*
+*Shrimp Detective part 2. Four suits, thirteen to a gang: organized crime. Manga chapter 2.*
 
 Citizens: Yakuza Frogs, Shrimp, The Tourist
 
@@ -556,13 +556,13 @@ Film: [second-opinion](../models/films/second-opinion/) · Manga: [chapter 6](..
 
 This city never sleeps. Shrimp found out why: four hundred noise complaints, and nobody was doing anything about it, so he did. The bongos were the bongos. A shush was the loudest he ever heard. Six shots, then he reloads; there's always more in the pocket. By midnight he was out of complaints and went by looks — a loud shirt, a crusty baguette, the elbows of a drummer. Finally, quiet. Then a man who really is far too loud, and Shrimp is out of bullets. (Film: Noise Complaint.)
 
-*Part 1 of 2; continues in Root Cause (ep. 55). Shrimp's bullets are finite and come from somewhere.*
+*Part 1 of 3; continues in Root Cause (ep. 55) and Market Price. Shrimp's bullets are finite and come from somewhere. Manga chapter 7.*
 
 Citizens: Shrimp, The Noisy Man
 
 Threads: Shrimp Detective
 
-Film: [noise-complaint](../models/films/noise-complaint/)
+Film: [noise-complaint](../models/films/noise-complaint/) · Manga: [chapter 7](../models/manga/noise-complaint-chapter-7.pdf)
 
 ### 52. [Wanted](https://www.youtube.com/watch?v=OH3zopq9CrE&list=PLNmQumVO6xuE)
 
@@ -598,13 +598,13 @@ Film: [lunch-ends-at-two](../models/films/lunch-ends-at-two/)
 
 The Noisy Man is still playing and Shrimp is out of bullets. There is only one place to get more: the bullet tree, which is a fairy tale. Shrimp leaves the officers to hold him off with 'Freeze' and a spoken bang, interrogates four hundred trees, and finds the bullet tree dry, in a pot, ten years without a letter. He digs past the dirt, past the rocks, past lunch: the noise shakes the pot, the pot goes dry, the tree goes dry. It was a noise complaint the whole time. One drop would do. A detective thinks of something sad — that mime, he never said goodbye — and cries one bullet. One. Close enough. He was gone one night. (Film: Root Cause.)
 
-*Part 2 of Noise Complaint (ep. 51). Bullets grow on a tree; the tree is a potted plant. We don't talk about it.*
+*Part 2 of 3, after Noise Complaint (ep. 51); ends in Market Price. Bullets grow on a tree; the tree is a potted plant. We don't talk about it. Manga chapter 8.*
 
 Citizens: Shrimp, The Noisy Man, The Bullet Tree
 
 Threads: Shrimp Detective
 
-Film: [root-cause](../models/films/root-cause/)
+Film: [root-cause](../models/films/root-cause/) · Manga: [chapter 8](../models/manga/root-cause-chapter-8.pdf)
 
 ### 56. [Fresh pasta](https://www.youtube.com/watch?v=VaqFVTlJmAk&list=PLNmQumVO6xuE)
 
@@ -1022,7 +1022,7 @@ Shrimp's wife: a small red hat, a flower, pearls. Found turned into spaghetti af
 
 ### Shrimp
 
-Detective Shrimp. "The name's Shrimp. I'm a detective." Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). Called Detective Shrimp in the films and voice files and Shrimp Detective in the episode 26 title, the manga covers and Salandra's line; see the continuity desk.
+Shrimp Detective. "The name's Shrimp. I'm a detective." Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). His name is Shrimp Detective, never the other way round; Shrimp for short.
 
 - Catchphrase: Case closed.
 - Visual: Shrimp head with long feelers, trench coat, fedora, revolver.
@@ -1151,7 +1151,7 @@ Found on top of Salandra and questioned under a desk lamp as Shrimp's one suspec
 
 ### The Noisy Man
 
-A one-man band of a man, far too loud. Four hundred noise complaints led Detective Shrimp to him by process of elimination and looks; by the time Shrimp found him, Shrimp was out of bullets. He kept playing all night. The noise shook the bullet tree's pot dry. (Films: Noise Complaint, Root Cause.)
+A one-man band of a man, far too loud. Four hundred noise complaints led Shrimp Detective to him by process of elimination and looks; by the time Shrimp found him, Shrimp was out of bullets. He kept playing all night. The noise shook the bullet tree's pot dry. (Films: Noise Complaint, Root Cause.)
 
 - Catchphrase: WOO! LOUDER!
 - Visual: One-man band.
@@ -1255,7 +1255,7 @@ Episodes: 14, 18
 
 ### Shrimp Detective
 
-Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The six films are the six manga chapters. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
+Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The seven films up to Noise Complaint are manga chapters 1 to 7. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
 
 Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56
 
@@ -1304,6 +1304,8 @@ Episodes: 4, 16, 17, 25, 45, 57
 ## Films not on the playlist
 
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
+- [I Saw That](../models/films/i-saw-that/): Eye Witness orders one large pepperoni at Tony's Pizza, where he can see the kitchen. The cook spits on the dough, drops it in the mud puddle, and fishes the first one back out of the trash, where a raccoon lives. "I saw that!" every time, louder. So the cook has him face the window. Pig Man, next in line, gets the whole trash can on the counter and asks for extra spit. Finished, not on the playlist yet.
+- [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
 - [Farty Boys](../models/films/farty-boys/): A bonus film to Noise Complaint (ep. 51). The officers tell the Noisy Man about the noise complaint; he has written a song. They allow one verse, and by the second they are twerking. Shrimp Detective comes to complain about the noise, his tail joins in, and he withdraws the complaint.
 
 ## Continuity desk
@@ -1311,8 +1313,6 @@ Episodes: 4, 16, 17, 25, 45, 57
 Where the sources disagree. Open items wait on Ken; fixed items say what the wiki now follows.
 
 ### Open
-
-**Shrimp's name: Shrimp, Detective Shrimp, or Shrimp Detective.** Episode 26 title, manga covers (since the print fixes), Salandra's line in Second Opinion: Shrimp Detective. Al Dente script: "The name's Shrimp. I'm a detective." Film notes, voice table, character code, manga README, Melikoi's line on Served Cold page 13: Detective Shrimp. Wiki: Lists him as Shrimp, with both titles noted. Question: Which is the character's name, and should Melikoi's line be changed to match?
 
 **Cheetos or CHEATO.** Manga and film code since the print fixes: The snack bag reads CHEATO. Scripts, captions, wiki, character code: Cheeto Clown, eating Cheetos. Wiki: Still says Cheeto Clown and Cheetos everywhere. Question: Keep Cheeto Clown in the wiki, or rename him and his snack to match the CHEATO bag?
 
@@ -1333,6 +1333,8 @@ Where the sources disagree. Open items wait on Ken; fixed items say what the wik
 **Rug Pull 2: The Dip.** Films and scripts: Made and scripted: the clown and Manhole Man meet Sushi Man. Playlist: Not published. Wiki: Listed under films not on the playlist. Question: Is it coming out, or cut?
 
 ### Fixed
+
+**Shrimp's name: Shrimp Detective.** Ken, Dec 28: Shrimp Detective, never Detective Shrimp. Settled, not an open question. Episode 26 title, manga covers, Salandra's line in Second Opinion, AGENTS.md: Shrimp Detective. Al Dente script: "The name's Shrimp. I'm a detective." His own line, kept as it is. Two recordings from before the rule: Melikoi in Served Cold, a cop in Noise Complaint: Say it the other way round and stay as recorded. Wiki: Shrimp Detective everywhere, Shrimp for short. The wiki's bios, summaries and the Channel 8 ticker now say so.
 
 **The voice in the cave (ep. 40).** Dry Eye Eel Cave script: Mr. Finley's family at dinner. The first child: "I want Dad to finally come home." The second: "He hasn't seen me since I was a baby." Ken's notes: Mr. Finley has not seen his son since the son was a baby. Old wiki: A voice in the dark, speaker unknown. Wiki: Now names Mr. Finley and his family. The script does not say which child is the son.
 

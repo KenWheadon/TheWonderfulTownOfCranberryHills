@@ -16,7 +16,7 @@ Everything needed to rebuild, change and extend the Cranberry Hills films: chara
 | One film: code, storyboard, shot list, recordings | [films/](films/README.md) |
 | To record new lines, free, with Kokoro | [VOICES.md](VOICES.md#record-a-new-line) |
 | The sound effects list | [SOUNDS.md](SOUNDS.md) |
-| The Shrimp Detective manga, six chapters | [manga/](manga/README.md) |
+| The Shrimp Detective manga, eight chapters | [manga/](manga/README.md) |
 | What you may do with it, and whom to credit | [CREDITS.md](CREDITS.md) |
 
 The stories themselves are in [`wiki/`](../wiki/README.md) and [`sources/scripts.md`](../sources/scripts.md).
@@ -54,4 +54,4 @@ The characters are made by code, so there are no `.blend` files. To get one, add
 
 - **Sound effect files.** ElevenLabs does not allow its sound effects to be passed on as separate files. The setup tool puts inaudible stand-ins in their place, so the mixers run. [SOUNDS.md](SOUNDS.md) lists what to make or replace.
 - **Poly Haven models and textures, and the motion capture clips.** They are free and the setup tool downloads the ones a film needs.
-- **The finished films.** They are on [YouTube](https://youtube.com/playlist?list=PLNmQumVO6xuE). [Noise Complaint](films/noise-complaint/), [Root Cause](films/root-cause/), [Lunch Ends at Two](films/lunch-ends-at-two/), [Mood Lighting](films/mood-lighting/) and [Farty Boys](films/farty-boys/) are not published yet, so their videos are in their folders.
+- **The finished films.** They are on [YouTube](https://youtube.com/playlist?list=PLNmQumVO6xuE). [Noise Complaint](films/noise-complaint/), [Market Price](films/market-price/), [Lunch Ends at Two](films/lunch-ends-at-two/), [Mood Lighting](films/mood-lighting/) and [Farty Boys](films/farty-boys/) are not published yet, so their videos are in their folders.

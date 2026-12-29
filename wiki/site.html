@@ -42,7 +42,7 @@ img{max-width:100%}
 .dicon span{padding:1px 3px;text-shadow:1px 1px 0 #000}
 .dicon:focus{outline:0}.dicon:focus span:last-child{background:#000080;outline:1px dotted #fff}
 .window{position:absolute;min-width:260px;display:flex;flex-direction:column}
-.window.max{left:0!important;top:0!important;width:100%!important;height:100%!important}
+.window.max{left:0!important;top:0!important;width:100%!important;height:100%!important;max-height:none!important}
 .window .title-bar{cursor:move;user-select:none;touch-action:none;flex:none}
 .window>.window-body{margin:6px;flex:1;overflow:auto;min-height:0}
 .hide{display:none!important}
@@ -154,10 +154,10 @@ canvas#static{position:absolute;inset:0;width:100%;height:100%;z-index:8;opacity
 .ico{width:28px;height:28px;flex:none;display:grid;place-items:end center;overflow:hidden;background:var(--bg,#888);border:1px solid #000}
 .ico img{height:26px}.ico img.still{width:100%;height:100%;object-fit:cover}
 .num{font-family:monospace;opacity:.7}
-.lst .ep{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:8px;border-bottom:1px solid #ddd;font-size:12px;scroll-margin-top:6px}
+.lst .ep{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:8px;border-bottom:1px solid #ddd;font-size:12px;scroll-margin-top:6px}
 .lst .ep.flash{animation:flash 1.6s}
 @keyframes flash{0%,40%{background:#ffff9c}}
-.lst .ep img{width:120px;aspect-ratio:16/9;object-fit:cover;border:1px solid #000}
+.lst .ep>img{width:120px;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #000}
 .lst .ep b{display:block;margin-bottom:3px;font-size:13px}
 .lst .ep p{margin:0 0 4px;line-height:1.4}
 .lst .ep .bits{color:#555}
@@ -168,10 +168,11 @@ canvas#static{position:absolute;inset:0;width:100%;height:100%;z-index:8;opacity
 .chip.t{padding:0 6px;background:#ffffe1}
 .strip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px}
 .strip button{flex:none;width:132px;min-width:0;min-height:0;padding:3px;display:flex;flex-direction:column;align-items:stretch;gap:3px;font-size:11px;text-align:left;line-height:1.2}
-.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #000}
+.strip img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #000}
 fieldset{margin:0 0 8px}
 /* ---- file (dossier) ---- */
-.file{display:grid;grid-template-columns:200px 1fr;gap:12px}
+.file{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px}
+.file>div{min-width:0}
 .file .pic{background:var(--bg,#1f8a80);border:2px inset #fff;display:flex;justify-content:center;align-items:flex-end;min-height:260px;position:relative;overflow:hidden}
 .file .pic img{max-height:330px;object-fit:contain;filter:drop-shadow(0 6px 8px #0006)}
 .file .pic img.still{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;max-height:none}
@@ -192,7 +193,7 @@ fieldset{margin:0 0 8px}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding:14px;background:#7a4524 repeating-linear-gradient(90deg,#0000 0 40px,#0001 40px 42px)}
 .pc{position:relative;display:block;text-align:left;color:#22060f;background:#fffdf3;border:0;border-radius:4px;padding:10px 10px 14px;box-shadow:0 6px 0 #0004,0 0 0 1px #e8dcc0;transform:rotate(var(--r,0deg));min-width:0;min-height:0;cursor:pointer;font:13px/1.35 Arial,sans-serif}
 .pc:hover,.pc:focus{transform:rotate(0) scale(1.03);z-index:1}
-.pc img{display:block;border-radius:2px;aspect-ratio:16/9;object-fit:cover;width:100%;filter:saturate(1.25) contrast(1.05)}
+.pc img{display:block;border-radius:2px;aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;filter:saturate(1.25) contrast(1.05)}
 .pc .greet{position:absolute;left:16px;top:14px;font:26px/1 "Gochi Hand",cursive;color:#fff;text-shadow:2px 2px 0 var(--cran),-1px -1px 0 var(--cran);transform:rotate(-6deg)}
 .pc ul{margin:10px 0 0;padding:0 62px 0 0;list-style:none}
 .pc li+li{margin-top:3px}
@@ -226,8 +227,8 @@ body.tuned .radio .rlcd{box-shadow:inset 0 2px 6px #000,0 0 12px #9f9}
 #mapsvg .n:hover circle,#mapsvg .n:focus circle{stroke:#ff5a1f;stroke-width:7}
 #mapsvg .n:focus{outline:0}
 /* ---- case files (arc) ---- */
-.step{display:grid;grid-template-columns:150px 1fr;gap:10px;background:#f7f1dc;border:1px solid #b9a66b;padding:8px;margin-bottom:8px;box-shadow:2px 2px 0 #0002}
-.step img{width:150px;aspect-ratio:16/9;object-fit:cover;border:1px solid #000}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;background:#f7f1dc;border:1px solid #b9a66b;padding:8px;margin-bottom:8px;box-shadow:2px 2px 0 #0002}
+.step>img{width:150px;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #000}
 .step small{display:block;color:#7a1b31;font:400 12px Bungee}
 .step b{display:block;font-size:14px;margin:2px 0}
 .step span{display:block;line-height:1.4}
@@ -258,7 +259,7 @@ body.tuned .radio .rlcd{box-shadow:inset 0 2px 6px #000,0 0 12px #9f9}
 .lineup{--m:60px;position:relative;overflow-x:auto;background:#2b2b38 repeating-linear-gradient(to top,#fff3 0 2px,#0000 2px calc(var(--m)*.5));border:2px inset #fff;margin-top:8px}
 .lineup .row2{display:flex;align-items:flex-end;gap:10px;padding:20px 20px 0;min-width:max-content;height:calc(var(--m)*2.4 + 52px)}
 .lineup button{border:0;background:none;box-shadow:none;padding:0;min-width:0;min-height:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;flex:none}
-.lineup img{height:calc(var(--m)*var(--h));width:auto;max-width:none}
+.lineup img{height:max(calc(var(--m)*var(--h)),22px);width:auto;max-width:none}
 .lineup span{font-size:11px;color:var(--yolk);height:28px;padding:4px 2px;white-space:nowrap}
 .lineup button:hover img,.lineup button:focus img{filter:drop-shadow(0 0 6px var(--yolk))}
 /* ---- Shrimp, the assistant ---- */
@@ -287,14 +288,16 @@ body.tuned .radio .rlcd{box-shadow:inset 0 2px 6px #000,0 0 12px #9f9}
 /* ---- taskbar ---- */
 #task{position:fixed;left:0;right:0;bottom:0;height:40px;background:silver;box-shadow:inset 0 1px #fff;display:flex;align-items:center;gap:4px;padding:3px;z-index:1000}
 #start{font-weight:700;min-width:0;padding:0 8px;height:32px}
-#tasks{flex:1;display:flex;gap:3px;overflow:hidden}
-#tasks button{min-width:0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:32px;text-align:left}
+#tasks{flex:1;display:flex;gap:3px;overflow:hidden;min-width:0}
+#tasks button{flex:0 1 160px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:32px;text-align:left}
+#tasks #tmore{flex:none;padding:0 8px;text-align:center;font-weight:700}
 #tasks button.on{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey;background:#e0e0e0}
 #tray{display:flex;align-items:center;gap:6px;padding:0 8px;height:32px;box-shadow:inset -1px -1px #fff,inset 1px 1px grey;font-size:12px}
 #tray button{min-width:0;min-height:0;height:24px;padding:0 4px;background:none;box-shadow:none;font-size:12px;white-space:nowrap}
 #tray button:focus{outline:1px dotted}
 #eye{width:28px;height:18px;display:block}
 #fmtray b{font-weight:400;font-family:VT323;font-size:16px}
+#fmtray.on{box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff;background:#e0e0e0}
 #menu{position:fixed;left:3px;bottom:40px;z-index:1001;width:236px;flex-direction:row;max-height:calc(100% - 44px)}
 #menu .side{background:linear-gradient(#000080,#1084d0);color:#c0c0c0;writing-mode:vertical-rl;transform:rotate(180deg);font:bold 18px Arial;padding:8px 4px}
 #menu .side b{color:#fff}
@@ -302,6 +305,11 @@ body.tuned .radio .rlcd{box-shadow:inset 0 2px 6px #000,0 0 12px #9f9}
 #menu li button{display:block;width:100%;text-align:left;background:none;box-shadow:none;padding:6px 10px;min-width:0}
 #menu li button:hover,#menu li button:focus{background:#000080;color:#fff}
 #menu hr{margin:2px 4px}
+#tmenu{position:fixed;bottom:40px;z-index:1001;min-width:200px;max-width:calc(100% - 8px);max-height:calc(100% - 44px)}
+#tmenu ul{list-style:none;margin:0;padding:2px;overflow:auto}
+#tmenu li button{display:block;width:100%;text-align:left;background:none;box-shadow:none;padding:6px 10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tmenu li button:hover,#tmenu li button:focus{background:#000080;color:#fff}
+#tmenu li button.on{font-weight:700}
 @media(max-width:620px){
  .tvapp{grid-template-columns:1fr;gap:6px}
  .cab{padding:10px 10px 74px;border-radius:18px}.bezel{padding:8px}
@@ -319,9 +327,9 @@ body.tuned .radio .rlcd{box-shadow:inset 0 2px 6px #000,0 0 12px #9f9}
  body.holding .rback{display:block}
  body.holding #asst{display:none}
  #asst{right:6px;bottom:8px}#shrimp{height:76px}#asst .bub{max-width:200px}
- .file{grid-template-columns:1fr}.file .pic{min-height:220px}
- .lst .ep{grid-template-columns:96px 1fr}.lst .ep img{width:96px}
- .step{grid-template-columns:110px 1fr}.step img{width:110px}
+ .file{grid-template-columns:minmax(0,1fr)}.file .pic{min-height:220px}.file .pic img{max-height:300px}
+ .lst .ep{grid-template-columns:96px minmax(0,1fr)}.lst .ep>img{width:96px}
+ .step{grid-template-columns:110px minmax(0,1fr)}.step>img{width:110px}
  .stats{grid-template-columns:repeat(2,1fr)}
  .wall{display:none}
  #tray{padding:0 4px;gap:2px}#clock{display:none}
@@ -390,6 +398,10 @@ body.rugpull #desk{animation:pulled .9s ease-in-out}
 .toast{position:fixed;right:8px;bottom:46px;z-index:6000;max-width:300px;background:#ffffe1;border:1px solid #000;box-shadow:2px 2px 0 #0006;padding:8px 10px;font-size:12px;line-height:1.35;animation:plop .3s}
 .toast b{display:block;margin-bottom:2px}
 #mailtray{font-size:16px;padding:0 6px;min-width:0}
+/* no picture yet */
+.nopic{font:400 120px/1 Bungee;color:#ffffffa0;text-shadow:4px 4px 0 #0005;align-self:center;margin:0 auto;user-select:none}
+.show .nopic{position:relative;margin:0 16% 4% 0;font-size:clamp(70px,16vw,150px)}
+.ico .nopic{font-size:20px;align-self:center;text-shadow:none}
 /* custom citizens */
 .emo{position:relative;display:grid;place-items:center;height:92%;aspect-ratio:3/4;margin-right:8%;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 10px 12px #0007)}
 .emo i{font-style:normal;position:absolute;line-height:1}
@@ -465,8 +477,9 @@ body.rugpull #desk{animation:pulled .9s ease-in-out}
   <li><hr></li>
   <li><button data-open="shutdown"><svg class="pw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.6a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> Shut down…</button></li>
 </ul></div>
+<div id="tmenu" class="window hide" role="menu" aria-label="More open windows"><ul id="tmlist"></ul></div>
 <div id="task"><button id="start" aria-haspopup="menu">🦐 Start</button><div id="tasks"></div>
-  <div id="tray"><button id="fmtray" class="hide" aria-label="WCRN radio is on. Open the radio">📻 <b id="fmlbl"></b></button><button id="spagtray" data-open="bin" aria-label="Spaghetti incidents">🍝 <span id="tally">0</span></button><button id="eyebtn" aria-label="The Eye Witness"><svg id="eye" viewBox="0 0 56 36" aria-hidden="true"><path d="M2 18C12 4 44 4 54 18 44 32 12 32 2 18Z" fill="#fff" stroke="#000" stroke-width="3"/><g id="pupil"><circle cx="28" cy="18" r="9" fill="#2f6fd0"/><circle cx="28" cy="18" r="4.5" fill="#000"/><circle cx="25" cy="15" r="2" fill="#fff"/></g></svg></button><span id="clock"></span></div></div>
+  <div id="tray"><button id="fmtray" class="hide" aria-label="WCRN radio is on. Open the radio">📻 <b id="fmlbl"></b></button><button id="spagtray" aria-label="Spaghetti incidents. Open the Recycle Bin">🍝 <span id="tally">0</span></button><button id="eyebtn" aria-label="The Eye Witness"><svg id="eye" viewBox="0 0 56 36" aria-hidden="true"><path d="M2 18C12 4 44 4 54 18 44 32 12 32 2 18Z" fill="#fff" stroke="#000" stroke-width="3"/><g id="pupil"><circle cx="28" cy="18" r="9" fill="#2f6fd0"/><circle cx="28" cy="18" r="4.5" fill="#000"/><circle cx="25" cy="15" r="2" fill="#fff"/></g></svg></button><span id="clock"></span></div></div>
 <script type="application/json" id="data">/*DATA*/</script>
 <script>
 {
@@ -484,7 +497,8 @@ const tilt=id=>((id*37)%7-3)*.5;
 const C=new Map(D.characters.map(c=>[c.id,c])),E=new Map(D.episodes.map(e=>[e.id,e])),T=new Map(D.threads.map(t=>[t.id,t]));
 const eps=[...D.episodes].sort((a,b)=>a.number-b.number);
 const face=c=>c.pic||c.still||'';
-const pic=c=>{if(c.emoji)return emoHtml(c.emoji);const f=face(c);return f?`<img class="${c.pic?'':'still'}" src="${esc(f)}" alt="${esc(c.name)}">`:''};
+const pic=c=>{if(c.emoji)return emoHtml(c.emoji);const f=face(c);return f?`<img class="${c.pic?'':'still'}" src="${esc(f)}" alt="${esc(c.name)}">`:NOPIC};
+const NOPIC='<span class="nopic" aria-hidden="true">?</span>';
 const thumb=e=>e&&e.thumb?`<img src="${esc(e.thumb)}" alt="" loading="lazy" width="320" height="180">`:'';
 const epName=e=>`${e.number}. ${e.title}`;
 const colors=['#1f8a80','#c8102e','#6a3fb5','#e07a1a','#2f6fd0','#2e9b4c','#b5367a','#8a6d1f'];
@@ -503,12 +517,15 @@ $('pop').textContent=`${D.characters.length} (approximately)`;
 
 /* ---------- window manager ---------- */
 const desk=$('desk');let z=10,spawn=0;const wins={},onClose={};
-function win(id,title,body,{w=560,h=440,auto=false,x,y}={}){
+/* windows that already have their own button in the tray get no taskbar button: the Recycle Bin (🍝) and the radio (📻) */
+const NOTASK=new Set(['bin','radio']);
+function win(id,title,body,{w=560,h=440,auto=false,x,y,notask=false}={}){
   if(wins[id]){const el=wins[id];el.classList.remove('hide');if(body!=null){el.querySelector('.title-bar-text').textContent=title;el.querySelector('.window-body').innerHTML=body;el.querySelector('.window-body').scrollTop=0}focus(id);return el}
-  const el=document.createElement('div');el.className='window';el.dataset.id=id;el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
+  const el=document.createElement('div');el.className='window';el.dataset.id=id;if(notask||NOTASK.has(id))el.dataset.notask='1';el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
   const W=Math.min(w,innerWidth-16);
-  el.style.width=W+'px';if(!auto)el.style.height=Math.min(h,innerHeight-60)+'px';
-  el.style.left=(x??Math.max(4,Math.min(110+spawn*28,innerWidth-W-4)))+'px';el.style.top=(y??Math.max(4,12+spawn*24))+'px';spawn=(spawn+1)%5;
+  const top=y??Math.max(4,12+spawn*24),room=(desk.clientHeight||innerHeight-40)-top-4;
+  el.style.width=W+'px';if(!auto)el.style.height=Math.max(160,Math.min(h,room))+'px';else el.style.maxHeight=Math.max(160,room)+'px';
+  el.style.left=(x??Math.max(4,Math.min(110+spawn*28,innerWidth-W-4)))+'px';el.style.top=top+'px';spawn=(spawn+1)%5;
   el.innerHTML=`<div class="title-bar"><div class="title-bar-text">${esc(title)}</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div><div class="window-body">${body??''}</div>`;
   desk.appendChild(el);wins[id]=el;if(mobile())el.classList.add('max');
   const [mn,mx,cl]=el.querySelectorAll('.title-bar-controls button');
@@ -519,13 +536,38 @@ function closeWin(id){if(!wins[id])return;onClose[id]?.();wins[id].remove();dele
 function focus(id){const el=wins[id];if(!el)return;if(+el.style.zIndex!==z)el.style.zIndex=++z;$$('.window .title-bar').forEach(t=>t.classList.add('inactive'));el.querySelector('.title-bar').classList.remove('inactive');tasks()}
 function drag(el){const bar=el.querySelector('.title-bar');let sx,sy,ox,oy;
   bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||el.classList.contains('max'))return;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;bar.setPointerCapture?.(e.pointerId);
-    bar.onpointermove=m=>{el.style.left=Math.max(-el.offsetWidth+60,ox+m.clientX-sx)+'px';el.style.top=Math.max(0,oy+m.clientY-sy)+'px'};bar.onpointerup=()=>{bar.onpointermove=null}});
+    bar.onpointermove=m=>{el.style.left=Math.min(innerWidth-60,Math.max(-el.offsetWidth+60,ox+m.clientX-sx))+'px';el.style.top=Math.min(desk.clientHeight-30,Math.max(0,oy+m.clientY-sy))+'px'};bar.onpointerup=()=>{bar.onpointermove=null}});
   bar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))el.classList.toggle('max')});}
 function topWin(){return Object.values(wins).filter(w=>!w.classList.contains('hide')).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0]}
-function tasks(){const top=topWin();
-  $('tasks').innerHTML=Object.entries(wins).map(([id,w])=>`<button data-t="${id}" class="${w===top?'on':''}">${esc(w.querySelector('.title-bar-text').textContent)}</button>`).join('');
-  $$('#tasks button').forEach(b=>b.onclick=()=>{const w=wins[b.dataset.t];if(w===topWin()){w.classList.add('hide');tasks()}else{w.classList.remove('hide');focus(b.dataset.t)}});fmTray()}
-function alertBox(t,msg,icon='⚠️'){const id='a'+Date.now()+Math.random();const el=win(id,t,`<div style="display:flex;gap:12px;align-items:center;padding:8px"><span style="font-size:32px">${icon}</span><p style="margin:0;line-height:1.4">${msg}</p></div><section class="field-row" style="justify-content:center"><button class="ok">OK</button></section>`,{w:360,auto:true});el.classList.remove('max');el.style.left=Math.max(4,(innerWidth-el.offsetWidth)/2)+'px';el.style.top='22%';el.querySelector('.ok').onclick=()=>closeWin(id);el.querySelector('.ok').focus?.()}
+function restore(id){const w=wins[id];if(!w)return;if(w===topWin()){w.classList.add('hide');tasks()}else{w.classList.remove('hide');focus(id)}}
+function tasks(){const top=topWin(),bar=$('tasks');
+  const L=Object.entries(wins).filter(([,w])=>!w.dataset.notask);
+  const btn=([id,w])=>`<button data-t="${id}" class="${w===top?'on':''}" title="${esc(w.querySelector('.title-bar-text').textContent)}">${esc(w.querySelector('.title-bar-text').textContent)}</button>`;
+  const minW=mobile()?84:110,avail=bar.clientWidth||innerWidth-200;
+  let shown=L,rest=[];
+  if(L.length*(minW+3)-3>avail){
+    const fit=Math.max(1,Math.floor((avail-50+3)/(minW+3)));
+    shown=L.slice(-fit);const t=L.find(([,w])=>w===top);
+    if(t&&!shown.includes(t))shown=[...shown.slice(1),t];
+    rest=L.filter(x=>!shown.includes(x));
+  }
+  bar.innerHTML=shown.map(btn).join('')+(rest.length?`<button id="tmore" aria-haspopup="menu" aria-label="${rest.length} more open window${rest.length>1?'s':''}" title="${rest.length} more">+${rest.length} ▴</button>`:'');
+  $$('#tasks button[data-t]').forEach(b=>b.onclick=()=>{tmenu(false);restore(b.dataset.t)});
+  const more=$('tmore');if(more)more.onclick=e=>{e.stopPropagation();tmenu($('tmenu').classList.contains('hide'))};
+  if(!$('tmenu').classList.contains('hide'))tmenu(rest.length>0);
+  fmTray()}
+function tmenu(on){const m=$('tmenu'),more=$('tmore');
+  if(!on||!more){m.classList.add('hide');more?.setAttribute('aria-expanded','false');return}
+  const top=topWin(),shown=new Set($$('#tasks button[data-t]').map(b=>b.dataset.t));
+  $('tmlist').innerHTML=Object.entries(wins).filter(([id,w])=>!w.dataset.notask&&!shown.has(id)).map(([id,w])=>`<li><button data-tm="${id}" class="${w===top?'on':''}">${w.classList.contains('hide')?'▫ ':'▪ '}${esc(w.querySelector('.title-bar-text').textContent)}</button></li>`).join('');
+  $$('#tmlist button').forEach(b=>b.onclick=()=>{m.classList.add('hide');const w=wins[b.dataset.tm];if(w){w.classList.remove('hide');focus(b.dataset.tm)}});
+  m.classList.remove('hide');more.setAttribute('aria-expanded','true');
+  const r=more.getBoundingClientRect();m.style.left=Math.max(4,Math.min(r.left,innerWidth-m.offsetWidth-4))+'px'}
+let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{
+  /* turning a phone or narrowing the browser: windows fill the screen, as they do when opened on a phone */
+  if(mobile())Object.values(wins).forEach(w=>{if(w.querySelector('.title-bar-controls [aria-label=Maximize]'))w.classList.add('max')});
+  tmenu(false);tasks()},120)});
+function alertBox(t,msg,icon='⚠️',key){if(key&&wins[key]){closeWin(key);return}const id=key||'a'+Date.now()+Math.random();const el=win(id,t,`<div style="display:flex;gap:12px;align-items:center;padding:8px"><span style="font-size:32px">${icon}</span><p style="margin:0;line-height:1.4">${msg}</p></div><section class="field-row" style="justify-content:center"><button class="ok">OK</button></section>`,{w:360,auto:true,notask:true});el.classList.remove('max');el.querySelectorAll('.title-bar-controls button:not([aria-label=Close])').forEach(b=>b.remove());el.style.left=Math.max(4,(innerWidth-el.offsetWidth)/2)+'px';el.style.top='22%';el.querySelector('.ok').onclick=()=>closeWin(id);el.querySelector('.ok').focus?.()}
 function setHash(h){try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}}
 function clearHash(){if(/^#[ce]\d+$/.test(location.hash))setHash('')}
 
@@ -580,7 +622,7 @@ function render(){
   const ce=c.episodeIds.map(x=>E.get(x)).filter(Boolean).sort((a,b)=>a.number-b.number);
   $('show').innerHTML=`<div class="studio"></div>${spag?'<img class="spag" src="art/cameo/spag.webp" alt="A pile of spaghetti">':pic(c)}<div class="bug">CH8</div>
   <div class="lower"><span class="name">${esc(spag?'Spaghetti (formerly '+c.name+')':c.name)}</span>${!spag&&c.status!=='confirmed'?'<span class="tag">NAME UNCONFIRMED</span>':''}<span class="sub">${spag?'“…”':c.catchphrase?'“'+esc(c.catchphrase)+'”':ce.length+' episode'+(ce.length===1?'':'s')}</span></div>
-  <div class="ticker"><b>LIVE</b><span>${spag?'BREAKING: Detective Shrimp has turned '+esc(c.name)+' into spaghetti. Police are investigating. The police are Shrimp. ··· ':''}${esc(short(c.bio,300))} ··· In episode${ce.length===1?'':'s'} ${ce.map(e=>e.number).join(', ')||'none yet'} ··· </span></div>`;
+  <div class="ticker"><b>LIVE</b><span>${spag?'BREAKING: Shrimp Detective has turned '+esc(c.name)+' into spaghetti. Police are investigating. The police are Shrimp. ··· ':''}${esc(short(c.bio,300))} ··· In episode${ce.length===1?'':'s'} ${ce.map(e=>e.number).join(', ')||'none yet'} ··· </span></div>`;
   $('info').innerHTML=`<h3>${esc(c.name)}</h3><p>${esc(short(c.bio,420)||'No file yet.')}</p><button class="full" data-file="${c.id}">Open the full file</button><p>${ce.map(e=>`<button class="lnk" data-e="${e.id}">#${e.number} ${esc(e.title)}</button>`).join('<br>')||'No episodes yet.'}</p>`;
   $('lcd').textContent='CH '+pad(c.id);
   const cn=$('chnum');cn.textContent=pad(c.id);cn.classList.add('on');clearTimeout(cn._t);cn._t=setTimeout(()=>cn.classList.remove('on'),1400);
@@ -640,7 +682,7 @@ function power(){
 }
 function holdRemote(on){$('remote')?.classList.toggle('up',on);document.body.classList.toggle('holding',on)}
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-  if(e.key==='Escape'){menu(false);holdRemote(false);$('menu').classList.add('hide');return}
+  if(e.key==='Escape'){menu(false);holdRemote(false);$('menu').classList.add('hide');tmenu(false);return}
   const top=topWin();if(!top||top.dataset.id!=='tv')return;
   if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();press('up')}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();press('down')}
   if(/^[0-9]$/.test(e.key))press(e.key);if(e.key==='Enter'&&(menuOn||typed)){e.preventDefault();press('ok')}});
@@ -671,7 +713,7 @@ function showFile(id){
   const co=new Map();ce.forEach(e=>e.characterIds.forEach(o=>o!==id&&co.set(o,(co.get(o)||0)+1)));
   const with_=[...co].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([o])=>C.get(o)).filter(Boolean);
   const facts=[['Catchphrase',c.catchphrase],['Personality',c.personality],['Look',c.visualNotes],['Voice',c.voiceNotes]].filter(f=>f[1]);
-  const picHtml=c.emoji?emoHtml(c.emoji):c.pic?`<img src="${esc(c.pic)}" alt="${esc(c.name)}, rendered from the films' character code">`:c.still?`<img class="still" src="${esc(c.still)}" alt=""><span class="cap">No 3D model yet. Still from episode ${ce[0]?.number??''}.</span>`:'';
+  const picHtml=c.emoji?emoHtml(c.emoji):c.pic?`<img src="${esc(c.pic)}" alt="${esc(c.name)}, rendered from the films' character code">`:c.still?`<img class="still" src="${esc(c.still)}" alt=""><span class="cap">No 3D model yet. Still from episode ${ce[0]?.number??''}.</span>`:`${NOPIC}<span class="cap">No picture yet. Not even a still.</span>`;
   win('file',`File No. ${pad(c.id)}: ${c.name}`,`<div class="file"><div><div class="pic" style="--bg:${bg(c)}">${picHtml}</div><button data-c="${c.id}" style="width:100%;margin-top:6px">📺 Watch on channel ${c.id}</button><button data-share="${c.id}" style="width:100%;margin-top:6px">📤 Share this citizen</button>${c.custom?`<button id="moveout" style="width:100%;margin-top:6px">🚚 Move out of town</button>`:''}</div><div>
    <div class="tags">${c.custom?'<span class="tag">Registered at Town Hall, on this device</span>':''}${c.status!=='confirmed'?'<span class="tag warn">unconfirmed name</span>':''}${c.socialHandle?`<span class="tag">${esc(c.socialHandle)}</span>`:''}${c.h?`<span class="tag">${c.h.toFixed(2)} m tall, hat included</span>`:''}<span class="tag">${ce.length} episode${ce.length===1?'':'s'}</span></div>
    ${spaghettied.has(c.id)?'<span class="stamp">Currently spaghetti</span>':''}
@@ -741,7 +783,7 @@ function player(s){
 function nearest(f){let b=null,d=99;for(const s of ST){const x=Math.abs(s.f-f);if(x<d){d=x;b=s}}return [b,d]}
 function openRadio(){
   if(wins.radio){wins.radio.classList.remove('hide');focus('radio');return}
-  win('radio','WCRN Radio',`<p class="lede">Every station plays a film's own score, written as code and played from scratch. Turn the dial. Between stations there is only static, and possibly a llama. Minimize the radio to keep it playing.</p>
+  win('radio','WCRN Radio',`<p class="lede">Every station plays a film's own score, written as code and played from scratch. Turn the dial. Between stations there is only static, and possibly a llama. Minimize the radio to keep it playing: it waits in the tray, by the clock.</p>
   <div class="radio"><div class="face"><div class="rlcd" id="rlcd" aria-live="polite"></div>
    <div class="dial"><div class="ticks" id="ticks"></div><div class="needle" id="needle"></div></div>
    <input type="range" id="tune" min="88" max="108" step="0.1" value="${freq}" aria-label="Tuning dial, megahertz"></div>
@@ -775,8 +817,10 @@ function rpower(v){
   rupdate();
 }
 function seek(dir){const L=dir>0?ST.filter(s=>s.f>freq+.05):ST.filter(s=>s.f<freq-.05).reverse(),s=L[0]||(dir>0?ST[0]:ST[ST.length-1]);if(!s)return;freq=s.f;if($('tune'))$('tune').value=freq;if(!on)rpower(true);else rupdate()}
-function fmTray(){const vis=wins.radio&&!wins.radio.classList.contains('hide');$('fmtray').classList.toggle('hide',!on||!!vis)}
-$('fmtray').onclick=()=>openRadio();
+function fmTray(){const b=$('fmtray');b.classList.toggle('hide',!on&&!wins.radio);b.classList.toggle('on',!!wins.radio&&wins.radio===topWin());if(!on)$('fmlbl').textContent='';
+  b.setAttribute('aria-label',on?'WCRN radio is on. Show or hide the radio':'WCRN radio. Show or hide the radio')}
+$('spagtray').onclick=()=>{if(wins.bin&&wins.bin===topWin())closeWin('bin');else openBin()};
+$('fmtray').onclick=()=>{if(wins.radio&&wins.radio===topWin()){wins.radio.classList.add('hide');tasks()}else openRadio()};
 
 /* ---------- Shrimp's web ---------- */
 const N=[[3,560,340,'Shrimp',58],[56,880,210,'Salandra',40],[57,900,520,'Melikoi',40],[61,1020,60,'Hot dog vendor',30],[60,700,70,'The Meatball',30],[44,230,190,'Chief Eel',36],[43,80,50,'Moray Eel',28],[18,190,520,'Spaghetti Hands',36],[58,420,610,'Client with the pearls',30],[12,720,610,'Cheeto Clown',30],[21,250,370,'Dennis',26],[34,440,70,'Yakuza Frogs',30]];
@@ -791,10 +835,11 @@ function openMap(){
 }
 
 /* ---------- Shrimp Detective case files ---------- */
+const firstSentence=t=>{t=String(t||'').trim();const m=t.match(/^.*?(?<!\b(?:ep|eps|Mr|Mrs|Dr|St|vs))[.!?](?=\s+[A-Z“"'(]|$)/s);return m?m[0]:t};
 function openArc(){
   if(wins.arc){wins.arc.classList.remove('hide');focus('arc');return}
   const sh=T.get(11);
-  win('arc','Shrimp Detective - case files',`<p class="lede">${esc(sh?sh.description.replace(/\s*\(Scripts:.*\)\s*$/,''):'')}</p>${eps.filter(e=>e.mangaChapter).sort((a,b)=>a.mangaChapter-b.mangaChapter).map(e=>`<div class="step">${thumb(e)}<div><small>Manga chapter ${esc(e.mangaChapter)} · episode ${e.number}</small><b>${esc(e.title)}</b><span>${esc((e.storyBits||'').split('. ')[0])}.</span><div class="links"><button class="lnk" data-e="${e.id}">Episode entry</button>${e.mangaPdf?`<a href="${REPO}blob/main/${esc(e.mangaPdf)}" target="_blank" rel="noopener">Manga PDF</a>`:''}<a href="${esc(e.url)}" target="_blank" rel="noopener">Watch</a></div></div></div>`).join('')}`,{w:640,h:540});
+  win('arc','Shrimp Detective - case files',`<p class="lede">${esc(sh?sh.description.replace(/\s*\(Scripts:.*\)\s*$/,''):'')}</p>${eps.filter(e=>e.mangaChapter).sort((a,b)=>a.mangaChapter-b.mangaChapter).map(e=>`<div class="step">${thumb(e)}<div><small>Manga chapter ${esc(e.mangaChapter)} · episode ${e.number}</small><b>${esc(e.title)}</b><span>${esc(firstSentence(e.storyBits))}</span><div class="links"><button class="lnk" data-e="${e.id}">Episode entry</button>${e.mangaPdf?`<a href="${REPO}blob/main/${esc(e.mangaPdf)}" target="_blank" rel="noopener">Manga PDF</a>`:''}<a href="${esc(e.url)}" target="_blank" rel="noopener">Watch</a></div></div></div>`).join('')}`,{w:640,h:540});
 }
 
 /* ---------- Interrogation room: who said it? ---------- */
@@ -819,7 +864,7 @@ function openMyTown(){
   <div class="stats">${[[D.characters.length,'citizens','list'],[eps.length,'episodes','guide'],[D.threads.length,'threads','threads'],[open.length,'open questions','continuity']].map(([n,l,o])=>`<button data-open="${o}"><b>${n}</b>${l}</button>`).join('')}</div>
   <p style="margin:8px 0 0">🥚 Easter eggs found on this device: <b id="eggct">${found.size}</b> of ${EGGN}. Try every channel, some numbers nobody lives on, and the old cheat codes.</p>
   <h3>The usual suspects</h3><div class="lineup"><div class="row2">${LINE.map(x=>C.get(x)).filter(c=>c&&c.pic&&c.h).map(c=>`<button data-file="${c.id}" aria-label="${esc(c.name)}"><img src="${esc(c.pic)}" alt="" style="--h:${Math.min(c.h,2.35)}"><span>${esc(c.name)}</span></button>`).join('')}</div></div>
-  <p style="margin-top:10px;line-height:1.45">Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY 4.0; code is MIT. The Eye Witness, down by the clock, is watching.</p>`,{w:620,auto:true});
+  <p style="margin-top:10px;line-height:1.45">Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY-NC 4.0 (non-commercial, credit Ken Wheadon); code is PolyForm Noncommercial 1.0.0 (non-commercial, credit Ken Wheadon). The Eye Witness, down by the clock, is watching.</p>`,{w:620,auto:true});
 }
 
 /* ---------- small programs ---------- */
@@ -839,6 +884,7 @@ $('start').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('hide')};
 document.addEventListener('click',ev=>{
   const t=ev.target;if(!t.closest)return;
   if(!t.closest('#menu,#start'))$('menu').classList.add('hide');
+  if(!t.closest('#tmenu,#tmore'))tmenu(false);
   let el;
   if(el=t.closest('[data-file]')){ev.preventDefault();holdRemote(false);showFile(+el.dataset.file);return}
   if(el=t.closest('[data-c]')){ev.preventDefault();tuneTo(+el.dataset.c);if(mobile()){Object.entries(wins).forEach(([id,w])=>{if(id!=='tv')w.classList.add('hide')});tasks()}return}
@@ -941,7 +987,7 @@ let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(Math.random(
 /* 4. The Eye Witness watches the pointer from the tray */
 const pupil=$('pupil'),eye=$('eye');
 addEventListener('pointermove',ev=>{const r=eye.getBoundingClientRect();const dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(7,d/30);pupil.setAttribute('transform',`translate(${dx/d*k} ${dy/d*k*.6})`)},{passive:true});
-$('eyebtn').onclick=()=>alertBox('The Eye Witness',`The Eye Witness saw you read all of this. It will not testify. Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY 4.0; code is MIT.`,'👁️');
+$('eyebtn').onclick=()=>alertBox('The Eye Witness',`The Eye Witness saw you read all of this. It will not testify. Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY-NC 4.0 (non-commercial, credit Ken Wheadon); code is PolyForm Noncommercial 1.0.0 (non-commercial, credit Ken Wheadon).`,'👁️','eyebox');
 
 /* ---------- Easter eggs ---------- */
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

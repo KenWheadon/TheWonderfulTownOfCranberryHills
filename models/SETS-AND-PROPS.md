@@ -28,6 +28,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Library with a counter | `noise.library()` | noise-complaint |
 | Moonlit hill, woods, a hill cut open to show the roots, tunnel, cave | `roots.py` | root-cause |
 | City on fire | `hunt.city()` | root-cause |
+| Street with small fires, spaghetti price board, dial that goes past LOUD, shock wave, spaghetti rain | `market.py` | market-price |
 | Reading room at night, hotel front, hotel lobby with a desk and key rack | `sets2.py` | mood-lighting |
 | Diner by day, from both sides, with a door, a hatch and a street outside | `room.build()` | lunch-ends-at-two |
 | One-man band with speakers, gong, megaphones and a chainsaw, on the night street | `noise.Band` | noise-complaint; farty-boys, where it plays on the beat and `sign=` and `head=` change the neon and the drum |

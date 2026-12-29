@@ -87,6 +87,20 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - Two full pages on the street at full size need about 3 GB each. Four at once can run out of memory on 16 GB; run two or three.
 - The inked pictures are in [`print-art/chapter-6`](../../print-art/), so the words can change without a render.
 
+## Chapter 7, Noise Complaint
+`film7/panels.py` and `film7/letters.py`: 44 pages, 103 panels, all from the film's own scenes. Set up `noise-complaint` with `setup_film.py --to ~/w`, rename its `film/` to `film7/` and its `vo/` to `c7/vo/`, lay `source/film7/` over it, and link the shared scripts from `film/` into it, `melt.py`, `spag.py`, `trim.py` and `screenbook.py` too.
+
+- Shrimp Detective stands on the left and the person he complains to on the right, in every encounter. The film leaves him out of S22, S26 and S30; `shooter()` and `aim()` put him in.
+- A panel with BANG! is taken a moment before the hit (`t` just under the shot's `hit`), so the person is still whole. The flash is drawn by `bangs` in `letters.py`.
+- `put(name, ...)` moves what somebody wore or held (chips, glasses, beret) into the air or on to the pile. Name it in `fgr`, or it is lost on a flat ground.
+- `bigcricket` enlarges the cricket twelve times before it turns, because the noodles are made for people. `rounds()` says how far each bullet still sticks out of the cylinder.
+- Red is noise: the bag of chips, the loud shirt, the noisy man's shirt, drums and megaphones. The officers are solid black, so their close-ups are on white or red ground. All of this is under `BOOK=='7'` in `ink.py`.
+- The light pass is smaller than in the other chapters (`lp` in `comic.py`), which halves the time.
+- Ken's changes to the words: "You just did." comes from off panel in the BANG picture on page 23, and on page 24 the man says "Hi there!" before "Loud shirt." goes with the shot. The film has neither.
+- Words that the film does not have: "That noise.", "Better.", "Lint. A button. One noodle.", and "There's always more in the pocket." a second time, over the empty hand. The officer says "Shrimp Detective! Thank God!"; the recording has it the other way round.
+- The last page has the noisy man still playing behind him. Chapter 8 starts there.
+- The inked pictures are in [`print-art/chapter-7`](../../print-art/), so the words can change without a render.
+
 ## Fresh Pasta, the bonus comic
 30 pages with the cover, in `filmfp/`, made from the finished film's scenes in the style of the redrawn chapters. Set up `fresh-pasta` with `setup_film.py`, rename its `film/` to `filmfp/`, lay `source/filmfp/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py` and `trim.py` too). Put `source/film6/` beside it: the bowl uses its `nest()`. `BOOK` is `fp`, and its ink rules are the `BOOK=='fp'` lines in `ink.py`.
 
@@ -98,3 +112,15 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - The boy is on the last page, which he is not in the film: Mom's own rule comes back at her. `who='kid'` on role `o` makes him there.
 - It has the last place in `SPAN` in `trim.py`. When chapters are added before it, run `page.py` again for the page numbers; nothing needs a render.
 - The inked pictures are in [`print-art/fresh-pasta`](../../print-art/), so the words can change without a render.
+
+## Chapter 8, Root Cause
+`film8/` is laid over the film's own `film/` (`setup_film.py root-cause`), with links to the shared scripts in `film/`. 42 pages, 94 panels. Its ink rules are the `BOOK=='8'` lines in `ink.py`. Changed film files: `film.py` (`R.A`, `R.T`, `R.hits`) and `hunt.py` (thicker noodles, so they read in print).
+
+- Red is for him, his bullets, the noisy man's things (T-shirt, drums, speaker caps, megaphones), the last word on the label, and the fire.
+- `turns.tidy` runs on every panel, `turns.mow` takes away grass that stands in front, `turns.only` leaves the people and what you name, `turns.hidden` takes a person out. `turns.cu` also takes `'gun'` and `'@visage'`, the tree's face.
+- Lines keep away from printed words (label, sack, book), or small type fills in.
+- His tail reads as something else when it hangs straight behind or under him. Turn him, or hide it (`notail` in `panels.py`).
+- The tear is drawn in `letters.py` (`tear()`), because the film's own is too small for ink.
+- Three full-size renders at once need about 11 GB. Do not ink at the same time on a 16 GB machine.
+- The inked pictures are in [`print-art/chapter-8`](../../print-art/), so the words can change without a render.
+- Words that differ from the film: "First, I got my hat back." and "That was the easy part." (chapter 7 ends without his hat), "A minute later.", "Literally one chapter ago." with a picture of the mime from Noise Complaint. The ending is in another order: the three "Dun!"s come first, and "I was gone one night." has the last page to itself.

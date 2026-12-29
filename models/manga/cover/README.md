@@ -22,4 +22,4 @@ KDP prints its barcode over the lower right of the back cover (the spaghetti car
 
 ## Licence
 
-The cover art and layout are © 2026 Ken Wheadon, all rights reserved, for now. The repository's CC BY 4.0 licence does not cover this folder's pictures and PDF. The scripts are MIT, like the other code.
+The cover art and layout are © 2026 Ken Wheadon, all rights reserved, as part of the published book. The repository's CC BY-NC 4.0 licence does not cover this folder's pictures and PDF. The scripts are under the PolyForm Noncommercial 1.0.0 licence, like the other code.
