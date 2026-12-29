@@ -156,7 +156,7 @@ def tie(M,k=1.,bend=0.):
 # ------------------------------------------------------------------ house work
 def duster(M,k=1.):
     rods([(M@V((0,0,-.10)),M@V((0,0,.18*k)),.011)],'HsWood','duster',10); r=random.Random(4)
-    for i in range(34): a=r.uniform(0,2*pi); z=.18+.20*r.random(); t=r.uniform(.5,1.1); d=V((math.cos(a)*math.sin(t),math.sin(a)*math.sin(t),math.cos(t)*.8)); o=ball((0,0,0),(.045,.045,.15),'HsTrim' if i%3 else 'HsRugC','feather',seg=12); o.matrix_world=M@Tr(V((0,0,z*k))+d*.06*k)@d.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Diagonal((.045*k,.045*k,.16*k,1))@Matrix.Scale(1/max(1e-6,1),4)
+    for i in range(34): a=r.uniform(0,2*pi); z=.18+.20*r.random(); t=r.uniform(.5,1.1); d=V((math.cos(a)*math.sin(t),math.sin(a)*math.sin(t),math.cos(t)*.8)); o=ball((0,0,0),(.075,.075,.24),'HsTrim' if i%3 else 'HsRugC','feather',seg=12); o.matrix_world=M@Tr(V((0,0,z*k))+d*.06*k)@d.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Scale(k*1.05,4)
 def broom(a,b):
     a,b=V(a),V(b); d=(b-a).normalized(); rods([(a,b,.014)],'HsWood','broom',10); r=random.Random(2); u=d.orthogonal().normalized(); u=V((1,0,0)); rods([(b+u*x*.11,b+d*.24+u*x*.19+V((0,r.uniform(-.03,.03),0)),.010) for x in np.linspace(-1,1,16)],'HsRugB','bristle',6); cube(b,(.26,.07,.06),'PkR','broomh',bevel=.01)
 def apron(h,mt='PkR'):
