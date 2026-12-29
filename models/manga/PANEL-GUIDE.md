@@ -85,11 +85,14 @@ Do this on the small roughs, before the full-size render. Fix each no.
 7. Does anything that moves look as if it moves?
 8. Is any panel only a repeat of the one before, or of the one after? Take it out, and move its words.
 9. Is the last page the strongest picture, and the last line the best one?
-10. Take each page out in your head. If the story still works and no joke is lost, cut it.
-11. Read each caption next to its picture. Does it say anything that the picture does not?
-12. Does every question and every "it" follow from the panel before?
-13. Is the thing that makes a joke funny large, and does it stand out from what is behind it?
-14. Does every pile, crowd or big number have the steps that lead to it?
+10. Lay all pages out small, side by side. Do three pages in a row, or every BANG!, use the same camera? Change it: from the floor, from above, over his gun, from inside the shelf, from behind the thing he shoots at.
+11. Does everything he shoots, a bottle or a window too, have a picture in which it is half spaghetti?
+12. Seen from behind, does his tail hang straight down? It reads as something else. Turn him, or leave it out with `tail=False`.
+13. Take each page out in your head. If the story still works and no joke is lost, cut it.
+14. Read each caption next to its picture. Does it say anything that the picture does not?
+15. Does every question and every "it" follow from the panel before?
+16. Is the thing that makes a joke funny large, and does it stand out from what is behind it?
+17. Does every pile, crowd or big number have the steps that lead to it?
 
 ## When a chapter goes into a volume
 

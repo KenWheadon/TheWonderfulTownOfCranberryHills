@@ -212,3 +212,14 @@ def curtain(x0,x1,y=HW+.02,z=WZ[1],L=.95,n=90,seed=2,wind=-.35,cut=None):
         for j in range(26): u=j/25; P.append((x+wind*u**1.6*.5+.022*math.sin(u*9+ph),y-.10*u-.26*u*u*r.uniform(.9,1.1)+.012*math.cos(u*8+ph),z-l*u*(1-.10*u)))
         A.append(np.array(P))
     return melt.tubes(A,.0098)
+
+def hit(x,z,r=.21,y=HW+.02,n=46,seed=5):
+    """a pane that has just been shot: cracks, and a hole whose rim is spaghetti already"""
+    import melt; g=random.Random(seed); C=[]; A=[]
+    for i in range(13):
+        a=2*pi*i/13+g.uniform(-.12,.12); p=V((x+r*math.cos(a),y,z+r*math.sin(a))); l=g.uniform(.10,.30); q=p+V((math.cos(a+.25)*l,0,math.sin(a+.25)*l*.8)); q.z=min(WZ[1]-.04,max(WZ[0]+.04,q.z)); w=q+V((math.cos(a-.2)*l,0,math.sin(a-.2)*l*.7)); w.z=min(WZ[1]-.03,max(WZ[0]+.03,w.z)); C+=[(p,q,.006),(q,w,.0035)]
+    rods(C,'PkPaper','crack',6)
+    for i in range(n):
+        a=2*pi*i/n; q=r*g.uniform(.92,1.10); o=V((x+q*math.cos(a),y,z+q*math.sin(a))); l=g.uniform(.16,.42); ph=g.uniform(0,6); A.append(np.array([(o.x+.02*math.sin(u*8+ph)-.10*u*u,y-.03-.09*u,o.z-l*u*u) for u in[k/18 for k in range(19)]]))
+    for t in range(5): A.append(np.array([(x+(r+.012*math.sin(3*a+t))*math.cos(a),y-.02-.01*t,z+(r+.012*math.cos(4*a+t))*math.sin(a)) for a in[1.6*pi*k/18+t for k in range(19)]]))
+    return melt.tubes(A,.0098)

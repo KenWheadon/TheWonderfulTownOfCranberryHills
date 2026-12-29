@@ -77,7 +77,7 @@ def onenoodle(s):
     import melt
     c=A.swirl(Tr((-1.25,0,5.72)),1.35,.36,1.35,wave=.12); import base; base.tube([tuple(q) for q in c[::3]],.026,PK.m('ArWhite'),12); rg=random.Random(4); A.leaves([(rg.uniform(-2.2,2.2),rg.uniform(.2,2.4),6+rg.uniform(-1.5,1.5)) for _ in range(14)],7,.07)
 def windpasta(s):
-    lotbase(s,cry=0,neck=-14,head=-22,uyaw=-20); who(s,'w','salandra',(3.0,-4.3),165,look=(3.6,8,13),face='wide',R=CLASP['R'],L=CLASP['L']); who(s,'s','shrimp',(3.95,-4.2),170,look=(3.6,8,13),face='calm',R=H((.22,.06,-.30),(0,.4,-1),(-1,0,0),60)); s.shoot('s')
+    lotbase(s,cry=0,neck=-14,head=-22,uyaw=-20); who(s,'w','salandra',(3.0,-4.3),165,look=(3.6,8,13),face='wide',R=CLASP['R'],L=CLASP['L']); who(s,'s','shrimp',(3.95,-4.2),170,look=(3.6,8,13),face='calm',tail=False,R=H((.22,.06,-.30),(0,.4,-1),(-1,0,0),60)); s.shoot('s')
     M=[A.swirl(Tr((-9.5,9,12.6)),11.5,2.5,1.75),A.swirl(Tr((-8,8.5,9.6)),13.5,1.9,1.6),A.swirl(Tr((-9,8,16.6)),9,2.1,1.6,flip=1),A.swirl(Tr((-6.5,7.6,8.1)),8.5,1.25,1.4,flip=-1)]; A.gust(M,44,.062,.74); rg=random.Random(2); A.leaves([(rg.uniform(-5,11),rg.uniform(0,6),rg.uniform(4,18)) for _ in range(20)],3,.12)
 def flump(face='shock',near=0):
     """what comes down on the burglars"""
@@ -89,9 +89,13 @@ def flump(face='shock',near=0):
     return f
 def fixing(s):
     import opinion as O
-    lotbase(s,cry=1,uni=0); a=who(s,'v','vendor',(6.35,-4.15),-88,look=(5.45,-4.35,.7),face='calm',lean=(20,0),R=H((.06,.50,-.30),(0,.7,-.8),(-1,0,0),58),L=H((.24,.30,.02),(0,1,.3),(-1,0,0),55)); t=O.tongs(); G=s.hand('v'); t.matrix_world=G@Matrix.Scale(1.7,4)@Rx(180); u=O.mustard(); u.matrix_world=s.hand('v','Left')@Matrix.Scale(1.4,4)@Tr((0,0,-.08)); who(s,'w','salandra',(3.7,-3.7),70,look=(5.4,-4.3,.7),face='smile',**CLASP); s.PT['heap']=(5.4,-4.3,.5)
+    lotbase(s,cry=1,uni=0); a=who(s,'v','vendor',(6.35,-4.15),-88,look=(5.45,-4.35,.7),face='calm',lean=(20,0),R=H((.06,.50,-.30),(0,.7,-.8),(-1,0,0),58),L=H((.24,.30,.02),(0,1,.3),(-1,0,0),55)); t=O.tongs(); G=s.hand('v'); t.matrix_world=G@Matrix.Scale(1.7,4)@Rx(180); u=O.mustard(); u.matrix_world=s.hand('v','Left')@Matrix.Scale(1.4,4)@Tr((0,0,-.08)); who(s,'w','salandra',(3.7,-3.7),70,look=(5.4,-4.3,.7),face='smile',**CLASP); who(s,'s','shrimp',(4.45,-2.75),35,look=(5.4,-4.3,.7),face='calm',tail=False,R=REST,L=REST); s.PT['heap']=(5.4,-4.3,.5)
 def backagain(s):
     lotbase(s,cry=0,heap=0,neck=8,head=4,uyaw=-70); PK.pile(HEAP,.62,.18,260); who(s,'d','daniel',HEAP,-12,look=(3.6,-7,1.5),face=dict(shock=.6,aa=.35),R=OPEN,L=OPEN)
+def halfback(s):
+    """Daniel comes back: a man down to the waist, still spaghetti below it"""
+    lotbase(s,cry=0,heap=0,neck=8,head=4,uyaw=-70); PK.pile(HEAP,.60,.22,300); who(s,'d','daniel',HEAP,-12,look=(4.6,-7,1.2),face=dict(blink=.8,aa=.2),R=UPS,L=UPS); s.half=lambda R:s.noodle('d',1.12,(HEAP[0],HEAP[1]-.15,1.0),(0,-.4,.1),n=520,fly=26,fl=(.15,.45))
+UPS=H((.36,.18,.10),(.6,.2,.8),(0,1,0),6)
 def gladuni(s): lotbase(s,out=0,heap=0,cry=0,neck=6,head=2,uyaw=-22,bill=1)
 # ------------------------------------------------------------------ the street without a detective
 def couch(M):
@@ -100,9 +104,9 @@ CARRY=dict(R=H((.17,.36,-.12),(0,1,.1),(0,0,1),12),L=H((.17,.36,-.12),(0,1,.1),(
 def spree(s):
     T.street((0,0),lid=0,hole_=0,signs=(),dash=1)
     y=-1.0; who(s,'b','burglar0',(-1.75,y),-90,look=(-6,y,1.5),**CARRY); who(s,'q','burglar1',(.75,y),-90,look=(-6,y,1.5),**CARRY); couch(Tr((-.55,y,.78)))
-    who(s,'g','granny',(2.3,-2.0),75,look=(6,-3,1.4),face='smile',**CARRY); g=PK.root('gmeter',Tr((2.75,-2.15,.75))@Rz(20)@Ry(-24)); T.meter((0,0)); m_=bpy.data.objects['meter']; m_.parent=g
+    who(s,'g','granny',(3.25,-.45),75,look=(6,-3,1.4),face='smile',**CARRY); g=PK.root('gmeter',Tr((3.62,-.62,.85))@Rz(20)@Ry(24)); T.meter((0,0)); m_=bpy.data.objects['meter']; m_.parent=g
     who(s,'l','librarian',(-2.6,1.8),82,look=(3,1.2,1.4),**CARRY); T.mailbox((-1.95,1.75)); mb=bpy.data.objects['mailbox']; mb.location.z=.55
-    who(s,'o','bongoman',(1.7,2.2),-80,look=(-3,1,1.5),R=SHOULDER['R']); T.sign((1.35,2.05),('NO','STEALING'),yaw=0,z=1.75,name='sgx')
+    who(s,'o','bongoman',(.75,2.2),-80,look=(-3,1,1.5),R=SHOULDER['R']); T.sign((.40,2.05),('NO','STEALING'),yaw=0,z=1.75,name='sgx')
     who(s,'e','elbows',(3.3,1.5),82,look=(8,1,1.5),face='happy',R=H((.10,.42,.1),(0,1,.3),(0,0,1),20),L=H((.10,.42,.1),(0,1,.3),(0,0,1),20));   # he only runs
 # ------------------------------------------------------------------ his hat, on its own
 HAT_UP=H((.12,.24,.62),(0,.3,1),(0,1,0),45,(1,-.1,-.2)); HAT_LOW=H((.10,.34,-.06),(0,1,0),(0,0,1),20); HAT_OUT=H((.02,.50,.10),(0,1,.05),(0,0,1),15)
@@ -159,7 +163,7 @@ def visit(cf='stern',hat=1,he=1):
         HM.room(s,door_=-100); c_(s,(.58,1.85),25,(3.2,-.6,1.5),cf,R=REST,L=REST)
         if he: w_(s,(-.55,1.0),130,(.58,1.85,1.6),'calm',**CLASP); h_(s,(1.75,.75),-150,(.58,1.85,1.5),'calm',R=H((.12,.46,-.10),(-.2,1,-.3),(-1,0,0),62)); dust(s,tilt=95)
     return f
-def whisper(s,cf='calm',wf='calm',gone=0): HM.room(s,gone); w_(s,(-1.25,-.9),58,(-.4,-.8,1.6),wf,R=HIP); c_(s,(-.45,-.8),-55,(-1.25,-.9,1.6),cf,R=REST,L=REST); h_(s,(1.5,1.5),165,(2.3,2,1.7),'calm',R=H((.16,.30,.48),(0,.5,1),(0,0,-1),62)); dust(s,tilt=30)
+def whisper(s,cf='calm',wf='calm',gone=0): HM.room(s,gone); w_(s,(-1.25,-.9),58,(-.4,-.8,1.6),wf,R=HIP); c_(s,(-.45,-.8),-55,(-1.25,-.9,1.6),cf,R=REST,L=REST); h_(s,(1.5,1.5),165,(2.3,2,1.7),'calm',tail=False,R=H((.16,.30,.48),(0,.5,1),(0,0,-1),62)); dust(s,tilt=30)
 # 09 10 the cookie jar
 def steal(s): HM.room(s,jar=0); A.jar(Tr((CX-.05,1.80,CT)),lid=0); A.jarlid(Tr((CX+.30,1.80,CT))@Tr((0,0,.0))); w_(s,(CX+.55,1.30),-128,(CX,1.8,1.25),'sly',R=W((CX-.02,1.76,CT+.33),(.1,.5,-1),(0,-1,0),40))
 def confess(s): HM.room(s); w_(s,(-.75,-.4),55,(.4,-.4,1.6),'talk',R=H((.06,.40,.14),(0,.4,1),(-1,0,0),45)); A.cookie(Tr(s.A['w'].grip('Right',0).translation+V((.0,-.03,.08)))@Rz(20)@Rx(80),.075,bite=1); h_(s,(.35,-.35),-55,(-.75,-.4,1.5),'calm',R=REST,L=HIP)
@@ -173,10 +177,10 @@ def crayon(s):
     HM.room(s,jar=0); w_(s,(TB[0]-.05,TB[1]+.86),0,(TB[0],TB[1],TZ),'squint',lean=(30,0),R=W((TB[0]+.02,TB[1]+.10,TZ+.09),(.2,-1,-.3),(0,0,-1),55),L=W((TB[0]+.30,TB[1]+.10,TZ+.02),(0,-1,0),(0,0,-1),6)); A.bill(Tr((TB[0],TB[1]-.02,TZ+.006))@Rx(-90),1.5); G=s.A['w'].grip('Right',0).translation; rods([((TB[0]+.03,TB[1],TZ+.012),(TB[0]-.01,TB[1]+.11,TZ+.17),.011)],'ArRed','crayon',10)
 def give(s,face='smile',sf='calm'): HM.room(s); w_(s,(-.75,-.4),70,(.4,-.4,1.6),face,R=H((.02,.52,.08),(0,1,.1),(-1,0,0),50)); G=s.A['w'].grip('Right',0).translation; A.bill(Tr(G+V((.09,-.03,.07)))@Rz(12)@Ry(-6),1.0); s.PT['bill']=tuple(G+V((.09,-.03,.07))); h_(s,(.55,-.35),-62,tuple(G),sf,R=REST,L=HIP)
 def inspect(s,face='squint'): HM.room(s); h_(s,(.45,-.35),-35,(-.05,-1.2,1.55),face,R=H((.24,.40,.12),(0,.3,1),(-1,0,0),50)); G=s.A['s'].grip('Right',0).translation; A.bill(Tr(G+V((-.02,-.02,.09)))@Rz(-8)@Ry(5),1.0)
-def framed(s): HM.room(s,bill=1,table=0); h_(s,(1.62,1.05),140,(2.45,1.5,1.5),'smile',R=CLASP['R'],L=CLASP['L']); w_(s,(.75,.55),110,(2.45,1.5,1.5),'half',R=REST,L=REST)
+def framed(s): HM.room(s,bill=1,table=0); h_(s,(1.62,1.05),140,(2.45,1.5,1.5),'smile',tail=False,R=CLASP['R'],L=CLASP['L']); w_(s,(.75,.55),110,(2.45,1.5,1.5),'half',R=REST,L=REST)
 # 13 the burglars
 def climb(s): 
-    HM.room(s,table=0,cab=0); import hunt; who(s,'b','burglar0',(-1.65,1.0),35,look=(-.6,.2,1.6),R=H((.20,.10,.32),(.2,.0,1),(0,1,0),60),L=REST); k=hunt.sack(fat=1.7); k.matrix_world=Tr((-1.62,1.30,1.86))@Matrix.Scale(1.2,4); who(s,'q','burglar1',(-2.75,2.62),10,look=(-1,0,1.4),lean=(24,0),R=W((-2.95,2.10,1.12),(0,-1,0),(0,0,-1),20),L=W((-2.45,2.10,1.12),(0,-1,0),(0,0,-1),20)); h_(s,(-.55,.15),-125,(-2.1,1,1.3),'calm',R=H((.12,.46,-.16),(-.2,1,-.6),(-1,0,0),62),L=HIP); dust(s,tilt=115)
+    HM.room(s,table=0,cab=0); import hunt; who(s,'b','burglar0',(-1.65,1.0),35,look=(-.6,.2,1.6),R=H((.20,.10,.32),(.2,.0,1),(0,1,0),60),L=REST); k=hunt.sack(fat=1.7); k.matrix_world=Tr((-1.62,1.30,1.86))@Matrix.Scale(1.2,4); who(s,'q','burglar1',(-2.75,2.62),10,look=(-1,0,1.4),lean=(24,0),R=W((-2.95,2.10,1.12),(0,-1,0),(0,0,-1),20),L=W((-2.45,2.10,1.12),(0,-1,0),(0,0,-1),20)); h_(s,(-.55,.15),-125,(-2.1,1,1.3),'calm',tail=False,R=H((.12,.46,-.16),(-.2,1,-.6),(-1,0,0),62),L=HIP); dust(s,tilt=115)
 def robbed(s): HM.room(s,1,table=0); g=HO.clock; g(x=.1,z=1.35); mv(('clockb','clockf','hand'),(0,-2.05,0)); who(s,'b','burglar0',(.1,.45),75,look=(4,0,1.5),R=H((.10,.30,.02),(-.4,1,0),(-1,0,0),30),L=H((.10,.30,.02),(-.4,1,0),(-1,0,0),30)); w_(s,(-.75,-.6),30,(.8,-2,1.6),'yell',R=H((.40,.10,.35),(.5,.2,1),(0,1,0),2,(1,0,.3)),L=H((.40,.10,.35),(.5,.2,1),(0,1,0),2,(1,0,.3)))
 def mv(names,d):
     bpy.context.view_layer.update()
@@ -193,6 +197,10 @@ def kid2(cf='calm',sf='stern',wf='sly',pt_=0,pl=0,cz='c'):
     return f
 def kid3(s): kid2('calm','shut','calm',pl=1)(s)
 # 17 to 24 the evening
+def onfire(s):
+    """what she remembers: Mr. Finley from chapter 13 in his go-kart, on fire, and somebody who asks if he is parking"""
+    T.street((0,0),lid=0,hole_=0,signs=((2.6,'NO','PARKING'),)); M=Tr((.45,1.75,.02))@Rz(-52); a=T.guest('fin','left',M); s.A['f']=a; T.load('fin','kart_left',M); hd=T.w_(a,'head'); s.PT['head']=tuple(hd)
+    who(s,'e','elbows',(-.85,1.25),82,look=tuple(hd+V((0,0,-.05))),face='talk',lean=(12,0),R=REST,L=HIP); s.half=lambda R:T.flames(R,hd+V((0,0,.03)),.27,(0,0,0),3,n=9)
 NC=((-.72,-.55),(.42,-.55))
 def evening(wf='calm',sf='sad',wl=None,sl=None,wyaw=22,syaw=-22,hat=1,wR=None,wL=None,sR=None,sL=None,wx=0.,lean=0,night=1,extra=None):
     def f(s):
@@ -205,7 +213,7 @@ def offer(s): HM.room(s,3,night=1,hat=0); w_(s,(0,0),0,(0,-6,1.45),'love',R=H((.
 def dropped(s): HM.room(s,3,night=1,hat=0); h_(s,(.35,-.4),-20,None,'stern',kind='shrimp'); HM.cloth((-.02,-.85,0)); s.PT['cloth']=(-.02,-.85,.08)
 def hatted(s): HM.room(s,3,night=1,hat=0); h_(s,(.35,-.4),-20,(-.3,-4,1.55),'stern',kind='shrimp',R=H((.05,.26,.52),(-.3,.2,1),(-1,-.2,0),30))
 def cookiegun(s,yaw=-62): HM.room(s,3,night=1,hat=0,jar=0); h_(s,(.35,-.4),yaw,None,'stern',kind='shrimp',R=H((.12,.40,.22),(0,.35,1),(-1,0,0),62)); s.shoot('s'); g=s.PT['gun']; a=s.PT.get('aim',g); d=(V(a)-V(g)).normalized(); s.PT['cg']=tuple(g); A.cookie(Tr(V(g)-d*.03)@d.to_track_quat('Z','Y').to_matrix().to_4x4(),.062,seed=2)
-def leaving(s): HM.room(s,3,door_=-105,hat=0); w_(s,(.18,1.5),165,(1,8,1.5),'smile',**CLASP); h_(s,(.85,1.45),-150,(-.4,-2,1.5),'stern',kind='shrimp',R=REST,L=REST)
+def leaving(s): HM.room(s,3,door_=-105,hat=0); w_(s,(.18,1.5),165,(1,8,1.5),'smile',**CLASP); h_(s,(.85,1.45),-150,(-.4,-2,1.5),'stern',kind='shrimp',tail=False,R=REST,L=REST)
 def alone(face='calm',gone=3,rope=1,ex=None,yaw=-42):
     def f(s): 
         HM.room(s,gone,hat=0,jar=1,bill=0); tied(s,(.9,-.3),yaw,face,rope=rope); 
@@ -221,7 +229,7 @@ def suspects(sf='squint',wf='wide',syaw=-60,wl=None,sl=None,cuff=0,**k):
         HM.room(s,4,hat=0,jar=1); tied(s,(1.55,.9),-45,'calm',look=(0,-.4,1.5)); w_(s,(-.65,-.5),58,wl or (.4,-.5,1.6),wf,R=k.get('wR',CLASP['R']),L=k.get('wL',CLASP['L'])); h_(s,(.42,-.5),syaw,sl or (-.65,-.5,1.55),sf,kind='shrimp',R=k.get('R',REST),L=k.get('L',REST))
     return f
 def arrested(s):
-    HM.room(s,4,hat=0,jar=1); tied(s,(1.42,1.15),-45,'smile',look=(0,-.4,1.5)); wr=H((.12,.40,-.06),(0,1,.35),(-1,0,0),35)
-    w_(s,(-.42,-.5),48,(.35,-.45,1.62),'love',R=wr,L=wr); h_(s,(.52,-.42),-52,(-.42,-.5,1.55),'half',kind='shrimp',R=H((.10,.42,-.10),(-.3,1,.1),(0,0,1),40),L=HIP)
+    HM.room(s,4,hat=0,jar=1); tied(s,(.10,1.05),-6,'smile',look=(.0,-2.6,1.45)); wr=H((.12,.40,-.06),(0,1,.35),(-1,0,0),35)
+    w_(s,(-.42,-.5),48,(.35,-.45,1.62),'love',R=wr,L=wr); h_(s,(.52,-.42),-52,(-.42,-.5,1.55),'half',kind='shrimp',tail=False,R=H((.10,.42,-.10),(-.3,1,.1),(0,0,1),40),L=HIP)
     q=[s.A['w'].grip(S,0) for S in('Right','Left')]; ps=[]
     f=V((math.sin(math.radians(48)),-math.cos(math.radians(48)),.35)).normalized(); A.cuffs(q[0].translation-f*.075,q[1].translation-f*.075,f,f,.052); s.PT['cuffs']=tuple((q[0].translation+q[1].translation)/2)

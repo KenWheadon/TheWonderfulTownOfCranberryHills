@@ -247,10 +247,12 @@ def ink(pid,save=True):
         K=np.where((st>0)&sky,0,K)
     if BOOK in('17','18'):      # red is him, his apron, prices, ketchup, the awnings and the unicorn's mane
         rd=M('PkR','PkInkR','LtRed','LtApron','UHair','RedFelt','ShR','TagRed','Suit'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.22)&~M('PkInkR')),1,0),K); K=np.where(M('LtWire','UEye'),np.where(M('UEye')&(Gz>1.2),0,1),K)
+    if BOOK=='17': rd=M('outfit_toigo_halter'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|(V<q[0]*.30),1,0),K); K=np.where(wl&rd,0,K)      # her dress
     if BOOK=='13':      # red is the fire, his face, his go-kart and the eel's suit
         rd=M('FlR','kred','fishskin','fin_skin','PkR','PkInkR','RedFelt')|(M('suit')&~M('suitx')); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.30)&~M('FlR','PkInkR')),1,0),K); K=np.where(wl&rd,0,K); K=np.where(M('FlW')&~I,0,K)
     if BOOK=='18':      # red is him, her dress and hat, the crayon, the apron and the jar's lid
         rd=M('ArRed','outfit_toigo_halter','ApronR','KetB'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|(V<q[0]*.30),1,0),K); K=np.where(wl&rd,0,K); I0=cv2.dilate(M('PkInkR').astype(np.uint8),np.ones((max(3,int(7*SC)),)*2))>0; K=np.where(I0&M('ArWhite'),0,K)
+    if BOOK=='18' and M('FlR').any(): rd=M('FlR','kred','fishskin','fin_skin')|(M('suit')&~M('suitx')); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.30)&~M('FlR')),1,0),K); K=np.where(wl&rd,0,K); K=np.where(M('FlW')&~I,0,K); red=np.where(M('FlW'),0,red)      # Mr. Finley, as she remembers him
     if BOOK=='15':      # red is him, and crime: the sack, a frog's tongue, the cash machine. And Mr. Finley's fire
         rd=M('FlR','kred','fishskin','fin_skin','PkR','PkInkR','RedFelt','Sack','AtmB')&~M('SackInk'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.25)&~M('FlR','PkInkR','AtmB')),1,0),K); K=np.where(wl&rd,0,K); K=np.where((M('FlW')&~I)|M('SackInk'),0,K); red=np.where(M('SackInk'),0,red)
         ms=M('Pastrami')

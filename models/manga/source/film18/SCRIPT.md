@@ -37,11 +37,11 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 |---|---|
 | 00 | Cover. Shrimp Detective in an apron, taking aim with a feather duster. |
 | 01 | Black page. The heap in the cart corral, the unicorn crying over it. "Last week I shot a man for not returning his cart." / "He had returned his cart." |
-| 02 | His hat goes on a peg: "So I hung up my hat." / The gun goes into the cookie jar: "I put my gun where I'd never look." / The lid. CLINK. "From now on, I'd just be a husband." |
+| 02 | His hat hangs on its peg: "My hat was already up." / The gun goes into the cookie jar: "So I put my gun where I'd never look." / The lid. CLINK. "This time, I'd just be a husband." |
 | 03 | Full page. Shrimp Husband in his apron in a spotless room. Title. |
 | 04 | Dishes: "The dishes had a dirty past. I gave them a clean record." / Ironing: "The shirt was hiding something. It was a wrinkle." / Dusting: "Nothing got past me. Not even dust." |
 | 05 | SHRIMP: Dinner is at six. SALANDRA: It's perfect. / Behind her, through the window, two burglars carry a couch. / SALANDRA: Shrimp, the neighbors are being robbed. SHRIMP: That's nice, dear. More gravy? |
-| 06 | Full page. The street: everybody carries off something. "Without him, the town was helping itself." |
+| 06 | Full page, from the road. The street: everybody carries off something, the NO STEALING sign too. "Without him, the town was helping itself." |
 | 07 | Chief Eel at the door: Seven hundred crimes since Monday. / CHIEF: We've solved none. / SHRIMP: Wipe your feet, Chief. |
 | 08 | SALANDRA: He needs a crime. / CHIEF: We have seven hundred. / SALANDRA: Closer to home. |
 | 09 | Her hand in the cookie jar, which says AFTER DINNER. / SALANDRA: I stole a cookie. Before dinner. / SHRIMP: I baked extra. |
@@ -50,11 +50,11 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 | 12 | SHRIMP: This is counterfeit. / He looks at it for a long time. / It goes on the fridge: It's lovely. |
 | 13 | Two burglars climb in, with a sack that says NOT MINE. SHRIMP: Shoes off, please. / SALANDRA: They're robbing us! / SHRIMP: Less to dust. |
 | 14 | Full page. Chief Eel tied to a chair. SALANDRA: I kidnapped your boss! |
-| 15 | CHIEF: It's true. She did. / Shrimp looks at him. SALANDRA: And that's... / SHRIMP: ...one more for dinner. |
+| 15 | CHIEF: It's true. She did. / Shrimp looks at him. SALANDRA: And that's... / Past the tied-up Chief, with a plate. SHRIMP: ...one more for dinner. |
 | 16 | Chief Eel, still tied up, looks at the plate. CHIEF: Is it spaghetti? / SHRIMP: I don't make that anymore. / Nobody says anything. |
 | 17 | Night, the room nearly empty. SALANDRA: You're a great husband. / SHRIMP: Thank you. / SALANDRA: But you're a greater detective. |
 | 18 | The hat on its peg. / SHRIMP: I saw a crime that wasn't there. / SHRIMP: What kind of detective does that? |
-| 19 | SALANDRA: The only one who looks. / SALANDRA: A man was on fire. People asked if he was parking. / SALANDRA: You asked why. |
+| 19 | SALANDRA: The only one who looks. / What she remembers: Mr. Finley in his go-kart, on fire, and a man who bends down to ask. "A man was on fire. People asked if he was parking." / SALANDRA: You asked why. |
 | 20 | Full page. His face, a tear. SHRIMP: He returned his cart, Salandra. |
 | 21 | SALANDRA: So the cart was in. / SHRIMP: Yes. / SALANDRA: And then it was out. |
 | 22 | SALANDRA: Who took it out? / His eye. Silence. / The eye twitches. |
@@ -63,19 +63,19 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 | 25 | He stands in the doorway, a detective again: I have a case. / Chief Eel, alone on his chair: Take your time. |
 | 26 | Full page. The parking lot, the cart, the heap, the unicorn. "The scene of the crime. The unicorn hadn't stopped." |
 | 27 | He measures: Six inches. / SHRIMP, to the cart: Who did this to you? / SQUEAK. SHRIMP: It's scared. |
-| 28 | SHRIMP: No footprints. / SHRIMP: No fingerprints. / He licks a finger and holds it up. |
+| 28 | From high above. SHRIMP: No footprints. / SHRIMP: No fingerprints. / He licks a finger and holds it up. |
 | 29 | The finger. / His eyes go right: Somebody's breathing. / A newspaper goes by. |
 | 30 | Full page. WHOOSH! His hat flies, leaves, papers, both of them with their arms up. |
 | 31 | SALANDRA: He took your hat! / The cart rolls out by itself. SQUEAK. / Both of them stare: It was the wind. |
-| 32 | SHRIMP: He moved the cart. He let another man take the fall. / SALANDRA: And that's... / SHRIMP, hat on, gun out: ...a crime. |
+| 32 | SHRIMP: He moved the cart. He let another man take the fall. / SALANDRA: And that's... / SHRIMP, hat on, gun toward us: ...a crime. |
 | 33 | SHRIMP: Freeze! / The wind blows on. / SHRIMP: He's getting away. |
 | 34 | Full page. BANG! |
 | 35 | The bullet flies through the leaves. / It stops in the air. PLIP. / A single noodle. |
 | 36 | Full page. The wind is spaghetti, all over the sky. SHLORP! |
 | 37 | FLUMP! It comes down on the two burglars and their sack. / SHRIMP: Is that our fridge? / BURGLAR: Well, it's not mine. |
-| 38 | The hot dog vendor, tongs in the heap: It's just spaghetti. / The cart man is back: Did I return my cart? / SHRIMP: You did. |
+| 38 | The hot dog vendor, tongs in the heap: It's just spaghetti. / The cart man is back down to the waist. / The rest of him too: Did I return my cart? / SHRIMP: You did. |
 | 39 | He pushes it in again. CLINK. / Nobody breathes. It stays. / The unicorn has stopped crying. |
 | 40 | The front door opens: Honey, we're home. / An empty house, and Chief Eel on his chair: They took everything. |
 | 41 | Almost everything. The bill on the floor. SHRIMP: Counterfeit. / SHRIMP: Cookie crumbs. / SHRIMP, at the rope: And a kidnapping. |
 | 42 | SHRIMP: Three crimes. One suspect. / SALANDRA: Who? / He looks at her. |
-| 43 | Full page. Handcuffs. SHRIMP: You're under arrest. SALANDRA: Oh... Shrimp Detective! I've missed you so much! |
+| 43 | Full page. Handcuffs, with Chief Eel still tied up behind them. SHRIMP: You're under arrest. SALANDRA: Oh... Shrimp Detective! I've missed you so much! |
