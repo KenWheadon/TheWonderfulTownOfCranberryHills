@@ -20,6 +20,8 @@ Every new story goes through these steps, in this order. Do not skip one, also w
 
 The creator's reason: "Jumping straight to the graphic novel really loses the process, which makes it and hones it." Joy Ride (chapter 11) was drawn as pages before it had a film, and that is what this rule is for.
 
+Two chapters that were already drawn when the rule came are finished without a film, because the creator said so: Joy Ride (chapter 11) and Bench Warrant (chapter 12). Everything after them follows the steps.
+
 If you are asked for a chapter that has no film, say so in one line and start with the storyboard. Corrections to chapters that are already drawn need no new film. Neither do covers and pages between chapters, such as the ads.
 
 ## Rules for everything
