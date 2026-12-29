@@ -2,15 +2,14 @@
 
 Read this before you plan panels. It comes from the creator's notes on the redraw of chapters 1 to 6. Nearly every note was the same one: **a reader who only glances at the page must know who did what to whom.** How to make the pictures is in [COMIC-README.md](source/film/COMIC-README.md).
 
-## Before the first page: is there a film?
+## Before the first page
 
-A chapter is made from a finished film that the creator has watched and found funny. The order is always [storyboard, film, graphic novel](../../AGENTS.md#storyboard-then-film-then-graphic-novel). If there is no film yet, stop here and make its storyboard.
+A new idea goes straight to rough pages, without a storyboard or a film: [the steps](../../AGENTS.md#from-an-idea-to-a-graphic-novel).
 
-With the film approved:
+- **No film:** the pages are the first place where the pacing shows. Write the script first, with what is planted and where it comes back. Then go through the [check](#check-the-rough-pages) strictly, because nothing has tested the jokes yet.
+- **There is a film or a storyboard:** take over its story, lines and pacing. Then adapt it, because a page is not a screen. A pause becomes a silent panel, a big moment a full page, a movement a few beats. Leave out what only works with sound or motion, and add a line where a picture needs one.
 
-1. Take over its story, its lines and its pacing. They have been tested. The long pause, the quick exchange and the big moment should feel the same on the page.
-2. Then adapt it, because a page is not a screen. A pause becomes a silent panel, a big moment a full page, a movement a few beats. Leave out what only works with sound or motion, and add a line where a picture needs one. The rules below are for this step.
-3. Show rough, lettered pages and wait for an okay before the full-size render.
+Either way, show rough, lettered pages first. The full-size render waits until it is asked for.
 
 ## The rules
 
