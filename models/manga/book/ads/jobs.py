@@ -3,6 +3,7 @@ drop: people and things of the shot left out, so the picture is about the one bu
 mk: small changes to the shot. fn: last changes in the scene. res: size in the book, in pixels at 300 dpi."""
 quiet=lambda s,S:s.pop('vo',None)      # nobody talks in a print ad
 def gary(s,S): quiet(s,S); s['g']['talk']=0
+def burgers(s,S): quiet(s,S); s['stack']=(-2.,-1.)      # the money is on the counter already
 def root(o): return o if o.parent is None else root(o.parent)
 def clear_table(bpy,V):      # his date's table, with everything on it
     for o in bpy.data.objects:
@@ -21,7 +22,7 @@ JOBS={
  'melikoi':dict(film='served-cold',shot='S19',t=1.0,res=(560,560),mk=quiet,cam=dict(at=(.40,-.12,1.40),look=(.02,1.44,1.62),lens=56)),
  'gary':dict(film='duck-machine',shot='S04',t=.9,res=(580,760),mk=gary,hide=('table','cloth','candle','lathe','chair'),fn=clear_table,zoom=1.28,shift=-.13),
  'ducks':dict(film='duck-machine',shot='S08',t=.4,res=(580,300),mk=quiet),
- 'bank':dict(film='shell-company',shot='S06',t=.9,res=(540,440),drop=('g',),mk=quiet,zoom=1.22,shift=.02),
+ 'bank':dict(film='shell-company',shot='S06',t=.9,res=(560,586),drop=('g',),mk=burgers,zoom=1.22,shift=-.07),
  'sushi':dict(film='omakase',shot='S09',t=.4,res=(820,570),drop=('animals',),hide=('=lantern.001','=Lan.001'),cam=dict(at=(.30,1.60,1.50),look=(0,-.4,1.52),lens=42)),
  'diner':dict(film='lunch-ends-at-two',shot='S14',t=1.0,res=(820,570),mk=quiet,cam=dict(at=(2.98,.62,1.60),look=(1.72,-1.2,1.80),lens=28)),
 }

@@ -58,16 +58,16 @@ def classifieds(n):
     # Tony's Pizza, full width
     r = (X0, 542, X1, 1276); box(im, r, w=12); shot(im, 'pizza', (r[0] + 26, r[1] + 26, r[0] + 1026, r[3] - 26))
     a, b = r[0] + 1060, r[2] - 40; title(im, "TONY'S PIZZA", (a + b) / 2, r[1] + 130, 126)
-    stack(im, [('We have an open kitchen.', CB, 60, K), ('YOU CAN SEE', BANG, 128, R), ('EVERYTHING.', BANG, 128, R), ('Please face the window.', CB, 60, K), ('No substitutions.', CI, 48, K)], a, b, r[1] + 225, r[3] - 30)
+    stack(im, [('FREE SPIT', BANG, 176, R), ('WITH EVERY ORDER.', BANG, 92, R), ('Extra spit? Just ask.', CB, 60, K), ('Floor pizza half price.', CB, 60, K), ('No substitutions.', CI, 48, K)], a, b, r[1] + 225, r[3] - 30)
     # the Rug Exchange and Dennis
-    ad(im, (X0, 1308, 1310, 2048), 'rugs', 470, [('PERSIAN DOWN FORTY. BUY THE DIP.', BANG, 100, R), ('Shag, Berber, bath mats. All sales final.', CB, 48, K)])
-    ad(im, (1310 + G, 1308, X1, 2048), 'dennis', 452, [('DENNIS', BANG, 104, K), ('ATTORNEY AT LAW', BANG, 62, R), ('Payment accepted in wool.', CB, 44, K)], fy=.9)
+    ad(im, (X0, 1308, 1310, 2048), 'rugs', 470, [('EVERY RUG PULLED BY HAND.', BANG, 112, R), ('Stand in the middle. We do the rest.', CB, 50, K)])
+    ad(im, (1310 + G, 1308, X1, 2048), 'dennis', 452, [('DENNIS', BANG, 104, K), ('ATTORNEY AT LAW', BANG, 62, R), ('No evidence? He ate it.', CB, 46, K)], fy=.9)
     # three small ones
     cw = (X1 - X0 - 2 * G) // 3; y0, y1 = 2080, 2842
     for i, (name, items) in enumerate([
-        ('mart', [('MEGA MART RETURNS', BANG, 78, R), ('30 days. No exceptions.', CB, 46, K), ('Not even you.', CB, 46, K), ('Have a nice day.', CI, 44, K)]),
-        ('laundry', [('SUDS & DUDS', BANG, 98, R), ('LAUNDROMAT', BANG, 58, K), ('Wash $1.50. Quarters only.', CB, 44, K), ('Change machine: behind you.', CI, 44, K)]),
-        ('shoes', [('SOLE MATES SHOES', BANG, 84, R), ('Buy one pair, get one free.', CB, 46, K), ('Four feet? Perfect.', CB, 46, K), ('Today only.', CI, 44, K)])]):
+        ('mart', [('MEGA MART RETURNS', BANG, 78, R), ('Broken? Cursed? Haunted?', CB, 46, K), ('We take it back.', CB, 46, K), ('Souls: store credit only.', CI, 44, K)]),
+        ('laundry', [('SUDS & DUDS', BANG, 98, R), ('LAUNDROMAT', BANG, 58, K), ('We get pastrami out.', CB, 46, K), ('Wash $1.50. Nutmeg extra.', CI, 44, K)]),
+        ('shoes', [('SOLE MATES SHOES', BANG, 84, R), ('Now fitting trotters.', CB, 46, K), ('Buy a pair, get a pair free.', CB, 46, K), ('Extra legs welcome.', CI, 44, K)])]):
         x = X0 + i * (cw + G); ad(im, (x, y0, x + cw, y1), name, 368, items)
     return im
 
@@ -76,18 +76,18 @@ def weekend(n):
     masthead(im, 'MORNING EDITION  ·  PRICE: STILL ONE MEATBALL  ·  NO LOITERING NEAR THIS NEWSPAPER')
     # the vending machine, a tall one down the left, with a close look at the goods
     m = X0 + 660; r = (X0, 542, m, 1882); box(im, r, w=12); shot(im, 'gary', (r[0] + 26, r[1] + 26, r[2] - 26, r[1] + 716), .12); shot(im, 'ducks', (r[0] + 26, r[1] + 742, r[2] - 26, r[1] + 1050))
-    stack(im, [("GARY'S SNACKS", BANG, 108, R), ('Chips. Candy. Water.', CB, 50, K), ("It's ducks. It's always been ducks.", CI, 44, K)], r[0] + 36, r[2] - 36, r[1] + 1052, r[3] - 14)
+    stack(im, [("GARY'S SNACKS", BANG, 108, R), ('Hot ducks. Cold ducks. Diet ducks.', CB, 48, K), ('Exact change only. Ducks bite.', CI, 44, K)], r[0] + 36, r[2] - 36, r[1] + 1052, r[3] - 14)
     # Melikoi: his blue
     r = (m + G, 542, X1, 1212); box(im, r, w=12); shot(im, 'melikoi', (r[0] + 26, r[1] + 26, r[0] + 586, r[3] - 26)); a, b = r[0] + 612, r[2] - 34
     ctext(im, 'MELIKOI', (a + b) / 2, r[1] + 110, fit('MELIKOI', BANG, b - a - 20, 170), fill=BLUE, stroke=7, sfill=K)
-    stack(im, [('ALSO A DETECTIVE', BANG, 66, K), ('Whatever it was:', CB, 50, K), ('I DID IT.', BANG, 140, BLUE), ('14 Brine Street,', CB, 46, K), ('2nd floor', CB, 46, K), ('Come hunt me.', CI, 46, K)], a, b, r[1] + 190, r[3] - 24)
+    stack(im, [('ALSO A DETECTIVE', BANG, 66, K), ('Every case solved', CB, 50, K), ('SAME DAY.', BANG, 130, BLUE), ('It is usually me.', CB, 48, K), ('14 Brine Street, 2nd floor', CB, 46, K), ('Spaghetti removal extra.', CI, 44, K)], a, b, r[1] + 190, r[3] - 24)
     # the bank
     r = (m + G, 1244, X1, 1882); box(im, r, w=12); shot(im, 'bank', (r[2] - 586, r[1] + 26, r[2] - 26, r[3] - 26)); a, b = r[0] + 34, r[2] - 612
-    stack(im, [('FIRST', BANG, 120, R), ('NATIONAL BANK', BANG, 92, R), ('Your money is safe.', CB, 50, K), ('You cannot have it.', CB, 50, K), ('One window open.', CI, 44, K), ('"NEXT."', BANG, 90, K)], a, b, r[1] + 20, r[3] - 20)
+    stack(im, [('FIRST', BANG, 120, R), ('NATIONAL BANK', BANG, 92, R), ('CURRENCY NOW', BANG, 84, K), ('IN BURGERS.', BANG, 104, K), ('Savings kept warm.', CB, 50, K), ('Pickles not insured.', CI, 46, K)], a, b, r[1] + 20, r[3] - 20)
     # sushi bar and diner
     cw = (X1 - X0 - G) // 2; y0, y1 = 1914, 2842
-    ad(im, (X0, y0, X0 + cw, y1), 'sushi', 580, [('OMAKASE SUSHI BAR', BANG, 104, R), ('You do not order. He decides.', CB, 56, K), ('Eight seats. One knife.', CI, 50, K)])
-    ad(im, (X1 - cw, y0, X1, y1), 'diner', 580, [("DOREEN'S DINER", BANG, 104, R), ('Lunch ends at 2:00. Soup is ready at 2:00.', CB, 56, K), ("Don't be late.", CI, 50, K)])
+    ad(im, (X0, y0, X0 + cw, y1), 'sushi', 580, [('OMAKASE SUSHI BAR', BANG, 104, R), ('Come in hungry. Leave as a llama.', CB, 56, K), ('Chef picks the animal.', CI, 50, K)])
+    ad(im, (X1 - cw, y0, X1, y1), 'diner', 580, [("DOREEN'S DINER", BANG, 104, R), ('Fresh honey, straight from the waitress.', CB, 56, K), ('Slow food. Slower service.', CI, 50, K)])
     return im
 
 LAYOUT = {138: classifieds, 176: weekend}

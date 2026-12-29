@@ -28,10 +28,12 @@ def ink(n):
     cov=np.array((1.,.60,.34,.13,0.),np.float32)[np.digitize(Y,p['cuts'])]; cov=cv2.medianBlur((cov*255).astype(np.uint8),11)/255.
     if n=='dennis': su=M('outfit_toigo_suit'); cov=np.where(su,np.where(Y>.62,0.,np.where(Y>.40,.60,1.)),cov)      # a black suit, a white shirt
     cov=np.where(M('Skin','skin')&(cov<.9),np.where(Y<p['cuts'][1]*.8,.18,0),cov)      # faces stay clean
+    if n=='bank': cov=np.where(M('GreenM')&(z['n'][...,2]>.8),0.,cov); cov=np.where(M('Bun')&~M('BunIn'),.34,cov); cov=np.where(M('Beef'),1.,cov)      # a white counter, so the money shows
     if n=='mart': cov=np.where(M('hair','eyebrows'),1.,cov)
     if n=='melikoi': cov=np.where(M('Felt'),1.,cov); cov=np.where(M('Trench'),np.where(Y<.42,.40,.20),cov); pic=M('Pic')&~M('PicFrame'); cov=np.where(pic&(cov>.2),.34,cov)      # his hat black, the portraits behind him pale
     # red, where the picture is red
     hsv=cv2.cvtColor(np.where(seen[...,None],ag,C).astype(np.float32),cv2.COLOR_RGB2HSV); hue=np.minimum(hsv[...,0],360-hsv[...,0]); red=(hue<p['hue'])&(hsv[...,1]>p['sat'])&(hsv[...,2]>.30)&~M('Skin','skin'); red=cv2.medianBlur(red.astype(np.uint8)*255,5)>127
+    if n=='bank': red|=M('Strap')&~M('StrapInk')      # the money bands
     blue=M('ShrimpShellB') if n=='melikoi' else np.zeros_like(red); red&=~blue; spot=red|blue
     cov=np.where(spot,np.where(Y<p['cuts'][0]*.9,1.,0.),cov)
     # lines

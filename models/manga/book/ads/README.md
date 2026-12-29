@@ -2,12 +2,13 @@
 
 Two pages of the town's own newspaper, THE CRANBERRY HILLS CLASSIFIEDS, for the collected edition: **138** (after Angel Hair) and **176** (after Served Cold). The third page, in the back of the book, was dropped.
 
-Status: redone, waiting for Ken's look. The words are draft for Ken to cut or change.
+Status: redone, with Ken's notes on the words, waiting for Ken's look. The words are draft for Ken to cut or change.
 
 ## What Ken asked for
 
 - Illustrated newspaper classifieds, never text only.
 - Every ad is clearly for one single business. No mixing of two ideas.
+- The words sell the store and are built on what is odd about that store. They are not lines quoted from the episode, and never another character's joke. ("You can see everything" was Eye Witness's joke, so Tony's now offers free spit; the bank's currency is burgers.)
 - No manga panels that do not fit the ad. The pictures come from the finished shorts, or are made new.
 - A page shows only things from the chapters before it, so nothing is given away.
 
@@ -23,7 +24,7 @@ Status: redone, waiting for Ken's look. The words are draft for Ken to cut or ch
 | 138 | Sole Mates Shoes | Tandem | S18 |
 | 176 | Gary's Snacks, a vending machine | Duck Machine | S04, S08 |
 | 176 | Melikoi, also a detective (Served Cold) | Served Cold | S19 |
-| 176 | First National Bank | Shell Company | S06 |
+| 176 | First National Bank | Shell Company | S06, with the burgers of S07 |
 | 176 | Omakase Sushi Bar | Omakase | S09 |
 | 176 | Doreen's Diner | Lunch Ends at Two | S14 |
 
