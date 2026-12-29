@@ -144,12 +144,19 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 
 - The chapter is in Volume 2, so its page numbers start at 91 (`FIRST` in `trim.py`). Change that number if the plan of the book changes, and run `page.py` again. Nothing needs a render.
 - Red is for him, his last bullet, the noisy man's things, the prices, the crime line and the fire. `burn` in a panel makes the sky glow, from the first page until the BANG. After it the sky is black, except for a rest of the glow on page 33.
+- Blue is a second colour to use when a picture needs one. Here it is the spaghetti line and its label on the price chart (`chart` in `market.py`, `blue` in `ink.py`), so the chart has a red line and a blue one.
+- Walls, pavements and kerbs are pale: the `pale` list in `ink.py`, with steps from `.24` down to white. Dark skin is two steps darker than any wall, so no face has the same dots as the building behind it. `pale=(...)` in a panel changes the steps, `pexp` how fast they get lighter.
+- Everyone in a panel, and what they hold, has a white edge where something farther away is behind them. `ew` is its width, `edge=('name',)` adds other things.
+- `set=APART` moves the two burglars on page 1 away from each other. When two people in the same clothes cross in a picture, leave a gap between them.
+- A frightened face needs more than the film's face has. `SCARE(...)` in `panels.py` opens the eyes and the mouth, `fear=1` draws tiny pupils in white eyes and takes the eyebrows off, and `BROW`, `CREASE`, `SWEAT` and `GLOOM` in `letters.py` draw brows that go up in the middle, creases, drops and the dark strokes over the forehead.
+- `flash` in `letters.py` puts a white burst behind something small that has to be seen, such as the microphone on page 27.
 - `flat={'Asphalt':.13}` in a panel gives a material one even tone, for a calmer ground.
 - The burglars' and the mime's stripes are read off the cloth's own colours. The police wear the same cut in black, so do not paint that suit one colour.
 - `turns.plain(...)` hides everything that is made of a material, such as a cymbal in front of a face.
 - The bang is drawn in `letters.py`: `bangs()` for the shot, `wave()` for the rings that go through the street and over the city.
 - `lw=.62` on panels with a whole body of noodles. With thicker lines hundreds of strands close up and go black.
 - Shrimp is on the left and whoever he talks to is on the right, also in the close-ups.
+- Show the pages at `SC=.4` first and wait. Ken says when the print size is drawn: one last pass for the whole chapter, after everything is approved.
 - A picture that reaches full size takes 500 MB on disk before it is inked. Render five, ink them, then the next five.
 - Words that the film does not have: "One button. One noodle." and "I went to see the chief." (page 8), "Lint" and "Button" (7), "Let's find out." (26), "Give me back my sack!" and "Which one?" (31), "It rained that night." and the officer's "Yummy!" (33).
 - The inked pictures are in [`print-art/chapter-9`](../../print-art/), so the words can change without a render.

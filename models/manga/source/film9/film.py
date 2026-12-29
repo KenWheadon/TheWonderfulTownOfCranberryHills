@@ -7,6 +7,7 @@ import film_ns as NS
 from film_ns import auto_blinks, Cam, QUALITY, FPS
 from mocap import Loop
 from motion import curve, smooth
+import cast; cast.EXPR['fear']={'eyebrows-left-inner-up':2.,'eyebrows-right-inner-up':2.,'eye-left-opened-up':1.,'eye-right-opened-up':1.,'mouth-retraction':1.,'mouth-part-later':.8}      # a fright, for SCARE in panels.py
 V=Vector; pi_h=math.pi/2
 def face(h,a,fr,vo,who,T):
     import lips

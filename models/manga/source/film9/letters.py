@@ -32,6 +32,30 @@ def lab(at,t,to):      # a word in his own hand, and a line to the thing
         for f,w in((Wh,22),(K,7)): C.d.line([(a[0]*C.k,a[1]*C.k),(c[0]*C.k,c[1]*C.k)],fill=f,width=int(w*C.k))
         C.text(a,t,'talk',58,K,stroke=14,sfill=Wh)
     return('fn',go)
+def GLOOM(n=95,seed=4):      # the blood leaves his face: upright strokes over the top of the picture and his forehead, longer at the sides
+    def go(C,W_,H_,PT):
+        r=random.Random(seed)
+        for i in range(n):
+            x=(i+r.uniform(.1,.9))/n; l=(.20+.42*abs(x-.55)**.8*1.6+r.uniform(-.05,.07))*H_; w=r.uniform(4,10); C.d.polygon([(( x*W_-w)*C.k,-9),((x*W_+w)*C.k,-9),((x*W_)*C.k,l*C.k)],fill=K)
+    return('fn',go)
+def BROW(a,m,b,t):      # one brow from its thick inner end a over m to its thin outer end b
+    def go(C,W_,H_,PT):
+        Q=[tuple((1-u)**2*p+2*u*(1-u)*(2*q-(p+r)/2)+u*u*r for p,q,r in zip(a,m,b)) for u in[i/24 for i in range(25)]]; Q=[(x*W_,y*H_) for x,y in Q]; U=[];D=[]; r=random.Random(3)
+        for i,(x,y) in enumerate(Q):
+            x0,y0=Q[max(0,i-1)]; x1,y1=Q[min(24,i+1)]; l=math.hypot(x1-x0,y1-y0); n=(-(y1-y0)/l,(x1-x0)/l); w=t*(1-.86*(i/24)**1.6)*(.62 if i==0 else 1)*r.uniform(.86,1.1); U.append(((x+n[0]*w)*C.k,(y+n[1]*w)*C.k)); D.append(((x-n[0]*w)*C.k,(y-n[1]*w)*C.k))
+        C.d.polygon(U+D[::-1],fill=K)
+    return('fn',go)
+def CREASE(*q,w=7):      # thin bent strokes: from, bend, to
+    def go(C,W_,H_,PT):
+        for a,m,b in q:
+            P=[tuple((1-u)**2*p+2*u*(1-u)*(2*o-(p+r)/2)+u*u*r for p,o,r in zip(a,m,b)) for u in[i/16 for i in range(17)]]; C.d.line([(x*W_*C.k,y*H_*C.k) for x,y in P],fill=K,width=max(1,int(w*C.k)),joint='curve')
+    return('fn',go)
+def SWEAT(*q):      # drops that fly off him: x, y, size
+    def one(x,y,z):
+        def go(C,W_,H_,PT):
+            P=[(x*W_+z*.42*math.sin(a)*math.sin(a/2)**1.5,y*H_-z*.9*math.cos(a)*-1) for a in[2*math.pi*i/40 for i in range(41)]]; C.d.polygon([(a*C.k,b_*C.k) for a,b_ in P],fill=Wh); C.d.line([(a*C.k,b_*C.k) for a,b_ in P],fill=K,width=int(8*C.k),joint='curve')
+        return('fn',go)
+    return[one(*a) for a in q]
 L={
 '0a':[],
 # ---- 1. a different city
@@ -40,13 +64,13 @@ L={
 '1c':[jp((.13,.30),'ダダダ',130)],
 '3a':[b((.27,.15),'GIVE ME\nYOUR SACK!','g',kind='shout',size=72,tail=.4)],
 '3b':[b((.27,.80),'NO, GIVE ME\nYOUR SACK!','w',kind='shout',size=58,tail=.35)],
-'3c':[jp((.50,.17),'……',110,jit=0)],
+'3c':[jp((.47,.43),'……',110,jit=0)],
 '4a':[jp((.93,.44),'スッ',130)],
 '4b':[],
 '4c':[b((.27,.17),'PLEASURE.','g',size=60,tail=.4)],
 '4d':[b((.70,.84),'LIKEWISE.','w',size=60,tail=.4)],
 '5a':[cap((.05,.05),'THE LAW WAS GONE.',size=62)],
-'5b':[cap((.05,.075),'SO WAS THE SPAGHETTI.',size=62)],
+'5b':[cap((.045,.08),'SO WAS THE\nSPAGHETTI.',size=62)],
 '5c':[b((.77,.72),"THAT'S PER\nNOODLE.",'s',size=62,tail=.4)],
 '6a':[b((.22,.30),'PSST.','d',size=74,tail=.4)],
 '6b':[b((.27,.13),'SPAGHETTI?','d',size=78,tail=.4),jp((.90,.20),'バサッ',190)],
@@ -100,19 +124,19 @@ L={
 '23b':[b((.24,.16),'OH, HI.','n',size=74,tail=.4),b((.74,.86),'IS IT THE NOISE?','n',size=62,tail=.35)],
 '24a':[b((.72,.80),'HOW LOUD\nDOES IT GO?','s',size=72,tail=.4)],
 '24b':[],'24c':[],
-'24d':[],
-'25a':[jp((.91,.55),'ガーン',250),b((.30,.085),"NOBODY'S EVER...",'n',size=78,tail=.2),b((.68,.915),'...ASKED ME THAT.','n',size=84,tail=.25)],
+'24d':[BROW((.505,.372),(.43,.386),(.355,.414),11),BROW((.612,.376),(.69,.392),(.775,.422),11),],
+'25a':[GLOOM(),BROW((.492,.322),(.410,.346),(.312,.383),38),BROW((.578,.348),(.662,.379),(.745,.434),38),CREASE(((.520,.318),(.526,.334),(.518,.350)),((.548,.322),(.542,.340),(.549,.356)),((.355,.452),(.400,.462),(.445,.452)),((.600,.487),(.640,.498),(.690,.487))),*SWEAT((.86,.40,96),(.16,.46,84),(.13,.60,64),(.84,.60,70)),shake((.10,.52),4,30,420,flip=1,w=9),shake((.93,.60),4,30,420,flip=-1,w=9),jp((.91,.55),'ガーン',250),b((.30,.085),"NOBODY'S EVER...",'n',size=78,tail=.2),b((.68,.915),'...ASKED ME THAT.','n',size=84,tail=.25)],
 '26a':[b((.24,.84),"LET'S FIND OUT.",(-.02,.60),size=58,tail=.3)],
 '26b':[fx((.20,.62),'CLICK.',170,rot=6,fill=Wh)],
 '26c':[fx((.76,.25),'CLACK!',270,rot=-6)],
-'27a':[jp((.90,.24),'スッ',150)],
+'27a':[('flash','mic',330,520,17,5,Wh,Wh),RUSH('mic',470,2600,120,fill=Wh,seed=7,wd=13),jp((.40,.20),'スッ',150)],
 '27b':[b((.34,.13),"THERE'S BEEN...",'s',size=60,tail=.4),b((.42,.88),'...A NOISE COMPLAINT.','s',size=56,tail=.3)],
 '27c':[],
 '28a':bangs(fx((.50,.84),'BANG!',760,rot=-7),jp((.86,.17),'ドンッ',300)),
 # ---- 5. the loudest bang there is
-'29a':[wave((.515,.50),430,step=265,n=6,w=34,fill=Wh,edge=K,ry=.92),fx((.50,.88),'BANG BANG BANG BANG',190,rot=-3,fill=Wh)],
+'29a':[wave((.515,.50),430,step=265,n=6,w=34,fill=Wh,edge=K,ry=.92),jp((.12,.80),'ドドドド',170)],
 '30a':[RUSH((.60,.50),600,2600,130,seed=6,wd=17),jp((.90,.22),'ドロッ',180)],
-'30b':[jp((.19,.24),'ドロ ドロ',110)],
+'30b':[jp((.13,.22),'ドロ ドロ',110)],
 '30c':[fx((.32,.17),'PLOP. PLOP.',110,rot=-5),TICK((.5,.62),420,600,26)],
 '31a':[b((.26,.16),'GIVE ME BACK\nMY SACK!','g',kind='shout',size=54,tail=.3),b((.78,.80),'WHICH ONE?','w',size=54,tail=.35)],
 '31b':[RUSH((.55,.50),620,2600,140,seed=6,wd=17),jp((.92,.24),'ドロッ',180)],

@@ -48,7 +48,7 @@ def aboard(at,yaw,k='night',s=1.):
     for i,q in enumerate(set(bpy.data.objects)-had): q.name='board_%d'%i
 def chart(at,yaw=0,w=1.5):
     def dr(im,d,f):
-        k=(34,34,40); r=(196,28,24); y=(206,140,10); b=(24,60,140); d.text((800,95),'THIS CITY',font=f(100,'ExtraBold'),fill=k,anchor='mm'); d.line([(170,190),(170,960),(1510,960)],fill=k,width=10); X0=860; d.line((X0,200,X0,960),fill=b,width=7)
+        k=(34,34,40); r=(196,28,24); y=(24,98,222); b=(34,34,40); d.text((800,95),'THIS CITY',font=f(100,'ExtraBold'),fill=k,anchor='mm'); d.line([(170,190),(170,960),(1510,960)],fill=k,width=10); X0=860; d.line((X0,200,X0,960),fill=b,width=7)
         d.text((X0-24,230),'SHRIMP LEAVES',font=f(62,'ExtraBold'),fill=b,anchor='rm')
         P=[(170,900),(330,888),(470,904),(620,892),(X0,900),(905,820),(960,560),(1010,330),(1050,205)]; d.line(P,fill=r,width=20,joint='curve'); d.text((1120,300),'CRIME',font=f(88,'ExtraBold'),fill=r,anchor='lm')
         P=[(170,850),(400,846),(640,852),(X0,848),(960,760),(1080,600),(1200,470),(1290,425)]; d.line(P,fill=y,width=20,joint='curve'); d.text((1180,640),'PRICE OF',font=f(62,'ExtraBold'),fill=y,anchor='lm'); d.text((1180,715),'SPAGHETTI',font=f(62,'ExtraBold'),fill=y,anchor='lm'); d.text((500,1030),'ALL YEAR',font=f(56,'Bold'),fill=k,anchor='mm'); d.text((1180,1030),'LAST NIGHT',font=f(56,'Bold'),fill=k,anchor='mm')
