@@ -2,6 +2,7 @@
 
     HOME=/some/empty/folder python models/manga/book-2/build/letter.py 7
     HOME=/some/empty/folder python models/manga/book-2/build/letter.py 8
+    HOME=/some/empty/folder python models/manga/book-2/build/letter.py fb
 
 Nothing is rendered and nothing in ../../pages/ changes: the results go to ../chapters/NAME/ and build.py takes them from
 there before it looks in ../../pages/. A page is lettered again when
@@ -11,11 +12,11 @@ there before it looks in ../../pages/. A page is lettered again when
 """
 import os, sys, shutil, glob
 HERE = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(os.path.dirname(HERE))
-CH = {'7': 'noise-complaint', '8': 'root-cause'}
-AGAIN = {'7': '08 24 34 35 36 38 42 43', '8': '02 03 04 07 12 18 20 24 26 31 33 34 35 39 41'}
+CH = {'7': 'noise-complaint', '8': 'root-cause', 'fb': 'farty-boys'}
+AGAIN = {'fb': '01 02 03 30', '7': '08 24 34 35 36 38 42 43', '8': '02 03 04 07 12 18 20 24 26 31 33 34 35 39 41'}
 n = sys.argv[1]; names = sys.argv[2:] or AGAIN[n].split()
 w = os.path.expanduser('~/w'); os.makedirs(w, exist_ok=True)
-for a, b in (('source/film', 'film'), (f'source/film{n}', f'film{n}'), ('source/fonts', 'fonts'), (f'print-art/chapter-{n}', f'art{n}')):
+for a, b in (('source/film', 'film'), (f'source/film{n}', f'film{n}'), ('source/fonts', 'fonts'), (f'print-art/{CH[n]}' if n == 'fb' else f'print-art/chapter-{n}', f'art{n}')):
     if not os.path.exists(f'{w}/{b}'): shutil.copytree(f'{M}/{a}', f'{w}/{b}')
 for f in glob.glob(f'{w}/film/*.py'):
     t = f'{w}/film{n}/{os.path.basename(f)}'

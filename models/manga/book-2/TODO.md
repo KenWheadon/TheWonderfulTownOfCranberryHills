@@ -7,12 +7,12 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 - Six chapters planned, 7 to 12, then a bonus comic. **7, Noise Complaint, and 8, Root Cause, are in.**
 - 9 is getting final tweaks elsewhere. 10, 11 and 12 are being made elsewhere, 11 and 12 on their own branches. (Ken, December 29)
 - Chapters 11 (Joy Ride) and 12 (Bench Warrant) carry on as comics without a film first. From the next story on: storyboard, then film, then graphic novel. (Ken, December 29)
-- The bonus comic is **Farty Boys** (Ken, December 29). The film is on main, `models/films/farty-boys/`. No comic pages were in the repository on December 29.
-- A first cover wrap is in `cover/`, for the planned 292 pages. No 300 dpi render of the inside. One light review PDF only.
+- The bonus comic, **Farty Boys**, is in (December 29): 31 pages. Its last page is only the credit, so it is left out.
+- A first cover wrap is in `cover/`, for the planned 294 pages. No 300 dpi render of the inside. One light review PDF only.
 
-## Page plan: 292 pages for now
+## Page plan: 294 pages for now
 
-`python build/plan.py` prints it. The lengths of 9 to 12 and the bonus are assumed: the chapter in the same place in Volume 1.
+`python build/plan.py` prints it. The lengths of 9 and 10 are assumed: the chapter in the same place in Volume 1.
 
 | Page | What | State |
 |---|---|---|
@@ -26,19 +26,19 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | 126 | Case reports 7, 8, 9 | 9 is a marked gap |
 | 127-167 | Ch 10 | open slot, 41 assumed |
 | 168 | Classifieds, evening edition | draft |
-| 169-205 | Ch 11 | open slot, 37 assumed |
-| 206 | Classifieds, weekend edition | draft |
-| 207-251 | Ch 12 | open slot, 45 assumed |
+| 169-213 | Ch 11 Joy Ride, 45 pages | script and roughs approved; final pages wait for Ken's word |
+| 214 | Classifieds, weekend edition | draft |
+| 215-251 | Ch 12 Bench Warrant, 37 pages | script and roughs approved; final pages wait for Ken's word |
 | 252 | Spaghetti tally | counted for 7 and 8, gaps for the rest |
-| 253-281 | Bonus: Farty Boys | open slot, 29 assumed |
-| 282-283 | Noisy residents of Cranberry Hills | one gap |
-| 284-285 | The line-up | draft, people from 7 and 8 |
-| 286 | Case reports 10, 11, 12 | three marked gaps |
-| 287 | Teaser | gap for Volume 3's hook |
-| 288 | About the author | Volume 1's page, used as it is |
-| 289 | Thank you | draft |
-| 290-291 | How loud is that noise? (sound guide) | page numbers read from the chapters' lettering |
-| 292 | Blank | |
+| 253-283 | Bonus: Farty Boys, 31 pages | in |
+| 284-285 | Noisy residents of Cranberry Hills | one gap |
+| 286-287 | The line-up | draft, people from 7 and 8 |
+| 288 | Case reports 10, 11, 12 | three marked gaps |
+| 289 | Teaser | gap for Volume 3's hook |
+| 290 | About the author | Volume 1's page, used as it is |
+| 291 | Thank you | draft |
+| 292-293 | How loud is that noise? (sound guide) | page numbers read from the chapters' lettering |
+| 294 | Blank | |
 
 ## Adding a chapter
 
@@ -55,6 +55,8 @@ In `chapters/`, made by `build/letter.py`; the chapter files themselves are unto
 - The "From the mind of" credits on pages 48 and 90 are gone; they are on the copyright page. "To be continued" stays on 48.
 - Page 83, "Literally one chapter ago.", is a flashback in one panel: its caption is dark, like "Literally two days ago." in Volume 1.
 - All page backgrounds in both chapters were white already. No other flashbacks.
+
+In Farty Boys, pages 254, 255, 256 and 283 are lettered again for the same reason: whole balloons inside the safe line.
 
 ## Files
 
@@ -83,11 +85,11 @@ In `chapters/`, made by `build/letter.py`; the chapter files themselves are unto
 | 168 | The Corner Store | Duty Free S36 |
 | 168 | Pocketmax | Portable S03 |
 | 168 | Happy Cluck | The Nugget Who Knew Too Much S01 |
-| 206 | The Bakery | Job Security S01 |
-| 206 | Public Library | Noise Complaint S12 |
-| 206 | Ghost Toasters | Ghost Toasters S05 |
-| 206 | Oyster Bar | the street of Noise Complaint |
-| 206 | Fire Department | Job Security S02 |
+| 214 | The Bakery | Job Security S01 |
+| 214 | Public Library | Noise Complaint S12 |
+| 214 | Ghost Toasters | Ghost Toasters S05 |
+| 214 | Oyster Bar | the street of Noise Complaint |
+| 214 | Fire Department | Job Security S02 |
 
 None of Volume 1's ads is used again, and nothing gives away a chapter.
 
@@ -95,4 +97,4 @@ None of Volume 1's ads is used again, and nothing gives away a chapter.
 
 - The dedication on page 2, if he wants one.
 - All the new jokes are drafts: title line, complaint form, splash, case reports, tally, residents, line-up, ads, teaser, thank you, noises.
-- Volume 3's hook on page 287, once 9 to 12 are settled.
+- Volume 3's hook on page 289, once 9 to 12 are settled.

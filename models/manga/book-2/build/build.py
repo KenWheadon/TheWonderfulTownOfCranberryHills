@@ -43,8 +43,8 @@ if __name__ == '__main__':
         for i, (p, (jpg, st)) in enumerate(zip(plan.PLAN, ex.map(one, [(p, DPI, Q) for p in plan.PLAN]))):
             c.addPageLabel(i, style='ARABIC', start=p['page']); c.drawImage(ImageReader(io.BytesIO(jpg)), 0, 0, PW, PH)
             key = {('ch', x['dir']): x for x in plan.CHAPTERS}.get((p['kind'], p['key'])); t = None
-            if key and p['page'] == key['start']: t = f"Chapter {key['n']}: {key['title']}"
-            elif p['kind'] == 'open': t = 'Bonus: Farty Boys (open slot)' if p['key'] == 'bonus' else f"Chapter {p['key']} (open slot)"
+            if key and p['page'] == key['start']: t = 'Bonus: Farty Boys' if key['n'] == 'bonus' else f"Chapter {key['n']}: {key['title']}"
+            elif p['kind'] == 'open': t = f"Chapter {p['key']} (open slot)"
             elif p['kind'] == 'bk' and p['key'] in ('title', 'contents', 'case1', 'ad-1', 'ad-2', 'tally', 'res1', 'lineup1', 'case2', 'teaser', 'author', 'thanks', 'sfx1'): t = dict(title='Title', contents='Contents', case1='Case reports', tally='Spaghetti tally', res1='Residents', lineup1='The line-up', case2='Case reports, 10 to 12', teaser='Next time', author='About the author', thanks='Thank you', sfx1='How loud is that noise?').get(p['key'], 'Classifieds')
             if t: c.bookmarkPage(f'p{i}'); c.addOutlineEntry(t, f'p{i}', 0)
             c.showPage(); count[st] = count.get(st, 0) + 1; log.append(dict(page=p['page'], stands_for=p['span'], kind=p['kind'], what=str(p['key']), file=os.path.relpath(where(p), plan.M) if where(p) else None, number=st))

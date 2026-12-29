@@ -1,19 +1,18 @@
 {
- "total": 292,
- "in_this_pdf": 110,
+ "total": 294,
+ "in_this_pdf": 140,
  "open_slots": [
   9,
   10,
   11,
-  12,
-  "bonus"
+  12
  ],
  "numbers": {
   "no number": 3,
-  "number": 20,
-  "none": 3,
-  "busy": 20,
-  "ok": 63,
+  "number": 19,
+  "none": 7,
+  "busy": 27,
+  "ok": 83,
   "blank": 1
  },
  "pages": [
@@ -771,14 +770,14 @@
   },
   {
    "page": 169,
-   "stands_for": 37,
+   "stands_for": 45,
    "kind": "open",
    "what": "11",
    "file": "book-2/pages/open-11.png",
    "number": "number"
   },
   {
-   "page": 206,
+   "page": 214,
    "stands_for": 1,
    "kind": "bk",
    "what": "ad-2",
@@ -786,8 +785,8 @@
    "number": "number"
   },
   {
-   "page": 207,
-   "stands_for": 45,
+   "page": 215,
+   "stands_for": 37,
    "kind": "open",
    "what": "12",
    "file": "book-2/pages/open-12.png",
@@ -803,14 +802,254 @@
   },
   {
    "page": 253,
-   "stands_for": 29,
-   "kind": "open",
-   "what": "bonus",
-   "file": "book-2/pages/open-bonus.png",
-   "number": "number"
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/00.png",
+   "number": "ok"
+  },
+  {
+   "page": 254,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "book-2/chapters/farty-boys/01.png",
+   "number": "busy"
+  },
+  {
+   "page": 255,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "book-2/chapters/farty-boys/02.png",
+   "number": "busy"
+  },
+  {
+   "page": 256,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "book-2/chapters/farty-boys/03.png",
+   "number": "ok"
+  },
+  {
+   "page": 257,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/04.png",
+   "number": "busy"
+  },
+  {
+   "page": 258,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/05.png",
+   "number": "ok"
+  },
+  {
+   "page": 259,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/06.png",
+   "number": "ok"
+  },
+  {
+   "page": 260,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/07.png",
+   "number": "none"
+  },
+  {
+   "page": 261,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/08.png",
+   "number": "none"
+  },
+  {
+   "page": 262,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/09.png",
+   "number": "ok"
+  },
+  {
+   "page": 263,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/10.png",
+   "number": "ok"
+  },
+  {
+   "page": 264,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/11.png",
+   "number": "busy"
+  },
+  {
+   "page": 265,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/12.png",
+   "number": "ok"
+  },
+  {
+   "page": 266,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/13.png",
+   "number": "ok"
+  },
+  {
+   "page": 267,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/14.png",
+   "number": "ok"
+  },
+  {
+   "page": 268,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/15.png",
+   "number": "ok"
+  },
+  {
+   "page": 269,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/16.png",
+   "number": "ok"
+  },
+  {
+   "page": 270,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/17.png",
+   "number": "ok"
+  },
+  {
+   "page": 271,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/18.png",
+   "number": "busy"
+  },
+  {
+   "page": 272,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/19.png",
+   "number": "ok"
+  },
+  {
+   "page": 273,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/20.png",
+   "number": "ok"
+  },
+  {
+   "page": 274,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/21.png",
+   "number": "ok"
+  },
+  {
+   "page": 275,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/22.png",
+   "number": "ok"
+  },
+  {
+   "page": 276,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/23.png",
+   "number": "busy"
+  },
+  {
+   "page": 277,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/24.png",
+   "number": "ok"
+  },
+  {
+   "page": 278,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/25.png",
+   "number": "none"
+  },
+  {
+   "page": 279,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/26.png",
+   "number": "ok"
+  },
+  {
+   "page": 280,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/27.png",
+   "number": "none"
+  },
+  {
+   "page": 281,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/28.png",
+   "number": "ok"
   },
   {
    "page": 282,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "pages/farty-boys/29.png",
+   "number": "ok"
+  },
+  {
+   "page": 283,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "farty-boys",
+   "file": "book-2/chapters/farty-boys/30.png",
+   "number": "busy"
+  },
+  {
+   "page": 284,
    "stands_for": 1,
    "kind": "bk",
    "what": "res1",
@@ -818,7 +1057,7 @@
    "number": "number"
   },
   {
-   "page": 283,
+   "page": 285,
    "stands_for": 1,
    "kind": "bk",
    "what": "res2",
@@ -826,7 +1065,7 @@
    "number": "number"
   },
   {
-   "page": 284,
+   "page": 286,
    "stands_for": 1,
    "kind": "bk",
    "what": "lineup1",
@@ -834,7 +1073,7 @@
    "number": "number"
   },
   {
-   "page": 285,
+   "page": 287,
    "stands_for": 1,
    "kind": "bk",
    "what": "lineup2",
@@ -842,7 +1081,7 @@
    "number": "number"
   },
   {
-   "page": 286,
+   "page": 288,
    "stands_for": 1,
    "kind": "bk",
    "what": "case2",
@@ -850,7 +1089,7 @@
    "number": "number"
   },
   {
-   "page": 287,
+   "page": 289,
    "stands_for": 1,
    "kind": "bk",
    "what": "teaser",
@@ -858,7 +1097,7 @@
    "number": "number"
   },
   {
-   "page": 288,
+   "page": 290,
    "stands_for": 1,
    "kind": "bk",
    "what": "author",
@@ -866,7 +1105,7 @@
    "number": "number"
   },
   {
-   "page": 289,
+   "page": 291,
    "stands_for": 1,
    "kind": "bk",
    "what": "thanks",
@@ -874,7 +1113,7 @@
    "number": "number"
   },
   {
-   "page": 290,
+   "page": 292,
    "stands_for": 1,
    "kind": "bk",
    "what": "sfx1",
@@ -882,7 +1121,7 @@
    "number": "number"
   },
   {
-   "page": 291,
+   "page": 293,
    "stands_for": 1,
    "kind": "bk",
    "what": "sfx2",
@@ -890,7 +1129,7 @@
    "number": "number"
   },
   {
-   "page": 292,
+   "page": 294,
    "stands_for": 1,
    "kind": "bk",
    "what": "blank",

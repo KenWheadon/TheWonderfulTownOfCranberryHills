@@ -5,7 +5,7 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 ## Done
 
 - The branch holds main as of `11cee40` with Volume 1's book build merged in, and everything for this book in `models/manga/book-2/`. Main has since gained a wiki update (`6f9d7a1`), not merged here; it touches no manga.
-- A plan for six chapters (7 to 12) and a bonus comic: 292 pages for now, in `build/plan.py`.
+- A plan for six chapters (7 to 12) and a bonus comic: 294 pages for now, in `build/plan.py`.
 - Chapters 7, Noise Complaint (book pages 5-48), and 8, Root Cause (49-90), are in. 23 of their pages are lettered again in `chapters/` so whole balloons stay inside KDP's safe area. The originals in `../pages/` are untouched.
 - Drawn new for this book: title, copyright form, contents, splash, two case report pages, two classified ad pages with ten pictures, spaghetti tally, two residents pages, the line-up spread, teaser, thank you, two pages on noises. The author page is Volume 1's, used as it is.
 - Marked slots for everything that is missing. The review PDF built and was looked through as small page images: 110 pages, standing for the 292. The PDF is not in the repository; the command below makes it in seconds.
@@ -34,8 +34,8 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 ## Left to do
 
 1. Chapter 9 (last tweaks being made), 10 (in the works), 11 (branch `manga-chapter-11`) and 12 (branch `manga-chapter-12`): lay each in as `TODO.md`, Adding a chapter, says. Ken gave the stories for 11 and 12 on December 29; both were to show him a script and rough pages before final art. When this was written `manga-chapter-12` was on GitHub and `manga-chapter-11` was not yet.
-2. The bonus comic, Farty Boys. Ken says it is being made. The film is on main in `models/films/farty-boys/`; no comic pages were on any branch.
-3. Fill the gaps listed above, then Volume 3's hook on page 287.
+2. The bonus comic, Farty Boys, is in (December 29).
+3. Fill the gaps listed above, then Volume 3's hook on page 289.
 4. Show Ken the review PDF. After his okay: the 300 dpi interior, then the cover in `cover/` again (first version made December 29), whose spine width depends on the final page count.
 5. Check the copyright year before print.
 

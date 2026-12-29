@@ -118,7 +118,7 @@ def slot(c):
     title(im, name(c).upper() if c['title'] else 'CASE NOT OPENED', W / 2 - 14, 1200, 300 if bonus else 215, rot=-3); b = (330, 1640, 1780, 2290); box(im, b)
     d.text((W / 2 - 14, 1750), f"PAGES {c['start']} TO {c['end']}", font=BANG(120), fill=K, anchor='mm')
     t = f"These pages are held for {'Farty Boys' if bonus else 'this chapter'}. {c['state']}"
-    y = para(im, t, 400, 1870, 1310, CB(62), align='center'); para(im, f"{c['assume']} pages assumed, the same as {c['like']} in Volume 1.", 400, y + 24, 1310, CI(52), align='center')
+    y = para(im, t, 400, 1870, 1310, CB(62), align='center'); para(im, f"{c['assume']} pages assumed, the same as {c['like']} in Volume 1." if 'like' in c else f"{c['assume']} pages, the cover included.", 400, y + 24, 1310, CI(52), align='center')
     stamp(im, 'OPEN SLOT', 1590, 2580, 150, rot=9); save(im, f"open-{c['n']}")
 @page
 def open_():
@@ -179,14 +179,14 @@ def tally():
 # ---------------------------------------------------------------- residents
 RES = [
  [('SHRIMP DETECTIVE', 'every chapter', 'Took four hundred noise complaints personally. Has cried once, for work.', 'ONE BULLET LEFT', ('chapter-8/35a', .47, .49, .80)),
-  ('THE BONGO PLAYER', 'Noise Complaint', 'Loudness: medium. Tuesdays only. Would have stopped if somebody had asked. Somebody asked.', 'SPAGHETTI', ('chapter-7/5b', .52, .22, .26)),
+  ('THE BONGO PLAYER', 'Noise Complaint, Farty Boys', 'Loudness: medium. Tuesdays only. Would have stopped if somebody had asked. Somebody asked.', 'SPAGHETTI', ('chapter-7/5b', .52, .22, .26)),
   ('THE WOMAN WITH THE CHIPS', 'Noise Complaint, Root Cause', 'Extra crunch. Did not hear the complaint over the chips.', 'SPAGHETTI, STILL CRUNCHY', ('chapter-7/10b', .57, .52, .30)),
-  ('THE LIBRARIAN', 'Noise Complaint', 'Asked for silence. It was the loudest thing in the building.', 'SPAGHETTI, OVERDUE', ('chapter-7/14a', .57, .52, .34)),
-  ('THE MIME', 'Noise Complaint, Root Cause', 'Eleven complaints. Denied nothing.', 'SPAGHETTI, QUIETLY', ('chapter-7/18a', .45, .27, .34)),
+  ('THE LIBRARIAN', 'Noise Complaint, Farty Boys', 'Asked for silence. It was the loudest thing in the building.', 'SPAGHETTI, OVERDUE', ('chapter-7/14a', .57, .52, .34)),
+  ('THE MIME', 'Noise Complaint, Root Cause, Farty Boys', 'Eleven complaints. Denied nothing.', 'SPAGHETTI, QUIETLY', ('chapter-7/18a', .45, .27, .34)),
   ('THE FOUR WHO LOOKED LOUD', 'Noise Complaint', "A shirt, a loaf, some elbows, and a man who hadn't said anything yet.", 'THEY COULD HAVE', 'four')],
  [('THE CRICKET', 'Noise Complaint', 'Chirped. It was very quiet at the time, so everybody noticed.', 'VERY SMALL SPAGHETTI', ('chapter-7/29c', .57, .50, .56)),
-  ('THE OFFICERS', 'Noise Complaint, Root Cause', 'Hands over their ears since Tuesday. Nobody has been able to tell them anything.', 'WHAT?!', ('chapter-7/42c', .72, .48, .30)),
-  ('THE NOISY MAN', 'Noise Complaint, Root Cause', 'Plays everything, in front of the bank, all night. Was told that everyone had complained. Nodded. Got louder.', 'LOUD', ('chapter-7/37c', .53, .54, .62)),
+  ('THE OFFICERS', 'Noise Complaint, Root Cause, Farty Boys', 'Hands over their ears since Tuesday. Nobody has been able to tell them anything.', 'WHAT?!', ('chapter-7/42c', .72, .48, .30)),
+  ('THE NOISY MAN', 'Noise Complaint, Root Cause, Farty Boys', 'Plays everything, in front of the bank, all night. Was told that everyone had complained. Nodded. Got louder.', 'LOUD', ('chapter-7/37c', .53, .54, .62)),
   ('THE BURGLAR', 'Root Cause', 'Was told to freeze. Gave it a minute. Carries a sack that is not his. It says so.', 'GONE', ('chapter-8/10b', .58, .42, .74)),
   ('THE BULLET TREE', 'Root Cause', 'Used to be dripping with ammunition. Ten years without a letter. Technically a potted plant.', 'WATERED, ONCE', ('chapter-8/20a', .46, .42, .44)),
   None]]

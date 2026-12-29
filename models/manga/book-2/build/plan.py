@@ -14,11 +14,11 @@ CHAPTERS = [
     dict(n=8, dir='root-cause', title='Root Cause', src='8'),
     dict(n=9, dir=None, title=None, state='It is getting its last changes.', assume=35, like='chapter 3'),
     dict(n=10, dir=None, title=None, state='It is being made.', assume=41, like='chapter 4'),
-    dict(n=11, dir=None, title=None, state='It is being made.', assume=37, like='chapter 5'),
-    dict(n=12, dir=None, title=None, state='It is being made.', assume=45, like='chapter 6'),
-    dict(n='bonus', dir=None, title='Farty Boys', state='The comic is being drawn.', assume=29, like='Fresh Pasta'),
+    dict(n=11, dir=None, title='Joy Ride', state='The script and the rough pages are approved.', assume=45),
+    dict(n=12, dir=None, title='Bench Warrant', state='The script and the rough pages are approved.', assume=37),
+    dict(n='bonus', dir='farty-boys', title='Farty Boys'),
 ]
-DROP_END = set()      # chapters whose last page is only the "From the mind of" credit. 7 and 8 end on story pages, so nothing is dropped
+DROP_END = {'farty-boys'}      # chapters whose last page is only the "From the mind of" credit
 FRONT = ['title', 'copyright', 'contents', 'splash']
 AFTER = {9: 'case1', 10: 'ad-1', 11: 'ad-2', 12: 'tally'}      # the page between this chapter and the next
 BACK = ['res1', 'res2', 'lineup1', 'lineup2', 'case2', 'teaser', 'author', 'thanks', 'sfx1', 'sfx2']
