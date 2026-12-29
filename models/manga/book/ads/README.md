@@ -2,7 +2,7 @@
 
 Two pages of the town's own newspaper, THE CRANBERRY HILLS CLASSIFIEDS, for the collected edition: **138** (after Angel Hair) and **176** (after Served Cold). The third page, in the back of the book, was dropped.
 
-Status: redone, with Ken's notes on the words, waiting for Ken's look. The words are draft for Ken to cut or change.
+Status: approved by Ken, December 29, 2026 (pictures and words). Do not change them without a note from Ken.
 
 ## What Ken asked for
 
