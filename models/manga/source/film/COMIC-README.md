@@ -139,6 +139,13 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - **People from the avatar films** (Mr. Finley, Dry Eye Eel) have another body system. `film13/avatars/` poses them in their own film and saves plain meshes that any comic can load with `town.guest()`. They can turn to spaghetti like everybody else.
 - Materials that start with `Tn` are the street. Shop glass is one light tone, so that black suits stand out from it; only the upper windows are black.
 
+## Chapter 10, Crime of Fashion
+`film10/` stands on Noise Complaint's film and has no film of its own, only a storyboard. 41 pages with the cover, all roughs so far. [Its hand-off](../film10/HANDOFF.md) has the steps. It is inked by chapter 9's rules (`N9` in `ink.py`) and the `BOOK=='10'` lines.
+
+- **Glitter:** metal comes out black in the colour pass, so sequins are drawn as rows of scales.
+- **Tears** are widened and drawn white with a line round them. As thin as in the scene they look like running make-up.
+- **A street seen the wrong way round:** `turned()` in `shots.py` mirrors who stands where and the cameras, and leaves the houses and all lettering alone.
+
 ## Chapter 14, Shell Game
 `film14/` stands on The Cut's film, with the border, Nana and the street from Duty Free and his office from Noise Complaint. 42 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film14/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='14'` lines in `ink.py`; it shares chapter 2's.
 

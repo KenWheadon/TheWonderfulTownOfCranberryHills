@@ -66,6 +66,9 @@ Each entry gives the code that builds the character and the film to copy it from
 | Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
 | Mr. Finley in his go-kart, Dry Eye Eel, as plain meshes for the manga | `town.guest()`, made by `avatars/bake_fin.py` and `bake_eel.py` | manga chapter 13, `manga/source/film13` |
 | Crab family and Manhole Man in a manga street | `town.crab()`, `town.snake()` | manga chapter 13 |
+| Captain Couture and Officer Cuff, the Fashion Police | `fashion.captain()`, `fashion.officer()`, boots `fashion.boots()`, car `fashion.car()` | manga chapter 10, `manga/source/film10` |
+| Socks and sandals man, woman wrapped in tape, man in a tiny barrel, the worst dressed man in the city | `fashion.sockman()`, `stripewoman()` with `wrap()`, `barrelman()`, `worst()` | manga chapter 10 |
+| Golden scissors, empty boots, pile of trench coats, fashion ticket, pink radio | `fashion.py` | manga chapter 10 |
 | The frogs' black revolver, red bullets, gun permit, loose police cap, his hat without him | `loot.py` | manga chapter 14, `manga/source/film14` |
 | Ticket inspector (cap, dark uniform with TICKETS on it) | `subway.inspector()` | manga chapter 15, `manga/source/film15` |
 | Shrimp Detective's living room, kitchen, yard and front path; his red apron, feather duster, vacuum cleaner, coat stand, rug, dinner table | `house.py` | manga chapter 16, `manga/source/film16` |

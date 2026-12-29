@@ -32,6 +32,7 @@ SPAN={'':28,
 FIRST={k:5+sum(list(SPAN.values())[:i]) for i,k in enumerate(SPAN)}      # the book page each chapter's cover falls on
 FIRST['12']=207      # chapter 12 is in Volume 2, which numbers its own pages
 FIRST['9']=91         # so is chapter 9
+FIRST['10']=127       # chapter 10 too: 41 pages, so that chapter 11 can stay where it is
 FIRST['11']=169      # and so is chapter 11 (book-2/build/plan.py on shrimp-detective-volume-2)
 FIRST['13']=5      # chapter 13 opens Volume 3, which numbers its own pages: after the title pages, as in Volume 1
 FIRST['14']=41     # chapter 14 follows it (36 pages); may still move with chapter 13
