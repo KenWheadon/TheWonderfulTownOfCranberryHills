@@ -52,7 +52,7 @@ def big(xy,t,size,name,rot=0,**k):
 fc=FX0+1050; cy=1690; R0=900
 rays((fc,cy),1010,2700,125,7,34,SX1+30,PW+3000)
 d.ellipse([(fc-R0-11)*S,(cy-R0-11)*S,(fc+R0+11)*S,(cy+R0+11)*S],fill=INK); d.ellipse([(fc-R0)*S,(cy-R0)*S,(fc+R0)*S,(cy+R0)*S],fill=PAPER)
-paste(*art('shrimp'),fc+140,3040,w=2230)
+paste(*art('shrimp'),fc+140,2968,w=2230)
 big((fc,325),TEXT['title'][0],415,'title 1',rot=2,fill=PAPER,edge=INK,halo=RED,seed=5,jit=.05)
 big((fc,695),TEXT['title'][1],400,'title 2',rot=2,fill=PAPER,edge=INK,halo=RED,seed=11,jit=.05)
 def shape(P,fill,line,halo): # a cut-out shape with a paper edge and an ink line, like the letters
@@ -63,15 +63,20 @@ def shape(P,fill,line,halo): # a cut-out shape with a paper edge and an ink line
 def burst(cx,cy,r0,r1,n,seed):
     r=random.Random(seed); return [(cx+R*math.cos(a),cy+R*math.sin(a)) for i in range(2*n) for a in[math.pi*(i+r.uniform(-.18,.18))/n] for R in[(r1 if i%2 else r0)*r.uniform(.93,1.07)]]
 # the subtitle is a black slash that opens to the right and runs off the page; it stays clear of the spine
-sy=2050; shape([(SX1+45,sy+185),(SX1+120,sy+105),(SX1+70,sy+45),(PW+60,sy-300),(PW+60,sy+125),(SX1+130,sy+300),(SX1+165,sy+225)],INK,0,16)
-big((fc+26,sy+32),TEXT['sub'],215,'subtitle',rot=6.3,fill=PAPER,edge=INK,halo=None,seed=6,jit=.035,grow=.24,squash=1.22)
-vx,vy=fc+668,1440; shape(burst(vx,vy,285,370,15,4),RED,12,14)
-big((vx,vy-130),TEXT['vol'][0],158,'volume',rot=6,fill=PAPER,edge=INK,halo=None,seed=2,jit=.03); big((vx+12,vy+88),TEXT['vol'][1],400,'volume number',rot=6,fill=PAPER,edge=INK,halo=None,seed=2,jit=.0)
-paste(*art('plate-client'),fc-560,3120,w=930,line=5); paste(*art('plate-hydrant'),fc+720,3130,w=1010,line=5); paste(*art('plate-clown'),fc+40,3190,w=1130,line=5)
+sy=2092; shape([(SX1+45,sy+185),(SX1+120,sy+92),(SX1+70,sy+45),(PW+60,sy-300),(PW+60,sy+125),(SX1+130,sy+300),(SX1+165,sy+225)],INK,0,16)
+big((fc+26,sy+44),TEXT['sub'],215,'subtitle',rot=7.3,fill=PAPER,edge=INK,halo=None,seed=6,jit=.035,grow=.24,squash=1.22)
+vx,vy=fc+668,1462; B1=burst(vx,vy,285,370,15,4); shape(B1,RED,12,14)
+def centred(x,y,t,size,name,**k):
+    """like big(), but it is what you see of the letters that sits on (x,y)"""
+    T=Image.new('L',sh.size); T=T.convert('RGB'); Pg(T).sfx((x,y),t,size,**{**k,'fill':PAPER,'edge':PAPER,'halo':None}); l,t0,r,b_=[v/S for v in T.getbbox()]; big((2*x-(l+r)/2,2*y-(t0+b_)/2),t,size,name,**k)
+bx,by=(min(p[0] for p in B1)+max(p[0] for p in B1))/2,(min(p[1] for p in B1)+max(p[1] for p in B1))/2; K=dict(rot=6,fill=PAPER,edge=INK,halo=None,seed=2)
+centred(bx-4,by-137,TEXT['vol'][0],158,'volume',jit=.03,**K); centred(bx+4,by+72,TEXT['vol'][1],400,'volume number',jit=.0,**K)
 def label(cx,cy,w,h,t,size,rot):
     k=2*S; m=Image.new('RGBA',((w+20)*k,(h+20)*k),(0,0,0,0)); g=ImageDraw.Draw(m); g.rounded_rectangle([10*k,10*k,(w+10)*k,(h+10)*k],h*k*.25,fill=RED,outline=INK,width=5*k); g.text((m.width/2,m.height/2),t,font=font('sfx',size*k),fill=PAPER,anchor='mm',stroke_width=3*k,stroke_fill=INK)
     m=m.rotate(rot,Image.BICUBIC,expand=True); m=m.resize((m.width//2,m.height//2),Image.LANCZOS); sh.paste(m.convert('RGB'),(round(cx*S-m.width/2),round(cy*S-m.height/2)),m.getchannel('A'))
-label(fc+49,2336,196,88,'CHEATO',62,11)      # the bag's own label is too small to read at this size
+paste(*art('plate-client'),fc-560,3120,w=930,line=5); paste(*art('plate-hydrant'),fc+720,3130,w=1010,line=5); paste(*[v.rotate(-13,Image.BICUBIC,expand=True) for v in art('bag')],fc+405,2620,w=300,line=5); BAG=(fc+408,2430)      # Cheato, behind the front plate and off to its right
+label(*BAG,180,80,'CHEATO',57,-3)      # the bag's own label is too small to read at this size
+paste(*art('plate-clown'),fc+40,3190,w=1130,line=5)
 big((fc,2835),TEXT['author'],190,'author',fill=PAPER,edge=INK,halo=RED,seed=4,jit=.03)
 # ---------- spine
 sc=(SX0+SX1)/2; safe=SPINE*D-2*.0625*D

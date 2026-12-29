@@ -16,6 +16,7 @@ It rewrites the PDF and the preview here in about 30 seconds, then checks them a
 
 - `cover.py`: the layout. The words are in `TEXT` at the top. The blurb on the back is a placeholder until Ken writes one.
 - `art/`: the cut-out figures, from the finished pictures of chapters 1 to 4. Nothing needs rendering. If a chapter is redrawn, replace the matching file.
+- `plates.py`: how the front plates were changed for Ken (Dec 29): the Cheato bag became its own picture, `art/bag.png`, so it can stand anywhere, and the back left plate got light meatballs. Not needed again.
 - `lettering.py`: the manga's lettering. The fonts are in `../source/fonts/`.
 
 KDP prints its barcode over the lower right of the back cover, and its help says covers with words or pictures there are rejected. Ken had the spaghetti car taken out (Dec 29), so that corner stays plain red: no words, no art, no impact lines. `cover.py` checks this. `art/car.png` is no longer used.
