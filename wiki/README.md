@@ -598,13 +598,13 @@ Film: [lunch-ends-at-two](../models/films/lunch-ends-at-two/)
 
 The Noisy Man is still playing and Shrimp is out of bullets. There is only one place to get more: the bullet tree, which is a fairy tale. Shrimp leaves the officers to hold him off with 'Freeze' and a spoken bang, interrogates four hundred trees, and finds the bullet tree dry, in a pot, ten years without a letter. He digs past the dirt, past the rocks, past lunch: the noise shakes the pot, the pot goes dry, the tree goes dry. It was a noise complaint the whole time. One drop would do. A detective thinks of something sad — that mime, he never said goodbye — and cries one bullet. One. Close enough. He was gone one night. (Film: Root Cause.)
 
-*Part 2 of Noise Complaint (ep. 51). Bullets grow on a tree; the tree is a potted plant. We don't talk about it.*
+*Part 2 of Noise Complaint (ep. 51). Bullets grow on a tree; the tree is a potted plant. We don't talk about it. Manga chapter 8.*
 
 Citizens: Shrimp, The Noisy Man, The Bullet Tree
 
 Threads: Shrimp Detective
 
-Film: [root-cause](../models/films/root-cause/)
+Film: [root-cause](../models/films/root-cause/) · Manga: [chapter 8](../models/manga/root-cause-chapter-8.pdf)
 
 ### 56. [Fresh pasta](https://www.youtube.com/watch?v=VaqFVTlJmAk&list=PLNmQumVO6xuE)
 
