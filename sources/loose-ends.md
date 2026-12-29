@@ -22,7 +22,7 @@ Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts 
 
 ## Scripts with no matching playlist episode
 - Last Light (the first test scene) · Rug Pull 2: The Dip
-- Market Price (Shrimp Detective), part 3 of Noise Complaint. It closes the story: the noisy man is quiet, the spaghetti is free, and there is a new tower of noise complaints, this time about Shrimp.
+- Market Price (Shrimp Detective), part 3 of Noise Complaint. It closes the story: one bang into a microphone turned every criminal in the city into spaghetti, and the noisy man agreed that it was a little loud. The city has spaghetti again. How long it lasts is open.
 - Lunch Ends at Two (Mr. Noon). It is still two o'clock: he is holding both hands of his own clock, and his soup is too hot.
 - Mood Lighting (Fat Rat and Disco Toad). The police, the hotel clerk and the fire department were after them, and nobody paid for the hotel. Fat Rat calls that chapter one.
 - Farty Boys (the noisy man and the two officers), a bonus film with a song. Nothing is left open: Shrimp Detective withdraws the complaint.

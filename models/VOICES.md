@@ -36,6 +36,12 @@ The first run downloads the voice model, about 350 MB, from GitHub. The name of 
 
 **Which voice.** `--character` looks the name up in [`voices-kokoro.json`](voices-kokoro.json), which has a voice for every character of the first 33 ElevenLabs films, also listed [below](#the-elevenlabs-cast-in-kokoro). The two officers and the noisy man of `noise-complaint` got theirs in `root-cause`; the other new people in it have none yet. To change a character's voice for good, change it there. For a new character, give `--voice`, `--speed`, `--pitch` and `--lift` yourself, then add the choice to the file. A Kokoro voice does not sound the same as the old recordings, so use one or the other for a character within a film, and say so if a film mixes the two.
 
+**Short words and sounds.** Kokoro spells "Shhh" out as letters, and a single short word such as "One." can come out as another word.
+
+- For "shh" and "psst", write `<shh>` or `<psst>` with [Market Price's `voices.py`](films/market-price/film/voices.py). It makes the sound from noise, coloured like the character's own voice.
+- For a single short word, give the line a `carrier`: the voice says a whole sentence that ends in the word, and only the word is kept. See `s8` in [`lines.py`](films/market-price/film/lines.py).
+- Play each new line, or run a speech recogniser over it, before you draw the shot.
+
 If something stops you from recording, such as a blocked download, tell the person you work for at once, and what would fix it.
 
 ## A song

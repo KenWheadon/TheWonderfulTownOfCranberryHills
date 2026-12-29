@@ -38,6 +38,22 @@ class Clip:
     def sample(s,t):
         f=min(max(t/s.dt,0),s.n-1.001); a=int(f); u=f-a; R=s.D[a]*(1-u)+s.D[a+1]*u; U,_,V=np.linalg.svd(R)
         return s.P[a]*(1-u)+s.P[a+1]*u, U@V
+class Loop:
+    """a clip that ran out makes a runner stand still: go round the last whole stride instead, and keep the distance that it covers"""
+    def __init__(s,c,fade=.12):
+        s.c=c; s.__dict__.update({k:v for k,v in c.__dict__.items() if k not in s.__dict__}); s.fade=fade; best=None
+        rel=c.P-c.P[:,:1]; b=c.n-3
+        for a in range(max(int(fade/c.dt)+2,b-int(1.6/c.dt)),b-int(.55/c.dt)):
+            e=((rel[a]-rel[b])**2).sum()+((rel[a-6]-rel[b-6])**2).sum()
+            if best is None or e<best[0]: best=(e,a)
+        s.a,s.b=best[1]*c.dt,b*c.dt; s.err=best[0]; s.go=(c.P[b,0]-c.P[best[1],0])*np.array([1,1,0]); s.len=1e9
+    def sample(s,t):
+        k=0
+        while t>s.b: t-=s.b-s.a; k+=1
+        P,D=s.c.sample(t); w=(t-(s.b-s.fade))/s.fade
+        if w>0:                                  # melt into the start of the stride before going round
+            P2,D2=s.c.sample(t-(s.b-s.a)); P=P*(1-w)+(P2+s.go)*w; U,_,V=np.linalg.svd(D*(1-w)+D2*w); D=U@V
+        return P+k*s.go,D
 CM='~/w/cmu/data/'; CACHE=os.path.expanduser('~/w/mocap/')
 def clip(name):
     os.makedirs(CACHE,exist_ok=True); p=CACHE+name+'.pkl'
