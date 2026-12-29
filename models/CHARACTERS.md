@@ -60,6 +60,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | The Gamer, the kicker | `cast.gamer()`, `cast.kicker()` | second-opinion |
 | Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company |
 | Dot, Nelson, Kaylee | `crowd.py` | loose-change |
+| Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
+| Giant plush bear | `park.bear()` | manga chapter 11 |
 | Granny, gym guy | `folk.granny()`, `folk.gymbro()` | second-opinion |
 | Navy SEALs | `people.seal()` | omakase |
 | FBI agents | `crew.py` | the-bowl |
