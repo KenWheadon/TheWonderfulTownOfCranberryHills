@@ -610,7 +610,7 @@ Film: [root-cause](../models/films/root-cause/)
 
 When Melikoi was seven, he had one rule: don't stare at anything. Picture day. He is not staring, he is looking — at lunch, at the next thing, anywhere but the camera. The photographer wants him to look at the birdie, keeps asking until he does, and the camera, a rental, becomes spaghetti. Close your eyes, hold it, perfect — until the flash goes off. The janitor finds it tastes like fettuccine. His mother, who has the same eyes, thinks the photo is lovely; she was just looking. (Film: Fresh Pasta.)
 
-*Melikoi origin: the spaghetti gaze predates the hat and coat. His mother has the same eyes.*
+*Melikoi origin: the spaghetti gaze predates the hat and coat. His mother has the same eyes. Also the bonus comic of the manga.*
 
 Citizens: Melikoi
 

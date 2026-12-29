@@ -4,6 +4,8 @@ Melikoi at seven, on picture day. Before the hat and the coat, before Brine Stre
 
 This is a first draft, not yet published. Watch it here: [fresh-pasta-draft.mp4](fresh-pasta-draft.mp4), 1:26, 768x432.
 
+There is also a comic of it, the bonus story of the Shrimp Detective manga: [fresh-pasta-bonus.pdf](../../manga/fresh-pasta-bonus.pdf).
+
 ## Set it up
 
 ```
