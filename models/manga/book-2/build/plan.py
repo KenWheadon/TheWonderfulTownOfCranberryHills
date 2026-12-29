@@ -3,19 +3,21 @@ pages.py and build.py both read it, so contents, tally, noise guide and page num
 
 When a real chapter arrives: put its pages in ../../pages/NAME/ (00.png is its cover), set 'dir' and 'title' below, and run
 pages.py and build.py again. Its length is counted from the folder. Until then it is one opener page in the review PDF and
-`assume` pages in the numbering: the length of the chapter in the same place in Volume 1.
+`assume` pages in the numbering: its planned length, or the length of the chapter in the same place in Volume 1.
+A chapter with 'rough' is shown in its approved rough pages, out of that PDF, until its finished pages are in ../../pages/NAME/.
 
     python plan.py        prints the plan
 """
 import os
+import rough
 HERE = os.path.dirname(os.path.abspath(__file__)); BOOK = os.path.dirname(HERE); M = os.path.dirname(BOOK)
 CHAPTERS = [
     dict(n=7, dir='noise-complaint', title='Noise Complaint', src='7'),
     dict(n=8, dir='root-cause', title='Root Cause', src='8'),
-    dict(n=9, dir=None, title=None, state='It is getting its last changes.', assume=35, like='chapter 3'),
+    dict(n=9, dir=None, title='Market Price', state='The film is done. The pages are planned, but not drawn yet.', assume=36),
     dict(n=10, dir=None, title=None, state='It is being made.', assume=41, like='chapter 4'),
-    dict(n=11, dir=None, title='Joy Ride', state='The script and the rough pages are approved.', assume=45),
-    dict(n=12, dir=None, title='Bench Warrant', state='The script and the rough pages are approved.', assume=37),
+    dict(n=11, dir='joy-ride', title='Joy Ride', src='11', rough='joy-ride-chapter-11-rough.pdf'),
+    dict(n=12, dir='bench-warrant', title='Bench Warrant', src='12', rough='bench-warrant-chapter-12-rough.pdf'),
     dict(n='bonus', dir='farty-boys', title='Farty Boys'),
 ]
 DROP_END = {'farty-boys'}      # chapters whose last page is only the "From the mind of" credit
@@ -25,9 +27,13 @@ BACK = ['res1', 'res2', 'lineup1', 'lineup2', 'case2', 'teaser', 'author', 'than
 SPREADS = [('res1', 'res2'), ('lineup1', 'lineup2'), ('sfx1', 'sfx2')]
 NONUM = {'title', 'copyright', 'splash', 'blank'}
 
+def is_rough(c): return bool(c.get('rough')) and not os.path.isdir(f"{M}/pages/{c['dir']}")
+def home(c):
+    """where a chapter's pages are: the finished ones, or its approved rough pages until then"""
+    return rough.make(f"{M}/{c['rough']}", f"{BOOK}/rough/{c['dir']}") if is_rough(c) else f"{M}/pages/{c['dir']}"
 def files(c):
     """the pages of a chapter: the book's own version from ../chapters/ where there is one"""
-    d = f"{M}/pages/{c['dir']}"; o = []
+    d = home(c); o = []
     for f in sorted(x for x in os.listdir(d) if x.endswith('.png')):
         b = f"{BOOK}/chapters/{c['dir']}/{f}"; o.append(b if os.path.exists(b) else f'{d}/{f}')
     return o[:-1] if c['dir'] in DROP_END else o

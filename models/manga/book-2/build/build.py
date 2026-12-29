@@ -37,6 +37,7 @@ if __name__ == '__main__':
     OUT, DPI, Q = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); bad = plan.check() + [f'missing: {where(p)}' for p in plan.PLAN if where(p) and not os.path.exists(where(p))]
     slots = [p['key'] for p in plan.PLAN if p['kind'] == 'open']
     if DPI >= 300 and slots: bad.append(f'open slots: {slots}. The print file waits for them')
+    if DPI >= 300 and any(plan.is_rough(x) for x in plan.CHAPTERS): bad.append('chapters still in rough pages: ' + ', '.join(x['title'] for x in plan.CHAPTERS if plan.is_rough(x)))
     if bad: sys.exit('Page plan is off:\n  ' + '\n  '.join(bad))
     c = canvas.Canvas(OUT, pagesize=(PW, PH)); c.setTitle('Shrimp Detective, Volume 2'); c.setAuthor('Ken Wheadon'); log = []; count = {}
     with ProcessPoolExecutor(4) as ex:
@@ -48,4 +49,4 @@ if __name__ == '__main__':
             elif p['kind'] == 'bk' and p['key'] in ('title', 'contents', 'case1', 'ad-1', 'ad-2', 'tally', 'res1', 'lineup1', 'case2', 'teaser', 'author', 'thanks', 'sfx1'): t = dict(title='Title', contents='Contents', case1='Case reports', tally='Spaghetti tally', res1='Residents', lineup1='The line-up', case2='Case reports, 10 to 12', teaser='Next time', author='About the author', thanks='Thank you', sfx1='How loud is that noise?').get(p['key'], 'Classifieds')
             if t: c.bookmarkPage(f'p{i}'); c.addOutlineEntry(t, f'p{i}', 0)
             c.showPage(); count[st] = count.get(st, 0) + 1; log.append(dict(page=p['page'], stands_for=p['span'], kind=p['kind'], what=str(p['key']), file=os.path.relpath(where(p), plan.M) if where(p) else None, number=st))
-    c.save(); json.dump(dict(total=plan.TOTAL, in_this_pdf=len(plan.PLAN), open_slots=slots, numbers=count, pages=log), open(HERE + '/log.json', 'w'), indent=1); print(len(plan.PLAN), 'pages in the PDF,', plan.TOTAL, 'in the planned book', count)
+    c.save(); json.dump(dict(total=plan.TOTAL, in_this_pdf=len(plan.PLAN), open_slots=slots, rough=[x['title'] for x in plan.CHAPTERS if plan.is_rough(x)], numbers=count, pages=log), open(HERE + '/log.json', 'w'), indent=1); print(len(plan.PLAN), 'pages in the PDF,', plan.TOTAL, 'in the planned book', count)
