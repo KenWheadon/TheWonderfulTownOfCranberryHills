@@ -44,6 +44,12 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Mood Lighting](mood-lighting/) | 30 | 1:35 |  | Fat Rat and Disco Toad want to light a candle and read a lovely book, and will only do it with a matchbook. Not published yet, with the video in the folder. |
 | [Farty Boys](farty-boys/) | 29 | 1:24 |  | The police come about the noise, and the noisy man sings them his song. They end up twerking. A bonus film to Noise Complaint. Not published yet, with the video in the folder. |
 
+## Promos
+
+| Film | Shots | Length | For | Story |
+|---|---|---|---|---|
+| [Farty Boys, the promo](farty-boys-promo/) | 5 | 0:10 | [Farty Boys](farty-boys/) | "Come down to the Farty Boys! You can become a Farty Boy!" Five people twerk in a pink car that bounces twenty storeys high, past Shrimp Detective on the roof. Not published yet, with the video in the folder. |
+
 ## Commercials
 
 12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
