@@ -1341,6 +1341,7 @@ Episodes: 4, 16, 17, 25, 45, 57
 
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
+- [Hold the Pastrami](../models/films/hold-the-pastrami/): The blind Cyclops goes to Sushi Man's bar and politely asks him to hold the pastrami, but his words come out as pastrami, and Sushi Man takes them as ingredients. Magic sushi turns a businessman into a goat, who wants his car keys. Not on the playlist yet.
 
 ## Continuity desk
 

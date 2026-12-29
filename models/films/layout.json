@@ -3402,5 +3402,51 @@
    "veh",
    "voices"
   ]
+ },
+ "hold-the-pastrami": {
+  "code": "film",
+  "shared": {},
+  "polyhaven": [
+   "m:wooden_cutting_board",
+   "m:wooden_stool_01",
+   "t:clay_plaster",
+   "t:dark_wooden_planks",
+   "t:hinoki_planks",
+   "t:japanese_cedar_planks"
+  ],
+  "mocap": [
+   "17_08",
+   "77_02",
+   "80_02"
+  ],
+  "modules": [
+   "actor",
+   "animals",
+   "bar",
+   "cast",
+   "cast2",
+   "character",
+   "crowd",
+   "cyclops",
+   "deli",
+   "film",
+   "folk",
+   "food",
+   "lips",
+   "mix",
+   "mocap",
+   "motion",
+   "nana",
+   "oldcast",
+   "omfx",
+   "people",
+   "props",
+   "setpieces",
+   "setroom",
+   "shots",
+   "story",
+   "troupe",
+   "uniform"
+  ]
  }
 }

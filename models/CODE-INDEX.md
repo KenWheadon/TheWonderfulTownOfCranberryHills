@@ -6,7 +6,7 @@ Made by reading the code; signatures are exact. `python models/tools/code_index.
 
 ## actor
 
-[`films/farty-boys-promo/film/actor.py`](films/farty-boys-promo/film/actor.py) (in 39 films)
+[`films/hold-the-pastrami/film/actor.py`](films/hold-the-pastrami/film/actor.py) (in 40 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -52,7 +52,7 @@ BUSINESS IS GOOD: the staging, one function per shot. Each builds who and what i
 
 ## animals
 
-[`films/well-well-well/film/animals.py`](films/well-well-well/film/animals.py) (in 6 films)
+[`films/hold-the-pastrami/film/animals.py`](films/hold-the-pastrami/film/animals.py) (in 7 films)
 
 Animals as single meshes with painted colours, facing -Y, standing on the floor. animal(name) -> object
 
@@ -81,6 +81,29 @@ First National Bank: the street front, the marble hall, the teller's window, and
 - `price(c)`
 - `ticker(c)`: a picture of the board
 - `show(c)`
+
+## bar
+
+[`films/hold-the-pastrami/film/bar.py`](films/hold-the-pastrami/film/bar.py) (in 1 films)
+
+Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon, the goat who drove here.
+
+- `words(s, at, size, m, font='Bold', yaw=180)`
+- `room(board=True)`
+- `pnigiri()`: rice under a slice of pastrami; one shared mesh each, so a hundred cost nothing
+- `piece(kind)`
+- `tray(w=0.34, d=0.17)`
+- `served(kind, n=2, k=1.7, w=0.34, seed=0)`: a tray with pieces on it
+- `pyramid(kind, at, n, k=1.7, seed=1)`
+- `boat(at, yaw=0, k=1.0, cargo=26)`: a wooden boat, the way a party orders it
+- `fish_mesh()`
+- `fish_mats()`
+- `salmon()`: shapes: 'flap' bends it to its left, 'wrap' lays it round a face (belly side), 'droop' lets both ends hang
+- `car_keys()`
+- `jaw(o)`: a mouth for a goat with something to say: everything under a line along the muzzle swings down
+- `goat(keys=False)`: glasses, a tie, and somewhere to be
+- `tie(parent)`
+- `goat_car()`: he drives past the open door with his head out of the roof
 
 ## base
 
@@ -164,7 +187,7 @@ The stunt bowl: a wooden wall-of-death bowl with a flat floor, a curved transiti
 
 ## cast
 
-[`films/farty-boys-promo/film/cast.py`](films/farty-boys-promo/film/cast.py) (in 41 films)
+[`films/hold-the-pastrami/film/cast.py`](films/hold-the-pastrami/film/cast.py) (in 42 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -178,7 +201,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## cast2
 
-[`films/mood-lighting/film/cast2.py`](films/mood-lighting/film/cast2.py) (in 11 films)
+[`films/hold-the-pastrami/film/cast2.py`](films/hold-the-pastrami/film/cast2.py) (in 12 films)
 
 The mark: a cheerful tourist. And a stand-in for the detective until the real one is in the building.
 
@@ -203,7 +226,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/farty-boys-promo/film/character.py`](films/farty-boys-promo/film/character.py) (in 45 films)
+[`films/hold-the-pastrami/film/character.py`](films/hold-the-pastrami/film/character.py) (in 46 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -254,6 +277,16 @@ Far too many tortilla chips: a jet that flies, bounces and slides in the bowl, a
 - `rad(z)`: radius of the bowl at height z
 - `sea(fr, level, fps=24, n=26000, seed=2, rmax=None, size=0.17)`: level(t) -> height. The surface heaves a little
 - `jet(fr, emit, n, fps=24, t0=0.0, t1=9.0, level=lambda t: -9, seed=1, spread=1.6, size=0.17, sc=(0.8, 1.3), pre=0.0, collide=True, g=-9.8, drag=0.35, box=(0.1, 0.1, 0.1))`: emit(t) -> (origin, velocity) in the world; n chips leave between t0 and t1
+
+## clearer
+
+[`films/hold-the-pastrami/film/clearer.py`](films/hold-the-pastrami/film/clearer.py) (in 1 films)
+
+clearer.py: a little more P in pastrami, and a breath before it, so a phone can say it
+
+- `load(p)`
+- `g(a, K)`
+- `save(n, a)`
 
 ## concert
 
@@ -325,7 +358,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/farty-boys-promo/film/crowd.py`](films/farty-boys-promo/film/crowd.py) (in 33 films)
+[`films/hold-the-pastrami/film/crowd.py`](films/hold-the-pastrami/film/crowd.py) (in 34 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -354,7 +387,7 @@ The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
 ## cyclops
 
-[`films/farty-boys-promo/film/cyclops.py`](films/farty-boys-promo/film/cyclops.py) (in 31 films)
+[`films/hold-the-pastrami/film/cyclops.py`](films/hold-the-pastrami/film/cyclops.py) (in 32 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -378,7 +411,7 @@ The Cyclops: one big clouded eye in the middle of the face, real lids that slide
 
 ## deli
 
-[`films/i-saw-that/film/deli.py`](films/i-saw-that/film/deli.py) (in 22 films)
+[`films/hold-the-pastrami/film/deli.py`](films/hold-the-pastrami/film/deli.py) (in 23 films)
 
 Pastrami and nutmeg. Slices fly, slap onto faces and stay there, bent to the face; nutmeg comes whole and as dust.
 
@@ -394,7 +427,7 @@ Pastrami and nutmeg. Slices fly, slap onto faces and stay there, bent to the fac
 - `nut()`
 - `haze_mat(i)`
 - `key(o, f, *ps)`
-- `burst(fr, T, t0, src, aim, n=24, dur=0.45, speed=5.5, spread=0.1, slow=1.0, seed=1, stick=None, floor=0.004, nuts=5, dust=220, haze=5, dust_on=None, through=1.0, big=1.0, stop=None)`: src(t),aim(t): world points. stick: [(person actor, [(x,z,angle,slide),...])]. slow: how fast the food's own clock runs. stop: distance past which loose slices drop.
+- `burst(fr, T, t0, src, aim, n=24, dur=0.45, speed=5.5, spread=0.1, slow=1.0, seed=1, stick=None, floor=0.004, nuts=5, dust=220, haze=5, dust_on=None, through=1.0, big=1.0, stop=None, vanish=False)`: src(t),aim(t): world points. stick: [(person actor, [(x,z,angle,slide),...])]. slow: how fast the food's own clock runs. stop: distance past which loose slices drop.
 - `dusty(h, fr, T, t0, amount=0.8, parts=('body', 'hair', 'eyebrows'))`: nutmeg settles on the face; amount grows quickly from t0
 - `bread_mats()`
 - `bread(bite=False)`: a slice of rye, flat in X (width) and Z (height), thin in Y
@@ -557,7 +590,7 @@ flamesim.py : makes fire, smoke and water spray once and stores them as picture 
 
 ## folk
 
-[`films/farty-boys-promo/film/folk.py`](films/farty-boys-promo/film/folk.py) (in 37 films)
+[`films/hold-the-pastrami/film/folk.py`](films/hold-the-pastrami/film/folk.py) (in 38 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -583,7 +616,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/farty-boys-promo/film/food.py`](films/farty-boys-promo/film/food.py) (in 28 films)
+[`films/hold-the-pastrami/film/food.py`](films/hold-the-pastrami/film/food.py) (in 29 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -774,7 +807,7 @@ The haunted blender. Origin at the middle of its foot, Z up, its face looks alon
 
 ## hear
 
-[`films/lunch-ends-at-two/film/hear.py`](films/lunch-ends-at-two/film/hear.py) (in 1 films)
+[`films/hold-the-pastrami/film/hear.py`](films/hold-the-pastrami/film/hear.py) (in 2 films)
 
 hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the mix, and in the mix as a phone in a noisy room plays it
 
@@ -964,7 +997,7 @@ Every line of the FARTY BOYS promo. | is a pause. The promise is Ken's: "Come do
 
 ## lips
 
-[`films/farty-boys-promo/film/lips.py`](films/farty-boys-promo/film/lips.py) (in 41 films)
+[`films/hold-the-pastrami/film/lips.py`](films/hold-the-pastrami/film/lips.py) (in 42 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1065,7 +1098,7 @@ Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spagh
 
 ## mocap
 
-[`films/farty-boys-promo/film/mocap.py`](films/farty-boys-promo/film/mocap.py) (in 39 films)
+[`films/hold-the-pastrami/film/mocap.py`](films/hold-the-pastrami/film/mocap.py) (in 40 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
@@ -1099,7 +1132,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/farty-boys-promo/film/motion.py`](films/farty-boys-promo/film/motion.py) (in 45 films)
+[`films/hold-the-pastrami/film/motion.py`](films/hold-the-pastrami/film/motion.py) (in 46 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1142,7 +1175,7 @@ moves.py : dance steps for Actor(dance=...). A step is a function of time that s
 
 ## nana
 
-[`films/mood-lighting/film/nana.py`](films/mood-lighting/film/nana.py) (in 11 films)
+[`films/hold-the-pastrami/film/nana.py`](films/hold-the-pastrami/film/nana.py) (in 12 films)
 
 Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
@@ -1316,7 +1349,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/farty-boys-promo/film/oldcast.py`](films/farty-boys-promo/film/oldcast.py) (in 33 films)
+[`films/hold-the-pastrami/film/oldcast.py`](films/hold-the-pastrami/film/oldcast.py) (in 34 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -1334,6 +1367,22 @@ The clown and the manhole man. Both start from the same CC0 human data as the fi
 - `strands(roots, name, col, w=0.0007)`
 - class `Snake()`, methods sweep
 - `landmarks_z(h)`
+
+## omfx
+
+[`films/hold-the-pastrami/film/omfx.py`](films/hold-the-pastrami/film/omfx.py) (in 1 films)
+
+Fight effects: gunfire, bullets sliced into sushi, glowing knife arcs, shock rings, the sushi tornado.
+
+- `glow(name, col, power, fade=False)`: light only, no surface; with fade the 'a' vertex colour sets how solid it is
+- `only(o, f)`
+- `sheet(name, P, A, m)`: a strip from rows of points P[i][j] with strengths A[i][j]
+- `arcs(d, fr, T, chef)`: light left behind by the blade
+- `aim(a, t)`
+- `guns(d, fr, T, chef, team, rifle)`: eight rifles fire; every bullet meets the knife and leaves as sushi
+- `ring(d, fr, T)`: a flat shock wave: centre, start, size, and the direction it faces
+- `tornado(d, fr, T)`: sushi, splinters and streaks of light circling a point
+- `extra(shot, fr, T, chef, team, key, rifle)`
 
 ## opinion
 
@@ -1520,7 +1569,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/farty-boys-promo/film/people.py`](films/farty-boys-promo/film/people.py) (in 42 films)
+[`films/hold-the-pastrami/film/people.py`](films/hold-the-pastrami/film/people.py) (in 43 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -1644,7 +1693,7 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 
 ## props
 
-[`films/farty-boys-promo/film/props.py`](films/farty-boys-promo/film/props.py) (in 37 films)
+[`films/hold-the-pastrami/film/props.py`](films/hold-the-pastrami/film/props.py) (in 38 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -1916,7 +1965,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/farty-boys-promo/film/setpieces.py`](films/farty-boys-promo/film/setpieces.py) (in 42 films)
+[`films/hold-the-pastrami/film/setpieces.py`](films/hold-the-pastrami/film/setpieces.py) (in 43 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -1942,7 +1991,7 @@ The grocery store, parking lot, carts, corral, cars and $100 bill.
 
 ## setroom
 
-[`films/mood-lighting/film/setroom.py`](films/mood-lighting/film/setroom.py) (in 11 films)
+[`films/hold-the-pastrami/film/setroom.py`](films/hold-the-pastrami/film/setroom.py) (in 12 films)
 
 The sushi bar at night: hinoki counter, cedar walls, paper windows, lanterns. Metres. The door is at +Y, the counter at -Y.
 
@@ -2180,9 +2229,7 @@ The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags 
 
 ## strip
 
-[`films/lunch-ends-at-two/film/strip.py`](films/lunch-ends-at-two/film/strip.py) (in 1 films)
-
-strip.py OUT.jpg STEP S01 S02 ...: finished frames of a shot, every STEP frames
+[`films/hold-the-pastrami/film/strip.py`](films/hold-the-pastrami/film/strip.py) (in 2 films)
 
 
 ## supers
@@ -2290,7 +2337,7 @@ Main Street: BAKERY, FIRE EXTINGUISHERS, ICE, FIREWORKS ... street(); engine(at,
 
 ## troupe
 
-[`films/farty-boys-promo/film/troupe.py`](films/farty-boys-promo/film/troupe.py) (in 28 films)
+[`films/hold-the-pastrami/film/troupe.py`](films/hold-the-pastrami/film/troupe.py) (in 29 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -2376,7 +2423,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/farty-boys-promo/film/uniform.py`](films/farty-boys-promo/film/uniform.py) (in 20 films)
+[`films/hold-the-pastrami/film/uniform.py`](films/hold-the-pastrami/film/uniform.py) (in 21 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 

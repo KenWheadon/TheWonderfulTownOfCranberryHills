@@ -11,6 +11,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Rug Exchange, ticker, street with a real manhole | `street.py` | rug-pull-3 |
 | Brick tunnel, stone chamber, glowing thread | `under.py` | rug-pull-3 |
 | Sushi bar at night | `setroom.py` | omakase |
+| Sushi bar with a long counter, signs and a door to the night street | `bar.room()` | hold-the-pastrami |
 | Misty koi garden, house, market street, rice-field road | `place.py` | a-regular-day |
 | Living room with a giant console | `gear.py` | portable |
 | Country road, shoe shop street | `sets.py` | tandem |
@@ -88,6 +89,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Flip clock that also runs backwards | `noon.Flip` | lunch-ends-at-two |
 | Disco light spots, candle, book, matchbooks, lighter, blowtorch, telephone | `sets2.py` | mood-lighting |
 | Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |
+| Nigiri on trays, in pyramids and in a boat; a whole salmon that flaps, droops and wraps round a face; car keys; a goat in a sports car | `bar.tray`, `bar.pyramid`, `bar.boat`, `bar.salmon`, `bar.car_keys`, `bar.goat_car` | hold-the-pastrami |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -108,6 +110,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Noir jazz quartet | al-dente, second-opinion, noise-complaint |
 | Bar blues, spaghetti western | the-cut |
 | Showdown western, made in code | lunch-ends-at-two |
+| Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem |
 | Bossa nova | loose-change |
