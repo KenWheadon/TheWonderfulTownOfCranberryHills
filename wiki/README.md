@@ -1306,6 +1306,7 @@ Episodes: 4, 16, 17, 25, 45, 57
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
 - [I Saw That](../models/films/i-saw-that/): Eye Witness orders one large pepperoni at Tony's Pizza, where he can see the kitchen. The cook spits on the dough, drops it in the mud puddle, and fishes the first one back out of the trash, where a raccoon lives. "I saw that!" every time, louder. So the cook has him face the window. Pig Man, next in line, gets the whole trash can on the counter and asks for extra spit. Finished, not on the playlist yet.
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
+- [Farty Boys](../models/films/farty-boys/): A bonus film to Noise Complaint (ep. 51). The officers tell the Noisy Man about the noise complaint; he has written a song. They allow one verse, and by the second they are twerking. Shrimp Detective comes to complain about the noise, his tail joins in, and he withdraws the complaint.
 
 ## Continuity desk
 
