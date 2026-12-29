@@ -23,7 +23,7 @@
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 
-**Ideas for the chapters of Volume 3** are in [VOLUME-3.md](VOLUME-3.md).
+**Ideas for the chapters of Volume 3** are in [VOLUME-3.md](VOLUME-3.md). The rough book, chapters 13 to 18 with the pages around them, is in [`book-3/`](book-3/TODO.md).
 
 **A new chapter goes from the idea straight to rough, lettered pages.** If there is already a film or a storyboard, it starts from that. The steps are in [AGENTS.md](../../AGENTS.md#from-an-idea-to-a-graphic-novel).
 

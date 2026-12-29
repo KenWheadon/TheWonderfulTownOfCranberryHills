@@ -26,3 +26,4 @@ The house husband chapter of Volume 3's closing arc. It is drawn as chapter 16; 
 - In the house he is on the left and what he shoots is on the right. In the kitchen and the yard he is on the right and the boy on the left.
 - No hat, and a plain red apron over the trench coat, from the first page to the last.
 - `trim.FIRST['16']` is 121 for now. Change it when the chapters before it are settled. It must stay odd.
+- His head and Salandra's are solid red with white lights, also in close-ups. That is `rhi` in `ink.py`, for chapters 16, 17 and 18.
