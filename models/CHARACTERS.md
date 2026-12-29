@@ -47,6 +47,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | The cricket | `noise.cricket()` | noise-complaint |
 | The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
 | Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |
+| A man who sells spaghetti out of his coat | `market.dealer()`, `market.Coat` | market-price |
 | Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two |
 | Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two |
 | Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
