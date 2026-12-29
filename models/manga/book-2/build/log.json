@@ -12,9 +12,9 @@
  "numbers": {
   "no number": 3,
   "number": 16,
-  "none": 11,
+  "none": 12,
   "busy": 57,
-  "ok": 167,
+  "ok": 166,
   "blank": 2
  },
  "pages": [
@@ -1024,7 +1024,7 @@
    "kind": "ch",
    "what": "market-price",
    "file": "book-2/rough/market-price/35.png",
-   "number": "ok"
+   "number": "none"
   },
   {
    "page": 127,
