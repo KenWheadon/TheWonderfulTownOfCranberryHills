@@ -7,22 +7,21 @@ This repository holds the Cranberry Hills films, their code, the wiki and the Sh
 | Come up with an episode, write a script or judge an idea | [STORY-GUIDE.md](STORY-GUIDE.md) |
 | Make or change a film | [models/AGENTS.md](models/AGENTS.md). For Mr. Finley, Dry Eye Eel and the Tracksuit Crab also [models/AVATAR-FILMS.md](models/AVATAR-FILMS.md) |
 | Record a voice line | [models/VOICES.md](models/VOICES.md#record-a-new-line) |
-| Work on the manga | Check that its film is finished and approved ([the order](#storyboard-then-film-then-graphic-novel)). Then [models/manga/PANEL-GUIDE.md](models/manga/PANEL-GUIDE.md) for how to stage a page, [models/manga/README.md](models/manga/README.md) for the rest |
+| Work on the manga | [The steps](#from-an-idea-to-a-graphic-novel), then [models/manga/PANEL-GUIDE.md](models/manga/PANEL-GUIDE.md) for how to stage a page, [models/manga/README.md](models/manga/README.md) for the rest |
 | Write about a character or an episode | [wiki/README.md](wiki/README.md) and [sources/scripts.md](sources/scripts.md) |
 
-## Storyboard, then film, then graphic novel
+## From an idea to a graphic novel
 
-Every new story goes through these steps, in this order. Do not skip one, also when the request only says "make a chapter".
+**A new idea goes straight to rough graphic novel pages.** It needs no storyboard and no film first. The creator decided this after Joy Ride (chapter 11) and Bench Warrant (chapter 12) were made that way and came out well, and because it costs about half as much.
 
-1. **Rough storyboard.** Quick stills with the lines under them. This is the place to fiddle with lines, timing and pacing, because a change costs nothing yet.
-2. **Film.** Only a film shows whether the pacing works and whether it is actually funny. Send it to the person you work for, and change it until they say that it is.
-3. **Graphic novel.** Start only when they have approved the film. Take over its story, lines and pacing, then adapt it so that it is a good graphic novel: [models/manga/PANEL-GUIDE.md](models/manga/PANEL-GUIDE.md).
+1. **Script and rough pages.** Write the script with [STORY-GUIDE.md](STORY-GUIDE.md), then draw and letter the whole chapter small, by [models/manga/PANEL-GUIDE.md](models/manga/PANEL-GUIDE.md). Send both as one light PDF.
+2. **Notes.** Change the roughs until the person you work for says that they are good.
+3. **Print size.** Render at 300 dpi only when they ask for it. An okay for the roughs is not yet that.
 
-The creator's reason: "Jumping straight to the graphic novel really loses the process, which makes it and hones it." Joy Ride (chapter 11) was drawn as pages before it had a film, and that is what this rule is for.
+- **If the story already has a storyboard or a film,** start from it: take over its story, lines and pacing, then adapt it to the page.
+- **If the roughs have a problem with pacing or a joke** that changes to the pages do not solve, offer a storyboard video: the rough panels, timed, with rough voices. Bench Warrant has [one](models/manga/source/film12/storyboard/bench-warrant-storyboard.mp4). Make a whole film only when they ask for a film.
 
-Two chapters that were already drawn when the rule came are finished without a film, because the creator said so: Joy Ride (chapter 11) and Bench Warrant (chapter 12). Everything after them follows the steps.
-
-If you are asked for a chapter that has no film, say so in one line and start with the storyboard. Corrections to chapters that are already drawn need no new film. Neither do covers and pages between chapters, such as the ads.
+This is about the graphic novel. A film still starts with a storyboard: [models/AGENTS.md](models/AGENTS.md#how-a-film-is-made).
 
 ## Rules for everything
 
