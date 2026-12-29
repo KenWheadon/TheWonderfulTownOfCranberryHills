@@ -1,7 +1,7 @@
 # Volume 2's new pictures for the pages around the chapters. Append this block to the end of film7/panels.py
 # (Noise Complaint's workspace, see ../TODO.md, "Render the new pictures") and run
 #   python film7/comic.py wel2 lineup2 && python film7/ink.py wel2 lineup2
-# 'wel2' = page 4, the splash. 'lineup2' = the line-up spread, 284 and 285; lineup.py puts the wall and the plates round it.
+# 'wel2' = the first splash, not used now (see book_panels10.py). 'lineup2' = the line-up spread, 284 and 285; lineup.py puts the wall and the plates round it.
 
 LX2 = lambda i: 8.89 + .80 * i
 def notmine(bpy, R):      # the sack, at his feet

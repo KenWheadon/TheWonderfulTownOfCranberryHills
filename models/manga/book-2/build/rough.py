@@ -16,11 +16,12 @@ def lay(im, right):
     if im.size == (2108, 3045): x, y, w, h = 15, 15, 2108, 3045      # Joy Ride: the print file less 15 on every side
     else: x, y, w, h = (0 if right else B), B, W - B, H - 2 * B      # cut to 7 x 10 in
     x, y, w, h = round(x), round(y), round(w), round(h); im = im if im.size == (w, h) else im.resize((w, h), Image.LANCZOS); o = Image.new('RGB', (W, H), (255, 255, 255)); o.paste(im, (x, y))
-    # the bleed that the PDF does not have: the last row or column of the picture, carried on
-    if x: o.paste(im.crop((0, 0, 1, h)).resize((x, h)), (0, y))
-    if x + w < W: o.paste(im.crop((w - 1, 0, w, h)).resize((W - x - w, h)), (x + w, y))
-    if y: o.paste(o.crop((0, y, W, y + 1)).resize((W, y)), (0, 0))
-    if y + h < H: o.paste(o.crop((0, y + h - 1, W, y + h)).resize((W, H - y - h)), (0, y + h))
+    # the bleed that the PDF does not have: the edge of the picture, mirrored
+    m = Image.Transpose.FLIP_LEFT_RIGHT; v = Image.Transpose.FLIP_TOP_BOTTOM; r = W - x - w; b = H - y - h
+    if x: o.paste(im.crop((0, 0, x, h)).transpose(m), (0, y))
+    if r > 0: o.paste(im.crop((w - r, 0, w, h)).transpose(m), (x + w, y))
+    if y: o.paste(o.crop((0, y, W, 2 * y)).transpose(v), (0, 0))
+    if b > 0: o.paste(o.crop((0, y + h - b, W, y + h)).transpose(v), (0, y + h))
     return o
 def make(pdf, out):
     """a chapter always starts on a right-hand page, so its even pages are right"""

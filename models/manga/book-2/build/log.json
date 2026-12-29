@@ -1,21 +1,20 @@
 {
  "total": 296,
- "in_this_pdf": 256,
- "open_slots": [
-  10
- ],
+ "in_this_pdf": 296,
+ "open_slots": [],
  "rough": [
   "Market Price",
+  "Crime of Fashion",
   "Joy Ride",
   "Bench Warrant"
  ],
  "numbers": {
   "no number": 3,
   "number": 16,
-  "none": 12,
-  "busy": 57,
-  "ok": 166,
-  "blank": 2
+  "none": 19,
+  "busy": 63,
+  "ok": 194,
+  "blank": 1
  },
  "pages": [
   {
@@ -1044,11 +1043,331 @@
   },
   {
    "page": 129,
-   "stands_for": 41,
-   "kind": "open",
-   "what": "10",
-   "file": "book-2/pages/open-10.png",
-   "number": "number"
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/00.png",
+   "number": "none"
+  },
+  {
+   "page": 130,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/01.png",
+   "number": "ok"
+  },
+  {
+   "page": 131,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/02.png",
+   "number": "busy"
+  },
+  {
+   "page": 132,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/03.png",
+   "number": "busy"
+  },
+  {
+   "page": 133,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/04.png",
+   "number": "ok"
+  },
+  {
+   "page": 134,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/05.png",
+   "number": "ok"
+  },
+  {
+   "page": 135,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/06.png",
+   "number": "none"
+  },
+  {
+   "page": 136,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/07.png",
+   "number": "ok"
+  },
+  {
+   "page": 137,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/08.png",
+   "number": "none"
+  },
+  {
+   "page": 138,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/09.png",
+   "number": "ok"
+  },
+  {
+   "page": 139,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/10.png",
+   "number": "busy"
+  },
+  {
+   "page": 140,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/11.png",
+   "number": "ok"
+  },
+  {
+   "page": 141,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/12.png",
+   "number": "ok"
+  },
+  {
+   "page": 142,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/13.png",
+   "number": "busy"
+  },
+  {
+   "page": 143,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/14.png",
+   "number": "ok"
+  },
+  {
+   "page": 144,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/15.png",
+   "number": "ok"
+  },
+  {
+   "page": 145,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/16.png",
+   "number": "ok"
+  },
+  {
+   "page": 146,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/17.png",
+   "number": "ok"
+  },
+  {
+   "page": 147,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/18.png",
+   "number": "none"
+  },
+  {
+   "page": 148,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/19.png",
+   "number": "ok"
+  },
+  {
+   "page": 149,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/20.png",
+   "number": "ok"
+  },
+  {
+   "page": 150,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/21.png",
+   "number": "none"
+  },
+  {
+   "page": 151,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/22.png",
+   "number": "ok"
+  },
+  {
+   "page": 152,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/23.png",
+   "number": "ok"
+  },
+  {
+   "page": 153,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/24.png",
+   "number": "ok"
+  },
+  {
+   "page": 154,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/25.png",
+   "number": "ok"
+  },
+  {
+   "page": 155,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/26.png",
+   "number": "ok"
+  },
+  {
+   "page": 156,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/27.png",
+   "number": "ok"
+  },
+  {
+   "page": 157,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/28.png",
+   "number": "ok"
+  },
+  {
+   "page": 158,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/29.png",
+   "number": "ok"
+  },
+  {
+   "page": 159,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/30.png",
+   "number": "ok"
+  },
+  {
+   "page": 160,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/31.png",
+   "number": "ok"
+  },
+  {
+   "page": 161,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/32.png",
+   "number": "ok"
+  },
+  {
+   "page": 162,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/33.png",
+   "number": "ok"
+  },
+  {
+   "page": 163,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/34.png",
+   "number": "ok"
+  },
+  {
+   "page": 164,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/35.png",
+   "number": "ok"
+  },
+  {
+   "page": 165,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/36.png",
+   "number": "ok"
+  },
+  {
+   "page": 166,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/37.png",
+   "number": "busy"
+  },
+  {
+   "page": 167,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/38.png",
+   "number": "busy"
+  },
+  {
+   "page": 168,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/39.png",
+   "number": "none"
+  },
+  {
+   "page": 169,
+   "stands_for": 1,
+   "kind": "ch",
+   "what": "crime-of-fashion",
+   "file": "book-2/rough/crime-of-fashion/40.png",
+   "number": "none"
   },
   {
    "page": 170,
@@ -1998,20 +2317,12 @@
    "page": 288,
    "stands_for": 1,
    "kind": "bk",
-   "what": "lineup1",
-   "file": "book-2/pages/lineup1.png",
+   "what": "res3",
+   "file": "book-2/pages/res3.png",
    "number": "number"
   },
   {
    "page": 289,
-   "stands_for": 1,
-   "kind": "bk",
-   "what": "lineup2",
-   "file": "book-2/pages/lineup2.png",
-   "number": "number"
-  },
-  {
-   "page": 290,
    "stands_for": 1,
    "kind": "bk",
    "what": "case2",
@@ -2019,7 +2330,23 @@
    "number": "number"
   },
   {
+   "page": 290,
+   "stands_for": 1,
+   "kind": "bk",
+   "what": "lineup1",
+   "file": "book-2/pages/lineup1.png",
+   "number": "number"
+  },
+  {
    "page": 291,
+   "stands_for": 1,
+   "kind": "bk",
+   "what": "lineup2",
+   "file": "book-2/pages/lineup2.png",
+   "number": "number"
+  },
+  {
+   "page": 292,
    "stands_for": 1,
    "kind": "bk",
    "what": "teaser",
@@ -2027,19 +2354,11 @@
    "number": "number"
   },
   {
-   "page": 292,
+   "page": 293,
    "stands_for": 1,
    "kind": "bk",
    "what": "author",
    "file": "book/pages/author.png",
-   "number": "number"
-  },
-  {
-   "page": 293,
-   "stands_for": 1,
-   "kind": "bk",
-   "what": "thanks",
-   "file": "book-2/pages/thanks.png",
    "number": "number"
   },
   {
@@ -2062,9 +2381,9 @@
    "page": 296,
    "stands_for": 1,
    "kind": "bk",
-   "what": "blank",
-   "file": null,
-   "number": "blank"
+   "what": "thanks",
+   "file": "book-2/pages/thanks.png",
+   "number": "number"
   }
  ]
 }

@@ -15,7 +15,7 @@ CHAPTERS = [
     dict(n=7, dir='noise-complaint', title='Noise Complaint', src='7'),
     dict(n=8, dir='root-cause', title='Root Cause', src='8'),
     dict(n=9, dir='market-price', title='Market Price', src='9', rough='market-price-chapter-9-rough.pdf'),
-    dict(n=10, dir=None, title=None, state='It is being made.', assume=41, like='chapter 4'),
+    dict(n=10, dir='crime-of-fashion', title='Crime of Fashion', src='10', rough='crime-of-fashion-chapter-10-rough.pdf'),
     dict(n=11, dir='joy-ride', title='Joy Ride', src='11', rough='joy-ride-chapter-11-rough.pdf'),
     dict(n=12, dir='bench-warrant', title='Bench Warrant', src='12', rough='bench-warrant-chapter-12-rough.pdf'),
     dict(n='bonus', dir='farty-boys', title='Farty Boys'),
@@ -23,7 +23,7 @@ CHAPTERS = [
 DROP_END = {'farty-boys'}      # chapters whose last page is only the "From the mind of" credit
 FRONT = ['title', 'copyright', 'contents', 'splash']
 AFTER = {9: 'case1', 10: 'ad-1', 11: 'ad-2', 12: 'tally'}      # the page between this chapter and the next
-BACK = ['res1', 'res2', 'lineup1', 'lineup2', 'case2', 'teaser', 'author', 'thanks', 'sfx1', 'sfx2']
+BACK = ['res1', 'res2', 'res3', 'case2', 'lineup1', 'lineup2', 'teaser', 'author', 'sfx1', 'sfx2', 'thanks']
 SPREADS = [('res1', 'res2'), ('lineup1', 'lineup2'), ('sfx1', 'sfx2')]
 NONUM = {'title', 'copyright', 'splash', 'blank'}
 

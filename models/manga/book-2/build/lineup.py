@@ -1,6 +1,7 @@
 """lineup.py : the line-up spread (pages/lineup1.png, lineup2.png). Takes the inked `lineup2` shot (../print-art/lineup2.png, mask lineup2_a.png;
 staged in book_panels.py) and draws the rest: a wall that measures loudness, the title, plates 1 to 10, and the cricket from chapter 7.
-Nobody stands in the fold: five on the left page, four and the cricket on the right."""
+Nobody stands in the fold: five on the left page, four and the cricket on the right.
+Number 5 is the man in the barrel and number 8 the man in the tie, both from chapter 10 (`lineup3`, book_panels10.py). The Fashion Police (`window3`) look on from behind the glass."""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../book/build']
 from design import *
@@ -24,6 +25,12 @@ def piece(i):
         else: q = lb == j; q = q.copy(); q[:, :x0] = False; q[:, x1:] = False; k |= q
     ys, xs = np.nonzero(k); bb = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1); f = art_.crop(bb).convert('RGBA'); f.putalpha(Image.fromarray((np.asarray(m2) * k).astype(np.uint8)).crop(bb)); return f, bb
 P = [piece(i) for i in range(9)]; foot = np.median([bb[3] for _, bb in P[1:8]]); tall = foot - P[8][1][1]; K_ = 1180 / tall
+a3 = Image.open(PB + 'lineup3.png').convert('RGB'); m3 = np.asarray(Image.open(PB + 'lineup3_a.png').convert('L').resize(a3.size, Image.LANCZOS)) > 128; S3 = K_ * (art_.width / 4276) / (a3.width / 2400)
+def newcomer(lo, hi):
+    """one of the two of lineup3, with the black line round him that lies just outside his shape"""
+    k = np.zeros_like(m3); k[:, int(lo * a3.width):int(hi * a3.width)] = m3[:, int(lo * a3.width):int(hi * a3.width)]; k = cv2.dilate(k.astype(np.uint8) * 255, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+    ys, xs = np.nonzero(k); bb = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1); f = a3.crop(bb).convert('RGBA'); f.putalpha(Image.fromarray(k).crop(bb)); return f.resize((round(f.width * S3), round(f.height * S3)), Image.LANCZOS), (int((lo + hi) / 2 * a3.width) - bb[0]) * S3
+NEW = {4: newcomer(0, .5), 7: newcomer(.5, 1)}
 im = Image.new('RGB', (SW, H), WH); d = ImageDraw.Draw(im)
 # ---- the wall: it measures loudness, by eye
 L = ['SILENT', 'POLITE', 'A LIBRARY', 'MEDIUM', 'CHIPS', 'A SHIRT', 'VERY', 'TOO LOUD']; FT = 182
@@ -32,11 +39,18 @@ for k, t in enumerate(L, 1):
     d.text((165, y - 8), t, font=BANG(52), fill=R if k == 8 else K, anchor='ls'); d.text((SW - 165, y - 8), t, font=BANG(52), fill=R if k == 8 else K, anchor='rs')
     for x0 in (0, SW - 120, W - 60): d.line((x0, y + FT // 2, x0 + 120, y + FT // 2), fill=K, width=3)
 d.rectangle((0, F, SW, H), fill=K); fl = dots((SW, H - F), step=20, r=5, col=(70, 70, 70)); im.paste(fl, (0, F), fl); d.line((0, F, SW, F), fill=WH, width=6)
-X = [520, 880, 1200, 1560, 1925, 2370, 2725, 3075, 3415]
-for (f, bb), c, x in zip(P, C, X):
+X = [520, 880, 1200, 1545, 1893, 2370, 2725, 3075, 3415]
+for i, ((f, bb), c, x) in enumerate(zip(P, C, X)):
+    if i in NEW: f = NEW[i][0]; im.paste(f, (int(x - f.width / 2), F + 10 - f.height), f); continue
     f = f.resize((round(f.width * K_), round(f.height * K_)), Image.LANCZOS); off = (bb[0] - c) * K_; im.paste(f, (int(x + off), int(F + 10 - (foot - bb[1]) * K_)), f)
 sx = X[8] + 288      # the words on the sack, lettered by hand: the render's own fill in
 d.ellipse((sx - 118, F - 215, sx + 118, F - 28), fill=WH); d.text((sx, F - 158), 'NOT', font=CB(76), fill=K, anchor='mm'); d.text((sx, F - 82), 'MINE', font=CB(76), fill=K, anchor='mm')
+# ---- the glass, and the two behind it
+g = (2300, 440, 4110, 1010); w3 = Image.open(PB + 'window3.png').convert('RGB'); h3 = 640; w3 = w3.resize((round(w3.width * h3 / w3.height), h3), Image.LANCZOS); d.rectangle(g, fill=K); im.paste(w3.crop((8, h3 - (g[3] - g[1]), w3.width - 8, h3)), (int((g[0] + g[2] - w3.width) / 2) + 8, g[1]))
+d.rectangle(g, outline=K, width=16); d.rectangle((g[0] - 26, g[1] - 26, g[2] + 26, g[3] + 26), outline=K, width=10); d.rectangle((g[0] - 60, g[3] + 20, g[2] + 60, g[3] + 34), fill=K)
+def says(r, t, tip):
+    cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2; v = np.array([cy - tip[1], tip[0] - cx], float); v *= 34 / np.linalg.norm(v); d.polygon([(cx - v[0], cy - v[1]), tip, (cx + v[0], cy + v[1])], fill=WH); d.ellipse(r, fill=WH); d.multiline_text((cx, cy), t, font=CB(50), fill=K, anchor='mm', align='center', spacing=10)
+says((2340, 520, 2670, 730), 'NUMBER 6.\nNO.', (2850, 690)); says((3690, 520, 4070, 730), 'NUMBER 8.\nLOVE THE TIE.', (3490, 640))
 # ---- the cricket, very small
 import json
 c7 = Image.open(plan.M + '/print-art/chapter-7/29c.png').convert('RGB'); cr = c7.crop((740, 520, 3080, 2360)); q = np.asarray(cr).astype(int); g = q.sum(2)
@@ -46,5 +60,5 @@ d.rectangle((box_[0] - 8, F - 300, box_[2] + 8, F - 300 + cr.height + 16), fill=
 for i, x in enumerate(X + [4008]):
     r = (x - 80, F + 50, x + 80, F + 190); d.rectangle(r, fill=WH, outline=K, width=8); d.text((x, F + 122), str(i + 1), font=BANG(104), fill=R if i == 9 else K, anchor='mm')
 title(im, 'THE LINE-UP', 760, 330, 230, rot=-3)
-d.text((SW - 165, 290), 'CRANBERRY HILLS POLICE DEPT.', font=BANG(80), fill=K, anchor='rm'); d.text((SW - 165, 380), 'Which of these people looks the loudest? Take your time.', font=CI(46), fill=K, anchor='rm'); d.text((SW - 165, 445), 'Number 10 is not asleep. That is his picture.', font=CI(46), fill=K, anchor='rm')
+d.text((SW - 165, 215), 'CRANBERRY HILLS POLICE DEPT.', font=BANG(80), fill=K, anchor='rm'); d.text((SW - 165, 302), 'Which of these people looks the loudest? Take your time.', font=CI(46), fill=K, anchor='rm'); d.text((SW - 165, 362), 'Number 10 is not asleep. That is his picture.', font=CI(46), fill=K, anchor='rm')
 im.crop((0, 0, W, H)).save(plan.BOOK + '/pages/lineup1.png', dpi=(300, 300), optimize=True); im.crop((W, 0, SW, H)).save(plan.BOOK + '/pages/lineup2.png', dpi=(300, 300), optimize=True); im.resize((SW // 3, H // 3)).save('/tmp/lineup.png'); print('lineup1 lineup2')

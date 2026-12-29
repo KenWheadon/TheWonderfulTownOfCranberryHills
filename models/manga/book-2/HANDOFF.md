@@ -1,6 +1,6 @@
 # Hand-off: Shrimp Detective, Volume 2
 
-Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-detective-volume-2`. No pull request, nothing merged to main. `TODO.md` beside this file has the full page plan, the changes made to chapters 7 and 8, the ads table and the render steps; this is the short version.
+Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-detective-volume-2`. No pull request, nothing merged to main. **Newest state, with chapter 10 and main merged in: branch `claude/project-thread-1gn8sx`**, which carries straight on from it. `TODO.md` beside this file has the full page plan, the changes made to chapters 7 and 8, the ads table and the render steps; this is the short version.
 
 ## Done
 
@@ -9,12 +9,12 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 - Chapters 7, Noise Complaint (book pages 5-48), and 8, Root Cause (49-90), are in. 23 of their pages are lettered again in `chapters/` so whole balloons stay inside KDP's safe area. The originals in `../pages/` are untouched.
 - Drawn new for this book: title, copyright form, contents, splash, two case report pages, two classified ad pages with ten pictures, spaghetti tally, two residents pages, the line-up spread, teaser, thank you, two pages on noises. The author page is Volume 1's, used as it is.
 - Chapters 9, Market Price (91-126), 11, Joy Ride (171-215), and 12, Bench Warrant (217-253), are in, in their approved rough pages, taken from the rough PDFs by `build/rough.py`. Finished pages in `../pages/market-price/`, `../pages/joy-ride/` and `../pages/bench-warrant/` replace them by themselves.
-- Marked slots for everything that is missing. The review PDF (221 pages, standing for the 296) was looked through as small page images. The PDF is not in the repository; the command below makes it in seconds.
+- Chapter 10, Crime of Fashion (129-169), is in the same way, and so are its people: splash, line-up, a third residents page (288), tally, case report, sound guide. New pictures: `build/book_panels10.py`.
+- No slot is open any more. The review PDF (all 296 pages) was looked through as small page images. The PDF is not in the repository; the command below makes it in seconds.
 
 ## Half done
 
-- `pages/contents.png`, `case1`, `case2`, `tally`, `res2` and `teaser` had, or have, dashed gaps for what is missing: chapter 10. (The teaser has Ken's idea for Volume 3 now.) (`res2` is full now.) They are filled in `build/pages.py`.
-- The sound guide has noises from 7 and 8 only.
+- Chapters 9 to 12 are rough pages. The 300 dpi pages wait for Ken's word.
 - Ken has the first review copy (December 29). His notes so far: page 1 is him slurping a noodle, and a cover wrap with the bongo player and the mime. Both done. Every new joke is a draft.
 
 ## Run it again
@@ -26,7 +26,7 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
     python build/lineup.py                        # the line-up spread
     python build/letter.py                        # chapter pages lettered for the book
     python ads/ads.py                             # the classifieds
-    python build/build.py review.pdf 104 64       # the one light review copy
+    python build/build.py review.pdf 78 34        # the one light review copy, under 20 MB for a phone
     python build/sheet.py out.jpg 8 220 pages/*.png   # contact sheet, for checking
 
 `build.py` refuses 300 dpi while a slot is open or a chapter is still rough. Rendering new pictures needs `bpy==5.3.1` and the steps in `TODO.md`. The inked pictures are all in `print-art/` and `ads/art/`; the raw Blender buffers behind them were too big to keep (about 2 GB) and come back by running those steps.
