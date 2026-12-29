@@ -52,7 +52,7 @@ full('00',p('0a','S24',1.,cam=cu('s',8,-5,1.55,52,up=-.10,roll=-3),fn=only('s',t
 page('01',(.62,.70,[p('1a','S01',2.7,(12.9,-1.0,.55),(9.75,1.55,1.40),27,roll=6)],[]),(1,1,[p('1b','S01',2.7,(10.75,.35,.32),(9.55,1.40,.42),32,roll=-5)],[]),edge='tlr')
 full('02',p('2a','S02',1.7,cam=cu('s',-18,-8,1.05,46,up=-.02,roll=4)))
 full('03',p('3a','S03',2.2,(1.75,-1.05,1.60),(.50,.95,1.36),29,roll=3))
-page('04',(.60,.66,[p('4a','S04',1.1,roll=-5)],[]),(1,1,[p('4b','S03',2.6,cam=cu('a',8,-4,.62,40,up=.02,roll=4),set=dict(a=dict(face={'oo':[[0,.9]],'aa':[[0,0]],'frown':[[0,.4]]})))],[]))
+page('04',(.60,.66,[p('4a','S04',1.1,(1.08,-.42,.40),(1.49,.56,.175),44,roll=-5)],[]),(1,1,[p('4b','S03',2.6,cam=cu('a',8,-4,.62,40,up=.02,roll=4),set=dict(a=dict(face={'oo':[[0,.9]],'aa':[[0,0]],'frown':[[0,.4]]})))],[]))
 page('05',(.44,.50,[p('5a','S05',.9,cam=cu('s',-14,-4,.72,38,up=.04,roll=-4))],[]),(1,1,[p('5b','S06',1.8,cam=cu('a',4,0,.56,40,up=.035,roll=4))],[]))
 full('06',p('6a','S07',2.3,cam=cu('a',10,-3,.74,50,up=.05,roll=-5),ground='white'))
 page('07',(.60,.54,[p('7a','S07',2.3,cam=cu('a',-26,-8,.80,36,up=.0,roll=5))],[]),(1,1,[p('7b','S05',.9,cam=cu('s',0,2,.52,46,up=.06),set=dict(hero=dict(face={'aa':[[0,0]],'shock':[[0,0]]})))],[]))
@@ -104,6 +104,7 @@ for i,v in dict(zip(('13a','12b'),(8,14))).items(): P[i]['tear']=v
 CAPT=dict(face={'Skin':.32},fcut=(.05,.90))      # her face is drawn by its form: dark skin, two tones and light
 for i in('24b','28b','29a','30a','32a','34c','35b','36b','36c'): P[i].update(CAPT)
 for i in('9a','12c'): P[i].update(face={'Skin' if i=='9a' else 'Skin.001':.32},fcut=(.05,.90))
+for i,v in(('3a',.7),('4a',0.),('13a',.6)): P[i]['socks']=v      # not his mouth
 for q in P.values(): q.setdefault('fig',12)
 for g in PAGES:
     for id,q in layout(g):

@@ -16,7 +16,7 @@ People: Shrimp Detective; a man in socks and sandals; a woman wrapped in crime s
 | 01 | Night. Shrimp Detective walks. "Somebody in this city was hurting people." / His feet on the pavement. "Not their bodies." |
 | 02 | Full page: his face. "Their feelings." Title. |
 | 03 | His office. A badly shaken man tells Shrimp Detective. Full page. "He shined a light on my feet. And he looked at me." |
-| 04 | The feet. Socks. Sandals. "And he said..." / His face. "No." |
+| 04 | The feet, big: red striped socks up to his short trousers, in sandals. "And he said..." / His face. "No." |
 | 05 | "Just 'no'?" / His eyes fill. "He said it..." |
 | 06 | Full page: he bursts into tears. "TWICE!" |
 | 07 | "It's the most traumatic thing that has ever happened to me!" / Shrimp Detective. "I looked at the sandals again. Twice seemed fair." |

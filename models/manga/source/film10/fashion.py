@@ -19,9 +19,9 @@ def glitter(name,col,scale=150,rough=.22,vec='rest'):
     s=n.new('ShaderNodeVectorMath'); s.operation='SUBTRACT'; s.inputs[1].default_value=(.5,.5,.5); L.new(v.outputs['Color'],s.inputs[0]); k=n.new('ShaderNodeVectorMath'); k.operation='SCALE'; k.inputs['Scale'].default_value=.85; L.new(s.outputs[0],k.inputs[0]); g=n.new('ShaderNodeNewGeometry'); ad=n.new('ShaderNodeVectorMath'); L.new(g.outputs['Normal'],ad.inputs[0]); L.new(k.outputs[0],ad.inputs[1]); nn=n.new('ShaderNodeVectorMath'); nn.operation='NORMALIZE'; L.new(ad.outputs[0],nn.inputs[0]); L.new(nn.outputs[0],p.inputs['Normal'])
     sp=n.new('ShaderNodeSeparateColor'); L.new(v.outputs['Color'],sp.inputs[0]); r=n.new('ShaderNodeMapRange'); r.inputs[3].default_value=.45; r.inputs[4].default_value=1.25; L.new(sp.outputs[0],r.inputs[0]); x=n.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=1; x.inputs[6].default_value=(*col,1); L.new(r.outputs[0],x.inputs[7]); L.new(x.outputs[2],p.inputs['Base Color']); p.inputs['Emission Color'].default_value=(*col,1); p.inputs['Emission Strength'].default_value=.22; return m
 GOLD,PINK=(1.,.62,.12),(1.,.06,.38)
-def person(eth,old,weight,skin,hair,garment,col,eyes='eyes_brown.png',brow='eyebrows_eyebrow003',extra={},b_={},shoe=None,fem=False,muscle='average',hide=None):
+def person(eth,old,weight,skin,hair,garment,col,eyes='eyes_brown.png',brow='eyebrows_eyebrow003',extra={},b_={},shoe=None,fem=False,muscle='average',hide=None,keep=None):
     sh=FO.fem(eth,old) if fem else Q.shape(eth,old,muscle,weight,.35); dr=[]
-    if garment: dr.append((garment,col if callable(col) else cloth(col,normal=1.2),None))
+    if garment: dr.append((garment,col if callable(col) else cloth(col,normal=1.2),keep))
     if shoe: dr.append((shoe[0],cloth(shoe[1],rough=.4),None))
     h=FO.Folk(dict(CR.base,shape={**sh,**extra},skin=skin,eye_colour=eyes,eyebrows=brow,base=b_,**({'hair':hair} if hair else {}),**({'hide':hide} if hide else {}),dress=dr)); CR.finish(h); TR.slim(h); h.TALL=1.; h.gn=garment; return h
 def dip(h,col,z,stripe=None):
@@ -55,8 +55,8 @@ def sandals(h,col=(.16,.075,.03)):
             o=mesh('strap',V_,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(14)],m); o.modifiers.new('s','SOLIDIFY').thickness=.004; L.append(o); L.append(prim('box',V((c+.001 if sx>0 else a-.001,y,g+.028)),(.006,.022,.020),M_('Buckle',(.75,.6,.3),.3,1.),bevel=.002))
         h.rigid(S_+'Foot',L,'sandal'+S_)
 # ------------------------------------------------------------------ the badly dressed
-def sockman():
-    h=person('caucasian',.45,'average','skin_middleage_caucasian_male.jpg','hair_short02',CS(5),(.45,.50,.36),'eyes_blue.png','eyebrows_eyebrow008',{'head/head-oval':.5,'nose/nose-scale-depth-incr':.3},{'eyebrows-left-inner-up':.9,'eyebrows-right-inner-up':.9,'mouth-corner-puller':-.3}); dip(h,(.86,.86,.84),.23,(.62,.03,.03)); sandals(h); CR.specs(h,mat('SpecK',(.012,.010,.010),.25)); return h
+def sockman():      # his trousers stop short, so that nobody can miss the striped socks in his sandals
+    h=person('caucasian',.45,'average','skin_middleage_caucasian_male.jpg','hair_short02',CS(5),(.45,.50,.36),'eyes_blue.png','eyebrows_eyebrow008',{'head/head-oval':.5,'nose/nose-scale-depth-incr':.3},{'eyebrows-left-inner-up':.9,'eyebrows-right-inner-up':.9,'mouth-corner-puller':-.3},keep=lambda p,_:p[:,2]>.27); dip(h,(.86,.86,.84),.40,(.62,.03,.03)); sandals(h); CR.specs(h,mat('SpecK',(.012,.010,.010),.25)); return h
 def weepy(d):
     h=sockman()
     if d.get('cry'):

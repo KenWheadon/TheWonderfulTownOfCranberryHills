@@ -274,6 +274,7 @@ def ink(pid,save=True):
         K=np.where(M('outfit_male_casualsuit05')&(ra<=.30),np.where(I,1,0),K)
         rd=paper10&~M('tapewrap')&(ra>.25)&(alb[...,2]<.55); red=np.where(rd,1,red); K=np.where(rd,0,K); K=np.where(paper10&~rd,(cv2.GaussianBlur(A,(0,0),.7)<.17)*1.,K); K=np.where(M('tapewrap')&(ido>0),1,K); rb=M('Bean0','SpecR')|(M('outfit_male_casualsuit05')&(ra>.30)); red=np.where(rb,1,red); K=np.where(rb,np.where(I,1,0),K)
         if p['s'] in('S15','S16','S18','S22','S23'): so_=M('Skin')&((alb[...,1]-alb[...,0])>.10); K=np.where(so_,1,K)      # the green stripes of the bait's socks
+        so_=(np.mgrid[0:H,0:W][0]>p.get('socks',9)*H)&M('Skin')&(alb[...,0]>.2)&(alb[...,1]<.22*alb[...,0])&(alb[...,2]<.22*alb[...,0]); red=np.where(so_,1,red); K=np.where(so_,0,K)      # the red stripes of the first victim's: `socks` in a panel is how far down the picture they start
         td=M('Tear')
         if td.any(): e_=lambda q,n:cv2.dilate(q.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(max(3,int(n*SC)|1),)*2))>0; t1=e_(td,p.get('tear',22)); t2=e_(t1,p.get('tear',22)*.8)&~t1; red=np.where(t1|t2,0,red); K=np.where(t1,0,np.where(t2,1,K))      # tears are white, with a line round them, and wider than the film's
     if BOOK=='12':
