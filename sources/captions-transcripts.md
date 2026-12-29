@@ -491,3 +491,75 @@ own rug. And nobody can ever pull it.
 >> Pulled.
 They just keep getting pulled. Huh?
 That's not a Cheeto.
+
+## 58. I saw that (9eNyZ0atKGI)
+One large pepperoni, please.
+>> One large pepperoni.
+I saw that.
+>> Okay. Okay, I'll do it again. Jeez. No
+spitting. Apparently, this guy doesn't
+like my spit. [music]
+I saw that.
+>> Oh jeez. This guy really doesn't like
+dirt and mud in his pizza.
+>> I saw that.
+>> Fine. No trash pizza for him. Turn
+around.
+>> I saw that.
+You're facing the window.
+>> I saw [gasps] everything.
+>> Next.
+>> One large everything on it.
+>> Could I get extra spit?
+[music]
+
+## 59. Housewarming (YSxFhf3NTV4)
+30 years of fires tonight. I just want
+to sit down.
+I need furniture.
+Furniture. I need everything. Start
+small.
+Evening chief. Same as last night.
+>> I've never ordered furniture in my life.
+>> One throw [music] pillow.
+>> A nightstand.
+One nightstand.
+That's a hot dog stand.
+It's night.
+I'm standing.
+A love seat.
+One love seat. [music]
+I ordered a love seat. I love this seat.
+And close enough.
+All it needs now is a fireplace.
+Fire
+place.
+Oh my god. Fire.
+Same time tomorrow, chief.
+>> I've never ordered furniture in my life.
+
+## 60. Farty Boys (DeKok68u9dg)
+Willow louder.
+>> Sir, there's been a noise complaint.
+But I wrote a song. It's called Farty
+Boys.
+One verse.
+I'm a farty boy. You a farty [music]
+boy. We all fart.
+Yeah. We like to [music] party. We are
+the boys. We are the boys.
+40 [music] boys. I'm the fart boy. You
+my fart.
+We are all fartly [music and singing]
+boys.
+We like to fart. We are the boys. We are
+the boys.
+[music]
+>> There's been a noise complaint.
+>> We know. We're handling it.
+[music]
+>> You're my boy. We are all fartly boys.
+Yeah, we like to [music] fart. We are
+the boys. We the boys.
+[music]
+>> I'd like to withdraw the complaint.

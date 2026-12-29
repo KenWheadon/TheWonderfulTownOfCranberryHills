@@ -80,6 +80,29 @@ def limp(A,k,fr,T,TICK):
             for i in range(26): w=i/25; e=(d*(1-u*min(1,1.6*w))+V((0,0,-1))*u*min(1,1.6*w)*1.6+V((.10*sin(t*11+w*5)*w*u,0,.05*sin(t*9+w*4)*w))).normalized(); P.append(tuple(q)); q=q+e*l
             sk.put([P])
     TICK.append(L())
+def snatch(A,k,TICK):
+    """the noodle in one man's hand goes into another man's mouth: lips meet the end at t0, the hand loses it at rel, gone at t1"""
+    a,b=A[k['by']],A[k['eater']]; sk=ME.Skin((1,28),.0046,spag.pasta(),8); L0=k.get('L',.42)
+    class N_:
+        def tick(s,t):
+            if t>=k['t1']: sk.put(None); return
+            h=a.grip('Right',t).translation; m=b.mouth(t); d=m-h; free=h+d.normalized()*L0*.62+V((0,0,-.24+.02*sin(t*9))); e=free.lerp(m,smooth((t-k['t0']+.28)/.28)); u=max(0,(t-k['t0'])/(k['t1']-k['t0'])); L=L0*(1-u); q=h
+            if t>k['rel']: w=(t-k['rel'])/(k['t1']-k['rel']); L=L0*(1-(k['rel']-k['t0'])/(k['t1']-k['t0']))*(1-w); q=m+(h-m).normalized()*L*.8+V((0,.06*sin(t*40),-.6*L*w))
+            c=(e-q).length; sag=math.sqrt(max(0.,(L*L-c*c)*.375)); mid=(q+e)/2-V((0,0,2*sag)); P=[]
+            for i in range(28): w=i/27; P.append(tuple(q*(1-w)**2+mid*2*w*(1-w)+e*w*w+V((0,.010*sin(w*12+t*30)*(u>0)*4*w*(1-w),0))))
+            sk.put([P])
+    TICK.append(N_())
+def sweat(A,k,TICK):
+    """beads that come out on his forehead at t0 and run down his face"""
+    a=A[k['by']]; from character import to_blender
+    P=np.array(to_blender(a.p.P)[:13380]); m=np.array(a.p.sk_mouth); r=random.Random(11); L=[]
+    front=lambda x,z:(lambda c:V(c[c[:,1].argmin()]))(P[(abs(P[:,0]-x)<.007)&(abs(P[:,2]-z)<.007)])
+    for i,(x,z,run) in enumerate(((-.046,.135,.050),(-.022,.150,.022),(.012,.142,.012),(.040,.128,.060),(-.058,.105,.055),(.057,.100,.04),(-.008,.125,.0),(.026,.156,.016))):
+        W=[front(m[0]+x,m[2]+z-run*j/6) for j in range(7)]; o=link(bpy.data.objects.new('runner_sweat',FD.blob(i,1.,water(),squash=1.,sub=3,amp=.04))); L.append((o,W,k['t0']+r.uniform(0,1.),r.uniform(.0020,.0034)))
+    class S_:
+        def tick(s,t):
+            for o,W,b,q in L: g=smooth((t-b)/.6); u=6*smooth((t-b-.7)/2.2); i=min(5,int(u)); o.hide_render=g<=0; o.location=a.point('Head',W[i].lerp(W[i+1],u-i),t); o.scale=(q*g,q*g,q*g*1.35)
+    TICK.append(S_())
 def noodlehand(A,fr,T,key):
     q=ME.Skin((1,40),.0036,spag.pasta(),8); u=np.linspace(0,1,40); q.put([np.stack([-.055+.11*u,.012*np.sin(u*9),.004+.004*np.abs(np.sin(u*6))],1)])
     for f in fr: g=A['s'].grip('Left',T(f)); d=-(g.to_3x3().col[1]); d.z=0; d.normalize(); sd=V((0,0,1)).cross(d); key(q.o,Tr(g.translation+d*.008-V((0,0,.010)))@Rot(.35+math.atan2(sd.y,sd.x),4,'Z'),f)
@@ -182,6 +205,8 @@ def extras(shot,A,fr,T,TICK,key,hide,THING):
     for k in shot.get('sack',[]):
         o=sack(k.get('words',('NOT','MINE')),k.get('fat',1.)); a=A[k['by']]
         for f in fr: t=T(f); g=a.grip(k.get('hand','Right'),t).translation; to=k.get('to'); g=g.lerp(A[to[0]].grip(to[1],t).translation,min(1,max(0,(t-to[2])/.10+.5))) if to else g; key(o,Tr(g+V(k.get('off',(0,0,-.02))))@Rot(math.radians(k.get('yaw',0)),4,'Z')@Rot(.10*sin(t*k.get('hz',2.2)),4,'Y')@Rot(k.get('rx',0.),4,'X'),f,k.get('s',1.))
+    if 'sweat' in shot: sweat(A,shot['sweat'],TICK)
+    if 'snatch' in shot: snatch(A,shot['snatch'],TICK)
     if 'limp' in shot: limp(A,shot['limp'],fr,T,TICK)
     if 'noodlehand' in shot: noodlehand(A,fr,T,key)
     if 'dust' in shot: dust(shot['dust'],fr,T,TICK)
@@ -192,4 +217,4 @@ def extras(shot,A,fr,T,TICK,key,hide,THING):
     if 'puddle' in shot:          # what is left at the bottom of the pot
         x,y,z,rr=shot['puddle']; m=M_('Puddle',(.030,.075,.10),.05,Coat_Weight=.6); o=mesh('puddle',[(0,0,0)]+[(rr*(1+.10*sin(3*a)+.05*sin(7*a))*cos(a),rr*(1+.10*sin(3*a)+.05*sin(7*a))*sin(a),0) for a in np.linspace(0,2*pi,49)[:-1]],[(0,1+i,1+(i+1)%48) for i in range(48)],m,False); o.location=(x,y,z)
     if 'plop' in shot: plop(A,shot['plop'],fr,T,key,hide)
-ANIM=('visage','limp','dust','drops','tear','splash','plop')
+ANIM=('visage','snatch','sweat','limp','dust','drops','tear','splash','plop')

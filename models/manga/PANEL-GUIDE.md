@@ -2,6 +2,16 @@
 
 Read this before you plan panels. It comes from the creator's notes on the redraw of chapters 1 to 6. Nearly every note was the same one: **a reader who only glances at the page must know who did what to whom.** How to make the pictures is in [COMIC-README.md](source/film/COMIC-README.md).
 
+## Before the first page: is there a film?
+
+A chapter is made from a finished film that the creator has watched and found funny. The order is always [storyboard, film, graphic novel](../../AGENTS.md#storyboard-then-film-then-graphic-novel). If there is no film yet, stop here and make its storyboard.
+
+With the film approved:
+
+1. Take over its story, its lines and its pacing. They have been tested. The long pause, the quick exchange and the big moment should feel the same on the page.
+2. Then adapt it, because a page is not a screen. A pause becomes a silent panel, a big moment a full page, a movement a few beats. Leave out what only works with sound or motion, and add a line where a picture needs one. The rules below are for this step.
+3. Show rough, lettered pages and wait for an okay before the full-size render.
+
 ## The rules
 
 **1. Stage every action in beats: get ready, do it, see the result.** One picture of the middle is not enough. Let him say what he is about to do.

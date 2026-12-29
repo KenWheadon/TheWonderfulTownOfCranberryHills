@@ -1,6 +1,6 @@
 # Market Price (Shrimp Detective): how to render it again
 Built on the Root Cause code. `setup_film.py market-price` puts everything in place.
-- `film/shots.py`: the shot list (43 shots, 2:14). Change one shot, delete its folder in `out/draft/`, render again.
+- `film/shots.py`: the shot list (41 shots, 2:06). Change one shot, delete its folder in `out/draft/`, render again.
 - `film/lines.py`: every line. `film/voices.py KOKORO_FOLDER [line ...]` records what is missing or changed, `film/tmg.py` checks that no line is cut off. KOKORO_FOLDER holds `kokoro-v1.0.onnx` and `voices-v1.0.bin`.
 - `film/market.py`: flames, price board, chart, the man in the coat, microphone, dial, shock wave, spaghetti rain. `film/noise.py`: the police and the one-man band.
 - `film/board.sh S13 S19` stills; `film/t.sh S19:1,2.2` moments; `film/story.py OUT.jpg` storyboard; `film/check.py OUT.jpg S03` check a finished shot.

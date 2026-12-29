@@ -39,7 +39,7 @@ The first run downloads the voice model, about 350 MB, from GitHub. The name of 
 **Short words and sounds.** Kokoro spells "Shhh" out as letters, and a single short word such as "One." can come out as another word.
 
 - For "shh" and "psst", write `<shh>` or `<psst>` with [Market Price's `voices.py`](films/market-price/film/voices.py). It makes the sound from noise, coloured like the character's own voice.
-- For a single short word, give the line a `carrier`: the voice says a whole sentence that ends in the word, and only the word is kept. See `s8` in [`lines.py`](films/market-price/film/lines.py).
+- For a single short word, give the line a `carrier`: the voice says a whole sentence that ends in the word, and only the word is kept. See `s9` in [`lines.py`](films/market-price/film/lines.py).
 - Play each new line, or run a speech recogniser over it, before you draw the shot.
 
 If something stops you from recording, such as a blocked download, tell the person you work for at once, and what would fix it.
