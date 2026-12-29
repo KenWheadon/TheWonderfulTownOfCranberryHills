@@ -1,6 +1,6 @@
 # Cranberry Hills Wiki
 
-The official registry of The Wonderful Town of Cranberry Hills: 57 episodes, 85 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
+The official registry of The Wonderful Town of Cranberry Hills: 60 episodes, 86 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
 
 ## Episodes
 
@@ -630,6 +630,36 @@ Threads: The Rug Saga, Sushi Man
 
 Film: [rug-pull-2](../models/films/rug-pull-2/)
 
+### 58. [I Saw That](https://www.youtube.com/watch?v=9eNyZ0atKGI&list=PLNmQumVO6xuE)
+
+Eye Witness orders one large pepperoni at Tony's Pizza, where he can see the kitchen. The cook spits on the dough. "I saw that." He does it again, drops it in the mud puddle outside, fishes the first one back out of the trash, where a raccoon lives. "I saw that" every time, louder. So the cook has him face the window. "You're facing the window." "I saw everything." Next in line, Pig Man orders one large with everything on it, and asks for extra spit. (Film: I Saw That.)
+
+*Eye Witness sees everything, including the kitchen. Pig Man orders extra spit.*
+
+Citizens: Eye Witness, Tony, Pig Man
+
+Film: [i-saw-that](../models/films/i-saw-that/)
+
+### 59. [Housewarming](https://www.youtube.com/watch?v=YSxFhf3NTV4&list=PLNmQumVO6xuE)
+
+Thirty years of fires tonight, and the Fire Chief just wants to sit down. He needs furniture — everything, start small. A delivery man greets him: same as last night. The Chief has never ordered furniture in his life. One throw pillow. A nightstand, which is a hot dog stand: it is night, and he is standing. A love seat, which he loves. Close enough. All it needs now is a fireplace. Fire. Place. Oh my god. Fire. Same time tomorrow, chief. He has never ordered furniture in his life. (Captions; film not yet in the repository.)
+
+*Thirty years of fires; the Fire Chief just wants to sit down. Furniture arrives whether he ordered it or not. A fireplace is a place for fire.*
+
+Citizens: Fire Chief, Pig Man
+
+### 60. [Farty Boys](https://www.youtube.com/watch?v=DeKok68u9dg&list=PLNmQumVO6xuE)
+
+The officers tell the Noisy Man there has been a noise complaint. But he wrote a song. It is called Farty Boys. One verse is allowed: he is a farty boy, you are a farty boy, we all fart, we like to party, we are the boys. By the second verse the officers are handling it, which is to say joining in. Shrimp Detective comes to complain about the noise, his tail joins in, and he withdraws the complaint. (Film: Farty Boys.)
+
+*Bonus film to Noise Complaint (ep. 51). One verse was allowed. Shrimp Detective withdraws the complaint; his tail joins in.*
+
+Citizens: The Noisy Man, The Police, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [farty-boys](../models/films/farty-boys/)
+
 ## Citizens
 
 ### Bean Can Woman (unconfirmed)
@@ -762,7 +792,7 @@ A witness whose whole head is one enormous eye. Name: Witness. First name: Eye. 
 - Catchphrase: I saw... everything.
 - Visual: Head is one enormous eye.
 - Voice: Nervous.
-- Episodes: 48
+- Episodes: 48, 58
 
 ### Fat Rat
 
@@ -777,7 +807,7 @@ Wants to light one candle and read a lovely book, by candlelight, with Disco Toa
 Chief of the fire department, thirty years' experience. Sets the fires, is shocked by them, and puts them out; the ice shop fire is a point of pride. When the street is entirely black and smoking, he finds a way to keep the crew employed. (Script: Job Security.)
 
 - Catchphrase: And who put it OUT?
-- Episodes: 43, 53
+- Episodes: 43, 53, 59
 
 ### Fire Department
 
@@ -999,7 +1029,7 @@ A pig man in overalls (addressed in court as Mister Pig; previously listed as Ta
 
 - Catchphrase: Two seats... One me.
 - Visual: Pig head, blue overalls over red checkered shirt, four legs.
-- Episodes: 11, 17, 18, 19, 25, 42, 54
+- Episodes: 11, 17, 18, 19, 25, 42, 54, 58, 59
 
 ### Regular Lawyer (unconfirmed)
 
@@ -1027,7 +1057,7 @@ Shrimp Detective. "The name's Shrimp. I'm a detective." Solves every crime by sh
 - Catchphrase: Case closed.
 - Visual: Shrimp head with long feelers, trench coat, fedora, revolver.
 - Voice: Hard-boiled voiceover: dry, tired, short sentences.
-- Episodes: 26, 28, 41, 47, 48, 49, 50, 51, 55
+- Episodes: 26, 28, 41, 47, 48, 49, 50, 51, 55, 60
 
 ### Snail
 
@@ -1155,13 +1185,13 @@ A one-man band of a man, far too loud. Four hundred noise complaints led Shrimp 
 
 - Catchphrase: WOO! LOUDER!
 - Visual: One-man band.
-- Episodes: 51, 55
+- Episodes: 51, 55, 60
 
 ### The Police (unconfirmed)
 
 Pulled over Spaghetti Hands for erratic driving (creator's notes) and stopped the Snail's walking ATM, accepting the three-dollar fee dispute as not robbery. Note: the Bowl pursuers are the FBI, not the police — earlier entries said otherwise.
 
-- Episodes: 7, 34
+- Episodes: 7, 34, 60
 
 ### The Prosecutor
 
@@ -1203,6 +1233,12 @@ Works returns at Mega Mart. Unblinking in the face of a haunted blender, a wrest
 
 - Catchphrase: Have a nice day.
 - Episodes: 14
+
+### Tony (unconfirmed)
+
+Cook at Tony's Pizza, where the kitchen can be seen from the counter and everything is seen. Spits on the dough, drops it in the mud puddle outside, fishes the first one back out of the trash, where a raccoon lives. Whether Tony is the cook or merely the name over the door is unconfirmed. (Film: I Saw That.)
+
+- Episodes: 58
 
 ### Tracksuit Crab (unconfirmed)
 
@@ -1257,7 +1293,7 @@ Episodes: 14, 18
 
 Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The seven films up to Noise Complaint are manga chapters 1 to 7. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
 
-Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56
+Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56, 60
 
 ### Sushi Man
 
@@ -1304,9 +1340,7 @@ Episodes: 4, 16, 17, 25, 45, 57
 ## Films not on the playlist
 
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
-- [I Saw That](../models/films/i-saw-that/): Eye Witness orders one large pepperoni at Tony's Pizza, where he can see the kitchen. The cook spits on the dough, drops it in the mud puddle, and fishes the first one back out of the trash, where a raccoon lives. "I saw that!" every time, louder. So the cook has him face the window. Pig Man, next in line, gets the whole trash can on the counter and asks for extra spit. Finished, not on the playlist yet.
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
-- [Farty Boys](../models/films/farty-boys/): A bonus film to Noise Complaint (ep. 51). The officers tell the Noisy Man about the noise complaint; he has written a song. They allow one verse, and by the second they are twerking. Shrimp Detective comes to complain about the noise, his tail joins in, and he withdraws the complaint.
 
 ## Continuity desk
 
