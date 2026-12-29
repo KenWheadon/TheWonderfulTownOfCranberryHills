@@ -25,7 +25,7 @@ Chapter 10, in the same message, is "just like a one-off after chapter 9's concl
 
 On December 29, 2026 Ken set a new order for every story (storyboard, film, graphic novel), and then said to edit Joy Ride "as it is for now". So this chapter goes on without a film.
 
-1. His notes, on the roughs. The first one, written about chapter 12: Shrimp Detective does not say "he" or "she" about people, he says "it". His lines on pages 1, 14 and 23 are changed. That is our reading of the note; Ken has not confirmed it.
+1. His notes, on the roughs. The first one, written about chapter 12: Shrimp Detective uses "he" and "she" for people, never "it". His lines here already do.
 2. After his okay and not before, full size: `cd ~/w; bash film11/render.sh $(python film11/panels.py)`, then `python film11/page.py`. Put the inked pictures in `print-art/` and the pages in `models/manga/pages/joy-ride/` at 2138 x 3075, `00.png` is the cover, and tell the Volume 2 book thread.
 
 ## Choices made in the draft (mine, not Ken's; he can change any of them)

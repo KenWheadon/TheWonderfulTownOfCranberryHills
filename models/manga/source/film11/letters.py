@@ -17,7 +17,7 @@ def flash(z=150,streak=1):
     return('fn',f)
 SAY=lambda at,t,who,size=60,**k:b(at,t,who,**{'size':size,'tail':.4,**k})
 L={
-'1a':[cap((.09,.09),'LAST MONTH, MY WIFE WAS SPAGHETTI.',size=64),cap((.09,.83),'TOOK IT WELL.',size=64),cap((.34,.89),'STILL, I OWED MY WIFE A NIGHT OUT.',size=64)],
+'1a':[cap((.09,.09),'LAST MONTH, MY WIFE WAS SPAGHETTI.',size=64),cap((.09,.83),'SHE TOOK IT WELL.',size=64),cap((.40,.89),'STILL, I OWED HER A NIGHT OUT.',size=64)],
 '2a':[],
 '3a':[SAY((.21,.15),'ONE NICE EVENING.','w',64)],
 '3b':[SAY((.24,.20),'NO CLUES.\nNO SHOOTING.','w',62),SAY((.78,.80),'NO CRIMES.','w',76)],
@@ -46,7 +46,7 @@ L={
 '13a':[fx((.26,.18),'FLOP.',190,rot=-6,fill=Wh)],
 '13b':[fx((.24,.82),'CLACK!',170,rot=-5)],
 '14a':[fx((.50,.88),'WHIRRRRR!',250,rot=-5)],
-'14b':[SAY((.23,.15),'YOU PROMISED.','w',66),SAY((.74,.86),'IT WAS LOITERING.','s',62)],
+'14b':[SAY((.23,.15),'YOU PROMISED.','w',66),SAY((.74,.86),'HE WAS LOITERING.','s',62)],
 '15a':[('trail','u0',dict(tip='m0',rim='r0',fill=Wh,n=5,ghosts=2)),fx((.78,.22),'PING!',230,rot=8,fill=Wh)],
 '15b':[fx((.27,.82),'CRACK!',290,rot=-6)],
 '16a':[fx((.50,.88),'RUMBLE RUMBLE',250,rot=-4),jp((.90,.30),'ゴロゴロ',200,grow=.25)],
@@ -62,7 +62,7 @@ L={
 '22a':[SAY((.27,.17),'HANDS UP,\nEVERYBODY!','o',70,kind='shout')],
 '22b':[SAY((.25,.10),'WHEEE!','w',72,kind='shout')],
 '23a':[fx((.24,.60),'CLACK CLACK CLACK',130,rot=-22,fill=Wh)],
-'23b':[SAY((.73,.13),'IT TOOK THEIR WALLETS.','s',56),SAY((.70,.89),'THEN IT SAID "HANDS UP."','s',56)],
+'23b':[SAY((.73,.13),'HE TOOK THEIR WALLETS.','s',56),SAY((.70,.89),'THEN HE SAID "HANDS UP."','s',56)],
 '24a':[jp((.92,.32),'シーン',140,jit=.02)],
 '24b':[SAY((.74,.12),"THAT'S A ROBBERY.",'s',62),SAY((.29,.89),"IT'S A ROLLER COASTER.",'w',58)],
 '25a':[SAY((.24,.78),"AND THAT'S...",'s',66)],
