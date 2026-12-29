@@ -53,3 +53,11 @@ The second of the three, after the house husband and before the last one; the nu
 
 - **Cast:** Shrimp Detective, Salandra, Todd, Nana Suplex, the mall cop, Daniel and the unicorn from Mane Street. All of them exist already.
 - **State:** the [script and rough pages](shelf-life-chapter-17-rough.pdf) are waiting for notes. Working title: Shelf Life. Code: [`source/film17`](source/film17/HANDOFF.md).
+
+## The last chapter (18): Salandra wants the detective back
+
+> And finally, the last chapter has to be about Salandra trying to convince Shrimp Detective, currently Shrimp Husband, to go back to being a detective. Because yes, he's a great husband, but he's a greater detective.
+
+- **Cast:** Shrimp Detective, Salandra, Chief Eel, the two burglars, the hot dog vendor, and the cart man and the unicorn from the end of the grocery chapter. Nobody is new.
+- **State:** the [script and rough pages](house-arrest-chapter-18-rough.pdf) are waiting for notes. Working title: House Arrest. Code: [`source/film18`](source/film18/HANDOFF.md).
+- **Additions, not the creator's:** she commits three crimes at home to win him back, the wind moved the cart and becomes spaghetti, Daniel comes back, and he arrests her at the end.

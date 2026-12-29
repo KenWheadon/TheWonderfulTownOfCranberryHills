@@ -160,6 +160,14 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - **Words on signs and tags** use `PkInk`, `PkInkR` or `LtW`. The outline stays away from those.
 - A sign behind a face eats the face: on the last page the camera is low, so that the unicorn's head is against the sky.
 
+## Chapter 18, House Arrest
+`film18/` stands on Root Cause's film, with chapter 16's `house.py` and chapter 17's `lot.py`. 44 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film18/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='18'` lines in `ink.py`, after the ones it shares with 17.
+
+- **Two people in the same kind of suit** share a material, and one paints the other. Rename one (`ChiefSuit` in `named()`).
+- **Chief Eel needs a three-quarter view.** From the front his head has no shape.
+- **A full page is tall:** the lens counts for the height, so take a longer one than for a wide panel, or everybody is tiny.
+- **An evening** is `NI` in `panels.py`: darker paper and floor, and a black pane behind the window.
+
 ## Farty Boys, the second bonus comic
 32 pages with the cover, 73 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 

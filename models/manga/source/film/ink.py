@@ -121,6 +121,13 @@ def ink(pid,save=True):
         bl_=cv2.GaussianBlur((alb[...,2]-alb[...,0]).astype(np.float32),(0,0),max(.8,3*SC)); cov=np.where(M('DanSuit'),np.where(bl_>p.get('shirt',.035),np.where(sh,.18,0.),np.where(sh,.55,.34)),cov); cov=np.where(M('GuardSuit'),np.where(sh,1.,.72),cov); cov=np.where(M('ToddSuit'),np.where(sh,.24,.0),cov)
         cov=np.where(M('PkK','PkInk','PkBack','LtWire','LtWheel','LtCar1','LtCarW','LtDoor','UEye','ShK','Kit','TagInk'),1.,cov); cov=np.where(pasta,np.minimum(cov,.13),cov); cov=np.where(M('Bill'),np.where(A<.32,1.,0.),cov)
         for k_,v_ in p.get('flat',{}).items(): cov=np.where(M(k_),v_,cov)
+    if BOOK=='18':      # the house by day and the parking lot: pale rooms, so that people stand out. Everybody keeps the tone of their own clothes
+        Al=cv2.GaussianBlur(A,(0,0),max(.6,2.*SC)); sk=M('Skin','skin'); hr=M('hair','eyebrows','Tache'); wear=M('outfit_male_casualsuit','outfit_female_casualsuit','outfit_male_elegantsuit'); sh=V<q[0]*.9
+        cov=np.where(wear,np.where(Al<.050,1.,np.where(Al<.10,.55,np.where(Al<.22,.30,np.where(V<q[0]*.7,.18,0)))),cov); cov=np.where(sk&(Al<.19),np.maximum(cov,.30),cov); cov=np.where(sk&(Al<.022),1.,cov); cov=np.where(hr,np.where(Al<.055,1.,np.where(Al<.13,.55,.13)),cov)
+        cov=np.where(M('Petal','Pearl','ArWhite','ArWater','PaperHat','SackRope','MustB','Mustard'),np.where(sh,.13,0.),cov); cov=np.where(M('ArGrey'),np.where(sh,.62,.34),cov); cov=np.where(M('ArPale','ArRope','SteelB'),np.where(sh,.24,.07),cov); cov=np.where(M('ArBlack','ArChip','SackInk','Beanie'),1.,cov); cov=np.where(M('ArCookie'),np.where(sh,.46,.24),cov); cov=np.where(M('ArLeaf'),.46,cov); cov=np.where(M('Sack')&~M('SackInk','SackRope'),np.where(sh,.34,.13),cov)
+        for n,v in dict(HsPapA=.0,HsPapB=.10,HsWood=1.,HsFloor=.13,HsTrim=np.where(sh,.13,0.),HsCeil=.10,HsDoor=.62,HsCloth=np.where(sh,.18,0.),HsRugA=np.where(sh,.80,.62),HsRugB=np.where(sh,.13,0.),HsRugC=np.where(sh,.46,.34),HsCab=np.where(sh,.62,.46),HsGrass=.13,HsPath=0.,HsLeaf=.46,HsSteel=np.where(sh,.30,.08),HsVase=np.where(sh,.18,0.),HsMeat=np.where(sh,.46,.24),HsChina=0.).items(): cov=np.where(M(n),v,cov)      # chapter 16's house
+        cov=np.where(M('ChiefSuit'),np.where(V>q[2],.80,1.),cov)
+        for k_,v_ in p.get('flat',{}).items(): cov=np.where(M(k_),v_,cov)
     if BOOK=='15':      # the subway: pale tiles, pale train, black tunnel. Everything flat, so that people and crimes stand out
         Al=cv2.GaussianBlur(A,(0,0),max(.6,2.*SC)); sk=M('Skin','skin'); hr=M('hair','eyebrows'); sh=V<q[0]*.9; wear=M('outfit_male_casualsuit','outfit_female_casualsuit','outfit_male_elegantsuit','outfit_male_worksuit','outfit_female','outfit_wdg','outfit_toigo_female')
         cov=np.where(wear,np.where(Al<.050,1.,np.where(Al<.10,.55,np.where(Al<.22,.30,np.where(V<q[0]*.7,.18,0)))),cov); cov=np.where(sk&(Al<.19),np.maximum(cov,.30),cov); cov=np.where(sk&(Al>=.19),np.where(V<q[0]*.6,.18,0.),cov); cov=np.where(hr,np.where(Al<.055,1.,np.where(Al<.13,.55,.13)),cov)
@@ -229,6 +236,8 @@ def ink(pid,save=True):
         rd=M('PkR','PkInkR','LtRed','LtApron','UHair','RedFelt','ShR','TagRed','Suit'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.22)&~M('PkInkR')),1,0),K); K=np.where(M('LtWire','UEye'),np.where(M('UEye')&(Gz>1.2),0,1),K)
     if BOOK=='13':      # red is the fire, his face, his go-kart and the eel's suit
         rd=M('FlR','kred','fishskin','fin_skin','PkR','PkInkR','RedFelt')|(M('suit')&~M('suitx')); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.30)&~M('FlR','PkInkR')),1,0),K); K=np.where(wl&rd,0,K); K=np.where(M('FlW')&~I,0,K)
+    if BOOK=='18':      # red is him, her dress and hat, the crayon, the apron and the jar's lid
+        rd=M('ArRed','outfit_toigo_halter','ApronR','KetB'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|(V<q[0]*.30),1,0),K); K=np.where(wl&rd,0,K); I0=cv2.dilate(M('PkInkR').astype(np.uint8),np.ones((max(3,int(7*SC)),)*2))>0; K=np.where(I0&M('ArWhite'),0,K)
     if BOOK=='15':      # red is him, and crime: the sack, a frog's tongue, the cash machine. And Mr. Finley's fire
         rd=M('FlR','kred','fishskin','fin_skin','PkR','PkInkR','RedFelt','Sack','AtmB')&~M('SackInk'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.25)&~M('FlR','PkInkR','AtmB')),1,0),K); K=np.where(wl&rd,0,K); K=np.where((M('FlW')&~I)|M('SackInk'),0,K); red=np.where(M('SackInk'),0,red)
         ms=M('Pastrami')
