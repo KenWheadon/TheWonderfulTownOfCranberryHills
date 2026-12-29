@@ -10,7 +10,7 @@ here and never in the chapter folders:
   - chapter page numbers are repainted to their place in the book (renum.py; full-bleed art is left alone)
   - The Cut's last story page loses its end credit (it moved to the copyright page)
   - back-matter pages get their page-number box with the right number
-  - the last page (262) is pure white
+  - page 2 is the dedication; the copyright and credits page is the last page (262)
 Writes log.json beside this script with the page map. A fourth argument (old style, a draft json) is
 still accepted and ignored.
 """
@@ -41,7 +41,7 @@ def chapter(d):
 def bk(key, numbered=True): return ('bk', key, BK + key + '.png', numbered)
 
 # ---- the 264-page plan (TODO.md)
-PLAN = [bk('title', False), bk('copyright', False), bk('contents'), bk('splash', False)]
+PLAN = [bk('title', False), bk('dedication', False), bk('contents'), bk('splash', False)]      # Dec 29: dedication on 2, copyright moved to the last page
 for d, t in CH:
     PLAN += chapter(d)
     if d == 'finger-food': PLAN.append(bk('case1'))
@@ -49,7 +49,7 @@ for d, t in CH:
     if d == 'served-cold': PLAN.append(bk('ad-176'))
     if d == 'second-opinion': PLAN.append(bk('tally'))
 PLAN += [bk('res1'), bk('res2'), bk('lineup1'), bk('lineup2'), bk('case2'), bk('teaser'), bk('author'),
-         bk('thanks'), bk('sfx1'), bk('sfx2'), ('blank', 'blank', None)]      # Dec 29, Ken: no author's note, so no ad page at the back
+         bk('thanks'), bk('sfx1'), bk('sfx2'), bk('copyright', False)]      # Dec 29, Ken: no author's note, so no ad page at the back
 
 # ---- checks against the plan
 where = {}
@@ -58,7 +58,7 @@ for i, p in enumerate(PLAN, 1):
     else: where[p[1]] = i
 START = {'al-dente': 5, 'the-cut': 31, 'finger-food': 61, 'angel-hair': 97, 'served-cold': 139, 'second-opinion': 177, 'fresh-pasta': 223}
 FIXED = {'case1': 96, 'ad-138': 138, 'ad-176': 176, 'tally': 222, 'res1': 252, 'lineup1': 254, 'case2': 256,
-         'teaser': 257, 'author': 258, 'thanks': 259, 'sfx1': 260, 'blank': 262}
+         'teaser': 257, 'author': 258, 'thanks': 259, 'sfx1': 260, 'dedication': 2, 'copyright': 262}
 bad = [f'{k} on {where.get(k)}, plan says {v}' for k, v in {**START, **FIXED}.items() if where.get(k) != v]
 if len(PLAN) != 262: bad.append(f'{len(PLAN)} pages, plan says 262')
 if bad: sys.exit('Page plan is off:\n  ' + '\n  '.join(bad))

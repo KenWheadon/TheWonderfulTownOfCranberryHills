@@ -74,3 +74,19 @@ field('ALSO AT THE SCENE', 'Motion capture data from mocap.cs.cmu.edu, created w
 d.text((W - 360, 2820), 'LOGGED BY: CHIEF EEL', font=CI(40), fill=K, anchor='rm')
 im.save(OUT + 'copyright.png', dpi=(300, 300))
 print('bottom of log text', y)
+
+# ---------------------------------------------------------------- page 2: dedication (Ken, Dec 29). The copyright page moved to the last page.
+im = blank(); d = ImageDraw.Draw(im)
+cy = 1300
+d.text((W / 2, cy - 330), 'FOR', font=BANG(90), fill=R, anchor='mm')
+d.text((W / 2, cy - 200), 'JESSY-JEAN KAFKA', font=BANG(150), fill=K, anchor='mm')
+d.line((W / 2 - 420, cy - 90, W / 2 + 420, cy - 90), fill=R, width=6)
+y = para(im, 'my wonderful and loving partner.', 400, cy - 40, W - 800, CI(60), lead=1.3, align='center') + 40
+y = para(im, 'Thank you for always being so incredibly supportive, and for keeping my soul full.', 400, y, W - 800, CI(60), lead=1.3, align='center') + 70
+def heart(cx, cy, s, col):
+    import math
+    pts = [(cx + s * 16 * math.sin(t) ** 3 / 17, cy - s * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 17) for t in [i * math.pi / 60 for i in range(121)]]
+    d.polygon(pts, fill=col)
+heart(W / 2, y + 60, 60, R)
+d.text((W / 2, y + 200), 'Love, Ken', font=CI(56), fill=K, anchor='mm')
+im.save(OUT + 'dedication.png', dpi=(300, 300))
