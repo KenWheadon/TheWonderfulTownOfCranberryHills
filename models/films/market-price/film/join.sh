@@ -11,10 +11,10 @@ for s in SHOTS:
     if m: print(s['id'],'missing',len(m),'of',n); bad=1; continue
     for i in range(n):
         t=i/24; q=f"out/title/{s['id']}_{i+1:04d}.png"
-        if s['id']=='S43':
+        if s['id']=='S41':
             im=Image.open(f[i]).convert('RGB'); a=max(0,min(1,(t-1.2)/.5)); o=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(o); d.rectangle((0,404,768,432),fill=(20,8,6,int(190*a))); d.text((384,418),'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.',font=F,anchor='mm',fill=(245,238,225,int(255*a))); im=Image.alpha_composite(im.convert('RGBA'),o).convert('RGB'); e=max(0,(t-4.6)/.35); im=Image.blend(im,Image.new('RGB',im.size),min(1,e)); im.save(q,compress_level=1); f[i]=q
-        if s['id'] in('S26','S28'): LU=[min(255,int(255*1.08*(v/255)**.78+.5)) for v in range(256)]; Image.open(f[i]).convert('RGB').point(LU*3).save(q,compress_level=1); f[i]=q      # night, a little lighter
-        if s['id']=='S40': Image.open(f[i]).convert('RGB').crop((13,0,755,417)).resize((768,432),Image.LANCZOS).point([min(255,int(255*1.08*(v/255)**.78+.5)) for v in range(256)]*3).save(q,compress_level=1); f[i]=q      # keeps the rim of a third plate out of the picture
+        if s['id'] in('S24','S26'): LU=[min(255,int(255*1.08*(v/255)**.78+.5)) for v in range(256)]; Image.open(f[i]).convert('RGB').point(LU*3).save(q,compress_level=1); f[i]=q      # night, a little lighter
+        if s['id']=='S38': Image.open(f[i]).convert('RGB').crop((13,0,755,417)).resize((768,432),Image.LANCZOS).point([min(255,int(255*1.08*(v/255)**.78+.5)) for v in range(256)]*3).save(q,compress_level=1); f[i]=q      # keeps the rim of a third plate out of the picture
         if s['id']=='S01' and t<.6: Image.blend(Image.new('RGB',(768,432)),Image.open(f[i]).convert('RGB'),t/.6).save(q,compress_level=1); f[i]=q
     L+=f
 if not bad: [os.symlink(os.path.abspath(x),f'out/seq/{i:05d}.png') for i,x in enumerate(L)]
