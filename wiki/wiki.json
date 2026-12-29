@@ -2530,6 +2530,8 @@
       ],
       "film": "noise-complaint",
       "id": 51,
+      "mangaChapter": 7,
+      "mangaPdf": "models/manga/noise-complaint-chapter-7.pdf",
       "number": 51,
       "storyBits": "Part 1 of 3; continues in Root Cause (ep. 55) and Market Price. Shrimp's bullets are finite and come from somewhere.",
       "summary": "This city never sleeps. Shrimp found out why: four hundred noise complaints, and nobody was doing anything about it, so he did. The bongos were the bongos. A shush was the loudest he ever heard. Six shots, then he reloads; there's always more in the pocket. By midnight he was out of complaints and went by looks — a loud shirt, a crusty baguette, the elbows of a drummer. Finally, quiet. Then a man who really is far too loud, and Shrimp is out of bullets. (Film: Noise Complaint.)",
@@ -2677,7 +2679,7 @@
       "title": "Haunted Appliances"
     },
     {
-      "description": "Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The six films are the six manga chapters. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).",
+      "description": "Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The seven films up to Noise Complaint are manga chapters 1 to 7. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).",
       "episodeIds": [
         26,
         28,
@@ -2780,6 +2782,11 @@
       "film": "last-light",
       "note": "The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.",
       "title": "Last Light"
+    },
+    {
+      "film": "i-saw-that",
+      "note": "Eye Witness orders one large pepperoni at Tony's Pizza, where he can see the kitchen. The cook spits on the dough, drops it in the mud puddle, and fishes the first one back out of the trash, where a raccoon lives. \"I saw that!\" every time, louder. So the cook has him face the window. Pig Man, next in line, gets the whole trash can on the counter and asks for extra spit. Finished, not on the playlist yet.",
+      "title": "I Saw That"
     },
     {
       "film": "market-price",

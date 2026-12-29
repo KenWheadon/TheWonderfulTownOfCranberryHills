@@ -562,7 +562,7 @@ Citizens: Shrimp, The Noisy Man
 
 Threads: Shrimp Detective
 
-Film: [noise-complaint](../models/films/noise-complaint/)
+Film: [noise-complaint](../models/films/noise-complaint/) · Manga: [chapter 7](../models/manga/noise-complaint-chapter-7.pdf)
 
 ### 52. [Wanted](https://www.youtube.com/watch?v=OH3zopq9CrE&list=PLNmQumVO6xuE)
 
@@ -1255,7 +1255,7 @@ Episodes: 14, 18
 
 ### Shrimp Detective
 
-Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The six films are the six manga chapters. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
+Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The seven films up to Noise Complaint are manga chapters 1 to 7. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
 
 Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56
 
@@ -1304,6 +1304,7 @@ Episodes: 4, 16, 17, 25, 45, 57
 ## Films not on the playlist
 
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
+- [I Saw That](../models/films/i-saw-that/): Eye Witness orders one large pepperoni at Tony's Pizza, where he can see the kitchen. The cook spits on the dough, drops it in the mud puddle, and fishes the first one back out of the trash, where a raccoon lives. "I saw that!" every time, louder. So the cook has him face the window. Pig Man, next in line, gets the whole trash can on the counter and asks for extra spit. Finished, not on the playlist yet.
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
 
 ## Continuity desk

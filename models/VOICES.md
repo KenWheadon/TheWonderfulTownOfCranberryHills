@@ -175,6 +175,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | His mom | `af_nicole` | .85 | | fresh-pasta |
 | School photographer | `bm_george` | .85 | | fresh-pasta |
 | School janitor | `am_michael` | .88 | | fresh-pasta |
+| Pizza cook | `am_fenrir+am_onyx` | .86 | -1 | i-saw-that |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 
