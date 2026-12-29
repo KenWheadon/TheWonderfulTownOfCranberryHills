@@ -36,7 +36,7 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | 286-287 | Noisy residents of Cranberry Hills | full; Salandra took the last place |
 | 288-289 | The line-up | draft, people from 7 and 8 |
 | 290 | Case reports 10, 11, 12 | 10 is a marked gap |
-| 291 | Teaser | gap for Volume 3's hook |
+| 291 | Teaser | draft, from Ken's idea for Volume 3: he gets to the bottom of Cranberry Hills, why the residents are the way they are (December 29) |
 | 292 | About the author | Volume 1's page, used as it is |
 | 293 | Thank you | draft |
 | 294-295 | How loud is that noise? (sound guide) | page numbers read from the chapters' lettering |
@@ -103,4 +103,4 @@ None of Volume 1's ads is used again, and nothing gives away a chapter.
 ## For Ken
 
 - All the new jokes are drafts: title line, complaint form, splash, case reports, tally, residents, line-up, ads, teaser, thank you, noises.
-- Volume 3's hook on page 291, once 10 is settled.
+- The words of the teaser on page 291.

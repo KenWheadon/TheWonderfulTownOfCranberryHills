@@ -225,9 +225,14 @@ def res2(): residents('res2', 'OF CRANBERRY HILLS', RES[1])
 @page
 def teaser():
     im = blank(K); d = ImageDraw.Draw(im); sc = dots((W, H), step=22, r=4, col=(60, 60, 60)); im.paste(sc, (0, 0), sc); d.text((W / 2, 300), 'NEXT TIME IN CRANBERRY HILLS', font=BANG(110), fill=R, anchor='mm')
-    a = crop('chapter-7/41a', .66, .42, .66, (1560, 1500)); r = (289, 470); im.paste(a, r); d.rectangle((r[0] - 8, r[1] - 8, r[0] + 1568, r[1] + 1508), outline=WH, width=10)
-    f_ = CI(62); t = "THERE'S ALWAYS MORE IN THE POCKET."; w = d.textlength(t, font=f_); d.rectangle((W / 2 - w / 2 - 40, 520, W / 2 + w / 2 + 40, 620), fill=WH, outline=K, width=8); d.text((W / 2, 571), t, font=f_, fill=K, anchor='mm')
-    held(im, (289, 2070, 1849, 2470), "SPOT HELD FOR VOLUME 3'S HOOK", 'Chapter 10 comes first.'); d.text((W / 2, 2640), 'SHRIMP DETECTIVE WILL RETURN.', font=BANG(120), fill=R, anchor='mm'); d.text((W / 2, 2760), 'He is getting his hat.', font=CB(52), fill=WH, anchor='mm'); save(im, 'teaser')
+    # Ken's idea for Volume 3 (December 29): he finally gets to the bottom of Cranberry Hills, why the residents are the way they are, and what that means. The words are a draft
+    f_ = CI(66); x, w_, h = 289, 1560, 520
+    for i, (a, t, right) in enumerate([(('page:market-price/10', .53, .247, .72), 'THE CHIEF IS AN EEL.', 0), (('page:bench-warrant/30', .50, .655, .80), 'THE WITNESS IS AN EYE.', 1), (('chapter-8/20a', .47, .39, .80), 'THE TREE GROWS BULLETS.', 0)]):
+        y = 430 + i * (h + 34); im.paste(crop(*a, (w_, h)), (x, y)); d.rectangle((x - 8, y - 8, x + w_ + 8, y + h + 8), outline=WH, width=10)
+        tw = d.textlength(t, font=f_); q = (x + w_ - tw - 110 if right else x + 34, y + h - 134); d.rectangle((*q, q[0] + tw + 76, q[1] + 100), fill=WH, outline=K, width=8); d.text((q[0] + 38 + tw / 2, q[1] + 51), t, font=f_, fill=K, anchor='mm')
+    d.text((W / 2, 2190), 'Nobody in this town has ever asked why.', font=CB(74), fill=WH, anchor='mm'); d.text((W / 2, 2325), 'IN VOLUME 3, HE ASKS.', font=BANG(170), fill=R, anchor='mm')
+    for i, t in enumerate(['Shrimp Detective gets to the bottom of Cranberry Hills.', 'He may not like what it means.', 'He is a shrimp.']): d.text((W / 2, 2458 + i * 82), t, font=CB(60), fill=WH, anchor='mm')
+    d.text((W / 2, 2765), 'SHRIMP DETECTIVE WILL RETURN.', font=BANG(120), fill=R, anchor='mm'); save(im, 'teaser')
 
 # ---------------------------------------------------------------- thank you
 @page

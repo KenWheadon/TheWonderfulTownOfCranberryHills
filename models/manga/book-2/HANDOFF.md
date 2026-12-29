@@ -13,7 +13,7 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 
 ## Half done
 
-- `pages/contents.png`, `case1`, `case2`, `tally`, `res2` and `teaser` have dashed gaps for what is missing: chapter 10, and Volume 3's hook. (`res2` is full now.) They are filled in `build/pages.py`.
+- `pages/contents.png`, `case1`, `case2`, `tally`, `res2` and `teaser` had, or have, dashed gaps for what is missing: chapter 10. (The teaser has Ken's idea for Volume 3 now.) (`res2` is full now.) They are filled in `build/pages.py`.
 - The sound guide has noises from 7 and 8 only.
 - Ken has the first review copy (December 29). His notes so far: page 1 is him slurping a noodle, and a cover wrap with the bongo player and the mime. Both done. Every new joke is a draft.
 
@@ -35,7 +35,7 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 
 1. Chapter 10 (nothing in yet): lay it in as `TODO.md`, Adding a chapter, says. Chapters 9, 11 and 12: the 300 dpi render, when Ken asks for it.
 2. The bonus comic, Farty Boys, is in (December 29).
-3. Fill the gaps listed above, then Volume 3's hook on page 291.
+3. Fill the gaps listed above.
 4. Show Ken the review PDF. After his okay: the 300 dpi interior, then the cover in `cover/` again (first version made December 29), whose spine width depends on the final page count.
 5. Check the copyright year before print.
 
