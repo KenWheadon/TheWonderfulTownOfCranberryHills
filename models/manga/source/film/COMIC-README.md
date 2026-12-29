@@ -125,6 +125,14 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - The inked pictures are in [`print-art/chapter-8`](../../print-art/), so the words can change without a render.
 - Words that differ from the film: "First, I got my hat back." and "That was the easy part." (chapter 7 ends without his hat), "A minute later.", "Literally one chapter ago." with a picture of the mime from Noise Complaint. The ending is in another order: the three "Dun!"s come first, and "I was gone one night." has the last page to itself.
 
+## Chapter 11, Joy Ride
+`film11/` stands on Root Cause's film: `setup_film.py root-cause`, rename `film/` to `film11/`, lay `source/film11/` over it, and link the shared scripts from `source/film/` into it. There is no film of this chapter. 45 pages with the cover, all of them roughs so far. Its ink rules are the `BOOK=='11'` lines in `ink.py`.
+
+- `scenes.py` has one function for each place. A panel in `panels.py` is a scene and a camera. For the two of them in a car, the camera is in the space of the car (`loc=1`); write `loc=0` to place it in the park.
+- `SC=.4 bash film11/render.sh 7a 7b` draws and inks roughs. Without `SC` it is full size.
+- Materials that start with `Pk` belong to the park and are printed flat. `thin` is the distance from which the rides get no outline, so that thin white bars stay white on the night.
+- `page.py` keeps whole balloons inside the safe area for this chapter, not only their words.
+
 ## Farty Boys, the second bonus comic
 32 pages with the cover, 71 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 
