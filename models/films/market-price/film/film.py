@@ -5,6 +5,7 @@ import numpy as np
 from mathutils import Vector, Matrix, Quaternion
 import film_ns as NS
 from film_ns import auto_blinks, Cam, QUALITY, FPS
+from mocap import Loop
 from motion import curve, smooth
 V=Vector; pi_h=math.pi/2
 def face(h,a,fr,vo,who,T):
@@ -85,7 +86,7 @@ def build(shot,mode,frames):
         if n_ not in shot: continue
         d=shot[n_]; h=MK[w](d); d.setdefault('blinks',auto_blinks(shot['id'],w,shot['s'])); 
         if w=='s' and 'gun' in d: d['hands']=gunner(d)
-        kw={x:d[x] for x in('time','t0','look','lean','floor','z','root','hands','pin','fling','plant') if x in d}; a=X.Actor(h,d['clip'],at=d['at'],yaw=d['yaw'],**kw); a.d=d
+        kw={x:d[x] for x in('time','t0','look','lean','floor','z','root','hands','pin','fling','plant') if x in d}; a=X.Actor(h,d['clip'],at=d['at'],yaw=d['yaw'],**kw); a.d=d; a.c=Loop(a.c) if d.get('loop') else a.c
         if 'travel' in d: i,j=(a.c.sample(a.ct(x))[0][0] for x in d['travel']); v=j-i
         else: v=a.c.sample(a.ct(0))[1][0]@np.array([0,-1,0])
         a.turn=-(math.atan2(v[1],v[0])+math.pi/2); a._memo.clear(); A[w]=a; a.bake(fr); face(a.p,d,fr,vo,w,T); print(shot['id'],w,'mouth',tuple(round(x,2) for x in a.mouth(0)),'end',tuple(round(x,2) for x in a.mouth(shot['s'])))

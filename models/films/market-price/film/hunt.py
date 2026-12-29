@@ -181,7 +181,7 @@ def extras(shot,A,fr,T,TICK,key,hide,THING):
     if 'visage' in shot: d=shot['visage']; TICK.append(visage(d.get('at',(.03,-.0,1.10+1.80)),d.get('R',.33),d.get('yaw',-28),fr,T,key,vo,d))
     for k in shot.get('sack',[]):
         o=sack(k.get('words',('NOT','MINE')),k.get('fat',1.)); a=A[k['by']]
-        for f in fr: t=T(f); g=a.grip(k.get('hand','Right'),t).translation; key(o,Tr(g+V(k.get('off',(0,0,-.02))))@Rot(math.radians(k.get('yaw',0)),4,'Z')@Rot(.10*sin(t*k.get('hz',2.2)),4,'Y')@Rot(k.get('rx',0.),4,'X'),f,k.get('s',1.))
+        for f in fr: t=T(f); g=a.grip(k.get('hand','Right'),t).translation; to=k.get('to'); g=g.lerp(A[to[0]].grip(to[1],t).translation,min(1,max(0,(t-to[2])/.10+.5))) if to else g; key(o,Tr(g+V(k.get('off',(0,0,-.02))))@Rot(math.radians(k.get('yaw',0)),4,'Z')@Rot(.10*sin(t*k.get('hz',2.2)),4,'Y')@Rot(k.get('rx',0.),4,'X'),f,k.get('s',1.))
     if 'limp' in shot: limp(A,shot['limp'],fr,T,TICK)
     if 'noodlehand' in shot: noodlehand(A,fr,T,key)
     if 'dust' in shot: dust(shot['dust'],fr,T,TICK)
