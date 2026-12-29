@@ -46,9 +46,10 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 
 1. Merge its pages (`../pages/NAME/`, `00.png` is the cover), its `../source/filmN/` and `../print-art/chapter-N/` into this branch.
 2. In `build/plan.py` set `dir`, `title` and `src` of its line. The length is counted from the folder. If its last page is only the "From the mind of" credit, add NAME to `DROP_END`.
-3. If a balloon crosses the safe line, or the last story page carries the credit, add the pages to `build/letter.py` and run it. White page backgrounds; dark only for flashbacks.
-4. In `build/pages.py`: its case report (`CASES`), its tally rows, its residents, its picture on the contents (`art_`), and noises worth a line.
-5. `python build/pages.py && python build/build.py OUT.pdf 110 72`. `plan.py` puts every chapter on a right-hand page. If a chapter's length is even, the page after it may not fit: it says so, and leaves a blank or drops an ad.
+3. **Take the end notes out** (Ken, December 29): "From the mind of Ken Wheadon, The Wonderful Town of Cranberry Hills" and the motion capture credit. Page 2 of the book has them once, for everything. The rule is in [../PANEL-GUIDE.md](../PANEL-GUIDE.md).
+4. If a balloon crosses the safe line, or the last story page carries the credit, add the pages to `build/letter.py` and run it. White page backgrounds; dark only for flashbacks.
+5. In `build/pages.py`: its case report (`CASES`), its tally rows, its residents, its picture on the contents (`art_`), and noises worth a line.
+6. `python build/pages.py && python build/build.py OUT.pdf 110 72`. `plan.py` puts every chapter on a right-hand page. If a chapter's length is even, the page after it may not fit: it says so, and leaves a blank or drops an ad.
 
 ## What was changed in chapters 7 and 8 for the book
 
@@ -60,7 +61,7 @@ In `chapters/`, made by `build/letter.py`; the chapter files themselves are unto
 
 In Farty Boys, pages 256, 257, 258 and 285 are lettered again for the same reason: whole balloons inside the safe line.
 
-Chapter 9's last page (126) still carries the "From the mind of" credit, which chapters 7 and 8 lost for the book: letter it again without it when its finished art is here.
+Chapter 9's last page (126) has lost its end note too: `rough-fix/market-price/35.png` replaces the rough page. When the finished art of chapter 9 is here, run `build/letter.py 9`; a small stray curve on his coat, low in the middle, comes out from under the note and can be painted white. Chapters 11 and 12 have no end note.
 
 Chapters 9, 11 and 12 come from their rough PDFs, so they are not lettered again yet. Check the safe line when their finished pages arrive: add them to `build/letter.py` if needed. Their pictures on the contents, case reports and residents are cut from rough pages (`page:` in `build/pages.py`); change them to inked pictures then.
 

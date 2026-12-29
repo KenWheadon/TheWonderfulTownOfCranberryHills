@@ -1,8 +1,9 @@
 """rough.py : the approved rough pages of a chapter, taken out of its rough PDF and set on the book's page size, in ../rough/NAME/ (not in git).
 
 plan.py runs it by itself when a chapter has no finished pages in ../../pages/NAME/ yet. The finished pages take over as soon as they are
-there. Good for the review copy only: build.py stops at 300 dpi while a chapter is still rough."""
-import io, os
+there. A page in ../rough-fix/NAME/ takes the place of the one in the PDF: a rough page that the book needs different, such as one without its end note.
+Good for the review copy only: build.py stops at 300 dpi while a chapter is still rough."""
+import os, shutil
 import pikepdf
 from PIL import Image
 W, H, B = 2138, 3075, 37.5      # the print file, and its bleed: top, bottom and the outside edge
@@ -23,7 +24,9 @@ def lay(im, right):
     return o
 def make(pdf, out):
     """a chapter always starts on a right-hand page, so its even pages are right"""
-    if os.path.isdir(out) and os.path.getmtime(out) > os.path.getmtime(pdf): return out
+    fix = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../rough-fix', os.path.basename(out)); F = [os.path.join(fix, f) for f in sorted(os.listdir(fix))] if os.path.isdir(fix) else []
+    if os.path.isdir(out) and os.path.getmtime(out) > max(os.path.getmtime(f) for f in [pdf, *F]): return out
     os.makedirs(out, exist_ok=True)
     for i, im in enumerate(pages(pdf)): lay(im, i % 2 == 0).save(f'{out}/{i:02d}.png', compress_level=1)
+    for f in F: shutil.copyfile(f, f'{out}/{os.path.basename(f)}')
     os.utime(out); print('rough pages', os.path.basename(out)); return out
