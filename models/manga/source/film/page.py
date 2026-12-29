@@ -39,7 +39,7 @@ class Pg:
             for i in range(m*2): an=math.pi*i/m+r.uniform(-.05,.05); e=(1.0 if i%2 else r.uniform(1.20,1.42) if kind=='shout' else r.uniform(1.10,1.2)); q.append((cx+a*e*math.cos(an),cy+b*e*math.sin(an)))
         else:
             for i in range(90): an=2*math.pi*i/90; c,q_=math.cos(an),math.sin(an); e=2/2.5; q.append((cx+a*abs(c)**e*math.copysign(1,c),cy+b*abs(q_)**e*math.copysign(1,q_)))
-        if s.rec and BOOK in('11','13','14'):      # the whole balloon stays in the safe area, not only its words
+        if s.rec and BOOK in('11','13','14','15'):      # the whole balloon stays in the safe area, not only its words
             X,Y=[p[0] for p in q],[p[1] for p in q]; e=size*.07; ox=max(0,trim.SAFE+e-min(X))-max(0,max(X)-(PW-trim.SAFE-e)); oy=max(0,trim.SAFE+e-min(Y))-max(0,max(Y)-(PH-trim.SAFE-e)); cx+=ox; cy+=oy; q=[(x+ox,y+oy) for x,y in q]; w0=s.rec[-1]; w0['box']=[round(w0['box'][i]+(oy if i%2 else ox)) for i in range(4)]; w0['balloon']=[round(min(X)+ox),round(min(Y)+oy),round(max(X)+ox),round(max(Y)+oy)]
         T=None
         if tip:
