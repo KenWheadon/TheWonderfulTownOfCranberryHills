@@ -2,7 +2,7 @@
 
 **Approved on December 29, 2026: all 36 pages and every line, as in [the rough PDF](../../market-price-chapter-9-rough.pdf). The 300 dpi render is on hold: do not start it until Ken asks for it. It is part of the final stage, one pass for everything.**
 
-After that approval Ken asked for one change, an officer's face (last note below). It is drawn; Ken has not seen it yet.
+After that approval Ken asked for one change, an officer's face (last note below), and then called the chapter perfect.
 
 ## Done
 
