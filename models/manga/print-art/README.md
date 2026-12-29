@@ -21,3 +21,5 @@ Needs `numpy pillow opencv-python img2pdf`.
 `farty-boys/` holds the same for the second bonus comic. Its commands are the same with `filmfb`, `~/w/artfb`, `~/w/pagesfb` and `fb`.
 
 `chapter-8/` holds the same for Root Cause. Its commands are the same with `film8`, `~/w/art8`, `~/w/pages8`, `8` and `Root Cause`.
+
+`chapter-9/` holds the same for Market Price. Its commands are the same with `film9`, `~/w/art9`, `~/w/pages9`, `9` and `Market Price`.

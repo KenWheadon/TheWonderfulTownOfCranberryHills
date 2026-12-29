@@ -138,3 +138,18 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - It has the last place in `SPAN` in `trim.py`, after Fresh Pasta, so no other page number moved.
 - Pictures with everybody in them need about 4 GB: render two at once, the others three.
 - The inked pictures are in [`print-art/farty-boys`](../../print-art/), so the words can change without a render.
+
+## Chapter 9, Market Price
+36 pages with the cover, 89 panels, in `film9/`, made from the finished film's scenes. Set up `market-price` with `setup_film.py`, rename its `film/` to `film9/`, lay `source/film9/` over it, and link the shared scripts from `source/film/` into it. `BOOK` is `9`. `film9/film.py` and `hunt.py` are the film's with the places for the lettering added; `market.py` has a price board and a coat that read in ink.
+
+- The chapter is in Volume 2, so its page numbers start at 91 (`FIRST` in `trim.py`). Change that number if the plan of the book changes, and run `page.py` again. Nothing needs a render.
+- Red is for him, his last bullet, the noisy man's things, the prices, the crime line and the fire. `burn` in a panel makes the sky glow, from the first page until the BANG. After it the sky is black, except for a rest of the glow on page 33.
+- `flat={'Asphalt':.13}` in a panel gives a material one even tone, for a calmer ground.
+- The burglars' and the mime's stripes are read off the cloth's own colours. The police wear the same cut in black, so do not paint that suit one colour.
+- `turns.plain(...)` hides everything that is made of a material, such as a cymbal in front of a face.
+- The bang is drawn in `letters.py`: `bangs()` for the shot, `wave()` for the rings that go through the street and over the city.
+- `lw=.62` on panels with a whole body of noodles. With thicker lines hundreds of strands close up and go black.
+- Shrimp is on the left and whoever he talks to is on the right, also in the close-ups.
+- A picture that reaches full size takes 500 MB on disk before it is inked. Render five, ink them, then the next five.
+- Words that the film does not have: "One button. One noodle." and "I went to see the chief." (page 8), "Lint" and "Button" (7), "Let's find out." (26), "Give me back my sack!" and "Which one?" (31), "It rained that night." and the officer's "Yummy!" (33).
+- The inked pictures are in [`print-art/chapter-9`](../../print-art/), so the words can change without a render.
