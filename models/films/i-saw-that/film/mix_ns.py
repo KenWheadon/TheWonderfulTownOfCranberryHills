@@ -2,7 +2,7 @@
 import sys,os,subprocess,numpy as np, bpy
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from shots import SHOTS,START,TOTAL
-SRC=os.path.expanduser('/home/claude/w/i-saw-that/') if os.path.exists(os.path.expanduser('/home/claude/w/i-saw-that/vo')) else H+'/'
+SRC=os.path.expanduser('~/w/') if os.path.exists(os.path.expanduser('~/w/vo')) else H+'/'
 SR=44100; N=int(TOTAL*SR); rng=np.random.default_rng(3); T=lambda s,t:START[s]+t
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{SRC}{p}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
 fx,mu,vo=(np.zeros((N,2)) for _ in range(3))

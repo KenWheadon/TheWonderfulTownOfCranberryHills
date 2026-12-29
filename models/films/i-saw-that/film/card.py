@@ -14,6 +14,6 @@ BONK=5.32
 def pic(t):
     a=0 if t<BONK else 11*math.exp(-(t-BONK)*2.2)*math.sin((t-BONK)*19); q=SG.rotate(a,Image.BICUBIC,center=(SG.width/2,14*K),expand=False) if 0 else None
     pad=Image.new('RGBA',(300*K,300*K),(0,0,0,0)); pad.paste(SG,(55*K,20*K)); pad=pad.rotate(a,Image.BICUBIC,center=(150*K,34*K)).resize((300,300),Image.LANCZOS); im=BG.copy(); im.paste(pad,(W//2-150,22),pad); k=min(1,t/.35,max(0,(s['s']-t)/.4)); return Image.blend(Image.new('RGB',(W,H)),im,k)
-n=round(s['s']*24); o=os.path.expanduser('/home/claude/w/i-saw-that/out/draft/S72'); b=os.path.expanduser('/home/claude/w/i-saw-that/out/board/S72'); [os.makedirs(x,exist_ok=True) for x in(o,b)]
+n=round(s['s']*24); o=os.path.expanduser('~/w/out/draft/S72'); b=os.path.expanduser('~/w/out/board/S72'); [os.makedirs(x,exist_ok=True) for x in(o,b)]
 for i in range(n): pic(i/24).save(f'{o}/{i+1:04d}.png',compress_level=1)
 pic(3.).save(f"{b}/{min(n,round(s['board'][-1]*24)+1):04d}.png")

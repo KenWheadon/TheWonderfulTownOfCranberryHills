@@ -38,7 +38,7 @@ class Clip:
     def sample(s,t):
         f=min(max(t/s.dt,0),s.n-1.001); a=int(f); u=f-a; R=s.D[a]*(1-u)+s.D[a+1]*u; U,_,V=np.linalg.svd(R)
         return s.P[a]*(1-u)+s.P[a+1]*u, U@V
-CM='/home/claude/w/i-saw-that/cmu/data/'; CACHE=os.path.expanduser('/home/claude/w/i-saw-that/mocap/')
+CM='~/w/cmu/data/'; CACHE=os.path.expanduser('~/w/mocap/')
 def clip(name):
     os.makedirs(CACHE,exist_ok=True); p=CACHE+name+'.pkl'
     if os.path.exists(p): return pickle.load(open(p,'rb'))

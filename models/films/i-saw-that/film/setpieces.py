@@ -1,7 +1,7 @@
 """The grocery store, parking lot, carts, corral, cars and $100 bill."""
 import bpy, math, os, random, numpy as np
 from mathutils import Vector, Matrix
-DL='/home/claude/w/i-saw-that/dl/'; HERE=os.path.dirname(os.path.abspath(__file__))
+DL='~/w/dl/'; HERE=os.path.dirname(os.path.abspath(__file__))
 def link(o): bpy.context.scene.collection.objects.link(o); return o
 def mat(name,col=(.8,.8,.8),rough=.5,metal=0.,emit=0,**k):
     m=bpy.data.materials.new(name); m.use_nodes=True; p=m.node_tree.nodes['Principled BSDF']

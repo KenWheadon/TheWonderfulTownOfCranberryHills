@@ -1,6 +1,6 @@
 """cuts the raw recordings in vo/raw into the film's lines, and writes words.json for the lips. A line is a list of (start, end, words) in the raw file."""
 import subprocess,json,os
-H=os.path.dirname(os.path.abspath(__file__)); VO=os.path.expanduser('/home/claude/w/i-saw-that/vo/')
+H=os.path.dirname(os.path.abspath(__file__)); VO=os.path.expanduser('~/w/vo/')
 L=dict(
 v1=('A',[(.27,2.07,'somecasescometoyou'),(2.81,3.34,'thisone'),(3.78,4.72,'wasalreadyhome')]),
 s2=('A',[(5.95,6.43,'honey'),(6.80,7.38,'imhome')]),

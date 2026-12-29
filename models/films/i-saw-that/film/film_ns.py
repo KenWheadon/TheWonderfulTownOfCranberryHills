@@ -216,7 +216,7 @@ def region(R,res,margin=22):
 BUILD=[build]
 def main():
     from PIL import Image
-    p=argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--region',action='store_true'); p.add_argument('--shot'); p.add_argument('--at'); p.add_argument('--out',default=os.path.expanduser('/home/claude/w/i-saw-that/out')); p.add_argument('--res'); p.add_argument('--spp',type=int); p.add_argument('--threads',type=int,default=0); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--region',action='store_true'); p.add_argument('--shot'); p.add_argument('--at'); p.add_argument('--out',default=os.path.expanduser('~/w/out')); p.add_argument('--res'); p.add_argument('--spp',type=int); p.add_argument('--threads',type=int,default=0); a=p.parse_args()
     if a.res: QUALITY[a.mode]['res']=tuple(map(int,a.res.split('x')))
     if a.spp: QUALITY[a.mode]['spp']=a.spp
     for shot in SHOTS:

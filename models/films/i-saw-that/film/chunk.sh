@@ -1,5 +1,5 @@
 # chunk.sh [SKIP ids...]: draft render, three shots at once, one process per shot; safe to stop and start again
-cd /home/claude/w/i-saw-that; SKIP="$*" .venv/bin/python - 2>/dev/null <<'P' | grep '^S' | xargs -P3 -I{} sh -c '.venv/bin/python film/film.py draft --shot {} --threads 2 >> log/d_{}.log 2>&1 || echo {} >> log/fail.txt'
+cd ~/w; SKIP="$*" .venv/bin/python - 2>/dev/null <<'P' | grep '^S' | xargs -P3 -I{} sh -c '.venv/bin/python film/film.py draft --shot {} --threads 2 >> log/d_{}.log 2>&1 || echo {} >> log/fail.txt'
 import bpy,sys,os; sys.path.insert(0,'film')
 from shots import SHOTS
 for s in sorted(SHOTS,key=lambda s:-s['s']):

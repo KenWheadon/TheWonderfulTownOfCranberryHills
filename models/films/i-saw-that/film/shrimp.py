@@ -52,7 +52,7 @@ def shrimp(hat=True,wet=0,lady=False,shape=None,dress=None,neck=False,plain=Fals
         def hide(s): B=C.to_blender(s.P); z=s.rig.data.bones['Neck'].head_local.z; return (B[:,2]>z+.005)&(np.abs(B[:,0])<.13)
     if shape: suit.update(shape=shape)
     h=FO.Folk(dict(suit,hide=hide,dress=dress if dress else [('outfit_toigo_halter_dress_midi',cloth((.42,.012,.022),rough=.45),None),('shoes_shoes04',None,None)] if lady else [('outfit_toigo_male_double-breasted_suit',cloth((.40,.27,.145),normal=.7),None),('shoes_shoes01',Q.cloth((.035,.016,.008),rough=.25),None)])); B=h.rig.data.bones; nk=B['Neck'].head_local; O=V((0,nk.y+.006,nk.z+.012-drop)); h.eo=O; oo=np.array(O); sk=shell()
-    f=os.path.expanduser('/home/claude/w/i-saw-that/t/shrimp.pkl'); os.makedirs(os.path.dirname(f),exist_ok=True)
+    f=os.path.expanduser('~/w/t/shrimp.pkl'); os.makedirs(os.path.dirname(f),exist_ok=True)
     if not os.path.exists(f): pickle.dump(build(),open(f,'wb'))
     v,F=pickle.load(open(f,'rb')); lay=lambda P:P+oo
     line=MOUTHZ-.006*np.sin(np.clip((-v[:,1]-.05)/.13,0,1)*pi); fwd=np.clip((-v[:,1]-.045)/.03,0,1); jw=np.where(v[:,2]<line,1.,0)*fwd*np.clip((v[:,2]-.09)/.05,0,1)

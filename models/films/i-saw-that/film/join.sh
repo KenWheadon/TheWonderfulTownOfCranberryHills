@@ -1,6 +1,6 @@
 #!/bin/bash
 # join.sh: check every picture is there, add the flash and the credits, and make the movie with its sound, under 20 MB
-cd /home/claude/w/i-saw-that && .venv/bin/python - <<'P' || exit 1
+cd ~/w && .venv/bin/python - <<'P' || exit 1
 import bpy,sys,os; sys.path.insert(0,'film')
 from shots import SHOTS
 from PIL import Image,ImageDraw,ImageFont
@@ -11,14 +11,14 @@ for s in SHOTS:
     if m: print(s['id'],'missing',len(m),'of',n); bad=1; continue
     for i in range(n):
         t=i/24; q=f"out/title/{s['id']}_{i+1:04d}.png"
-        if s['id']=='S26':
+        if s['id']=='S24':
             im=Image.open(f[i]).convert('RGB'); a=max(0,min(1,(t-1.2)/.5)); o=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(o); d.rectangle((0,404,768,432),fill=(20,8,6,int(190*a))); d.text((384,418),'Motion capture data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.',font=F,anchor='mm',fill=(245,238,225,int(255*a))); im=Image.alpha_composite(im.convert('RGBA'),o).convert('RGB'); e=max(0,(t-4.6)/.35); im=Image.blend(im,Image.new('RGB',im.size),min(1,e)); im.save(q,compress_level=1); f[i]=q
         if s['id']=='S01' and t<.6: Image.blend(Image.new('RGB',(768,432)),Image.open(f[i]).convert('RGB'),t/.6).save(q,compress_level=1); f[i]=q
     L+=f
 if not bad: [os.symlink(os.path.abspath(x),f'out/seq/{i:05d}.png') for i,x in enumerate(L)]
 print(len(L),'pictures',len(L)/24,'s'); sys.exit(bad)
 P
-N=$(ls out/seq | wc -l); BR=$(python3 -c "print(int(18.4*8e6/($N/24)/1000-133))"); O=out/fresh-pasta-draft.mp4; echo "$N pictures at $BR kbit/s"
+N=$(ls out/seq | wc -l); BR=$(python3 -c "print(int(18.4*8e6/($N/24)/1000-133))"); O=out/i-saw-that-draft.mp4; echo "$N pictures at $BR kbit/s"
 X="-frames:v $N -vf format=yuv420p -c:v libx264 -preset slow -b:v ${BR}k -maxrate $((BR*3))k -bufsize $((BR*4))k -passlogfile out/pass"
 ffmpeg -v error -y -framerate 24 -i out/seq/%05d.png $X -pass 1 -an -f null /dev/null && ffmpeg -v error -y -framerate 24 -i out/seq/%05d.png -i out/mix.wav $X -pass 2 -c:a aac -b:a 128k -movflags +faststart $O
 ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration:format=size -of csv=p=0 $O

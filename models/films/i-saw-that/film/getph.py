@@ -1,6 +1,6 @@
 import json,urllib.request,os,sys
 import os.path
-DL=os.path.expanduser('/home/claude/w/i-saw-that/dl/')
+DL=os.path.expanduser('~/w/dl/')
 def g(u):
     return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'blender-film/1.0'}),timeout=120).read()
 def tex(a,res='2k'):

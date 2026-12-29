@@ -1,7 +1,7 @@
 """Shared helpers: materials, boxes, imports, skinned creatures."""
 import bpy, math, os, random, numpy as np
 from mathutils import Vector, Matrix, Quaternion
-DL=os.environ.get('FILM_DL',os.path.expanduser('/home/claude/w/i-saw-that/dl/')); HERE=os.path.dirname(os.path.abspath(__file__))
+DL=os.environ.get('FILM_DL',os.path.expanduser('~/w/dl/')); HERE=os.path.dirname(os.path.abspath(__file__))
 def link(o): bpy.context.scene.collection.objects.link(o); return o
 def empty(n='e',at=(0,0,0),turn=0): e=link(bpy.data.objects.new(n,None)); e.location=at; e.rotation_euler=(0,0,math.radians(turn)); return e
 def sm(x): x=min(1,max(0,x)); return x*x*(3-2*x)

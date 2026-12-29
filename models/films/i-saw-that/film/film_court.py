@@ -98,7 +98,7 @@ def build(shot,mode,frames):
     r.use_motion_blur=mode!='board' and shot['id'] in('S10','S11','S12','S14','S17','S22'); r.motion_blur_shutter=.4; v=sc.view_settings; v.view_transform='AgX'; v.look='AgX - Medium High Contrast'; v.exposure=shot.get('exposure',.35); r.image_settings.file_format='PNG'; r.image_settings.compression=15
     return sc,N
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--shot'); p.add_argument('--at'); p.add_argument('--out',default=os.path.expanduser('/home/claude/w/i-saw-that/out')); p.add_argument('--res'); p.add_argument('--spp',type=int); p.add_argument('--threads',type=int,default=0); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--shot'); p.add_argument('--at'); p.add_argument('--out',default=os.path.expanduser('~/w/out')); p.add_argument('--res'); p.add_argument('--spp',type=int); p.add_argument('--threads',type=int,default=0); a=p.parse_args()
     if a.res: QUALITY[a.mode]['res']=tuple(map(int,a.res.split('x')))
     if a.spp: QUALITY[a.mode]['spp']=a.spp
     for shot in SHOTS:

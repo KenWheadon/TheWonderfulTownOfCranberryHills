@@ -188,11 +188,13 @@ def extras(shot,A,fr,T,key,hide,THING):
             t=T(f); z=curve(k['z'],t) if isinstance(k.get('z'),list) else k.get('z',0); r=k.get('rock',lambda t:0)(t); nd=k.get('nod',lambda t:0)(t)
             key(o,Tr(V((*k['at'][:2],k['at'][2]+z)))@R_(math.radians(k.get('yaw',0))+r,'Z')@R_(math.radians(k.get('up',0))+nd,'X'),f); hide(o,sh[0]<=t<sh[1],f)
     if 'spit' in shot:
-        k=shot['spit']; a=A[k['who']]; dr=Q.prim('sph',V((0,0,0)),(.022,.022,.028),M_('Spit',(.85,.88,.86),.02,Transmission_Weight=.85,Coat_Weight=1.),bevel=0,seg=16); t0=k['t']; d=.30
-        for f in fr:
-            t=T(f); u=(t-t0)/d; m=a.mouth(t0)
-            if u<0: key(dr,Tr(m),f,.001); continue
-            u=min(1,u); p=m.lerp(V(k['to']),u)+V((0,0,.10*sin(pi*u))); key(dr,Tr(p),f,1. if u<1 else .001)
+        k=shot['spit']; a=A[k['who']]; z=k.get('size',1.); d=.30
+        for j in range(k.get('drops',1)):   # drops after the first trail it, smaller
+            q=z*(1-.25*j); dr=Q.prim('sph',V((0,0,0)),(.022*q,.022*q,.028*q),M_('Spit',(.85,.88,.86),.02,Transmission_Weight=.85,Coat_Weight=1.),bevel=0,seg=16); t0=k['t']+.05*j
+            for f in fr:
+                t=T(f); u=(t-t0)/d; m=a.mouth(k['t'])
+                if u<0: key(dr,Tr(m),f,.001); continue
+                u=min(1,u); p=m.lerp(V(k['to']),u)+V((0,0,.10*sin(pi*u))); key(dr,Tr(p),f,1. if u<1 else .001)
     if 'splash' in shot:
         t0,p=shot['splash']; FD.puff(fr,T,t0,V(p),.22,9,7,(.16,.10,.05),life=.7)
         r=random.Random(8)

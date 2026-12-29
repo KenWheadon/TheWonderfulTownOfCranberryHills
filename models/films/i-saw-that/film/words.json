@@ -1,1 +1,146 @@
-{"c1": [[0.05, 1.55, "one large pepperoni"]], "c2": [[0.05, 1.17, "okay okay"], [1.52, 2.63, "ill do it again"]], "c3": [[0.05, 0.78, "jeez"], [1.13, 2.73, "no spitting apparently"]], "c4": [[0.05, 1.96, "this guy doesnt like my spit"]], "c5": [[0.05, 1.02, "oh jeez"], [1.37, 4.72, "this guy really doesnt like dirt and mud in his pizza"]], "c6": [[0.05, 0.69, "fine"], [1.04, 2.69, "no trash pizza for him"]], "c7": [[0.05, 1.01, "turn around"]], "c8": [[0.05, 1.55, "youre facing the window"]], "c9": [[0.05, 0.69, "next"]], "e1": [[0.32, 2.32, "one large pepperoni please"]], "e2": [[0.48, 1.6, "i saw that"]], "e3": [[0.28, 1.44, "i saw that"]], "e4": [[0.08, 1.52, "i saw that"]], "e6": [[0.08, 1.44, "i saw that"]], "e7": [[0.32, 2.48, "i saw everything"]], "p1": [[0.24, 1.24, "one large"], [1.44, 2.64, "everything on it"]]}
+{
+ "c1": [
+  [
+   0.05,
+   1.55,
+   "one large pepperoni"
+  ]
+ ],
+ "c2": [
+  [
+   0.05,
+   1.17,
+   "okay okay"
+  ],
+  [
+   1.52,
+   2.63,
+   "ill do it again"
+  ]
+ ],
+ "c3": [
+  [
+   0.05,
+   0.78,
+   "jeez"
+  ],
+  [
+   1.13,
+   2.73,
+   "no spitting apparently"
+  ]
+ ],
+ "c4": [
+  [
+   0.05,
+   1.96,
+   "this guy doesnt like my spit"
+  ]
+ ],
+ "c5": [
+  [
+   0.05,
+   1.02,
+   "oh jeez"
+  ],
+  [
+   1.37,
+   4.72,
+   "this guy really doesnt like dirt and mud in his pizza"
+  ]
+ ],
+ "c6": [
+  [
+   0.05,
+   0.69,
+   "fine"
+  ],
+  [
+   1.04,
+   2.69,
+   "no trash pizza for him"
+  ]
+ ],
+ "c7": [
+  [
+   0.05,
+   1.01,
+   "turn around"
+  ]
+ ],
+ "c8": [
+  [
+   0.05,
+   1.55,
+   "youre facing the window"
+  ]
+ ],
+ "c9": [
+  [
+   0.05,
+   0.69,
+   "next"
+  ]
+ ],
+ "e1": [
+  [
+   0.32,
+   2.32,
+   "one large pepperoni please"
+  ]
+ ],
+ "e2": [
+  [
+   0.48,
+   1.6,
+   "i saw that"
+  ]
+ ],
+ "e3": [
+  [
+   0.28,
+   1.44,
+   "i saw that"
+  ]
+ ],
+ "e4": [
+  [
+   0.08,
+   1.52,
+   "i saw that"
+  ]
+ ],
+ "e6": [
+  [
+   0.08,
+   1.44,
+   "i saw that"
+  ]
+ ],
+ "e7": [
+  [
+   0.32,
+   2.48,
+   "i saw everything"
+  ]
+ ],
+ "p1": [
+  [
+   0.24,
+   1.24,
+   "one large"
+  ],
+  [
+   1.44,
+   2.64,
+   "everything on it"
+  ]
+ ],
+ "p2": [
+  [
+   0.08,
+   2.08,
+   "could i get extra spit"
+  ]
+ ]
+}
