@@ -31,7 +31,7 @@ Tone rules from the creator:
 3. Bring in other characters and sets by copying their module from the film named in [CODE-INDEX.md](CODE-INDEX.md), with the modules it imports. Prefer the newest film that has it.
 4. Add branches to `build()` in `film.py` for new sets and actions.
 
-Good starting points: `second-opinion` for Shrimp Detective, night streets and offices; `noise-complaint` for townspeople, a library and the police; `root-cause` for outdoors at night, caves and a talking tree; `farty-boys` for a song, singing and dancing on the beat; `market-price` for flames, a shock wave and raining spaghetti; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
+Good starting points: `second-opinion` for Shrimp Detective, night streets and offices; `noise-complaint` for townspeople, a library and the police; `root-cause` for outdoors at night, caves and a talking tree; `farty-boys` for a song, singing and dancing on the beat; `market-price` for flames, a shock wave, raining spaghetti, noodles that get slurped and a face in horror; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
 
 ## Files in a film folder
 
@@ -73,10 +73,14 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - Fast small objects smear. Set a short shutter on that shot, for example `shutter=.12`.
 - One moment on one person is one shot. Two shots in a row with the same framing show small jumps at the cut, because sways, glances and faces start again at each shot's 0. Join them into one shot, or change the framing plainly. In Fresh Pasta, eyes shut, "Hold it" and the flash became one 5.2-second shot.
 - Mouths must move with the voice. For each speaker, render the middle of a line and a pause: open in one, shut in the other. In the first Wanted the children's mouths ran a second or two beside their voices. Small faces need wider mouth shapes and a closer shot when they talk.
+- A motion clip that ends leaves a runner standing or jogging on the spot. Look at the last second of every walk and run. `loop=1` on a person (`Loop` in [`mocap.py`](films/market-price/film/mocap.py)) repeats the last whole stride.
+- When a thing changes hands, show both hands on it. In [`hunt.py`](films/market-price/film/hunt.py), `to=('w','Left',3.45)` on a sack passes it to somebody else, and `snatch` lets one person slurp a noodle out of another's hand. If two things cross, pass them at different heights, so that both stay in view.
+- In an extreme close-up the small sway of a body carries the face out of the picture. Look at the last frames, and let the camera drift with the head.
 - Text that matters gets a close shot, held long enough to read it aloud once. After that, show the same prop wide and short.
 
 **Pace**
 - Mood Lighting was cut three times. Shots of 4.3 seconds on average did not hit, 2.5 was too tight, and about 3 was right. Cut the talk around a gag, and leave a second after it.
+- A line can run on into the next picture. Put it in the first shot's `vo` only, end that shot in the middle of the sentence, and show the listener: in [Market Price](films/market-price/) the chief talks on while Shrimp Detective slurps. Leave the line out of the second shot, or it is heard twice.
 - When you are told to study another film, take its structure, not its surface. Noise Complaint has sudden loud jumps because it is about noise. Copied into Mood Lighting with added explosion sounds, they had to come out again.
 
 **Cutting to music** (optional, for a film with a song or a strong beat; from [Farty Boys](films/farty-boys/), whose energy and timing the creator loved)
@@ -93,6 +97,8 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - Open with one plain line that says what is at stake ("When I was seven, I had one rule."). The first draft's opening, without it, was not understood.
 - Send the new storyboard after each round of notes, before rendering again, and render only the shots that changed.
 - `mix.py` and `join.sh` name shots by id (`T('S20',.55)`, the end credit on the last shot). After you add, join or remove a shot, search both files for every id and move it, then look at the first and last seconds of the film. Fresh Pasta's credit once landed on the wrong shot this way.
+- Before you send a finished film, look at it as the creator would: does every action that is mentioned happen on screen, does every person keep moving, is the speaker's face in view for a short line, is the last shot the funniest? The [table of changes to Market Price](../STORY-GUIDE.md#what-two-rounds-of-notes-did-to-one-film) shows what to look for.
+- Cutting is cheap. Taking out a shot or ending it sooner needs no new pictures, only new ids, sound and joining.
 - When the ids move, rename the finished picture folders in `out/draft/` to match instead of rendering them again.
 
 **Speed**, measured on a 4-core machine with no graphics card
@@ -105,6 +111,8 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 **Sound**
 - Master every render for a phone, recuts and single fixed shots too: voices clear above music and effects, the whole film even and loud, about -14 LUFS. [AVATAR-FILMS.md](AVATAR-FILMS.md#sound-that-works-on-a-phone) has the recipe. Older `mix.py` files aim for -15 and do not check each line, so do not copy their last step.
 - Very short lines get lost. "That's when they raid." could not be understood; "That's when, they raid the house.", slower, could. If you cannot listen, transcribe each finished line with a speech recognizer if you have one, and say in your report that nobody has heard it.
+- Run the speech recogniser over the finished mix too, scene by scene, not only over the single lines.
+- `mix.py` prints how loud voices, effects and music are in each shot. An effect that carries a joke must not be far below the crowd: the first "Yummy" slurp was 17 dB under it and could not be heard.
 - Shot start times must add up rounded picture counts, or the sound drifts.
 - Cut long voice recordings by loudness, not by transcript times. See [VOICES.md](VOICES.md).
 - In a two-pass ffmpeg encode, give both passes the same number of frames, and feed a numbered image sequence. A list file lost the last frames.
