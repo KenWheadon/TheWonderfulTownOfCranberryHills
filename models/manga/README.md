@@ -11,6 +11,7 @@
 | 7 | [Noise Complaint](noise-complaint-chapter-7.pdf) | [noise-complaint](../films/noise-complaint/) |
 | 8 | [Root Cause](root-cause-chapter-8.pdf) | [root-cause](../films/root-cause/) |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
+| Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 
 **A new chapter starts as a storyboard, then becomes a film, and is drawn only when the film is approved.** The steps are in [AGENTS.md](../../AGENTS.md#storyboard-then-film-then-graphic-novel).
 
