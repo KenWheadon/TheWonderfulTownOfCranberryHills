@@ -1,11 +1,12 @@
 {
  "total": 262,
  "numbers": {
-  "no number": 4,
+  "no number": 3,
   "number": 15,
   "busy": 82,
   "ok": 151,
-  "none": 10
+  "none": 10,
+  "blank": 1
  },
  "pages": [
   {
@@ -18,8 +19,8 @@
   {
    "page": 2,
    "kind": "bk",
-   "what": "dedication",
-   "file": "models/manga/book/pages/dedication.png",
+   "what": "copyright",
+   "file": "models/manga/book/pages/copyright.png",
    "number": "no number"
   },
   {
@@ -1837,10 +1838,10 @@
   },
   {
    "page": 262,
-   "kind": "bk",
-   "what": "copyright",
-   "file": "models/manga/book/pages/copyright.png",
-   "number": "no number"
+   "kind": "blank",
+   "what": "blank",
+   "file": null,
+   "number": "blank"
   }
  ]
 }

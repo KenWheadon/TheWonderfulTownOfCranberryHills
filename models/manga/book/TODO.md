@@ -42,7 +42,7 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 | Page | What | Source | State |
 |---|---|---|---|
 | 1 | Title page | `pages/title.png` | redesigned Dec 29 (full-page picture, logo over it), for Ken's look |
-| 2 | Dedication: for Jessy-jean Kafka | `pages/dedication.png` | Dec 29, Ken's words, for his look (`build/pages1.py`) |
+| 2 | Copyright, credits and dedication | `pages/copyright.png` | police evidence log; dedication to Jessy-jean Kafka in its own box at the foot (Ken, Dec 29), for his look |
 | 3 | Contents | `pages/contents.png` | done (bottom line updated, `build/pages3.py`) |
 | 4 | Splash: Welcome to Cranberry Hills | `pages/splash.png` | done; Melikoi taken out Dec 29 (spoiler) |
 | 5–30 | Ch 1 Al Dente | `pages/al-dente/` | chapter |
@@ -63,7 +63,7 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 | 258 | About the author | `pages/author.png` | photos in place in the review copy; the page with photos is kept out of this public repo until Ken says (copy in the project's shared folder) |
 | 259 | Thank you / Case closed | `pages/thanks.png` | first draft |
 | 260–261 | How to read the sounds (sound effects guide) | `pages/sfx1.png`, `pages/sfx2.png` | done; page refs checked |
-| 262 | Copyright and credits | `pages/copyright.png` | moved here from page 2 on Dec 29 for the dedication; police evidence log design |
+| 262 | Blank | | pure white, no number |
 
 Chapter starts are odd pages: 5, 31, 61, 97, 139, 177, 223. The back runs 252–262. If the page count changes, check that this still holds.
 
