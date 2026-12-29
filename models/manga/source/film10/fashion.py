@@ -29,8 +29,15 @@ def dip(h,col,z,stripe=None):
     m=h.parts['body'].data.materials[0]; t=m.node_tree; n,L=t.nodes,t.links; p=n['Principled BSDF']; old=p.inputs['Base Color'].links[0].from_socket
     if 'rest' not in h.parts['body'].data.attributes: FO.attrs(h.parts['body'])
     a=attr(t); q=n.new('ShaderNodeSeparateXYZ'); L.new(a.outputs['Vector'],q.inputs[0]); last=old
-    for zz,c in((z,col),)+((((z-.025),stripe),((z-.045),col),((z-.065),stripe),((z-.085),col)) if stripe else ()):
+    for zz,c in((z,col),):
         g=n.new('ShaderNodeMath'); g.operation='LESS_THAN'; g.inputs[1].default_value=h.ground+zz; L.new(q.outputs[2],g.inputs[0]); x=n.new('ShaderNodeMix'); x.data_type='RGBA'; L.new(g.outputs[0],x.inputs[0]); L.new(last,x.inputs[6]); x.inputs[7].default_value=(*c,1); last=x.outputs[2]
+    if stripe:      # rings down the leg and along the foot
+        def nd(op,x,y):
+            m=n.new('ShaderNodeMath'); m.operation=op; L.new(x,m.inputs[0])
+            if isinstance(y,float): m.inputs[1].default_value=y
+            else: L.new(y,m.inputs[1])
+            return m.outputs[0]
+        ring=nd('LESS_THAN',nd('MODULO',nd('ADD',nd('ADD',q.outputs[1],q.outputs[2]),10.),.040),.020); on=nd('MULTIPLY',ring,nd('LESS_THAN',q.outputs[2],float(h.ground+z))); x=n.new('ShaderNodeMix'); x.data_type='RGBA'; L.new(on,x.inputs[0]); L.new(last,x.inputs[6]); x.inputs[7].default_value=(*stripe,1); last=x.outputs[2]
     L.new(last,p.inputs['Base Color']); p.inputs['Subsurface Weight'].default_value=.02
 def sandals(h,col=(.16,.075,.03)):
     b=h.rig.data.bones; g=h.ground; m=M_('SandalStrap',col,.55); so=M_('SandalSole',(.05,.035,.025),.8); B=C.to_blender(h.P)[:13380]
@@ -338,7 +345,7 @@ def label(at):
     for s in(-1,1):
         for i in range(12): q=-.074+.0135*i; tube([(x+s*.127,y-.0155,z+q),(x+s*.132,y-.012,z+q+.004)],.0010,th,5)
 def radio():
-    m=M_('RadioP',(.95,.10,.42),.25,Coat_Weight=.8); k=M_('Kit',(.012,.012,.014),.45); L=[box((-.034,-.020,-.075),(.034,.020,.075),m,'rad',.008),prim('cyl',V((.020,0,.125)),(.012,.012,.11),k,bevel=.002),box((-.031,-.0225,.018),(.031,-.019,.062),M_('RadScr',(.01,.02,.015),.15)),text('00:00',(0,-.0232,.040),.0235,ME.emit('RadLed',(.2,1.,.45),4.),(90,0,0),.0002)]
+    m=M_('RadioP',(.95,.10,.42),.25,Coat_Weight=.8); k=M_('Kit',(.012,.012,.014),.45); L=[box((-.034,-.020,-.075),(.034,.020,.075),m,'rad',.008),prim('cyl',V((.020,0,.125)),(.012,.012,.11),k,bevel=.002),box((-.031,-.0225,.018),(.031,-.019,.062),M_('RadScr',(.01,.02,.015),.15)),text('UPDATE',(0,-.0232,.040),.0150,ME.emit('RadLed',(.2,1.,.45),4.),(90,0,0),.0002)]
     L+=[box((-.024,-.0215,-.055+.012*i),(.024,-.0195,-.049+.012*i),k) for i in range(5)]; return group(L,'radio')
 NO.PROP.update(radio=radio,scissors=scissors,photos=photos,ticket=lambda:group([ticket()],'ticketg'),coat=coat)
 def rubble(at,z,seed,col,n=150):

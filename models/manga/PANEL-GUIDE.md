@@ -41,6 +41,20 @@ Either way, show rough, lettered pages first. The full-size render waits until i
 
 **12. Do not copy the film's camera.** Look from the floor or the ceiling, put the gun in our face, go in to one eye, tilt, slant the gutters, let figures break the border. Rules 5 to 8 still come first.
 
+## Every panel earns its place
+
+These come from the creator's notes on the first roughs of Crime of Fashion (chapter 10). The notes were mostly about two things: **panels and lines that told the reader something twice, and jokes that were mentioned but not shown.**
+
+**13. Show each beat once, in its best picture.** Three witnesses said "No" in a group picture, and then the next page showed a close-up of each of them saying nothing. The "No" now sits on each close-up, and the group picture before it is gone. If two panels carry one beat, keep the stronger one and give it the words of both.
+
+**14. Go straight from the talk to the thing.** The man in sandals was seen talking to Shrimp Detective, then his face came, and only then his sandals. The face added nothing. Now he talks, with both lines in one bubble, and the next picture is the sandals.
+
+**15. When the joke is how something looks, go in close and clear everything behind it.** The bait's outfit was in three small panels in a row, in front of a busy street, and nobody could see how bad it was. Give each terrible thing the whole width of the page, on plain red or black, and then show the whole man once.
+
+**16. Show a gag growing before you show its total.** "Take it off", and then a mountain of coats, skipped the fun. Now one coat comes off, "And that one, too", and coat after coat follows while the heap grows behind him. Only then "How many?!" and the mountain. Let one detail climb with every step: the labels say 2006, 2005, 2004, 2003, and at last 1982.
+
+**17. Cut a page that explains what nobody asked.** A whole page told why the Fashion Police had gone after the other victims. They are the fashion police and the victims were badly dressed, so there is no deeper reason to give. If a question comes out of nowhere, first ask whether the page is needed at all, before you write a way into it. Then go straight to the next thing that matters.
+
 ## Words
 
 - The manga may differ from the film, and may add a line when a picture needs it. Say so in the chapter's notes.
@@ -48,6 +62,13 @@ Either way, show rough, lettered pages first. The full-size render waits until i
 - A flashback says when it is, as drily as possible: "Literally two days ago."
 - Prefer a line with a joke or a reason in it to a plain reaction. "Wait" became "Wait... it's not like you to drop a meatball." "Oh, Shrimp Detective" became "Well, that's darn unfortunate."
 - Set up a stunt with a line. "It's just a game. You should see how it plays." Then the sword comes down.
+- Cut a caption that says what the pictures make plain. "I needed the worst dressed man in the city" went, because three close-ups of his outfit say it.
+- Say what "it" is. "Then we cut it off" became "If you won't take it off, we'll cut it off."
+- Count who is meant. There are two officers, so "But the shoes were incredible" became "But their shoes were incredible."
+- Let a caption lean into the next page: "I blended in." / "And waited." / and as the police car pulls up, "And it didn't take long."
+- A surprise from outside must belong to this story's world, and touch what was set up. "It is midnight. Trench coats are back" made no sense. "All units. New fashion update. Trench coats are back in. All expiry tags are null and void" is what a fashion police radio would say, and it undoes the labels.
+- Turn a line toward people, not toward the subject. "Not their bodies. Their outfits." became "Not their bodies. Their feelings." It is funnier, and it does not give the case away on page 2.
+- Let him join in when he is accused. They read out "Monday. Tuesday. Wednesday. Thursday...", and he helps: "Oh, Friday too."
 - The last line pays off something from earlier. "I know." became "I paid forty.", after the $9.99 tag.
 - Titles are capitalized: The Wonderful Town of Cranberry Hills. His name is Shrimp Detective.
 
@@ -62,8 +83,13 @@ Do this on the small roughs, before the full-size render. Fix each no.
 5. Is the thing the line is about in the picture, and the speaker's face clear?
 6. Can you tell what each new object is without knowing the script?
 7. Does anything that moves look as if it moves?
-8. Is any panel only a repeat of the one before? Take it out.
+8. Is any panel only a repeat of the one before, or of the one after? Take it out, and move its words.
 9. Is the last page the strongest picture, and the last line the best one?
+10. Take each page out in your head. If the story still works and no joke is lost, cut it.
+11. Read each caption next to its picture. Does it say anything that the picture does not?
+12. Does every question and every "it" follow from the panel before?
+13. Is the thing that makes a joke funny large, and does it stand out from what is behind it?
+14. Does every pile, crowd or big number have the steps that lead to it?
 
 ## When a chapter goes into a volume
 

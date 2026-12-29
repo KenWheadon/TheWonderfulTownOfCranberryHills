@@ -228,6 +228,7 @@ def ink(pid,save=True):
         pk_=M('OffSuit','Boot1.44','Pad1.44','CopBlack','RadioP','BootSole1.44','BumBag'); ra=cv2.GaussianBlur((alb[...,0]-alb[...,1]).astype(np.float32),(0,0),max(.6,1.0*SC)); red=np.where(pk_,screen(H,W,np.full((H,W),.42,np.float32),p.get('pitch',7)*2,75),red); K=np.where(M('OffSuit','Boot1.44','CopBlack')&(cov<.5)&(~I),0,K)
         K=np.where(M('outfit_male_casualsuit05')&(ra<=.30),np.where(I,1,0),K)
         rd=paper10&~M('tapewrap')&(ra>.25)&(alb[...,2]<.55); red=np.where(rd,1,red); K=np.where(rd,0,K); K=np.where(paper10&~rd,(cv2.GaussianBlur(A,(0,0),.7)<.17)*1.,K); K=np.where(M('tapewrap')&(ido>0),1,K); rb=M('Bean0','SpecR')|(M('outfit_male_casualsuit05')&(ra>.30)); red=np.where(rb,1,red); K=np.where(rb,np.where(I,1,0),K)
+        if p['s'] in('S15','S16','S18','S22','S23'): so_=M('Skin')&((alb[...,1]-alb[...,0])>.10); K=np.where(so_,1,K)      # the green stripes of the bait's socks
         td=M('Tear')
         if td.any(): e_=lambda q,n:cv2.dilate(q.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(max(3,int(n*SC)|1),)*2))>0; t1=e_(td,p.get('tear',22)); t2=e_(t1,p.get('tear',22)*.8)&~t1; red=np.where(t1|t2,0,red); K=np.where(t1,0,np.where(t2,1,K))      # tears are white, with a line round them, and wider than the film's
     if BOOK=='12':
