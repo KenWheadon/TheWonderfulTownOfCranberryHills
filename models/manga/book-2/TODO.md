@@ -6,7 +6,7 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 
 - Six chapters planned, 7 to 12, then a bonus comic. **7, Noise Complaint, and 8, Root Cause, are in.**
 - 9 is getting final tweaks elsewhere. 10, 11 and 12 are being made elsewhere, 11 and 12 on their own branches. (Ken, December 29)
-- Ken, December 29: every story is a storyboard first, then a film, then a graphic novel. So the final pages of chapter 11 wait for its film. Keep the slots open.
+- Chapters 11 (Joy Ride) and 12 (Bench Warrant) carry on as comics without a film first. From the next story on: storyboard, then film, then graphic novel. (Ken, December 29)
 - The bonus comic is **Farty Boys** (Ken, December 29). The film is on main, `models/films/farty-boys/`. No comic pages were in the repository on December 29.
 - A first cover wrap is in `cover/`, for the planned 292 pages. No 300 dpi render of the inside. One light review PDF only.
 
