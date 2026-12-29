@@ -282,9 +282,9 @@ Film: [no-standing](../models/films/no-standing/)
 
 ### 26. [Shrimp Detective](https://www.youtube.com/watch?v=TMVnT7d_vXM&list=PLNmQumVO6xuE)
 
-Detective Shrimp solves crimes by shooting them into spaghetti: a loitering hydrant, Cheeto Clown for saying good evening, a client with other pearls, his own phone, lamp, and fern. Chief Eel concedes their best month ever but tries to take his badge — theft — and is arrested too. Shrimp then shoots his mirror image and the viewer. Needs garlic. (Script: Al Dente.)
+Shrimp Detective solves crimes by shooting them into spaghetti: a loitering hydrant, Cheeto Clown for saying good evening, a client with other pearls, his own phone, lamp, and fern. Chief Eel concedes their best month ever but tries to take his badge — theft — and is arrested too. Shrimp then shoots his mirror image and the viewer. Needs garlic. (Script: Al Dente.)
 
-*Detective Shrimp part 1; part 2 is The Cut. Manga chapter 1.*
+*Shrimp Detective part 1; part 2 is The Cut. Manga chapter 1.*
 
 Citizens: Shrimp, Cheeto Clown, Chief Eel, The Client with the Pearls
 
@@ -306,7 +306,7 @@ Film: [dry-eye-eel](../models/films/dry-eye-eel/)
 
 In the back of a bar, the Yakuza Frogs cut the deck in half with a sword and take the tourist's wallet; that was the game. Shrimp arrests a loitering stool, falls for the same cut himself, and wins the card-throwing standoff — big frog, small frog, dealer's tongue, boss's sword, and finally the boss, who counted six shots. Miscounting is a crime. The tourist's thanks is bribery; Shrimp's recovered wallet is full of spaghetti. Counterfeit. (Script: The Cut.)
 
-*Detective Shrimp part 2. Four suits, thirteen to a gang: organized crime. Manga chapter 2.*
+*Shrimp Detective part 2. Four suits, thirteen to a gang: organized crime. Manga chapter 2.*
 
 Citizens: Yakuza Frogs, Shrimp, The Tourist
 
@@ -1022,7 +1022,7 @@ Shrimp's wife: a small red hat, a flower, pearls. Found turned into spaghetti af
 
 ### Shrimp
 
-Detective Shrimp. "The name's Shrimp. I'm a detective." Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). Called Detective Shrimp in the films and voice files and Shrimp Detective in the episode 26 title, the manga covers and Salandra's line; see the continuity desk.
+Shrimp Detective. "The name's Shrimp. I'm a detective." Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). His name is Shrimp Detective, never the other way round; Shrimp for short.
 
 - Catchphrase: Case closed.
 - Visual: Shrimp head with long feelers, trench coat, fedora, revolver.
@@ -1151,7 +1151,7 @@ Found on top of Salandra and questioned under a desk lamp as Shrimp's one suspec
 
 ### The Noisy Man
 
-A one-man band of a man, far too loud. Four hundred noise complaints led Detective Shrimp to him by process of elimination and looks; by the time Shrimp found him, Shrimp was out of bullets. He kept playing all night. The noise shook the bullet tree's pot dry. (Films: Noise Complaint, Root Cause.)
+A one-man band of a man, far too loud. Four hundred noise complaints led Shrimp Detective to him by process of elimination and looks; by the time Shrimp found him, Shrimp was out of bullets. He kept playing all night. The noise shook the bullet tree's pot dry. (Films: Noise Complaint, Root Cause.)
 
 - Catchphrase: WOO! LOUDER!
 - Visual: One-man band.
@@ -1311,8 +1311,6 @@ Where the sources disagree. Open items wait on Ken; fixed items say what the wik
 
 ### Open
 
-**Shrimp's name: Shrimp, Detective Shrimp, or Shrimp Detective.** Episode 26 title, manga covers (since the print fixes), Salandra's line in Second Opinion: Shrimp Detective. Al Dente script: "The name's Shrimp. I'm a detective." Film notes, voice table, character code, manga README, Melikoi's line on Served Cold page 13: Detective Shrimp. Wiki: Lists him as Shrimp, with both titles noted. Question: Which is the character's name, and should Melikoi's line be changed to match?
-
 **Cheetos or CHEATO.** Manga and film code since the print fixes: The snack bag reads CHEATO. Scripts, captions, wiki, character code: Cheeto Clown, eating Cheetos. Wiki: Still says Cheeto Clown and Cheetos everywhere. Question: Keep Cheeto Clown in the wiki, or rename him and his snack to match the CHEATO bag?
 
 **Granny or Nana at the laundromat (ep. 13).** Loose Change script and voice table: A little old lady, voiced and built as Granny (the same as in Tandem and Ghost Toasters). Wiki entry: Nana catches the Cyclops's words in rye bread. Wiki: Still lists Nana in episode 13; Granny now has her own entry. Question: Is the laundromat lady Nana or Granny, and are Granny and Nana the same person?
@@ -1332,6 +1330,8 @@ Where the sources disagree. Open items wait on Ken; fixed items say what the wik
 **Rug Pull 2: The Dip.** Films and scripts: Made and scripted: the clown and Manhole Man meet Sushi Man. Playlist: Not published. Wiki: Listed under films not on the playlist. Question: Is it coming out, or cut?
 
 ### Fixed
+
+**Shrimp's name: Shrimp Detective.** Ken, Dec 28: Shrimp Detective, never Detective Shrimp. Settled, not an open question. Episode 26 title, manga covers, Salandra's line in Second Opinion, AGENTS.md: Shrimp Detective. Al Dente script: "The name's Shrimp. I'm a detective." His own line, kept as it is. Two recordings from before the rule: Melikoi in Served Cold, a cop in Noise Complaint: Say it the other way round and stay as recorded. Wiki: Shrimp Detective everywhere, Shrimp for short. The wiki's bios, summaries and the Channel 8 ticker now say so.
 
 **The voice in the cave (ep. 40).** Dry Eye Eel Cave script: Mr. Finley's family at dinner. The first child: "I want Dad to finally come home." The second: "He hasn't seen me since I was a baby." Ken's notes: Mr. Finley has not seen his son since the son was a baby. Old wiki: A voice in the dark, speaker unknown. Wiki: Now names Mr. Finley and his family. The script does not say which child is the son.
 

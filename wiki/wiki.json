@@ -418,7 +418,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "Detective Shrimp. \"The name's Shrimp. I'm a detective.\" Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). Called Detective Shrimp in the films and voice files and Shrimp Detective in the episode 26 title, the manga covers and Salandra's line; see the continuity desk.",
+      "bio": "Shrimp Detective. \"The name's Shrimp. I'm a detective.\" Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). His name is Shrimp Detective, never the other way round; Shrimp for short.",
       "catchphrase": "Case closed.",
       "episodeIds": [
         26,
@@ -1206,7 +1206,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "A one-man band of a man, far too loud. Four hundred noise complaints led Detective Shrimp to him by process of elimination and looks; by the time Shrimp found him, Shrimp was out of bullets. He kept playing all night. The noise shook the bullet tree's pot dry. (Films: Noise Complaint, Root Cause.)",
+      "bio": "A one-man band of a man, far too loud. Four hundred noise complaints led Shrimp Detective to him by process of elimination and looks; by the time Shrimp found him, Shrimp was out of bullets. He kept playing all night. The noise shook the bullet tree's pot dry. (Films: Noise Complaint, Root Cause.)",
       "catchphrase": "WOO! LOUDER!",
       "episodeIds": [
         51,
@@ -1308,24 +1308,27 @@
   "continuity": [
     {
       "id": "name",
-      "question": "Which is the character's name, and should Melikoi's line be changed to match?",
       "sources": [
         [
-          "Episode 26 title, manga covers (since the print fixes), Salandra's line in Second Opinion",
+          "Ken, Dec 28",
+          "Shrimp Detective, never Detective Shrimp. Settled, not an open question."
+        ],
+        [
+          "Episode 26 title, manga covers, Salandra's line in Second Opinion, AGENTS.md",
           "Shrimp Detective"
         ],
         [
           "Al Dente script",
-          "\"The name's Shrimp. I'm a detective.\""
+          "\"The name's Shrimp. I'm a detective.\" His own line, kept as it is"
         ],
         [
-          "Film notes, voice table, character code, manga README, Melikoi's line on Served Cold page 13",
-          "Detective Shrimp"
+          "Two recordings from before the rule: Melikoi in Served Cold, a cop in Noise Complaint",
+          "Say it the other way round and stay as recorded"
         ]
       ],
-      "status": "open",
-      "topic": "Shrimp's name: Shrimp, Detective Shrimp, or Shrimp Detective",
-      "wiki": "Lists him as Shrimp, with both titles noted."
+      "status": "fixed",
+      "topic": "Shrimp's name: Shrimp Detective",
+      "wiki": "Shrimp Detective everywhere, Shrimp for short. The wiki's bios, summaries and the Channel 8 ticker now say so."
     },
     {
       "id": "cheato",
@@ -2080,8 +2083,8 @@
       "mangaChapter": 1,
       "mangaPdf": "models/manga/al-dente-chapter-1.pdf",
       "number": 26,
-      "storyBits": "Detective Shrimp part 1; part 2 is The Cut. Manga chapter 1.",
-      "summary": "Detective Shrimp solves crimes by shooting them into spaghetti: a loitering hydrant, Cheeto Clown for saying good evening, a client with other pearls, his own phone, lamp, and fern. Chief Eel concedes their best month ever but tries to take his badge — theft — and is arrested too. Shrimp then shoots his mirror image and the viewer. Needs garlic. (Script: Al Dente.)",
+      "storyBits": "Shrimp Detective part 1; part 2 is The Cut. Manga chapter 1.",
+      "summary": "Shrimp Detective solves crimes by shooting them into spaghetti: a loitering hydrant, Cheeto Clown for saying good evening, a client with other pearls, his own phone, lamp, and fern. Chief Eel concedes their best month ever but tries to take his badge — theft — and is arrested too. Shrimp then shoots his mirror image and the viewer. Needs garlic. (Script: Al Dente.)",
       "threadIds": [
         11
       ],
@@ -2114,7 +2117,7 @@
       "mangaChapter": 2,
       "mangaPdf": "models/manga/the-cut-chapter-2.pdf",
       "number": 28,
-      "storyBits": "Detective Shrimp part 2. Four suits, thirteen to a gang: organized crime. Manga chapter 2.",
+      "storyBits": "Shrimp Detective part 2. Four suits, thirteen to a gang: organized crime. Manga chapter 2.",
       "summary": "In the back of a bar, the Yakuza Frogs cut the deck in half with a sword and take the tourist's wallet; that was the game. Shrimp arrests a loitering stool, falls for the same cut himself, and wins the card-throwing standoff — big frog, small frog, dealer's tongue, boss's sword, and finally the boss, who counted six shots. Miscounting is a crime. The tourist's thanks is bribery; Shrimp's recovered wallet is full of spaghetti. Counterfeit. (Script: The Cut.)",
       "threadIds": [
         11
