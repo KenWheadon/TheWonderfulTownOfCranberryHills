@@ -7,8 +7,22 @@ This repository holds the Cranberry Hills films, their code, the wiki and the Sh
 | Come up with an episode, write a script or judge an idea | [STORY-GUIDE.md](STORY-GUIDE.md) |
 | Make or change a film | [models/AGENTS.md](models/AGENTS.md). For Mr. Finley, Dry Eye Eel and the Tracksuit Crab also [models/AVATAR-FILMS.md](models/AVATAR-FILMS.md) |
 | Record a voice line | [models/VOICES.md](models/VOICES.md#record-a-new-line) |
-| Work on the manga | [models/manga/PANEL-GUIDE.md](models/manga/PANEL-GUIDE.md) for how to stage a page, [models/manga/README.md](models/manga/README.md) for the rest |
+| Work on the manga | Check that its film is finished and approved ([the order](#storyboard-then-film-then-graphic-novel)). Then [models/manga/PANEL-GUIDE.md](models/manga/PANEL-GUIDE.md) for how to stage a page, [models/manga/README.md](models/manga/README.md) for the rest |
 | Write about a character or an episode | [wiki/README.md](wiki/README.md) and [sources/scripts.md](sources/scripts.md) |
+
+## Storyboard, then film, then graphic novel
+
+Every new story goes through these steps, in this order. Do not skip one, also when the request only says "make a chapter".
+
+1. **Rough storyboard.** Quick stills with the lines under them. This is the place to fiddle with lines, timing and pacing, because a change costs nothing yet.
+2. **Film.** Only a film shows whether the pacing works and whether it is actually funny. Send it to the person you work for, and change it until they say that it is.
+3. **Graphic novel.** Start only when they have approved the film. Take over its story, lines and pacing, then adapt it so that it is a good graphic novel: [models/manga/PANEL-GUIDE.md](models/manga/PANEL-GUIDE.md).
+
+The creator's reason: "Jumping straight to the graphic novel really loses the process, which makes it and hones it." Joy Ride (chapter 11) was drawn as pages before it had a film, and that is what this rule is for.
+
+If you are asked for a chapter that has no film, say so in one line and start with the storyboard. Corrections to chapters that are already drawn need no new film. Neither do covers and pages between chapters, such as the ads.
+
+## Rules for everything
 
 **Voices: Kokoro for most characters, ElevenLabs for the ones who had it.** Record background, minor and new characters with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), which is free and runs locally. A character who has an ElevenLabs voice in [`models/voices.json`](models/voices.json) uses that voice again when ElevenLabs is connected and has credits left: check first with `record_line.py --elevenlabs-check`, and if it says no, use Kokoro for that character and say so in your report. Never make an account or buy credits. See [models/VOICES.md](models/VOICES.md).
 
