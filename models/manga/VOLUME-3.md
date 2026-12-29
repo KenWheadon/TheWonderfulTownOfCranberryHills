@@ -20,3 +20,12 @@ The creator's ideas for the third Shrimp Detective volume, in the creator's own 
 - **Cast:** Shrimp Detective and the Yakuza frogs. The frogs exist already: look them up in [CHARACTERS.md](../CHARACTERS.md) before you draw them.
 - **New rule of the world:** the spaghetti comes from his gun, not from his bullets. Keep to it in every later chapter.
 - **State:** the [script and rough pages](shell-game-chapter-14-rough.pdf) are waiting for notes. Working title: Shell Game. Code: [`source/film14`](source/film14/HANDOFF.md).
+
+## The closing arc: the house husband chapter
+
+It belongs to the last three chapters of the volume, in which he wonders whether to hang up his hat and be a shrimp husband. Probably the middle one or the one before it; the number is not settled.
+
+> There's maybe a chapter where he tries to be a house husband, and he tries to clean up the house, except he'll bump into something and he'll shoot it and it turns into spaghetti. He's like, oh, so then he has to hide the spaghetti under the rug so that Salandra doesn't see. And then the big finale is that, oh man, Moray Eel, your boss, is coming over for dinner, you need to cook him something good. And Fish-Headed Businessman's son is playing in Shrimp Detective's backyard and knocks something over, and Shrimp Detective's trying to cook in the kitchen. He just reflexively shoots out the window and hits the kid, and then he looks back at his food, and Moray Eel's coming down the driveway, and he looks at his food, it's all burnt, and he looks at the spaghetti outside that's just fresh, and it's all steamy and looks great. And then it jumps to them, Salandra, Shrimp Detective, now Shrimp Husband, and the Moray Eel boss all sitting around the dinner table eating spaghetti, and Salandra's like, wait, isn't this Fish-Headed Businessman's kid? And the moray eel's like, we don't talk about it.
+
+- **Cast:** Shrimp Detective, Salandra, Chief Eel, Mr. Finley's son from Wanted. All of them exist already.
+- **State:** the [script and rough pages](house-special-chapter-16-rough.pdf) are waiting for notes. Working title: House Special. Code: [`source/film16`](source/film16/HANDOFF.md).
