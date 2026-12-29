@@ -64,6 +64,9 @@ Do this on the small roughs, before the full-size render. Fix each no.
 7. Does anything that moves look as if it moves?
 8. Is any panel only a repeat of the one before? Take it out.
 9. Is the last page the strongest picture, and the last line the best one?
+10. Lay all pages out small, side by side. Do three pages in a row, or every BANG!, use the same camera? Change it: from the floor, from above, over his gun, from inside the shelf, from behind the thing he shoots at.
+11. Does everything he shoots, a bottle or a window too, have a picture in which it is half spaghetti?
+12. Seen from behind, does his tail hang straight down? It reads as something else. Turn him, or leave it out with `tail=False`.
 
 ## When a chapter goes into a volume
 

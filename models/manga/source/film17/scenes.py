@@ -48,22 +48,30 @@ def fly(to,t=.5,k=.22):
     """a bullet on its way from the gun"""
     def f(s): m_=V(s.PT['gun']); g=V(to); p=m_.lerp(g,t); T.bullet(tuple(p),tuple((g-m_).normalized()),k,0); s.PT['fly']=tuple(p); s.PT['from']=tuple(m_); s.PT['hit']=tuple(g)
     return f
+def halfthing(make,cut,hit,away=(.4,-.9,.2),**kw):
+    """goes into extra=: a thing that is spaghetti up to the height `cut`"""
+    def f(s):
+        import melt; g=make(); O=[o for o in g.children_recursive if o.type in('MESH','CURVE','FONT')]
+        def go(R): bpy.context.view_layer.update(); melt.melt(R,O,melt.below(cut),tuple(hit),away,**{'n':170,'fly':46,'rad':.0072,'fl':(.12,.42),'floor':Z2,'step':.018,'lid':.10,'fringe':40,**kw})
+        s.half=go
+    return f
 def pt(**k): return lambda s:s.PT.update(k)
 # ------------------------------------------------------------------ home
 def fedora(M):
     """his own hat, on its own"""
     import shrimp as S; o=S.fedora((0,0,0)); o.matrix_world=M; return o
 def home(h={},w=None,extra=None):
-    """the hall at home: the front door, and a hook with a hat on it"""
-    @env(**{**SHOP,'sune':1.6})
+    """at home, by the front door: chapter 16's room (house.py), with the lump still under the rug. His hat hangs on a peg"""
+    @env(pk=dict(flat=HOUSE),**{k:v for k,v in {**SHOP,'sune':1.6}.items() if k!='pk'})
     def f(s):
-        T.sheet(-6,-6,6,1.2,0,'ShBoard','ground'); cube((0,1.3,1.6),(12,.2,3.2),'ShW','wall',bevel=0); cube((0,1.17,.10),(12,.06,.20),'PkPaper','skirt',bevel=.005)
-        cube((.0,1.18,1.08),(1.16,.05,2.16),'PkPaper','frame',bevel=.01); cube((0,1.15,1.04),(.98,.05,2.06),'ShG','fdoor',bevel=.01); cube((0,1.11,1.55),(.62,.03,.72),'ShL','fpanel',bevel=.02); cube((0,1.11,.62),(.62,.03,.72),'ShL','fpanel',bevel=.02); PK.ball((.38,1.07,1.05),(.07,.07,.07),'PkS','knob')
-        cube((-1.45,1.17,1.93),(.8,.05,.12),'ShG','rail',bevel=.01); rods([((-1.45+x,1.15,1.93),(-1.45+x,1.02,1.97),.012) for x in(-.25,.25)],'PkK','hook',10); fedora(Tr((-1.70,.98,1.84))@Rx(34)@Ry(-8)@Matrix.Scale(1.35,4)); s.PT['hat']=(-1.70,.95,1.9)
-        him(s,**{**dict(at=(-.62,-.1),yaw=70,look=(.6,-.1,1.5)),**h})
-        if w is not None: one(s,'w','salandra',**{**dict(at=(.62,-.1),yaw=-70,look=(-.6,-.1,1.55)),**w})
+        import house as HS
+        HS.shellroom('blr',1); HS.rug(bump=.30,ends=6); HS.cabinet(); HS.clock(h=10); HS.picture(-3.05,1.85,.52,.66); s.lamp((-1.5,-3.2,2.6),(-.5,1,.8),70,2.); s.lamp((2.5,-2.5,2.6),(1,1,.8),45,2.)
+        rods([((-1.05,HS.Y1,1.88),(-1.05,HS.Y1-.16,1.92),.014)],'PkK','hook',10); fedora(Tr((-1.05,HS.Y1-.17,1.80))@Rx(38)@Ry(-8)@Matrix.Scale(1.25,4)); s.PT['hat']=(-1.05,HS.Y1-.2,1.9)
+        him(s,**{**dict(at=HM,yaw=70,look=(1.4,.8,1.5),tail=False),**h})
+        if w is not None: one(s,'w','salandra',**{**dict(at=(1.32,.80),yaw=-70,look=(HM[0],HM[1],1.55)),**w})
         if extra: extra(s)
     return f
+HM=(.08,.80); HOUSE=dict(HsPapA=0.,HsPapB=.13,HsWood=1.,HsFloor=.13,HsTrim=0.,HsCeil=.13,HsDoor=.62,HsRugA=.62,HsRugB=0.,HsRugC=.34,HsCab=.46)
 def listin(k='h',side='Right',off=(0,-.05,.10),w=.24,turn=0,tilt=0): return lambda s:SH.grocerylist(held(s,k,side,off,turn)@Rx(tilt),w)
 @env(**SHOP)
 def paperlist(s): SH.grocerylist(Tr((0,0,1.2)),1.)
