@@ -7,7 +7,7 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 - Six chapters planned, 7 to 12, then a bonus comic. **7, Noise Complaint, and 8, Root Cause, are in.**
 - 9 is getting final tweaks elsewhere. 10, 11 and 12 are being made elsewhere, 11 and 12 on their own branches. (Ken, December 29)
 - The bonus comic is **Farty Boys** (Ken, December 29). The film is on main, `models/films/farty-boys/`. No comic pages were in the repository on December 29.
-- No cover yet, no 300 dpi render. One light review PDF only.
+- A first cover wrap is in `cover/`, for the planned 292 pages. No 300 dpi render of the inside. One light review PDF only.
 
 ## Page plan: 292 pages for now
 
@@ -61,6 +61,10 @@ In `chapters/`, made by `build/letter.py`; the chapter files themselves are unto
 - `ads/ads.py` the classifieds, `ads/jobs.py` where each picture comes from, `ads/art/` the pictures.
 - `print-art/` the inked pictures made for this book: `title2`, `wel2` (splash), `lineup2`.
 - Needs `pillow numpy opencv-python-headless reportlab qrcode`, and `bpy==5.3.1 scipy scikit-image OpenEXR` to render.
+
+## The cover wrap
+
+`python cover/cover.py` (needs `pikepdf` too) writes the KDP wrap and its preview: back, spine and front, 600 dpi, CMYK. It takes the page count from `build/plan.py`, sets the spine by it and checks KDP's rules, so run it again when a chapter comes in. The words are in `TEXT`. Ken asked (December 29) for Shrimp Detective slurping a noodle, with the bongo player and the mime behind him. Black with red lines, where Volume 1 is red with black lines. The figures in `cover/art/` are the panels `cv_s`, `cv_b` and `cv_q` of `build/book_panels.py`, inked and saved with their `_a.png` as transparency. The back is a complaint form about him; its words are a draft.
 
 ## Render the new pictures
 

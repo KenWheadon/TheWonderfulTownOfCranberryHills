@@ -15,7 +15,7 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 - `pages/contents.png`, `case1`, `case2`, `tally`, `res2` and `teaser` have dashed gaps for chapters 9 to 12. They are filled in `build/pages.py`.
 - The sound guide has noises from 7 and 8 only.
 - The dedication box on page 2 is empty on purpose. It is Ken's to write.
-- Ken has not seen the book yet. Every new joke is a draft.
+- Ken has the first review copy (December 29). His notes so far: page 1 is him slurping a noodle, and a cover wrap with the bongo player and the mime. Both done. Every new joke is a draft.
 
 ## Run it again
 
@@ -36,7 +36,7 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 1. Chapter 9 (last tweaks being made), 10 (in the works), 11 (branch `manga-chapter-11`) and 12 (branch `manga-chapter-12`): lay each in as `TODO.md`, Adding a chapter, says. Ken gave the stories for 11 and 12 on December 29; both were to show him a script and rough pages before final art. When this was written `manga-chapter-12` was on GitHub and `manga-chapter-11` was not yet.
 2. The bonus comic, Farty Boys. Ken says it is being made. The film is on main in `models/films/farty-boys/`; no comic pages were on any branch.
 3. Fill the gaps listed above, then Volume 3's hook on page 287.
-4. Show Ken the review PDF. After his okay: the 300 dpi interior, then a cover, whose spine width depends on the final page count.
+4. Show Ken the review PDF. After his okay: the 300 dpi interior, then the cover in `cover/` again (first version made December 29), whose spine width depends on the final page count.
 5. Check the copyright year before print.
 
 ## Ken's rules

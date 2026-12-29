@@ -43,3 +43,17 @@ def title2():
     pinch = S.hands(R=S.H([.27, .36, .06], (-.05, .45, .9), (-.7, -.5, 0), 58, pole=(1, -.1, -.7)))
     return dict(vo=[], hero=S.ST((12.4, .75), 90, look=S.at_(14.6, .42, 1.62), hands=pinch, face={'oo': [[0, 1.1]], 'shock': [[0, .3]]}))
 P['title2'] = dict(s='S06', t=1.0, cam=dict(at=(13.52, .50, 1.40), look=(12.4, .68, 1.80), lens=33), set=title2, fn=slurped, drop=('b', 'vo'), box=(0, 0), res=(2138, 3075), roll=-5, hide=('street_lamp', 'tree_small', 'tail'))
+
+# the cover wrap's three figures, each cut out on nothing: cv_s slurps, cv_b plays the bongos, cv_q leans on a wall that is not there
+def cvs():
+    d = title2(); d['fill'] = [((14.2, -.6, 2.7), (12.4, .75, 1.5), .7, 22, (1, .85, .65)), ((13.6, 2.4, 2.2), (12.4, .75, 1.5), .6, 8, (.7, .84, 1))]; return d
+P['cv_s'] = dict(s='S06', t=1.0, cam=dict(at=(13.95, .52, 1.52), look=(12.4, .66, 1.63), lens=44), set=cvs, fn=seq(slurped, only('s', things=('runner_skin',))), solid=1, drop=('b', 'vo'), box=(0, 0), res=(2400, 3000), roll=0, hide=('tail',))
+def cvb():
+    import shots as S
+    return dict(vo=[], fill=[((11.2, .2, 1.9), (11.75, 2.35, 1.55), .6, 60, (1, .9, .75))], b=dict(look=S.at_(11.0, -1.0, 1.65), face={'smile': [[0, .9]]}, lean=lambda t: (6, 4)))
+P['cv_b'] = dict(s='S05', t=1.25, cam=dict(at=(11.30, -.55, 1.45), look=(11.75, 2.15, 1.30), lens=74), set=cvb, fn=only('b', things=('bongos',)), solid=1, drop=('vo',), box=(0, 0), res=(1500, 1900), roll=0)
+def cvq():
+    import shots as S
+    flat = lambda z: S.H([.21, .40, z], (0, .10, 1), (0, 1, 0), 2, pole=(1, -.1, -.7))
+    return dict(vo=[], q=dict(look=S.at_(8.05, .2, 1.68), hands=S.hands(R=flat(.20), L=flat(.06)), face={'shock': [[0, .7]]}, lean=lambda t: (9, 3)))
+P['cv_q'] = dict(s='S15', t=1.0, cam=dict(at=(7.95, -.75, 1.50), look=(8.34, 1.9, 1.36), lens=74), set=cvq, fn=only('q'), solid=1, drop=('vo',), box=(0, 0), res=(1500, 1900), roll=0)
