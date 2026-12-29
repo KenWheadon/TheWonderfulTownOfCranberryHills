@@ -21,7 +21,7 @@ SPAN={'':28,
 
       '5':38,
 
-      '6':38,
+      '6':46,
 
       'fp':30}      # the bonus comic, Fresh Pasta, always last
 FIRST={k:5+sum(list(SPAN.values())[:i]) for i,k in enumerate(SPAN)}      # the book page each chapter's cover falls on

@@ -73,8 +73,8 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - The last line is "I paid forty.", after the $9.99 tag. The film still says "I know."
 - The inked pictures are in [`print-art/chapter-5`](../../print-art/), so the words can change without a render.
 
-## Chapter 6, draft 2
-`film6/panels.py`, `film6/letters.py` and `film6/turns.py` hold draft 2: 38 pages, 94 panels, every word of draft 1. Draft 1, its PDF and its panels are in the git history. `film6/` also needs links to `melt.py`, `spag.py`, `trim.py` and `screenbook.py` from `film/`.
+## Chapter 6, drafts 2 and 3
+`film6/panels.py`, `film6/letters.py` and `film6/turns.py` hold draft 3: 46 pages, 111 panels. It is draft 2 (38 pages) with the notes from its first read. Drafts 1 and 2 are in the git history. `film6/` also needs links to `melt.py`, `spag.py`, `trim.py` and `screenbook.py` from `film/`. Panels that stayed kept their old ids, so an id no longer says which page it is on.
 
 - `turns.cu(who, az, el, dist, lens)` puts the camera round a face, a hand (`('b','Right')`) or a thing (`'@bowl'`), so a close-up needs no coordinates.
 - `turns.tidy` runs on every panel and refills Salandra's bowl with combed noodles (`nest`), some over the rim. The film's own pile inks as crumpled paper.
@@ -82,6 +82,9 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - On a flat ground, take away what stands in front (`set=dict(cart=0)`), or it cuts holes in the noodles.
 - `fgr=('bowl','hotdog')` in a panel keeps things made of parts on a flat ground. `set` may be a function, for a person the film shot does not have.
 - Panels on the street take about three minutes each at full size, the others about one.
+- Show the work: ask for a tool, hand it over, use it, one panel each (`atwork`, `vend`). `T.aim` puts a tool in a fist so that its end touches a place, `T.lift`, `T.toss` and `T.twirl` make the noodles follow it, `T.squirt` and `T.shreds` pour.
+- `T.welling`, `T.tear` and `T.splash` are the tear, `T.moon` is the moon behind somebody's head.
+- Two full pages on the street at full size need about 3 GB each. Four at once can run out of memory on 16 GB; run two or three.
 - The inked pictures are in [`print-art/chapter-6`](../../print-art/), so the words can change without a render.
 
 ## Fresh Pasta, the bonus comic

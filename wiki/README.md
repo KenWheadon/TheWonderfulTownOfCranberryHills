@@ -1,6 +1,6 @@
 # Cranberry Hills Wiki
 
-The official registry of The Wonderful Town of Cranberry Hills: 50 episodes, 78 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
+The official registry of The Wonderful Town of Cranberry Hills: 57 episodes, 85 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
 
 ## Episodes
 
@@ -552,6 +552,84 @@ Threads: Shrimp Detective
 
 Film: [second-opinion](../models/films/second-opinion/) · Manga: [chapter 6](../models/manga/second-opinion-chapter-6.pdf)
 
+### 51. [Noise Complaint](https://www.youtube.com/watch?v=ZhttG-Keq38&list=PLNmQumVO6xuE)
+
+This city never sleeps. Shrimp found out why: four hundred noise complaints, and nobody was doing anything about it, so he did. The bongos were the bongos. A shush was the loudest he ever heard. Six shots, then he reloads; there's always more in the pocket. By midnight he was out of complaints and went by looks — a loud shirt, a crusty baguette, the elbows of a drummer. Finally, quiet. Then a man who really is far too loud, and Shrimp is out of bullets. (Film: Noise Complaint.)
+
+*Part 1 of 2; continues in Root Cause (ep. 55). Shrimp's bullets are finite and come from somewhere.*
+
+Citizens: Shrimp, The Noisy Man
+
+Threads: Shrimp Detective
+
+Film: [noise-complaint](../models/films/noise-complaint/)
+
+### 52. [Wanted](https://www.youtube.com/watch?v=OH3zopq9CrE&list=PLNmQumVO6xuE)
+
+Mr. Finley's family puts up wanted posters to get him home: reward $40, small print — 'Dad. You are not in trouble. We just want you home. Dinner is at six. Please bring milk.' Everybody reads the small print. Finley reads WANTED and concludes the law wants him for the go-kart, so he burns every poster, including a child's drawing; their sketch artist is terrible. Asked if he has seen this man, through the hole burning in the poster, he has never seen him in his life. His family agrees it looked like Dad, but Dad isn't on fire. He reads the last line again: they want milk. So the law can be bought. (Film: Wanted.)
+
+*First appearance of Finley's wife and children on screen. Dinner is at six.*
+
+Citizens: Mr. Finley, Mr. Finley's Family
+
+Film: [wanted](../models/films/wanted/)
+
+### 53. [Mood lighting](https://www.youtube.com/watch?v=ux4LUshUWYQ&list=PLNmQumVO6xuE)
+
+Fat Rat and Disco Toad want to light one candle and read a lovely book by candlelight, but they are out of matchbooks and it is so dark; Disco Toad is the only light. A lighter has no ambiance. A blowtorch is so close. The fire department will light anything on fire — Kevin included, thanks, Chief — but matches are dangerous. A hotel keeps a bowl of matchbooks for guests, so they become guests, decline the $400, and take the ambiance. Police, clerk, and fire department give chase past the snail, who has all the others. One match, one candle. Chapter one: nobody paid for the hotel. Ooh, a mystery. (Film: Mood Lighting.)
+
+*Introduces Fat Rat and Disco Toad. The snail never says a word.*
+
+Citizens: Fat Rat, Disco Toad, Fire Chief, Kevin, Fire Department, Nana, Snail
+
+Film: [mood-lighting](../models/films/mood-lighting/)
+
+### 54. [Lunch ends at two](https://www.youtube.com/watch?v=piS2k70kKn4&list=PLNmQumVO6xuE)
+
+Mr. Noon, a gunslinger with a clock for a head, wants soup. Lunch ends at 2:00; soup is ready at 2:00. He is never late, so he winds his own minute hand back to 1:59 — the pie man un-eats his pie, Pig Man goes backwards outside — and orders. Doreen carries the soup the whole length of the counter without hurrying, and at 2:01 lunch is over. Again, and again; the pie man has eaten his pie four times, which is four pies. Mr. Noon holds two o'clock exactly with both hands and nobody moves, except Doreen, who is on till six. The soup touches the counter. Careful, it's hot. Give it a minute. (Film: Lunch Ends at Two.)
+
+*Introduces Mr. Noon and Doreen. Moray Eel waits the whole film for ketchup.*
+
+Citizens: Mr. Noon, Doreen, Pig Man, Moray Eel
+
+Film: [lunch-ends-at-two](../models/films/lunch-ends-at-two/)
+
+### 55. [Root cause](https://www.youtube.com/watch?v=LQr4No15u6Y&list=PLNmQumVO6xuE)
+
+The Noisy Man is still playing and Shrimp is out of bullets. There is only one place to get more: the bullet tree, which is a fairy tale. Shrimp leaves the officers to hold him off with 'Freeze' and a spoken bang, interrogates four hundred trees, and finds the bullet tree dry, in a pot, ten years without a letter. He digs past the dirt, past the rocks, past lunch: the noise shakes the pot, the pot goes dry, the tree goes dry. It was a noise complaint the whole time. One drop would do. A detective thinks of something sad — that mime, he never said goodbye — and cries one bullet. One. Close enough. He was gone one night. (Film: Root Cause.)
+
+*Part 2 of Noise Complaint (ep. 51). Bullets grow on a tree; the tree is a potted plant. We don't talk about it.*
+
+Citizens: Shrimp, The Noisy Man, The Bullet Tree
+
+Threads: Shrimp Detective
+
+Film: [root-cause](../models/films/root-cause/)
+
+### 56. [Fresh pasta](https://www.youtube.com/watch?v=VaqFVTlJmAk&list=PLNmQumVO6xuE)
+
+When Melikoi was seven, he had one rule: don't stare at anything. Picture day. He is not staring, he is looking — at lunch, at the next thing, anywhere but the camera. The photographer wants him to look at the birdie, keeps asking until he does, and the camera, a rental, becomes spaghetti. Close your eyes, hold it, perfect — until the flash goes off. The janitor finds it tastes like fettuccine. His mother, who has the same eyes, thinks the photo is lovely; she was just looking. (Film: Fresh Pasta.)
+
+*Melikoi origin: the spaghetti gaze predates the hat and coat. His mother has the same eyes.*
+
+Citizens: Melikoi
+
+Threads: Shrimp Detective
+
+Film: [fresh-pasta](../models/films/fresh-pasta/)
+
+### 57. [Rug Pull 2](https://www.youtube.com/watch?v=_KUxqqRExNo&list=PLNmQumVO6xuE)
+
+Every rug on the street has been pulled and the Cheeto Clown sits on bare road: no rug, no savings, just him and his Cheetos. Sushi Man strolls up and unrolls a mat. It is not a rug. It is tatami, and tatami is up four hundred percent. Manhole Man pours out of his hole to demand the secret; Sushi Man stands on it. He is a genius. The mat will not pull, because Sushi Man is standing on it. Asked whether to buy the dip, Sushi Man produces a dish of soy sauce: this is the dip. Manhole Man eats the salmon, turns into a three-metre pinstripe Persian rug with his own face woven in, and asks whether he is up or down. The clown claims his very own rug, which nobody can ever pull. Somebody pulls it. Sushi Man strolls off with it over his shoulder — a regular day, for him, Sushi Man — and the clown, comfort-eating from the bag, finds a piece of sushi where a Cheeto should be and eats it, becoming one enormous Cheeto in a wig. Cheetos are up nine hundred and ninety-nine percent. (Script: Rug Pull 2: The Dip.)
+
+*Rug Saga installment, published after Rug Pull 3 (ep. 45). Tatami cannot be pulled if you stand on it. The dip is soy sauce. Manhole Man becomes a rug and is pulled; the clown becomes a Cheeto.*
+
+Citizens: Cheeto Clown, Manhole Man, Sushi Man
+
+Threads: The Rug Saga, Sushi Man
+
+Film: [rug-pull-2](../models/films/rug-pull-2/)
+
 ## Citizens
 
 ### Bean Can Woman (unconfirmed)
@@ -595,7 +673,7 @@ Never stops eating Cheetos; pulls fresh bags from his wig and collar. His whole 
 
 - Catchphrase: They just keep getting PULLED!
 - Visual: Blue curly hair, white face paint, red/yellow polka-dot clown suit.
-- Episodes: 4, 11, 16, 17, 18, 19, 25, 26, 42, 45, 48
+- Episodes: 4, 11, 16, 17, 18, 19, 25, 26, 42, 45, 48, 57
 
 ### Chief Eel
 
@@ -634,6 +712,22 @@ Defense lawyer. He is a moth. Won Rug Court by eating the exhibits, the star wit
 - Visual: A moth in a lawyer's role; antennae.
 - Episodes: 16, 25, 48
 
+### Disco Toad
+
+Fat Rat's reading companion and, in a dark room, the only light. Survived a blowtorch. Read chapter one by candlelight and found it a mystery. (Film: Mood Lighting.)
+
+- Catchphrase: By candlelight.
+- Visual: A toad that glows like a disco light.
+- Episodes: 53
+
+### Doreen
+
+Works the diner counter; has worked there a long time and has never hurried in her life. Lunch ends at two. She is on till six. The bees are on till six too. The only person who can move when time is held at two o'clock exactly. (Film: Lunch Ends at Two.)
+
+- Catchphrase: Lunch ends at two.
+- Visual: Beehive hair; bees.
+- Episodes: 54
+
 ### Dot
 
 Runs the laundromat; nothing surprises her. Wore the Cyclops's pastrami and nutmeg, guessed he wanted to arm wrestle, and pointed out the change machine behind him only after he had paid in sandwich. (Script: Loose Change.)
@@ -670,19 +764,27 @@ A witness whose whole head is one enormous eye. Name: Witness. First name: Eye. 
 - Voice: Nervous.
 - Episodes: 48
 
+### Fat Rat
+
+Wants to light one candle and read a lovely book, by candlelight, with Disco Toad. It has to be a matchbook, for the ambiance; a lighter will not do, and neither will the fire department. Took a hotel matchbook without paying the $400. Chapter one: nobody paid for the hotel. (Film: Mood Lighting.)
+
+- Catchphrase: No ambiance.
+- Visual: A fat rat.
+- Episodes: 53
+
 ### Fire Chief
 
 Chief of the fire department, thirty years' experience. Sets the fires, is shocked by them, and puts them out; the ice shop fire is a point of pride. When the street is entirely black and smoking, he finds a way to keep the crew employed. (Script: Job Security.)
 
 - Catchphrase: And who put it OUT?
-- Episodes: 43
+- Episodes: 43, 53
 
 ### Fire Department
 
 Responded to Mr. Finley, who filed the report on himself, and required Form 9 by five. Per Job Security, the crew (Chief, Kevin, Brenda) sets most of the fires it puts out — but at least they're doing a job.
 
 - Catchphrase: At least we're doing a job.
-- Episodes: 35, 38, 43
+- Episodes: 35, 38, 43, 53
 
 ### Fry
 
@@ -785,7 +887,7 @@ Sees the Cyclops coming at the laundromat and wants none of it (ep. 13).
 Firefighter. Helps with fire, then water, then fire, then water. When there is nothing left to burn, he is part of the solution. (Script: Job Security.)
 
 - Catchphrase: Fire! Water!
-- Episodes: 43
+- Episodes: 43, 53
 
 ### Linda (unconfirmed)
 
@@ -812,7 +914,7 @@ An absurdly long man who lives under a manhole cover, which he wears like a hat;
 
 - Catchphrase: They just... keep... getting pulled.
 - Visual: Snake-long body in a suit, manhole cover worn as a hat, single shoe.
-- Episodes: 4, 5, 18, 19, 36, 37, 38, 41, 45
+- Episodes: 4, 5, 18, 19, 36, 37, 38, 41, 45, 57
 
 ### Melikoi
 
@@ -821,7 +923,7 @@ A raw blue shrimp in the same hat and trench coat as Shrimp, who turned Salandra
 - Catchphrase: Nobody should be allowed to be that cool. It's... a crime.
 - Visual: Raw blue shrimp, trench coat, fedora with the price tag still on; eyes glow before the beams.
 - Voice: Jealous.
-- Episodes: 49
+- Episodes: 49, 56
 
 ### Moray Eel
 
@@ -830,7 +932,7 @@ A moray eel in a pinstripe suit. Went all in on burgers at First National and ex
 - Catchphrase: I'm all in on burgers.
 - Visual: Moray eel in a pinstripe suit, briefcase full of burgers.
 - Voice: Completely flat delivery.
-- Episodes: 12, 25, 46
+- Episodes: 12, 25, 46, 54
 
 ### Mr. Finley
 
@@ -838,7 +940,22 @@ The fishheaded businessman. Surname confirmed by captions; first name unknown (c
 
 - Catchphrase: You're in my way.
 - Visual: Orange fish head, suit, permanently on fire.
-- Episodes: 9, 10, 20, 21, 24, 35, 36, 37, 38, 40
+- Episodes: 9, 10, 20, 21, 24, 35, 36, 37, 38, 40, 52
+
+### Mr. Finley's Family (unconfirmed)
+
+His wife and two children. They put up wanted posters to get him home — reward $40, small print: 'Dad. You are not in trouble. We just want you home. Dinner is at six. Please bring milk.' He burns every poster, believing the law wants him for the go-kart. Names unconfirmed. (Film: Wanted.)
+
+- Catchphrase: Everybody reads the small print.
+- Episodes: 52
+
+### Mr. Noon
+
+A gunslinger with a clock for a head. Never late. Wanted a bowl of soup; soup is ready at 2:00 and lunch ends at 2:00, so he wound time back until he fit in between, then held two o'clock exactly with both hands. The soup was hot. (Film: Lunch Ends at Two.)
+
+- Catchphrase: I'm never late.
+- Visual: Clock head under a hat; a cuckoo lives in the hat.
+- Episodes: 54
 
 ### Nana
 
@@ -846,7 +963,7 @@ A very small grandma in full wrestling gear. Suplexed a haunted blender at Mega 
 
 - Catchphrase: Bingo night's CANCELLED!
 - Visual: Tiny, wrestling gear, purse.
-- Episodes: 13, 14, 30, 34, 39, 43
+- Episodes: 13, 14, 30, 34, 39, 43, 53
 
 ### Navy SEALs
 
@@ -882,7 +999,7 @@ A pig man in overalls (addressed in court as Mister Pig; previously listed as Ta
 
 - Catchphrase: Two seats... One me.
 - Visual: Pig head, blue overalls over red checkered shirt, four legs.
-- Episodes: 11, 17, 18, 19, 25, 42
+- Episodes: 11, 17, 18, 19, 25, 42, 54
 
 ### Regular Lawyer (unconfirmed)
 
@@ -910,7 +1027,7 @@ Detective Shrimp. "The name's Shrimp. I'm a detective." Solves every crime by sh
 - Catchphrase: Case closed.
 - Visual: Shrimp head with long feelers, trench coat, fedora, revolver.
 - Voice: Hard-boiled voiceover: dry, tired, short sentences.
-- Episodes: 26, 28, 41, 47, 48, 49, 50
+- Episodes: 26, 28, 41, 47, 48, 49, 50, 51, 55
 
 ### Snail
 
@@ -918,7 +1035,7 @@ A very large snail burglar in a burglar mask, too slow to flee, so he claims to 
 
 - Catchphrase: I'm the vase.
 - Visual: Enormous snail, burglar mask.
-- Episodes: 33, 34, 41
+- Episodes: 33, 34, 41, 53
 
 ### Spaghetti Hands
 
@@ -941,7 +1058,7 @@ Ninjutsu sushi chef. His magic sushi turns whoever eats it into something else: 
 - Catchphrase: Yes. A regular day in the life for me. Sushi man.
 - Visual: Sushi chef with headband and knife.
 - Voice: Deadpan, few words.
-- Episodes: 2, 3, 17, 18, 19
+- Episodes: 2, 3, 17, 18, 19, 57
 
 ### Taco Shoes Guy
 
@@ -967,6 +1084,14 @@ A wooden stunt bowl whose walls every character rode at once. From above, it is 
 Calls the riders in the Bowl (ep. 19).
 
 - Episodes: 19
+
+### The Bullet Tree
+
+The only place to get more bullets. Once dripping with ammunition; found dry, in a pot, because the Noisy Man's noise shakes the pot and the pot goes dry. Has not had a letter in ten years. One drop of water would do; a detective's tear grew exactly one bullet. (Film: Root Cause.)
+
+- Catchphrase: Wipe your feet.
+- Visual: A tree with a face, in a pot.
+- Episodes: 55
 
 ### The Client with the Pearls
 
@@ -1023,6 +1148,14 @@ Brings Sushi Man his mail, gets a flicked piece of koi, and becomes an ox in a p
 Found on top of Salandra and questioned under a desk lamp as Shrimp's one suspect; said nothing, sweated sauce, and was told not to leave town (ep. 48). The surgeons saved it: it recovers in a very small hospital bed with a drip of marinara (ep. 50).
 
 - Episodes: 48, 50
+
+### The Noisy Man
+
+A one-man band of a man, far too loud. Four hundred noise complaints led Detective Shrimp to him by process of elimination and looks; by the time Shrimp found him, Shrimp was out of bullets. He kept playing all night. The noise shook the bullet tree's pot dry. (Films: Noise Complaint, Root Cause.)
+
+- Catchphrase: WOO! LOUDER!
+- Visual: One-man band.
+- Episodes: 51, 55
 
 ### The Police (unconfirmed)
 
@@ -1122,15 +1255,15 @@ Episodes: 14, 18
 
 ### Shrimp Detective
 
-Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The six films are the six manga chapters. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.)
+Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The six films are the six manga chapters. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
 
-Episodes: 26, 28, 47, 48, 49, 50
+Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56
 
 ### Sushi Man
 
 Sushi Man's regular days: magic sushi that turns eaters into animals, objects, and vehicles; diamond hands and never selling; flying by flapping his regular human arms. Everything that happens to him is a regular day in the life for him. (Scripts: Omakase, A Regular Day.)
 
-Episodes: 2, 3, 17, 18, 19
+Episodes: 2, 3, 17, 18, 19, 57
 
 ### The Bowl
 
@@ -1166,18 +1299,11 @@ Episodes: 17
 
 Rugs are an investment market and they just keep getting pulled. Cheeto Clown's retirement is in Persian (down forty percent); Manhole Man brings the news and does some pulling himself. The clown is tried on nine hundred counts, acquitted by moth, becomes the Rug Market kaiju powered by every rug in the world, and is unravelled via the Omega Thread, the one thread every rug hangs from. Later a single courthouse carpet joins a parking trial to a bank loan and is pulled all of it. In ep. 45 the clown finds the Omega Thread itself behind a puzzle door under the street — answer: zero — and, told not to pull it, pulls it; every rug in the world leaves through the manhole. (Scripts: Rug Pull, Rug Court, Rugnarok, No Standing, Rug Pull 3: The Omega Thread.)
 
-Episodes: 4, 16, 17, 25, 45
+Episodes: 4, 16, 17, 25, 45, 57
 
 ## Films not on the playlist
 
-- [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel).
-- [Rug Pull 2: The Dip](../models/films/rug-pull-2/): The clown and Manhole Man meet Sushi Man, whose mat nobody can pull. Made and scripted, not on the playlist.
-- [Noise Complaint](../models/films/noise-complaint/): Detective Shrimp works through four hundred noise complaints and runs out of bullets in front of the one man who is really too loud. First draft, not on the playlist yet.
-- [Root Cause](../models/films/root-cause/): Shrimp Detective is out of bullets, so he visits the bullet tree and digs down to its roots to find out why it is dry. Part 2 of Noise Complaint. Not on the playlist yet.
-- [Lunch Ends at Two](../models/films/lunch-ends-at-two/): Mr. Noon, a gunslinger with a clock for a head, winds time back to get a bowl of soup from Doreen before lunch ends. Not on the playlist yet.
-- [Mood Lighting](../models/films/mood-lighting/): Fat Rat and Disco Toad need a matchbook, not a lighter, to light one candle and read a lovely book. It is for the ambiance. Not on the playlist yet.
-- [Wanted](../models/films/wanted/): Mr. Finley's family puts up wanted posters to get him home. He thinks the law is after him and burns every one. Not on the playlist yet.
-- [Fresh Pasta](../models/films/fresh-pasta/): Melikoi at seven, on picture day, with one rule: don't stare. The school photographer keeps telling him to look at the camera until he does, then settles for eyes shut, until the flash goes off. His mom turns the school photo into spaghetti too: she has the same eyes. First draft, not on the playlist yet.
+- [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
 
 ## Continuity desk
 
