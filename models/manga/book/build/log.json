@@ -1,11 +1,11 @@
 {
- "total": 264,
+ "total": 262,
  "numbers": {
   "no number": 3,
-  "number": 17,
+  "number": 15,
   "busy": 82,
-  "ok": 150,
-  "none": 11,
+  "ok": 151,
+  "none": 10,
   "blank": 1
  },
  "pages": [
@@ -1414,7 +1414,7 @@
    "kind": "ch",
    "what": "second-opinion",
    "file": "models/manga/pages/second-opinion/24.png",
-   "number": "busy"
+   "number": "ok"
   },
   {
    "page": 202,
@@ -1554,7 +1554,7 @@
    "kind": "ch",
    "what": "second-opinion",
    "file": "models/manga/pages/second-opinion/44.png",
-   "number": "none"
+   "number": "busy"
   },
   {
    "page": 222,
@@ -1804,54 +1804,40 @@
   {
    "page": 257,
    "kind": "bk",
-   "what": "ad-257",
-   "file": "models/manga/book/pages/ad-257.png",
-   "number": "number"
-  },
-  {
-   "page": 258,
-   "kind": "bk",
    "what": "teaser",
    "file": "models/manga/book/pages/teaser.png",
    "number": "number"
   },
   {
-   "page": 259,
+   "page": 258,
    "kind": "bk",
    "what": "author",
    "file": "models/manga/book/pages/author.png",
    "number": "number"
   },
   {
-   "page": 260,
+   "page": 259,
    "kind": "bk",
    "what": "thanks",
    "file": "models/manga/book/pages/thanks.png",
    "number": "number"
   },
   {
-   "page": 261,
-   "kind": "bk",
-   "what": "note",
-   "file": "models/manga/book/pages/note.png",
-   "number": "number"
-  },
-  {
-   "page": 262,
+   "page": 260,
    "kind": "bk",
    "what": "sfx1",
    "file": "models/manga/book/pages/sfx1.png",
    "number": "number"
   },
   {
-   "page": 263,
+   "page": 261,
    "kind": "bk",
    "what": "sfx2",
    "file": "models/manga/book/pages/sfx2.png",
    "number": "number"
   },
   {
-   "page": 264,
+   "page": 262,
    "kind": "blank",
    "what": "blank",
    "file": null,
