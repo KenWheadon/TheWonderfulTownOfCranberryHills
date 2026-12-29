@@ -8,10 +8,10 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 
 | Page | What | State |
 |---|---|---|
-| 1 | Title: Shrimp Detective dives down the shaft at the reader and the town comes after him. "Nobody's ever asked." is a draft subtitle | rough picture, `print-art/dive.png` |
+| 1 | Title: Shrimp Detective dives down the shaft at the reader and the town comes after him. "Nobody's ever asked." is a draft subtitle | approved December 29; rough picture, `print-art/dive.png` |
 | 2 | Copyright and credits, as a parking ticket | draft; the dedication is open, for Ken's words; check the year before print |
 | 3 | Contents | fills itself from `plan.py` |
-| 4 | Splash: the town in front of the subway | rough picture, `print-art/welcome.png` |
+| 4 | Splash: the town in front of the subway | approved December 29; rough picture, `print-art/welcome.png` |
 | 5-40 | Ch 13 Smoking Gun, 36 pages | rough |
 | 41-82 | Ch 14 Shell Game, 42 pages | rough |
 | 83-120 | Ch 15 Tunnel Vision, 38 pages | rough |
