@@ -142,7 +142,7 @@ def duel(front=False,face=None,extra=None):
     """front: his right hand is in front of him, otherwise it hangs at his side and leaves his chest free"""
     def go(s):
         import shots as K; from mathutils import Vector as V
-        h=s['hero']; h.pop('fling',None); h.update(z=WK+K.LIFT,at=(10.35,1.35),look=K.at_(*CH)); h['gun']=dict(to=V(CH),hold=1,shots=[]); s['h'].update(hands=K.point2 if front else K.hands(L=K.H([.34,.30,.0],(.3,1,.10),(-1,0,0),8,pole=(.7,-.2,-.8))),look=K.at_(10.6,1.3,2.35))
+        h=s['hero']; h.pop('fling',None); h.update(z=WK+K.LIFT,at=(10.35,1.35),look=K.at_(*CH)); h['gun']=dict(to=V(CH),hold=1,shots=[]); s['h'].update(hands=K.point2 if front else K.hands(L=K.H([.26,.26,-.42],(.1,1,.05),(-1,0,0),8,pole=(.7,-.6,-.4))),look=K.at_(10.6,1.3,2.35))
         if face: s['h']['face']=face
         if extra: extra(s)
     return go
@@ -161,10 +161,11 @@ SHOCK={'shock':[[0,1.]],'worry':[[0,.6]]}; DUEL=dict(drop=('hit','shake'))
 page('25',(.27,.24,[p('25a','S27',.2,(11.71,.27,2.17),(11.565,.80,2.12),42,roll=5,set=LIMP(0.))],[]),(.60,.63,[p('25b','S27',.2,(11.68,.36,2.10),(11.585,.80,2.065),40,roll=-6,set=LIMP(1.))],[]),(1,1,[p('25c','S28',.45,(11.90,1.62,1.74),(12.40,1.42,1.80),30,roll=6,set=LIMP(1.)),p('25d','S28',1.35,(11.44,.12,2.12),(11.86,1.02,1.97),30,roll=-6,set=LIMP(1.))],[(.46,.40)]))
 page('26',(.30,.36,[p('26a','S29',.8,(11.10,1.02,2.30),(10.38,1.34,2.42),40,roll=-7)],[]),(.56,.52,[p('26b','S30',.92,(11.42,1.78,1.86),(12.38,1.45,1.79),42,set=dict(h=dict(face={'shock':[[0,.5]],'glee':[[0,.5]]},blinks=[])))],[]),(1,1,[p('26c','S31',.9,(11.32,-.45,2.32),(11.34,1.2,2.06),27,roll=4,mk=duel(True,extra=give),**DUEL)],[]))
 page('27',(.42,.36,[p('27a','S31',.9,(11.48,.36,1.98),(10.78,1.22,2.14),23,roll=7,mk=duel(),**DUEL)],[]),(1,1,[p('27b','S31',.9,(11.70,.50,1.90),(10.84,1.25,1.98),22,roll=-9,bang=1,mk=duel(),**DUEL)],[]),edge=ONE)
-# the shot, step by step and from one side: the bullet on its way to his chest, the hit, his chest is spaghetti, all of him is
-def chest(*b,**k): return half('h',0,CH,(-1,.15,.05),below=list(b),**{**dict(n=230,k=30,step=.024,rad=.0085,floor=WK,fly=80,fl=(.12,.50),cone=.75,fringe=50,lid=.12),**k})
-page('28',(.46,.52,[p('28a','S31',1.2,(11.05,1.86,1.66),(12.40,1.42,1.50),30,roll=6,ground='white',nofg=('s',),mk=duel(),fn=bullet((11.90,1.385,1.70),CH,L=.12,r=.030,back=.62),**DUEL)],[]),(1,1,[p('28b','S31',1.2,(11.20,1.80,1.52),(12.36,1.44,1.46),31,roll=-6,ground='red',nofg=('s',),mk=duel(face=SHOCK),fn=chest((CH,.17)),**DUEL)],[]),edge='tlr')
-page('29',(.34,.28,[p('29a','S31',1.2,(11.62,1.72,1.72),(12.36,1.45,1.76),42,roll=5,mk=duel(face=SHOCK),fn=chest((CH,.17)),**DUEL)],[]),(1,1,[p('29b','S31',1.2,(11.02,1.98,1.20),(12.42,1.42,1.26),27,roll=-7,ground='black',nofg=('s',),mk=duel(face=SHOCK),fn=chest(((12.42,1.45,1.34),.37),n=420,fly=110,fl=(.2,.8),fringe=80),**DUEL)],[]),edge='lrb')
+# the shot, always seen from the road: Shrimp left, Spaghetti Hands right, the bullet flies from left to right. Both men, the bullet at his chest, the hit; then all of him is spaghetti
+def chest(*b,**k): return half('h',0,CH,(1,-.10,.10),below=list(b),**{**dict(n=300,k=32,step=.026,rad=.0095,floor=WK,fly=110,fl=(.20,.80),cone=.55,fringe=60,lid=.16),**k})
+def path(bpy,R): R.PT.update(b0=CH,bu=(11.2,1.30,2.02),br=(CH[0],CH[1],CH[2]+.035))
+page('28',(.50,.44,[p('28a','S31',1.2,(11.36,-2.1,1.72),(11.44,1.35,1.72),42,roll=-3,ground='white',mk=duel(),fn=bullet((11.86,1.36,1.70),CH,L=.13,r=.030,back=.52),**DUEL)],[]),(1,1,[p('28b','S31',1.2,(11.72,-.75,1.62),(12.02,1.45,1.52),42,roll=5,ground='red',nofg=('s',),mk=duel(face=SHOCK),fn=bullet((12.04,1.41,1.58),CH,L=.13,r=.030,back=1.2),**DUEL)],[]),edge='tlr')
+page('29',(1,1,[p('29a','S31',1.2,(11.70,-1.30,1.20),(12.42,1.45,1.12),52,roll=-5,ground='white',nofg=('s',),mk=duel(face=SHOCK),fn=both(chest(((12.42,1.45,1.36),.27)),path),**DUEL)],[]),edge=ONE)
 page('30',(1,1,[p('30a','S31',1.15,(11.35,.05,.80),(12.42,1.42,1.08),28,roll=5,ground='red',nofg=('s',),fn=half('h',1.60,(12.30,1.42,1.36),(.75,-.30,.22),n=620,rad=.0105,floor=WK,fly=130,fl=(.4,1.2),fringe=100))],[]),edge=ONE)
 CB=[(12.36,1.30,.82,.082),(12.56,1.40,1.14,.086),(12.36,1.44,1.62,.082)]
 page('31',(.56,.60,[p('31a','S31',1.95,(12.75,-.95,1.0),(12.42,1.45,.92),48,roll=-5,ground='red',nofg=('s',),fn=hang('h',('cuff',))),p('31b','S31',3.3,(11.95,-.55,.70),(12.45,1.45,1.0),50,ground='black',nofg=('s',),fn=fall(CB,.50))],[(.50,.42)]),(.78,.74,[p('31c','S31',3.3,(11.95,.26,.72),(12.45,1.45,.54),36,ground='white',nofg=('s',),roll=-4)],[]),(1,1,[p('31d','S31',3.2,(12.85,.35,.34),(10.7,1.35,1.45),20,roll=6)],[]))

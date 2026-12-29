@@ -41,7 +41,7 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 `python film/sheets.py ~/w/pages ../../pages/al-dente` saves the finished pages at print size for the repository. Chapter 5 needs `--blue` as well.
 
 ### Chapter 3 in the new look
-36 pages, 88 panels, no `bonus.py` page needed. `film3/spag.py` is a link to the shared `film/spag.py`, like `melt.py`. `film3/film.py` gives his spaghetti hands fewer, thicker noodles and lets `melt.split()` outline each one. In `film3/panels.py`, `half()` takes a list of balls (place, radius) as well as a height, `onehand` turns only the waving hand, and `bullet()` puts the bullet and its path in the picture. `reach()` and `sauced()` stage the taste (hand, sauce on the finger, tongue). `dodge()` bends his whole body out of the way of a bullet. `limp()` is the noodle that cannot pull the trigger, `duel()` and `give()` put the revolver in Shrimp's hand, and `chest()` turns him to spaghetti from the place the bullet went in. A panel's `mk` changes the shot itself before it is built. `waveblur()` in `film3/letters.py` draws the motion blur of a waving hand. Rendering takes about an hour on 4 cores with three panels at once; with five, 16 GB of memory is not enough.
+36 pages, 87 panels, no `bonus.py` page needed. `film3/spag.py` is a link to the shared `film/spag.py`, like `melt.py`. `film3/film.py` gives his spaghetti hands fewer, thicker noodles and lets `melt.split()` outline each one. In `film3/panels.py`, `half()` takes a list of balls (place, radius) as well as a height, `onehand` turns only the waving hand, and `bullet()` puts the bullet and its path in the picture. `reach()` and `sauced()` stage the taste (hand, sauce on the finger, tongue). `dodge()` bends his whole body out of the way of a bullet. `limp()` is the noodle that cannot pull the trigger, `duel()` and `give()` put the revolver in Shrimp's hand, and `chest()` turns him to spaghetti from the place the bullet went in. The camera stays on the road side for that whole shot, so he is always on the right and the bullet always flies from left to right. A panel's `mk` changes the shot itself before it is built. `waveblur()` in `film3/letters.py` draws the motion blur of a waving hand. Rendering takes about an hour on 4 cores with three panels at once; with five, 16 GB of memory is not enough.
 
 ## Chapter 2, redrawn
 30 pages, 94 panels, in `film2/panels.py` and `film2/letters.py`. The words differ from the film's in a few places, such as "It's just a game. You should see how it plays."
@@ -73,8 +73,8 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - The last line is "I paid forty.", after the $9.99 tag. The film still says "I know."
 - The inked pictures are in [`print-art/chapter-5`](../../print-art/), so the words can change without a render.
 
-## Chapter 6, draft 2
-`film6/panels.py`, `film6/letters.py` and `film6/turns.py` hold draft 2: 38 pages, 94 panels, every word of draft 1. Draft 1, its PDF and its panels are in the git history. `film6/` also needs links to `melt.py`, `spag.py`, `trim.py` and `screenbook.py` from `film/`.
+## Chapter 6, drafts 2 and 3
+`film6/panels.py`, `film6/letters.py` and `film6/turns.py` hold draft 3: 46 pages, 111 panels. It is draft 2 (38 pages) with the notes from its first read. Drafts 1 and 2 are in the git history. `film6/` also needs links to `melt.py`, `spag.py`, `trim.py` and `screenbook.py` from `film/`. Panels that stayed kept their old ids, so an id no longer says which page it is on.
 
 - `turns.cu(who, az, el, dist, lens)` puts the camera round a face, a hand (`('b','Right')`) or a thing (`'@bowl'`), so a close-up needs no coordinates.
 - `turns.tidy` runs on every panel and refills Salandra's bowl with combed noodles (`nest`), some over the rim. The film's own pile inks as crumpled paper.
@@ -82,4 +82,32 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - On a flat ground, take away what stands in front (`set=dict(cart=0)`), or it cuts holes in the noodles.
 - `fgr=('bowl','hotdog')` in a panel keeps things made of parts on a flat ground. `set` may be a function, for a person the film shot does not have.
 - Panels on the street take about three minutes each at full size, the others about one.
+- Show the work: ask for a tool, hand it over, use it, one panel each (`atwork`, `vend`). `T.aim` puts a tool in a fist so that its end touches a place, `T.lift`, `T.toss` and `T.twirl` make the noodles follow it, `T.squirt` and `T.shreds` pour.
+- `T.welling`, `T.tear` and `T.splash` are the tear, `T.moon` is the moon behind somebody's head.
+- Two full pages on the street at full size need about 3 GB each. Four at once can run out of memory on 16 GB; run two or three.
 - The inked pictures are in [`print-art/chapter-6`](../../print-art/), so the words can change without a render.
+
+## Chapter 7, Noise Complaint
+`film7/panels.py` and `film7/letters.py`: 44 pages, 103 panels, all from the film's own scenes. Set up `noise-complaint` with `setup_film.py --to ~/w`, rename its `film/` to `film7/` and its `vo/` to `c7/vo/`, lay `source/film7/` over it, and link the shared scripts from `film/` into it, `melt.py`, `spag.py`, `trim.py` and `screenbook.py` too.
+
+- Shrimp Detective stands on the left and the person he complains to on the right, in every encounter. The film leaves him out of S22, S26 and S30; `shooter()` and `aim()` put him in.
+- A panel with BANG! is taken a moment before the hit (`t` just under the shot's `hit`), so the person is still whole. The flash is drawn by `bangs` in `letters.py`.
+- `put(name, ...)` moves what somebody wore or held (chips, glasses, beret) into the air or on to the pile. Name it in `fgr`, or it is lost on a flat ground.
+- `bigcricket` enlarges the cricket twelve times before it turns, because the noodles are made for people. `rounds()` says how far each bullet still sticks out of the cylinder.
+- Red is noise: the bag of chips, the loud shirt, the noisy man's shirt, drums and megaphones. The officers are solid black, so their close-ups are on white or red ground. All of this is under `BOOK=='7'` in `ink.py`.
+- The light pass is smaller than in the other chapters (`lp` in `comic.py`), which halves the time.
+- Words that the film does not have: "That noise.", "Better.", "Lint. A button. One noodle.", and "There's always more in the pocket." a second time, over the empty hand. The officer says "Shrimp Detective! Thank God!"; the recording has it the other way round.
+- The last page has the noisy man still playing behind him. Chapter 8 starts there.
+- The inked pictures are in [`print-art/chapter-7`](../../print-art/), so the words can change without a render.
+
+## Fresh Pasta, the bonus comic
+30 pages with the cover, in `filmfp/`, made from the finished film's scenes in the style of the redrawn chapters. Set up `fresh-pasta` with `setup_film.py`, rename its `film/` to `filmfp/`, lay `source/filmfp/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py` and `trim.py` too). Put `source/film6/` beside it: the bowl uses its `nest()`. `BOOK` is `fp`, and its ink rules are the `BOOK=='fp'` lines in `ink.py`.
+
+- **The school photo is a panel of its own.** Render and ink `ph` first and save it as `filmfp/gen/kidphoto.png` (a copy is in `source/filmfp/kidphoto.png`). `ink.py` prints it as it is on the fridge panels.
+- `pasta.py` gives the boy's shirt and bow tie their own materials, so that the shirt is white and the tie red. The tripod camera's parts are called `cam_...`.
+- Sides: Mom left and the boy right in the kitchen; the boy left and the photographer right in the gym, close-ups too.
+- Four things turn into spaghetti, each in beats: the cereal (page 5), the camera (14 and 15), the photographer (22 and 23, from the head down, because the beams hit his face) and the photo (27).
+- Lines the film does not have: "You're staring." (3 and 28), "I looked at the floor / the ceiling / the wall.", "It was a very good wall.", "So I looked at it.", "I rented two.", "The camera was fine.", "That night."
+- The boy is on the last page, which he is not in the film: Mom's own rule comes back at her. `who='kid'` on role `o` makes him there.
+- It has the last place in `SPAN` in `trim.py`. When chapters are added before it, run `page.py` again for the page numbers; nothing needs a render.
+- The inked pictures are in [`print-art/fresh-pasta`](../../print-art/), so the words can change without a render.

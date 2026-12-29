@@ -6,8 +6,8 @@ import panels
 D2=getattr(panels,'DRAFT2',False)      # redrawn chapters: thick, pale, outlined noodles
 PRINT=getattr(panels,'PRINT',False)      # a chapter laid out for the printed book: heavier thin lines, and the picture is kept at twice page size until the page is put together
 SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; D=os.path.expanduser(f'~/w/art{BOOK}/' if SC==1 else f'~/w/rough{BOOK}/')
-BLUE=(24,98,222)
-TEX=('Asphalt','Walk','Kerb','Brick','Stone','Tan','OWall','OFloor','Ceil','Hall')+(('Cedar','Hinoki','Floor','Plaster') if BOOK=='2' else ('Paper','HFloor','HomeWains','Hall') if BOOK=='4' else ('ClinicW','ClinicF','ORtile','ORfloor','WardW','WardT','HallW','HallF','HallLow','SFloor','ShrinkW','LabW','LabF','Pad','Desert','Board','CeilW','Rug') if BOOK=='6' else ())
+BLUE=(24,98,222); BL=BOOK in('5','fp')      # chapters with Melikoi, or his family, have blue as well
+TEX=('Asphalt','Walk','Kerb','Brick','Stone','Tan','OWall','OFloor','Ceil','Hall')+(('Cedar','Hinoki','Floor','Plaster') if BOOK=='2' else ('Paper','HFloor','HomeWains','Hall') if BOOK=='4' else ('ClinicW','ClinicF','ORtile','ORfloor','WardW','WardT','HallW','HallF','HallLow','SFloor','ShrinkW','LabW','LabF','Pad','Desert','Board','CeilW','Rug') if BOOK=='6' else ('KitW','KitF','KitLow','GymW','GymF','GymLow','Backdrop') if BOOK=='fp' else ('LibW','LibF','OakDoor') if BOOK=='7' else ())
 # blur and threshold of the thin lines: far away, feelers and legs, white on black. In print none may be thinner than .75 pt, 3 pixels
 FAR,FEEL,WHITE=((1.5,.13),(1.5,.15),(1.5,.15)) if PRINT and SC==1 else ((1.0,.17),(1.15,.20),(1.1,.20))
 CHAR=('ShrimpShell','BeadEye')
@@ -35,7 +35,7 @@ def ink(pid,save=True):
     for n,v in TONE.items(): F=np.where(M(n),v,F)
     if BOOK=='2':      # every frog keeps the tone of his own suit
         om=np.bincount(oi.ravel(),A.ravel())/np.maximum(1,np.bincount(oi.ravel())); F=np.where(M('outfit_toigo_male'),om[oi]*.9,F); F=np.where(M('Frog_','Drum_'),A*.42,F); F=np.where(M('outfit')&~M('outfit_toigo_male'),mm[mi]*.5,F)
-    F=np.where((BOOK in('','4','5','6'))&M('outfit_toigo_male_double')&(A>.42),.9,F)
+    F=np.where((BOOK in('','4','5','6','7'))&M('outfit_toigo_male_double')&(A>.42),.9,F)
     if BOOK=='6':      # everybody's own clothes, hair and skin
         ma=lambda q:np.isin(mi,[i for i,n in enumerate(names) if n==q or n.startswith(q+'.')]); Al=cv2.GaussianBlur(A,(0,0),max(.6,2.5*SC)); sk6=M('Skin','skin'); hr=M('hair','eyebrows','Tache'); scr=(M('outfit_male_casualsuit')&(Al<.35))|M('ScrubCap','Drape')
         F=np.where(M('SteelB','CartSteel','Silver','LampShell','GoldF'),.55,F); F=np.where(M('outfit_toigo_male_double-breasted_suit.')&(Al>.30),.9,F); F=np.where(M('outfit_toigo_female'),np.where(Al>.30,.9,.2),F); F=np.where(M('LabCoat'),.9,F); F=np.where(M('outfit_male_elegant'),.12,F); F=np.where(M('MaskPaper','Gauze','Sheet','Chart','PaperF','RollPaper','PaperHat','WaxPaper','BlotPaper','RockW','LaunchSmoke','Enamel'),.95,F)
@@ -53,7 +53,7 @@ def ink(pid,save=True):
     if BOOK=='': cov=np.where(M('Badge'),np.where(M('BadgeInk'),1.,.0),cov)
     if BOOK=='2': cov=np.where(M('Steel')&~M('SteelTop'),0,cov)      # the sword is white, or it is lost in the dark room
     if D2: cov=np.where(M('Beef'),np.minimum(cov,.34),cov); cov=np.where(pasta,np.minimum(cov,.13),cov)      # noodles stay pale, in any light
-    if BOOK=='5': cov=np.where(pasta,np.minimum(cov,.18),cov); cov=np.where(M('BeamNoodle','BeamCore','TagCard','CardStock'),0,cov)
+    if BL: cov=np.where(pasta,np.minimum(cov,.18),cov); cov=np.where(M('BeamNoodle','BeamCore','TagCard','CardStock'),0,cov)
     if BOOK=='3':      # a black tailcoat with a rim of light, a white shirt, grey hair
         su=M('outfit_toigo_suit','Tailcoat'); cov=np.where(su,np.where(A>.30,0,np.where(cv2.GaussianBlur(A,(0,0),4*max(SC,.4))>.042,.55,1.)),cov); hr=M('hair','eyebrows'); cov=np.where(M('hair'),np.where(V<q[0]*.5,1.,np.where(V<q[2],.34,.13)),cov); cov=np.where(M('CuffLinen','teeth'),0,cov); cov=np.where(M('PastaCore'),.34,cov)
     fur=M('MothFur','Antenna') if BOOK=='4' else np.zeros_like(sky)
@@ -69,6 +69,18 @@ def ink(pid,save=True):
     if BOOK=='6':
         cov=np.where(scr,np.where(V<q[0]*.45,.62,.34),cov); cov=np.where(M('outfit_male_elegant')&(Al<.30),np.where(V<q[0]*.6,.40,.10),cov); cov=np.where(M('ClinicW'),np.maximum(cov,.11),cov); cov=np.where(M('Silver','SteelB') if pid[0]=='9' else False,0.,cov); cov=np.where(sk6&(Al<.19),np.maximum(cov,.34),cov); cov=np.where(hr,np.where(Al<.055,1.,np.where(Al<.13,.55,.13)),cov); cov=np.where(M('ORtile','WardW')&(A<.40),np.maximum(cov,.40),cov); cov=np.where(pasta,np.minimum(cov,.18),cov)
         cov=np.where(M('Board'),np.where(A>.17,0.,1.),cov); cov=np.where(M('InkF','Blot','SpecK','Tyre'),1.,cov); cov=np.where(M('BlotPaper','PaperF','Chart','Petal','Pearl','MaskPaper','ApronW','UmbY','ChuteW','SignY','Mustard','MustB','PaperHat','Pulse','Plume'),np.where(V<q[0]*.8,.18,0.),cov); cov=np.where(M('MonGlass'),1.,cov)
+    if BOOK=='7':      # townspeople: everybody's own clothes, stripes, hair and skin; printed things are read off their own paper
+        Al=cv2.GaussianBlur(A,(0,0),max(.6,2.*SC)); sk7=M('Skin','skin'); hr=M('hair','eyebrows'); wear=M('outfit_male_casualsuit','outfit_female_casualsuit','outfit_male_elegantsuit','Kit','Cap0'); print7=M('form','book')&~M('books')
+        cov=np.where(wear,np.where(Al<.050,1.,np.where(Al<.10,np.where(V<q[0]*.6,.80,.55),np.where(Al<.22,np.where(V<q[0]*.6,.55,.30),np.where(V<q[0]*.8,.34,0)))),cov)
+        if pid[:2]=='25': cov=np.where(M('outfit_')&(cov>0)&(cov<.6),np.where(V<q[0]*.6,.13,0.),cov)      # a pale shirt: in grey it looked like his skin
+        cov=np.where(sk7&(Al<.022),1.,np.where(sk7&(Al<.19),np.maximum(cov,.34),cov)); cov=np.where(hr,np.where(Al<.055,1.,np.where(Al<.13,.55,.13)),cov)
+        cov=np.where(M('Spine'),np.where(A<.06,1.,np.where(A<.17,.50,.16)),cov); cov=np.where(M('LibWood','DarkWood','BookCover'),np.maximum(cov,.55),cov)
+        cov=np.where(M('Brass','Lead','DrumHead','MegaW','Crumb','Plaque','Lint','Spark','Paper','ChipBag','DrumRed','MegaR','ConeCap','SawOrange','BadgeGold','Gold'),np.where(V<q[0]*.5,.18,0.),cov); cov=np.where(print7,np.where(A<.30,1.,0.),cov)
+        cov=np.where(M('InkF','CrickEye','BtnHole','Beret'),1.,cov); cov=np.where(pasta,np.minimum(cov,.18),cov); cov=np.where(M('CabBlack'),1.,cov); cov=np.where(M('Cone')&~M('ConeRim','ConeCap'),.34,cov)
+    if BOOK=='fp':      # daylight: walls with a little tone, a black suit with a white shirt, dark hair
+        Al=cv2.GaussianBlur(A,(0,0),max(.6,2.5*SC)); sk=M('Skin','skin'); at_=lambda *Q:np.select([V<q[i] for i in range(len(Q)-1)],Q[:-1],Q[-1])
+        for n,v in dict(outfit_toigo_suit=at_(1.,1.,1.,.72),KidShirt=at_(.18,0),outfit_female_elegant=at_(.34,.13,0),outfit_male_worksuit=at_(.34,.13,.13),TriBlack=np.where(Gz>.5,.55,1.),KitW=at_(.34,.18,.11),GymW=at_(.34,.18,.0),Backdrop=at_(.46,.34,.18),Cabinet=.46,CabDoor=.34,Counter=0.,TableW=at_(.18,0.),PicFrameB=1.,FridgeW=at_(.18,0)).items(): cov=np.where(M(n),v,cov)
+        cov=np.where(M('hair','eyebrows'),np.where(Al<.10,1.,.62),cov); cov=np.where(sk&(Al<.19)&(alb[...,2]<alb[...,0]),at_(.62,.46,.34),cov); cov=np.where(M('Milk','Cereal','Paper','Banner','SoftBox','Flashbox','MopString','ClockW'),0.,cov)
     cov=cov.astype(np.float32)
     if p.get('fade'):   # gradient tone to white, for a mood background
         pass
@@ -92,15 +104,17 @@ def ink(pid,save=True):
     I=np.zeros((H,W),bool); I|=line(fine&~near&~pasta,FAR[0]*lw,FAR[1]); I|=line(fine&near&~pasta&~thin,1.6*lw,.13); I|=line(((ido>0)|(dl>.03))&thin,FEEL[0]*lw,FEEL[1]); I|=line(sil&near,2.6*lw,.13)
     I|=line(((dl>.006)|(cr>.35))&pasta,(1.4 if D2 and SC==1 else .8)*lw,p.get('pl',.22 if D2 and SC==1 else .30))
     if D2: I|=line((ido>0)&pasta,(2.0 if SC==1 else 1.15)*lw,.15); I|=line(cv2.dilate((ido>0).astype(np.uint8)*~pasta,np.ones((3,3)))*pasta,(3.2 if SC==1 else 2.)*lw,.12); mt=M('Beef'); I|=line((ido>0)&(cv2.dilate(mt.astype(np.uint8),np.ones((5,5)))>0),(4. if SC==1 else 2.6)*lw,.10)      # any two noodles that touch belong to different objects
-    if BOOK=='5': bm=M('BeamNoodle','BeamCore'); I&=~bm; I|=bm&(line(bm&(ido>0),.8*lw,.42)|line(bm&(dl>.03),.7*lw,.5)) if bm.any() else False
+    if BL: bm=M('BeamNoodle','BeamCore'); I&=~bm; I|=bm&(line(bm&(ido>0),.8*lw,.42)|line(bm&(dl>.03),.7*lw,.5)) if bm.any() else False
     I[glow&M('Neon')]=False
     I&=~(M('Scorch') if BOOK=='4' else np.zeros_like(sky))
     if BOOK=='6': I&=~(cv2.dilate(M('InkF','InkW','Board','Blot','Pulse','SignY').astype(np.uint8),np.ones((7,7)))>0)&~(M('BlotPaper')&(cv2.dilate(M('Blot').astype(np.uint8),np.ones((9,9)))>0))
-    if BOOK=='5': I&=~(cv2.dilate(M('CardInk','TagInk','DoorInk').astype(np.uint8),np.ones((5,5)))>0)
+    if BOOK=='7': I&=~(cv2.dilate(M('InkF','BagInk').astype(np.uint8),np.ones((5,5)))>0)&~(M('form','book')&~M('books'))
+    if BL: I&=~(cv2.dilate(M('CardInk','TagInk','DoorInk').astype(np.uint8),np.ones((5,5)))>0)
     if fur.any(): I&=~(cv2.erode(fur.astype(np.uint8),np.ones((5,5)))>0); I|=line((dl>.035)&fur,.8*lw,.42)
     # where it is black, lines turn white so shapes still read
     dark=cov>=.97; dk=cv2.erode(dark.astype(np.uint8),np.ones((7,7)))>0; wl=line((depth|(ido>0)|crease)&~pasta,WHITE[0],WHITE[1])&dk&~sky; I&=~dk
     if not p.get('wl',1): wl[:]=False
+    if p.get('felt'): cov=np.where(M('Felt')&~dark,.02,cov)      # a white hat against a grey wall
     K=screen(H,W,cov,p.get('pitch',7)*2); K=np.where(dark,1,K); K=np.where(cov<=.01,0,K); K=np.where(I,1,K); K=np.where(wl,0,K)
     if BOOK=='2':
         from seams import seams; K=np.where(cv2.dilate(seams(alb,oi,M('outfit'),k=max(.45,SC)).astype(np.uint8),np.ones((3,3)))>0,1,K)
@@ -117,12 +131,14 @@ def ink(pid,save=True):
             g=np.random.default_rng(3); st=np.zeros((H,W),np.uint8)
             for x,y,s in zip(g.uniform(0,W,p['stars']),g.uniform(0,H,p['stars']),g.uniform(0,1,p['stars'])): cv2.circle(st,(int(x),int(y)),max(1,int((2+9*s**6)*SC)),1,-1,cv2.LINE_AA)
             K=np.where((st>0)&sky,0,K)
-    if BOOK in('3','4','5','6'):      # sauce on the noodles of his hands
+    if BOOK=='7':      # red is noise: the crisps, his whole band and his shirt, the loud shirt's flowers, the red ink on the forms
+        ra=cv2.GaussianBlur((alb[...,0]-alb[...,1]).astype(np.float32),(0,0),max(.6,1.2*SC)); rb=(alb[...,0]-alb[...,2]).astype(np.float32); rd=M('ChipBag','DrumRed','MegaR','ConeCap','SawOrange')|(M('outfit_male_casualsuit')&(ra>.42))|(print7&(ra>.30)); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.30)&~M('ChipBag')&~print7),1,0),K); sh_=M('outfit_male_casualsuit04')&(cv2.GaussianBlur(alb[...,0].astype(np.float32),(0,0),max(.6,1.2*SC))>.75); red=np.where(sh_|M('BagInk'),0,red); K=np.where(M('BagInk')|sh_,0,K)      # SHHH, white on his red shirt
+    if BOOK in('3','4','5','6','7','fp'):      # sauce on the noodles of his hands
         g=cv2.GaussianBlur(alb[...,1]/np.maximum(alb[...,0],1e-3),(0,0),1.2); sa=pasta&(g<.33)&~M('Beam'); red=np.where(sa,1,red)
     cl=cl|(M('Card')&~M('CardEdge')&(BOOK=='2'))
     if cl.any(): ra=cv2.GaussianBlur((alb[...,0]-alb[...,1]).astype(np.float32),(0,0),2); red=np.where(cl,np.where(ra>.27,1,np.where(ra>.12,screen(H,W,np.full((H,W),.42,np.float32),p.get('pitch',9)*2,75),0)),red); K=np.where(cl,np.where(M('Cloth'),V<.12,(A<.12)&(ra<.12)|I),K)
     blue=np.zeros((H,W),bool)
-    if BOOK=='5':      # Melikoi is the only blue thing in the book
+    if BL:      # Melikoi is the only blue thing in the book
         bl=lambda q,s:cv2.GaussianBlur(q.astype(np.float32),(0,0),max(.6,s*SC)); blue=M('ShrimpShellB','CardBlue','BeamCore'); red=np.where(M('CardBlue','BeamCore'),1,red); K=np.where(M('BeamCore'),0,K)
         pi_=np.isin(mi,[i for i,n in enumerate(names) if n.startswith('Pic') and not n.startswith('PicFrame')])      # the portraits of Shrimp
         if pi_.any(): A1=bl(A,1.6); ra=bl(alb[...,0]-alb[...,2],1.6); sk=pi_&(ra>.20); pk=screen(H,W,np.where(A1<.035,1.,np.where(A1<.11,.46,0.)).astype(np.float32),p.get('pitch',7)*2); red=np.where(pi_,np.where(sk,screen(H,W,np.where(A1>.42,.2,p.get('pic',.62)).astype(np.float32),p.get('pitch',7)*2,75),0),red); K=np.where(pi_,np.where(sk,(A1<.10)*1.,pk),K)
@@ -130,6 +146,10 @@ def ink(pid,save=True):
         ln=M('ShadeLens'); K=np.where(ln|M('ShadeFrame'),np.where(ln&(Gz>.30),0,1),K); red=np.where(ln|M('ShadeFrame'),0,red)
         if D2 and ln.any(): gl=(ln|M('ShadeFrame')).astype(np.uint8); r=(cv2.dilate(gl,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(max(5,int(17*SC)|1),)*2))>0)&(gl==0); K=np.where(r,0,K); red=np.where(r,0,red)      # a white edge, or black glasses vanish under a black brim
         hot=M('BeadEyeB')&(E>.25); K=np.where(hot,np.where(I,1,0),K); red=np.where(hot,0,red)
+    if BOOK=='fp':
+        rd=M('LunchRed','InkR','BannerInk','Bowl','outfit_male_casualsuit','KidBow','Rim','Beak'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|(V<q[0]*.5),1,0),K)
+        pi_=np.isin(mi,[i for i,n in enumerate(names) if n=='Pic' or n.startswith('Pic.')])      # the school photo is the page's own flash panel, printed as it is
+        if pi_.any(): K=np.where(pi_,(alb.max(2)<.25)*1.,K); rp=pi_&(alb[...,0]-alb[...,2]>.25); bp=pi_&(alb[...,2]-alb[...,0]>.25); blue|=bp; red=np.where(pi_,(bp|rp)*1.,red)
     if p.get('outl'): n=p['outl']; pm=(pasta*1).astype(np.uint8); r=(cv2.dilate(pm,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*n+1,2*n+1)))>0)&~cv2.morphologyEx(pm,cv2.MORPH_CLOSE,np.ones((9,9))).astype(bool); K=np.where(r,1,K)
     out=np.ones((H,W,3),np.float32); R=np.where(blue[...,None],np.array(BLUE,np.float32)/255,np.array(RED,np.float32)/255); out=out*(1-red[...,None])+R*red[...,None]; out*=1-K[...,None]*.96
     im=(out*255).astype(np.uint8); im=im if PRINT and SC==1 else cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA); 

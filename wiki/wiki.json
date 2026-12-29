@@ -31,7 +31,8 @@
         25,
         40,
         45,
-        48
+        48,
+        57
       ],
       "id": 12,
       "name": "Cheeto Clown",
@@ -155,7 +156,8 @@
       "bio": "Chief of the fire department, thirty years' experience. Sets the fires, is shocked by them, and puts them out; the ice shop fire is a point of pride. When the street is entirely black and smoking, he finds a way to keep the crew employed. (Script: Job Security.)",
       "catchphrase": "And who put it OUT?",
       "episodeIds": [
-        41
+        41,
+        53
       ],
       "id": 53,
       "name": "Fire Chief",
@@ -171,7 +173,8 @@
       "episodeIds": [
         35,
         41,
-        38
+        38,
+        53
       ],
       "id": 38,
       "name": "Fire Department",
@@ -256,7 +259,8 @@
       "bio": "Firefighter. Helps with fire, then water, then fire, then water. When there is nothing left to burn, he is part of the solution. (Script: Job Security.)",
       "catchphrase": "Fire! Water!",
       "episodeIds": [
-        41
+        41,
+        53
       ],
       "id": 52,
       "name": "Kevin",
@@ -293,7 +297,8 @@
         45,
         37,
         36,
-        38
+        38,
+        57
       ],
       "id": 11,
       "name": "Manhole Man",
@@ -309,7 +314,8 @@
       "episodeIds": [
         12,
         25,
-        46
+        46,
+        54
       ],
       "id": 43,
       "name": "Moray Eel",
@@ -332,7 +338,8 @@
         38,
         10,
         43,
-        36
+        36,
+        52
       ],
       "id": 2,
       "name": "Mr. Finley",
@@ -351,7 +358,8 @@
         30,
         34,
         39,
-        41
+        41,
+        53
       ],
       "id": 29,
       "name": "Nana",
@@ -398,7 +406,8 @@
         18,
         19,
         25,
-        40
+        40,
+        54
       ],
       "id": 7,
       "name": "Pig Man",
@@ -409,7 +418,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "Detective Shrimp. \"The name's Shrimp. I'm a detective.\" Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). Called Detective Shrimp in the films and voice files and Shrimp Detective in the episode 26 title, the manga covers and Salandra's line; see the continuity desk.",
+      "bio": "Shrimp Detective. \"The name's Shrimp. I'm a detective.\" Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). His name is Shrimp Detective, never the other way round; Shrimp for short.",
       "catchphrase": "Case closed.",
       "episodeIds": [
         26,
@@ -418,7 +427,9 @@
         47,
         48,
         49,
-        50
+        50,
+        51,
+        55
       ],
       "id": 3,
       "name": "Shrimp",
@@ -434,7 +445,8 @@
       "episodeIds": [
         33,
         34,
-        42
+        42,
+        53
       ],
       "id": 22,
       "name": "Snail",
@@ -452,7 +464,8 @@
         3,
         17,
         18,
-        19
+        19,
+        57
       ],
       "id": 1,
       "name": "Sushi Man",
@@ -631,7 +644,8 @@
       "bio": "A raw blue shrimp in the same hat and trench coat as Shrimp, who turned Salandra into spaghetti with spaghetti eye beams because Shrimp is so damn cool. Card: MELIKOI. I DID IT. 14 Brine Street, 2nd floor; office door: MELIKOI. ALSO A DETECTIVE. His office is a shrine to Shrimp. Bought the same hat (tag still on) and can hear Shrimp's narration. Beaten when his beams bounced off Shrimp's sunglasses (ep. 49). Name from the Served Cold script; earlier wiki entries called him Copycat Shrimp.",
       "catchphrase": "Nobody should be allowed to be that cool. It's... a crime.",
       "episodeIds": [
-        49
+        49,
+        56
       ],
       "id": 57,
       "name": "Melikoi",
@@ -1190,29 +1204,131 @@
       "status": "confirmed",
       "visualNotes": "",
       "voiceNotes": ""
+    },
+    {
+      "bio": "A one-man band of a man, far too loud. Four hundred noise complaints led Shrimp Detective to him by process of elimination and looks; by the time Shrimp found him, Shrimp was out of bullets. He kept playing all night. The noise shook the bullet tree's pot dry. (Films: Noise Complaint, Root Cause.)",
+      "catchphrase": "WOO! LOUDER!",
+      "episodeIds": [
+        51,
+        55
+      ],
+      "id": 79,
+      "name": "The Noisy Man",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "One-man band.",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "The only place to get more bullets. Once dripping with ammunition; found dry, in a pot, because the Noisy Man's noise shakes the pot and the pot goes dry. Has not had a letter in ten years. One drop of water would do; a detective's tear grew exactly one bullet. (Film: Root Cause.)",
+      "catchphrase": "Wipe your feet.",
+      "episodeIds": [
+        55
+      ],
+      "id": 80,
+      "name": "The Bullet Tree",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "A tree with a face, in a pot.",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "His wife and two children. They put up wanted posters to get him home — reward $40, small print: 'Dad. You are not in trouble. We just want you home. Dinner is at six. Please bring milk.' He burns every poster, believing the law wants him for the go-kart. Names unconfirmed. (Film: Wanted.)",
+      "catchphrase": "Everybody reads the small print.",
+      "episodeIds": [
+        52
+      ],
+      "id": 81,
+      "name": "Mr. Finley's Family",
+      "personality": "",
+      "socialHandle": "",
+      "status": "unconfirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Wants to light one candle and read a lovely book, by candlelight, with Disco Toad. It has to be a matchbook, for the ambiance; a lighter will not do, and neither will the fire department. Took a hotel matchbook without paying the $400. Chapter one: nobody paid for the hotel. (Film: Mood Lighting.)",
+      "catchphrase": "No ambiance.",
+      "episodeIds": [
+        53
+      ],
+      "id": 82,
+      "name": "Fat Rat",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "A fat rat.",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Fat Rat's reading companion and, in a dark room, the only light. Survived a blowtorch. Read chapter one by candlelight and found it a mystery. (Film: Mood Lighting.)",
+      "catchphrase": "By candlelight.",
+      "episodeIds": [
+        53
+      ],
+      "id": 83,
+      "name": "Disco Toad",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "A toad that glows like a disco light.",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "A gunslinger with a clock for a head. Never late. Wanted a bowl of soup; soup is ready at 2:00 and lunch ends at 2:00, so he wound time back until he fit in between, then held two o'clock exactly with both hands. The soup was hot. (Film: Lunch Ends at Two.)",
+      "catchphrase": "I'm never late.",
+      "episodeIds": [
+        54
+      ],
+      "id": 84,
+      "name": "Mr. Noon",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "Clock head under a hat; a cuckoo lives in the hat.",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Works the diner counter; has worked there a long time and has never hurried in her life. Lunch ends at two. She is on till six. The bees are on till six too. The only person who can move when time is held at two o'clock exactly. (Film: Lunch Ends at Two.)",
+      "catchphrase": "Lunch ends at two.",
+      "episodeIds": [
+        54
+      ],
+      "id": 85,
+      "name": "Doreen",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "Beehive hair; bees.",
+      "voiceNotes": ""
     }
   ],
   "continuity": [
     {
       "id": "name",
-      "question": "Which is the character's name, and should Melikoi's line be changed to match?",
       "sources": [
         [
-          "Episode 26 title, manga covers (since the print fixes), Salandra's line in Second Opinion",
+          "Ken, Dec 28",
+          "Shrimp Detective, never Detective Shrimp. Settled, not an open question."
+        ],
+        [
+          "Episode 26 title, manga covers, Salandra's line in Second Opinion, AGENTS.md",
           "Shrimp Detective"
         ],
         [
           "Al Dente script",
-          "\"The name's Shrimp. I'm a detective.\""
+          "\"The name's Shrimp. I'm a detective.\" His own line, kept as it is"
         ],
         [
-          "Film notes, voice table, character code, manga README, Melikoi's line on Served Cold page 13",
-          "Detective Shrimp"
+          "Two recordings from before the rule: Melikoi in Served Cold, a cop in Noise Complaint",
+          "Say it the other way round and stay as recorded"
         ]
       ],
-      "status": "open",
-      "topic": "Shrimp's name: Shrimp, Detective Shrimp, or Shrimp Detective",
-      "wiki": "Lists him as Shrimp, with both titles noted."
+      "status": "fixed",
+      "topic": "Shrimp's name: Shrimp Detective",
+      "wiki": "Shrimp Detective everywhere, Shrimp for short. The wiki's bios, summaries and the Channel 8 ticker now say so."
     },
     {
       "id": "cheato",
@@ -1581,6 +1697,7 @@
         11,
         25
       ],
+      "film": "sewer-man",
       "id": 5,
       "number": 5,
       "storyBits": "Establishes two running gags: he can never get the right order, and gnomes run in and eat his food.",
@@ -1588,14 +1705,14 @@
       "threadIds": [],
       "title": "Pizza grate",
       "url": "https://www.youtube.com/watch?v=HM_-tUbdUZ4&list=PLNmQumVO6xuE",
-      "videoId": "HM_-tUbdUZ4",
-      "film": "sewer-man"
+      "videoId": "HM_-tUbdUZ4"
     },
     {
       "characterIds": [
         26,
         27
       ],
+      "film": "bean-can-woman",
       "id": 6,
       "number": 6,
       "storyBits": "Bean Can Woman's bean-dripping and denial routine; the Channel 8 News Anchor reports on the beans until they reach his desk.",
@@ -1603,14 +1720,14 @@
       "threadIds": [],
       "title": "Bathroom beans",
       "url": "https://www.youtube.com/watch?v=iWJZdtLuZqk&list=PLNmQumVO6xuE",
-      "videoId": "iWJZdtLuZqk",
-      "film": "bean-can-woman"
+      "videoId": "iWJZdtLuZqk"
     },
     {
       "characterIds": [
         18,
         40
       ],
+      "film": "spaghetti-hands",
       "id": 7,
       "number": 7,
       "storyBits": "Introduces Spaghetti Hands, whose hands Shrimp shot ten years earlier for waving (ep. 47). A film called 'Spaghetti Hands 2' exists by episode 31.",
@@ -1618,8 +1735,7 @@
       "threadIds": [],
       "title": "Speg hands",
       "url": "https://www.youtube.com/watch?v=mZz1JAjhctg&list=PLNmQumVO6xuE",
-      "videoId": "mZz1JAjhctg",
-      "film": "spaghetti-hands"
+      "videoId": "mZz1JAjhctg"
     },
     {
       "characterIds": [
@@ -1640,6 +1756,7 @@
       "characterIds": [
         2
       ],
+      "film": "fish-businessman",
       "id": 9,
       "number": 9,
       "storyBits": "Captions confirm the Fishheaded Businessman's workplace name as Mr. Finley. Establishes that he is really bad with pens.",
@@ -1647,13 +1764,13 @@
       "threadIds": [],
       "title": "Pen time",
       "url": "https://www.youtube.com/watch?v=lsVLCLDEaQ8&list=PLNmQumVO6xuE",
-      "videoId": "lsVLCLDEaQ8",
-      "film": "fish-businessman"
+      "videoId": "lsVLCLDEaQ8"
     },
     {
       "characterIds": [
         2
       ],
+      "film": "the-other-side",
       "id": 10,
       "number": 10,
       "storyBits": "The film is called The Other Side. The chicken comes back in episode 38, waving the fire engine through. Cranberry Hills traffic is a recurring hazard; see also episode 21.",
@@ -1661,8 +1778,7 @@
       "threadIds": [],
       "title": "Crossing streets af",
       "url": "https://www.youtube.com/watch?v=OsXQSTGPb9I&list=PLNmQumVO6xuE",
-      "videoId": "OsXQSTGPb9I",
-      "film": "the-other-side"
+      "videoId": "OsXQSTGPb9I"
     },
     {
       "characterIds": [
@@ -1851,6 +1967,7 @@
       "characterIds": [
         2
       ],
+      "film": "on-fire",
       "id": 20,
       "number": 20,
       "storyBits": "Origin of the Fishheaded Businessman's permanent fire. He quits smoking; the fire stays.",
@@ -1858,13 +1975,13 @@
       "threadIds": [],
       "title": "Fishheaded businessman on fire origin",
       "url": "https://www.youtube.com/watch?v=slitiXVGnZM&list=PLNmQumVO6xuE",
-      "videoId": "slitiXVGnZM",
-      "film": "on-fire"
+      "videoId": "slitiXVGnZM"
     },
     {
       "characterIds": [
         2
       ],
+      "film": "in-my-way",
       "id": 21,
       "number": 21,
       "storyBits": "Per creator's notes, his main transportation is a go-kart and he runs over people in his way.",
@@ -1872,8 +1989,7 @@
       "threadIds": [],
       "title": "In my way",
       "url": "https://www.youtube.com/watch?v=kT6c1O0o1p8&list=PLNmQumVO6xuE",
-      "videoId": "kT6c1O0o1p8",
-      "film": "in-my-way"
+      "videoId": "kT6c1O0o1p8"
     },
     {
       "characterIds": [
@@ -1881,6 +1997,7 @@
         9,
         6
       ],
+      "film": "gummy-money",
       "id": 22,
       "number": 22,
       "storyBits": "Start of the Gummy Booger Incident: the gummy supply has been replaced with boogers.",
@@ -1890,13 +2007,13 @@
       ],
       "title": "Gummy bears on sale",
       "url": "https://www.youtube.com/watch?v=zM70gdecTyM&list=PLNmQumVO6xuE",
-      "videoId": "zM70gdecTyM",
-      "film": "gummy-money"
+      "videoId": "zM70gdecTyM"
     },
     {
       "characterIds": [
         9
       ],
+      "film": "gummy-hoard",
       "id": 23,
       "number": 23,
       "storyBits": "Tracksuit Crab hoards the gummy boogers while his family goes hungry; he ends up liquefied.",
@@ -1907,8 +2024,7 @@
       ],
       "title": "No more food",
       "url": "https://www.youtube.com/watch?v=PWGRGbmx8h4&list=PLNmQumVO6xuE",
-      "videoId": "PWGRGbmx8h4",
-      "film": "gummy-hoard"
+      "videoId": "PWGRGbmx8h4"
     },
     {
       "characterIds": [
@@ -1916,6 +2032,7 @@
         2,
         6
       ],
+      "film": "burger-crash",
       "id": 24,
       "number": 24,
       "storyBits": "The burger crash bottoms out at zero. Dry Eye Eel is recovered; Tracksuit Crab remains a puddle.",
@@ -1926,8 +2043,7 @@
       ],
       "title": "Crispy burgers",
       "url": "https://www.youtube.com/watch?v=HvDw3Sgr8QU&list=PLNmQumVO6xuE",
-      "videoId": "HvDw3Sgr8QU",
-      "film": "burger-crash"
+      "videoId": "HvDw3Sgr8QU"
     },
     {
       "characterIds": [
@@ -1967,8 +2083,8 @@
       "mangaChapter": 1,
       "mangaPdf": "models/manga/al-dente-chapter-1.pdf",
       "number": 26,
-      "storyBits": "Detective Shrimp part 1; part 2 is The Cut. Manga chapter 1.",
-      "summary": "Detective Shrimp solves crimes by shooting them into spaghetti: a loitering hydrant, Cheeto Clown for saying good evening, a client with other pearls, his own phone, lamp, and fern. Chief Eel concedes their best month ever but tries to take his badge — theft — and is arrested too. Shrimp then shoots his mirror image and the viewer. Needs garlic. (Script: Al Dente.)",
+      "storyBits": "Shrimp Detective part 1; part 2 is The Cut. Manga chapter 1.",
+      "summary": "Shrimp Detective solves crimes by shooting them into spaghetti: a loitering hydrant, Cheeto Clown for saying good evening, a client with other pearls, his own phone, lamp, and fern. Chief Eel concedes their best month ever but tries to take his badge — theft — and is arrested too. Shrimp then shoots his mirror image and the viewer. Needs garlic. (Script: Al Dente.)",
       "threadIds": [
         11
       ],
@@ -1980,6 +2096,7 @@
       "characterIds": [
         6
       ],
+      "film": "dry-eye-eel",
       "id": 27,
       "number": 27,
       "storyBits": "Establishes his gummy bear devotion and the imaginary-gummy-bear routine.",
@@ -1987,8 +2104,7 @@
       "threadIds": [],
       "title": "Dry eye eel",
       "url": "https://www.youtube.com/watch?v=ghmrZEKvfZ0&list=PLNmQumVO6xuE",
-      "videoId": "ghmrZEKvfZ0",
-      "film": "dry-eye-eel"
+      "videoId": "ghmrZEKvfZ0"
     },
     {
       "characterIds": [
@@ -2001,7 +2117,7 @@
       "mangaChapter": 2,
       "mangaPdf": "models/manga/the-cut-chapter-2.pdf",
       "number": 28,
-      "storyBits": "Detective Shrimp part 2. Four suits, thirteen to a gang: organized crime. Manga chapter 2.",
+      "storyBits": "Shrimp Detective part 2. Four suits, thirteen to a gang: organized crime. Manga chapter 2.",
       "summary": "In the back of a bar, the Yakuza Frogs cut the deck in half with a sword and take the tourist's wallet; that was the game. Shrimp arrests a loitering stool, falls for the same cut himself, and wins the card-throwing standoff — big frog, small frog, dealer's tongue, boss's sword, and finally the boss, who counted six shots. Miscounting is a crime. The tourist's thanks is bribery; Shrimp's recovered wallet is full of spaghetti. Counterfeit. (Script: The Cut.)",
       "threadIds": [
         11
@@ -2016,6 +2132,7 @@
         49,
         9
       ],
+      "film": "goose-toothpaste",
       "id": 29,
       "number": 29,
       "storyBits": "Goosepaste is a naturally occurring household staple in Cranberry Hills.",
@@ -2023,8 +2140,7 @@
       "threadIds": [],
       "title": "Goosepaste",
       "url": "https://www.youtube.com/watch?v=uSWuVsNTnBY&list=PLNmQumVO6xuE",
-      "videoId": "uSWuVsNTnBY",
-      "film": "goose-toothpaste"
+      "videoId": "uSWuVsNTnBY"
     },
     {
       "characterIds": [
@@ -2047,6 +2163,7 @@
         17,
         35
       ],
+      "film": "one-seat",
       "id": 31,
       "number": 31,
       "storyBits": "A Spaghetti Hands film franchise exists. The bottom llama is the legs.",
@@ -2054,13 +2171,13 @@
       "threadIds": [],
       "title": "Llama stack",
       "url": "https://www.youtube.com/watch?v=Ax0_5aBV_rc&list=PLNmQumVO6xuE",
-      "videoId": "Ax0_5aBV_rc",
-      "film": "one-seat"
+      "videoId": "Ax0_5aBV_rc"
     },
     {
       "characterIds": [
         37
       ],
+      "film": "force-of-habit",
       "id": 32,
       "number": 32,
       "storyBits": "Per creator's notes, dropped non-ball items explode into whipped cream and salmon.",
@@ -2068,8 +2185,7 @@
       "threadIds": [],
       "title": "Force of habbit",
       "url": "https://www.youtube.com/watch?v=cinZWl7DcWU&list=PLNmQumVO6xuE",
-      "videoId": "cinZWl7DcWU",
-      "film": "force-of-habit"
+      "videoId": "cinZWl7DcWU"
     },
     {
       "characterIds": [
@@ -2110,6 +2226,7 @@
         38,
         6
       ],
+      "film": "final-form",
       "id": 35,
       "number": 35,
       "storyBits": "The Form arc begins; classification determines which bureaucracy owns Finley. Threads converge: burger crash, gummy boogers, and the fire.",
@@ -2119,8 +2236,7 @@
       ],
       "title": "The Form - Part 1",
       "url": "https://www.youtube.com/watch?v=GQ7wHO9lm5s&list=PLNmQumVO6xuE",
-      "videoId": "GQ7wHO9lm5s",
-      "film": "final-form"
+      "videoId": "GQ7wHO9lm5s"
     },
     {
       "characterIds": [
@@ -2131,6 +2247,7 @@
         18,
         26
       ],
+      "film": "final-form",
       "id": 36,
       "number": 36,
       "storyBits": "The Bureau of Forms processes people as paperwork; the line is a single person since Thursday.",
@@ -2140,8 +2257,7 @@
       ],
       "title": "The Form - Part 2",
       "url": "https://www.youtube.com/watch?v=ivwEUxm705k&list=PLNmQumVO6xuE",
-      "videoId": "ivwEUxm705k",
-      "film": "final-form"
+      "videoId": "ivwEUxm705k"
     },
     {
       "characterIds": [
@@ -2152,6 +2268,7 @@
         6,
         11
       ],
+      "film": "final-form",
       "id": 37,
       "number": 37,
       "storyBits": "Bean denial reaches the Bureau of Forms. The eel/crab grievance is aired directly.",
@@ -2161,8 +2278,7 @@
       ],
       "title": "The Form - Part 3",
       "url": "https://www.youtube.com/watch?v=SicVx_2BZzQ&list=PLNmQumVO6xuE",
-      "videoId": "SicVx_2BZzQ",
-      "film": "final-form"
+      "videoId": "SicVx_2BZzQ"
     },
     {
       "characterIds": [
@@ -2177,6 +2293,7 @@
         27,
         38
       ],
+      "film": "final-form",
       "id": 38,
       "number": 38,
       "storyBits": "Finley's classification is settled in practice. The captions hear a Linda; the script says lint. The pepperoni order is placed one final time.",
@@ -2186,8 +2303,7 @@
       ],
       "title": "The Form - Part 4",
       "url": "https://www.youtube.com/watch?v=UAnDxj-4k0E&list=PLNmQumVO6xuE",
-      "videoId": "UAnDxj-4k0E",
-      "film": "final-form"
+      "videoId": "UAnDxj-4k0E"
     },
     {
       "characterIds": [
@@ -2209,6 +2325,7 @@
         6,
         2
       ],
+      "film": "eel-cave",
       "id": 43,
       "number": 40,
       "storyBits": "Mr. Finley's family appears for the first time: his wife and two children, with Dad's portrait on the wall and a drawing called My Dad with a question mark for a face. The captions heard rugs for rocks.",
@@ -2216,8 +2333,7 @@
       "threadIds": [],
       "title": "Cave diving",
       "url": "https://www.youtube.com/watch?v=Tb5S1oP4J_w&list=PLNmQumVO6xuE",
-      "videoId": "Tb5S1oP4J_w",
-      "film": "eel-cave"
+      "videoId": "Tb5S1oP4J_w"
     },
     {
       "characterIds": [
@@ -2406,6 +2522,130 @@
       "title": "Second Opinion",
       "url": "https://www.youtube.com/watch?v=1u8NDWISGxg&list=PLNmQumVO6xuE",
       "videoId": "1u8NDWISGxg"
+    },
+    {
+      "characterIds": [
+        3,
+        79
+      ],
+      "film": "noise-complaint",
+      "id": 51,
+      "mangaChapter": 7,
+      "mangaPdf": "models/manga/noise-complaint-chapter-7.pdf",
+      "number": 51,
+      "storyBits": "Part 1 of 2; continues in Root Cause (ep. 55). Shrimp's bullets are finite and come from somewhere. Manga chapter 7.",
+      "summary": "This city never sleeps. Shrimp found out why: four hundred noise complaints, and nobody was doing anything about it, so he did. The bongos were the bongos. A shush was the loudest he ever heard. Six shots, then he reloads; there's always more in the pocket. By midnight he was out of complaints and went by looks — a loud shirt, a crusty baguette, the elbows of a drummer. Finally, quiet. Then a man who really is far too loud, and Shrimp is out of bullets. (Film: Noise Complaint.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Noise Complaint",
+      "url": "https://www.youtube.com/watch?v=ZhttG-Keq38&list=PLNmQumVO6xuE",
+      "videoId": "ZhttG-Keq38"
+    },
+    {
+      "characterIds": [
+        2,
+        81
+      ],
+      "film": "wanted",
+      "id": 52,
+      "number": 52,
+      "storyBits": "First appearance of Finley's wife and children on screen. Dinner is at six.",
+      "summary": "Mr. Finley's family puts up wanted posters to get him home: reward $40, small print — 'Dad. You are not in trouble. We just want you home. Dinner is at six. Please bring milk.' Everybody reads the small print. Finley reads WANTED and concludes the law wants him for the go-kart, so he burns every poster, including a child's drawing; their sketch artist is terrible. Asked if he has seen this man, through the hole burning in the poster, he has never seen him in his life. His family agrees it looked like Dad, but Dad isn't on fire. He reads the last line again: they want milk. So the law can be bought. (Film: Wanted.)",
+      "threadIds": [],
+      "title": "Wanted",
+      "url": "https://www.youtube.com/watch?v=OH3zopq9CrE&list=PLNmQumVO6xuE",
+      "videoId": "OH3zopq9CrE"
+    },
+    {
+      "characterIds": [
+        82,
+        83,
+        53,
+        52,
+        38,
+        29,
+        22
+      ],
+      "film": "mood-lighting",
+      "id": 53,
+      "number": 53,
+      "storyBits": "Introduces Fat Rat and Disco Toad. The snail never says a word.",
+      "summary": "Fat Rat and Disco Toad want to light one candle and read a lovely book by candlelight, but they are out of matchbooks and it is so dark; Disco Toad is the only light. A lighter has no ambiance. A blowtorch is so close. The fire department will light anything on fire — Kevin included, thanks, Chief — but matches are dangerous. A hotel keeps a bowl of matchbooks for guests, so they become guests, decline the $400, and take the ambiance. Police, clerk, and fire department give chase past the snail, who has all the others. One match, one candle. Chapter one: nobody paid for the hotel. Ooh, a mystery. (Film: Mood Lighting.)",
+      "threadIds": [],
+      "title": "Mood lighting",
+      "url": "https://www.youtube.com/watch?v=ux4LUshUWYQ&list=PLNmQumVO6xuE",
+      "videoId": "ux4LUshUWYQ"
+    },
+    {
+      "characterIds": [
+        84,
+        85,
+        7,
+        43
+      ],
+      "film": "lunch-ends-at-two",
+      "id": 54,
+      "number": 54,
+      "storyBits": "Introduces Mr. Noon and Doreen. Moray Eel waits the whole film for ketchup.",
+      "summary": "Mr. Noon, a gunslinger with a clock for a head, wants soup. Lunch ends at 2:00; soup is ready at 2:00. He is never late, so he winds his own minute hand back to 1:59 — the pie man un-eats his pie, Pig Man goes backwards outside — and orders. Doreen carries the soup the whole length of the counter without hurrying, and at 2:01 lunch is over. Again, and again; the pie man has eaten his pie four times, which is four pies. Mr. Noon holds two o'clock exactly with both hands and nobody moves, except Doreen, who is on till six. The soup touches the counter. Careful, it's hot. Give it a minute. (Film: Lunch Ends at Two.)",
+      "threadIds": [],
+      "title": "Lunch ends at two",
+      "url": "https://www.youtube.com/watch?v=piS2k70kKn4&list=PLNmQumVO6xuE",
+      "videoId": "piS2k70kKn4"
+    },
+    {
+      "characterIds": [
+        3,
+        79,
+        80
+      ],
+      "film": "root-cause",
+      "id": 55,
+      "number": 55,
+      "storyBits": "Part 2 of Noise Complaint (ep. 51). Bullets grow on a tree; the tree is a potted plant. We don't talk about it.",
+      "summary": "The Noisy Man is still playing and Shrimp is out of bullets. There is only one place to get more: the bullet tree, which is a fairy tale. Shrimp leaves the officers to hold him off with 'Freeze' and a spoken bang, interrogates four hundred trees, and finds the bullet tree dry, in a pot, ten years without a letter. He digs past the dirt, past the rocks, past lunch: the noise shakes the pot, the pot goes dry, the tree goes dry. It was a noise complaint the whole time. One drop would do. A detective thinks of something sad — that mime, he never said goodbye — and cries one bullet. One. Close enough. He was gone one night. (Film: Root Cause.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Root cause",
+      "url": "https://www.youtube.com/watch?v=LQr4No15u6Y&list=PLNmQumVO6xuE",
+      "videoId": "LQr4No15u6Y"
+    },
+    {
+      "characterIds": [
+        57
+      ],
+      "film": "fresh-pasta",
+      "id": 56,
+      "number": 56,
+      "storyBits": "Melikoi origin: the spaghetti gaze predates the hat and coat. His mother has the same eyes. Also the bonus comic of the manga.",
+      "summary": "When Melikoi was seven, he had one rule: don't stare at anything. Picture day. He is not staring, he is looking — at lunch, at the next thing, anywhere but the camera. The photographer wants him to look at the birdie, keeps asking until he does, and the camera, a rental, becomes spaghetti. Close your eyes, hold it, perfect — until the flash goes off. The janitor finds it tastes like fettuccine. His mother, who has the same eyes, thinks the photo is lovely; she was just looking. (Film: Fresh Pasta.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Fresh pasta",
+      "url": "https://www.youtube.com/watch?v=VaqFVTlJmAk&list=PLNmQumVO6xuE",
+      "videoId": "VaqFVTlJmAk"
+    },
+    {
+      "characterIds": [
+        12,
+        11,
+        1
+      ],
+      "film": "rug-pull-2",
+      "id": 57,
+      "number": 57,
+      "storyBits": "Rug Saga installment, published after Rug Pull 3 (ep. 45). Tatami cannot be pulled if you stand on it. The dip is soy sauce. Manhole Man becomes a rug and is pulled; the clown becomes a Cheeto.",
+      "summary": "Every rug on the street has been pulled and the Cheeto Clown sits on bare road: no rug, no savings, just him and his Cheetos. Sushi Man strolls up and unrolls a mat. It is not a rug. It is tatami, and tatami is up four hundred percent. Manhole Man pours out of his hole to demand the secret; Sushi Man stands on it. He is a genius. The mat will not pull, because Sushi Man is standing on it. Asked whether to buy the dip, Sushi Man produces a dish of soy sauce: this is the dip. Manhole Man eats the salmon, turns into a three-metre pinstripe Persian rug with his own face woven in, and asks whether he is up or down. The clown claims his very own rug, which nobody can ever pull. Somebody pulls it. Sushi Man strolls off with it over his shoulder — a regular day, for him, Sushi Man — and the clown, comfort-eating from the bag, finds a piece of sushi where a Cheeto should be and eats it, becoming one enormous Cheeto in a wig. Cheetos are up nine hundred and ninety-nine percent. (Script: Rug Pull 2: The Dip.)",
+      "threadIds": [
+        2,
+        1
+      ],
+      "title": "Rug Pull 2",
+      "url": "https://www.youtube.com/watch?v=_KUxqqRExNo&list=PLNmQumVO6xuE",
+      "videoId": "_KUxqqRExNo"
     }
   ],
   "threads": [
@@ -2439,14 +2679,17 @@
       "title": "Haunted Appliances"
     },
     {
-      "description": "Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The six films are the six manga chapters. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.)",
+      "description": "Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The seven films up to Noise Complaint are manga chapters 1 to 7. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).",
       "episodeIds": [
         26,
         28,
         47,
         48,
         49,
-        50
+        50,
+        51,
+        55,
+        56
       ],
       "id": 11,
       "status": "confirmed",
@@ -2459,7 +2702,8 @@
         3,
         17,
         18,
-        19
+        19,
+        57
       ],
       "id": 1,
       "status": "confirmed",
@@ -2525,7 +2769,8 @@
         16,
         17,
         25,
-        45
+        45,
+        57
       ],
       "id": 2,
       "status": "confirmed",
@@ -2535,43 +2780,8 @@
   "unpublishedFilms": [
     {
       "film": "last-light",
-      "note": "The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel).",
+      "note": "The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.",
       "title": "Last Light"
-    },
-    {
-      "film": "rug-pull-2",
-      "note": "The clown and Manhole Man meet Sushi Man, whose mat nobody can pull. Made and scripted, not on the playlist.",
-      "title": "Rug Pull 2: The Dip"
-    },
-    {
-      "film": "noise-complaint",
-      "note": "Detective Shrimp works through four hundred noise complaints and runs out of bullets in front of the one man who is really too loud. First draft, not on the playlist yet.",
-      "title": "Noise Complaint"
-    },
-    {
-      "film": "root-cause",
-      "note": "Shrimp Detective is out of bullets, so he visits the bullet tree and digs down to its roots to find out why it is dry. Part 2 of Noise Complaint. Not on the playlist yet.",
-      "title": "Root Cause"
-    },
-    {
-      "film": "lunch-ends-at-two",
-      "note": "Mr. Noon, a gunslinger with a clock for a head, winds time back to get a bowl of soup from Doreen before lunch ends. Not on the playlist yet.",
-      "title": "Lunch Ends at Two"
-    },
-    {
-      "film": "mood-lighting",
-      "note": "Fat Rat and Disco Toad need a matchbook, not a lighter, to light one candle and read a lovely book. It is for the ambiance. Not on the playlist yet.",
-      "title": "Mood Lighting"
-    },
-    {
-      "film": "wanted",
-      "title": "Wanted",
-      "note": "Mr. Finley's family puts up wanted posters to get him home. He thinks the law is after him and burns every one. Not on the playlist yet."
-    },
-    {
-      "film": "fresh-pasta",
-      "note": "Melikoi at seven, on picture day, with one rule: don't stare. The school photographer keeps telling him to look at the camera until he does, then settles for eyes shut, until the flash goes off. His mom turns the school photo into spaghetti too: she has the same eyes. First draft, not on the playlist yet.",
-      "title": "Fresh Pasta"
     }
   ]
 }
