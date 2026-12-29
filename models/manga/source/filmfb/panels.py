@@ -69,7 +69,19 @@ page('13',(.26,.22,[p('13a','S11',.5,(1.02,.6,1.45),(1.02,-2.05,1.42),46,roll=3,
 page('14',(.42,.48,[p('14a','S03',.9,(-5.0,-.75,1.55),(.4,.0,1.30),27,roll=4,set=police(),rim=('k','j'))],[]),(1,1,[p('14b','S04',.85,cam=cu('j',-10,-6,.80,34,up=.05,roll=-6),ground='white',nofg=('k',)),p('14c','S04',1.55,cam=cu('k',8,-6,.72,34,up=.04,roll=6),ground='red')],[(.44,.50)]))
 # ------------------------------------------------------------------ 3. second verse
 full('15',p('15a','S12',2.6,(.20,-4.9,.55),(.0,-1.5,1.32),40,roll=5,rim=('k','j')))
-page('16',(.54,.60,[p('16a','S13',1.2,(.0,-3.7,1.15),(0,-1.6,1.55),30,roll=-5,rim=('k','j'))],[]),(1,1,[p('16b','S14',.5,(-1.5,-4.7,.45),(.65,-1.2,1.05),25,roll=-9)],[]))
+# the car bounces: down, up, down, side by side from one and the same place (Ken, December 29)
+def bounce(up=0.,squash=1.,pitch=0.,lean=0.):
+    """up: metres in the air. squash: how flat it is pressed. pitch: nose up, lean: to one side, in degrees. The black shape under it is its shadow, small when the car is high"""
+    def fn(bpy,R):
+        import math; from mathutils import Matrix as M,Vector as V
+        c=bpy.data.objects['veh']; M0=c.matrix_world.copy(); c.animation_data_clear(); r=lambda a,x:M.Rotation(math.radians(a),4,x)
+        c.matrix_world=M.Translation((0,0,up))@M0@r(pitch,'X')@r(lean,'Y')@M.Diagonal((1+(1-squash)*.35,1,squash,1))
+        k=1-.35*min(1,up); bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=1,depth=.004,location=M0.translation+V((0,0,.004))); d=bpy.context.object; d.name='carshadow'; d.rotation_euler=(0,0,M0.to_euler().z); d.scale=(1.12*k,2.55*k,1)
+        m=bpy.data.materials.new('GunDark_shadow'); m.use_nodes=True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0,0,0,1); d.data.materials.append(m)
+    return fn
+HOP=dict(at=(-1.15,-6.3,.80),look=(.40,-1.9,1.35),lens=32)
+page('16',(.54,.60,[p('16a','S13',1.2,(.0,-3.7,1.15),(0,-1.6,1.55),30,roll=-5,rim=('k','j'))],[]),(1,1,[p(i,'S14',.5,cam=None,fn=bounce(**k),ground=g,nofg=('n',),fgr=('veh','carshadow'),set=dict(police=dict(at=(0,-1.5),yaw=16,hop=None))) for i,g,k in(('16b','white',dict(squash=.70,pitch=-1)),('16c','red',dict(up=1.75,pitch=9,lean=-7)),('16d','white',dict(squash=.70,pitch=-1)))],[(.335,.315),(.665,.685)]))
+for i in('16b','16c','16d'): P[i]['cam']=dict(HOP)
 page('17',(.42,.36,[p('17a','S15',.56,cam=cu(('k','Right'),-64,4,.70,38,up=.02,roll=6),ground='white',nofg=('j',))],[]),(1,1,[p('17b','S15',.56,(.75,-3.25,1.05),(.25,-1.75,1.10),32,roll=-5,ground='red',nofg=('n',))],[]))
 full('18',p('18a','S15',.69,(-.35,-5.0,.45),(.04,-1.65,.98),56,roll=-6,ground='white',nofg=('n',)))
 page('19',(.58,.50,[p('19a','S16',2.1,(-.3,-4.6,.40),(0,.4,1.60),24,roll=5,rim=('k','j'))],[]),(1,1,[p('19b','S16',3.5,(1.9,-4.6,3.3),(0,-.6,.72),28,roll=-8,rim=('k','j'))],[]))
