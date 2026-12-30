@@ -1408,7 +1408,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "A mime who is always at work on his wall. Got eleven noise complaints without making a sound, was one of the people quieted that night, and never said goodbye. Danced at the bus stop and sang the first verse of a duet at Doreen's Diner, in complete silence. The mime never speaks, in any film (Creator). (Films: Noise Complaint, The Shrimp Dance, Say It Out Loud.)",
+      "bio": "A mime who is always at work on his wall. Got eleven noise complaints without making a sound, was one of the people quieted that night, and never said goodbye. Danced at the bus stop and sang the first verse of a duet at Doreen's Diner, in complete silence. The mime never speaks, in any film (Creator). (Films: Noise Complaint, The Shrimp Dance, Say It Out Loud, Time Out.)",
       "catchphrase": "",
       "episodeIds": [
         51,
@@ -1450,6 +1450,18 @@
       "status": "unconfirmed",
       "visualNotes": "Pink suit, heart in the buttonhole, tears.",
       "voiceNotes": ""
+    },
+    {
+      "bio": "A dark void in half-moon glasses who goes around telling people that what they are doing is wrong. Then it points one very long finger, says \"Three seconds\", and they drop into the shadow dimension, where three seconds take centuries and there is one corner to face. They come back grey and hollow for a few minutes. It works to rules, and they hold for itself too: when it found out that it had cut in line, it sent itself. It came back with a sunhat and a coconut. Too short. (Film: Time Out.)",
+      "catchphrase": "We do not point.",
+      "episodeIds": [],
+      "id": 92,
+      "name": "Vice Principal Void",
+      "personality": "",
+      "socialHandle": "",
+      "status": "unconfirmed",
+      "visualNotes": "A tall hole full of stars: bun with a pencil in it, half-moon glasses, white collar, one very long finger.",
+      "voiceNotes": "Two calm English voices at once, with a lower one underneath."
     }
   ],
   "continuity": [
@@ -3304,6 +3316,11 @@
       "film": "please-hold",
       "note": "Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not on the playlist yet.",
       "title": "Please Hold"
+    },
+    {
+      "film": "time-out",
+      "note": "One slice of pie is left at Doreen's Diner, and Vice Principal Void, a hole full of stars in half-moon glasses, sends people to the shadow dimension for doing it wrong. It takes three seconds. From the inside it takes centuries, and they come back grey and hollow for a few minutes. The mime falls over without a sound. Doreen works doubles and comes back the same. Then Vice Principal Void finds out that it cut in line, and sends itself. It comes back with a tan. Not on the playlist yet.",
+      "title": "Time Out"
     },
     {
       "film": "an-arm-and-a-leg",

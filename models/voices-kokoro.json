@@ -87,5 +87,6 @@
  "Burglar": {"voice": "am_puck", "speed": 1.05, "pitch": 1.5},
  "Pizza cook": {"voice": "am_fenrir+am_onyx", "speed": 0.86, "pitch": -1.0},
  "Second burglar": {"voice": "am_adam", "speed": 1.02, "pitch": -1.0},
- "The man in the coat": {"voice": "am_echo", "speed": 0.92, "pitch": -1.5}
+ "The man in the coat": {"voice": "am_echo", "speed": 0.92, "pitch": -1.5},
+ "Vice Principal Void": {"voice": "bf_emma+bm_lewis", "speed": 0.86, "pitch": -2.0}
 }

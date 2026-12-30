@@ -1,6 +1,6 @@
 # Cranberry Hills Wiki
 
-The official registry of The Wonderful Town of Cranberry Hills: 76 episodes, 91 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
+The official registry of The Wonderful Town of Cranberry Hills: 76 episodes, 92 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
 
 ## Episodes
 
@@ -1382,7 +1382,7 @@ Found on top of Salandra and questioned under a desk lamp as Shrimp's one suspec
 
 ### The Mime (unconfirmed)
 
-A mime who is always at work on his wall. Got eleven noise complaints without making a sound, was one of the people quieted that night, and never said goodbye. Danced at the bus stop and sang the first verse of a duet at Doreen's Diner, in complete silence. The mime never speaks, in any film (Creator). (Films: Noise Complaint, The Shrimp Dance, Say It Out Loud.)
+A mime who is always at work on his wall. Got eleven noise complaints without making a sound, was one of the people quieted that night, and never said goodbye. Danced at the bus stop and sang the first verse of a duet at Doreen's Diner, in complete silence. The mime never speaks, in any film (Creator). (Films: Noise Complaint, The Shrimp Dance, Say It Out Loud, Time Out.)
 
 - Visual: Striped shirt, beret, white face with a black line through each eye.
 - Voice: None. He never speaks (Creator).
@@ -1478,6 +1478,14 @@ Galloped out of the store with a $100 bill in its teeth and gold hooves to pay D
 - Visual: Gold hooves.
 - Episodes: 1, 19
 
+### Vice Principal Void (unconfirmed)
+
+A dark void in half-moon glasses who goes around telling people that what they are doing is wrong. Then it points one very long finger, says "Three seconds", and they drop into the shadow dimension, where three seconds take centuries and there is one corner to face. They come back grey and hollow for a few minutes. It works to rules, and they hold for itself too: when it found out that it had cut in line, it sent itself. It came back with a sunhat and a coconut. Too short. (Film: Time Out.)
+
+- Catchphrase: We do not point.
+- Visual: A tall hole full of stars: bun with a pencil in it, half-moon glasses, white collar, one very long finger.
+- Voice: Two calm English voices at once, with a lower one underneath.
+
 ### Yakuza Frogs
 
 Four frogs in suits: boss, dealer, big one, small one. Their card game is cutting the deck in half with a sword and taking your wallet; that was the game. They smuggle perfectly legal goods — bread, bananas, a lamp cousin, a garden gnome, warm milk — at catastrophic markups, netting two dollars against nine thousand spent, while the dealer's tongue quietly collects every wallet in the city. Stealing wallets is illegal and they are appalled. Name confirmed by script; previously listed as Frog Yakuza.
@@ -1567,6 +1575,7 @@ Episodes: 4, 16, 17, 25, 45, 57, 62
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
 - [Please Hold](../models/films/please-hold/): Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not on the playlist yet.
+- [Time Out](../models/films/time-out/): One slice of pie is left at Doreen's Diner, and Vice Principal Void, a hole full of stars in half-moon glasses, sends people to the shadow dimension for doing it wrong. It takes three seconds. From the inside it takes centuries, and they come back grey and hollow for a few minutes. The mime falls over without a sound. Doreen works doubles and comes back the same. Then Vice Principal Void finds out that it cut in line, and sends itself. It comes back with a tan. Not on the playlist yet.
 - [An Arm and a Leg](../models/films/an-arm-and-a-leg/): Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. Not on the playlist yet.
 - [Arm's Length](../models/films/arms-length/): Business Meh, who cries when anything is an arm away, returns a grabber to Mega Mart because you have to hold it. The counter is six feet from the line, and Todd can't come around it, so Meh cries until the counter floats to him. The receipt is in his own pocket. That is also too far. Not on the playlist yet.
 

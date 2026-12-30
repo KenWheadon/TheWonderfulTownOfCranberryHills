@@ -23,7 +23,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | The Snail | `snail.Snail`, what he steals `loot.py`; on the ground with a shop on his back `place.snail()` | business-is-good; robbing a shop in please-hold, with somebody's wallet in mess-him-up |
 | The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good |
 | Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh, arms-length (Todd) |
-| Blind Cyclops | `cyclops.cyclops()` | second-opinion |
+| Blind Cyclops | `cyclops.cyclops()` | second-opinion, time-out |
 | Daniel | `cast.json`, built by `character.Human` | mane-street |
 | Unicorn | `unicorn.py`, mesh in `assets/shared/unicorn.npz` | mane-street |
 
@@ -44,16 +44,17 @@ Each entry gives the code that builds the character and the film to copy it from
 | Rug Exchange salesman, plaid suit and loose hairpiece | `rugs.MAKE['r']`, hairpiece `rugs.toupee()` | rug-exchange |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
-| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud, both in silence: he never speaks (Creator) |
+| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud and falls over in time-out, all in silence: he never speaks (Creator); the woman with chips and the man in the loud shirt in time-out |
 | Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo, singing in please-hold |
 | Two more police officers, and a burglar with one very good note | `place.third()`, `place.big()`, `place.burglar()` | please-hold |
 | The cricket | `noise.cricket()` | noise-complaint |
 | The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
 | Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |
 | A man who sells spaghetti out of his coat | `market.dealer()`, `market.Coat` | market-price |
-| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two; sitting on a bench in shrimp-dance, on a stool and singing in say-it-out-loud |
-| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two; selling, doreens-diner; dancing in shrimp-dance; say-it-out-loud |
-| The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`, a mouth that sings `acting.singer_mouth()`, singing from a recording `acting.goat()`; as a man `film.py`, `specs` | hold-the-pastrami, singing in say-it-out-loud |
+| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two; sitting on a bench in shrimp-dance, on a stool and singing in say-it-out-loud; grey, hollow and bearded in time-out |
+| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two; selling, doreens-diner; dancing in shrimp-dance; say-it-out-loud; time-out |
+| Vice Principal Void, a dark void who tells people what they are doing wrong: a hole full of stars with half-moon glasses, a pencil in its bun and one very long finger. "We do not point." After a holiday it is full of sunset | `void.Void`; the hole in the floor `void.hole()`, the way down and up `void.fall()`, `void.lift()`, grey and hollow `void.hollow()` | time-out |
+| The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`, a mouth that sings `acting.singer_mouth()`, singing from a recording `acting.goat()`; as a man `film.py`, `specs` | hold-the-pastrami, singing in say-it-out-loud, eating the last slice of pie in time-out |
 | Madame Hem, who runs the clothes shop with the runway, with a tape measure round her neck | `wear.hem()` | how-do-i-look, please-hold |
 | Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
 | Disco Toad, warty and covered in mirror tiles | `toad.toad()`, `toad.twinkle()` | mood-lighting |

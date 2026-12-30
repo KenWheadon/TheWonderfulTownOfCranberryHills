@@ -179,7 +179,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The king | `bm_george` | .90 | -2.5 | force-of-habit |
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
-| Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud |
+| Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud, time-out |
 | First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause, the lead in please-hold |
 | Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause, sung in please-hold |
 | Third officer, singing | `am_liam+am_michael` | | | please-hold |
@@ -189,7 +189,8 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Burglar | `am_puck` | 1.05 | 1.5 | root-cause, one note in please-hold |
 | Second burglar | `am_adam` | 1.02 | -1 | market-price |
 | The man in the coat | `am_echo` | .92 | -1.5 | market-price |
-| Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud |
+| Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud, time-out |
+| Vice Principal Void | `bf_emma+bm_lewis` | .86 | -2, and an octave lower under it: `under()` in [`voices.py`](films/time-out/film/voices.py) | time-out |
 | Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami, sung in say-it-out-loud |
 | Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look, please-hold |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |

@@ -21,6 +21,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Shop street by day with a bus stop: a bench, a sign on a pole, names on the shops as you like, and an open manhole | `place.stop()`, `place.street()`, `place.manhole` | shrimp-dance |
 | A little house in a garden that rises, sinks into its own pond and flips, with a board for the mortgage rate and a kitchen that can fill with water and turn over, all made in code | `mortgage.house()`, `mortgage.ground()`, `mortgage.board()`, `mortgage.kitchen()` | an-arm-and-a-leg |
 | Doreen's Diner on karaoke day: a stage with a foil curtain, an amplifier, microphones, spots that take turns, and a karaoke screen whose words light up on the beat | `place.build()`, `place.screen()`, `place.stage()`; `place_n.py` | say-it-out-loud |
+| Doreen's Diner with a line in front of the counter: a pie stand, a wall clock with a second hand, a hanging sign that says PLEASE WAIT YOUR TURN | `place.diner()`, `place.clock()`, `place.pie()`, `place.turn_sign()` | time-out |
+| The shadow dimension: stars for ever, one corner, one chair | `place.shadow()`, `place.chair()` | time-out |
 | Police station: a desk with five telephones, a cell with a door that swings, a WANTED poster, DAYS SINCE THE LAST SONG | `place.station()` | please-hold |
 | Madame Hem's clothes shop, with less and less in it | `place.shop(gone=...)` | please-hold |
 | Laundromat | `laundro.py` | loose-change |
@@ -103,6 +105,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Pink convertible with FARTY BOYS on the doors and a tuba for an exhaust. People stand in it and go where it goes | `party.put_car`, `party.seat` | farty-boys-promo |
 | Police car with flashing lights | `noise.police` | noise-complaint; farty-boys, where `hop=` makes it bounce |
 | Flip clock that also runs backwards | `noon.Flip` | lunch-ends-at-two |
+| Anybody turned grey and hollow for a few minutes, wearing off when you like | `void.hollow()` | time-out |
+| A round hole in the floor that people fall into and come up out of, like a lift | `void.hole()`, `void.fall()`, `void.lift()` | time-out |
 | Disco light spots, candle, book, matchbooks, lighter, blowtorch, telephone | `sets2.py` | mood-lighting |
 | Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |
 | Rugs yanked out from under somebody at full speed, a pile on the back seat, a pig sandwich | `town.yanked`, `town.slab`, `Load` in `film.py` | lunch-run |
@@ -143,6 +147,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Boxing film orchestra that gets bigger with every hit and stops dead: strings, drums, brass, choir, made in code; Chopin on a piano | mess-him-up |
 | 1980s power ballad: electric piano, pads, guitars, a gated snare, from an amplifier and then from everywhere, made in code | say-it-out-loud |
 | Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
+| A slow waltz on a diner radio, one bar of lift music and a ding, a low organ for the shadow dimension, a steel drum after a holiday, made in code | time-out |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |
