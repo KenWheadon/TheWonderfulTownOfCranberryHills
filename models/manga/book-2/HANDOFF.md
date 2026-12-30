@@ -5,11 +5,11 @@ Written December 29, 2026, for whoever picks the book up next. The finished book
 ## Done
 
 - The branch holds main as of `11cee40` with Volume 1's book build merged in, and everything for this book in `models/manga/book-2/`. Main has since gained a wiki update (`6f9d7a1`), not merged here; it touches no manga.
-- A plan for six chapters (7 to 12) and a bonus comic: 298 pages, the last one blank, in `build/plan.py`.
+- A plan for six chapters (7 to 12) and a bonus comic: 294 pages, the last one blank, in `build/plan.py`.
 - Chapters 7, Noise Complaint (book pages 5-48), and 8, Root Cause (49-90), are in. 23 of their pages are lettered again in `chapters/` so whole balloons stay inside KDP's safe area. The originals in `../pages/` are untouched.
-- Drawn new for this book: title, copyright form, contents, splash, two case report pages, two classified ad pages with ten pictures, spaghetti tally, two residents pages, the line-up spread, teaser, thank you, two pages on noises. The author page is Volume 1's, used as it is.
+- Drawn new for this book: title, copyright form, contents, splash, two case report pages, two classified ad pages with ten pictures, spaghetti tally, the line-up spread, teaser, thank you, two pages on noises. The author page is Volume 1's, used as it is.
 - Chapters 9 to 12 (91-126, 129-169, 171-215, 217-253) are in, finished at 300 dpi, from `../pages/`. Their inked pictures are in `../print-art/`.
-- The people of chapter 10 are on the extra pages: splash, line-up, a third residents page (288), tally, case report, sound guide. New pictures: `build/book_panels10.py`.
+- The people of chapter 10 are on the extra pages: splash, line-up, tally, case report, sound guide. New pictures: `build/book_panels10.py`.
 - No slot is open any more. The review PDF was looked through as small page images. The PDF is not in the repository; the command below makes it in seconds.
 
 ## Half done

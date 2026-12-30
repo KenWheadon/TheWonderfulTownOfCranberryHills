@@ -9,9 +9,9 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 - **10, Crime of Fashion, is in, finished at 300 dpi** (Ken approved it and asked for it here, December 29). Every chapter is in now. He also asked for its people on the extra pages: the man in the barrel, the bait in the tie, the Fashion Police.
 - Chapters 11 (Joy Ride) and 12 (Bench Warrant) carry on as comics without a film first. From the next story on: storyboard, then film, then graphic novel. (Ken, December 29)
 - The bonus comic, **Farty Boys**, is in (December 29): 31 pages. Its last page is only the credit, so it is left out.
-- The cover wrap is in `cover/`, for 298 pages. The 300 dpi inside is built with the command in HANDOFF.md; it is about 490 MB, so it is not in git.
+- The cover wrap is in `cover/`, for 294 pages. The 300 dpi inside is built with the command in HANDOFF.md; it is about 490 MB, so it is not in git.
 
-## Page plan: 298 pages
+## Page plan: 294 pages
 
 `python build/plan.py` prints it. No length is assumed any more.
 
@@ -33,16 +33,15 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | 217-253 | Ch 12 Bench Warrant, 37 pages | in, 300 dpi |
 | 254 | Spaghetti tally | counted, chapters 7 to 12: 20 and all the criminals |
 | 255-285 | Bonus: Farty Boys, 31 pages | in |
-| 286-287 | Noisy residents of Cranberry Hills | full; Salandra took the last place |
-| 288 | Fashion victims: six people from chapter 10 | draft, new |
-| 289 | Case reports 10, 11, 12 | draft |
-| 290-291 | The line-up | draft; the barrel is number 5, the tie number 8, and the Fashion Police watch from behind glass. The quiet man and the elbows made room; both are still on page 286 |
-| 292 | Teaser | draft, from Ken's idea for Volume 3: he gets to the bottom of Cranberry Hills, why the residents are the way they are (December 29) |
-| 293 | About the author | Volume 1's page, used as it is |
-| 294-295 | How loud is that noise? (sound guide) | page numbers read from the chapters' lettering; two noises from chapter 10 |
-| 296 | Personals, eight small ads by people from the book | draft jokes; Ken asked for a bonus page so that the last page can be blank (December 29). `ads/ads.py 3` |
-| 297 | Thank you | draft. It says "some of the cases" started as films, because 10, 11 and 12 did not |
-| 298 | Blank | Ken: the very last page stays blank |
+| 286-287 | The line-up | draft; the barrel is number 5, the tie number 8, and the Fashion Police watch from behind glass. The quiet man and the elbows made room; both are on page 128 |
+| 288 | Case reports 10, 11, 12 | draft |
+| 289 | Teaser for Volume 3 | draft, drawn again on December 30: Ken asked for hints at what really comes. Mr. Finley on fire, the frogs with a plan, the hat on the wall (`print-art/next_*.png`, from chapters 13, 14 and 18). If those chapters change, check it |
+| 290-291 | How loud is that noise? (sound guide) | page numbers read from the chapters' lettering; two noises from chapter 10 |
+| 292 | About the author | Volume 1's page, used as it is |
+| 293 | Thank you | draft. It says "some of the cases" started as films, because 10, 11 and 12 did not |
+| 294 | Blank | Ken: the very last page stays blank |
+
+Taken out on December 30, because Ken did not need them: Noisy residents (two pages), Fashion victims and the Personals. They and their code are in the git history, before that day.
 
 ## Adding a chapter
 
@@ -50,7 +49,7 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 2. In `build/plan.py` set `dir`, `title` and `src` of its line. The length is counted from the folder. If its last page is only the "From the mind of" credit, add NAME to `DROP_END`.
 3. **Take the end notes out** (Ken, December 29): "From the mind of Ken Wheadon, The Wonderful Town of Cranberry Hills" and the motion capture credit. Page 2 of the book has them once, for everything. The rule is in [../PANEL-GUIDE.md](../PANEL-GUIDE.md).
 4. If a balloon crosses the safe line, or the last story page carries the credit, add the pages to `build/letter.py` and run it. White page backgrounds; dark only for flashbacks.
-5. In `build/pages.py`: its case report (`CASES`), its tally rows, its residents, its picture on the contents (`art_`), and noises worth a line.
+5. In `build/pages.py`: its case report (`CASES`), its tally rows, its picture on the contents (`art_`), and noises worth a line.
 6. `python build/pages.py && python build/build.py OUT.pdf 110 72`. `plan.py` puts every chapter on a right-hand page. If a chapter's length is even, the page after it may not fit: it says so, and leaves a blank or drops an ad.
 
 ## What was changed in chapters 7 and 8 for the book
@@ -104,5 +103,5 @@ None of Volume 1's ads is used again, and nothing gives away a chapter.
 
 ## For Ken
 
-- All the new jokes are drafts: title line, complaint form, splash, case reports, tally, residents, line-up, ads, teaser, thank you, noises.
-- The words of the teaser on page 291.
+- All the new jokes are drafts: title line, complaint form, splash, case reports, tally, line-up, ads, teaser, thank you, noises.
+- The words of the teaser on page 289.

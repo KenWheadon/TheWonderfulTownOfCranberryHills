@@ -1,11 +1,11 @@
 {
- "total": 298,
- "in_this_pdf": 298,
+ "total": 294,
+ "in_this_pdf": 294,
  "open_slots": [],
  "rough": [],
  "numbers": {
   "no number": 3,
-  "number": 18,
+  "number": 14,
   "none": 19,
   "busy": 64,
   "ok": 193,
@@ -2296,44 +2296,12 @@
    "page": 286,
    "stands_for": 1,
    "kind": "bk",
-   "what": "res1",
-   "file": "book-2/pages/res1.png",
-   "number": "number"
-  },
-  {
-   "page": 287,
-   "stands_for": 1,
-   "kind": "bk",
-   "what": "res2",
-   "file": "book-2/pages/res2.png",
-   "number": "number"
-  },
-  {
-   "page": 288,
-   "stands_for": 1,
-   "kind": "bk",
-   "what": "res3",
-   "file": "book-2/pages/res3.png",
-   "number": "number"
-  },
-  {
-   "page": 289,
-   "stands_for": 1,
-   "kind": "bk",
-   "what": "case2",
-   "file": "book-2/pages/case2.png",
-   "number": "number"
-  },
-  {
-   "page": 290,
-   "stands_for": 1,
-   "kind": "bk",
    "what": "lineup1",
    "file": "book-2/pages/lineup1.png",
    "number": "number"
   },
   {
-   "page": 291,
+   "page": 287,
    "stands_for": 1,
    "kind": "bk",
    "what": "lineup2",
@@ -2341,7 +2309,15 @@
    "number": "number"
   },
   {
-   "page": 292,
+   "page": 288,
+   "stands_for": 1,
+   "kind": "bk",
+   "what": "case2",
+   "file": "book-2/pages/case2.png",
+   "number": "number"
+  },
+  {
+   "page": 289,
    "stands_for": 1,
    "kind": "bk",
    "what": "teaser",
@@ -2349,15 +2325,7 @@
    "number": "number"
   },
   {
-   "page": 293,
-   "stands_for": 1,
-   "kind": "bk",
-   "what": "author",
-   "file": "book/pages/author.png",
-   "number": "number"
-  },
-  {
-   "page": 294,
+   "page": 290,
    "stands_for": 1,
    "kind": "bk",
    "what": "sfx1",
@@ -2365,7 +2333,7 @@
    "number": "number"
   },
   {
-   "page": 295,
+   "page": 291,
    "stands_for": 1,
    "kind": "bk",
    "what": "sfx2",
@@ -2373,15 +2341,15 @@
    "number": "number"
   },
   {
-   "page": 296,
+   "page": 292,
    "stands_for": 1,
    "kind": "bk",
-   "what": "personals",
-   "file": "book-2/pages/personals.png",
+   "what": "author",
+   "file": "book/pages/author.png",
    "number": "number"
   },
   {
-   "page": 297,
+   "page": 293,
    "stands_for": 1,
    "kind": "bk",
    "what": "thanks",
@@ -2389,7 +2357,7 @@
    "number": "number"
   },
   {
-   "page": 298,
+   "page": 294,
    "stands_for": 1,
    "kind": "bk",
    "what": "blank",
