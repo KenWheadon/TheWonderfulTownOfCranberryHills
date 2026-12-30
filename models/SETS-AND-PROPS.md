@@ -21,7 +21,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Shop street by day with a bus stop: a bench, a sign on a pole, names on the shops as you like, and an open manhole | `place.stop()`, `place.street()`, `place.manhole` | shrimp-dance |
 | Laundromat | `laundro.py` | loose-change |
 | Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
-| Big store with a returns desk | `store.py` | return-window |
+| Big store with a returns desk | `store.py` | return-window, arms-length |
+| Reacher grabber with its tag, returns counter that can float, yellow WAIT HERE line, price scanner, stamp and form, receipt in a breast pocket | `reach.py` | arms-length |
 | Candle-lit restaurant | `resto.py` | duck-machine |
 | Courtroom | `court.py` | no-standing |
 | Downtown avenue with broken towers | `town.py` | rugnarok |

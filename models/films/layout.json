@@ -4369,5 +4369,57 @@
    "veh",
    "vo3"
   ]
+ },
+ "arms-length": {
+  "code": "film",
+  "shared": {},
+  "polyhaven": [
+   "m:WetFloorSign_01",
+   "m:potted_plant_01",
+   "m:potted_plant_04"
+  ],
+  "mocap": [
+   "07_01",
+   "77_02"
+  ],
+  "modules": [
+   "actor",
+   "base",
+   "cast",
+   "cast2",
+   "cat",
+   "character",
+   "crowd",
+   "cust",
+   "cyclops",
+   "diner",
+   "eel",
+   "film",
+   "folk",
+   "food",
+   "frogs",
+   "gear",
+   "kitset",
+   "lips",
+   "mix",
+   "mocap",
+   "motion",
+   "nana",
+   "office",
+   "oldcast",
+   "pancakeman",
+   "people",
+   "props",
+   "reach",
+   "setpieces",
+   "shots",
+   "slime",
+   "stack",
+   "store",
+   "story",
+   "toppings",
+   "troupe",
+   "uniform"
+  ]
  }
 }

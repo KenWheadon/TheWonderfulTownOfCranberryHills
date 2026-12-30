@@ -87,7 +87,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Moray Eel / Chief Eel | Monotone Mike | `aWSwMfJOK8iYZivczje6` | completely flat | shell-company, no-standing, al-dente, business-meh, angel-hair |
 | Nana |  | `0rEo3eAjssGDUCXHYENf` |  | return-window, duty-free, on-my-break, short-stack, job-security |
 | Haunted Blender |  | `KjuWmOt9t4c5YfNrJTvn` |  | return-window |
-| Todd |  | `RIxlkEgVTlW2XuYWyYjL` |  | return-window |
+| Todd |  | `RIxlkEgVTlW2XuYWyYjL` |  | return-window, arms-length (stand-in) |
 | Gary | Odd Todd | `SDARFhQygpPvpLh7Ad1B` |  | duck-machine |
 | Dennis the moth | Odd Todd | `SDARFhQygpPvpLh7Ad1B` |  | rug-court, no-standing, angel-hair |
 | Mall cop | Odd Todd | `SDARFhQygpPvpLh7Ad1B` |  | duty-free, on-my-break |
@@ -131,7 +131,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Kevin |  | `wGkprrTXgBM5EC3Znt6U` | gleeful | job-security |
 | Baker |  | `UEw8Jol3Z7Kb3TdaL0BQ` |  | job-security |
 | Dispatcher |  | `fOHhBwjTJaMPR3NdVGeP` |  | job-security |
-| Business Meh | Patrick | `QfWDA4yqzh5toI9L6KNS` |  | business-meh |
+| Business Meh | Patrick | `QfWDA4yqzh5toI9L6KNS` |  | business-meh, arms-length (stand-in) |
 | Nug the nugget |  | `4NJLA7OQNVkeKe4jVdHw` |  | nugget |
 | Fry |  | `YUV6QMQkHFvJu0y8DX2t` | tired | nugget |
 | Dylan |  | `B6uUx2p7cRgxseOUyP6P` | checked out | nugget |
