@@ -18,7 +18,7 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 121-150 | Ch 16 House Special, 30 pages | rough |
 | 151-186 | Ch 17 Shelf Life, 36 pages | rough |
 | 187-230 | Ch 18 House Arrest, 44 pages | rough |
-| 231-246 | Bonus comic, Floppy Business, 16 pages | rough, waiting for notes; [script](../source/filmfl/SCRIPT.md) |
+| 231-246 | Bonus comic, Floppy Business, 16 pages | roughs approved December 29, ham ending included; not yet at 300 dpi; [script](../source/filmfl/SCRIPT.md) |
 | 247 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
 | 248-249 | Residents: nobody ever asked about these people | draft |
 | 250-251 | Case reports 13 to 18 | draft |
@@ -56,4 +56,4 @@ The chapters come out of their rough PDFs (`build/rough.py`). Finished pages in 
 
 ## The cover wrap
 
-`python cover/cover.py` writes the KDP wrap (back, spine, front, 600 dpi, CMYK) and its preview, takes the page count from `build/plan.py` and checks KDP's rules. Run it again when the page count changes. Volume 1 is black on red, Volume 2 red on black, this one red on white. The figures are the panels `cv_s`, `cv_f` and `cv_w`; `python build/pull_art.py ~/w/art15 cover` cuts them out. The words on the back are a draft.
+`python cover/cover.py` writes the KDP wrap (back, spine, front, 600 dpi, CMYK) and its preview, takes the page count from `build/plan.py` and checks KDP's rules. Run it again when the page count changes. Volume 1 is black on red, Volume 2 red on black, this one red on white. The figures are the panels `cv_s`, `cv_f` and `cv_w`; `python build/pull_art.py ~/w/art15 cover` cuts them out. The words on the back are a draft. The cover was approved December 29.

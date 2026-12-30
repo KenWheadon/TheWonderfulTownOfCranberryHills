@@ -2,7 +2,7 @@
 
 The bonus comic of Volume 3. A spaghetti restaurant cannot take one more change of price, and somebody with a very stable product walks in.
 
-16 pages: the cover and 15. Rough pages, waiting for the creator's notes. No 300 dpi render until they ask for it.
+16 pages: the cover and 15. Rough pages, approved December 29, 2026. No 300 dpi render until they ask for it.
 
 ## Lines that are not in Ken's story
 

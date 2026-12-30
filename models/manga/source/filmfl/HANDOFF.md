@@ -1,6 +1,6 @@
 # FLOPPY BUSINESS, the bonus comic of Volume 3: hand-off
 
-**State:** script and rough pages, December 29, 2026: [the rough PDF](../../floppy-business-bonus-rough.pdf). Waiting for the creator's notes. Do not start the 300 dpi render until they ask for it. It is on pages 231 to 246 of [Volume 3](../../book-3/TODO.md).
+**State:** script and rough pages, December 29, 2026: [the rough PDF](../../floppy-business-bonus-rough.pdf). The creator approved the roughs the same day. Do not start the 300 dpi render until they ask for it. It is on pages 231 to 246 of [Volume 3](../../book-3/TODO.md).
 
 - `bern.py`: the restaurant, its price boards, tables, plates and noodles, the price chart, the waiter, the owner (`bernard()`, new), Gold Suit Man with parts missing (`gold1` one arm, `gold2` no arms, `gold3` one leg too, `goldh` the head) and his arm by itself (`arm(M)`).
 - `panels.py`: pages, panels, cameras. `letters.py`: every word and sound. `review.py`: the light PDF.
