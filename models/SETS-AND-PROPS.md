@@ -18,6 +18,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Country road, shoe shop street | `sets.py` | tandem |
 | Country road with a billboard, trees and sky, all made in code | `sets.py`, `lrset.py` | lunch-run |
 | Shop street by day that can run downhill | `town.town()` | lunch-run |
+| Shop street by day with a bus stop: a bench, a sign on a pole, names on the shops as you like, and an open manhole | `place.stop()`, `place.street()`, `place.manhole` | shrimp-dance |
 | Laundromat | `laundro.py` | loose-change |
 | Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
 | Big store with a returns desk | `store.py` | return-window |
@@ -101,6 +102,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Outfits for big and small people: dinner jacket, florals, overalls, evening gowns, raincoats, and a turtleneck that swells and pulls down | `wear.cyc`, `wear.wit` | how-do-i-look |
 | Brass cash register with a flag, a receipt of any length, umbrellas that open, a shirt on a hanger, a shop mannequin | `shop.register`, `shop.receipt`, `shop.umbrella`, `shop.shirt`, `wear.dummy` | how-do-i-look |
 | One enormous tear, and the flood that comes out of it | `shop.tear`, `shop.Flood` | how-do-i-look |
+| A poster that curls, comes off and falls; a boombox whose lights keep time, on the ground or on the Snail | `place.Poster`, `place.Boombox` | shrimp-dance |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -123,6 +125,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Showdown western, made in code | lunch-ends-at-two |
 | Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
 | Runway strut with a four on the floor beat, vibraphone waltz, surf guitar for a snail, made in code | how-do-i-look |
+| Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |
