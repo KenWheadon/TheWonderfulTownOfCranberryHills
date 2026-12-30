@@ -87,7 +87,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Moray Eel / Chief Eel | Monotone Mike | `aWSwMfJOK8iYZivczje6` | completely flat | shell-company, no-standing, al-dente, business-meh, angel-hair |
 | Nana |  | `0rEo3eAjssGDUCXHYENf` |  | return-window, duty-free, on-my-break, short-stack, job-security |
 | Haunted Blender |  | `KjuWmOt9t4c5YfNrJTvn` |  | return-window |
-| Todd |  | `RIxlkEgVTlW2XuYWyYjL` |  | return-window, arms-length (stand-in) |
+| Todd |  | `RIxlkEgVTlW2XuYWyYjL` |  | return-window, arms-length ("Next." only, the rest stand-in) |
 | Gary | Odd Todd | `SDARFhQygpPvpLh7Ad1B` |  | duck-machine |
 | Dennis the moth | Odd Todd | `SDARFhQygpPvpLh7Ad1B` |  | rug-court, no-standing, angel-hair |
 | Mall cop | Odd Todd | `SDARFhQygpPvpLh7Ad1B` |  | duty-free, on-my-break |

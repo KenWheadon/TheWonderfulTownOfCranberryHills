@@ -28,7 +28,10 @@ python film.py board --shot S01
 | Character | Lines | Voice |
 |---|---|---|
 | Business Meh | `m1` to `m10` | Kokoro stand-in, `am_liam` + `bm_fable`. His real voice is ElevenLabs, Patrick, `QfWDA4yqzh5toI9L6KNS` |
-| Todd | `t1` to `t10` | Kokoro stand-in, `bm_george`. His real voice is ElevenLabs, `RIxlkEgVTlW2XuYWyYjL` |
+| Todd, "Next." | `t1`, `t5`, `t10` | His real voice: ElevenLabs, model `eleven_v3`, `RIxlkEgVTlW2XuYWyYjL`, prompt `Next.` One take, used three times |
+| Todd, the other lines | `t2` to `t4`, `t6` to `t9` | Kokoro stand-in, `bm_george`, until they are recorded in his real voice |
+
+The stand-in takes of "Next." and their word timings are kept in [`vo/stand-ins/`](vo/stand-ins/).
 
 To put the real voices in: record the lines under the same names in `vo/`, redo `words.json`, and render again the shots where somebody talks, because the lips follow the words.
 

@@ -12,7 +12,7 @@ Now Meh's lunch comes to his desk on the end of a claw. It stops one foot short.
 
 ## Voices
 
-Both have an ElevenLabs voice. These are free stand-ins (Kokoro) for the draft.
+Both have an ElevenLabs voice. In the draft, only Todd's "Next." is his real one; the rest are free stand-ins (Kokoro).
 
 - **Business Meh:** low, slow and very sure of himself until he isn't. His crying is the recording from his first film
 - **Todd:** flat. He has worked here a long time
