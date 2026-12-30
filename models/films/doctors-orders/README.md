@@ -2,7 +2,7 @@
 
 Cheeto Clown is at the doctor's. The doctor locks up his Cheetos, and he gets them back when he follows doctor's orders: CUT DOWN, DROP 10 POUNDS, WATCH WHAT YOU EAT and GET IN SHAPE. He follows all four, to the letter. The next patient is a goat in a tie, who eats everything.
 
-Not on the playlist yet. A light preview for review is in the folder: [doctors-orders-preview.mp4](doctors-orders-preview.mp4), 1:26, 640x360. The full render waits for the Creator's yes.
+**Almost good, needs a bit more polish: see [HANDOFF.md](HANDOFF.md).** Not on the playlist yet. A light preview for review is in the folder: [doctors-orders-preview.mp4](doctors-orders-preview.mp4), 1:26, 640x360. The full render waits for the Creator's yes.
 
 ## Set it up
 
