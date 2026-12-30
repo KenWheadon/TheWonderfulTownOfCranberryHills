@@ -11,11 +11,11 @@ def phone(a,snr=14):
     """a small speaker, across a room with some noise"""
     X=np.fft.rfft(a); f=np.fft.rfftfreq(len(a),1/16000); a=np.fft.irfft(X/(1+(350/np.maximum(f,1))**6)/(1+(f/6500)**8),len(a)); r=np.random.default_rng(1).normal(size=len(a)); q=np.fft.rfft(r)/np.maximum(np.fft.rfftfreq(len(a),1/16000),60)**.5; r=np.fft.irfft(q,len(a)); v=np.sqrt(np.mean(a**2)); return (a+r/np.sqrt(np.mean(r**2))*v*10**(-snr/20))
 if __name__=='__main__':
-    import bpy; from shots import SHOTS,START
+    import bpy; from shots import FILM as SHOTS,START,IN
     E=engines(); mix=load(sys.argv[1]) if len(sys.argv)>1 else None; bad=0
     for s in SHOTS:
         for n,t in s.get('vo',[]):
-            v=load(f'{os.path.dirname(os.path.abspath(__file__))}/../vo/{n}.mp3'); g=START[s['id']]+t; T={'alone':v}
+            v=load(f'{os.path.dirname(os.path.abspath(__file__))}/../vo/{n}.mp3'); g=START[s['id']]+t-IN[s['id']]; T={'alone':v}
             if mix is not None: m=mix[int(max(0,g-.15)*16000):int((g+len(v)/16000+.2)*16000)]; T.update(mix=m,phone=phone(m),noisy=phone(m,5))
             print(f"{s['id']} {n} [{SAY[n]}]")
             for k,a in T.items():

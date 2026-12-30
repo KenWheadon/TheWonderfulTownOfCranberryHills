@@ -8,7 +8,7 @@ PRINT=getattr(panels,'PRINT',False)      # a chapter laid out for the printed bo
 SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; D=os.path.expanduser(f'~/w/art{BOOK}/' if SC==1 else f'~/w/rough{BOOK}/')
 N9=BOOK in('9','10')      # chapter 10 is inked by the rules of chapter 9, and has some of its own
 NC=BOOK in('7','fb')      # chapter 7 and Farty Boys have the same people, band and rules
-BLUE=(24,98,222); BL=BOOK in('5','12','fp')      # chapters with Melikoi, or his family, have blue as well
+BLUE=(24,98,222); BL=BOOK in('5','12','fp') or bool(os.environ.get('BLUE'))      # chapters with Melikoi, or his family, have blue as well
 NIGHT=tuple(f'S{i}' for i in(16,17,18,19,21,22,23,24,25,26,27,28,29,30,42,43,44,45,47))      # chapter 8, out of town under the moon
 TEX=('Asphalt','Walk','Kerb','Brick','Stone','Tan','OWall','OFloor','Ceil','Hall')+(('Cedar','Hinoki','Floor','Plaster') if BOOK in('2','14') else ('Paper','HFloor','HomeWains','Hall') if BOOK=='4' else ('ClinicW','ClinicF','ORtile','ORfloor','WardW','WardT','HallW','HallF','HallLow','SFloor','ShrinkW','LabW','LabF','Pad','Desert','Board','CeilW','Rug') if BOOK=='6' else ('KitW','KitF','KitLow','GymW','GymF','GymLow','Backdrop') if BOOK=='fp' else ('LibW','LibF','OakDoor') if NC else ('Turf','Dirt','Bark','Section','Terracotta','Crust') if BOOK=='8' else ('Panel','CityHill') if N9 else ('Plaster','Coat') if BOOK=='12' else ())
 # blur and threshold of the thin lines: far away, feelers and legs, white on black. In print none may be thinner than .75 pt, 3 pixels

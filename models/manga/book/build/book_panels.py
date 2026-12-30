@@ -42,3 +42,12 @@ def lineup():
         hero=S.P((5.0,-3.0),YW,z=0))
 YW=0
 P['lineup']=dict(s='S36',t=1.0,cam=dict(at=(12.0,-11.8,1.1),look=(12.0,1.2,1.1),lens=67),fn=T.tidy,set=lineup,box=(0,0),res=(4276,2600),roll=0,hide=('street_lamp','tree_small','revolver','gun'),drop=('h',),ground='white',fgx=('fire_hydrant',))
+
+# ------------------------------------------------------------------ splash without Melikoi (Ken, Dec 29: he gives the story away on page 4)
+# Rendered as 'wel_nomel' (print-art/book/wel_nomel.png). pages/splash.png keeps its first render everywhere
+# except where Melikoi stood: that patch comes from wel_nomel (see splash_fix.py).
+def town_nomel():
+    d_=town(); import shots as S
+    d_['d']=S.P((40.0,40.0),0,z=0)          # walked off, far out of shot
+    return d_
+P['wel_nomel']=dict(P['wel'],set=town_nomel)
