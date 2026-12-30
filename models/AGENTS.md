@@ -1,6 +1,6 @@
 # Guide for AI assistants (and patient humans)
 
-You are looking at a working film studio in Python. It has made 59 films and nine commercials. This page is about 42 of the films, and the commercials. The other 17, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
+You are looking at a working film studio in Python. It has made 63 films and nine commercials. This page is about 45 of the films, and the commercials. The other 18, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
 
 This page tells you how to make the next one without learning everything the hard way.
 
@@ -93,7 +93,7 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - Put everything on the same beat: hips, lights, speaker cones, sparks, the bouncing car. Separate clocks look like noise, one clock looks like energy.
 - Go wide when the whole body is the joke. Alternate with 2-second close-ups and inserts (a shoe, a face), so the wide shots stay fresh.
 - Give two dancers the same step a quarter or half a beat apart. In perfect unison they look copied.
-- Dance steps are in [`moves.py`](films/farty-boys/film/moves.py), for any `Actor`. More, called out by name and mixed into each other, are in [`dance.py`](films/shrimp-dance/film/dance.py). How the song was made: [VOICES.md](VOICES.md#a-song).
+- Dance steps are in [`moves.py`](films/farty-boys/film/moves.py), for any `Actor`. More, called out by name and mixed into each other, are in [`dance.py`](films/shrimp-dance/film/dance.py). For a new film with its own rooms, [`film.py`](films/say-it-out-loud/film/film.py) and [`acting.py`](films/say-it-out-loud/film/acting.py) of Say It Out Loud know nothing about their story: `shots.py` and `place.py` say it all. How the song was made: [VOICES.md](VOICES.md#a-song).
 - Leave the band out of the silence completely, and hold it for a second or more before the small sound.
 
 **Getting notes back**

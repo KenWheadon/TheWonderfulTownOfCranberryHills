@@ -2,7 +2,7 @@
 
 Business Meh, a giant hairless cat in a suit, is selling a lamp, and the Zebra, whose lamp it is, sends in a negotiator. Every offer stops one foot short of his paws. He will wave his arms about, but he will not reach, so he cries, and what comes out of his face washes the offer off the table. The other side has never seen anyone bargain this hard.
 
-This is the second version, written again from the start after notes on the first. A light preview, not published yet. Watch it here: [off-the-table-preview.mp4](off-the-table-preview.mp4), 1:53 with the end card, 768x432. The full version has not been rendered.
+Ken approved this cut as is on Dec 30, 2026, and it needs no larger render. It is the second version, written again from the start after his notes on the first. It is not on the playlist yet. Watch it here: [off-the-table-preview.mp4](off-the-table-preview.mp4), 1:53 with the end card, 768x432.
 
 ## Set it up
 

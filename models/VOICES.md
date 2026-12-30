@@ -55,6 +55,8 @@ Kokoro speaks but does not sing. For [Farty Boys](films/farty-boys/), [`song.py`
 
 [The Shrimp Dance](films/shrimp-dance/) has a second way, with less singing: Shrimp Detective speaks his calls in his own voice, a crowd of Kokoro voices shouts them back in time, and only the chorus is sung. `song.py KOKORO c` makes one singer, so several can run at once, and `songcheck.py` has two speech recognisers listen. "Shrimp" was first heard as "trim". A louder "sh", and a band that steps back for that moment, fixed it.
 
+[Say It Out Loud](films/say-it-out-loud/) and [Please Hold](films/please-hold/) have a third way, and it is the clearest. [`singer.py`](films/say-it-out-loud/film/singer.py) lets Kokoro say the whole phrase in one breath, finds each syllable in it, stretches the vowels to the beat and bends the pitch to the tune. The words stay words, for a goat with a ballad and for four policemen in harmony. `hearmix.py` has two speech recognisers listen to the finished sound.
+
 ## Voices made with ElevenLabs
 
 Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character. New lines for these characters use these voices when ElevenLabs is connected with credits left, and their Kokoro voice otherwise; see [which engine](#voices). `voices.json` is the same table for programs.
@@ -71,10 +73,10 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Mailman | Carlos | `u3TCgVDXAlLxqcxccagG` |  | a-regular-day |
 | Pig Man | Quibble | `8BzjalMgEzfm9kp80AYY` |  | tandem, rugnarok, ghost-toasters, the-bowl, no-standing, well-well-well, lunch-run |
 | Granny |  | `vFLqXa8bgbofGarf6fZh` |  | tandem, loose-change, ghost-toasters |
-| Gym guy | Knox | `cgLpYGyXZhkyalKZ0xeZ` |  | tandem |
+| Gym guy | Knox | `cgLpYGyXZhkyalKZ0xeZ` | screaming with joy; whispers once | tandem, mess-him-up |
 | The Gamer | Sheldon | `ujcXHLWtGPYXnqBoMBgg` |  | portable, the-bowl |
 | The kicker | Gravel Midnight | `M5E055lOUxMi0kJpGyE9` |  | portable |
-| Frog boss | Gravel Midnight | `M5E055lOUxMi0kJpGyE9` | very polite | the-cut, duty-free |
+| Frog boss | Gravel Midnight | `M5E055lOUxMi0kJpGyE9` | very polite | the-cut, duty-free, mess-him-up |
 | Frog dealer |  | `OTMqA7lryJHXgAnPIQYt` | bored | the-cut, duty-free |
 | Small frog |  | `EaX6rnyDKjJx35tchi80` |  | duty-free |
 | Big frog |  | `RsWhJadjwfxA0DsrtYJe` |  | the-cut |
@@ -87,7 +89,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Moray Eel / Chief Eel | Monotone Mike | `aWSwMfJOK8iYZivczje6` | completely flat | shell-company, no-standing, al-dente, business-meh, angel-hair |
 | Nana |  | `0rEo3eAjssGDUCXHYENf` |  | return-window, duty-free, on-my-break, short-stack, job-security |
 | Haunted Blender |  | `KjuWmOt9t4c5YfNrJTvn` |  | return-window |
-| Todd |  | `RIxlkEgVTlW2XuYWyYjL` |  | return-window |
+| Todd |  | `RIxlkEgVTlW2XuYWyYjL` |  | return-window, arms-length ("Next." only, the rest stand-in) |
 | Gary | Odd Todd | `SDARFhQygpPvpLh7Ad1B` |  | duck-machine |
 | Dennis the moth | Odd Todd | `SDARFhQygpPvpLh7Ad1B` |  | rug-court, no-standing, angel-hair |
 | Mall cop | Odd Todd | `SDARFhQygpPvpLh7Ad1B` |  | duty-free, on-my-break |
@@ -105,7 +107,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
 | Eye Witness | Timmy - Anxious Nerd | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair, i-saw-that, how-do-i-look |
 | Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold, melikoi-also-a-detective, sole-mates-shoes |
-| Spaghetti Hands | Charlie | `V1ThYH2bR7pWHIpXpKPj` |  | finger-food |
+| Spaghetti Hands | Charlie | `V1ThYH2bR7pWHIpXpKPj` | dignified | finger-food, mess-him-up |
 | Salandra |  | `JaagUurP1dmW3WscoJ79` |  | second-opinion |
 | Hot dog vendor |  | `v54DUrx2qPTkyzeYbsyW` |  | second-opinion |
 | Doctor |  | `L5zW3PqYZoWAeS4J1qMV` |  | second-opinion |
@@ -118,20 +120,20 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | The Snail | Pauly | `OBLxU3DhFiBOh33EeRvi` |  | on-my-break, nobody-in-my-house, business-is-good |
 | The seagull | Pauly | `OBLxU3DhFiBOh33EeRvi` |  | nugget |
 | The Zebra | Frankie Slim | `eWmswbut7I70CIuRsFwP` |  | nobody-in-my-house, off-the-table |
-| Pancake Man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` | manic | short-stack |
+| Pancake Man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` | manic | short-stack, cut again for an-arm-and-a-leg |
 | Office man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` |  | job-security |
 | Businessman in the diner |  | `caEnMOdY2i3Qam4WK9D4` |  | short-stack, business-meh |
 | Foodie |  | `TAYLCUPP8QbKEvsDVJnZ` |  | short-stack |
 | Ice shop owner |  | `TAYLCUPP8QbKEvsDVJnZ` |  | job-security |
 | Trucker |  | `BIDecpCwOWfm9O9hqJ2Q` |  | short-stack, business-meh |
-| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good, off-the-table |
+| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good, cut again for an-arm-and-a-leg, off-the-table |
 | Fire Chief |  | `U0xH5XqH9N0NawL9bdEo` |  | job-security |
 | Brenda (fire crew, restaurant manager) |  | `hgnWqggl2GuD6Xmc3ymR` | flat | job-security, nugget |
 | Business Meh's assistant |  | `hgnWqggl2GuD6Xmc3ymR` |  | business-meh |
 | Kevin |  | `wGkprrTXgBM5EC3Znt6U` | gleeful | job-security |
 | Baker |  | `UEw8Jol3Z7Kb3TdaL0BQ` |  | job-security |
 | Dispatcher |  | `fOHhBwjTJaMPR3NdVGeP` |  | job-security |
-| Business Meh | Patrick | `QfWDA4yqzh5toI9L6KNS` |  | business-meh, off-the-table |
+| Business Meh | Patrick | `QfWDA4yqzh5toI9L6KNS` |  | business-meh, arms-length (stand-in), off-the-table |
 | Nug the nugget |  | `4NJLA7OQNVkeKe4jVdHw` |  | nugget |
 | Fry |  | `YUV6QMQkHFvJu0y8DX2t` | tired | nugget |
 | Dylan |  | `B6uUx2p7cRgxseOUyP6P` | checked out | nugget |
@@ -150,7 +152,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Dave | `am_liam` | .90 | | fish-businessman, on-fire, in-my-way |
 | Mr. Finley's children | `af_nova`, `af_bella` | .92, .90 | +3.2, +5.5 | eel-cave, wanted |
 | Mr. Finley's children's mother | `af_heart` | .86 | -1 | wanted |
-| Dry Eye Eel | `bm_lewis` | .75 to .88 | -1.3 | dry-eye-eel, gummy-money, burger-crash, eel-cave, final-form |
+| Dry Eye Eel | `bm_lewis` | .75 to .88 | -1.3 | dry-eye-eel, gummy-money, burger-crash, eel-cave, final-form, blind-spot |
 | Tracksuit Crab | `bm_lewis` | .92 | -2.5 | gummy-money, gummy-hoard, burger-crash, goose-toothpaste, final-form |
 | The crab's wife | `bf_isabella` | .92 | | gummy-hoard, final-form |
 | Teen crab | `bm_daniel` | .95 | +2 | gummy-hoard, goose-toothpaste, final-form |
@@ -159,9 +161,9 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Deb, at every counter | `af_kore` | .95 | | sewer-man, dry-eye-eel, gummy-money, one-seat, final-form |
 | Gnomes | `am_puck`, `am_fenrir`, `bm_fable`, `am_echo`, `bm_lewis` | .85 | played faster | sewer-man |
 | The gnome who speaks | `bm_fable` | .95 | +7 | final-form |
-| Spaghetti Hands | `am_michael` | .70 to .88 | | spaghetti-hands, final-form |
+| Spaghetti Hands | `am_michael` | .70 to .88 | | spaghetti-hands, final-form, blind-spot |
 | The cop | `am_onyx` | .86 | | spaghetti-hands |
-| Bean Can Woman | `af_heart` | .80 to .92 | | bean-can-woman, final-form |
+| Bean Can Woman | `af_heart` | .80 to .92 | | bean-can-woman, final-form, blind-spot |
 | Her husband | `am_puck` | .95 | | bean-can-woman |
 | Channel 8 News Anchor | `bm_george` | .86 to .92 | | bean-can-woman, final-form |
 | Old lady at the crossing | `bf_isabella` | .72 | | the-other-side |
@@ -177,20 +179,24 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The king | `bm_george` | .90 | -2.5 | force-of-habit |
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
-| Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two, shrimp-dance |
-| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause |
-| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause |
+| Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud, time-out |
+| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause, the lead in please-hold |
+| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause, sung in please-hold |
+| Third officer, singing | `am_liam+am_michael` | | | please-hold |
+| The big officer | `am_onyx+bm_lewis` | see `voices.py` | | please-hold |
 | The noisy man | `am_puck+am_fenrir` | .85 | 1, lift 4.5 | root-cause |
 | The bullet tree | `bf_isabella+bf_emma` | .92 | -3 | root-cause |
-| Burglar | `am_puck` | 1.05 | 1.5 | root-cause |
+| Burglar | `am_puck` | 1.05 | 1.5 | root-cause, one note in please-hold |
 | Second burglar | `am_adam` | 1.02 | -1 | market-price |
 | The man in the coat | `am_echo` | .92 | -1.5 | market-price |
-| Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance |
-| Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami |
-| Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look |
+| Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud, time-out |
+| Vice Principal Void | `bf_emma+bm_lewis` | .86 | -2, and an octave lower under it: `under()` in [`voices.py`](films/time-out/film/voices.py) | time-out |
+| Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami, sung in say-it-out-loud |
+| Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look, please-hold |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |
+| The delivery man | `am_onyx+am_michael` | .92 | -0.5 | housewarming |
 | Melikoi at seven | `am_puck` | .82 | +2.5, lift +2 | fresh-pasta |
 | His mom | `af_nicole` | .85 | | fresh-pasta |
 | School photographer | `bm_george` | .85 | | fresh-pasta |
@@ -239,7 +245,7 @@ Used by `record_line.py --character`, from [`voices-kokoro.json`](voices-kokoro.
 | Gym guy | `am_eric+am_fenrir` | 0.72 |  |  |  |
 | The Gamer | `am_fenrir+am_santa` | 0.72 |  | +5 |  |
 | The kicker | `bm_george` | 1.03 | +1 |  |  |
-| Nelson | `af_nova+af_river` | 0.94 | -1 |  | loose |
+| Nelson | `af_nova+af_river` | 0.94 | -1 |  | loose. Used in an-arm-and-a-leg |
 | Dot | `af_bella+bf_lily` | 0.92 | +1 |  |  |
 | Kaylee | `af_kore+bf_lily` | 0.72 | -1 |  | loose |
 | Taco Shoes Guy | `am_fenrir+am_liam` | 0.96 |  |  |  |

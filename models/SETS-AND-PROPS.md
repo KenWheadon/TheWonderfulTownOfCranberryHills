@@ -19,9 +19,16 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Country road with a billboard, trees and sky, all made in code | `sets.py`, `lrset.py` | lunch-run |
 | Shop street by day that can run downhill | `town.town()` | lunch-run |
 | Shop street by day with a bus stop: a bench, a sign on a pole, names on the shops as you like, and an open manhole | `place.stop()`, `place.street()`, `place.manhole` | shrimp-dance |
+| A little house in a garden that rises, sinks into its own pond and flips, with a board for the mortgage rate and a kitchen that can fill with water and turn over, all made in code | `mortgage.house()`, `mortgage.ground()`, `mortgage.board()`, `mortgage.kitchen()` | an-arm-and-a-leg |
+| Doreen's Diner on karaoke day: a stage with a foil curtain, an amplifier, microphones, spots that take turns, and a karaoke screen whose words light up on the beat | `place.build()`, `place.screen()`, `place.stage()`; `place_n.py` | say-it-out-loud |
+| Doreen's Diner with a line in front of the counter: a pie stand, a wall clock with a second hand, a hanging sign that says PLEASE WAIT YOUR TURN | `place.diner()`, `place.clock()`, `place.pie()`, `place.turn_sign()` | time-out |
+| The shadow dimension: stars for ever, one corner, one chair | `place.shadow()`, `place.chair()` | time-out |
+| Police station: a desk with five telephones, a cell with a door that swings, a WANTED poster, DAYS SINCE THE LAST SONG | `place.station()` | please-hold |
+| Madame Hem's clothes shop, with less and less in it | `place.shop(gone=...)` | please-hold |
 | Laundromat | `laundro.py` | loose-change |
 | Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
-| Big store with a returns desk | `store.py` | return-window |
+| Big store with a returns desk | `store.py` | return-window, arms-length |
+| Reacher grabber with its tag, returns counter that can float, yellow WAIT HERE line, price scanner, stamp and form, receipt in a breast pocket | `reach.py` | arms-length |
 | Candle-lit restaurant | `resto.py` | duck-machine |
 | Courtroom | `court.py` | no-standing |
 | Downtown avenue with broken towers | `town.py` | rugnarok |
@@ -46,7 +53,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Meadow with a bathtub, stone well, inside of a well | `wset.py` | well-well-well |
 | Main Street with any shop names, fire engine | `town.py` | job-security |
 | Fast food restaurant, lobby, car park at sunset | `rest.py` | nugget |
-| Corner office, boardroom | `office.py`, with a small table `deal.table` | business-meh, off-the-table |
+| Corner office, boardroom | `office.py` | business-meh |
 | Concert stage with a grand piano, sunny street | `concert.py` | finger-food |
 | Suburban street, red hatchback inside and out, police car | `env.py`, `car.py` | spaghetti-hands |
 | Pizza shop | `shop.py` | sewer-man |
@@ -64,6 +71,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Medieval street, throne room | `town.py` | force-of-habit |
 | Cave, stone eel mountain, Finley family dining room | `cave.py`, `home.py` | eel-cave |
 | Wanted posters that burn from the middle, town notice board, staple gun, milk carton | `posters.py` | wanted |
+| Eye doctor's: front desk, waiting chairs, eye chart, glass street door; a carpet that unrolls, spilled beans, eye drops | `clinic.py` | blind-spot |
 | Bureau of Forms: lobby, basement, marble steps | `kit/bureau.py` | final-form |
 | Mr. Finley's apartment | `group1/flat.py` | final-form |
 | Subway: street entrance, coin gate, platform with a tunnel mouth, train from inside and outside, tunnel, line map, handcuffs | `manga/source/film15/subway.py` | manga chapter 15 |
@@ -98,6 +106,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Pink convertible with FARTY BOYS on the doors and a tuba for an exhaust. People stand in it and go where it goes | `party.put_car`, `party.seat` | farty-boys-promo |
 | Police car with flashing lights | `noise.police` | noise-complaint; farty-boys, where `hop=` makes it bounce |
 | Flip clock that also runs backwards | `noon.Flip` | lunch-ends-at-two |
+| Anybody turned grey and hollow for a few minutes, wearing off when you like | `void.hollow()` | time-out |
+| A round hole in the floor that people fall into and come up out of, like a lift | `void.hole()`, `void.fall()`, `void.lift()` | time-out |
 | Disco light spots, candle, book, matchbooks, lighter, blowtorch, telephone | `sets2.py` | mood-lighting |
 | Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |
 | Rugs yanked out from under somebody at full speed, a pile on the back seat, a pig sandwich | `town.yanked`, `town.slab`, `Load` in `film.py` | lunch-run |
@@ -108,6 +118,11 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | A poster that curls, comes off and falls; a boombox whose lights keep time, on the ground or on the Snail | `place.Poster`, `place.Boombox` | shrimp-dance |
 | Offer card that stands up, FOR SALE and SOLD lamp, negotiator's name plate, the Zebra's house at table size, his front garden without the house | `wash.py` | off-the-table |
 | Gold case of money, bundle of notes, fat gold pen, waiting ticket, clipboard and biro | `deal.py` | off-the-table |
+| A spatula the size of a drawbridge; a garden breakfast table that gets nicer in five steps; water, spray and splash crowns | `mortgage.spatula`, `mortgage.table`, `mortgage.Water`, `mortgage.Spray`, `mortgage.Crown` | an-arm-and-a-leg |
+| Things for a fight: a wallet on a handkerchief, a protein shaker, sauce that stays on clothes and skin, steam out of the ears, a glow of flames, a comet's tail, a shock wave, lightning, cracks in the ground, a tracksuit top torn in half | `fight.py` | mess-him-up |
+| A hole in a wall in the shape of a frog; a dry cleaner's rail with coats in plastic bags, one of them with a frog in it | `fight.hole()`, `fight.cleaned()` | mess-him-up |
+| A floor of clouds that somebody flies through | `fight.clouds()` | mess-him-up |
+| A telephone at somebody's ear or in a hand like a microphone, with a cord that stretches across a room | `place.phone()`, `place.cord_between()` | please-hold |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -132,6 +147,11 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Runway strut with a four on the floor beat, vibraphone waltz, surf guitar for a snail, made in code | how-do-i-look |
 | Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
 | Smug boardroom jazz: walking bass, finger snaps, vibraphone and a trumpet with a plunger, and a very sad string section for the crying, made in code | off-the-table |
+| Ukulele strut, slap bass and brass, and a slow waltz that gains an instrument each time the table does, made in code | an-arm-and-a-leg |
+| Boxing film orchestra that gets bigger with every hit and stops dead: strings, drums, brass, choir, made in code; Chopin on a piano | mess-him-up |
+| 1980s power ballad: electric piano, pads, guitars, a gated snare, from an amplifier and then from everywhere, made in code | say-it-out-loud |
+| Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
+| A slow waltz on a diner radio, one bar of lift music and a ding, a low organ for the shadow dimension, a steel drum after a holiday, made in code | time-out |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |

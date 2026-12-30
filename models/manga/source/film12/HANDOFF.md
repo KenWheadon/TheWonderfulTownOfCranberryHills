@@ -1,6 +1,8 @@
 # Chapter 12: hand-off
 
-The script and all 37 rough, lettered pages are drawn. **Approved on December 29, 2026: script, title, all pages and every line, as in [the rough PDF](../../bench-warrant-chapter-12-rough.pdf). The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Print size done December 30, 2026, on Ken's word:** the finished pages are in `../../pages/`, the inked pictures in `../../print-art/chapter-12/`.
+
+The script and all 37 rough, lettered pages are drawn. **Approved on December 29, 2026: script, title, all pages and every line, as in [the rough PDF](../../bench-warrant-chapter-12-rough.pdf).**
 
 ## Ken's story, in his own words
 
