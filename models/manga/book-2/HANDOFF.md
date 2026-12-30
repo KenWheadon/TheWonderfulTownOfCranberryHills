@@ -1,6 +1,6 @@
 # Hand-off: Shrimp Detective, Volume 2
 
-Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-detective-volume-2`. No pull request, nothing merged to main. **Newest state, with chapter 10 and main merged in: branch `claude/project-thread-1gn8sx`**, which carries straight on from it. `TODO.md` beside this file has the full page plan, the changes made to chapters 7 and 8, the ads table and the render steps; this is the short version.
+Written December 29, 2026, for whoever picks the book up next. The finished book is in `main` since December 30; start a new branch from there. `TODO.md` beside this file has the full page plan, the changes made to chapters 7 and 8, the ads table and the render steps; this is the short version.
 
 ## Done
 
@@ -44,7 +44,7 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 ## Ken's rules
 
 - The name is Shrimp Detective, never the other way round.
-- Do not change Volume 1's files or its output. No merge to main and no pull request unless Ken asks.
+- Do not change Volume 1's files or its output. Finished work on this book gets merged to main without asking first (Ken, December 30).
 - One light review copy only. 300 dpi only once he is happy.
 - White page backgrounds. Dark only for flashbacks and memories.
 - All words and balloons inside KDP's safe area: 150 px from the edge of the 2138 x 3075 file. Full-bleed art is fine.
