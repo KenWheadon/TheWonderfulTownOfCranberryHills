@@ -2,7 +2,9 @@
 
 Sushi Man flies to work, runs into an airliner because both of them are too polite, and saves everybody on board by throwing sushi into their mouths. They all turn into birds. Three of them are birds that cannot fly, so he turns those three into one giant whale and leads it out to sea with a piece of salmon.
 
-A light preview for notes, not published yet. Watch it here: [in-flight-meal-preview.mp4](in-flight-meal-preview.mp4), 1:38 with the end card, 640x360. This is the second cut. The full version has not been rendered.
+**Needs more work, not approved by Ken.** What this cut is and how to carry on: [HANDOFF.md](HANDOFF.md).
+
+Not published. Watch the light preview here: [in-flight-meal-preview.mp4](in-flight-meal-preview.mp4), 1:38 with the end card, 640x360. This is the second cut. The full version has not been rendered.
 
 ## Set it up
 
