@@ -1372,6 +1372,20 @@
       "status": "unconfirmed",
       "visualNotes": "A goat, in a tie.",
       "voiceNotes": ""
+    },
+    {
+      "bio": "A mime who is always at work on his wall. Got eleven noise complaints without making a sound, was one of the people quieted that night, and never said goodbye. Danced at the bus stop and sang the first verse of a duet at Doreen's Diner, in complete silence. The mime never speaks, in any film (Creator). (Films: Noise Complaint, The Shrimp Dance, Say It Out Loud.)",
+      "catchphrase": "",
+      "episodeIds": [
+        51
+      ],
+      "id": 89,
+      "name": "The Mime",
+      "personality": "",
+      "socialHandle": "",
+      "status": "unconfirmed",
+      "visualNotes": "Striped shirt, beret, white face with a black line through each eye.",
+      "voiceNotes": "None. He never speaks (Creator)."
     }
   ],
   "continuity": [
@@ -2595,7 +2609,8 @@
     {
       "characterIds": [
         3,
-        79
+        79,
+        89
       ],
       "film": "noise-complaint",
       "id": 51,

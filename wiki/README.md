@@ -1,6 +1,6 @@
 # Cranberry Hills Wiki
 
-The official registry of The Wonderful Town of Cranberry Hills: 66 episodes, 88 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
+The official registry of The Wonderful Town of Cranberry Hills: 66 episodes, 89 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
 
 ## Episodes
 
@@ -558,7 +558,7 @@ This city never sleeps. Shrimp found out why: four hundred noise complaints, and
 
 *Part 1 of 3; continues in Root Cause (ep. 55) and Market Price. Shrimp's bullets are finite and come from somewhere. Manga chapter 7.*
 
-Citizens: Shrimp, The Noisy Man
+Citizens: Shrimp, The Noisy Man, The Mime
 
 Threads: Shrimp Detective
 
@@ -1256,6 +1256,14 @@ Brings Sushi Man his mail, gets a flicked piece of koi, and becomes an ox in a p
 Found on top of Salandra and questioned under a desk lamp as Shrimp's one suspect; said nothing, sweated sauce, and was told not to leave town (ep. 48). The surgeons saved it: it recovers in a very small hospital bed with a drip of marinara (ep. 50).
 
 - Episodes: 48, 50
+
+### The Mime (unconfirmed)
+
+A mime who is always at work on his wall. Got eleven noise complaints without making a sound, was one of the people quieted that night, and never said goodbye. Danced at the bus stop and sang the first verse of a duet at Doreen's Diner, in complete silence. The mime never speaks, in any film (Creator). (Films: Noise Complaint, The Shrimp Dance, Say It Out Loud.)
+
+- Visual: Striped shirt, beret, white face with a black line through each eye.
+- Voice: None. He never speaks (Creator).
+- Episodes: 51
 
 ### The Noisy Man
 
