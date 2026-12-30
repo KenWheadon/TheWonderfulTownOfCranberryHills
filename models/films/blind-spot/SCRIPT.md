@@ -1,6 +1,6 @@
 # Blind Spot, the script
 
-30 shots, 1:47 with the title. The names are those in [`shots.py`](film/shots.py).
+29 shots, 1:44 with the title. The names are those in [`shots.py`](film/shots.py).
 
 *(walk) A city pavement in the morning. DRY EYE EEL walks towards us, looking everywhere.*
 
@@ -123,10 +123,6 @@
 **EEL:** Excuse me. Sir?
 
 **EEL:** He seems friendly.
-
-*(look) The doctor bends down and looks straight into the eye.*
-
-**SPAGHETTI HANDS:** Oh. Is that an eyeball?
 
 *(pov3) He walks over to the man. The man walks away. He runs.*
 

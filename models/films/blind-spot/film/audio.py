@@ -50,7 +50,7 @@ W='~/w/'
 # in which shot, and at which second of it, each line starts: the same numbers as in shots.py
 OFF=dict(e1=('walk',.45),e2=('walk',2.95),k1=('flip',3.35),k2=('desk',.35),e3=('desk',1.75),k3=('reason',.30),e4=('two',.50),k4=('food',.65),e5=('noticed',.55),e6=('beans',2.05),k5=('beans',4.0),
 d1=('chart1',.55),e7=('e1',.55),d2=('chart2',.35),e8=('e2',.50),d3=('chart3',.25),e9=('chart3',2.95),d4=('diag',.65),d5=('hold',.35),e10=('hold',1.85),d6=('work',1.95),e11=('shoes',.6),e12=('eat',.45),e13=('salty',1.45),d7=('salty',2.85),
-e14=('close',1.15),d8=('close',3.2),e15=('guy',.5),d9=('guy',2.65),e16=('guy',4.0),e17=('pov2',.45),e18=('pov2',4.05),d10=('look',1.0),e19=('pov3',.35))
+e14=('close',1.15),d8=('close',3.2),e15=('guy',.5),d9=('guy',2.65),e16=('guy',4.0),e17=('pov2',.45),e18=('pov2',4.05),e19=('pov3',.35))
 FAR=('d8',)
 def crackle(t0,d,n,g,lo=1200,hi=7000,pan=0):
     """dry skin: many tiny snaps"""
@@ -171,8 +171,6 @@ for k in range(4):squish_(T('pov2',3.05+k*.35),.08)
 spd=lambda t:.55*max(0,t-.35)+(0 if t<1.9 else 1.15*(t-1.9)**2);n_=0
 for t in np.arange(0,2.68,1/240):
     if spd(t)>(n_+.5)*.50*(1+.08*n_):step(T('pov3',t),.17+.01*n_);swoosh(T('pov3',t)-.05,.18,.06);n_+=1
-swoosh(T('look',.1),.6,.09);creak(T('look',.12),.35,.05,300)
-for o in(.35,.7,1.1,1.6,2.3):squish_(T('look',o),.12)
 for k in range(4):step(T('out',.0+k*.262),.26-.03*k);swoosh(T('out',-.04+k*.262),.18,.06)
 bonk(T('out',.98),1.05);crackle(T('out',.99),.3,18,.25);creak(T('out',1.02),.5,.26,110);swoosh(T('out',1.08),.75,.30,-.1,250,2200);squeak(T('out',1.38),.45,.13,800,1500)
 tick(T('out',.99),.10,1250);tick(T('out',1.23),.22,1250);flop(T('out',1.98),.35);swoosh(T('out',1.8),.42,.20,-.1,250,1800);clack(T('out',2.22),.8);ding(T('out',2.25),.16,4200)
@@ -200,7 +198,7 @@ def glow(t0,t1,g=.085,box=True):
             if .1+k*.26<t1-t0-.5:put('mus',t0+.1+k*.26,ring([440*2**((m-69)/12),880*2**((m-69)/12)*1.003],[.55,.18],[.5,.12],1.2),g,.4*math.sin(k))
 glow(T('pov1',1.05),T('close',3.05),.10)
 hit(T('close',4.75),(45,51),.20);hit(T('guy',3.75),(44,50),.20);hit(T('guy',5.8),(45,52),.22)
-walk(T('pov2',.0),T('pov2',5.7),.52,.18,0,0,0);hit(T('look',2.6),(44,50),.20);walk(T('pov3',.0),T('pov3',1.85),.30,.28,1,0);walk(T('pov3',1.9),T('out',.95),.19,.36,1,8)
+walk(T('pov2',.0),T('pov2',5.7),.52,.18,0,0,0);walk(T('pov3',.0),T('pov3',1.85),.30,.28,1,0);walk(T('pov3',1.9),T('out',.95),.19,.36,1,8)
 e0=end('out');hit(T('out',3.10),(45,51,57),.26);hit(e0+.10,(45,57,60,64,69),.40);walk(e0+.55,e0+2.2,.40,.30,1,12);hit(e0+2.25,(45,57,64),.3)
 mu=B['mus'];B['mus']=np.stack([lp(mu[:,c]-lp(mu[:,c],85),6200,1) for c in(0,1)],1)*.62;B['fx']*=1.25;B['vox']*=1.15
 # ---- mix: bed ducks well under every line

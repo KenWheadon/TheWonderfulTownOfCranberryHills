@@ -10,7 +10,7 @@ L=[('e1',E_,"I can't find a gummy bear.",.84),('e2',E_,"I've looked everywhere."
 ('d4',D_,"You need eye drops.",.84),('d5',D_,"Hold still.",.84),('e10',E_,"You hold still.",.80),('d6',D_,"They're working.",.82),
 ('e11',E_,"I can see my shoes.",.84),('e12',E_,"Gummy bear?",.80),('e13',E_,"Bit salty.",.80),('d7',D_,"That was your left one.",.86),
 ('e14',E_,"Gummy bear.",.68),('d8',D_,"We're done with the chart.",.88),('e15',E_,"That guy's got one.",.84),('d9',D_,"What guy?",.84),('e16',E_,"The one in my tracksuit.",.84),
-('e17',E_,"Excuse me. Sir?",.86),('e18',E_,"He seems friendly.",.84),('d10',D_,"Oh. Is that an eyeball?",.84),('e19',E_,"Oh! He's getting away!",.96)]
+('e17',E_,"Excuse me. Sir?",.86),('e18',E_,"He seems friendly.",.84),('e19',E_,"Oh! He's getting away!",.96)]
 if __name__=='__main__':
     k=Kokoro(W+'assets/kokoro-v1.0.onnx',W+'assets/voices-v1.0.bin');P=W+'tts/lines.json';out=json.load(open(P)) if os.path.exists(P) else {};only=sys.argv[1:]
     out={a:b for a,b in out.items() if a in [l[0] for l in L]}

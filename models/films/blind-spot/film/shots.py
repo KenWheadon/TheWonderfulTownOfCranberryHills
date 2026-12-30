@@ -94,8 +94,9 @@ def runpos(s):
 def spd(t):
     """distance after t seconds: walks, then runs"""
     return .55*max(0,t-.35)+(0 if t<1.9 else 1.15*(t-1.9)**2)
+def sidewrist(x,y,yaw):return Matrix.Translation((x,y,-DR.floor))@Matrix.Rotation(D2(yaw),4,"Z")@Vector((-.31,-.03,DR.pz-.04))      # where the doctor's right wrist hangs
 def s_pov3(t):
-    base('clinic',doc=True,clerk=True);d=spd(t);x,y=runpos(d);r=ss(1.9,2.4,t);walk(E,CX+x,y,RYW*ss(.3,.9,t),d,L=.42+.38*r,lift=.07+.08*r,lean=2+12*r,amp=ss(.3,.7,t),run=0 if t<2.1 else 1);bear();E.done(t,'e19',.35,head=(.02+.05*r,.27-.04*r,0),lid=1,low=.7);gone(0,1);doc(CX+D9[0]+.15,D9[1]+.10,-150+60*ss(.6,1.6,t),t,look=(20*ss(.6,1.6,t),4),swing=sway(t,.4));clerk(CX+KX,KY,KYAW,t,look=(0,4));gd=max(0,d-.62);gx,gy=runpos(gd-.35);k=ss(.6,3.2,t);pov(t,tgt=(.12-.40*k,1.0-1.4*k,1.12-.24*k),foc=P(x,y+.2,1.1),lens=17)
+    base('clinic',doc=True,clerk=True);d=spd(t);j=1-ss(0,.65,t);x,y=runpos(d);r=ss(1.9,2.4,t);walk(E,CX+x,y,RYW*ss(.3,.9,t),d,L=.42+.38*r,lift=.07+.08*r,lean=2+12*r,amp=ss(.3,.7,t),run=0 if t<2.1 else 1);E.arm.matrix_world=Matrix.Translation((0,0,.035*j))@E.arm.matrix_world;bear();E.done(t,'e19',.35,head=(.02+.05*r,.27-.04*r,0),lid=1,low=.7);gone(0,1);doc(CX+D9[0]+.15,D9[1]+.10,-150+60*ss(.6,1.6,t),t,look=(20*ss(.6,1.6,t),4),swing=tuple((1-j)*q for q in sway(t,.4)),rh=(sidewrist(CX+D9[0]+.15,D9[1]+.10,-150).lerp(P(1.22,.42,1.08),j),(.3*j,.1*j-.2*(1-j),-.6-.4*(1-j))) if j>0 else None);clerk(CX+KX,KY,KYAW,t,look=(0,4));gd=max(0,d-.62);gx,gy=runpos(gd-.35);k=ss(.6,3.2,t);pov(t+5.8*j,tgt=(.12-.40*k+.02*j,1.0-1.4*k,1.12-.24*k+.02*j),foc=P(x,y+.2,1.1),lens=17+3*j)
 
 # ---------------------------------------------------------------- the door that turns over
 DY_=cl.Y0-.06;DH=1.15
@@ -116,8 +117,6 @@ def s_flip(t0):
     E.sides();bear();sq=1-ss(.70,1.0,t);g=ss(.9,1.3,t);E.done(t,head=(.175*sq-.02*g,.25-.10*ss(.1,.6,t)*sq+.03*g,.03*sq),pitch=-4*sq-84*g,yaw=62*sq,roll=-14*sq,open=.22*sq+.5*ss(.6,.9,t)*(1-ss(1.5,1.9,t))+.05,lids=(.44+.3*ss(.6,.8,t)*(1-ss(2.1,2.3,t)),.30+.4*ss(.6,.8,t)*(1-ss(2.1,2.3,t))),low=.18+.1*sq)
     k=ss(1.5,2.1,t);clerk(CX+KX,KY,KYAW+14*k,t0,'k1',3.35,look=(4*k,4+20*k*(1-.55*ss(2.55,2.75,t))));cam(P(*FCAM[0]),P(*FCAM[1]),FCAM[2],focus=P(-1.1,-2.6,.8),fs=6,t=t,shake=.5*(t>1.46)*math.exp(-max(0,t-1.46)*9))
 FCAM=((.75,.30,1.12),(-1.15,-2.75,.88),25)
-def s_look(t):
-    base('clinic',doc=True,clerk=True);lookback(t,yaw=6*math.sin(t));clerk(CX+KX,KY,KYAW,t);k=ss(.10,.80,t);doc(CX+.62,1.42,192,t,'d10',1.0,look=(0,3+34*k),lean=50*k,up=-.50*k,rh=(P(.34,2.02,1.0-.56*k),(-.1,.3,-1)),swing=sway(t,.8),browInnerUp=.5*k);pov(t,tgt=(.24+.13*k,1.0,1.12+.02*k),foc=P(.58,1.8,.95).lerp(P(SX,SY,1.2),1-k),lens=20)
 OD0=2.03
 def s_out(t):
     TH=.98;base('clinic',doc=True,clerk=True);d=min(OD0+3.0*t,OD0+3.0*TH);x,y=runpos(d);yw=RYW*(1-ss(.6,TH,t));u=max(0,t-TH);th=-(8*ss(0,.10,u)+118*ss(.10,.62,u)**1.2+234*ss(.62,1.25,u));z=u-1.25;th-=(14*math.exp(-3.*z)*math.sin(z*12) if z>0 else 0);door(th)
@@ -131,4 +130,4 @@ def s_out(t):
 OCAM=((.46,3.27,.13),(-.40,-1.0,.43),28)
 SHOTS=[('walk',5.1,s_walk),('rev',2.8,s_rev),('door',2.45,s_door),('flip',4.7,s_flip),('desk',3.6,s_desk),('reason',1.8,s_reason),('two',2.6,s_two),('food',2.4,s_food),('noticed',2.3,s_noticed),('beans',6.0,s_beans),
 ('chart1',2.5,s_chart1),('e1',2.2,s_e1),('chart2',1.8,s_chart2),('e2',2.7,s_e2),('chart3',5.1,s_chart3),('diag',2.8,s_diag),('hold',3.9,s_hold),('drop',2.9,s_drop),('work',3.7,s_work),('shoes',2.9,s_shoes),('eat',2.6,s_eat),('salty',4.8,s_salty),('roll',2.3,s_roll),
-('pov1',3.2,s_pov1),('close',5.2,s_close),('guy',6.2,s_guy),('pov2',5.8,s_pov2),('look',2.9,s_look),('pov3',2.7,s_pov3),('out',4.1,s_out)]
+('pov1',3.2,s_pov1),('close',5.2,s_close),('guy',6.2,s_guy),('pov2',5.8,s_pov2),('pov3',2.7,s_pov3),('out',4.1,s_out)]

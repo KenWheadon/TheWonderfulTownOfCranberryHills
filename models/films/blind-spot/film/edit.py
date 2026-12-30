@@ -2,7 +2,7 @@
 import json,os,sys,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 D='~/w/';W=int(sys.argv[1]) if len(sys.argv)>1 else 854;ED=json.load(open(D+'edit.json'))['ed'];os.makedirs(D+'cut',exist_ok=True)
-EYE={'shoes','eat','pov1','pov2','look','pov3'};TITLE=70
+EYE={'shoes','eat','pov1','pov2','pov3'};TITLE=70
 F='/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf'
 def edge(w,h):
     y,x=np.mgrid[0:h,0:w];r=np.hypot((x-w/2)/(w*.575),(y-h/2)/(h*.68));v=np.clip((1.02-r)/.16,0,1);v=v*v*(3-2*v);s=1-.28*np.clip(r-.45,0,1)**1.5;return (v*s)[...,None]
