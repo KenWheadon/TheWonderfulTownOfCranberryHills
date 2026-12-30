@@ -4,11 +4,12 @@ SM=dict(v='am_echo',s=.85,p=0)                          # voices-kokoro.json
 BZ=dict(v='am_michael+am_puck',s=.83,p=1)
 CP=dict(v='bm_george+am_michael',s=.92,p=-1.5)
 AT=dict(v='af_heart+bf_emma',s=.95,p=0)
+TK=dict(v='am_liam+am_santa',s=.84,p=1)                # voices-kokoro.json, just awake
 GR=dict(v='am_echo+am_santa',s=.78,p=2)
 L={
  'n1':(GR,"Flying to work?"),
  's1':(SM,"No."),
- 's2':(SM,"Nine o'clock. Never late."),
+ 's2':(dict(SM,s=1.02),"Nine o'clock. Never late."),
  'a1':(AT,"Chicken, or fish?"),
  'b1':(BZ,"Chicken."),
  'c1':(CP,"After you."),
@@ -21,19 +22,21 @@ L={
  'c3':(CP,"We have now reached our cruising altitude."),
  'a3':(AT,"One chicken."),
  'b3':(BZ,"Thank you."),
- 's6':(SM,"You are birds. Fly."),
+ 's6':(dict(SM,s=.90),"You are birds. Fly."),
  'b4':(BZ,"I'm a chicken."),
  'a4':(AT,"I just run."),
  'b5':(BZ,"How do you do it?"),
  's7':(SM,"Do what?"),
  's9':(SM,"Family size."),
  'b6':(BZ,"This is not better."),
- 'a5':(AT,"Sir? Chicken, or fish?"),
  'b7':(BZ,"Fine. I'll have the fish."),
  'c4':(CP,"We have landed. Please remain seated."),
  'b8':(BZ,"Wait. You can fly?"),
- 's10':(SM,"Of course not."),
- 's11':(SM,"I'm just a sushi man."),
+ 's10':(dict(SM,s=.97),"Of course not."),
+ 's12':(SM,"Chicken, or fish?"),
+ 's13':(SM,"Carpool."),
+ 't1':(TK,"Did I miss breakfast?"),
+ 's11':(dict(SM,s=.95),"I'm just a sushi man."),
 }
 def main(only=None):
     from kokoro_onnx import Kokoro

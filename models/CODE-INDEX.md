@@ -243,7 +243,7 @@ The birds that cannot fly, and what they become. Sculpted in code: smooth blobs,
 - `scarf(c, rx, ry, r, m)`
 - `pillbox(c, r, h, m, g, tilt=(0, 0, 0))`: the cabin crew's little hat
 - class `Ostrich(size=1.0)`, methods run: the flight attendant: hat, scarf, 2.0 m. Her legs run whether there is ground or not
-- class `Whale(size=1.0, wet=True)`, methods prof, swim: 22 m of humpback, nose at y=-11. It keeps the napkin, the sleep mask and the little red hat.
+- class `Whale(size=1.0, wet=True)`, methods prof, swim, cups: 22 m of humpback, nose at y=-11. It keeps the napkin, the sleep mask and the little red hat.
 
 ## blaze
 
@@ -2114,6 +2114,7 @@ IN-FLIGHT MEAL: what is where in each shot. X is film.Ctx: X.person, X.world, X.
 - `S21(X)`
 - `hold(X, t0, drop, pos=lambda t: V((0, 0, 0)), yaw=10, **k)`: all three in his arms: the ostrich under the right one, the penguin under the left, the hen in front
 - `S22(X)`
+- `S22B(X)`: close: his face between an ostrich and a penguin, with a hen on his head
 - `S23(X)`
 - `bigroll()`
 - `S24(X)`
@@ -2122,10 +2123,12 @@ IN-FLIGHT MEAL: what is where in each shot. X is film.Ctx: X.person, X.world, X.
 - `S26(X)`
 - `pole(X, frm, tip, L, sc=1.0, kind='salmon', size=20.0, on=lambda t: True)`: one long chopstick, a string and the bait. frm(t), tip(t): its ends; L(t): length of string; returns where the salmon hangs
 - `rider(X, WM, w, look, aim, tipL=4.6, soot=0.55, **k)`: he stands on its nose, holding the chopstick with both hands. WM(t): the whale's matrix; aim(t): where the tip points, in the whale's space
-- `S27(X)`
+- `S27(X)`: table service: he stands on its nose and turns to the big eye beside him
+- `S27B(X)`
 - `towers(X, items)`: tall neighbours, close to the camera, with proper windows
 - `S28(X)`
 - `S29(X)`
+- `S29B(X)`: beside him, at the speed of the whale. The town goes by underneath
 - `S30(X)`
 - `S31(X)`
 - `rings(X)`
@@ -2133,6 +2136,7 @@ IN-FLIGHT MEAL: what is where in each shot. X is film.Ctx: X.person, X.world, X.
 - `spout(X, at, t0, n=70, h=4.2)`
 - `S33(X)`
 - `S34(X)`
+- `S35(X)`: one of the three has not been awake until now
 
 ## score_lib
 

@@ -16,7 +16,7 @@ def lerp(k,t):
 class Ctx:
     """everything a scene needs"""
     def __init__(s,shot,mode,frames):
-        s.shot=shot; s.N=round(shot['s']*FPS); s.fr=list(range(0,s.N+2)) if frames is None else sorted({f+d for f in frames for d in(-1,0,1)}); s.T=lambda f:(f-1)/FPS; s.vo=shot.get('vo',[]); s.A={}; s.W=None; s.cl=[]
+        s.shot=shot; s.N=round(shot['s']*FPS); s.fr=list(range(0,s.N+2)) if frames is None else sorted({f+d for f in frames for d in(-1,0,1)}); s.a=shot.get('a',0)/FPS; s.T=lambda f:(f-1)/FPS+s.a; s.vo=shot.get('vo',[]); s.A={}; s.W=None; s.cl=[]
     def key(s,o,M,f,sc=1.,on=True):
         o.rotation_mode='QUATERNION'; l,r,_=M.decompose()
         if o.get('q') is not None and Quaternion(o['q']).dot(r)<0: r.negate()
@@ -78,7 +78,7 @@ class Ctx:
             lq=r.copy(); o.location=p; o.rotation_quaternion=r; cd.lens=curve(lens,t) if isinstance(lens,list) else lens; o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_quaternion',frame=f); cd.keyframe_insert('lens',frame=f)
             if fstop: cd.dof.focus_distance=max(.1,((cv(focus,t) if focus else l)-p).length); cd.dof.keyframe_insert('focus_distance',frame=f)
         s.camera=lambda t:cv(at,t)
-        m=s.shot['s']/2; s.camq=(cv(look,m)-cv(at,m)).to_track_quat('-Z','Y'); s.camat=cv(at,m); return o
+        m=s.a+s.shot['s']/2; s.camq=(cv(look,m)-cv(at,m)).to_track_quat('-Z','Y'); s.camat=cv(at,m); return o
     def fill(s,at,to,energy,size=2.,col=(1,.94,.86)):
         l=bpy.data.lights.new('fill','AREA'); l.energy=energy; l.size=size; l.color=col; o=bpy.data.objects.new('fill',l); bpy.context.scene.collection.objects.link(o); o.location=at; o.rotation_euler=(V(to)-V(at)).to_track_quat('-Z','Y').to_euler(); o.visible_camera=False; return o
     def poof(s,at,t,size=1.,seed=0,slow=1.,petals=36):
@@ -107,7 +107,7 @@ def main():
     for shot in SHOTS:
         if a.shot and shot['id'] not in a.shot.split(','): continue
         t0=time.time(); N=round(shot['s']*FPS); fr=None; out=f"{a.out}/{a.mode}/{shot['id']}"; os.makedirs(out,exist_ok=True)
-        if a.mode=='board' or a.at: fr=[min(N,round(t*FPS)+1) for t in([float(x) for x in a.at.split(',')] if a.at else shot['board'])]
+        if a.mode=='board' or a.at: fr=[max(1,min(N,round(t*FPS)+1-shot.get('a',0))) for t in([float(x) for x in a.at.split(',')] if a.at else shot['board'])]
         elif all(os.path.exists(f'{out}/{f:04d}.png') for f in range(a.first,N+1,a.every)): continue
         sc,N=build(shot,a.mode,fr); print('built',shot['id'],round(time.time()-t0,1),flush=True)
         if a.threads: sc.render.threads_mode='FIXED'; sc.render.threads=a.threads

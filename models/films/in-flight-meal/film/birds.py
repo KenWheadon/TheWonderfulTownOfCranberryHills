@@ -217,12 +217,12 @@ class Whale(Bird):
         for i in range(41):
             a=-.10+(pi+.20)*i/40; q=max(0,math.sin(a))**.7; 
             for u in(-1,-.5,0,.5,1): y=-7.75+u*(.18+.52*q); w_,t2,b2=s.prof(y); m2=(t2+b2)/2; P.append((w_*1.035*math.copysign(abs(math.cos(a))**.92,math.cos(a)),y,m2+((t2-m2) if math.sin(a)>0 else (m2-b2))*1.05*math.sin(a)+.02))
-        mk=mesh('bigmask',P,[(i*5+k,(i+1)*5+k,(i+1)*5+k+1,i*5+k+1) for i in range(40) for k in range(4)],mm); mk.modifiers.new('s','SOLIDIFY').thickness=.10; s.put(mk)
+        mk=mesh('bigmask',P,[(i*5+k,(i+1)*5+k,(i+1)*5+k+1,i*5+k+1) for i in range(40) for k in range(4)],mm); mk.modifiers.new('s','SOLIDIFY').thickness=.10; s.put(mk); s.band=[mk]
         from base import tube
         for sx in(-1,1):
             q=[]
             for k in range(9): b_=pi*k/8; a=pi/2-sx*(.42+.20*math.cos(b_)); y=-7.62-.30*math.sin(b_); w_,t2,b2=s.prof(y); m2=(t2+b2)/2; q.append((w_*1.07*math.copysign(abs(math.cos(a))**.92,math.cos(a)),y,m2+(t2-m2)*1.09*math.sin(a)+.04))
-            s.put(tube(q,.055,mat('MaskLash',(.95,.92,.80),.5),6,'lash'))
+            s.put(tube(q,.055,mat('MaskLash',(.95,.92,.80),.5),6,'lash')); s.band.append(s.e.children[-1])
         w,t,bo=s.prof(-5.6); s.put(pillbox(V((.0,-5.5,t-.06)),.62,.52,RED(),GOLD(),(-.10,.10)))
         s.SEAT=V((0,-8.95,s.prof(-8.95)[1])); s.BLOW=V((0,-5.0,s.prof(-5.)[1]))
         # swimming: the back half bends
@@ -236,3 +236,14 @@ class Whale(Bird):
     def swim(s,f,up,side=0.):
         for o in s.bend:
             for n,v in(('up',up),('side',side)): b=o.data.shape_keys.key_blocks[n]; b.value=v; b.keyframe_insert('value',frame=f)
+    def cups(s,X,WM,k):
+        """the sleep mask, worn properly: a cup over each eye. k(t): 0 over the eyes .. 1 pushed up"""
+        from base import tube
+        mm=mat('SleepMask',(.10,.035,.36),.6,Sheen_Weight=.5); cr=mat('MaskLash',(.95,.92,.80),.5); y0=-6.9
+        for sx in(-1,1):
+            e=link(bpy.data.objects.new('cup',None)); c=prim('sph',V((0,0,0)),(1.75,1.55,.80),mm,bevel=0,seg=48); q=[]
+            for i in range(11): a=-pi*(.12+.76*i/10); x,y=.52*math.cos(a),.46*math.sin(a)*.8+.10; q.append((x,y,.40*math.sqrt(max(0,1-(x/.875)**2-(y/.775)**2))+.02))
+            l=tube(q,.045,cr,6,'cuplash')
+            for o in(c,l): o.parent=e
+            for f in X.fr:
+                u=max(0,k(X.T(f))); a=.10+1.02*u; y=y0-.45*u; w,t,b=s.prof(y); m=(t+b)/2; r=1.02+.10*(1-u); p=V((sx*w*r*math.cos(a)**.92,y,m+.12+(t-m)*math.sin(a))); n=V((sx*(math.cos(a)+.15),-.42*(1-u)-.15,math.sin(a)*1.1)).normalized(); up=V((0,0,1)); xx=up.cross(n).normalized(); yy=n.cross(xx); M=Matrix((xx,yy,n)).transposed().to_4x4(); M.translation=p; X.key(e,WM(X.T(f))@M,f)

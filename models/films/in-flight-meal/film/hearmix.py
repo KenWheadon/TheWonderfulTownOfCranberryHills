@@ -6,4 +6,4 @@ ld=lambda p:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1'
 m=ld(W+'out/mix.wav'); n_=lambda s:re.sub('[^a-z ]','',s.lower()).split()
 for s in SHOTS:
     for n,t in s.get('vo',[]):
-        d=len(ld(f'{W}vo/{n}.mp3'))/16000; g=START[s['id']]+t; a=m[int(max(0,g-.12)*16000):int((g+d+.12)*16000)]; q=r.create_stream(); q.accept_waveform(16000,np.concatenate([np.zeros(6400,np.float32),a,np.zeros(6400,np.float32)])); r.decode_stream(q); h=q.result.text.strip(); print('ok ' if n_(h)==n_(L[n][1]) else 'BAD',n,'|',L[n][1],'|',h)
+        d=len(ld(f'{W}vo/{n}.mp3'))/16000; g=START[s['id']]+t-s.get('a',0)/24; a=m[int(max(0,g-.12)*16000):int((g+d+.12)*16000)]; q=r.create_stream(); q.accept_waveform(16000,np.concatenate([np.zeros(6400,np.float32),a,np.zeros(6400,np.float32)])); r.decode_stream(q); h=q.result.text.strip(); print('ok ' if n_(h)==n_(L[n][1]) else 'BAD',n,'|',L[n][1],'|',h)
