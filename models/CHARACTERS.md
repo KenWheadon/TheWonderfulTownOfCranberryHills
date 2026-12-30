@@ -20,7 +20,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Judge Berber, the Prosecutor | `gown.judge()`, `gown.prosecutor()` | second-opinion |
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
 | Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh |
-| The Snail | `snail.Snail`, what he steals `loot.py` | business-is-good |
+| The Snail | `snail.Snail`, what he steals `loot.py`; on the ground with a shop on his back `place.snail()` | business-is-good; robbing a shop in please-hold |
 | The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good |
 | Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh |
 | Blind Cyclops | `cyclops.cyclops()` | second-opinion |
@@ -44,16 +44,17 @@ Each entry gives the code that builds the character and the film to copy it from
 | Rug Exchange salesman, plaid suit and loose hairpiece | `rugs.MAKE['r']`, hairpiece `rugs.toupee()` | rug-exchange |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
-| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance |
-| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo |
+| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud |
+| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo, singing in please-hold |
+| Two more police officers, and a burglar with one very good note | `place.third()`, `place.big()`, `place.burglar()` | please-hold |
 | The cricket | `noise.cricket()` | noise-complaint |
 | The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
 | Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |
 | A man who sells spaghetti out of his coat | `market.dealer()`, `market.Coat` | market-price |
-| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two; sitting on a bench in shrimp-dance |
-| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two; selling, doreens-diner; dancing in shrimp-dance |
-| The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`; as a man `film.py`, `specs` | hold-the-pastrami |
-| Madame Hem, who runs the clothes shop with the runway, with a tape measure round her neck | `wear.hem()` | how-do-i-look |
+| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two; sitting on a bench in shrimp-dance, on a stool and singing in say-it-out-loud |
+| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two; selling, doreens-diner; dancing in shrimp-dance; say-it-out-loud |
+| The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`, a mouth that sings `acting.singer_mouth()`, singing from a recording `acting.goat()`; as a man `film.py`, `specs` | hold-the-pastrami, singing in say-it-out-loud |
+| Madame Hem, who runs the clothes shop with the runway, with a tape measure round her neck | `wear.hem()` | how-do-i-look, please-hold |
 | Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
 | Disco Toad, warty and covered in mirror tiles | `toad.toad()`, `toad.twinkle()` | mood-lighting |
 | Hotel clerk in a red cap | `sets2.clerk()` | mood-lighting |

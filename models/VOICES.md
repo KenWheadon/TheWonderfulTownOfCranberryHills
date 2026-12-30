@@ -55,6 +55,8 @@ Kokoro speaks but does not sing. For [Farty Boys](films/farty-boys/), [`song.py`
 
 [The Shrimp Dance](films/shrimp-dance/) has a second way, with less singing: Shrimp Detective speaks his calls in his own voice, a crowd of Kokoro voices shouts them back in time, and only the chorus is sung. `song.py KOKORO c` makes one singer, so several can run at once, and `songcheck.py` has two speech recognisers listen. "Shrimp" was first heard as "trim". A louder "sh", and a band that steps back for that moment, fixed it.
 
+[Say It Out Loud](films/say-it-out-loud/) and [Please Hold](films/please-hold/) have a third way, and it is the clearest. [`singer.py`](films/say-it-out-loud/film/singer.py) lets Kokoro say the whole phrase in one breath, finds each syllable in it, stretches the vowels to the beat and bends the pitch to the tune. The words stay words, for a goat with a ballad and for four policemen in harmony. `hearmix.py` has two speech recognisers listen to the finished sound.
+
 ## Voices made with ElevenLabs
 
 Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character. New lines for these characters use these voices when ElevenLabs is connected with credits left, and their Kokoro voice otherwise; see [which engine](#voices). `voices.json` is the same table for programs.
@@ -177,17 +179,19 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The king | `bm_george` | .90 | -2.5 | force-of-habit |
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
-| Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two, shrimp-dance |
-| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause |
-| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause |
+| Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud |
+| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause, the lead in please-hold |
+| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause, sung in please-hold |
+| Third officer, singing | `am_liam+am_michael` | | | please-hold |
+| The big officer | `am_onyx+bm_lewis` | see `voices.py` | | please-hold |
 | The noisy man | `am_puck+am_fenrir` | .85 | 1, lift 4.5 | root-cause |
 | The bullet tree | `bf_isabella+bf_emma` | .92 | -3 | root-cause |
-| Burglar | `am_puck` | 1.05 | 1.5 | root-cause |
+| Burglar | `am_puck` | 1.05 | 1.5 | root-cause, one note in please-hold |
 | Second burglar | `am_adam` | 1.02 | -1 | market-price |
 | The man in the coat | `am_echo` | .92 | -1.5 | market-price |
-| Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance |
-| Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami |
-| Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look |
+| Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud |
+| Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami, sung in say-it-out-loud |
+| Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look, please-hold |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |

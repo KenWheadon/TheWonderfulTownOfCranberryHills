@@ -46,6 +46,8 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Hold the Pastrami](hold-the-pastrami/) | 23 | 1:25 |  | The blind Cyclops asks Sushi Man to hold the pastrami, but his words come out as pastrami, and Sushi Man takes them as ingredients. A goat wants his car keys. Not published yet, with the video in the folder. |
 | [How Do I Look?](how-do-i-look/) | 37 | 1:59 |  | The blind Cyclops needs one clean shirt, from a shop with a runway instead of fitting rooms. He asks Eye Witness how he looks, and the question ruins every outfit. A snail leaves with a suit. Not published yet, with the video in the folder. |
 | [The Shrimp Dance](shrimp-dance/) | 29 | 1:26 |  | Shrimp Detective tries to start a dance craze at a bus stop, and the whole town joins in, because his calls are the things he shouts at suspects. Then his poster falls off the sign under it: NO LOITERING. Not published yet, with the video in the folder. |
+| [Say It Out Loud](say-it-out-loud/) | 37 | 1:50 |  | Karaoke day at Doreen's Diner: one song, one soup. The mime and the blind Cyclops would like some soup, so they sing a duet. The mime makes no sound and the Cyclops's words come out as pastrami. Then a slice lands on the salad of the goat in the tie, who eats everything, the words included, and has a very good voice. Not published yet, with the video in the folder. |
+| [Please Hold](please-hold/) | 25 | 1:07 |  | Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not published yet, with the video in the folder. |
 
 ## Promos
 
