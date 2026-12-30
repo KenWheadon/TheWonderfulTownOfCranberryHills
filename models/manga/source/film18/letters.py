@@ -15,6 +15,9 @@ def flash(z=150,streak=1):
             for o,wd,col in((0,15,Wh),(0,8,R)): C.d.polygon([(v*C.k,u*C.k) for v,u in((x-q*wd,y+c*wd),(x+q*wd,y-c*wd),(x+c*L+q*wd*1.6,y+q*L-c*wd*1.6),(x+c*L-q*wd*1.6,y+q*L+c*wd*1.6))],fill=col)
         C.burst((x+c*z*.35,y+q*z*.35),z*.42,z*1.25,11,3,Wh,K,7,core=R)
     return('fn',f)
+def DARK(at,t,size=56):
+    """the words over one picture of the past: white on black"""
+    return('fn',lambda C,w,h,PT:C.caption((at[0]*w,at[1]*h),t,size=size,dark=True))
 SAY=lambda at,t,who,size=60,**k:b(at,t,who,**{'size':size,'tail':.4,**k})
 YELL=lambda at,t,who,size=70,**k:SAY(at,t,who,size,kind='shout',**k)
 def path(n=5):
@@ -126,14 +129,13 @@ L={
 '18b':[SAY((.24,.13),"I SAW A CRIME\nTHAT WASN'T THERE.",'s',58)],
 '18c':[SAY((.50,.17),'WHAT KIND OF\nDETECTIVE DOES THAT?','s',56)],
 '19a':[SAY((.72,.17),'THE ONLY ONE\nWHO LOOKS.','w',60)],
-'19b':[SAY((.50,.14),'A MAN WAS ON FIRE.\nPEOPLE ASKED IF HE WAS PARKING.',(-.01,.10),50,tail=.1)],
+'19b':[DARK((.05,.14),'A MAN WAS ON FIRE.\nPEOPLE ASKED IF HE WAS PARKING.',52)],
 '19c':[SAY((.76,.80),'YOU ASKED WHY.','w',66)],
 '20a':[tear(-.06,-.055,58),SAY((.50,.13),'HE RETURNED HIS CART,\nSALANDRA.','s',96)],
 '21a':[SAY((.46,.14),'SO THE CART WAS IN.','w',60)],
 '21b':[SAY((.18,.72),'YES.','s',70)],
 '21c':[SAY((.75,.82),'AND THEN IT WAS OUT.','w',60)],
 '22a':[SAY((.40,.13),'WHO TOOK IT OUT?','w',62)],
-'22b':[],
 '22c':[jp((.90,.40),'ピクッ',150)],
 '23a':[SAY((.32,.13),'YOUR HAT, DEAR.','w',104)],
 '24a':[fx((.24,.42),'FWUMP',150,rot=-6,fill=Wh,edge=K)],
@@ -142,7 +144,7 @@ L={
 '25a':[SAY((.80,.13),'I HAVE A CASE.','s',66)],
 '25b':[],
 '25c':[SAY((.24,.24),'TAKE YOUR TIME.','c',62)],
-'26a':[cap((.09,.075),'THE SCENE OF THE CRIME.',size=80),cap((.30,.165),"THE UNICORN HADN'T STOPPED.",size=72),tears(('eyeR',),k=.8,n=4,fall=.12)],
+'26a':[cap((.09,.075),"THE UNICORN HADN'T STOPPED.",size=80),tears(('eyeR',),k=.8,n=4,fall=.12)],
 '27a':[cap((.05,.08),'SIX INCHES.',size=72)],
 '27b':[SAY((.66,.17),'WHO DID THIS TO YOU?','s',60)],
 '27c':[fx((.22,.32),'SQUEAK',150,rot=-6,fill=Wh,edge=K),b((.24,.78),"IT'S SCARED.",None,size=62)],

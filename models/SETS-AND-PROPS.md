@@ -12,11 +12,16 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Brick tunnel, stone chamber, glowing thread | `under.py` | rug-pull-3 |
 | Sushi bar at night | `setroom.py` | omakase |
 | Sushi bar with a long counter, signs and a door to the night street | `bar.room()` | hold-the-pastrami |
+| Clothes shop with a runway, a curtain, a counter, rails of clothes and a street outside, all made in code | `shop.build()`; `dim=` turns the house lights down | how-do-i-look |
 | Misty koi garden, house, market street, rice-field road | `place.py` | a-regular-day |
 | Living room with a giant console | `gear.py` | portable |
 | Country road, shoe shop street | `sets.py` | tandem |
 | Country road with a billboard, trees and sky, all made in code | `sets.py`, `lrset.py` | lunch-run |
 | Shop street by day that can run downhill | `town.town()` | lunch-run |
+| Shop street by day with a bus stop: a bench, a sign on a pole, names on the shops as you like, and an open manhole | `place.stop()`, `place.street()`, `place.manhole` | shrimp-dance |
+| Doreen's Diner on karaoke day: a stage with a foil curtain, an amplifier, microphones, spots that take turns, and a karaoke screen whose words light up on the beat | `place.build()`, `place.screen()`, `place.stage()`; `place_n.py` | say-it-out-loud |
+| Police station: a desk with five telephones, a cell with a door that swings, a WANTED poster, DAYS SINCE THE LAST SONG | `place.station()` | please-hold |
+| Madame Hem's clothes shop, with less and less in it | `place.shop(gone=...)` | please-hold |
 | Laundromat | `laundro.py` | loose-change |
 | Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
 | Big store with a returns desk | `store.py` | return-window |
@@ -79,6 +84,12 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Sauce or cement poured over a person | `pancakeman.goo` | short-stack |
 | Bites that stay bitten | `eaten.py`, `film.bitten` | nugget, rug-court |
 | Bites out of a car, a knitted mask or a coat somebody is wearing | `law.eat()` | dennis-attorney-at-law |
+| Slices of pastrami or pickle that hit the camera, a rag that wipes it, fluffy money out of a dryer | `ads2.sudsextras`, `ads2.pickle`, `ads2.fluffy` | suds-and-duds, first-national-bank |
+| Silver lids that lift, a book on a grill with flames, a loan stamp | `ads2.cloche`, `ads2.ledger`, `ads2.grill`, `ads2.flames`, `ads2.stamp` | first-national-bank |
+| Hot, cold, flat and giant ducks; coats on a rail | `ads2.ducks`, `ads2.rail` | garys-snacks, suds-and-duds |
+| Honey that runs out of a beehive, a stack of pancakes, bees that settle on somebody, cobwebs between any three points | `v3.pancakes`, `v3.web`, `pour` and `beeson` in `v3.extras` | doreens-diner |
+| A wall of shoeboxes that bursts, one red shoe on anybody, a bow between two moving shoes, two curtains that open | `v3.shoebox`, `v3.one_shoe`, `v3.shop`, `laces` in `v3.extras` | sole-mates-shoes |
+| A magnifying glass with a huge eye in it, a stamped case file, a handbag, a plinth with a rope | `v3.magnifier`, `v3.solved`, `v3.handbag`, `v3.lair` | melikoi-also-a-detective |
 | Eye beams that bend and bounce | `mel.Beams` | served-cold |
 | Flying chips, a sea of chips | `chips.py` | the-bowl |
 | Rubble, dust, flying rugs, diamond hands | `fx.py` | rugnarok |
@@ -94,6 +105,14 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |
 | Rugs yanked out from under somebody at full speed, a pile on the back seat, a pig sandwich | `town.yanked`, `town.slab`, `Load` in `film.py` | lunch-run |
 | Nigiri on trays, in pyramids and in a boat; a whole salmon that flaps, droops and wraps round a face; car keys; a goat in a sports car | `bar.tray`, `bar.pyramid`, `bar.boat`, `bar.salmon`, `bar.car_keys`, `bar.goat_car` | hold-the-pastrami |
+| Outfits for big and small people: dinner jacket, florals, overalls, evening gowns, raincoats, and a turtleneck that swells and pulls down | `wear.cyc`, `wear.wit` | how-do-i-look |
+| Brass cash register with a flag, a receipt of any length, umbrellas that open, a shirt on a hanger, a shop mannequin | `shop.register`, `shop.receipt`, `shop.umbrella`, `shop.shirt`, `wear.dummy` | how-do-i-look |
+| One enormous tear, and the flood that comes out of it | `shop.tear`, `shop.Flood` | how-do-i-look |
+| A poster that curls, comes off and falls; a boombox whose lights keep time, on the ground or on the Snail | `place.Poster`, `place.Boombox` | shrimp-dance |
+| Things for a fight: a wallet on a handkerchief, a protein shaker, sauce that stays on clothes and skin, steam out of the ears, a glow of flames, a comet's tail, a shock wave, lightning, cracks in the ground, a tracksuit top torn in half | `fight.py` | mess-him-up |
+| A hole in a wall in the shape of a frog; a dry cleaner's rail with coats in plastic bags, one of them with a frog in it | `fight.hole()`, `fight.cleaned()` | mess-him-up |
+| A floor of clouds that somebody flies through | `fight.clouds()` | mess-him-up |
+| A telephone at somebody's ear or in a hand like a microphone, with a cord that stretches across a room | `place.phone()`, `place.cord_between()` | please-hold |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -115,6 +134,11 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Bar blues, spaghetti western | the-cut |
 | Showdown western, made in code | lunch-ends-at-two |
 | Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
+| Runway strut with a four on the floor beat, vibraphone waltz, surf guitar for a snail, made in code | how-do-i-look |
+| Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
+| Boxing film orchestra that gets bigger with every hit and stops dead: strings, drums, brass, choir, made in code; Chopin on a piano | mess-him-up |
+| 1980s power ballad: electric piano, pads, guitars, a gated snare, from an amplifier and then from everywhere, made in code | say-it-out-loud |
+| Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |

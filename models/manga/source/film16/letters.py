@@ -81,7 +81,7 @@ L={
 '10a':[cap((.05,.05),'THEN I SAW HIM.',size=64)],
 '10b':[SAY((.40,.10),'NOBODY MOVE.','h',58)],
 '10c':[jp((.86,.62),'……',110,jit=0)],
-'10d':[SAY((.80,.82),"HE'S GOOD.",'h',72)],
+'10d':[SAY((.80,.82),"HIM AGAIN.",'h',72)],
 '11a':[('fn',path(7)[1]),star(170),fx((.52,.13),'BANG!',520,rot=-6)],
 '12a':[RUSH((.52,.52),620,2300,110,Wh,wd=13),SHLORP((.22,.70),size=165)],
 '12b':[jp((.09,.36),'ホカホカ',120,jit=.02)],
@@ -127,5 +127,5 @@ L={
 '28c':[jp((.90,.36),'……',110,jit=0)],
 '29a':[SAY((.50,.115),"WE DON'T TALK ABOUT IT.",'c',96,tail=.4)]}
 def cover(C):
-    C.sfx(at(1000,330),'HOUSE SPECIAL',380,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,600),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2620),'CHAPTER 16',size=74,dark=True)
+    C.sfx(at(1000,330),'HOUSE SPECIAL',345,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,600),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2620),'CHAPTER 16',size=74,dark=True)
 FX={'00':[cover]}

@@ -1,0 +1,95 @@
+{
+ "b1": {
+  "voice": {
+   "af_bella": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -2,
+  "say": [
+   {
+    "text": "First National Bank.",
+    "speed": 1.0,
+    "lift": 0,
+    "wide": 0.7,
+    "gap": 0,
+    "hold": []
+   }
+  ]
+ },
+ "b2": {
+  "voice": {
+   "af_bella": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -2,
+  "say": [
+   {
+    "text": "Your savings. Kept warm.",
+    "speed": 1.0,
+    "lift": 0,
+    "wide": 0.7,
+    "gap": 0,
+    "hold": []
+   }
+  ]
+ },
+ "b3": {
+  "voice": {
+   "af_bella": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -2,
+  "say": [
+   {
+    "text": "We pay interest.",
+    "speed": 1.0,
+    "lift": 0,
+    "wide": 0.7,
+    "gap": 0,
+    "hold": []
+   },
+   {
+    "text": "In pickles.",
+    "speed": 0.9,
+    "lift": 0,
+    "wide": 0.7,
+    "gap": 0.12,
+    "hold": []
+   }
+  ]
+ },
+ "b4": {
+  "voice": {
+   "af_bella": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -2,
+  "say": [
+   {
+    "text": "We cook our own books.",
+    "speed": 1.0,
+    "lift": 0,
+    "wide": 0.7,
+    "gap": 0,
+    "hold": []
+   }
+  ]
+ },
+ "b5": {
+  "voice": {
+   "af_bella": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -2,
+  "say": [
+   {
+    "text": "Well done.",
+    "speed": 0.95,
+    "lift": 0,
+    "wide": 0.7,
+    "gap": 0,
+    "hold": []
+   }
+  ]
+ }
+}

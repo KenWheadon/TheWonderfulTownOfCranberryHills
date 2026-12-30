@@ -1,6 +1,6 @@
 # Cranberry Hills Wiki
 
-The official registry of The Wonderful Town of Cranberry Hills: 60 episodes, 86 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
+The official registry of The Wonderful Town of Cranberry Hills: 66 episodes, 88 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
 
 ## Episodes
 
@@ -660,6 +660,76 @@ Threads: Shrimp Detective
 
 Film: [farty-boys](../models/films/farty-boys/)
 
+### 61. [Tony's Pizza](https://www.youtube.com/watch?v=g3uEPWeSeF4&list=PLNmQumVO6xuE)
+
+A twenty-second commercial. The cook bursts up from under his own counter and sells it all proudly: free spit with every order, extra spit — just ask — floor pizza half price, and no substitutions. Then Shrimp Detective comes in from the side, gun out. "One substitution." The cook's paper hat lands on the spaghetti. (Film: Tony's Pizza.)
+
+*First of the commercials for the businesses that advertise in Shrimp Detective Volume 1. The spit from ep. 58 is now the selling point.*
+
+Citizens: Tony, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [tonys-pizza](../models/films/tonys-pizza/)
+
+### 62. [Rug Exchange](https://www.youtube.com/watch?v=I82GVPN9pF8&list=PLNmQumVO6xuE)
+
+A twenty-second commercial. A salesman in a loud suit and a loose hairpiece sells rugs that are pulled by hand, and he means it: stand in the middle, we do the rest. Pig Man goes up feet first, then Granny, the gym guy and Pig Man all at once at the group rate. All sales final. Shrimp Detective comes in from the side and names the crime: "Rug pulls are a crime." The salesman's hairpiece lands on the spaghetti. (Film: Rug Exchange.)
+
+*Second Volume 1 advertiser commercial. The shop from ep. 4 in daylight; the ticker still says SHAG 0.00, PULLED. The salesman's hairpiece is also a rug.*
+
+Citizens: The Rug Salesman, Pig Man, Granny, Gym Guy, Shrimp
+
+Threads: The Rug Saga, Shrimp Detective
+
+Film: [rug-exchange](../models/films/rug-exchange/)
+
+### 63. [Dennis](https://www.youtube.com/watch?v=2cFT-i-JQII&list=PLNmQumVO6xuE)
+
+A twenty-second commercial. Dennis, moth and defense lawyer, has one method: he eats the evidence. "Did you do it? Can they prove it? No evidence? I ate it!" A ski mask, a crowbar and the getaway car, before and after, and he gets rounder every time. Then he takes a bite out of the wrong trench coat — Shrimp Detective, only walking past in the background. "Ruining a thread count this high? That's a crime." The card that says EXHIBIT D lands on the spaghetti. (Film: Dennis, Attorney at Law.)
+
+*Third Volume 1 advertiser commercial. Dennis ate Exhibits A through D in Rug Court (ep. 16); here that is what he sells.*
+
+Citizens: Dennis, Shrimp
+
+Threads: Court Proceedings, Shrimp Detective
+
+Film: [dennis-attorney-at-law](../models/films/dennis-attorney-at-law/)
+
+### 64. [Farty Boys Promo](https://www.youtube.com/watch?v=jV0Tp1NiFc8&list=PLNmQumVO6xuE)
+
+An eleven-second promo for ep. 60. "Come down to the Farty Boys. You can become a Farty Boy." Five people twerk in a pink car that bounces twenty storeys high, past Shrimp Detective getting some air on the roof. He says nothing. His tail does. Nobody has stopped twerking. (Film: Farty Boys Promo.)
+
+*Promo for Farty Boys (ep. 60), filed as an episode because it is on the playlist. You can become a Farty Boy.*
+
+Citizens: The Noisy Man, The Police, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [farty-boys-promo](../models/films/farty-boys-promo/)
+
+### 65. [Lunch Run](https://www.youtube.com/watch?v=aXkfbzeES8M&list=PLNmQumVO6xuE)
+
+A billboard on a country road: a sandwich, today only. Pig Man grows two more legs — two seats, four legs, one pig — and collects one at full speed on the tandem. "BREAD!" Two toast-colored rugs yanked out from under the Cheeto Clown. "BREAD!" The lid clean off Manhole Man. "MUSTARD!" A duck. The duck has a question: "Where's the meat?" Pig Man looks at the duck. He looks at himself. "OHHH. I'm the ham!" In he goes, back legs still pedaling, a pig sandwich flying downhill past the sandwich shop while Granny and the gym guy watch. He cannot eat it, because he is in it. POP: a second head. "One sandwich. TWO me!" The second head is vegetarian. (Film: Lunch Run.)
+
+*Sequel to Tandem (ep. 11). Sandwich today only; Pig Man is the ham; the second head is vegetarian.*
+
+Citizens: Pig Man, Cheeto Clown, Manhole Man, Duck, Granny, Gym Guy
+
+Film: [lunch-run](../models/films/lunch-run/)
+
+### 66. [Hold the pastrami](https://www.youtube.com/watch?v=ebBsmSc-hgM&list=PLNmQumVO6xuE)
+
+A quiet standing sushi bar, late. The sign says PLEASE NOTE: CUSTOMERS MAY CHANGE, and they do — a businessman eats one piece of salmon and is a goat in a tie. "I drove here." Then the blind Cyclops ducks in and politely asks for one salmon, hold the pastrami, but his words come out as pastrami, with nutmeg, and Sushi Man takes them as ingredients. "Pastrami. With nutmeg. Order up." The more politely the Cyclops says no, the more pastrami there is, until the counter is full and there is a boat. "So... much pastrami." To be polite he eats one piece. Poof: exactly the same, except his words now come out as salmon, and he finally gets his salmon. Hm. No nutmeg. In the background the goat gets his car keys back and drives home. (Film: Hold the Pastrami.)
+
+*Customers may change. Politeness increases the pastrami. The goat drives home.*
+
+Citizens: Sushi Man, Cyclops, The Goat, Duck
+
+Threads: Sushi Man
+
+Film: [hold-the-pastrami](../models/films/hold-the-pastrami/)
+
 ## Citizens
 
 ### Bean Can Woman (unconfirmed)
@@ -703,7 +773,7 @@ Never stops eating Cheetos; pulls fresh bags from his wig and collar. His whole 
 
 - Catchphrase: They just keep getting PULLED!
 - Visual: Blue curly hair, white face paint, red/yellow polka-dot clown suit.
-- Episodes: 4, 11, 16, 17, 18, 19, 25, 26, 42, 45, 48, 57
+- Episodes: 4, 11, 16, 17, 18, 19, 25, 26, 42, 45, 48, 57, 65
 
 ### Chief Eel
 
@@ -717,7 +787,7 @@ An enormous blind Cyclops who taps his way around with a cane. His speech comes 
 
 - Visual: Enormous, one eye, cane.
 - Voice: Speaks pastrami and nutmeg; subtitles carry the words.
-- Episodes: 13, 14
+- Episodes: 13, 14, 66
 
 ### Daniel
 
@@ -740,7 +810,7 @@ Defense lawyer. He is a moth. Won Rug Court by eating the exhibits, the star wit
 
 - Catchphrase: Objection! ...Lamp.
 - Visual: A moth in a lawyer's role; antennae.
-- Episodes: 16, 25, 48
+- Episodes: 16, 25, 48, 63
 
 ### Disco Toad
 
@@ -776,7 +846,7 @@ Very dry. These are his eyes; this is his tracksuit. Loves gummy bears, eats nea
 
 The ducks of Duck Date: Gary dispenses them, Denise is made of them, and the bottom one has a voice like gravel (ep. 15).
 
-- Episodes: 15
+- Episodes: 15, 65, 66
 
 ### Dylan
 
@@ -866,7 +936,7 @@ Tracksuit Crab and his two kids; the film is made with the same three characters
 
 A little old lady. Pedals backwards on Pig Man's tandem (ep. 11); her toaster called her crusty, so she called in the Ghost Toasters (ep. 18). A separate character model and voice from Nana; the laundromat's little old lady in Loose Change uses this voice, though the wiki lists her as Nana.
 
-- Episodes: 11, 18
+- Episodes: 11, 18, 62, 65
 
 ### Gummy Bears (unconfirmed)
 
@@ -876,7 +946,7 @@ A little old lady. Pedals backwards on Pig Man's tandem (ep. 11); her toaster ca
 
 Bikes every day, at the gym; no help on a real tandem (ep. 11).
 
-- Episodes: 11
+- Episodes: 11, 62, 65
 
 ### Haunted Blender
 
@@ -944,7 +1014,7 @@ An absurdly long man who lives under a manhole cover, which he wears like a hat;
 
 - Catchphrase: They just... keep... getting pulled.
 - Visual: Snake-long body in a suit, manhole cover worn as a hat, single shoe.
-- Episodes: 4, 5, 18, 19, 36, 37, 38, 41, 45, 57
+- Episodes: 4, 5, 18, 19, 36, 37, 38, 41, 45, 57, 65
 
 ### Melikoi
 
@@ -1029,7 +1099,7 @@ A pig man in overalls (addressed in court as Mister Pig; previously listed as Ta
 
 - Catchphrase: Two seats... One me.
 - Visual: Pig head, blue overalls over red checkered shirt, four legs.
-- Episodes: 11, 17, 18, 19, 25, 42, 54, 58, 59
+- Episodes: 11, 17, 18, 19, 25, 42, 54, 58, 59, 62, 65
 
 ### Regular Lawyer (unconfirmed)
 
@@ -1057,7 +1127,7 @@ Shrimp Detective. "The name's Shrimp. I'm a detective." Solves every crime by sh
 - Catchphrase: Case closed.
 - Visual: Shrimp head with long feelers, trench coat, fedora, revolver.
 - Voice: Hard-boiled voiceover: dry, tired, short sentences.
-- Episodes: 26, 28, 41, 47, 48, 49, 50, 51, 55, 60
+- Episodes: 26, 28, 41, 47, 48, 49, 50, 51, 55, 60, 61, 62, 63, 64
 
 ### Snail
 
@@ -1088,7 +1158,7 @@ Ninjutsu sushi chef. His magic sushi turns whoever eats it into something else: 
 - Catchphrase: Yes. A regular day in the life for me. Sushi man.
 - Visual: Sushi chef with headband and knife.
 - Voice: Deadpan, few words.
-- Episodes: 2, 3, 17, 18, 19, 57
+- Episodes: 2, 3, 17, 18, 19, 57, 66
 
 ### Taco Shoes Guy
 
@@ -1152,6 +1222,14 @@ Owner of the latest 'portable' game system: television-sized, slung round his ne
 - Visual: Giant console hanging from his neck.
 - Episodes: 8, 19
 
+### The Goat (unconfirmed)
+
+A businessman who ate one piece of Sushi Man's salmon and became a goat in a tie. "I drove here." Spent the rest of the evening getting his car keys back, then drove home. The sign said customers may change. Name unconfirmed. (Film: Hold the Pastrami.)
+
+- Catchphrase: I drove here.
+- Visual: A goat, in a tie.
+- Episodes: 66
+
 ### The Haunted Fridge
 
 Eternal, frost-free, and wants its door closed (ep. 18).
@@ -1185,13 +1263,13 @@ A one-man band of a man, far too loud. Four hundred noise complaints led Shrimp 
 
 - Catchphrase: WOO! LOUDER!
 - Visual: One-man band.
-- Episodes: 51, 55, 60
+- Episodes: 51, 55, 60, 64
 
 ### The Police (unconfirmed)
 
 Pulled over Spaghetti Hands for erratic driving (creator's notes) and stopped the Snail's walking ATM, accepting the three-dollar fee dispute as not robbery. Note: the Bowl pursuers are the FBI, not the police — earlier entries said otherwise.
 
-- Episodes: 7, 34, 60
+- Episodes: 7, 34, 60, 64
 
 ### The Prosecutor
 
@@ -1204,6 +1282,15 @@ Prosecutes rug pulling in Rug Court and parking in Parking Court. Her exhibits, 
 Rugs are an investment, and they keep getting pulled: Persian retirement savings (ep. 4), nine hundred counts in Rug Court (ep. 16), every rug in the world in Rugnarok (ep. 17), the courthouse carpet (ep. 25), and the Omega Thread they all hang from (ep. 45).
 
 - Episodes: 4, 16, 17, 25, 45
+
+### The Rug Salesman (unconfirmed)
+
+Salesman at the Rug Exchange, in a loud suit and a loose hairpiece. Every rug pulled by hand, and he means it: Pig Man goes up feet first, then Granny, the gym guy and Pig Man all at once at the group rate. All sales are final. His hairpiece is a rug too, and it lands on the spaghetti. (Film: Rug Exchange.)
+
+- Catchphrase: Every rug pulled by hand!
+- Visual: Loud suit, loose hairpiece.
+- Voice: Shouted, like local television.
+- Episodes: 62
 
 ### The Seagull
 
@@ -1238,7 +1325,7 @@ Works returns at Mega Mart. Unblinking in the face of a haunted blender, a wrest
 
 Cook at Tony's Pizza, where the kitchen can be seen from the counter and everything is seen. Spits on the dough, drops it in the mud puddle outside, fishes the first one back out of the trash, where a raccoon lives. Whether Tony is the cook or merely the name over the door is unconfirmed. (Film: I Saw That.)
 
-- Episodes: 58
+- Episodes: 58, 61
 
 ### Tracksuit Crab (unconfirmed)
 
@@ -1275,7 +1362,7 @@ The best dressed zebra on the street. Perpetually certain somebody is in his hou
 
 Judge Berber presides, Dennis the moth defends, and the Prosecutor suffers. Rug Court ends for lack of evidence, witness, and jury; Parking Court ends when the court loses standing, literally. (Scripts: Rug Court, No Standing.)
 
-Episodes: 16, 25
+Episodes: 16, 25, 63
 
 ### Ghost Toasters
 
@@ -1293,13 +1380,13 @@ Episodes: 14, 18
 
 Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The seven films up to Noise Complaint are manga chapters 1 to 7. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
 
-Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56, 60
+Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56, 60, 61, 62, 63, 64
 
 ### Sushi Man
 
 Sushi Man's regular days: magic sushi that turns eaters into animals, objects, and vehicles; diamond hands and never selling; flying by flapping his regular human arms. Everything that happens to him is a regular day in the life for him. (Scripts: Omakase, A Regular Day.)
 
-Episodes: 2, 3, 17, 18, 19, 57
+Episodes: 2, 3, 17, 18, 19, 57, 66
 
 ### The Bowl
 
@@ -1335,14 +1422,17 @@ Episodes: 17
 
 Rugs are an investment market and they just keep getting pulled. Cheeto Clown's retirement is in Persian (down forty percent); Manhole Man brings the news and does some pulling himself. The clown is tried on nine hundred counts, acquitted by moth, becomes the Rug Market kaiju powered by every rug in the world, and is unravelled via the Omega Thread, the one thread every rug hangs from. Later a single courthouse carpet joins a parking trial to a bank loan and is pulled all of it. In ep. 45 the clown finds the Omega Thread itself behind a puzzle door under the street — answer: zero — and, told not to pull it, pulls it; every rug in the world leaves through the manhole. (Scripts: Rug Pull, Rug Court, Rugnarok, No Standing, Rug Pull 3: The Omega Thread.)
 
-Episodes: 4, 16, 17, 25, 45, 57
+Episodes: 4, 16, 17, 25, 45, 57, 62
 
 ## Films not on the playlist
 
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
-- [Hold the Pastrami](../models/films/hold-the-pastrami/): The blind Cyclops goes to Sushi Man's bar and politely asks him to hold the pastrami, but his words come out as pastrami, and Sushi Man takes them as ingredients. Magic sushi turns a businessman into a goat, who wants his car keys. Not on the playlist yet.
-- [Lunch Run](../models/films/lunch-run/): Pig Man wants a sandwich, today only, so he collects one at full speed on the tandem: Cheeto Clown's rugs, Manhole Man's lid and a duck. He finds out he is the ham, and grows a second head to eat it, which is vegetarian. Not on the playlist yet.
+- [How Do I Look?](../models/films/how-do-i-look/): The blind Cyclops needs one clean shirt, and Madame Hem's shop has a runway where the fitting rooms should be. Every time he asks Eye Witness "How do I look?", the question comes out as pastrami and ruins the outfit. One tear floods the shop, and a snail gets away with a suit. Not on the playlist yet.
+- [The Shrimp Dance](../models/films/shrimp-dance/): Shrimp Detective tries to start a dance craze at a bus stop, and the whole town joins in, because his calls are the things he shouts at suspects. Then his poster falls off the sign under it: NO LOITERING. He has to shoot his whole troupe on the beat. Mr. Noon, who really is waiting for the bus, is left. Not on the playlist yet.
+- [Say It Out Loud](../models/films/say-it-out-loud/): Karaoke day at Doreen's Diner: one song, one soup. The mime and the blind Cyclops would like some soup, so they sing a duet. The mime makes no sound and the Cyclops's words come out as pastrami. Then a slice lands on the salad of the goat in the tie, who eats everything, the words included, and has a very good voice. Not on the playlist yet.
+- [Please Hold](../models/films/please-hold/): Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not on the playlist yet.
+- [Mess Him Up](../models/films/mess-him-up/): Spaghetti Hands wants his wallet back, so he and the frog boss settle it with their fists. His are spaghetti. The Gym Guy happens to walk past and thinks it is the greatest fight he has ever seen, more so with every limp hit. Not on the playlist yet.
 
 ## Continuity desk
 

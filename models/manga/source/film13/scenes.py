@@ -123,7 +123,7 @@ def plunge(S,z=.62,t=78):
 def frombelow(S):
     """the round of daylight over the manhole, and two heads over its edge"""
     S.fires=[]; T.street(at=(0,0),lid=0,signs=(),dash=0,houses=0); bpy.data.objects['holewall'].hide_render=True
-    shr(S,at=(-.98,.10),yaw=88,look=(0,0,-3),f='calm',lean=(34,0),L=dict(at=(.16,.26,-.40),dir=(0,.3,-1),palm=(0,-1,0),grip=20),R=dict(at=(.16,.26,-.40),dir=(0,.3,-1),palm=(0,-1,0),grip=20)); standing((0,0,-3),{},(-.52,-.06))(S)
+    shr(S,at=(-.86,.10),yaw=88,look=(0,0,-3),f='calm',lean=(34,0),L=dict(at=(.16,.26,-.40),dir=(0,.3,-1),palm=(0,-1,0),grip=20),R=dict(at=(.16,.26,-.40),dir=(0,.3,-1),palm=(0,-1,0),grip=20)); standing((0,0,-3),{},(-.52,-.06))(S)
 
 def standing(look,face={},lean=(0,0)):
     """he is out of the hole: his body lies on the road and he stands up at the end of it"""

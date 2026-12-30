@@ -53,6 +53,10 @@ Kokoro speaks but does not sing. For [Farty Boys](films/farty-boys/), [`song.py`
 - Keep one voice well in front. A choir at the same level turns the words to mush.
 - Check the finished mix with speech recognition, not only the voice on its own.
 
+[The Shrimp Dance](films/shrimp-dance/) has a second way, with less singing: Shrimp Detective speaks his calls in his own voice, a crowd of Kokoro voices shouts them back in time, and only the chorus is sung. `song.py KOKORO c` makes one singer, so several can run at once, and `songcheck.py` has two speech recognisers listen. "Shrimp" was first heard as "trim". A louder "sh", and a band that steps back for that moment, fixed it.
+
+[Say It Out Loud](films/say-it-out-loud/) and [Please Hold](films/please-hold/) have a third way, and it is the clearest. [`singer.py`](films/say-it-out-loud/film/singer.py) lets Kokoro say the whole phrase in one breath, finds each syllable in it, stretches the vowels to the beat and bends the pitch to the tune. The words stay words, for a goat with a ballad and for four policemen in harmony. `hearmix.py` has two speech recognisers listen to the finished sound.
+
 ## Voices made with ElevenLabs
 
 Made with [ElevenLabs](https://elevenlabs.io), model `eleven_v4`, with voices from its voice library. The table gives the voice id for each character. New lines for these characters use these voices when ElevenLabs is connected with credits left, and their Kokoro voice otherwise; see [which engine](#voices). `voices.json` is the same table for programs.
@@ -69,10 +73,10 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Mailman | Carlos | `u3TCgVDXAlLxqcxccagG` |  | a-regular-day |
 | Pig Man | Quibble | `8BzjalMgEzfm9kp80AYY` |  | tandem, rugnarok, ghost-toasters, the-bowl, no-standing, well-well-well, lunch-run |
 | Granny |  | `vFLqXa8bgbofGarf6fZh` |  | tandem, loose-change, ghost-toasters |
-| Gym guy | Knox | `cgLpYGyXZhkyalKZ0xeZ` |  | tandem |
+| Gym guy | Knox | `cgLpYGyXZhkyalKZ0xeZ` | screaming with joy; whispers once | tandem, mess-him-up |
 | The Gamer | Sheldon | `ujcXHLWtGPYXnqBoMBgg` |  | portable, the-bowl |
 | The kicker | Gravel Midnight | `M5E055lOUxMi0kJpGyE9` |  | portable |
-| Frog boss | Gravel Midnight | `M5E055lOUxMi0kJpGyE9` | very polite | the-cut, duty-free |
+| Frog boss | Gravel Midnight | `M5E055lOUxMi0kJpGyE9` | very polite | the-cut, duty-free, mess-him-up |
 | Frog dealer |  | `OTMqA7lryJHXgAnPIQYt` | bored | the-cut, duty-free |
 | Small frog |  | `EaX6rnyDKjJx35tchi80` |  | duty-free |
 | Big frog |  | `RsWhJadjwfxA0DsrtYJe` |  | the-cut |
@@ -99,11 +103,11 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Bowl announcer |  | `GajVvhZvi2sVN7lYuhtB` |  | the-bowl |
 | FBI lead agent |  | `M9UAxraM2w5tCjpOaIB0` |  | the-bowl |
 | FBI agent one |  | `MYiFAKeVwcvm4z9VsFAR` |  | the-bowl |
-| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint |
+| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint, shrimp-dance, melikoi-also-a-detective, doreens-diner, sole-mates-shoes |
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
-| Eye Witness |  | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair |
-| Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold |
-| Spaghetti Hands | Charlie | `V1ThYH2bR7pWHIpXpKPj` |  | finger-food |
+| Eye Witness | Timmy - Anxious Nerd | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair, i-saw-that, how-do-i-look |
+| Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold, melikoi-also-a-detective, sole-mates-shoes |
+| Spaghetti Hands | Charlie | `V1ThYH2bR7pWHIpXpKPj` | dignified | finger-food, mess-him-up |
 | Salandra |  | `JaagUurP1dmW3WscoJ79` |  | second-opinion |
 | Hot dog vendor |  | `v54DUrx2qPTkyzeYbsyW` |  | second-opinion |
 | Doctor |  | `L5zW3PqYZoWAeS4J1qMV` |  | second-opinion |
@@ -175,16 +179,19 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The king | `bm_george` | .90 | -2.5 | force-of-habit |
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
-| Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two |
-| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause |
-| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause |
+| Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud |
+| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause, the lead in please-hold |
+| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause, sung in please-hold |
+| Third officer, singing | `am_liam+am_michael` | | | please-hold |
+| The big officer | `am_onyx+bm_lewis` | see `voices.py` | | please-hold |
 | The noisy man | `am_puck+am_fenrir` | .85 | 1, lift 4.5 | root-cause |
 | The bullet tree | `bf_isabella+bf_emma` | .92 | -3 | root-cause |
-| Burglar | `am_puck` | 1.05 | 1.5 | root-cause |
+| Burglar | `am_puck` | 1.05 | 1.5 | root-cause, one note in please-hold |
 | Second burglar | `am_adam` | 1.02 | -1 | market-price |
 | The man in the coat | `am_echo` | .92 | -1.5 | market-price |
-| Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two |
-| Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami |
+| Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud |
+| Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami, sung in say-it-out-loud |
+| Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look, please-hold |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |
@@ -195,6 +202,11 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Pizza cook | `am_fenrir+am_onyx` | .86 | -1 | i-saw-that. Shouting in tonys-pizza: [`shout.py`](films/tonys-pizza/film/shout.py) |
 | Rug Exchange salesman | `am_puck` .6 + `am_eric` .4 | .80 to 1.05 | shouted | rug-exchange, made with [`sell.py`](films/rug-exchange/film/sell.py) |
 | Dennis the moth, selling | `af_aoede+af_sky` | 1.05 to 1.20 | -3, pushed | dennis-attorney-at-law, made with [`dennis_vo.py`](films/dennis-attorney-at-law/film/dennis_vo.py) |
+| Gary, selling | `af_aoede+af_sky` | .90 to 1.05 | -3, pushed | garys-snacks, made with [`say_ads.py`](films/garys-snacks/film/say_ads.py) |
+| Dot, selling | `af_bella+bf_lily` | .95 to 1.10 | +1, pushed | suds-and-duds, made with `say_ads.py` |
+| Brenda the Teller, selling | `af_bella+af_sky` | .90 to 1.00 | -2, flat | first-national-bank, made with `say_ads.py` |
+| Doreen, selling | `af_sarah+af_kore` | .80 to 1.00 | -1 | doreens-diner, made with [`vo3.py`](films/doreens-diner/film/vo3.py) |
+| The Sole Mates salesman | `am_michael` .6 + `bm_fable` .4 | .85 to .92 | shouted, with a wobble | sole-mates-shoes, made with [`vo3.py`](films/sole-mates-shoes/film/vo3.py) |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 
