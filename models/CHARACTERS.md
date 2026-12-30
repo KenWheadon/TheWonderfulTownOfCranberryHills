@@ -38,6 +38,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Pancake Man | `pancakeman.py`, class `Stack` | short-stack; with a coffee, floating or upside down, `pancake()` in `mortgage_acts.py`, an-arm-and-a-leg |
 | Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
+| The delivery man, brown uniform, PRONTO on his chest, a clipboard | `house.delivery()`, `house.clipboard()`, `house.pillow()` | housewarming |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food, mess-him-up |
 | Eye Witness | `ew.witness()`, in other clothes `wear.wit()` | second-opinion, how-do-i-look, dancing in shrimp-dance |
 | Tony's pizza cook, paper hat and mustache | `pizza.cook()` | i-saw-that, with angry eyebrows and shouting in tonys-pizza |

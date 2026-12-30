@@ -196,6 +196,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |
+| The delivery man | `am_onyx+am_michael` | .92 | -0.5 | housewarming |
 | Melikoi at seven | `am_puck` | .82 | +2.5, lift +2 | fresh-pasta |
 | His mom | `af_nicole` | .85 | | fresh-pasta |
 | School photographer | `bm_george` | .85 | | fresh-pasta |
