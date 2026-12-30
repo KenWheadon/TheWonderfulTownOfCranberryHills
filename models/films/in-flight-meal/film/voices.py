@@ -7,18 +7,13 @@ AT=dict(v='af_heart+bf_emma',s=.95,p=0)
 TK=dict(v='am_liam+am_santa',s=.84,p=1)                # voices-kokoro.json, just awake
 GR=dict(v='am_echo+am_santa',s=.78,p=2)
 L={
- 'n1':(GR,"Flying to work?"),
- 's1':(SM,"No."),
  's2':(dict(SM,s=1.02),"Nine o'clock. Never late."),
- 'a1':(AT,"Chicken, or fish?"),
  'b1':(BZ,"Chicken."),
- 'c1':(CP,"After you."),
  's3':(SM,"After you."),
  's4':(SM,"Traffic."),
  'c2':(CP,"Ladies and gentlemen. We have begun our descent."),
  'a2':(AT,"Chicken, or fish?"),
- 'b2':(BZ,"Still chicken."),
- 's5':(SM,"We only have fish."),
+ 's5':(dict(SM,s=.92),"Unfortunately, we just have fish."),
  'c3':(CP,"We have now reached our cruising altitude."),
  'a3':(AT,"One chicken."),
  'b3':(BZ,"Thank you."),
@@ -28,15 +23,14 @@ L={
  'b5':(BZ,"How do you do it?"),
  's7':(SM,"Do what?"),
  's9':(SM,"Family size."),
- 'b6':(BZ,"This is not better."),
- 'b7':(BZ,"Fine. I'll have the fish."),
  'c4':(CP,"We have landed. Please remain seated."),
- 'b8':(BZ,"Wait. You can fly?"),
- 's10':(dict(SM,s=.97),"Of course not."),
- 's12':(SM,"Chicken, or fish?"),
- 's13':(SM,"Carpool."),
- 't1':(TK,"Did I miss breakfast?"),
- 's11':(dict(SM,s=.95),"I'm just a sushi man."),
+ # third cut: Sushi Man is the whale, and the three who ride him ask him
+ 'b9':(BZ,"Oh my goodness."),
+ 'a9':(AT,"Sushi Man!"),
+ 'b10':(BZ,"You can fly?"),
+ 'a10':(AT,"You can fly?"),
+ 't10':(TK,"You can fly?"),
+ 's14':(dict(SM,s=.80,p=0),"Blubb!"),
 }
 def main(only=None):
     from kokoro_onnx import Kokoro

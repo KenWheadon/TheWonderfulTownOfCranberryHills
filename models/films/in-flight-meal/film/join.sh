@@ -26,7 +26,7 @@ for s in SHOTS:
         if not os.path.exists(f): f=last or (f"{SRC}/{s['id']}/{have[0]:04d}.png" if have else None)
         if f is None: f='out/title/black.png'; Image.new('RGB',WH,(10,10,14)).save(f)
         last=f; t=(i-1)/24
-        if s['id']=='S02' and .35<=t: q=f'out/title/t_{i:04d}.png'; title(Image.open(f).resize(WH),min(1,(t-.35)/.15,max(0,(s['s']-.10-t)/.15))).save(q,compress_level=1); f=q
+        if s['id'] in('S01A','S02') and (.6<=t or s['id']=='S02') and not(s['id']=='S02' and t>.9): t_=t+(2.7 if s['id']=='S02' else 0); q=f"out/title/{s['id']}_{i:04d}.png"; title(Image.open(f).resize(WH),min(1,(t_-.6)/.15,max(0,(3.6-t_)/.15))).save(q,compress_level=1); f=q
         L.append(f)
 endcard().save('out/title/end.png'); L+=['out/title/end.png']*round(3.0*24); print(len(L),'pictures',len(L)/24,'s')
 if not bad: shutil.rmtree('out/seq',ignore_errors=True); os.makedirs('out/seq'); [os.symlink(os.path.abspath(x),f'out/seq/{i:05d}.png') for i,x in enumerate(L)]

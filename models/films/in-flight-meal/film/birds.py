@@ -148,14 +148,15 @@ class Ostrich(Bird):
         return o
 # ---------------------------------------------------------------- one giant whale
 class Whale(Bird):
-    """22 m of humpback, nose at y=-11. It keeps the napkin, the sleep mask and the little red hat."""
+    """22 m of humpback, nose at y=-11. It keeps what people were wearing: who='three' the napkin, the sleep mask and the little red hat;
+    who='sushi' Sushi Man's hair and topknot, headband, beard, eyebrows and apron."""
     N=64
     def prof(s,y):
         """half width, top, bottom, at y"""
         K=((-11,.25,-.15,-.55),(-10.4,1.05,.30,-.95),(-9,1.85,.85,-1.55),(-7,2.35,1.45,-2.15),(-4.5,2.65,1.95,-2.45),(-1,2.60,2.10,-2.35),(3,1.95,1.75,-1.65),(6.5,1.05,1.15,-.75),(9,.52,.75,-.10),(10.6,.30,.55,.10)); a=[k[0] for k in K]; from scipy.interpolate import PchipInterpolator as I
         if not hasattr(s,'I'): s.I=[I(a,[k[i] for k in K]) for i in(1,2,3)]
         return [float(f(y)) for f in s.I]
-    def __init__(s,size=1.,wet=True):
+    def __init__(s,size=1.,wet=True,who='three'):
         s.base(size); dk=np.array((.075,.115,.165)); wh=np.array((.80,.82,.82)); n=s.N; ys=np.r_[np.linspace(-11,-9,9),np.linspace(-8.6,10.6,58)]; HJ=-6.3; s.HJ=HJ
         skin=painted('WhaleSkin',.32,Coat_Weight=.5); 
         if not skin.get('b'):
@@ -206,7 +207,19 @@ class Whale(Bird):
         j=s.pivot('jaw',(0,HJ,-.75)); bpy.context.view_layer.update(); s.put(s.low,j)
         for sx in(-1,1):
             w,t,bo=s.prof(-6.75); s.lids.append(eye(V((sx*(w*.93),-6.85,.12)),.62,(sx*.90,-.42,.06),s.e,iris=(.20,.33,.42),white=(.93,.93,.90),lid=(.095,.135,.185),pup=.46))
-        # what the three of them were wearing
+        # what they were wearing
+        if who=='sushi': s.sushi_wear(j,n)
+        else: s.three_wear(j)
+        s.SEAT=V((0,-8.95,s.prof(-8.95)[1])); s.BLOW=V((0,-5.0,s.prof(-5.)[1]))
+        # swimming: the back half bends
+        for o in s.bend:
+            me=o.data; k=len(me.vertices); Q=np.empty(k*3); me.vertices.foreach_get('co',Q); Q=Q.reshape(-1,3); o.shape_key_add(name='Basis'); u=np.clip((Q[:,1]+1.)/12.5,0,1.1)
+            for nm in('up','side'):
+                X=Q.copy(); 
+                if nm=='up': X[:,2]+=2.9*u**2.1; X[:,1]-=.9*u**3
+                else: X[:,0]+=3.2*u**2.; X[:,1]-=.9*u**3
+                b_=o.shape_key_add(name=nm); b_.slider_min=-2; b_.slider_max=2; b_.data.foreach_set('co',X.astype(np.float32).ravel()); b_.value=0
+    def three_wear(s,j):
         def front(x,z): return -11.2
         P=[];nx,ny=18,14
         for i in range(ny+1):
@@ -224,15 +237,35 @@ class Whale(Bird):
             for k in range(9): b_=pi*k/8; a=pi/2-sx*(.42+.20*math.cos(b_)); y=-7.62-.30*math.sin(b_); w_,t2,b2=s.prof(y); m2=(t2+b2)/2; q.append((w_*1.07*math.copysign(abs(math.cos(a))**.92,math.cos(a)),y,m2+(t2-m2)*1.09*math.sin(a)+.04))
             s.put(tube(q,.055,mat('MaskLash',(.95,.92,.80),.5),6,'lash')); s.band.append(s.e.children[-1])
         w,t,bo=s.prof(-5.6); s.put(pillbox(V((.0,-5.5,t-.06)),.62,.52,RED(),GOLD(),(-.10,.10)))
-        s.SEAT=V((0,-8.95,s.prof(-8.95)[1])); s.BLOW=V((0,-5.0,s.prof(-5.)[1]))
-        # swimming: the back half bends
-        for o in s.bend:
-            me=o.data; k=len(me.vertices); Q=np.empty(k*3); me.vertices.foreach_get('co',Q); Q=Q.reshape(-1,3); o.shape_key_add(name='Basis'); u=np.clip((Q[:,1]+1.)/12.5,0,1.1)
-            for nm in('up','side'):
-                X=Q.copy(); 
-                if nm=='up': X[:,2]+=2.9*u**2.1; X[:,1]-=.9*u**3
-                else: X[:,0]+=3.2*u**2.; X[:,1]-=.9*u**3
-                b_=o.shape_key_add(name=nm); b_.slider_min=-2; b_.slider_max=2; b_.data.foreach_set('co',X.astype(np.float32).ravel()); b_.value=0
+    def on(s,y,a,k=1.):
+        """a place on the skin: y along the body, a the angle (0 its left, pi/2 the top)"""
+        w,t,b=s.prof(y); m=(t+b)/2-(.18*(t-b)*max(0,1-max(0,min(1,(y-s.HJ)/4.)))); q=math.sin(a); return V((w*k*math.copysign(abs(math.cos(a))**.92,math.cos(a)),y,m+(((t-m) if q>0 else (m-b))*q)*k))
+    def wrap(s,name,ys,a0,a1,k,m,n=64,th=.08,bend=False):
+        """cloth laid on the skin. ys(u,a): y for u from -1 to 1"""
+        P=[];r=8
+        for i in range(n+1):
+            a=a0+(a1-a0)*i/n
+            for q in range(r+1): P.append(tuple(s.on(ys(2*q/r-1,a),a,k+.006*math.sin(a*23+q))))
+        o=mesh(name,P,[(i*(r+1)+q,(i+1)*(r+1)+q,(i+1)*(r+1)+q+1,i*(r+1)+q+1) for i in range(n) for q in range(r)],m); s.put(o)
+        if bend: s.bend.append(o)
+        else: o.modifiers.new('s','SOLIDIFY').thickness=th
+        return o
+    def sushi_wear(s,j,n):
+        from base import tube
+        hair=mat('WhaleHair',(.012,.012,.014),.55,Sheen_Weight=.4); lin=mat('WhaleLinen',(.90,.89,.85),.9,Sheen_Weight=.3); F=lambda a:-6.0-1.55*max(0,math.sin(a))**1.5      # the headband: over the brow in front, behind the eyes at the sides
+        s.wrap('whair',lambda u,a:F(a)+(1.5+1.6*max(0,math.sin(a)))*(u+1)/2,.42,pi-.42,1.022,hair,th=.05)
+        s.wrap('wband',lambda u,a:F(a)+.36*u,-.35,pi+.35,1.045,lin)
+        top=s.on(-4.7,pi/2)
+        for o in(prim('sph',top+V((0,.05,.62)),(1.35,1.35,1.30),hair,bevel=0),prim('cyl',top+V((0,.02,.08)),(.86,.86,.34),lin,bevel=.05),prim('sph',top+V((0,.30,1.25)),(.60,.80,.55),hair,bevel=0)): s.put(o)
+        for sx in(-1,1):       # the knot, with two tails that stream back
+            k=s.on(-5.95,.42 if sx>0 else pi-.42,1.07)
+            s.put(prim('sph',k,(.40,.62,.52),lin,bevel=0))
+            for q in(0,1): s.put(tube([k+V((sx*.06*i,.45*i,(.10-.16*q)*i-.02*i*i)) for i in range(6)],[.10,.17,.19,.20,.20,.12],lin,8,'tail'))
+            s.put(tube([s.on(-8.35+.42*i,(lambda q:q if sx>0 else pi-q)(.98-.13*i+.02*i*i),1.045) for i in range(5)],[.07,.17,.20,.17,.07],hair,8,'brow'))
+        w,t,b=s.prof(-10.4); q=sculpt('whale_beard',[('e',(0,-10.75,b+.10),(.42,.34,.30),(0,0,0)),('e',(0,-10.85,b-.30),(.26,.24,.42),(0,0,0))],.05,.10); q.data.materials.clear(); q.data.materials.append(hair); s.put(q,j)
+        for sx in(-1,1): s.put(tube([(sx*(.10+.26*i),-11.02+.10*i*i,-.02-.07*i) for i in range(4)],[.07,.08,.07,.03],hair,8,'moustache'))
+        # the apron, all the way round
+        s.wrap('wapron',lambda u,a:-.75+1.55*u+.10*math.sin(a*9),-pi,pi,1.035,lin,n=96,bend=True)
     def swim(s,f,up,side=0.):
         for o in s.bend:
             for n,v in(('up',up),('side',side)): b=o.data.shape_keys.key_blocks[n]; b.value=v; b.keyframe_insert('value',frame=f)

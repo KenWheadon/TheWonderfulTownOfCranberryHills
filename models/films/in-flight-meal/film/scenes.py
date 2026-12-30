@@ -131,6 +131,12 @@ def S01(X):
     balcony(); x=lambda t:curve([[0,5.8],[1.0,.0],[2.85,-.25],[3.9,-7.5]],t); v=lambda t:(x(t+.05)-x(t-.05))/.1
     s=lambda t:P((x(t)+.95,-1.95,1.62+Y.bob(t)),-90+42*(1-min(1,abs(v(t))/3)),12+44*min(1,abs(v(t))/6))
     a=X.person('s',Y.flap(2.3,50,10,.6),s,look=lambda t:((-1.4,-.7,1.60),1.*sm(.45,.8,t)*(1-sm(2.9,3.2,t))) if .45<t<3.2 else None,blinks=[1.6]); granny(X,lambda t:(a.mouth(t),sm(.3,.8,t)),face={'smile':.25},blinks=[.5,2.7])
+def S01A(X):
+    """he flies through the air: beside him, clouds going past, the town and the sea far below"""
+    A.sky(); X.world(300,(150,120),slide=(0,30,0)); g=lambda t:V((.12*sin(t*1.2),1.7*(1-sm(0,1.1,t))-.35*sm(1.6,3.2,t),Y.bob(t,2.2,.12)))
+    X.cam([[0,(3.6,-2.9,.95)],[3.2,(2.9,-2.7,.45)]],[[0,(.0,-.30,.12)],[3.2,(0,-.55,.12)]],33); X.clouds([((-190,110,10),130,2),((-330,250,40),200,0),((-300,-60,25),150,3)],slide=(0,14,0))
+    X.clouds([((-22,-14,-3.5),17,1),((-30,-52,3),22,4)],slide=(0,26,0))
+    X.person('s',Y.flap(2.2,52,8,1.),lambda t:P(g(t),0,66+4*sin(t*1.3),5*sin(t*.9)),look=lambda t:((-.3,-14,.9),1.),blinks=[.7,2.4])
 def S02(X):
     A.sky(); X.world(300,(150,120),slide=(0,17,0)); X.cam([[0,(1.9,-3.5,.75)],[4.0,(1.1,-3.0,.62)]],[[0,(-.1,-.3,.20)],[4.0,(-.15,-.3,.20)]],31); X.clouds([((-160,300,10),170,2),((90,420,40),200,0),((260,380,-20),190,3)],slide=(0,14,0))
     X.person('s',Y.flap(2.2,48,8,1.),lambda t:P((.10*sin(t*1.1),0,Y.bob(t,2.2)),-6+3*sin(t*.9),66),look=lambda t:((1.,-9,.6),1.),blinks=[.45,3.1])
@@ -303,30 +309,64 @@ def S23(X):
 ROLL=V((.0,-.62,.10))
 def bigroll(): 
     import props as K; return K.maki('salmon')
+CLING=dict(ost=(-.56,.16,-.02),hen=(0,-.02,.62),pen=(.58,.10,-.06))
+def cling(X,pos=lambda t:V((0,0,0)),on=lambda t:True,look={},**k):
+    """they hold on to him, whatever he is doing"""
+    return rig3(X,ost=lambda t:T_(*pos(t))@P(V(CLING['ost'])+V((0,0,.012*sin(t*6))),30,8),hen=lambda t:T_(*pos(t))@T_(*CLING['hen'])@Matrix.Rotation(-.12,4,'Z'),pen=lambda t:T_(*pos(t))@P(V(CLING['pen'])+V((0,0,.012*sin(t*5))),-20,6,12),flapk=lambda t:.10,run=.35,on=on,look=look,**k)
 def S24(X):
     wind(X,seed=24)
-    A.sky(); X.world(**fall(330,50,(120,60))); X.cam([[0,(.35,-3.6,.45)],[2.7,(.28,-3.2,.42)]],[[0,(0,0,.22)],[2.7,(0,0,.22)]],31); X.clouds([((-50,110,10),80,3),((60,160,-50),100,1)],slide=(0,0,40))
+    A.sky(); X.world(**fall(330,50,(120,60))); X.cam([[0,(.30,-4.1,.62)],[2.7,(.22,-3.6,.58)]],[[0,(0,0,.42)],[2.7,(0,0,.42)]],31); X.clouds([((-50,110,10),80,3),((60,160,-50),100,1)],slide=(0,0,40))
     g=lambda t:sm(.35,.80,t); at=lambda t:V((.0,.32,-.1)).lerp(ROLL,g(t))+V((0,0,.01*sin(t*7)))
-    X.person('s',Y.flail(2,.15,.5),lambda t:P((0,0,.02*sin(t*3)),0,-3),look=lambda t:(V((0,-3.4,.4)) if t>.8 else at(t),1.),soot=.55,hands=lambda t,s:{S:dict(at=at(t)+V((sx*.40,.10,-.12)),dir=(sx*-.25,-.85,.35),palm=(sx*-1,.0,.1),grip=20,pole=(sx*1,.3,-.5)) for S,sx in Y.SD},face={'brow_up':[[.7,0],[1.,.5]]},blinks=[.7,2.3])
+    X.person('s',Y.flail(2,.15,.5),lambda t:P((0,0,.02*sin(t*3)),0,-3),look=lambda t:(V((0,-3.8,.5)) if t>.8 else at(t),1.),soot=.55,hands=lambda t,s:{S:dict(at=at(t)+V((sx*.40,.10,-.12)),dir=(sx*-.25,-.85,.35),palm=(sx*-1,.0,.1),grip=20,pole=(sx*1,.3,-.5)) for S,sx in Y.SD},face={'brow_up':[[.7,0],[1.,.5]]},blinks=[.7,2.3])
     o=bigroll()
     for f in X.fr: t=X.T(f); X.key(o,T_(*at(t))@Matrix.Rotation(pi/2-.15,4,'X'),f,17.*max(.02,g(t)))
+    cling(X,look=dict(ost=lambda t:(20*sm(.6,.9,t),0,26*sm(.6,.9,t)),hen=lambda t:(38*sm(.6,.9,t),0,0)))
 def S25(X):
+    """he does not hand it out. He eats it himself, all of it, in one go"""
     wind(X,seed=25)
-    A.sky(); X.world(**fall(280,50,(120,60))); b=.95; X.cam([[0,(.15,-2.9,.55)],[.9,(.10,-2.7,.5)],[1.9,(0,-9.5,1.2)]],[[0,(0,0,.12)],[1.9,(0,0,.3)]],30,shake=[[b,0],[b+.05,1.2],[1.9,.2]]); X.clouds([((-50,110,10),80,2),((60,160,-50),100,0)],slide=(0,0,40))
-    o=bigroll(); [X.key(o,T_(0,0,.05)@Matrix.Rotation(pi/2,4,'X'),f,19.,X.T(f)<b+.05) for f in X.fr]
-    k=lambda t:sm(.22,.42,t); on=lambda t:t<b+.05
-    r=rig3(X,ost=lambda t:P((-1.02+.22*k(t),.05,-.62),62,-4),hen=lambda t:T_(-.10,-.42+.10*k(t),-1.18+.10*k(t))@Matrix.Rotation(pi-.5,4,'Z'),pen=lambda t:P((.98-.30*k(t),.05,-.30),-66,6),on=on,flapk=lambda t:.8,look=dict(hen=lambda t:(-20-20*k(t),0,0),ost=lambda t:(24*k(t),0,20)))
-    X.poof((0,0,.1),b,3.4,2,.8,60); X.poof((.9,-.5,.5),b+.10,2.4,1,.8,30); X.poof((-1.,-.4,-.2),b+.16,2.4,3,.8,30)
+    A.sky(); X.world(**fall(280,50,(120,60))); b=2.02; X.cam([[0,(.42,-2.35,.66)],[1.75,(.34,-1.95,.66)],[2.02,(.34,-1.95,.66)],[2.8,(0,-11.,1.4)]],[[0,(0,0,.52)],[1.9,(0,0,.58)],[2.8,(0,0,.3)]],33,shake=[[b,0],[b+.05,1.2],[2.8,.2]]); X.clouds([((-50,110,10),80,2),((60,160,-50),100,0)],slide=(0,0,40)); on=lambda t:t<b+.05
+    k=lambda t:sm(.30,1.02,t); hx=lambda t:.40-.30*k(t)
+    M0=V((0,-.16,.64))
+    at=lambda t:V((0,-.62,.12)).lerp(V((0,-.42,.64)),sm(.0,.32,t)).lerp(M0,sm(.32,1.02,t))
+    s=X.person('s',Y.still(),lambda t:P((0,0,0),0,-3),look=lambda t:(V((.0,-2.4,.70)).lerp(V((.3,-2.,.68)),sm(1.0,1.2,t)),1.),soot=.55,until=b+.05,face={'gape':[[.10,0],[.32,1.35],[.92,1.35],[1.06,0]],'chew':[[1.08,0],[1.18,1.],[1.30,.1],[1.42,1.],[1.54,.1],[1.66,.9],[1.76,0]],'brow_up':[[1.70,0],[1.84,.8]],'shock':[[1.80,0],[1.98,.7]]},blinks=[1.22],
+        hands=lambda t,s:{S:dict(at=at(t)+V((sx*hx(t),.02,-.10-.03*k(t))),dir=(sx*-.35,-.60,.55),palm=(sx*-1,.1,.1),grip=20,pole=(sx*1,.3,-.6),w=1-sm(1.08,1.4,t)) for S,sx in Y.SD})
+    o=bigroll()
+    for f in X.fr: t=X.T(f); X.key(o,Matrix.Translation(at(t).lerp(s.mouth(t),sm(.45,1.02,t)))@Matrix.Rotation(pi/2-.05,4,'X')@Matrix.Rotation(1.6*k(t),4,'Z'),f,17.*max(.03,1-.96*k(t)),t<1.03)
+    look=dict(ost=lambda t:(12,0,30*sm(.1,.3,t)),hen=lambda t:(40*sm(.1,.3,t),0,0)); cling(X,on=on,look=look)
+    X.poof((0,0,.3),b,3.6,2,.8,60); X.poof((.9,-.5,.6),b+.08,2.6,1,.8,30); X.poof((-1.,-.4,-.1),b+.13,2.6,3,.8,30)
 def whale(X,path,jaw=None,lid=lambda t:0.,up=lambda t:.28*sin(2*pi*.55*t),side=lambda t:0.,on=lambda t:True,sc=1.,fin=None):
     w=B.Whale(sc); fin=fin or (lambda t:14*sin(2*pi*.55*t+1))
     for f in X.fr: t=X.T(f); a=fin(t); j=jaw(t) if jaw else 0.; w.pose(f,path(t),on(t),lid=lid(t),jaw=(11*j,0,0),finL=(0,a,0),finR=(0,-a,0)); w.swim(f,up(t),side(t))
     return w
 wt=lambda X:(lambda t:max(X.loud(k,t) for k in 'abt'))
+SMFIN=lambda t:4+30*sin(2*pi*1.15*t)      # he flaps his fins the way he flapped his arms
+RIDE=dict(ost=(.02,-7.0,0),hen=(-.85,-8.0,-14),pen=(.90,-7.9,16)); BIG=1.5      # on his forehead, in front of the topknot, where we can see them
+def smwhale(X,path,jaw=None,**k):
+    """Sushi Man, a whale"""
+    f=B.Whale
+    class SM(f):
+        def __init__(s,size=1.): f.__init__(s,size,who='sushi')
+        def pose(s,fr,M,on=True,sc=1.,lid=0.,**r): r['finL'],r['finR']=(0,-r['finL'][1],0),(0,-r['finR'][1],0); f.pose(s,fr,M,on,sc,max(.24,lid),**r)
+    B.Whale=SM
+    try: w=whale(X,path,jaw or (lambda t:X.loud('s',t)),**{'fin':SMFIN,**k})
+    finally: B.Whale=f
+    return w
+def back(w,x,y): return w.prof(y)[1]*math.sqrt(max(0,1-(x/w.prof(y)[0])**2))
+def riders(X,WM,w,look={},flapk=None,run=.12,size=1.,shift=0.,on=lambda t:True,hop=lambda t,i:0.,**k):
+    """the three on his back, holding on"""
+    def q(n,i,up):
+        x,y,yaw=RIDE[n]; y+=shift; z=back(w,x,y); return lambda t:WM(t)@T_(x,y,z+.07+hop(t,i)+.02*sin(t*4+i*2))@Matrix.Rotation(math.radians(yaw),4,'Z')@Matrix.Scale(BIG,4)@T_(0,0,up)
+    rig3(X,ost=q('ost',0,1.04),on=on,look=look,run=run); rig3(X,hen=q('hen',1,-.02),on=on,look=look,flapk=flapk or (lambda t:.12)); p=rig3(X,pen=q('pen',2,.46),on=on)['pen']
+    for f in X.fr:       # the one who sleeps can talk, too
+        l=X.loud('t',X.T(f))
+        if l>0: p.piv['jaw'].rotation_euler=(math.radians(-34*l),0,0); p.piv['jaw'].keyframe_insert('rotation_euler',frame=f); p.piv['head'].rotation_euler=(math.radians(-8*l),0,0); p.piv['head'].keyframe_insert('rotation_euler',frame=f)
 def S26(X):
-    A.sky(); X.world(**fall(420,42,(150,60))); X.cam([[0,(-9,-25,3.)],[3.4,(-7.5,-22.5,1.5)]],[[0,(0,0,.6)],[3.4,(.3,0,-.2)]],27,shake=[[0,.5],[.6,.05]]); X.clouds([((-90,190,10),120,3),((90,240,-50),140,1),((0,290,-130),170,2)],slide=(0,0,34))
+    A.sky(); X.world(**fall(420,42,(150,60))); X.cam([[0,(-9,-25,4.6)],[3.4,(-7.0,-21.5,3.4)]],[[0,(0,0,1.0)],[3.4,(.3,-1.,.7)]],27,shake=[[0,.5],[.6,.05]]); X.clouds([((-90,190,10),120,3),((90,240,-50),140,1),((0,290,-130),170,2)],slide=(0,0,34))
     for i,(p,s) in enumerate((((0,0,0),8.5),((-6,-2,1.5),6.),((6,1,-1),6.5),((1,-4,3),5.5))): X.poof(p,-.55+.06*i,s,i+1,.8,24)
     g=lambda t:1-math.exp(-6*max(0,t+.1))*cos(9*max(0,t+.1))
-    whale(X,lambda t:T_(0,0,-.3*sin(t*1.4))@Matrix.Rotation(-.55,4,'Z')@Matrix.Rotation(math.radians(7+4*sin(t*1.5)),4,'X')@Matrix.Rotation(math.radians(7*sin(t*1.9)),4,'Y')@Matrix.Scale(max(.05,g(t)),4),wt(X),lid=lambda t:max(0,1-abs(t-1.35)/.12),up=lambda t:.35*sin(2*pi*1.0*t),fin=lambda t:26*sin(2*pi*1.3*t))
+    WM=lambda t:T_(0,0,-.3*sin(t*1.4))@Matrix.Rotation(-.55,4,'Z')@Matrix.Rotation(math.radians(7+4*sin(t*1.5)),4,'X')@Matrix.Rotation(math.radians(5*sin(t*1.9)),4,'Y')@Matrix.Scale(max(.05,g(t)),4)
+    w=smwhale(X,WM,lid=lambda t:max(0,1-abs(t-1.75)/.14),up=lambda t:.35*sin(2*pi*1.0*t)); d=lambda t,i:9.*max(0,1-max(0,t-.15-.14*i)/.75)**2
+    riders(X,WM,w,hop=d,flapk=lambda t:1-.85*sm(1.0,1.3,t),run=lambda t:1-.88*sm(1.0,1.3,t),look=dict(ost=lambda t:(26*sm(1.5,1.8,t),0,-10),hen=lambda t:(34*sm(1.6,1.9,t),0,0)))
 def pole(X,frm,tip,L,sc=1.,kind='salmon',size=20.,on=lambda t:True):
     """one long chopstick, a string and the bait. frm(t), tip(t): its ends; L(t): length of string; returns where the salmon hangs"""
     wd=mat('Chopstick',(.50,.10,.05),.35,Coat_Weight=.6); g=mat('ChopEnd',(.02,.02,.02),.4); st=mat('String',(.85,.82,.74),.7); a=prim('cyl',V((0,0,0)),(1,1,1),wd,bevel=0,seg=16); a.data.transform(T_(0,0,.5)); s=prim('cyl',V((0,0,0)),(1,1,1),st,bevel=0,seg=8); s.data.transform(T_(0,0,-.5)); import props as K; n=K.sushi(kind)
@@ -364,12 +404,17 @@ def towers(X,items):
             for i in range(int(d/3)): yy=y-d/2+1.7+3*i; [q(V((x+s*(w/2+.03),yy,zz)),V((0,s,0)),V((0,0,1)),.85,1.05) for s in(-1,1)]
         A.mesh('win',P_,F_,gl,False)
 def S28(X):
-    A.sky(); X.world(105,(0,0),fine=1); X.cam([[0,(-13,-66,17)],[3.4,(-19,-70,14)]],[[0,(0,12,-1)],[1.7,(3,-10,-1)],[3.4,(0,-44,1)]],34); X.clouds([((-60,420,60),190,3),((160,460,90),210,0),((330,400,50),180,4)])
+    A.sky(); X.world(105,(0,0),fine=1); X.cam([[0,(-13,-64,19)],[3.4,(-18,-68,15)]],[[0,(0,12,0)],[1.7,(3,-10,0)],[3.4,(0,-44,1)]],48); X.clouds([((-60,420,60),190,3),((160,460,90),210,0),((330,400,50),180,4)])
     path=lambda t:V((9*sin(t*1.25-.3),24-21*t,.5*sin(t*1.5)))
     def WM(t): d=(path(t+.05)-path(t-.05)); yaw=math.atan2(d.x,-d.y); return T_(*path(t))@Matrix.Rotation(yaw,4,'Z')@Matrix.Rotation(-.32*cos(t*1.25-.3+.9),4,'Y')
-    w=whale(X,WM,lambda t:.35,up=lambda t:.42*sin(2*pi*.75*t),side=lambda t:-.35*sin(t*1.25+.3),fin=lambda t:16*sin(2*pi*.75*t+1)); aim=lambda t:V((.75*cos(t*1.25+.2),-.85,.30)); a,fm,tp=rider(X,WM,w,lambda t:(path(t+1.2),.8),aim,4.6); pole(X,fm,tp,lambda t:2.6,2.4,'salmon',30.)
+    w=smwhale(X,WM,up=lambda t:.42*sin(2*pi*.75*t),side=lambda t:-.35*sin(t*1.25+.3)); riders(X,WM,w,flapk=lambda t:.8)
     towers(X,((-31,-4,-105,20,20,112,(.55,.30,.22)),(33,-10,-105,22,20,118,(.70,.62,.50)),(-36,40,-105,20,24,128,(.42,.48,.54)),(37,42,-105,20,20,110,(.62,.40,.28)),(4,92,-105,26,22,122,(.72,.66,.56))))
-    flock(X,lambda t:T_(-4+4*sin(t),path(t).y-4,7.5+.4*sin(t))@Matrix.Rotation(.1,4,'Z'),n=7,scale=3.0)
+    flock(X,lambda t:T_(-4+4*sin(t),path(t).y+3,8.5+.4*sin(t))@Matrix.Rotation(.1,4,'Z'),n=7,scale=3.0)
+def S28B(X):
+    """on his back: the three of them, the town going by"""
+    A.sky(); X.world(118,(0,0),fine=1); g=lambda t:V((0,12-15*t,.25*sin(t*1.8))); WM=lambda t:T_(*g(t))@Matrix.Rotation(.09*sin(t*2.1),4,'Y')
+    X.cam(lambda t:g(t)+V((-4.4+.3*t,-14.6,3.9)),lambda t:g(t)+V((.0,-7.2,2.75)),42); X.clouds([((60,420,30),170,3),((210,460,60),200,0),((-90,430,45),180,2)])
+    w=smwhale(X,WM,up=lambda t:.42*sin(2*pi*.75*t)); riders(X,WM,w,flapk=lambda t:.9,look=dict(ost=lambda t:(-6,0,-20+26*sm(.9,1.2,t)),hen=lambda t:(-12,0,20*sin(t*2.4))),run=.25)
 def S29(X):
     A.sky(); X.world(130,(-40,-330),fine=1); X.cam([[0,(.95,-6.3,1.62)],[2.0,(.88,-6.15,1.61)]],[[0,(-.10,0,1.36)],[2.0,(-.10,0,1.37)]],35); X.clouds([((60,240,30),110,0),((150,330,55),150,1),((210,420,18),130,4)]); balcony()
     WM=lambda t:T_(-9.3+4.5*t,17.,.2+.2*sin(t*2))@Matrix.Rotation(pi/2,4,'Z')@Matrix.Rotation(.10*sin(t*1.4),4,'Y')
@@ -381,43 +426,49 @@ def S29B(X):
     X.cam(lambda t:g(t)+V((-4.6+.2*t,-13.6,2.35)),lambda t:g(t)+V((-.30,-8.2,2.10)),66); X.clouds([((60,420,30),170,3),((210,460,60),200,0),((-90,430,45),180,2)])
     w=whale(X,WM,lambda t:.2,lid=lambda t:max(0,1-abs(t-.75)/.12),up=lambda t:.42*sin(2*pi*.75*t)); a,fm,tp=rider(X,WM,w,lambda t:(g(t)+V((0,-30,1)).lerp(V((-9,-15,2.2)),sm(.05,.3,t)*(1-sm(1.35,1.6,t))),1.),lambda t:V((.25,-.92,.32)),4.6,blinks=[.15,1.3]); pole(X,fm,tp,lambda t:2.4,2.4,'salmon',30.)
 def S30(X):
-    A.sky(); X.world(70,(560,0),fine=1); X.cam([[0,(-14,-35,7)],[2.6,(8,-37,6)]],[[0,(-14,0,2.5)],[1.2,(8,0,3)],[2.6,(33,0,-1)]],27); X.clouds([((420,520,60),230,3),((640,380,90),240,0)])
-    th=1.05
+    A.sky(); X.world(70,(560,0),fine=1); X.cam([[0,(-14,-35,8)],[2.6,(8,-37,7)]],[[0,(-14,0,3.2)],[1.2,(8,0,3)],[2.6,(33,0,-1)]],32); X.clouds([((420,520,60),230,3),((640,380,90),240,0)])
     def path(t): return V((-22+21*t,0,3+1.5*sin(t*2)-.0)) if t<1.4 else V((-22+21*t,0,3+1.5*sin(2.8)-7.5*(t-1.4)**2+3.*(t-1.4)))
     def WM(t): d=(path(t+.05)-path(t-.05)).normalized(); return T_(*path(t))@Matrix.Rotation(pi/2,4,'Z')@Matrix.Rotation(-math.asin(max(-1,min(1,d.z)))*-1*-1,4,'X')
-    w=whale(X,WM,lambda t:.25+.7*sm(1.2,1.6,t),up=lambda t:.45*sin(2*pi*.8*t)); sw=lambda t:sm(.55,.85,t)*(1-0); aim=lambda t:V((0,-.95,.30)).lerp(V((0,.35,.95)),sm(.45,.75,t)).lerp(V((0,-1,.10)),sm(.85,1.05,t))
-    a,fm,tp=rider(X,WM,w,lambda t:((120,0,0),.8),aim,4.6); b=pole(X,fm,tp,lambda t:2.4,2.4,'salmon',30.,lambda t:t<th); pole
-    p0=b(th); X.sushi('salmon',lambda t:p0+V((44*(t-th),0,9*(t-th)-6*(t-th)**2)),32.,lambda t:t>=th,(3,5,1))
+    w=smwhale(X,WM,up=lambda t:.45*sin(2*pi*.8*t)); riders(X,WM,w,flapk=lambda t:.9)
+    flock(X,lambda t:T_(-20+21*t,5,8.6+.4*sin(t))@Matrix.Rotation(pi/2,4,'Z'),n=7,scale=2.8)
 def S31(X):
     A.sky(); A.sea(0,scale=.16,x0=-9000,strength=.35); X.cam([[0,(0,-56,8)],[2.9,(0,-50,7)]],[[0,(0,0,8)],[2.9,(0,0,6.5)]],27,shake=[[.62,0],[.70,1.0],[2.4,.1]]); X.clouds([((-260,900,130),330,3),((230,1000,170),360,0),((20,1200,90),420,2)]); hit=.62
     WM=lambda t:T_(-12+19*t,0,22-30*t-16*t*t)@Matrix.Rotation(pi/2,4,'Z')@Matrix.Rotation(math.radians(38+22*t),4,'X')
-    whale(X,WM,lambda t:.8*(1-sm(.3,.5,t)),up=lambda t:.5,on=lambda t:t<1.15); A.splash((3,0,0),hit,X.fr,X.T,14.,820,2,.80); A.splash((-6,2,0),hit+.42,X.fr,X.T,8.,160,5,.85)
-    X.person('s',Y.flap(2.4,54,14),lambda t:P((-2+3*t,-3,18+1.5*sm(0,1,t)+Y.bob(t,2.4,.2)),40,6),look=lambda t:((3,0,0),.8),soot=.55)
+    on=lambda t:t<1.15; w=smwhale(X,WM,up=lambda t:.5,on=on); riders(X,WM,w,flapk=lambda t:1.,run=1.,on=on); A.splash((3,0,0),hit,X.fr,X.T,14.,820,2,.80); A.splash((-6,2,0),hit+.42,X.fr,X.T,8.,160,5,.85)
 def rings(X): pass
-def S32(X):
-    A.sky(); A.sea(0,scale=.30,x0=-9000,strength=.22); X.cam([[0,(-5.6,-10.2,5.0)],[4.0,(-4.7,-9.4,4.7)]],[[0,(.4,-2.6,2.9)],[4.0,(.3,-2.9,2.95)]],33); X.clouds([((90,420,50),150,3),((260,380,80),160,0),((330,250,40),150,2)])
-    WM=lambda t:T_(0,0,-.15+.12*sin(t*1.3))@Matrix.Rotation(math.radians(-2+1.2*sin(t*1.1)),4,'X'); w=whale(X,WM,lambda t:.04,up=lambda t:-.08+.08*sin(t*1.4),lid=lambda t:max([.18]+[1-abs(t-b)/.14 for b in(1.6,3.3)]),fin=lambda t:6*sin(t*1.5))
-    pl=[(-.25,-3.9),(-.95,-2.4),(.75,-2.9),(-.35,-.4),(.6,-.9),(-.6,.9),(.45,.6),(-.2,2.1),(.35,1.9)]; Z=lambda x,y:w.prof(y)[1]*math.sqrt(max(0,1-(x/w.prof(y)[0])**2))*1.0+.30
-    K=['mallard','yellow','gull','black','white','hen','white','mallard','yellow']; keep={0:'captain',1:'sweat',3:'wrest'}
+def seawhale(X,pitch=-2.,z=-.15,**k):
+    WM=lambda t:T_(0,0,z+.12*sin(t*1.3))@Matrix.Rotation(math.radians(pitch+1.2*sin(t*1.1)),4,'X'); return WM,smwhale(X,WM,up=lambda t:-.08+.08*sin(t*1.4),fin=lambda t:6*sin(t*1.5),**k)
+def seated(X,WM,w,pl,quack=True):
+    """the flock, on his back"""
+    K=['mallard','yellow','gull','black','white','hen','white']; keep={0:'captain',1:'sweat',3:'wrest'}
     for i,(x,y) in enumerate(pl):
-        q=lambda t,x=x,y=y,i=i:WM(t)@T_(x,y,Z(x,y)+.02)@Matrix.Rotation((-.75,-.4,.3,-.9,.2,-.5,.6,-.2,.4)[i],4,'Z')
+        q=lambda t,x=x,y=y,i=i:WM(t)@T_(x,y,back(w,x,y)+.32)@Matrix.Rotation((-.75,-.4,.3,-.9,.2,-.5,.6)[i],4,'Z')
         if K[i]=='gull': gull(X,q,wing=lambda t:False)
         else: Duck_(K[i],keep.get(i),3.0 if i==0 else 2.1,i).go(X,q,wing=lambda t:False,quack=(lambda t:X.loud('c',t)) if i==0 else None)
-    spout(X,lambda t:WM(t)@w.BLOW,2.9)
-    X.person('s',Y.flap(2.3,48,12),lambda t:P((3.3,-3.0,4.5+Y.bob(t)),-40,6),look=lambda t:((0,-2,2),.8),soot=.35)
+SIT=[(.05,-9.5),(-1.45,-3.7),(1.3,-3.6),(-.75,-2.4),(.6,-2.2),(-.15,-3.2),(1.1,-1.0)]
+def S32(X):
+    A.sky(); A.sea(0,scale=.30,x0=-9000,strength=.22); X.cam([[0,(-7.6,-18.6,5.6)],[4.0,(-6.8,-17.4,5.2)]],[[0,(-.1,-6.4,2.3)],[4.0,(-.1,-6.6,2.35)]],36); X.clouds([((90,420,50),150,3),((260,380,80),160,0),((330,250,40),150,2)])
+    WM,w=seawhale(X,-3.,.10,lid=lambda t:max([.18]+[1-abs(t-b)/.14 for b in(1.6,3.3)])); seated(X,WM,w,SIT); riders(X,WM,w,look=dict(ost=lambda t:(16,0,12*sin(t*.9)),hen=lambda t:(0,0,-20+30*sin(t*1.1))))
+    spout(X,lambda t:WM(t)@V((0,2.2,back(w,0,2.2))),2.75)
 def spout(X,at,t0,n=70,h=4.2):
     r=random.Random(3); w=mat('Spray',(.90,.95,1.),.35,Subsurface_Weight=.3)
     for i in range(n):
         o=prim('sph',V((0,0,0)),(1,1,1),w,bevel=0,seg=10); d=r.uniform(0,.55); a=r.uniform(0,6.3); v=r.uniform(.7,1.05)*h*1.9; q=r.uniform(.1,.9)
         for f in X.fr: t=X.T(f)-t0-d; tt=max(0,t); p=at(X.T(f))+V((cos(a)*q*tt*1.6,sin(a)*q*tt*1.6,v*tt-5.5*tt*tt)); X.key(o,T_(*p),f,r.uniform(.05,.05)+.05*(i%4)/4,t>=0 and v*tt-5.5*tt*tt>-1.2)
 def S33(X):
-    A.sky(); A.sea(0,scale=.30,x0=-9000,strength=.22); X.cam([[0,(-7.6,-21.0,3.3)],[4.7,(-7.0,-19.9,3.2)]],[[0,(-2.6,-9.2,2.35)],[4.7,(-2.7,-9.2,2.4)]],33); X.clouds([((90,420,50),150,3),((260,380,80),160,0),((180,520,40),190,5)])
-    WM=lambda t:T_(0,0,.10+.12*sin(t*1.3))@Matrix.Rotation(math.radians(-12+1.2*sin(t*1.1)),4,'X'); w=whale(X,WM,wt(X),up=lambda t:-.08+.08*sin(t*1.4),lid=lambda t:max([0]+[1-abs(t-b)/.14 for b in(.25,2.6,4.0)]),fin=lambda t:6*sin(t*1.5))
-    X.person('s',Y.flap(2.3,50,12),lambda t:P((-6.3,-11.2,3.3+Y.bob(t)),58,5),look=lambda t:(V((-2.6,-9.2,2.2)).lerp(V((-6,-19,3.2)),0),1.),soot=.35,blinks=[1.4,2.75],face={'brow_up':[[2.2,0],[2.6,.5]]})
+    """they look at him, and it dawns on them"""
+    A.sky(); A.sea(0,scale=.30,x0=-9000,strength=.22); X.cam([[0,(-1.8,-15.6,4.0)],[4.2,(-1.4,-14.5,3.9)]],[[0,(.0,-7.4,3.42)],[4.2,(.0,-7.4,3.46)]],42); X.clouds([((90,420,50),150,3),((260,380,80),160,0),((180,520,40),190,5)])
+    WM,w=seawhale(X,-3.,.10); seated(X,WM,w,SIT)
+    dn=lambda a,b:(lambda t:sm(a,b,t)); h=dn(.10,.35); o=dn(1.15,1.4); u=dn(2.05,2.25)
+    riders(X,WM,w,look=dict(hen=lambda t:(40*h(t)-34*u(t),0,-12+10*u(t)),ost=lambda t:(-4+44*o(t)-20*u(t),0,-4)),run=.0)
 def S34(X):
-    A.sky(); A.sea(-5.0,scale=.30,x0=-9000,strength=.22); X.cam([[0,(.45,-3.0,.35)],[3.0,(.38,-2.7,.33)]],[[0,(0,0,.40)],[3.0,(0,0,.44)]],41); X.clouds([((-90,420,50),150,3),((130,380,70),160,0),((20,520,30),190,5)])
-    L=3.12; up=lambda t:16*max(0,t-L)**2-.10*sm(L-.18,L,t)
-    X.person('s',lambda t:Y.flap(2.3,46+16*sm(L-.15,L+.05,t),12)(t),lambda t:P((0,0,Y.bob(t)+up(t)),10,5-10*sm(L-.1,L+.1,t)),look=lambda t:(V((-.5,-3,.10)) if t<L-.12 else V((0,-8,12)),1.),soot=.35,blinks=[.06,1.45,2.95],face={'smile':[[2.6,0],[3.0,.3]]})
+    """his face. A long look. Blub."""
+    A.sky(); A.sea(0,scale=.30,x0=-9000,strength=.22); X.cam([[0,(-8.4,-19.4,2.7)],[3.9,(-7.4,-17.6,2.5)]],[[0,(-.55,-8.0,2.45)],[1.2,(-.6,-8.0,2.42)],[2.0,(-1.1,-8.8,1.85)],[3.9,(-1.15,-8.9,1.8)]],[[0,35],[1.2,35.5],[2.0,45],[3.9,47]]); X.clouds([((90,420,50),150,3),((260,380,80),160,0),((180,520,40),190,5)])
+    WM,w=seawhale(X,-9.,.05,lid=lambda t:max([.24]+[1-abs(t-b)/.17 for b in(.75,1.10)])); seated(X,WM,w,SIT); riders(X,WM,w,look=dict(hen=lambda t:(20,0,-10),ost=lambda t:(24,0,0)),run=.0)
+    bub=mat('Bubble',(.85,.94,1.),.05,Coat_Weight=1.); r=random.Random(8)
+    for i in range(16):
+        o=prim('sph',V((0,0,0)),(1,1,1),bub,bevel=0,seg=20); t0=2.12+.055*i+r.uniform(0,.05); d=V((r.uniform(-.9,.4),r.uniform(-1.0,.0),r.uniform(.9,1.7))); s=r.uniform(.14,.42); x=r.uniform(-1.1,.6)
+        for f in X.fr: t=X.T(f); u=max(0,t-t0); p=WM(t)@V((x,-10.75,-.25))+d*u*(1.3-.25*u)+V((.10*sin(u*9+i),0,0)); X.key(o,T_(*p),f,s*sm(0,.22,u),0<u<1.0+.05*i)
 def S35(X):
     """one of the three has not been awake until now"""
     A.sky(); A.sea(0,scale=.30,x0=-9000,strength=.22); X.cam([[0,(-8.2,-17.6,2.6)],[3.75,(-7.6,-16.6,2.5)]],[[0,(-1.1,-8.3,1.0)],[3.75,(-1.1,-8.3,1.1)]],42); X.clouds([((90,420,50),150,3),((260,380,80),160,0),((180,520,40),190,5)])

@@ -17,4 +17,5 @@ if w=='birds':
     cam((.3,-6,1.4),(.2,0,.95),45)
 if w=='whale': b=B.Whale(); b.pose(1,Matrix.Rotation(.9,4,'Z'),lid=.05,jaw=(-14,0,0),finL=(0,15,0),finR=(0,-15,0)); b.swim(1,.3); cam((-2,-27,1.5),(1.5,0,0),32)
 if w=='whale2': b=B.Whale(); b.pose(1,Matrix.Rotation(-.7,4,'Z'),lid=.05,jaw=(0,0,0),finL=(0,15,0),finR=(0,-15,0)); b.swim(1,-.3); cam((3,-24,9),(-1,0,0),30)
+if w.startswith('smw'): b=B.Whale(who='sushi'); b.pose(1,Matrix.Rotation({'smw1':.9,'smw2':-.5,'smw3':.35}[w],4,'Z'),lid=.25,jaw=(4,0,0),finL=(0,15,0),finR=(0,-15,0)); b.swim(1,.3); cam({'smw1':(-2,-27,1.5),'smw2':(3,-25,8),'smw3':(-1.,-25,2.5)}[w],{'smw1':(1.5,0,0),'smw2':(0,-2,0),'smw3':(3,-8,0)}[w],{'smw1':32,'smw2':32,'smw3':60}[w])
 sc=bpy.context.scene; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=8; sc.cycles.use_denoising=True; r.resolution_x,r.resolution_y=res; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.3; r.filepath=out; r.threads_mode='FIXED'; r.threads=2; bpy.ops.render.render(write_still=True)
