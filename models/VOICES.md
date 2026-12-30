@@ -124,14 +124,14 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Foodie |  | `TAYLCUPP8QbKEvsDVJnZ` |  | short-stack |
 | Ice shop owner |  | `TAYLCUPP8QbKEvsDVJnZ` |  | job-security |
 | Trucker |  | `BIDecpCwOWfm9O9hqJ2Q` |  | short-stack, business-meh |
-| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good |
+| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good, off-the-table |
 | Fire Chief |  | `U0xH5XqH9N0NawL9bdEo` |  | job-security |
 | Brenda (fire crew, restaurant manager) |  | `hgnWqggl2GuD6Xmc3ymR` | flat | job-security, nugget |
 | Business Meh's assistant |  | `hgnWqggl2GuD6Xmc3ymR` |  | business-meh |
 | Kevin |  | `wGkprrTXgBM5EC3Znt6U` | gleeful | job-security |
 | Baker |  | `UEw8Jol3Z7Kb3TdaL0BQ` |  | job-security |
 | Dispatcher |  | `fOHhBwjTJaMPR3NdVGeP` |  | job-security |
-| Business Meh | Patrick | `QfWDA4yqzh5toI9L6KNS` |  | business-meh |
+| Business Meh | Patrick | `QfWDA4yqzh5toI9L6KNS` |  | business-meh, off-the-table |
 | Nug the nugget |  | `4NJLA7OQNVkeKe4jVdHw` |  | nugget |
 | Fry |  | `YUV6QMQkHFvJu0y8DX2t` | tired | nugget |
 | Dylan |  | `B6uUx2p7cRgxseOUyP6P` | checked out | nugget |

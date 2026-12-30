@@ -4369,5 +4369,63 @@
    "veh",
    "vo3"
   ]
+ },
+ "off-the-table": {
+  "code": "film",
+  "shared": {
+   "film/bill.png": "bill.png",
+   "film/zhead.npz": "zhead.npz"
+  },
+  "polyhaven": [],
+  "mocap": [
+   "07_01",
+   "77_02",
+   "88_06"
+  ],
+  "modules": [
+   "actor",
+   "base",
+   "cast",
+   "cast2",
+   "cat",
+   "character",
+   "crowd",
+   "cyclops",
+   "deal",
+   "den",
+   "diner",
+   "eel",
+   "film",
+   "folk",
+   "food",
+   "frogs",
+   "gear",
+   "goods",
+   "hearmix",
+   "kitset",
+   "lips",
+   "man",
+   "mix",
+   "mocap",
+   "motion",
+   "nana",
+   "office",
+   "oldcast",
+   "pancakeman",
+   "people",
+   "props",
+   "setpieces",
+   "setroom",
+   "shots",
+   "slime",
+   "stack",
+   "story",
+   "toppings",
+   "troupe",
+   "uniform",
+   "voices",
+   "zebra",
+   "zhead"
+  ]
  }
 }

@@ -46,7 +46,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Meadow with a bathtub, stone well, inside of a well | `wset.py` | well-well-well |
 | Main Street with any shop names, fire engine | `town.py` | job-security |
 | Fast food restaurant, lobby, car park at sunset | `rest.py` | nugget |
-| Corner office, boardroom | `office.py` | business-meh |
+| Corner office, boardroom | `office.py`, with a small table `deal.table` | business-meh, off-the-table |
 | Concert stage with a grand piano, sunny street | `concert.py` | finger-food |
 | Suburban street, red hatchback inside and out, police car | `env.py`, `car.py` | spaghetti-hands |
 | Pizza shop | `shop.py` | sewer-man |
@@ -106,6 +106,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Brass cash register with a flag, a receipt of any length, umbrellas that open, a shirt on a hanger, a shop mannequin | `shop.register`, `shop.receipt`, `shop.umbrella`, `shop.shirt`, `wear.dummy` | how-do-i-look |
 | One enormous tear, and the flood that comes out of it | `shop.tear`, `shop.Flood` | how-do-i-look |
 | A poster that curls, comes off and falls; a boombox whose lights keep time, on the ground or on the Snail | `place.Poster`, `place.Boombox` | shrimp-dance |
+| THIS TABLE FOR SALE sign, fat gold pen, gold case of money, bundle of notes, waiting ticket, clipboard and biro | `deal.py` | off-the-table |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -129,6 +130,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
 | Runway strut with a four on the floor beat, vibraphone waltz, surf guitar for a snail, made in code | how-do-i-look |
 | Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
+| Smug boardroom jazz: walking bass, finger snaps, vibraphone and a trumpet with a plunger, one beat all through the film, made in code | off-the-table |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |
