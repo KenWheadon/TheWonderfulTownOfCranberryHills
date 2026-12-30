@@ -7,7 +7,8 @@
         25,
         41,
         44,
-        12
+        12,
+        70
       ],
       "id": 42,
       "name": "Brenda the Teller",
@@ -33,7 +34,8 @@
         45,
         48,
         57,
-        65
+        65,
+        68
       ],
       "id": 12,
       "name": "Cheeto Clown",
@@ -64,7 +66,10 @@
       "episodeIds": [
         13,
         14,
-        66
+        66,
+        68,
+        71,
+        75
       ],
       "id": 28,
       "name": "Cyclops",
@@ -124,7 +129,8 @@
       "bio": "Runs the laundromat; nothing surprises her. Wore the Cyclops's pastrami and nutmeg, guessed he wanted to arm wrestle, and pointed out the change machine behind him only after he had paid in sandwich. (Script: Loose Change.)",
       "catchphrase": "",
       "episodeIds": [
-        13
+        13,
+        69
       ],
       "id": 47,
       "name": "Dot",
@@ -192,7 +198,8 @@
       "bio": "A vending machine in a bow tie who dispenses ducks. It has always been ducks. On his first date with Denise he produced, for the first time ever, a bag of chips. Name and nature confirmed by script (Duck Machine) — earlier wiki entries had Gary and Denise reversed.",
       "catchphrase": "It's ducks. It's always been ducks.",
       "episodeIds": [
-        15
+        15,
+        67
       ],
       "id": 30,
       "name": "Gary",
@@ -303,7 +310,8 @@
         36,
         38,
         57,
-        65
+        65,
+        68
       ],
       "id": 11,
       "name": "Manhole Man",
@@ -416,7 +424,9 @@
         58,
         59,
         62,
-        65
+        65,
+        68,
+        74
       ],
       "id": 7,
       "name": "Pig Man",
@@ -443,7 +453,14 @@
         61,
         62,
         63,
-        64
+        64,
+        67,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74
       ],
       "id": 3,
       "name": "Shrimp",
@@ -460,7 +477,8 @@
         33,
         34,
         42,
-        53
+        53,
+        68
       ],
       "id": 22,
       "name": "Snail",
@@ -480,7 +498,8 @@
         18,
         19,
         57,
-        66
+        66,
+        68
       ],
       "id": 1,
       "name": "Sushi Man",
@@ -569,7 +588,8 @@
       "episodeIds": [
         28,
         30,
-        42
+        42,
+        76
       ],
       "id": 34,
       "name": "Yakuza Frogs",
@@ -660,7 +680,10 @@
       "catchphrase": "Nobody should be allowed to be that cool. It's... a crime.",
       "episodeIds": [
         49,
-        56
+        56,
+        72,
+        73,
+        74
       ],
       "id": 57,
       "name": "Melikoi",
@@ -676,7 +699,8 @@
       "episodeIds": [
         15,
         65,
-        66
+        66,
+        67
       ],
       "id": 14,
       "name": "Duck",
@@ -818,7 +842,8 @@
         7,
         38,
         47,
-        36
+        36,
+        76
       ],
       "id": 18,
       "name": "Spaghetti Hands",
@@ -946,7 +971,9 @@
       "catchphrase": "I saw... everything.",
       "episodeIds": [
         48,
-        58
+        58,
+        68,
+        75
       ],
       "id": 59,
       "name": "Eye Witness",
@@ -1062,7 +1089,8 @@
         11,
         18,
         62,
-        65
+        65,
+        74
       ],
       "id": 67,
       "name": "Granny",
@@ -1078,7 +1106,8 @@
       "episodeIds": [
         11,
         62,
-        65
+        65,
+        76
       ],
       "id": 68,
       "name": "Gym Guy",
@@ -1306,7 +1335,8 @@
       "bio": "A gunslinger with a clock for a head. Never late. Wanted a bowl of soup; soup is ready at 2:00 and lunch ends at 2:00, so he wound time back until he fit in between, then held two o'clock exactly with both hands. The soup was hot. (Film: Lunch Ends at Two.)",
       "catchphrase": "I'm never late.",
       "episodeIds": [
-        54
+        54,
+        68
       ],
       "id": 84,
       "name": "Mr. Noon",
@@ -1320,7 +1350,10 @@
       "bio": "Works the diner counter; has worked there a long time and has never hurried in her life. Lunch ends at two. She is on till six. The bees are on till six too. The only person who can move when time is held at two o'clock exactly. (Film: Lunch Ends at Two.)",
       "catchphrase": "Lunch ends at two.",
       "episodeIds": [
-        54
+        54,
+        68,
+        71,
+        73
       ],
       "id": 85,
       "name": "Doreen",
@@ -1363,7 +1396,8 @@
       "bio": "A businessman who ate one piece of Sushi Man's salmon and became a goat in a tie. \"I drove here.\" Spent the rest of the evening getting his car keys back, then drove home. The sign said customers may change. Name unconfirmed. (Film: Hold the Pastrami.)",
       "catchphrase": "I drove here.",
       "episodeIds": [
-        66
+        66,
+        71
       ],
       "id": 88,
       "name": "The Goat",
@@ -1371,6 +1405,50 @@
       "socialHandle": "",
       "status": "unconfirmed",
       "visualNotes": "A goat, in a tie.",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "A mime who is always at work on his wall. Got eleven noise complaints without making a sound, was one of the people quieted that night, and never said goodbye. Danced at the bus stop and sang the first verse of a duet at Doreen's Diner, in complete silence. The mime never speaks, in any film (Creator). (Films: Noise Complaint, The Shrimp Dance, Say It Out Loud.)",
+      "catchphrase": "",
+      "episodeIds": [
+        51,
+        68,
+        71
+      ],
+      "id": 89,
+      "name": "The Mime",
+      "personality": "",
+      "socialHandle": "",
+      "status": "unconfirmed",
+      "visualNotes": "Striped shirt, beret, white face with a black line through each eye.",
+      "voiceNotes": "None. He never speaks (Creator)."
+    },
+    {
+      "bio": "Runs a clothing shop with a runway where the fitting rooms should be. You stain it, you buy it — a policy the blind Cyclops tested repeatedly with pastrami. (Film: How Do I Look?)",
+      "catchphrase": "You stain it. You buy it.",
+      "episodeIds": [
+        75
+      ],
+      "id": 90,
+      "name": "Madame Hem",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Sells every shoe single at Sole Mates Shoes; the other one belongs to a stranger, and he is sure you are meant for each other. Pink suit, heart in the buttonhole, cries on everybody. Matched Pig Man with Granny and Shrimp Detective with Melikoi, and was shot into a double portion of spaghetti for it. Name unconfirmed. (Film: Sole Mates Shoes.)",
+      "catchphrase": "",
+      "episodeIds": [
+        74
+      ],
+      "id": 91,
+      "name": "The Shoe Salesman",
+      "personality": "",
+      "socialHandle": "",
+      "status": "unconfirmed",
+      "visualNotes": "Pink suit, heart in the buttonhole, tears.",
       "voiceNotes": ""
     }
   ],
@@ -2595,7 +2673,8 @@
     {
       "characterIds": [
         3,
-        79
+        79,
+        89
       ],
       "film": "noise-complaint",
       "id": 51,
@@ -2877,6 +2956,191 @@
       "title": "Hold the pastrami",
       "url": "https://www.youtube.com/watch?v=ebBsmSc-hgM&list=PLNmQumVO6xuE",
       "videoId": "ebBsmSc-hgM"
+    },
+    {
+      "characterIds": [
+        30,
+        14,
+        3
+      ],
+      "film": "garys-snacks",
+      "id": 67,
+      "number": 67,
+      "storyBits": "Volume 2 commercial. Gary no longer hides the ducks he was ashamed of on his date with Denise. \"There's been a complaint\" is the Volume 2 cover line.",
+      "summary": "A nineteen-second commercial, one of three for Shrimp Detective Volume 2. Gary the vending machine has stopped hiding his ducks: hot ducks, cold ducks, diet ducks, family size, and no complaints. Then Shrimp Detective, who has been behind the ducks the whole time, files one: \"There's been a complaint.\" Gary's bow tie lands on the spaghetti and the ducks go free. (Film: Gary's Snacks.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Gary's Snacks",
+      "url": "https://www.youtube.com/watch?v=4dYF-qktHt4&list=PLNmQumVO6xuE",
+      "videoId": "4dYF-qktHt4"
+    },
+    {
+      "characterIds": [
+        3,
+        84,
+        22,
+        12,
+        85,
+        1,
+        7,
+        28,
+        11,
+        59,
+        89
+      ],
+      "film": "shrimp-dance",
+      "id": 68,
+      "number": 68,
+      "storyBits": "The dance calls are Shrimp's suspect commands. The mime sings every word and not a sound comes out. Loitering is a crime, even choreographed.",
+      "summary": "Shrimp Detective tapes a poster over a sign at a bus stop and tries to start a dance craze. The calls are the things he shouts at suspects anyway — hands up, get down, little legs, step back — so everybody he stops joins in: Cheeto Clown, Doreen, Pig Man, the Cyclops (saved from an open manhole by the step back), Manhole Man, Eye Witness, the mime, and the Snail, who is a boombox now. Mr. Noon does not join in. He is waiting for the bus. Then the poster falls off and the sign underneath says NO LOITERING, which is a crime, and Shrimp has to arrest the whole troupe, himself included. (Film: The Shrimp Dance.)",
+      "threadIds": [
+        11
+      ],
+      "title": "The shrimp dance",
+      "url": "https://www.youtube.com/watch?v=_y0iZbrKZzk&list=PLNmQumVO6xuE",
+      "videoId": "_y0iZbrKZzk"
+    },
+    {
+      "characterIds": [
+        47,
+        3
+      ],
+      "film": "suds-and-duds",
+      "id": 69,
+      "number": 69,
+      "storyBits": "Volume 2 commercial. Dot knows how to get pastrami out because the Cyclops ruined her whites with it.",
+      "summary": "A twenty-second commercial, one of three for Shrimp Detective Volume 2. Dot's laundromat gets pastrami out, washes dirty money extra fluffy, and asks no questions, a sock stuck to her head the whole time. One of the coats on the rail does ask: Shrimp Detective, hanging between the other coats, rules that money laundering is a crime. Even on cold. The sock lands on the spaghetti. (Film: Suds & Duds.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Suds and duds",
+      "url": "https://www.youtube.com/watch?v=Ly83a6N3-q4&list=PLNmQumVO6xuE",
+      "videoId": "Ly83a6N3-q4"
+    },
+    {
+      "characterIds": [
+        42,
+        3
+      ],
+      "film": "first-national-bank",
+      "id": 70,
+      "number": 70,
+      "storyBits": "Volume 2 commercial. The bank still does cheeseburgers; the account book is flipped like a patty.",
+      "summary": "A twenty-second commercial, one of three for Shrimp Detective Volume 2. Brenda the teller never blinks and never raises her voice: your savings are kept warm (they are burgers), interest is paid in pickles, and the bank cooks its own books, on a grill, well done. There are two covered dishes on the counter and she only talks about one of them. Under the other lid is Shrimp Detective. \"Cooking the books is a crime.\" The lid drops back over him; Brenda's glasses land on the spaghetti. (Film: First National Bank.)",
+      "threadIds": [
+        11,
+        6
+      ],
+      "title": "First national bank",
+      "url": "https://www.youtube.com/watch?v=X0qx9Y4BXpY&list=PLNmQumVO6xuE",
+      "videoId": "X0qx9Y4BXpY"
+    },
+    {
+      "characterIds": [
+        85,
+        89,
+        28,
+        88
+      ],
+      "film": "say-it-out-loud",
+      "id": 71,
+      "number": 71,
+      "storyBits": "The Goat, last seen driving home from Sushi Man's, eats the Cyclops's words and sings them. Doreen's diner runs on soup-for-song economics.",
+      "summary": "Karaoke day at Doreen's Diner: one song, one soup. The mime and the blind Cyclops would like some soup, so they sing a duet — the mime makes no sound and the Cyclops's words come out as pastrami. Then a slice lands on the salad of the goat in the tie, who eats everything, the words included, and turns out to have a very good voice. \"Say it out loud.\" One song, one soup, and that is their soup. (Film: Say It Out Loud.)",
+      "threadIds": [],
+      "title": "Say it loud (soup dance)",
+      "url": "https://www.youtube.com/watch?v=-Wsc_o4ARbw&list=PLNmQumVO6xuE",
+      "videoId": "-Wsc_o4ARbw"
+    },
+    {
+      "characterIds": [
+        57,
+        3
+      ],
+      "film": "melikoi-also-a-detective",
+      "id": 72,
+      "number": 72,
+      "storyBits": "Volume 3 commercial; the first where the seller is a regular. Melikoi's eye beams turn things into spaghetti, and he takes credit same day.",
+      "summary": "A twenty-two-second commercial, one of three for Shrimp Detective Volume 3. Melikoi solves every case the same day, because he did it, with his eyes: a handbag, a missing husband, found him. Same hat, same coat, way cooler. The statue of Shrimp Detective he leans on turns out to be Shrimp Detective. \"Identity theft. Case closed. Same day.\" Melikoi's hat, price tag and all, lands on the spaghetti. (Film: Melikoi, Also a Detective.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Melikoi, also a detective",
+      "url": "https://www.youtube.com/watch?v=sMe89DTbMqU&list=PLNmQumVO6xuE",
+      "videoId": "sMe89DTbMqU"
+    },
+    {
+      "characterIds": [
+        85,
+        3,
+        57
+      ],
+      "film": "doreens-diner",
+      "id": 73,
+      "number": 73,
+      "storyBits": "Volume 3 commercial. Doreen is the only seller who does not shout. The honey comes out of her beehive hair, bees included.",
+      "summary": "A twenty-one-second commercial, one of three for Shrimp Detective Volume 3. Doreen does not look up: fresh honey straight from the waitress, bees included, slow food, slower service. One customer has cobwebs. He ordered spaghetti yesterday, and he gets it — this time Shrimp Detective is the spaghetti, his own hat landing on top, while Melikoi cooks in the hatch in a paper hat with the price tag still on. \"Order up.\" (Film: Doreen's Diner.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Doreen's Diner",
+      "url": "https://www.youtube.com/watch?v=6p3ILDaxBxE&list=PLNmQumVO6xuE",
+      "videoId": "6p3ILDaxBxE"
+    },
+    {
+      "characterIds": [
+        91,
+        7,
+        67,
+        3,
+        57
+      ],
+      "film": "sole-mates-shoes",
+      "id": 74,
+      "number": 74,
+      "storyBits": "Volume 3 commercial. Pig Man and Granny are tied for life by one red shoe each. Shrimp and Melikoi agree on exactly one thing.",
+      "summary": "A twenty-one-second commercial, one of three for Shrimp Detective Volume 3. Every shoe is sold single; the other one belongs to a stranger, and the salesman, in a pink suit with a heart in the buttonhole, cries on everybody and is sure you are meant for each other. Pig Man gets Granny, tied for life. Shrimp Detective gets Melikoi, in the matching shoe. Bullet and eye beams arrive together, so the salesman is a double portion — the only thing the two have ever agreed on. \"Matchmaking is a crime.\" \"They do fit, though.\" (Film: Sole Mates Shoes.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Sole Mates Shoes",
+      "url": "https://www.youtube.com/watch?v=fv3TEckhNAg&list=PLNmQumVO6xuE",
+      "videoId": "fv3TEckhNAg"
+    },
+    {
+      "characterIds": [
+        28,
+        59,
+        90
+      ],
+      "film": "how-do-i-look",
+      "id": 75,
+      "number": 75,
+      "storyBits": "Eye Witness can be talked out of what he saw. The Cyclops's politeness remains a laundry hazard.",
+      "summary": "The blind Cyclops needs one clean shirt, and Madame Hem's shop has a runway where the fitting rooms should be. Every time he asks Eye Witness \"How do I look?\", the question comes out as pastrami and nutmeg and ruins the outfit. Eye Witness saw that — that is his eye — then, under pressure, saw nothing, no stains, a clean shirt. You stain it, you buy it. (Film: How Do I Look?)",
+      "threadIds": [],
+      "title": "How do I look?",
+      "url": "https://www.youtube.com/watch?v=Sb2PgZCcRMU&list=PLNmQumVO6xuE",
+      "videoId": "Sb2PgZCcRMU"
+    },
+    {
+      "characterIds": [
+        18,
+        34,
+        68
+      ],
+      "film": "mess-him-up",
+      "id": 76,
+      "number": 76,
+      "storyBits": "Spaghetti Hands fights with spaghetti. The Gym Guy commentates like it is a title bout.",
+      "summary": "Spaghetti Hands wants his wallet back, so he and the frog boss settle it with their fists. His are spaghetti. The Gym Guy happens to walk past and thinks it is the greatest fight he has ever seen, more so with every limp hit: mess him up, show him the pain, one punch — it was seven. Nobody taught him that. He plays the piano. (Film: Mess Him Up.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Mess him up",
+      "url": "https://www.youtube.com/watch?v=-avso8EELsU&list=PLNmQumVO6xuE",
+      "videoId": "-avso8EELsU"
     }
   ],
   "threads": [
@@ -2926,7 +3190,15 @@
         61,
         62,
         63,
-        64
+        64,
+        67,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        76
       ],
       "id": 11,
       "status": "confirmed",
@@ -2962,7 +3234,8 @@
         12,
         23,
         24,
-        25
+        25,
+        70
       ],
       "id": 6,
       "status": "confirmed",
@@ -3028,19 +3301,19 @@
       "title": "Market Price"
     },
     {
-      "film": "how-do-i-look",
-      "note": "The blind Cyclops needs one clean shirt, and Madame Hem's shop has a runway where the fitting rooms should be. Every time he asks Eye Witness \"How do I look?\", the question comes out as pastrami and ruins the outfit. One tear floods the shop, and a snail gets away with a suit. Not on the playlist yet.",
-      "title": "How Do I Look?"
+      "film": "please-hold",
+      "note": "Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not on the playlist yet.",
+      "title": "Please Hold"
+    },
+    {
+      "film": "an-arm-and-a-leg",
+      "note": "Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. Not on the playlist yet.",
+      "title": "An Arm and a Leg"
     },
     {
       "film": "arms-length",
       "note": "Business Meh, who cries when anything is an arm away, returns a grabber to Mega Mart because you have to hold it. The counter is six feet from the line, and Todd can't come around it, so Meh cries until the counter floats to him. The receipt is in his own pocket. That is also too far. Not on the playlist yet.",
       "title": "Arm's Length"
-    },
-    {
-      "film": "shrimp-dance",
-      "note": "Shrimp Detective tries to start a dance craze at a bus stop, and the whole town joins in, because his calls are the things he shouts at suspects. Then his poster falls off the sign under it: NO LOITERING. He has to shoot his whole troupe on the beat. Mr. Noon, who really is waiting for the bus, is left. Not on the playlist yet.",
-      "title": "The Shrimp Dance"
     }
   ]
 }

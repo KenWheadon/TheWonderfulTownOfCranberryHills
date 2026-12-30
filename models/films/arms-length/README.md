@@ -2,7 +2,7 @@
 
 Business Meh cries when anything is an arm away, so he bought a grabber. Now he is returning it to Todd at Mega Mart, because you have to hold it. The counter is six feet away.
 
-Not on the playlist yet. This is the draft cut, with stand-in voices. Watch it here: [arms-length.mp4](arms-length.mp4), 1:41, 960x540.
+Not on the playlist yet. This is the approved cut. Todd's "Next." is his real voice, the rest are stand-ins. Watch it here: [arms-length.mp4](arms-length.mp4), 1:41, 960x540.
 
 ## Set it up
 
@@ -29,7 +29,7 @@ python film.py board --shot S01
 |---|---|---|
 | Business Meh | `m1` to `m10` | Kokoro stand-in, `am_liam` + `bm_fable`. His real voice is ElevenLabs, Patrick, `QfWDA4yqzh5toI9L6KNS` |
 | Todd, "Next." | `t1`, `t5`, `t10` | His real voice: ElevenLabs, model `eleven_v3`, `RIxlkEgVTlW2XuYWyYjL`, prompt `Next.` One take, used three times |
-| Todd, the other lines | `t2` to `t4`, `t6` to `t9` | Kokoro stand-in, `bm_george`, until they are recorded in his real voice |
+| Todd, the other lines | `t2` to `t4`, `t6` to `t9` | Kokoro stand-in, `bm_george` |
 
 The stand-in takes of "Next." and their word timings are kept in [`vo/stand-ins/`](vo/stand-ins/).
 

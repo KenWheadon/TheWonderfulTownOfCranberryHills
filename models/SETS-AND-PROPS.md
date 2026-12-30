@@ -19,6 +19,10 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Country road with a billboard, trees and sky, all made in code | `sets.py`, `lrset.py` | lunch-run |
 | Shop street by day that can run downhill | `town.town()` | lunch-run |
 | Shop street by day with a bus stop: a bench, a sign on a pole, names on the shops as you like, and an open manhole | `place.stop()`, `place.street()`, `place.manhole` | shrimp-dance |
+| A little house in a garden that rises, sinks into its own pond and flips, with a board for the mortgage rate and a kitchen that can fill with water and turn over, all made in code | `mortgage.house()`, `mortgage.ground()`, `mortgage.board()`, `mortgage.kitchen()` | an-arm-and-a-leg |
+| Doreen's Diner on karaoke day: a stage with a foil curtain, an amplifier, microphones, spots that take turns, and a karaoke screen whose words light up on the beat | `place.build()`, `place.screen()`, `place.stage()`; `place_n.py` | say-it-out-loud |
+| Police station: a desk with five telephones, a cell with a door that swings, a WANTED poster, DAYS SINCE THE LAST SONG | `place.station()` | please-hold |
+| Madame Hem's clothes shop, with less and less in it | `place.shop(gone=...)` | please-hold |
 | Laundromat | `laundro.py` | loose-change |
 | Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
 | Big store with a returns desk | `store.py` | return-window, arms-length |
@@ -107,6 +111,11 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Brass cash register with a flag, a receipt of any length, umbrellas that open, a shirt on a hanger, a shop mannequin | `shop.register`, `shop.receipt`, `shop.umbrella`, `shop.shirt`, `wear.dummy` | how-do-i-look |
 | One enormous tear, and the flood that comes out of it | `shop.tear`, `shop.Flood` | how-do-i-look |
 | A poster that curls, comes off and falls; a boombox whose lights keep time, on the ground or on the Snail | `place.Poster`, `place.Boombox` | shrimp-dance |
+| A spatula the size of a drawbridge; a garden breakfast table that gets nicer in five steps; water, spray and splash crowns | `mortgage.spatula`, `mortgage.table`, `mortgage.Water`, `mortgage.Spray`, `mortgage.Crown` | an-arm-and-a-leg |
+| Things for a fight: a wallet on a handkerchief, a protein shaker, sauce that stays on clothes and skin, steam out of the ears, a glow of flames, a comet's tail, a shock wave, lightning, cracks in the ground, a tracksuit top torn in half | `fight.py` | mess-him-up |
+| A hole in a wall in the shape of a frog; a dry cleaner's rail with coats in plastic bags, one of them with a frog in it | `fight.hole()`, `fight.cleaned()` | mess-him-up |
+| A floor of clouds that somebody flies through | `fight.clouds()` | mess-him-up |
+| A telephone at somebody's ear or in a hand like a microphone, with a cord that stretches across a room | `place.phone()`, `place.cord_between()` | please-hold |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -130,6 +139,10 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
 | Runway strut with a four on the floor beat, vibraphone waltz, surf guitar for a snail, made in code | how-do-i-look |
 | Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
+| Ukulele strut, slap bass and brass, and a slow waltz that gains an instrument each time the table does, made in code | an-arm-and-a-leg |
+| Boxing film orchestra that gets bigger with every hit and stops dead: strings, drums, brass, choir, made in code; Chopin on a piano | mess-him-up |
+| 1980s power ballad: electric piano, pads, guitars, a gated snare, from an amplifier and then from everywhere, made in code | say-it-out-loud |
+| Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |
