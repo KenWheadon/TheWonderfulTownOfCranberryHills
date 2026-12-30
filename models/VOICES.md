@@ -119,21 +119,21 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Security guard |  | `7Nn6g4wKiuh6PdenI9wx` |  | duty-free, on-my-break |
 | The Snail | Pauly | `OBLxU3DhFiBOh33EeRvi` |  | on-my-break, nobody-in-my-house, business-is-good |
 | The seagull | Pauly | `OBLxU3DhFiBOh33EeRvi` |  | nugget |
-| The Zebra | Frankie Slim | `eWmswbut7I70CIuRsFwP` |  | nobody-in-my-house |
+| The Zebra | Frankie Slim | `eWmswbut7I70CIuRsFwP` |  | nobody-in-my-house, off-the-table |
 | Pancake Man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` | manic | short-stack, cut again for an-arm-and-a-leg |
 | Office man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` |  | job-security |
 | Businessman in the diner |  | `caEnMOdY2i3Qam4WK9D4` |  | short-stack, business-meh |
 | Foodie |  | `TAYLCUPP8QbKEvsDVJnZ` |  | short-stack |
 | Ice shop owner |  | `TAYLCUPP8QbKEvsDVJnZ` |  | job-security |
 | Trucker |  | `BIDecpCwOWfm9O9hqJ2Q` |  | short-stack, business-meh |
-| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good, cut again for an-arm-and-a-leg |
+| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good, cut again for an-arm-and-a-leg, off-the-table |
 | Fire Chief |  | `U0xH5XqH9N0NawL9bdEo` |  | job-security |
 | Brenda (fire crew, restaurant manager) |  | `hgnWqggl2GuD6Xmc3ymR` | flat | job-security, nugget |
 | Business Meh's assistant |  | `hgnWqggl2GuD6Xmc3ymR` |  | business-meh |
 | Kevin |  | `wGkprrTXgBM5EC3Znt6U` | gleeful | job-security |
 | Baker |  | `UEw8Jol3Z7Kb3TdaL0BQ` |  | job-security |
 | Dispatcher |  | `fOHhBwjTJaMPR3NdVGeP` |  | job-security |
-| Business Meh | Patrick | `QfWDA4yqzh5toI9L6KNS` |  | business-meh, arms-length (stand-in) |
+| Business Meh | Patrick | `QfWDA4yqzh5toI9L6KNS` |  | business-meh, arms-length (stand-in), off-the-table |
 | Nug the nugget |  | `4NJLA7OQNVkeKe4jVdHw` |  | nugget |
 | Fry |  | `YUV6QMQkHFvJu0y8DX2t` | tired | nugget |
 | Dylan |  | `B6uUx2p7cRgxseOUyP6P` | checked out | nugget |

@@ -28,6 +28,7 @@ Compiled 2026-12-27 from Ken's dictation, the episode captions, and the scripts 
 - Farty Boys (the noisy man and the two officers), a bonus film with a song. Nothing is left open: Shrimp Detective withdraws the complaint.
 - Lunch Run (Pig Man). He is still in the sandwich, still rolling downhill, with two heads, and the new one is vegetarian. The Cheeto Clown is out two rugs and Manhole Man is out a lid.
 - Blind Spot (Dry Eye Eel). He has no eyes: one he ate, the other is on the floor at the eye doctor's. He ran out after himself, with the green gummy bear from ep. 27 still on his back.
+- Off the Table (the Zebra). He has his lamp back and no house. Business Meh has the house, the $20 and the case of money.
 - Rug Pull 3: The Omega Thread is now published as episode 45, Omega thread.
 
 ## Added 2026-12-28

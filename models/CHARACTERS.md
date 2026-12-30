@@ -21,7 +21,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
 | Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh; the boss in mess-him-up, with better eyelids |
 | The Snail | `snail.Snail`, what he steals `loot.py`; on the ground with a shop on his back `place.snail()` | business-is-good; robbing a shop in please-hold, with somebody's wallet in mess-him-up |
-| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good |
+| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good, off-the-table |
 | Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh, arms-length (Todd) |
 | Blind Cyclops | `cyclops.cyclops()` | second-opinion, time-out |
 | Daniel | `cast.json`, built by `character.Human` | mane-street |
@@ -31,12 +31,13 @@ Each entry gives the code that builds the character and the film to copy it from
 
 | Character | Code | Copy from |
 |---|---|---|
-| Business Meh, the giant hairless cat | `cat.meh()`, his slime `slime.py` | business-meh, arms-length |
+| Business Meh, the giant hairless cat | `cat.meh()`, his slime `slime.py`; slime that runs over the edge of a table `wash.Curtain`, talking with his hands `shots.wavy()` | business-meh, arms-length, off-the-table |
+| Business Meh's assistant, plum suit and short afro | `film.make('a')`, from `uniform.man()` | off-the-table |
 | Nug the nugget, Fry | `nug.Nug`, `nug.Fry` | nugget |
 | The seagull | `gull.Gull` | nugget |
 | Dylan and Brenda, restaurant crew | `staff.dylan()`, `staff.brenda()` | nugget |
 | Pancake Man | `pancakeman.py`, class `Stack` | short-stack; with a coffee, floating or upside down, `pancake()` in `mortgage_acts.py`, an-arm-and-a-leg |
-| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg |
+| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg; one arm or leg that moves by itself `deal.Limb`, off-the-table |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
 | The delivery man, brown uniform, PRONTO on his chest, a clipboard | `house.delivery()`, `house.clipboard()`, `house.pillow()` | housewarming |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food, mess-him-up |
