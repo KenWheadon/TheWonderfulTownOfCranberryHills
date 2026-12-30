@@ -33,6 +33,12 @@ def one(a):
     w, h = round(7.125 * dpi), round(10.25 * dpi)
     if (w, h) != im.size: im = im.resize((w, h), Image.LANCZOS)
     b = io.BytesIO(); im.save(b, 'JPEG', quality=q, optimize=True, dpi=(dpi, dpi)); return b.getvalue(), st
+def nofont(f):
+    """reportlab names Helvetica on every page although no page uses it. KDP wants every named font embedded, so the name comes out"""
+    import re, pikepdf
+    with pikepdf.open(f, allow_overwriting_input=True) as d:
+        for p in d.pages: p.Contents = d.make_stream(re.sub(rb'BT /F1 .*?ET', b'', p.Contents.read_bytes(), flags=re.S)); d.make_indirect(p.Resources); p.Resources = pikepdf.Dictionary({k: v for k, v in p.Resources.items() if k != '/Font'})
+        d.remove_unreferenced_resources(); d.save(f)
 if __name__ == '__main__':
     OUT, DPI, Q = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); bad = plan.check() + [f'missing: {where(p)}' for p in plan.PLAN if where(p) and not os.path.exists(where(p))]
     slots = [p['key'] for p in plan.PLAN if p['kind'] == 'open']
@@ -49,4 +55,4 @@ if __name__ == '__main__':
             elif p['kind'] == 'bk' and p['key'] in ('title', 'contents', 'case1', 'ad-1', 'ad-2', 'tally', 'lineup1', 'case2', 'teaser', 'author', 'thanks', 'sfx1'): t = dict(title='Title', contents='Contents', case1='Case reports', tally='Spaghetti tally', lineup1='The line-up', case2='Case reports, 10 to 12', teaser='Next time', author='About the author', thanks='Thank you', sfx1='How loud is that noise?').get(p['key'], 'Classifieds')
             if t: c.bookmarkPage(f'p{i}'); c.addOutlineEntry(t, f'p{i}', 0)
             c.showPage(); count[st] = count.get(st, 0) + 1; log.append(dict(page=p['page'], stands_for=p['span'], kind=p['kind'], what=str(p['key']), file=os.path.relpath(where(p), plan.M) if where(p) else None, number=st))
-    c.save(); json.dump(dict(total=plan.TOTAL, in_this_pdf=len(plan.PLAN), open_slots=slots, rough=[x['title'] for x in plan.CHAPTERS if plan.is_rough(x)], numbers=count, pages=log), open(HERE + '/log.json', 'w'), indent=1); print(len(plan.PLAN), 'pages in the PDF,', plan.TOTAL, 'in the planned book', count)
+    c.save(); nofont(OUT); json.dump(dict(total=plan.TOTAL, in_this_pdf=len(plan.PLAN), open_slots=slots, rough=[x['title'] for x in plan.CHAPTERS if plan.is_rough(x)], numbers=count, pages=log), open(HERE + '/log.json', 'w'), indent=1); print(len(plan.PLAN), 'pages in the PDF,', plan.TOTAL, 'in the planned book', count)
