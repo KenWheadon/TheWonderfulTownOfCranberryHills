@@ -84,6 +84,9 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Slices of pastrami or pickle that hit the camera, a rag that wipes it, fluffy money out of a dryer | `ads2.sudsextras`, `ads2.pickle`, `ads2.fluffy` | suds-and-duds, first-national-bank |
 | Silver lids that lift, a book on a grill with flames, a loan stamp | `ads2.cloche`, `ads2.ledger`, `ads2.grill`, `ads2.flames`, `ads2.stamp` | first-national-bank |
 | Hot, cold, flat and giant ducks; coats on a rail | `ads2.ducks`, `ads2.rail` | garys-snacks, suds-and-duds |
+| Honey that runs out of a beehive, a stack of pancakes, bees that settle on somebody, cobwebs between any three points | `v3.pancakes`, `v3.web`, `pour` and `beeson` in `v3.extras` | doreens-diner |
+| A wall of shoeboxes that bursts, one red shoe on anybody, a bow between two moving shoes, two curtains that open | `v3.shoebox`, `v3.one_shoe`, `v3.shop`, `laces` in `v3.extras` | sole-mates-shoes |
+| A magnifying glass with a huge eye in it, a stamped case file, a handbag, a plinth with a rope | `v3.magnifier`, `v3.solved`, `v3.handbag`, `v3.lair` | melikoi-also-a-detective |
 | Eye beams that bend and bounce | `mel.Beams` | served-cold |
 | Flying chips, a sea of chips | `chips.py` | the-bowl |
 | Rubble, dust, flying rugs, diamond hands | `fx.py` | rugnarok |

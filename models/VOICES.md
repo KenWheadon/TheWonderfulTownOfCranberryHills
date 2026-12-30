@@ -101,10 +101,10 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Bowl announcer |  | `GajVvhZvi2sVN7lYuhtB` |  | the-bowl |
 | FBI lead agent |  | `M9UAxraM2w5tCjpOaIB0` |  | the-bowl |
 | FBI agent one |  | `MYiFAKeVwcvm4z9VsFAR` |  | the-bowl |
-| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint, shrimp-dance |
+| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint, shrimp-dance, melikoi-also-a-detective, doreens-diner, sole-mates-shoes |
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
 | Eye Witness | Timmy - Anxious Nerd | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair, i-saw-that, how-do-i-look |
-| Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold |
+| Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold, melikoi-also-a-detective, sole-mates-shoes |
 | Spaghetti Hands | Charlie | `V1ThYH2bR7pWHIpXpKPj` |  | finger-food |
 | Salandra |  | `JaagUurP1dmW3WscoJ79` |  | second-opinion |
 | Hot dog vendor |  | `v54DUrx2qPTkyzeYbsyW` |  | second-opinion |
@@ -201,6 +201,8 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Gary, selling | `af_aoede+af_sky` | .90 to 1.05 | -3, pushed | garys-snacks, made with [`say_ads.py`](films/garys-snacks/film/say_ads.py) |
 | Dot, selling | `af_bella+bf_lily` | .95 to 1.10 | +1, pushed | suds-and-duds, made with `say_ads.py` |
 | Brenda the Teller, selling | `af_bella+af_sky` | .90 to 1.00 | -2, flat | first-national-bank, made with `say_ads.py` |
+| Doreen, selling | `af_sarah+af_kore` | .80 to 1.00 | -1 | doreens-diner, made with [`vo3.py`](films/doreens-diner/film/vo3.py) |
+| The Sole Mates salesman | `am_michael` .6 + `bm_fable` .4 | .85 to .92 | shouted, with a wobble | sole-mates-shoes, made with [`vo3.py`](films/sole-mates-shoes/film/vo3.py) |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 

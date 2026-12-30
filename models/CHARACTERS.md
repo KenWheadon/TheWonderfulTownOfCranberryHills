@@ -15,7 +15,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Pig Man with a second head, or lying in a sandwich | `folk.pig_head()`, `folk.neck_tube()`; `prone_pose` in `film.py` | lunch-run |
 | Shrimp Detective | `shrimp.shrimp()`, revolver `shrimp.revolver()` | second-opinion |
 | Salandra, his wife | `opinion.salandra()`; as noodles, `home.Wife` | second-opinion |
-| Melikoi, the blue shrimp | `mel.melikoi()`, eye beams `mel.Beams` | second-opinion |
+| Melikoi, the blue shrimp | `mel.melikoi()`, eye beams `mel.Beams` | second-opinion; in a paper hat, `v3.melikoi(dict(cook=1))`, doreens-diner |
 | Dennis the moth lawyer | `moth.dennis()`, wings `moth.Wings` | second-opinion; eating the evidence in dennis-attorney-at-law |
 | Judge Berber, the Prosecutor | `gown.judge()`, `gown.prosecutor()` | second-opinion |
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
@@ -51,7 +51,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |
 | A man who sells spaghetti out of his coat | `market.dealer()`, `market.Coat` | market-price |
 | Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two; sitting on a bench in shrimp-dance |
-| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two; dancing in shrimp-dance |
+| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two; selling, doreens-diner; dancing in shrimp-dance |
 | The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`; as a man `film.py`, `specs` | hold-the-pastrami |
 | Madame Hem, who runs the clothes shop with the runway, with a tape measure round her neck | `wear.hem()` | how-do-i-look |
 | Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
@@ -78,10 +78,11 @@ Each entry gives the code that builds the character and the film to copy it from
 | Cookie jar with a gun in it, crayon hundred, fridge, hat peg, rope, handcuffs, ironing board, iron, crime scene tape, and the wind as spaghetti | `arrest.py`; the house with a street window that empties, `home18.room(gone=0..4)` | manga chapter 18, `manga/source/film18` |
 | Supermarket shelves, price tags, ketchup, eggs, spaghetti boxes, a pyramid of beans, his shopping list | `shop.py` | manga chapter 17 |
 | Giant plush bear | `park.bear()` | manga chapter 11 |
-| Granny, gym guy | `folk.granny()`, `folk.gymbro()` | second-opinion |
+| Granny, gym guy | `folk.granny()`, `folk.gymbro()` | second-opinion; Granny in a long skirt, `v3.granny()`, sole-mates-shoes |
 | Navy SEALs | `people.seal()` | omakase |
 | FBI agents | `crew.py` | the-bowl |
 | Businessman, foodie, trucker in the diner | `cust.py` | business-meh |
+| The Sole Mates salesman, in pink and in tears | `v3.seller()` | sole-mates-shoes |
 | Officers, guards, mall cop | `uniform.py` | business-meh |
 
 ## In the avatar films

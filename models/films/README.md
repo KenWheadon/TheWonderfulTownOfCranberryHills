@@ -55,7 +55,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 
 ## Commercials
 
-12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the last three with Volume 2. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
+12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the next three with Volume 2, the last three with Volume 3. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
 
 | Film | Shots | Length | Business | Story | How Shrimp Detective comes in |
 |---|---|---|---|---|---|
@@ -65,6 +65,9 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Gary's Snacks](garys-snacks/) | 8 | 0:18 | Gary's Snacks | A vending machine sells hot, cold, diet and family size ducks, and says that there are no complaints. For Volume 2. Approved by Ken, not published yet, with the video in the folder. | He is one of the goods: his coat is behind the ducks from the start, and he shoots from inside the machine |
 | [Suds & Duds](suds-and-duds/) | 8 | 0:20 | Suds & Duds | A laundromat gets pastrami out of shirts, washes dirty money extra fluffy, and asks no questions. For Volume 2. Storyboard approved by Ken, not published yet, with the video in the folder. | He is one of the coats on the rail, in every shot, until he turns round |
 | [First National Bank](first-national-bank/) | 8 | 0:20 | First National Bank | A bank teller who never blinks keeps savings warm, pays interest in pickles and cooks the books on a grill. For Volume 2. Storyboard approved by Ken, not published yet, with the video in the folder. | He is under the second lid on the counter, which nobody mentions |
+| [Melikoi, Also a Detective](melikoi-also-a-detective/) | 9 | 0:22 | Melikoi, also a detective | Melikoi solves every case the same day, because he did it, with his eye beams. For Volume 3. Storyboard approved, not published yet, with the video in the folder. | He is the statue in Melikoi's shrine to him, from the first shot |
+| [Doreen's Diner](doreens-diner/) | 11 | 0:21 | Doreen's Diner | A waitress sells fresh honey out of her own beehive, bees included, and very slow service. For Volume 3. Storyboard approved, not published yet, with the video in the folder. | He is the customer the camera flies past, waiting so long that he has cobwebs. This time he is the spaghetti: the cook is Melikoi |
+| [Sole Mates Shoes](sole-mates-shoes/) | 9 | 0:21 | Sole Mates Shoes | A salesman in tears sells single shoes and finds you the stranger who has the other one. For Volume 3. Storyboard approved, not published yet, with the video in the folder. | He is the prize behind a game show curtain, with Melikoi behind the other |
 
 ## Avatar films
 
