@@ -155,7 +155,7 @@ def riser(t,d,m0=50,m1=74,g=.05): x=X(d); f=hz(m0)*2**((m1-m0)/12*(x/d)**1.6); p
 def trem(ms,d,t,g,a=.4): x=X(d); [put(mu,strg(m,d,1.,a)*(.55+.45*np.sin(2*pi*11*x+i)),t,g,(-.3,.3,0,.1)[i%4]) for i,m in enumerate(ms)]
 # ---- shot by shot
 muzak(T('S02'),T('S03'),.10); muzak(T('S03',1.28),T('S05'),.06); muzak(T('S06'),T('S09'),.09); muzak(T('S10'),T('S10',2.6),.05); muzak(T('S11'),T('S13'),.09)
-strut(0.,T('S02',.0),.80,1.,112.,.012); strut(T('S03'),T('S03',1.26),.80,1.,112.,.01,8)
+strut(0.,T('S02',.0),.62,1.,112.,.012); strut(T('S03'),T('S03',1.26),.60,1.,112.,.01,8)
 [pad(T('S01',.30+.52*k),.34,.1) for k in range(7)]; [creaky(T('S01',.2+1.*k),.4,.03,.1) for k in range(3)]
 [pad(T('S03',q),.8,.1) for q in(.20,.72,1.22)]; put(mu,pizz(50),T('S03',1.42),.25)
 put(mu,pizz(45),T('S04',.05),.20); creaky(T('S04',1.2),1.6,.10,.2)
@@ -188,9 +188,9 @@ weepv(T('S23',.05),T('S24'),.85,1,.012); [drip(T('S23',q),.25,p) for q,p in((1.5
 clatter(T('S24',1.28),.18); [click(T('S24',q),.75) for q in(2.00,2.17,2.30,2.46)]
 # the bomb
 for k in range(7): tok(T('S25',.10+.44*k),.16+.02*k,2600 if k%2 else 2100,.2)
-for k in range(4): tok(T('S26',.05+.36*k),.32,2600 if k%2 else 2100,.2)
-for q in(.3,1.1,1.8,2.4,2.9): heart(T('S25',q),.40)
-for q in(.25,.72,1.15): heart(T('S26',q),.55)
+for k in range(4): tok(T('S26',.05+.36*k),.16,2600 if k%2 else 2100,.2)
+for q in(.3,1.1,1.8,2.4,2.9): heart(T('S25',q),.24)
+for q in(.25,.72,1.15): heart(T('S26',q),.26)
 trem((74,75),3.3,T('S25',.1),.030,2.4); trem((74,75,81),1.6,T('S26',0),.036,.1); put(mu,low(38,4.6,1.,1.)if 0 else strg(38,4.7,1.,1.),T('S25',.1),.07); creaky(T('S25',.2),2.6,.05,.3); breath(T('S26',.03),1.2)
 click(T('S25',2.98),.40,.0); trem((74,75,81),.62,T('S27',.0),.036,.02); paper(T('S27',.45),.85,.55); out_(T('S27',1.27),T('S27',1.33))
 [put(mu,choir(m,1.1,.08,.35),T('S27',1.36),.075) for m in(62,66,69,74)]; [put(mu,glk(m,1.4),T('S27',1.36+.07*i),.06) for i,m in enumerate((86,90,93,98))]; x=X(.5); put(fx,fade(filt(noise(.5),500,3000)*np.sin(pi*x/.5)**.6,.02,.15),T('S27',1.50),.09)

@@ -15,7 +15,7 @@ def aim(p,q,roll=0):
     d=(V(q)-V(p)).normalized(); x=d.cross(V((0,0,1))).normalized(); z=x.cross(d); m=Matrix((x,d,z)).transposed().to_4x4()@Matrix.Rotation(math.radians(roll),4,'Y'); m.translation=V(p); return m
 def tag(e,at=(0,.30,-.03),k=1.):
     c=mat('TagCard',(.95,.80,.10),.6); i=mat('TagInk2',(.03,.03,.035),.5); r=mat('TagRed2',(.72,.02,.02),.45); g=root('tagr'); g.parent=e; g.location=at
-    L=[prim('box',V((0,0,-.085)),(.004,.150,.095),c,bevel=.001),prim('cyl',V((0,0,-.016)),(.003,.003,.05),i)]
+    L=[prim('box',V((0,0,-.085)),(.004,.150,.095),c,bevel=.001),prim('cyl',V((0,0,.007)),(.003,.003,.096),i)]
     for s,rz in((1,90),(-1,-90)):
         for t,z,sz,m in(('THE',-.062,.013,i),('REACHER',-.084,.0285,r),('NEVER REACH AGAIN',-.107,.0118,i),('$9.99',-.124,.0125,r)): L.append(S.text(t,(s*.0026,0,z),sz,m,(90,0,rz),.0003))
     par(g,L); g['tag']=1; return g

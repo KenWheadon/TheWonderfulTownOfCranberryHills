@@ -67,6 +67,7 @@ def build(shot,mode,frames):
     for w,d_ in shot.get('who',{}).items():
         d_.setdefault('blinks',auto_blinks(sid,w,shot['s'])); h=make(w); kw={x:d_[x] for x in('time','t0','look','lean','floor','z','root','hands','pin','path','plant','fling','face_') if d_.get(x) is not None}
         if d_.get('z',0)<-.2: kw['post']=SH.sit
+        if 'post' in d_: kw['post']=d_['post']
         if isinstance(kw.get('lean'),(int,float)): kw['lean']=(lambda k:lambda t:(k+.6*math.sin(t*1.7),0))(kw['lean'])
         if isinstance(kw.get('lean'),list): kw['lean']=(lambda k:lambda t:(ev(k,t)[0]+.7*math.sin(t*1.7),ev(k,t)[1]))(kw['lean'])
         a=X.Actor(h,d_['clip'],at=d_.get('at',(0,0)),yaw=d_.get('yaw',0),**kw); v=a.c.sample(a.ct(d_.get('t_face',0)))[1][0]@np.array([0,-1,0]); a.turn=-(math.atan2(v[1],v[0])+math.pi/2); a._memo.clear(); a.d=d_; A[w]=a

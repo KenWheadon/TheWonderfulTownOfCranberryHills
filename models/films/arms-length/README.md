@@ -2,7 +2,7 @@
 
 Business Meh cries when anything is an arm away, so he bought a grabber. Now he is returning it to Todd at Mega Mart, because you have to hold it. The counter is six feet away.
 
-Not on the playlist yet. This is the draft cut, with stand-in voices. The film is still being rendered.
+Not on the playlist yet. This is the draft cut, with stand-in voices. Watch it here: [arms-length.mp4](arms-length.mp4), 1:41, 960x540.
 
 ## Set it up
 

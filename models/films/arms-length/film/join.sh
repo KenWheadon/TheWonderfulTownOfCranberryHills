@@ -21,7 +21,7 @@ def measure(d,a,b,al,k=9):
 def cap(d,x,al,xy,z=38,an='mm'): d.text(xy,x,font=FT('ExtraBold',z),anchor=an,fill=YL(min(1,al)),stroke_width=5,stroke_fill=BK(min(1,al)))
 def lines(d,sid,x,t,al):
     if sid=='S09': cap(d,x,al,(480,506))
-    if sid=='S10': measure(d,(412,372),(652,372),al); cap(d,x,al,(532,336),32)
+    if sid=='S10': measure(d,(404,372),(664,372),al); cap(d,x,al,(534,336),32)
     if sid=='S22': measure(d,(478,268),(478,448),al); cap(d,x,al,(480,506))
     if sid=='S36': measure(d,(362,262),(468,262),al); cap(d,x,al,(480,506))
 Image.new('RGB',WH,(12,8,12)).save('out/title/black.png')

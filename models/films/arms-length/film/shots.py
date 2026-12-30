@@ -19,6 +19,18 @@ def P(x,y,yaw=0,p=0.,lean=2.,**k):
 def sit(t,s,G,P):
     """thighs forward, shins down"""
     for S_ in('Left','Right'): r=Matrix.Rotation(math.radians(-82),3,'X'); s._turn(G,P,S_+'UpLeg',r); s._turn(G,P,S_+'Leg',r.inverted())
+def halt(t1,t2,line=None):
+    """walks, then stops: the foot that is down at t1 stays where it is, the legs come to a stand by t2"""
+    I=Matrix.Identity(3)
+    def post(t,s,G,P):
+        if t<=t1: return
+        G1,P1=s.solve(t1); foot=min(('LeftFoot','RightFoot'),key=lambda b:P1[b].z); w=(t-t1)/(t2-t1); w=max(0,min(1,w)); w=w*w*(3-2*w)
+        for S_ in('Left','Right'):
+            for b in('UpLeg','Leg','Foot','ToeBase'):
+                b=S_+b; G[b]=G[b].to_quaternion().slerp(I.to_quaternion(),w).to_matrix(); p=s.parent[b]; P[b]=P[p]+G[p]@(s.head[b]-s.head[p])
+        d=P1[foot]-P[foot]; d.z=min(d.z*(1-w)+w*(s.head[foot].z-P[foot].z),9)
+        for b in P: P[b]=P[b]+d
+    return post
 def at(p,w=.95): return lambda t:(V(ev(p,t)),ev(w,t))
 def C(at,look,lens,focus,fstop=5.6,**k): return dict(at=at,look=look,lens=lens,focus=focus,fstop=fstop,**k)
 def TR(x,y,z,yaw=0,p=0,r=0): return Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(yaw),4,'Z')@Matrix.Rotation(math.radians(p),4,'X')@Matrix.Rotation(math.radians(r),4,'Y')
@@ -61,7 +73,7 @@ def Q_(b=(.10,-3.05),k=(-.05,-3.95),f=(.15,-4.85),**kw):
     if f: o['f']=P(*f,180,1.7,face=dict(bored=.5))
     o.update(kw); return o
 def COVER(q):
-    lo=(.22,.05,-.46); up=(-.045,.365,-.045); q['b']['hands']=hands(R=H((.12,.30,-.16),(-.35,1,.15),(-1,0,0),62),L=H([(0,lo),(.5,lo),(1.05,(.0,.36,.0)),(1.25,up),(9,up)],[(0,(0,.3,-1)),(.5,(0,.3,-1)),(1.05,(-.8,.6,0)),(9,(-.8,.6,-.05))],[(0,(-1,0,0)),(.5,(-1,0,0)),(1.05,(0,0,-1)),(9,(0,0,-1))],16)); return q
+    lo=(.22,.05,-.46); up=(.018,.445,-.055); q['b']['hands']=hands(R=H((.12,.30,-.16),(-.35,1,.15),(-1,0,0),62),L=H([(0,lo),(.5,lo),(1.05,(.02,.41,.02)),(1.25,up),(9,up)],[(0,(0,.3,-1)),(.5,(0,.3,-1)),(1.05,(-.9,.4,0)),(9,(-.95,.30,-.06))],[(0,(-1,0,0)),(.5,(-1,0,0)),(1.05,(0,0,-1)),(9,(0,0,-1))],16)); return q
 WET=lambda x=.75,y=-1.05,yaw=-14:('wet',still(x,y,0,yaw),{})
 def bob(x,y,z,yaw,p=0.,vx=0.,vy=0.,tip=9):
     return lambda t,R:TR(x+vx*t,y+vy*t,z+.025*sin(t*2.2+p),yaw+10*sin(t*.9+p),tip*sin(t*1.7+p),tip*.7*sin(t*1.3+p+1))
@@ -108,8 +120,8 @@ SHOTS=[
   cam=C([(0,(-.95,2.45,2.0)),(3.8,(-.75,2.25,1.90))],[(0,(.12,-2.2,1.0)),(3.8,(.12,-2.0,1.03))],25,'m',5.6)),
  dict(id='S02',s=1.7,name='TODD',size='medium close-up',board=[.7],set='store',far=False,what='Todd, the returns clerk. Todd: "Next."',vo=[('t1',.35)],who=dict(t=T_(look=at((0,-2,1.5),.6))),
   cam=C((.18,-.62,1.50),(.02,1.1,1.47),50,'t',4.)),
- dict(id='S03',s=1.9,name='THE LINE',size='low close-up',board=[1.2],set='store',what='Two bare paws walk up and stop exactly at the yellow line. It says WAIT HERE.',who=dict(m=dict(clip='07_01',t0=.05,time=[(0,.05),(1.05,1.35),(1.25,1.42),(1.9,1.44)],at=(.38,-3.35),yaw=180,t_face=1.2,lean=3,face={}),**Q_()),tail=True,
-  cam=C((.95,-.62,.17),(-.02,-2.05,.23),36,(0,-2.0,.05),4.)),
+ dict(id='S03',s=1.9,name='THE LINE',size='low close-up',board=[1.2],set='store',what='Two bare paws walk up and stop exactly at the yellow line. It says WAIT HERE.',who=dict(m=dict(clip='07_01',t0=.05,time=[(0,.05),(1.05,1.35),(1.25,1.42),(1.9,1.44)],at=(.20,-3.88),yaw=180,t_face=1.2,lean=3,face={},plant=True,post=halt(.9,1.45)),**Q_()),tail=True,
+  cam=C((.95,-.62,.19),(.0,-2.02,.19),44,(0,-2.0,.05),4.)),
  dict(id='S04',s=3.3,name='BUSINESS',size='medium shot',board=[.75,2.2],set='store',what='Meh: "Business. I\'m returning this." The thing hangs from his paw.',vo=[('m1',.25),('m2',1.45)],who=dict(m=M_(look=at((0,1.1,1.55),.8)),**Q_()),props=[GR],
   cam=C((.50,.45,1.50),(.02,-2.0,1.34),36,'m',4.)),
  dict(id='S05',s=2.1,name='THE REACHER',size='close-up',board=[1.],set='store',far=False,what='It is a grabber, for reaching things that are out of reach. The tag: THE REACHER. NEVER REACH AGAIN. $9.99.',props=[('grabber',lambda t,R:Matrix.Translation((0,-1.7,1.05))@Matrix.Rotation(math.radians(-90+3*sin(t*2.6)),4,'Z')@Matrix.Rotation(math.radians(-8+2*sin(t*2.1)),4,'X'),{'jaw':lambda t:.5+.0*t})],
@@ -153,8 +165,8 @@ SHOTS=[
   cam=C((-.05,-.95,1.42),(-.10,-1.9,1.31),58,(-.1,-1.82,1.36),5.),**NEAR),
  dict(id='S23',s=2.4,name='SO FAR AGAIN',size='extreme close-up',board=[1.6],what='Meh\'s eyes fill: "So... far."',vo=[('m7',.35)],who=dict(m=M_(look=at((0,-.4,1.9),.7),face=dict(sad=1,flat=1,frown=[(0,.4),(2,1)]))),weep=dict(cry=[(0,.5),(2.4,1.3)],snot_=.7,hang=[(0,.03),(2.4,.10)],floor=FL),sheets=[pond()],
   cam=C((.10,-1.10,1.62),MID('m',.04),58,'m',4.),**NEAR),
- dict(id='S24',s=2.8,name='CLICK CLICK',size='medium shot',board=[1.0,2.3],far=False,what='Todd looks at the level. Todd looks at the grabber. Todd picks it up. Click click.',who=dict(t=TN(look=at([(0,(1.2,-1.6,.5)),(.55,(1.2,-1.6,.5)),(.8,(.1,-1.3,1.)),(1.3,(.1,-1.3,1.)),(1.7,(-.2,-1.5,1.65)),(2.8,(-.2,-1.5,1.65))],.9),hands=hands(L=REST['L'],R=H([(0,(.24,.34,-.36)),(.8,(.24,.34,-.36)),(1.2,(.10,.44,-.34)),(1.35,(.10,.44,-.34)),(1.8,(.20,.32,-.08)),(2.8,(.20,.32,-.08))],[(0,(-.5,1,-.12)),(.8,(-.5,1,-.12)),(1.2,(0,1,-.1)),(1.4,(0,1,-.1)),(1.8,(0,.35,1)),(9,(0,.35,1))],[(0,(0,0,-1)),(.8,(0,0,-1)),(1.8,(-1,.1,0)),(9,(-1,.1,0))],[(0,8),(1.15,8),(1.3,64),(9,64)])))),
-  props=[('grabber',lambda t,R:PICK(t,R),{'jaw':[(0,0),(1.95,0),(2.05,1),(2.18,0),(2.32,1),(2.45,0)]})],sheets=[pond()],cam=C((-.35,-2.35,1.52),(0,-.5,1.38),40,'t',5.),**NEAR),
+ dict(id='S24',s=2.8,name='CLICK CLICK',size='medium shot',board=[1.0,2.3],far=False,what='Todd looks at the level. Todd looks at the grabber. Todd picks it up. Click click.',who=dict(t=TN(look=at([(0,(1.2,-1.6,.5)),(.55,(1.2,-1.6,.5)),(.8,(.1,-1.3,1.)),(1.3,(.1,-1.3,1.)),(1.7,(-.2,-1.5,1.65)),(2.8,(-.2,-1.5,1.65))],.9),hands=hands(L=REST['L'],R=H([(0,(.24,.34,-.36)),(.8,(.24,.34,-.36)),(1.2,(.10,.44,-.34)),(1.35,(.10,.44,-.34)),(1.8,(.16,.32,-.18)),(2.8,(.16,.32,-.18))],[(0,(-.5,1,-.12)),(.8,(-.5,1,-.12)),(1.2,(0,1,-.1)),(1.4,(0,1,-.1)),(1.8,(.42,.32,.85)),(9,(.42,.32,.85))],[(0,(0,0,-1)),(.8,(0,0,-1)),(1.8,(-1,.1,0)),(9,(-1,.1,0))],[(0,8),(1.15,8),(1.3,64),(9,64)])))),
+  props=[('grabber',lambda t,R:PICK(t,R),{'jaw':[(0,0),(1.95,0),(2.05,1),(2.18,0),(2.32,1),(2.45,0)]})],sheets=[pond()],cam=C((-.35,-2.35,1.50),(-.14,-.5,1.53),32,'t',5.),**NEAR),
  dict(id='S25',s=3.2,name='STEADY',size='close-up',board=[2.2],what='The claw crosses the last foot as if the pocket might go off.',who=dict(m=M_(look=at((-.35,-.7,1.98),.75),lean=-3,face=dict(eyes_down=.8,sad=.2,shock=.7,perk=.5)),t=TN(look=at((-.1,-1.8,1.25),.9),hands=hands(L=REST['L'],R=REACH(lambda t:CLAW25(t))))),props=[('grabber',AIM(lambda t:CLAW25(t)),{'jaw':[(0,.9),(2.7,.9),(3.1,.1)]})],sheets=[pond()],
   cam=C([(0,(.50,-1.06,1.44)),(3.2,(.42,-1.12,1.43))],(-.04,-1.72,1.40),42,(-.09,-1.78,1.38),5.),**NEAR),
  dict(id='S26',s=1.6,name='DO NOT BREATHE',size='extreme close-up',board=[.9],what='Meh holds his breath. His eyes cross.',who=dict(m=M_(look=at((0,-1.4,1.42),.5),lean=0,face=dict(full=[(0,.5),(1.6,1.)],shock=.8,perk=1.,eyes_down=.6,mm=.8),blinks=[])),sheets=[pond()],cam=C((.04,-1.04,1.64),MID('m',.05),62,'m',4.),**NEAR),

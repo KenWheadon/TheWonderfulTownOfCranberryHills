@@ -82,7 +82,7 @@ def pinstripe(s,name,meta):
 SUIT='outfit_toigo_male_double-breasted_suit'
 def meh():
     sh={**Q.shape('caucasian',.35,'average','max',.2),'stomach/stomach-pregnant-incr':1.}
-    def hide(s): B=C.to_blender(s.P)-[0,0,s.ground]; return ((B[:,2]>1.40)&(np.abs(B[:,0])<.14))|(B[:,2]<.075)
+    def hide(s): B=C.to_blender(s.P)-[0,0,s.ground]; return ((B[:,2]>1.40)&(np.abs(B[:,0])<.14))|(B[:,2]<.20)
     h=FO.Folk(dict(shape=sh,skin='skin_middleage_caucasian_male.jpg',expression_set='caucasian',expressions=CR.EX,base={},hide=hide,dress=[(SUIT,pinstripe,None)]))
     b=h.rig.data.bones; nk=b['Neck'].head_local; O=np.array((0,nk.y-.012,nk.z-.012)); lay=lambda P:np.asarray(P,float)*K+O; sk=skin()
     f=T_+'cat.pkl'
@@ -158,10 +158,10 @@ def meh():
             h_,t_=b[bn].head_local,b[bn].tail_local; d=(t_-h_).normalized(); o_=prim('sph',t_-d*.006,(.021,.021,.026),sk,bevel=0,seg=14); c_=bpy.ops.mesh.primitive_cone_add(radius1=.0042,depth=.022,vertices=10); c_=bpy.context.object; c_.data.materials.append(claw); c_.matrix_world=Matrix.Translation(t_+d*.012)@d.to_track_quat('Z','Y').to_matrix().to_4x4(); [at_(o_,q,np.full(len(o_.data.vertices),.3 if q=='pink' else 0)) for q in('inside','pink','fold')]; o_.data.attributes.new('rest','FLOAT_VECTOR','POINT').data.foreach_set('vector',np.array([tuple(x.co) for x in o_.data.vertices],np.float32).ravel()); h.rigid(bn,[o_],'tip'+Sd+fg); h.rigid(bn,[c_],'claw'+Sd+fg)
         # big bare paws
         a_=b[Sd+'Foot'].head_local; g=h.ground; x0=a_.x; y0=b[Sd+'ToeBase'].head_local.y; Ps=[]
-        fp=T_+f'paw{Sd}.pkl'
+        fp=T_+f'paw4{Sd}.pkl'
         if not os.path.exists(fp):
             from skimage.measure import marching_cubes
-            G=.0045; x=np.arange(-.10,.1001,G); y=np.arange(-.155,.20,G); z=np.arange(-.006,.17,G); X,Y,Z=[q.astype(np.float32) for q in np.meshgrid(x,y,z,indexing='ij')]; dy=a_.y-y0; d=ell(X,Y,Z,(0,-.020,.034),(.062,.085,.034)); d=smin(d,cone(X,Y,Z,(0,.0,.035),(0,dy+.005,.16),.040,.043),.04); d=smin(d,ell(X,Y,Z,(0,dy+.02,.028),(.038,.045,.030)),.03)
+            G=.0045; x=np.arange(-.10,.1001,G); y=np.arange(-.155,.20,G); z=np.arange(-.006,.17,G); X,Y,Z=[q.astype(np.float32) for q in np.meshgrid(x,y,z,indexing='ij')]; dy=a_.y-y0; d=ell(X,Y,Z,(0,-.020,.034),(.062,.085,.034)); d=smin(d,cone(X,Y,Z,(0,.0,.030),(0,dy-.002,.125),.036,.026),.035); d=smin(d,cone(X,Y,Z,(0,-.01,.036),(0,dy+.012,.040),.040,.037),.03); d=smin(d,cone(X,Y,Z,(0,dy+.004,.040),(0,dy-.004,.15),.036,.030),.03); d=smin(d,ell(X,Y,Z,(0,dy+.02,.030),(.038,.045,.030)),.03)
             for i in range(4): xx=(-.045,-.016,.016,.045)[i]; d=smin(d,ell(X,Y,Z,(xx,-.098+(.014 if i in(0,3) else 0),.024),(.0195,.038,.025)),.006)
             d=np.maximum(d,-Z+.001); d=d-.0025*np.sin(Z*2*pi/.022+Y*20)*np.clip((Z-.06)/.03,0,1); pv,pf,_,_=marching_cubes(d,0,spacing=(G,)*3); pickle.dump((pv+[x[0],y[0],z[0]],pf),open(fp,'wb'))
         pv,pf=pickle.load(open(fp,'rb')); W_=np.zeros((len(pv),len(h.bones)),np.float32); W_[:,h.bones.index(Sd+'Foot')]=1; tq=sst(-.03,-.07,pv[:,1]); W_[:,h.bones.index(Sd+'ToeBase')]=tq; W_[:,h.bones.index(Sd+'Foot')]=1-tq; o_=h.skinned('paw'+Sd,pv+[x0,y0,g],pf[:,::-1].tolist(),W_,sk,0,0); [at_(o_,q,np.zeros(len(pv))+(.35*(pv[:,1]<-.09) if q=='pink' else 0)) for q in('inside','pink','fold')]
