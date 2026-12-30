@@ -2,7 +2,7 @@
 
 Eighteen seconds of a break room. Gary, the vending machine who tried to hide his ducks on a first date, has stopped hiding them. Hot ducks, cold ducks, diet ducks and a family size, and no complaints. Then there is one complaint, and it is behind the ducks.
 
-One of the three commercials for Shrimp Detective Volume 2, with [Suds & Duds](../suds-and-duds/) and [First National Bank](../first-national-bank/). The business is one of those that advertise in Volume 1, and the last picture is the cover of Volume 2, "There's been a complaint." Ken approved the storyboard on Dec 29, 2026. How to make the next one: [the commercial guide](../../../COMMERCIAL-GUIDE.md).
+One of the three commercials for Shrimp Detective Volume 2, with [Suds & Duds](../suds-and-duds/) and [First National Bank](../first-national-bank/). The business is one of those that advertise in Volume 1, and the last picture is the cover of Volume 2, "There's been a complaint." Ken approved the storyboard and the finished video on Dec 29, 2026. How to make the next one: [the commercial guide](../../../COMMERCIAL-GUIDE.md).
 
 Watch it here: [garys-snacks-commercial.mp4](garys-snacks-commercial.mp4), 0:18, 1280x720. It is not published yet.
 

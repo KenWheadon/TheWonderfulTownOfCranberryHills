@@ -4,7 +4,7 @@ Twenty seconds at the counter. Brenda the teller never blinks and never raises h
 
 One of the three commercials for Shrimp Detective Volume 2, with [Gary's Snacks](../garys-snacks/) and [Suds & Duds](../suds-and-duds/). The business is one of those that advertise in Volume 1, and the last picture is the cover of Volume 2, "There's been a complaint." Ken approved the storyboard on Dec 29, 2026. How to make the next one: [the commercial guide](../../../COMMERCIAL-GUIDE.md).
 
-**In progress on Dec 29, 2026.** The storyboard, voices, code and sound are here and the pictures are being rendered. The video is not here yet.
+Watch it here: [first-national-bank-commercial.mp4](first-national-bank-commercial.mp4), 0:20, 1280x720. It is not published yet.
 
 ## Set it up
 
