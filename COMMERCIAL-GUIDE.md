@@ -1,6 +1,6 @@
 # How to make a Cranberry Hills commercial
 
-A 12 to 20 second advertisement for a business in the town, which is also a small Shrimp Detective film and a promotion for the book. The businesses are the ones with an ad in Shrimp Detective Volume 1.
+A 12 to 20 second advertisement for a business in the town, which is also a small Shrimp Detective film and a promotion for the book. The businesses are the ones with an ad in Shrimp Detective Volume 1. The commercial can be for Volume 1 or for Volume 2: only the book in the last picture changes, and for Volume 2 the last line can lean on its cover, "There's been a complaint."
 
 The model is the [Tony's Pizza commercial](models/films/tonys-pizza/). Ken's words on it: "perfect, amazing, it's great". This guide says what that film does, second by second, and why. **Copy the structure, not the surface.** No other ad needs spit, a mustache or a dive onto the floor. It needs its own version of each.
 
@@ -143,6 +143,8 @@ Places to look (Reading):
 - **He is one of the goods.** On the shelf, under the lid, on the hanger.
 - **He is part of the ad.** The happy customer who gives the testimonial, the "after" in before and after, the small print.
 - **He was only passing by,** and the seller starts it. (Dennis)
+
+Two of these are used: he was one of the ducks' neighbours inside the machine in [Gary's Snacks](models/films/garys-snacks/), and a coat on the rail in [Suds & Duds](models/films/suds-and-duds/). Under the lid is used too, in [First National Bank](models/films/first-national-bank/).
 
 Two tests. Could he be seen, on a second viewing, before he acts? And does the seller bring it on himself?
 

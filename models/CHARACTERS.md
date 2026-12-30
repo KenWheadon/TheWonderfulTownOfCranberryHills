@@ -56,13 +56,13 @@ Each entry gives the code that builds the character and the film to copy it from
 | Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
 | Disco Toad, warty and covered in mirror tiles | `toad.toad()`, `toad.twinkle()` | mood-lighting |
 | Hotel clerk in a red cap | `sets2.clerk()` | mood-lighting |
-| Gary the vending machine | `gary.Gary` | duck-machine |
+| Gary the vending machine | `gary.Gary` | duck-machine; selling ducks in garys-snacks |
 | Denise and the ducks | `ducks.Denise`, `ducks.Duck` | duck-machine |
 | Haunted Blender | `haunt.Haunt` | return-window |
 | Haunted toaster, fridge, washer, stove, microwave, kettle | `kitchen.py` | ghost-toasters |
 | The Gamer, the kicker | `cast.gamer()`, `cast.kicker()` | second-opinion |
 | Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company |
-| Dot, Nelson, Kaylee | `crowd.py` | loose-change |
+| Dot, Nelson, Kaylee | `crowd.py` | loose-change; Dot sells in suds-and-duds |
 | Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
 | Mr. Finley in his go-kart, Dry Eye Eel, as plain meshes for the manga | `town.guest()`, made by `avatars/bake_fin.py` and `bake_eel.py` | manga chapter 13, `manga/source/film13` |
 | Crab family and Manhole Man in a manga street | `town.crab()`, `town.snake()` | manga chapter 13 |
