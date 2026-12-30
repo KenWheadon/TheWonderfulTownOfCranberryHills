@@ -42,6 +42,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Market Price](market-price/) | 41 | 2:06 |  | Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not published yet, with the video in the folder. |
 | [Lunch Ends at Two](lunch-ends-at-two/) | 41 | 1:57 |  | Mr. Noon, a gunslinger with a clock for a head, wants a bowl of soup. Soup is ready at 2:00, lunch ends at 2:00, and he winds time back until he fits in between. Not published yet, with the video in the folder. |
 | [Mood Lighting](mood-lighting/) | 30 | 1:35 |  | Fat Rat and Disco Toad want to light a candle and read a lovely book, and will only do it with a matchbook. Not published yet, with the video in the folder. |
+| [Housewarming](housewarming/) | 22 | 1:22 |  | The Fire Chief comes home to an empty living room and orders furniture. A throw pillow is thrown, the nightstand is the hot dog vendor ("It's night." "I'm standing."), the love seat is Pig Man, who loves his seat. All it needs now is a fireplace. Approved by Ken as is, not published yet, with the video in the folder. |
 | [Farty Boys](farty-boys/) | 29 | 1:24 |  | The police come about the noise, and the noisy man sings them his song. They end up twerking. A bonus film to Noise Complaint. Not published yet, with the video in the folder. |
 | [Hold the Pastrami](hold-the-pastrami/) | 23 | 1:25 |  | The blind Cyclops asks Sushi Man to hold the pastrami, but his words come out as pastrami, and Sushi Man takes them as ingredients. A goat wants his car keys. Not published yet, with the video in the folder. |
 | [How Do I Look?](how-do-i-look/) | 36 | 1:27 |  | The blind Cyclops needs one clean shirt, from a shop with a runway instead of fitting rooms. He asks Eye Witness how he looks, and the question ruins every outfit. A snail leaves with a suit. Not published yet, with the video in the folder. |
@@ -77,7 +78,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 
 ## Avatar films
 
-These 17 use other bodies and other voices than the films above, and their own setup tool. Start with the [avatar film guide](../AVATAR-FILMS.md). `layout-avatar.json` lists what the tool puts together.
+These 18 use other bodies and other voices than the films above, and their own setup tool. Start with the [avatar film guide](../AVATAR-FILMS.md). `layout-avatar.json` lists what the tool puts together.
 
 | Film | Shots | Length | Episode | Story |
 |---|---|---|---|---|
@@ -98,6 +99,7 @@ These 17 use other bodies and other voices than the films above, and their own s
 | [Dry Eye Eel Cave](eel-cave/) | 21 | 1:11 | [40. Cave diving](https://www.youtube.com/watch?v=Tb5S1oP4J_w&list=PLNmQumVO6xuE) | Dry Eye Eel and Mr. Finley walk into a cave and become part of it. Somewhere, a family has an empty chair. |
 | [Final Form, the episode](final-form/) |  | 15:00 | [35](https://www.youtube.com/watch?v=GQ7wHO9lm5s&list=PLNmQumVO6xuE), [36](https://www.youtube.com/watch?v=ivwEUxm705k&list=PLNmQumVO6xuE), [37](https://www.youtube.com/watch?v=SicVx_2BZzQ&list=PLNmQumVO6xuE), [38](https://www.youtube.com/watch?v=UAnDxj-4k0E&list=PLNmQumVO6xuE). The Form, parts 1 to 4 | Mr. Finley has to file Form 9 by five, or be put out. Box 1 asks: "What are you?" |
 | [Wanted](wanted/) | 36 | 2:00 |  | Mr. Finley's family puts up wanted posters to get him home. He thinks the law is after him and burns them all. |
+| [Blind Spot](blind-spot/) | 29 | 1:44 |  | Dry Eye Eel can't find a gummy bear anywhere. There is a huge one on his back. An eye doctor gives him eye drops, his eyes drop, and one of them rolls behind him and sees a man with a gummy bear. Approved by Ken as is, not published yet, with the video in the folder. |
 | [Fresh Pasta](fresh-pasta/) | 26 | 1:26 |  | Melikoi at seven, on picture day, with one rule: don't stare. The photographer keeps telling him to look at the camera. He gets him to close his eyes instead, until the flash goes off. His mom has the same eyes. First draft. |
 | [I Saw That](i-saw-that/) | 24 | 1:20 |  | Eye Witness orders a pizza at Tony's, where he can see the kitchen. The cook spits on it. "I saw that!" So he makes it again, worse each time, until he has Eye Witness face the window. Approved as is, not on the playlist yet. |
 | [Lunch Run](lunch-run/) | 19 | 0:51 |  | Pig Man wants a sandwich that is only on sale today, so he collects one at full speed on his tandem: two rugs, a manhole lid and a duck. Then he finds out what the ham is. Not published yet, with the video in the folder. |

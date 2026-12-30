@@ -38,6 +38,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Pancake Man | `pancakeman.py`, class `Stack` | short-stack; with a coffee, floating or upside down, `pancake()` in `mortgage_acts.py`, an-arm-and-a-leg |
 | Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
+| The delivery man, brown uniform, PRONTO on his chest, a clipboard | `house.delivery()`, `house.clipboard()`, `house.pillow()` | housewarming |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food, mess-him-up |
 | Eye Witness | `ew.witness()`, in other clothes `wear.wit()` | second-opinion, how-do-i-look, dancing in shrimp-dance |
 | Tony's pizza cook, paper hat and mustache | `pizza.cook()` | i-saw-that, with angry eyebrows and shouting in tonys-pizza |
@@ -97,7 +98,7 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 | Mr. Finley on fire, and his cigarettes | `burn.burning()`, `burn.Cig`, painted by `fx.py` | burger-crash |
 | Mr. Finley's family | `home.family()`; `fam.family()` is the newer copy, for outdoors | eel-cave, wanted |
 | His boss, Dave | `cast.people()` | burger-crash |
-| Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws` | burger-crash; final-form |
+| Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws`; without his eyes, `film.gone()` | burger-crash; final-form; blind-spot |
 | Dry Eye Eel as a cave | `cave.py` | eel-cave |
 | Tracksuit Crab and his family | `crab.Crab('dad')`, `'mum'`, `'teen'`, `'kid'` | gummy-hoard |
 | Tracksuit Crab as a puddle | `puddle2.Puddle`; in a bucket, `bear.Bucket` | burger-crash; final-form |
@@ -106,7 +107,7 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 | Gnomes | `cast2.Gnomes`, `cast2.Gnome` | final-form |
 | Bean Can Woman | `cast2.Clerk`; in the bathroom, `bath.py` and `cast.make_woman()` | final-form; bean-can-woman |
 | Channel 8 News Anchor | `cast2.Anchor` | final-form |
-| Spaghetti Hands in a polo shirt | `chars.make_man()`, `noodles.Noodles`; as the notary, `cast2.Notary` | spaghetti-hands; final-form |
+| Spaghetti Hands in a polo shirt | `chars.make_man()`, `noodles.Noodles`; as the notary, `cast2.Notary`; as the eye doctor, `film.doc()` | spaghetti-hands; final-form; blind-spot |
 | The cop | `chars.make_cop()` | spaghetti-hands |
 | Firefighters | `crew.crew()` | final-form |
 | Deb, shopkeeper and cashier | `props.deb()` | gummy-money |

@@ -464,5 +464,23 @@
    "v/bin/python fx.py still walk_.5"
   ],
   "picture": "t/walk_.5.jpg"
+ },
+ "blind-spot": {
+  "code": ".",
+  "copy": [
+   [
+    "dry-eye-eel/film",
+    "."
+   ],
+   [
+    "blind-spot/film",
+    "."
+   ]
+  ],
+  "voices": "voices.py",
+  "test": [
+   "TEXW=0 ./T.sh 640 3 walk@1"
+  ],
+  "picture": "t/walk_1.jpg"
  }
 }
