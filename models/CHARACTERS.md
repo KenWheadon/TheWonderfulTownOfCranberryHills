@@ -97,7 +97,7 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 | Mr. Finley on fire, and his cigarettes | `burn.burning()`, `burn.Cig`, painted by `fx.py` | burger-crash |
 | Mr. Finley's family | `home.family()`; `fam.family()` is the newer copy, for outdoors | eel-cave, wanted |
 | His boss, Dave | `cast.people()` | burger-crash |
-| Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws` | burger-crash; final-form |
+| Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws`; without his eyes, `film.gone()` | burger-crash; final-form; blind-spot |
 | Dry Eye Eel as a cave | `cave.py` | eel-cave |
 | Tracksuit Crab and his family | `crab.Crab('dad')`, `'mum'`, `'teen'`, `'kid'` | gummy-hoard |
 | Tracksuit Crab as a puddle | `puddle2.Puddle`; in a bucket, `bear.Bucket` | burger-crash; final-form |
@@ -106,7 +106,7 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 | Gnomes | `cast2.Gnomes`, `cast2.Gnome` | final-form |
 | Bean Can Woman | `cast2.Clerk`; in the bathroom, `bath.py` and `cast.make_woman()` | final-form; bean-can-woman |
 | Channel 8 News Anchor | `cast2.Anchor` | final-form |
-| Spaghetti Hands in a polo shirt | `chars.make_man()`, `noodles.Noodles`; as the notary, `cast2.Notary` | spaghetti-hands; final-form |
+| Spaghetti Hands in a polo shirt | `chars.make_man()`, `noodles.Noodles`; as the notary, `cast2.Notary`; as the eye doctor, `film.doc()` | spaghetti-hands; final-form; blind-spot |
 | The cop | `chars.make_cop()` | spaghetti-hands |
 | Firefighters | `crew.crew()` | final-form |
 | Deb, shopkeeper and cashier | `props.deb()` | gummy-money |

@@ -1,6 +1,6 @@
 # Guide for AI assistants (and patient humans)
 
-You are looking at a working film studio in Python. It has made 60 films and nine commercials. This page is about 43 of the films, and the commercials. The other 17, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
+You are looking at a working film studio in Python. It has made 61 films and nine commercials. This page is about 43 of the films, and the commercials. The other 18, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
 
 This page tells you how to make the next one without learning everything the hard way.
 

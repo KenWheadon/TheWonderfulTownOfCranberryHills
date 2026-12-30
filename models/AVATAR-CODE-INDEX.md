@@ -385,6 +385,22 @@ A white hen, facing -Y. Everything is one feathered loft plus simple parts; the 
 - `cyl_(n, r0, r1, m)`
 - `seg(o, a, b)`
 
+## clinic
+
+[`films/blind-spot/film/clinic.py`](films/blind-spot/film/clinic.py)
+
+```
+The eye clinic of Blind Spot: one room far from the street. The street door is in the wall at y=Y0 (looking -Y shows it).
+C=clinic() builds it. C.ob all objects, C.door the glass door (hinged), Rug() a carpet that unrolls, Puddle() beans on the floor, Bottle() eye drops, Ball() a loose eyeball.
+```
+
+- `chart_tex()`
+- class `Set2()`
+- `clinic(backdrop=None)`
+- class `Rug(L=4.2, W=0.95)`, methods show, at
+- class `Puddle(n=34, seed=3, r=0.2, spill=(0, 0))`, methods show, drip, cover, splash
+- class `Bottle(k=1.0)`, methods put, show
+
 ## crab
 
 [`films/force-of-habit/film/crab.py`](films/force-of-habit/film/crab.py)
@@ -472,7 +488,7 @@ A scruffy sitting terrier: smooth SDF body, hair curves for the coat.
 
 ## eel
 
-[`films/eel-cave/film/eel.py`](films/eel-cave/film/eel.py)
+[`films/blind-spot/film/eel.py`](films/blind-spot/film/eel.py)
 
 ```
 Dry Eye Eel: a dry moray head and neck on a human body in a red tracksuit.

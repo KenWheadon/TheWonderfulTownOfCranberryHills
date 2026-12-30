@@ -71,6 +71,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Medieval street, throne room | `town.py` | force-of-habit |
 | Cave, stone eel mountain, Finley family dining room | `cave.py`, `home.py` | eel-cave |
 | Wanted posters that burn from the middle, town notice board, staple gun, milk carton | `posters.py` | wanted |
+| Eye doctor's: front desk, waiting chairs, eye chart, glass street door; a carpet that unrolls, spilled beans, eye drops | `clinic.py` | blind-spot |
 | Bureau of Forms: lobby, basement, marble steps | `kit/bureau.py` | final-form |
 | Mr. Finley's apartment | `group1/flat.py` | final-form |
 | Subway: street entrance, coin gate, platform with a tunnel mouth, train from inside and outside, tunnel, line map, handcuffs | `manga/source/film15/subway.py` | manga chapter 15 |

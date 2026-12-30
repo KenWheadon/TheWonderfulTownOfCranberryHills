@@ -152,7 +152,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Dave | `am_liam` | .90 | | fish-businessman, on-fire, in-my-way |
 | Mr. Finley's children | `af_nova`, `af_bella` | .92, .90 | +3.2, +5.5 | eel-cave, wanted |
 | Mr. Finley's children's mother | `af_heart` | .86 | -1 | wanted |
-| Dry Eye Eel | `bm_lewis` | .75 to .88 | -1.3 | dry-eye-eel, gummy-money, burger-crash, eel-cave, final-form |
+| Dry Eye Eel | `bm_lewis` | .75 to .88 | -1.3 | dry-eye-eel, gummy-money, burger-crash, eel-cave, final-form, blind-spot |
 | Tracksuit Crab | `bm_lewis` | .92 | -2.5 | gummy-money, gummy-hoard, burger-crash, goose-toothpaste, final-form |
 | The crab's wife | `bf_isabella` | .92 | | gummy-hoard, final-form |
 | Teen crab | `bm_daniel` | .95 | +2 | gummy-hoard, goose-toothpaste, final-form |
@@ -161,9 +161,9 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Deb, at every counter | `af_kore` | .95 | | sewer-man, dry-eye-eel, gummy-money, one-seat, final-form |
 | Gnomes | `am_puck`, `am_fenrir`, `bm_fable`, `am_echo`, `bm_lewis` | .85 | played faster | sewer-man |
 | The gnome who speaks | `bm_fable` | .95 | +7 | final-form |
-| Spaghetti Hands | `am_michael` | .70 to .88 | | spaghetti-hands, final-form |
+| Spaghetti Hands | `am_michael` | .70 to .88 | | spaghetti-hands, final-form, blind-spot |
 | The cop | `am_onyx` | .86 | | spaghetti-hands |
-| Bean Can Woman | `af_heart` | .80 to .92 | | bean-can-woman, final-form |
+| Bean Can Woman | `af_heart` | .80 to .92 | | bean-can-woman, final-form, blind-spot |
 | Her husband | `am_puck` | .95 | | bean-can-woman |
 | Channel 8 News Anchor | `bm_george` | .86 to .92 | | bean-can-woman, final-form |
 | Old lady at the crossing | `bf_isabella` | .72 | | the-other-side |
