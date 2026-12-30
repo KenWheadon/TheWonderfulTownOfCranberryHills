@@ -40,7 +40,7 @@ def eel():
     suit=dict(shape=Q.shape('caucasian',.4,'average','average',.6),skin='skin_middleage_caucasian_male.jpg',expression_set='caucasian',expressions=CR.EX,base={})
     def hide(s): B=C.to_blender(s.P)-[0,0,s.ground]; return (B[:,2]>1.40)&(np.abs(B[:,0])<.14)
     h=FO.Folk(dict(suit,hide=hide,dress=[('outfit_toigo_male_double-breasted_suit',None,None),('shoes_shoes01',Q.cloth((.02,.015,.013),rough=.3),None)])); b=h.rig.data.bones; nk=b['Neck'].head_local; O=V((0,nk.y+.004,nk.z+.005)); h.eo=O
-    f=os.path.expanduser('/home/user/w/arms-length/t/eel.pkl')
+    f=os.path.expanduser('~/w/t/eel.pkl')
     if not os.path.exists(f): pickle.dump(build(),open(f,'wb'))
     v,F=pickle.load(open(f,'rb')); hinge=np.array(HG)
     lowz=.2585-.012*np.sin(np.clip((-v[:,1]-.05)/.21,0,1)*pi); fwd=np.clip((-v[:,1]-.035)/.045,0,1); jw=np.where(v[:,2]<lowz,1,0)*fwd*np.clip((v[:,2]-.10)/.09,0,1)      # what belongs to the lower jaw

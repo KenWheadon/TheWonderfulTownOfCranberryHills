@@ -69,4 +69,4 @@ def build(near=True,far=True):
     return lights()
 if __name__=='__main__':
     import sys,os,addon_utils; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); bpy.ops.wm.read_factory_settings(use_empty=True); addon_utils.enable('cycles'); import look
-    G.area=lambda *a,**k:None; build(); W=bpy.data.worlds; look.go(os.path.expanduser('/home/user/w/arms-length/t/store'),[((1.6,-3.2,1.6),(-.1,1,1.2),24),((1.2,1.9,1.7),(-.2,-3,1.2),24)],(960,540),12)
+    G.area=lambda *a,**k:None; build(); W=bpy.data.worlds; look.go(os.path.expanduser('~/w/t/store'),[((1.6,-3.2,1.6),(-.1,1,1.2),24),((1.2,1.9,1.7),(-.2,-3,1.2),24)],(960,540),12)

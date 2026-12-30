@@ -64,7 +64,7 @@ def frog(kind):
     def hide(s): B=C.to_blender(s.P)-[0,0,s.ground]; return (B[:,2]>1.42)&(np.abs(B[:,0])<.14)
     h=FO.Folk(dict(shape=sh,skin='skin_middleage_caucasian_male.jpg',expression_set='caucasian',expressions=CR.EX,base={},hide=hide,dress=[('outfit_toigo_male_double-breasted_suit',cloth(SUIT[K['suit']],rough=.7),None),('shoes_shoes01',Q.cloth((.02,.015,.013),rough=.25),None)]))
     b=h.rig.data.bones; nk=b['Neck'].head_local; O=np.array((0,nk.y-.006,nk.z+.020)); k_=K['k']; h.kind=kind; lay=lambda P:np.asarray(P)*k_+O; sk=skin(kind)
-    f=os.path.expanduser('/home/user/w/arms-length/t/frog.pkl')
+    f=os.path.expanduser('~/w/t/frog.pkl')
     if not os.path.exists(f): pickle.dump(build(),open(f,'wb'))
     v,F=pickle.load(open(f,'rb')); lz=mline(v[:,1]); below=v[:,2]<lz
     jw=np.where(below,1.,0)*np.clip((.030-v[:,1])/.05,0,1)*np.clip((v[:,2]-.005)/.055,0,1)

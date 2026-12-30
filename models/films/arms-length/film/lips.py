@@ -1,6 +1,6 @@
 """Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape."""
 import os,subprocess,numpy as np
-VO=os.environ.get('FILM_VO',os.path.expanduser('/home/user/w/arms-length/vo/')); SR=16000
+VO=os.environ.get('FILM_VO',os.path.expanduser('~/w/vo/')); SR=16000
 # words for each stretch of sound in the recording (split by the silences); '' = a gasp, sob or sigh
 import json
 TEXT={k:[tuple(x) for x in v] for k,v in json.load(open(os.path.dirname(os.path.abspath(__file__))+'/words.json')).items()}

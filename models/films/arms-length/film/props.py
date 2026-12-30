@@ -2,7 +2,7 @@
 import bpy, math, os, random, numpy as np
 from mathutils import Vector, Matrix, noise
 from people import link, mat, prim, fabric
-DL=os.path.expanduser('/home/user/w/arms-length/dl/ph/')
+DL=os.path.expanduser('~/w/dl/ph/')
 def join(objs,name):
     dg=bpy.context.evaluated_depsgraph_get(); dg.update(); V=[];F=[];M=[];mats=[];S=[]
     for o in objs:

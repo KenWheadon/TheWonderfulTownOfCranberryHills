@@ -7,7 +7,7 @@ from people import link, mat, prim, cloth
 from cyclops import keyed
 from eel import smin, ell, cone
 from frogs import ball
-V=Vector; pi=math.pi; T_=os.path.expanduser('/home/user/w/arms-length/t/')
+V=Vector; pi=math.pi; T_=os.path.expanduser('~/w/t/')
 HINGE=np.array((0,-.012,.112)); EC=(.0500,-.0870,.1780); ER=.0350; K=1.42
 NOSTRIL=(.0085,-.1645,.1375); MOUTH=(0,-.150,.098)
 sst=lambda a,b,x:(lambda q:q*q*(3-2*q))(np.clip((x-a)/(b-a),0,1))
