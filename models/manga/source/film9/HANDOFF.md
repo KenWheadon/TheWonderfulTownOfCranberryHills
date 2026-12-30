@@ -1,6 +1,8 @@
 # Chapter 9, MARKET PRICE: hand-off
 
-**Approved on December 29, 2026: all 36 pages and every line, as in [the rough PDF](../../market-price-chapter-9-rough.pdf). The 300 dpi render is on hold: do not start it until Ken asks for it. It is part of the final stage, one pass for everything.**
+**Print size done December 30, 2026, on Ken's word:** the finished pages are in `../../pages/`, the inked pictures in `../../print-art/chapter-9/`. Needs the voice lines (`c9/vo`) in the workspace, or everybody who talks has a closed mouth.
+
+**Approved on December 29, 2026: all 36 pages and every line, as in [the rough PDF](../../market-price-chapter-9-rough.pdf).**
 
 After that approval Ken asked for one change, an officer's face (last note below), and then called the chapter perfect.
 
