@@ -73,10 +73,10 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Mailman | Carlos | `u3TCgVDXAlLxqcxccagG` |  | a-regular-day |
 | Pig Man | Quibble | `8BzjalMgEzfm9kp80AYY` |  | tandem, rugnarok, ghost-toasters, the-bowl, no-standing, well-well-well, lunch-run |
 | Granny |  | `vFLqXa8bgbofGarf6fZh` |  | tandem, loose-change, ghost-toasters |
-| Gym guy | Knox | `cgLpYGyXZhkyalKZ0xeZ` |  | tandem |
+| Gym guy | Knox | `cgLpYGyXZhkyalKZ0xeZ` | screaming with joy; whispers once | tandem, mess-him-up |
 | The Gamer | Sheldon | `ujcXHLWtGPYXnqBoMBgg` |  | portable, the-bowl |
 | The kicker | Gravel Midnight | `M5E055lOUxMi0kJpGyE9` |  | portable |
-| Frog boss | Gravel Midnight | `M5E055lOUxMi0kJpGyE9` | very polite | the-cut, duty-free |
+| Frog boss | Gravel Midnight | `M5E055lOUxMi0kJpGyE9` | very polite | the-cut, duty-free, mess-him-up |
 | Frog dealer |  | `OTMqA7lryJHXgAnPIQYt` | bored | the-cut, duty-free |
 | Small frog |  | `EaX6rnyDKjJx35tchi80` |  | duty-free |
 | Big frog |  | `RsWhJadjwfxA0DsrtYJe` |  | the-cut |
@@ -107,7 +107,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
 | Eye Witness | Timmy - Anxious Nerd | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair, i-saw-that, how-do-i-look |
 | Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold, melikoi-also-a-detective, sole-mates-shoes |
-| Spaghetti Hands | Charlie | `V1ThYH2bR7pWHIpXpKPj` |  | finger-food |
+| Spaghetti Hands | Charlie | `V1ThYH2bR7pWHIpXpKPj` | dignified | finger-food, mess-him-up |
 | Salandra |  | `JaagUurP1dmW3WscoJ79` |  | second-opinion |
 | Hot dog vendor |  | `v54DUrx2qPTkyzeYbsyW` |  | second-opinion |
 | Doctor |  | `L5zW3PqYZoWAeS4J1qMV` |  | second-opinion |
