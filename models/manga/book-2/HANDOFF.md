@@ -39,7 +39,7 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 2. The bonus comic, Farty Boys, is in (December 29).
 3. Fill the gaps listed above.
 4. Show Ken the finished book. If the page count changes, run `cover/cover.py` again.
-5. Check the copyright year before print.
+5. Copyright year: 2027, set on December 30.
 
 ## Ken's rules
 

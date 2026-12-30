@@ -70,7 +70,7 @@ def copyright_():
         d.rectangle((x0, y0, x1, y1), outline=K, width=5); d.text((x0 + 26, y0 + 18), lab, font=BANG(48), fill=R); y = para(im, text, x0 + 26, y0 + 80, x1 - x0 - 52, f, lead=lead)
         if y > y1 - 8: print('   ! copyright cell overfull', lab, y, y1)
     m = 1240
-    cell(X0, 540, m, 740, 'WHAT IS IT', 'Shrimp Detective. Volume 2. First edition.'); cell(X0, 740, m, 930, 'WHO MADE IT', '© 2026 Ken Wheadon. All rights reserved.')
+    cell(X0, 540, m, 740, 'WHAT IS IT', 'Shrimp Detective. Volume 2. First edition.'); cell(X0, 740, m, 930, 'WHO MADE IT', '© 2027 Ken Wheadon. All rights reserved.')
     cell(X0, 930, m, 1290, 'WHO OWNS THE NAMES', 'The Wonderful Town of Cranberry Hills, Shrimp Detective, and all characters, names and designs in this book are trademarks of Ken Wheadon.')
     d.rectangle((m, 540, X1, 1290), outline=K, width=5)      # the exhibit, clipped on
     ph = Image.new('RGB', (610, 660), WH); e = ImageDraw.Draw(ph); ph.paste(crop('chapter-7/4b', .52, .55, .80, (540, 500)), (35, 35)); e.rectangle((35, 35, 575, 535), outline=K, width=6); e.rectangle((0, 0, 609, 659), outline=K, width=8); e.text((305, 598), 'EXHIBIT B: BONGOS', font=BANG(58), fill=K, anchor='mm')

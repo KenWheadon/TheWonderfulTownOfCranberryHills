@@ -18,7 +18,7 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | Page | What | State |
 |---|---|---|
 | 1 | Title: Shrimp Detective slurps a noodle (Ken, December 29) | draft; "There's been a complaint." is a draft subtitle |
-| 2 | Copyright and credits, as a noise complaint form | draft; Ken's dedication to his development team is in, in his words (December 29); check the year before print |
+| 2 | Copyright and credits, as a noise complaint form | draft; Ken's dedication to his development team is in, in his words (December 29); © 2027, as Ken asked (December 30) |
 | 3 | Contents | fills itself from `plan.py` |
 | 4 | Splash: Welcome back to Cranberry Hills | draft; now with the man in the barrel, the man in the tie and the Fashion Police (Ken, December 29) |
 | 5-48 | Ch 7 Noise Complaint, 44 pages | in |
