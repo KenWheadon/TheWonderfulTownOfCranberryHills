@@ -44,6 +44,10 @@ Each one is completely sure of one odd thing and lives by it. The Snail is whate
 
 **Do** keep it steady from the first shot to the last. **Don't** lend it to somebody else, or mistake it for a rule of the town.
 
+**Never break a character from who they normally are (Creator).** Once the town knows somebody, they stay that person in every film, and no joke is worth making them act against it. The mime never speaks: not a word, not once, not even as the punchline. A draft had him come back from a dark dimension and say one line, because he never does, and that was the wrong joke. Now he comes back, leans on his wall, finds that it is not there, and falls over without a sound.
+
+**Do** read a citizen's [wiki](wiki/README.md) entry before you write for them, and get the laugh from what they always do. Strange things can still happen to them. **Don't** build a joke on "for once, he does the opposite".
+
 ### 4. The system always holds (Pattern)
 
 The town has a bank, courts, a returns desk, a Bureau of Forms and a price list, and all of them work. Monsters lose to paperwork. The blender was bought thirty-one days ago and the return window is thirty. Three llamas can share a seat, but "It's per llama." A ten-dollar parking case has been in court for eleven months.
@@ -185,7 +189,7 @@ Answer yes or no. Fix each no before you draw anything.
 
 1. Could you say what they want in five words, and is it small?
 2. Is there one impossible thing that everybody treats as normal?
-3. Does the citizen have a logic of their own, borrowed from nobody?
+3. Does the citizen have a logic of their own, borrowed from nobody? Does everybody we already know stay who they normally are?
 4. Does the objection concern something practical?
 5. Is it absurd, and not cute?
 6. Is at least one side calm in every scene?

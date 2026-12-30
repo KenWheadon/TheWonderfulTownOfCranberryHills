@@ -1,8 +1,10 @@
 # Chapter 10, CRIME OF FASHION: hand-off
 
+**Print size done December 30, 2026, on Ken's word:** the finished pages are in `../../pages/`, the inked pictures in `../../print-art/chapter-10/`.
+
 A one-off after Market Price (chapter 9), before Joy Ride (chapter 11).
 
-**Rough pages, approved by Ken on December 29, 2026. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, approved by Ken on December 29, 2026.**
 
 ## Ken's story, in his own words
 

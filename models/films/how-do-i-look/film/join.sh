@@ -2,7 +2,7 @@
 # join.sh: check every picture is there, add the title, his subtitles and the end card, and make the movie with its sound. SRC=out/draft
 cd "$(dirname "$0")/.." && ${PY:-venv/bin/python} - <<'P' || exit 1
 import bpy,sys,os,shutil; sys.path.insert(0,'film')
-from shots import SHOTS
+from shots import FILM as SHOTS,IN,OUT
 from PIL import Image,ImageDraw,ImageFont
 SRC=os.environ.get('SRC','out/draft'); ANY=os.environ.get('ANY'); L=[];bad=0; os.makedirs('out/title',exist_ok=True); I='/usr/share/fonts/opentype/inter/Inter-%s.otf'; FT=lambda w,z:ImageFont.truetype(I%w,z); WH=(960,540)
 def over(src,dst,draw):
@@ -13,14 +13,14 @@ def spaced(d,x,y,t,f,sp,**k):
 def title(d,y,al,z=62): spaced(d,480,y,'HOW DO I LOOK?',FT('ExtraBold',z),3,fill=(255,232,186,int(255*al)),stroke_width=6,stroke_fill=(74,4,30,int(245*al)))
 Image.new('RGB',WH,(12,8,12)).save('out/title/black.png')
 for s in SHOTS:
-    n=round(s['s']*24); f=[f"{SRC}/{s['id']}/{i:04d}.png" for i in range(1,n+1)]; m=[x for x in f if not os.path.exists(x)]
+    n0,n1=round(IN[s['id']]*24),round(OUT[s['id']]*24); n=n1-n0; f=[f"{SRC}/{s['id']}/{i:04d}.png" for i in range(n0+1,n1+1)]; m=[x for x in f if not os.path.exists(x)]
     if m and ANY:                                              # a rough cut: hold the last picture there is
         last=None; have=[x for x in f if os.path.exists(x)]; g=[]
         for x in f: last=x if os.path.exists(x) else last or (have[0] if have else 'out/title/black.png'); g.append(last)
         f=g
     elif m: print(s['id'],'missing',len(m),'of',n); bad=1; continue
     for i in range(n):
-        t=i/24; q=f"out/title/{s['id']}_{i+1:04d}.png"; hit=[x for x in s.get('sub',[]) if x[1]<=t<x[2]]
+        t=(i+n0)/24; q=f"out/title/{s['id']}_{i+1:04d}.png"; hit=[x for x in s.get('sub',[]) if x[1]<=t<x[2]]
         if hit: x,a,b=hit[0]; al=min(1,(t-a)/.12+.05,(b-t)/.12+.01); F=FT('SemiBold',36); over(f[i],q,lambda d,W,H:d.text((W/2,H-44),f'[{x}]',font=F,anchor='mm',fill=(255,255,255,int(255*al)),stroke_width=5,stroke_fill=(10,8,10,int(240*al)))); f[i]=q
         if s.get('title') and s['title'][0]<=t<s['title'][1]: over(f[i],q,lambda d,W,H:title(d,H-46,min(1,(t-s['title'][0])/.10+.3))); f[i]=q
     L+=f

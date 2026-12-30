@@ -15,15 +15,15 @@ Each entry gives the code that builds the character and the film to copy it from
 | Pig Man with a second head, or lying in a sandwich | `folk.pig_head()`, `folk.neck_tube()`; `prone_pose` in `film.py` | lunch-run |
 | Shrimp Detective | `shrimp.shrimp()`, revolver `shrimp.revolver()` | second-opinion |
 | Salandra, his wife | `opinion.salandra()`; as noodles, `home.Wife` | second-opinion |
-| Melikoi, the blue shrimp | `mel.melikoi()`, eye beams `mel.Beams` | second-opinion |
+| Melikoi, the blue shrimp | `mel.melikoi()`, eye beams `mel.Beams` | second-opinion; in a paper hat, `v3.melikoi(dict(cook=1))`, doreens-diner |
 | Dennis the moth lawyer | `moth.dennis()`, wings `moth.Wings` | second-opinion; eating the evidence in dennis-attorney-at-law |
 | Judge Berber, the Prosecutor | `gown.judge()`, `gown.prosecutor()` | second-opinion |
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
-| Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh |
-| The Snail | `snail.Snail`, what he steals `loot.py` | business-is-good |
-| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good |
-| Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh |
-| Blind Cyclops | `cyclops.cyclops()` | second-opinion |
+| Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh; the boss in mess-him-up, with better eyelids |
+| The Snail | `snail.Snail`, what he steals `loot.py`; on the ground with a shop on his back `place.snail()` | business-is-good; robbing a shop in please-hold, with somebody's wallet in mess-him-up |
+| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good, off-the-table |
+| Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh, arms-length (Todd) |
+| Blind Cyclops | `cyclops.cyclops()` | second-opinion, time-out |
 | Daniel | `cast.json`, built by `character.Human` | mane-street |
 | Unicorn | `unicorn.py`, mesh in `assets/shared/unicorn.npz` | mane-street |
 
@@ -31,34 +31,39 @@ Each entry gives the code that builds the character and the film to copy it from
 
 | Character | Code | Copy from |
 |---|---|---|
-| Business Meh, the giant hairless cat | `cat.meh()`, his slime `slime.py` | business-meh |
+| Business Meh, the giant hairless cat | `cat.meh()`, his slime `slime.py`; slime that runs over the edge of a table `wash.Curtain`, talking with his hands `shots.wavy()` | business-meh, arms-length, off-the-table |
+| Business Meh's assistant, plum suit and short afro | `film.make('a')`, from `uniform.man()` | off-the-table |
 | Nug the nugget, Fry | `nug.Nug`, `nug.Fry` | nugget |
 | The seagull | `gull.Gull` | nugget |
 | Dylan and Brenda, restaurant crew | `staff.dylan()`, `staff.brenda()` | nugget |
-| Pancake Man | `pancakeman.py`, class `Stack` | short-stack |
-| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good |
+| Pancake Man | `pancakeman.py`, class `Stack` | short-stack; with a coffee, floating or upside down, `pancake()` in `mortgage_acts.py`, an-arm-and-a-leg |
+| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg; one arm or leg that moves by itself `deal.Limb`, off-the-table |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
-| Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food |
-| Eye Witness | `ew.witness()`, in other clothes `wear.wit()` | second-opinion, how-do-i-look |
+| The delivery man, brown uniform, PRONTO on his chest, a clipboard | `house.delivery()`, `house.clipboard()`, `house.pillow()` | housewarming |
+| Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food, mess-him-up |
+| Eye Witness | `ew.witness()`, in other clothes `wear.wit()` | second-opinion, how-do-i-look, dancing in shrimp-dance |
 | Tony's pizza cook, paper hat and mustache | `pizza.cook()` | i-saw-that, with angry eyebrows and shouting in tonys-pizza |
 | Rug Exchange salesman, plaid suit and loose hairpiece | `rugs.MAKE['r']`, hairpiece `rugs.toupee()` | rug-exchange |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
-| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint |
-| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo |
+| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud and falls over in time-out, all in silence: he never speaks (Creator); the woman with chips and the man in the loud shirt in time-out |
+| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo, singing in please-hold; i-dont-know |
+| Two more police officers, and a burglar with one very good note | `place.third()`, `place.big()`, `place.burglar()` | please-hold, i-dont-know |
+| Juggernaut, a chinchilla the size of a wardrobe, with a red handbag. Her fur takes spaghetti shots and there is always more of it | `jugg.juggernaut(spots=...)`, eyelids `jugg.lids()`, handbag `jugg.bag()` | i-dont-know |
 | The cricket | `noise.cricket()` | noise-complaint |
 | The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
 | Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |
 | A man who sells spaghetti out of his coat | `market.dealer()`, `market.Coat` | market-price |
-| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two |
-| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two |
-| The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`; as a man `film.py`, `specs` | hold-the-pastrami |
-| Madame Hem, who runs the clothes shop with the runway, with a tape measure round her neck | `wear.hem()` | how-do-i-look |
+| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two; sitting on a bench in shrimp-dance, on a stool and singing in say-it-out-loud; grey, hollow and bearded in time-out |
+| Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two; selling, doreens-diner; dancing in shrimp-dance; say-it-out-loud; time-out |
+| Vice Principal Void, a dark void who tells people what they are doing wrong: a hole full of stars with half-moon glasses, a pencil in its bun and one very long finger. "We do not point." After a holiday it is full of sunset | `void.Void`; the hole in the floor `void.hole()`, the way down and up `void.fall()`, `void.lift()`, grey and hollow `void.hollow()` | time-out |
+| The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`, a mouth that sings `acting.singer_mouth()`, singing from a recording `acting.goat()`; as a man `film.py`, `specs` | hold-the-pastrami, singing in say-it-out-loud, eating the last slice of pie in time-out |
+| Madame Hem, who runs the clothes shop with the runway, with a tape measure round her neck | `wear.hem()` | how-do-i-look, please-hold |
 | The captain of Cranberry Air, who never lets go of his microphone, later a duck in his cap | `cast_air.MAKE['c']` | in-flight-meal |
 | The flight attendant in a red pillbox hat, later an ostrich in it | `cast_air.MAKE['a']`, `birds.Ostrich` | in-flight-meal |
 | A hen with a napkin round its neck, once a businessman | `birds.Hen` | in-flight-meal |
 | A penguin in a sleep mask and a neck pillow, once a trucker, who sleeps through all of it | `birds.Penguin` | in-flight-meal |
-| Sushi Man as a giant whale, with his headband, topknot, beard and apron | `birds.Whale(who='sushi')` |
+| Sushi Man as a giant whale, with his headband, topknot, beard and apron | `birds.Whale(who='sushi')` | in-flight-meal |
 | A giant whale that used to be three people, in a napkin, a sleep mask and a little red hat; made for the second cut, not in the film now | `birds.Whale` | in-flight-meal |
 | Sushi Man, flying: anybody in the air, flapping, falling or not minding | `fly.Fly` with `flap`, `flail`, `still`, `bob` | in-flight-meal |
 | Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
@@ -70,7 +75,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Haunted toaster, fridge, washer, stove, microwave, kettle | `kitchen.py` | ghost-toasters |
 | The Gamer, the kicker | `cast.gamer()`, `cast.kicker()` | second-opinion |
 | Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company |
-| Dot, Nelson, Kaylee | `crowd.py` | loose-change; Dot sells in suds-and-duds |
+| Dot, Nelson, Kaylee | `crowd.py` | loose-change; Dot sells in suds-and-duds; Nelson at breakfast next door in an-arm-and-a-leg |
 | Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
 | Mr. Finley in his go-kart, Dry Eye Eel, as plain meshes for the manga | `town.guest()`, made by `avatars/bake_fin.py` and `bake_eel.py` | manga chapter 13, `manga/source/film13` |
 | Crab family and Manhole Man in a manga street | `town.crab()`, `town.snake()` | manga chapter 13 |
@@ -85,10 +90,11 @@ Each entry gives the code that builds the character and the film to copy it from
 | Cookie jar with a gun in it, crayon hundred, fridge, hat peg, rope, handcuffs, ironing board, iron, crime scene tape, and the wind as spaghetti | `arrest.py`; the house with a street window that empties, `home18.room(gone=0..4)` | manga chapter 18, `manga/source/film18` |
 | Supermarket shelves, price tags, ketchup, eggs, spaghetti boxes, a pyramid of beans, his shopping list | `shop.py` | manga chapter 17 |
 | Giant plush bear | `park.bear()` | manga chapter 11 |
-| Granny, gym guy | `folk.granny()`, `folk.gymbro()` | second-opinion |
+| Granny, gym guy | `folk.granny()`, `folk.gymbro()` | second-opinion; the gym guy goes red, steams, glows and flies in mess-him-up (`fight.py`); Granny in a long skirt, `v3.granny()`, sole-mates-shoes |
 | Navy SEALs | `people.seal()` | omakase |
 | FBI agents | `crew.py` | the-bowl |
 | Businessman, foodie, trucker in the diner | `cust.py` | business-meh |
+| The Sole Mates salesman, in pink and in tears | `v3.seller()` | sole-mates-shoes |
 | Officers, guards, mall cop | `uniform.py` | business-meh |
 
 ## In the avatar films
@@ -101,7 +107,7 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 | Mr. Finley on fire, and his cigarettes | `burn.burning()`, `burn.Cig`, painted by `fx.py` | burger-crash |
 | Mr. Finley's family | `home.family()`; `fam.family()` is the newer copy, for outdoors | eel-cave, wanted |
 | His boss, Dave | `cast.people()` | burger-crash |
-| Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws` | burger-crash; final-form |
+| Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws`; without his eyes, `film.gone()` | burger-crash; final-form; blind-spot |
 | Dry Eye Eel as a cave | `cave.py` | eel-cave |
 | Tracksuit Crab and his family | `crab.Crab('dad')`, `'mum'`, `'teen'`, `'kid'` | gummy-hoard |
 | Tracksuit Crab as a puddle | `puddle2.Puddle`; in a bucket, `bear.Bucket` | burger-crash; final-form |
@@ -110,7 +116,7 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 | Gnomes | `cast2.Gnomes`, `cast2.Gnome` | final-form |
 | Bean Can Woman | `cast2.Clerk`; in the bathroom, `bath.py` and `cast.make_woman()` | final-form; bean-can-woman |
 | Channel 8 News Anchor | `cast2.Anchor` | final-form |
-| Spaghetti Hands in a polo shirt | `chars.make_man()`, `noodles.Noodles`; as the notary, `cast2.Notary` | spaghetti-hands; final-form |
+| Spaghetti Hands in a polo shirt | `chars.make_man()`, `noodles.Noodles`; as the notary, `cast2.Notary`; as the eye doctor, `film.doc()` | spaghetti-hands; final-form; blind-spot |
 | The cop | `chars.make_cop()` | spaghetti-hands |
 | Firefighters | `crew.crew()` | final-form |
 | Deb, shopkeeper and cashier | `props.deb()` | gummy-money |

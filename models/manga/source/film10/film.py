@@ -77,7 +77,7 @@ def build(shot,mode,frames):
     elif set_=='title': N.TITLE[:]=['CRIME OF\nFASHION',.205]; N.card(q_['res'],q_['spp'])
     # ---- people
     A={}; MK=NO.MAKE
-    for w in 'satowkj':
+    for w in 'satowkj'+shot.get('cast',''):      # cast: people from chapter 7 as well, by their letters in noise.py
         n_='hero' if w=='s' else w
         if n_ not in shot: continue
         d=shot[n_]; h=MK[w](d); d.setdefault('blinks',auto_blinks(shot['id'],w,shot['s'])); 

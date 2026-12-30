@@ -1,160 +1,96 @@
-import json, re, io, sys, subprocess, os
-from PIL import Image
+"""build.py REPO OUT.pdf DPI QUALITY : the interior of Shrimp Detective, Volume 1 (KDP 7 x 10 in, 262 pages).
+
+    python models/manga/book/build/build.py . shrimp-detective-volume-1.pdf 300 92    # full quality
+    python models/manga/book/build/build.py . review.pdf 150 80                          # lighter, to read
+
+Follows the page plan in ../TODO.md. Every page is the 2138 x 3075 print file (bleed included), so the
+PDF is exactly what goes to Amazon: no labels, no cover pages, no draft marks. Book-only changes happen
+here and never in the chapter folders:
+  - each chapter's closing "From the mind of" page is left out (DROP)
+  - chapter page numbers are repainted to their place in the book (renum.py; full-bleed art is left alone)
+  - The Cut's last story page loses its end credit (it moved to the copyright page)
+  - back-matter pages get their page-number box with the right number
+  - the last page (262) is pure white
+Writes log.json beside this script with the page map. A fourth argument (old style, a draft json) is
+still accepted and ignored.
+"""
+import io, json, os, sys
+from PIL import Image, ImageDraw, ImageFont
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import inch
-from reportlab.lib.colors import HexColor, white, black
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Paragraph, Frame
-from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.utils import ImageReader
-from xml.sax.saxutils import escape
 
-REPO=sys.argv[1]; OUT=sys.argv[2]; DRAFT=json.load(open(sys.argv[3])); DPI=int(sys.argv[4]); Q=int(sys.argv[5])
-M=REPO+'/models/manga'
-F=M+'/source/fonts/'
-pdfmetrics.registerFont(TTFont('Comic',F+'ComicNeue-Bold.ttf'))
-pdfmetrics.registerFont(TTFont('Bangers',F+'Bangers-Regular.ttf'))
-pdfmetrics.registerFont(TTFont('Dela',F+'DelaGothicOne-Regular.ttf'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import renum
+from reportlab import rl_config; rl_config.useA85 = 0      # store the JPEGs as they are, a fifth smaller file, same pictures
+a = [x for x in sys.argv[1:] if not x.endswith('.json')]
+REPO, OUT, DPI, Q = a[0], a[1], int(a[2]), int(a[3])
+M = REPO + '/models/manga'; BK = M + '/book/pages/'
+NUMF = ImageFont.truetype(M + '/source/fonts/ComicNeue-Bold.ttf', 34)
+PW, PH = 7.125 * inch, 10.25 * inch
+K = (9, 9, 9)
 
-PW,PH=7.125*inch,10.25*inch; STRIP=0.32*inch
-RED=HexColor('#c8201e'); GREY=HexColor('#666666'); LIGHT=HexColor('#f4efe6')
+CH = [('al-dente', 'Chapter 1: Al Dente'), ('the-cut', 'Chapter 2: The Cut'), ('finger-food', 'Chapter 3: Finger Food'),
+      ('angel-hair', 'Chapter 4: Angel Hair'), ('served-cold', 'Chapter 5: Served Cold'),
+      ('second-opinion', 'Chapter 6: Second Opinion'), ('fresh-pasta', 'Bonus: Fresh Pasta')]
+DROP = {'al-dente', 'finger-food', 'angel-hair', 'served-cold', 'second-opinion', 'fresh-pasta'}   # closing credit page left out
 
-def jp(s):
-    s=escape(s)
-    return re.sub(r'([\u3000-\u30ff\u4e00-\u9fff]+)',r'<font name="Dela">\1</font>',s)
+def chapter(d):
+    files = sorted((f for f in os.listdir(f'{M}/pages/{d}') if f.endswith('.png')), key=lambda f: int(f[:-4]))
+    return [('ch', d, f'{M}/pages/{d}/{f}') for f in (files[:-1] if d in DROP else files)]
 
-c=canvas.Canvas(OUT,pagesize=(PW,PH+STRIP)); c.setTitle('Shrimp Detective — review copy (whole book as of Dec 28, 2026)')
-log=[]
-def strip(label,ph=PH+STRIP,pw=PW):
-    c.setFillColor(white); c.rect(0,0,pw,STRIP,stroke=0,fill=1)
-    c.setFillColor(HexColor('#222222')); c.setFont('Comic',9.5)
-    c.drawString(0.2*inch,0.11*inch,label)
-    c.setFillColor(GREY); c.setFont('Comic',7.5)
-    c.drawRightString(pw-0.2*inch,0.11*inch,'Shrimp Detective review copy · not for print')
+def bk(key, numbered=True): return ('bk', key, BK + key + '.png', numbered)
 
-def img(im,w,h,x,y):
-    im=im.convert('RGB')
-    tw=int(w/inch*DPI); th=int(h/inch*DPI)
-    im=im.resize((tw,th),Image.LANCZOS)
-    b=io.BytesIO(); im.save(b,'JPEG',quality=Q,optimize=True); b.seek(0)
-    c.drawImage(ImageReader(b),x,y,w,h)
+# ---- the 264-page plan (TODO.md)
+PLAN = [bk('title', False), bk('copyright', False), bk('contents'), bk('splash', False)]      # page 2 holds the copyright and the dedication
+for d, t in CH:
+    PLAN += chapter(d)
+    if d == 'finger-food': PLAN.append(bk('case1'))
+    if d == 'angel-hair': PLAN.append(bk('ad-138'))
+    if d == 'served-cold': PLAN.append(bk('ad-176'))
+    if d == 'second-opinion': PLAN.append(bk('tally'))
+PLAN += [bk('res1'), bk('res2'), bk('lineup1'), bk('lineup2'), bk('case2'), bk('teaser'), bk('author'),
+         bk('thanks'), bk('sfx1'), bk('sfx2'), ('blank', 'blank', None)]      # Dec 29, Ken: no author's note, so no ad page at the back
 
-# ---- cover
-cov=M+'/cover/shrimp-detective-cover.pdf'
-subprocess.run(['pdftoppm','-r',str(max(DPI,100)),'-png','-singlefile',cov,'/tmp/rev_cover'],check=True)
-wrap=Image.open('/tmp/rev_cover.png')
-W,H=wrap.size; wi=W/(1065.89/72)  # px per inch
-front=wrap.crop((int(W-7.125*wi),0,W,H))
-img(front,PW,PH,0,STRIP); strip('Cover A · front cover (as pushed, sized for 246 pages)'); c.showPage(); log.append(('Cover A','front cover','real'))
-ww=1065.89; wh=738
-c.setPageSize((ww,wh+STRIP)); img(wrap,ww,wh,0,STRIP); strip('Cover B · full wrap: back, spine, front (14.804 × 10.25 in, spine 0.554 in)',pw=ww); c.showPage(); log.append(('Cover B','full wrap','real'))
-c.setPageSize((PW,PH+STRIP))
+# ---- checks against the plan
+where = {}
+for i, p in enumerate(PLAN, 1):
+    if p[0] == 'ch': where.setdefault(p[1], i)
+    else: where[p[1]] = i
+START = {'al-dente': 5, 'the-cut': 31, 'finger-food': 61, 'angel-hair': 97, 'served-cold': 139, 'second-opinion': 177, 'fresh-pasta': 223}
+FIXED = {'case1': 96, 'ad-138': 138, 'ad-176': 176, 'tally': 222, 'res1': 252, 'lineup1': 254, 'case2': 256,
+         'teaser': 257, 'author': 258, 'thanks': 259, 'sfx1': 260, 'copyright': 2, 'blank': 262}
+bad = [f'{k} on {where.get(k)}, plan says {v}' for k, v in {**START, **FIXED}.items() if where.get(k) != v]
+if len(PLAN) != 262: bad.append(f'{len(PLAN)} pages, plan says 262')
+if bad: sys.exit('Page plan is off:\n  ' + '\n  '.join(bad))
+missing = [p[2] for p in PLAN if p[2] and not os.path.exists(p[2])]
+if missing: sys.exit('Missing pages:\n  ' + '\n  '.join(missing))
 
-# ---- placeholder pages
-H1=ParagraphStyle('h1',fontName='Bangers',fontSize=30,leading=32,textColor=RED)
-H2=ParagraphStyle('h2',fontName='Comic',fontSize=15,leading=19,textColor=black,spaceAfter=6)
-NOTE=ParagraphStyle('n',fontName='Comic',fontSize=10,leading=13,textColor=GREY,spaceAfter=8)
-BODY=ParagraphStyle('b',fontName='Helvetica',fontSize=9.5,leading=12.5,textColor=HexColor('#333333'),spaceAfter=4)
-LAB=ParagraphStyle('l',fontName='Comic',fontSize=10,leading=13,textColor=RED,spaceBefore=6,spaceAfter=4)
+def numbox(im, n):
+    d = ImageDraw.Draw(im); d.rectangle((999, 2879, 1139, 2925), fill=(255, 255, 255), outline=K, width=4)
+    d.text((1069, 2902), str(n), font=NUMF, fill=K, anchor='mm')
 
-def placeholder_pages(first, n, title, planned, draft_key=None, note=None, override=None):
-    lines=override if override is not None else (DRAFT.get(draft_key,[]) if draft_key else [])
-    story=[]
-    if lines:
-        story.append(Paragraph("Draft text so far (Claude's filler from the print plan doc, for you to rewrite):",LAB))
-        for l in lines:
-            if l.startswith('### '): story.append(Paragraph(jp(l[4:]),ParagraphStyle('h3',parent=BODY,fontName='Helvetica-Bold',spaceBefore=5)))
-            else: story.append(Paragraph(jp(l),BODY))
-    for i in range(n):
-        p=first+i
-        c.setFillColor(LIGHT); c.rect(0,STRIP,PW,PH,stroke=0,fill=1)
-        c.setStrokeColor(RED); c.setLineWidth(3); c.setDash(10,6)
-        c.rect(0.3*inch,STRIP+0.3*inch,PW-0.6*inch,PH-0.6*inch,stroke=1,fill=0); c.setDash()
-        fr=Frame(0.55*inch,STRIP+0.5*inch,PW-1.1*inch,PH-1.0*inch,showBoundary=0,leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0)
-        head=[Paragraph('PLACEHOLDER · NOT MADE YET',H1),
-              Paragraph(escape(title)+(f'  (left half of the {n}-page spread)' if n>1 and i==0 else f'  (right half of the spread)' if n>1 else ''),H2),
-              Paragraph('Planned here: '+escape(planned),NOTE)]
-        if note and i==0: head.append(Paragraph(escape(note),NOTE))
-        if i>0 and story: head.append(Paragraph('(draft text continued)',NOTE))
-        fr.addFromList(head,c)
-        if story: fr.addFromList(story,c)
-        strip(f'Page {p} · {title}' + (f' ({i+1} of {n})' if n>1 else '') + ' · PLACEHOLDER')
-        c.showPage()
-    if story: print('WARNING overflow on',title,len(story))
-    log.append((f'{first}' if n==1 else f'{first}–{first+n-1}',title,'placeholder'))
-
-DR=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','pages')
-from PIL import ImageDraw, ImageFont
-NUMF=ImageFont.truetype(f'{M}/source/fonts/ComicNeue-Bold.ttf',34)
-def draft(p,key,title):
-    im=Image.open(f'{DR}/{key}.png').convert('RGB')
-    if key not in ('contents','splash'):
-        d=ImageDraw.Draw(im); d.rectangle((999,2879,1139,2925),fill=(255,255,255),outline=(9,9,9),width=4)
-        d.text((1069,2902),str(p),font=NUMF,fill=(9,9,9),anchor='mm')
-    img(im,PW,PH,0,STRIP)
-    strip(f'Page {p} · {title} · DRAFT LAYOUT')
-    c.showPage()
-    log.append((str(p),title,'draft'))
-DRAFTS={'Residents of Cranberry Hills':['res1','res2'],'Case reports, all stamped SOLVED':['case1','case2'],'Spaghetti tally':['tally'],'Sound effects guide':['sfx1','sfx2'],'About the author':['author']}
-
-# ---- page plan
-CH=[('al-dente','Chapter 1: Al Dente'),('the-cut','Chapter 2: The Cut'),('finger-food','Chapter 3: Finger Food'),
-    ('angel-hair','Chapter 4: Angel Hair'),('served-cold','Chapter 5: Served Cold'),('second-opinion','Chapter 6: Second Opinion'),
-    ('fresh-pasta','Bonus comic: Fresh Pasta')]
-# closing 'From the mind of' pages left out of the collection (The Cut has its credit on its last story page)
-DROP={'al-dente','finger-food','angel-hair','served-cold','second-opinion','fresh-pasta'}
-spans={}
-p=5
-for d,t in CH:
-    n=len([f for f in os.listdir(f'{M}/pages/{d}') if f.endswith('.png')])-(d in DROP)
-    sp=n if d=='fresh-pasta' else n+(n%2)      # the back opens on the Residents spread, on a left page
-    spans[d]=(p,n,sp); p+=sp
-backstart=p
-contents=['CASE FILES']+[f'{t.split(": ")[1]}  ·  {spans[d][0]}' for d,t in CH]+[f'Other evidence  ·  {backstart}']
-
-placeholder_pages(1,1,'Title page','title, volume, your name, room to sign at conventions','Page 1: title page')
-placeholder_pages(2,1,'Copyright and credits','copyright line, ISBN, licence and asset credits','Page 2: copyright and credits')
-draft(3,'contents','Contents (Case Files)')
-draft(4,'splash','Splash page: Welcome to Cranberry Hills')
-
-for d,t in CH:
-    first,n,span=spans[d]
-    files=sorted(f for f in os.listdir(f'{M}/pages/{d}') if f.endswith('.png'))[:n]
-    for i,f in enumerate(files):
-        im=Image.open(f'{M}/pages/{d}/{f}')
-        img(im,PW,PH,0,STRIP)
-        strip(f'Page {first+i} · {t}, page {i+1} of {n}')
-        c.showPage()
-    log.append((f'{first}–{first+n-1}',t,'real'))
-    if span>n and d=='fresh-pasta':
-        placeholder_pages(first+n,1,"Author's note",'a page from you about the book, right after the bonus comic',"Page 169: author’s note")
-    elif span>n:
-        placeholder_pages(first+n,1,f'Open page after {t.split(": ")[1]}','one extra page so what comes next still starts on a right-hand page. Nothing chosen yet: a pin-up, a tiny comic or a wanted poster would fit, or it can stay blank')
-
-BACK=[(2,'Residents of Cranberry Hills','a who\'s who with a picture of each resident','Pages 172 and 173: Residents of Cranberry Hills'),
-      (2,'Art spread: The Line-up','new two-page picture: all the residents against a height chart, a sweating hydrant at the end, Shrimp\'s shadow over everyone',None),
-      (2,'Case reports, all stamped SOLVED',"Chief Eel's file on each case",'Pages 174 and 175: case reports'),
-      (1,'Cranberry Hills ads','small classified ads from around town','Page 182: Cranberry Hills ads'),
-      (1,'Next volume teaser','a teaser for volume 2','Page 185: next volume teaser'),
-      (1,'About the author','your bio, with a photo of you and of each cat','Page 188: about the author'),
-      (1,'Thank you','a thank-you with a QR code to the YouTube playlist','Page 189: thank you'),
-      (1,"Author's note",'a page from you about the book',"Page 169: author’s note"),
-      (1,'Spaghetti tally','everything Shrimp has shot, counted like a scoreboard','Page 176: spaghetti tally'),
-      (2,'Sound effects guide','what each Japanese sound effect means and how to say it','Pages 178 and 179: sound effects guide'),
-      (1,'Blank last page','the back of the sound effects guide\'s sheet. It can stay blank, or a one-page piece can move here',None)]
-p=backstart
-for n,t,pl,k in BACK:
-    note=None
-    if k and ('sound effects' in k): note='The page numbers in this draft point to the old layout and need redoing.'
-    if t in DRAFTS:
-        for i,key in enumerate(DRAFTS[t]): draft(p+i,key,t)
-    else: placeholder_pages(p,n,t,pl,k,note=note)
-    p+=n
-total=p-1
-from reportlab.pdfbase.pdfdoc import PDFPageLabel as L
-c.addPageLabel(0,'LETTERS_UPPER',1,'Cover ')
-c.addPageLabel(2,'ARABIC',1)
+c = canvas.Canvas(OUT, pagesize=(PW, PH)); c.setTitle('Shrimp Detective'); c.setAuthor('Ken Wheadon')
+log = []; status = {}
+for n, p in enumerate(PLAN, 1):
+    kind, key = p[0], p[1]
+    if kind == 'blank': im = Image.new('RGB', (2138, 3075), (255, 255, 255)); st = 'blank'
+    else:
+        im = Image.open(p[2]).convert('RGB')
+        if im.size != (2138, 3075): sys.exit(f'{p[2]} is {im.size}, not 2138 x 3075')
+        if kind == 'ch':
+            if key == 'the-cut' and os.path.basename(p[2]) == '29.png':
+                ImageDraw.Draw(im).rectangle((300, 2600, 1840, 2830), fill=K)      # end credit, moved to page 2
+            im, st = renum.renum(im, n)
+        else:
+            st = 'number' if p[3] else 'no number'
+            if p[3]: numbox(im, n)
+    status[st] = status.get(st, 0) + 1
+    log.append(dict(page=n, kind=kind, what=key, file=os.path.relpath(p[2], REPO) if p[2] else None, number=st))
+    w, h = round(PW / inch * DPI), round(PH / inch * DPI)      # round, not int: at 300 dpi the page stays 2138 wide, not resampled to 2137
+    if (w, h) != im.size: im = im.resize((w, h), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=Q, optimize=True, dpi=(DPI, DPI)); b.seek(0)
+    c.drawImage(ImageReader(b), 0, 0, PW, PH); c.showPage()
 c.save()
-json.dump({'log':log,'total':total,'backstart':backstart,'spans':spans},open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'log.json'),'w'),indent=1)
-print('total',total)
+json.dump(dict(total=len(PLAN), numbers=status, pages=log), open(os.path.join(HERE, 'log.json'), 'w'), indent=1)
+print('pages', len(PLAN), status)

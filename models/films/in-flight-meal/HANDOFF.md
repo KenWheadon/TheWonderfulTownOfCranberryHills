@@ -1,8 +1,8 @@
 # In-Flight Meal: hand-off
 
-A Sushi Man short, 1:11 with the end card, 26 shots, on the branch `sushi-man-commute`.
+A Sushi Man short, 1:11 with the end card, 26 shots.
 
-**This is the fourth cut, made from Ken's notes of December 30, 2026. He has not approved it yet. The full render is on hold: do not start it until Ken asks for it.** The branch is not merged and has no pull request.
+**Ken approved this cut as is on December 30, 2026, and it needs no larger render.** It is the fourth cut. The earlier ones are in the history.
 
 What the notes were and what changed: [SCRIPT.md](SCRIPT.md). The story is Ken's.
 

@@ -1,6 +1,8 @@
 # Chapter 11, JOY RIDE: hand-off
 
-**Approved on December 29, 2026: script, title, all 45 pages and every line, as in [the rough PDF](../../joy-ride-chapter-11-rough.pdf). No changes. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Print size done December 30, 2026, on Ken's word:** the finished pages are in `../../pages/`, the inked pictures in `../../print-art/chapter-11/`.
+
+**Approved on December 29, 2026: script, title, all 45 pages and every line, as in [the rough PDF](../../joy-ride-chapter-11-rough.pdf). No changes.**
 
 ## Ken's story, in his own words
 

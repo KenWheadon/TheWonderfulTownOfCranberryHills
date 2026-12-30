@@ -1,6 +1,6 @@
 # Guide for AI assistants (and patient humans)
 
-You are looking at a working film studio in Python. It has made 59 films and three commercials. This page is about 42 of the films, and the commercials. The other 17, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
+You are looking at a working film studio in Python. It has made 63 films and nine commercials. This page is about 45 of the films, and the commercials. The other 18, with Mr. Finley, Dry Eye Eel, the Tracksuit Crab and more, use other bodies and voices and have [their own guide](AVATAR-FILMS.md). The tone rules here hold for all.
 
 This page tells you how to make the next one without learning everything the hard way.
 
@@ -35,7 +35,7 @@ A commercial for a business in the town is made the same way, but it has its own
 3. Bring in other characters and sets by copying their module from the film named in [CODE-INDEX.md](CODE-INDEX.md), with the modules it imports. Prefer the newest film that has it.
 4. Add branches to `build()` in `film.py` for new sets and actions.
 
-Good starting points: `second-opinion` for Shrimp Detective, night streets and offices; `noise-complaint` for townspeople, a library and the police; `root-cause` for outdoors at night, caves and a talking tree; `farty-boys` for a song, singing and dancing on the beat; `tonys-pizza` for a commercial, a shouting seller, a camera that never stands still and big words on the picture; `rug-exchange` for people thrown in the air, a rug pulled out from under them and a shop front by day; `dennis-attorney-at-law` for a courtroom, things that get eaten with the bites left in them, and before and after pictures; `garys-snacks`, `suds-and-duds` and `first-national-bank` for a commercial for Volume 2, and for things that hit the camera, a break room, a laundromat and a bank counter; `market-price` for flames, a shock wave, raining spaghetti, noodles that get slurped and a face in horror; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
+Good starting points: `second-opinion` for Shrimp Detective, night streets and offices; `noise-complaint` for townspeople, a library and the police; `root-cause` for outdoors at night, caves and a talking tree; `farty-boys` for a song, singing and dancing on the beat; `tonys-pizza` for a commercial, a shouting seller, a camera that never stands still and big words on the picture; `rug-exchange` for people thrown in the air, a rug pulled out from under them and a shop front by day; `dennis-attorney-at-law` for a courtroom, things that get eaten with the bites left in them, and before and after pictures; `garys-snacks`, `suds-and-duds` and `first-national-bank` for a commercial for Volume 2, and for things that hit the camera, a break room, a laundromat and a bank counter; `melikoi-also-a-detective`, `doreens-diner` and `sole-mates-shoes` for a commercial for Volume 3, and for Melikoi's office, people who sit at a counter, honey, and a game show; `market-price` for flames, a shock wave, raining spaghetti, noodles that get slurped and a face in horror; `lunch-ends-at-two` for a diner by day, Kokoro voices and time that runs backwards; `nugget` for daytime, food and small characters; `the-bowl` for many characters at once; `mood-lighting` for new animal people and fire; `business-meh` for the frogs, snail, diner and office props; `no-standing` for the courtroom and bank.
 
 ## Files in a film folder
 
@@ -93,7 +93,7 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - Put everything on the same beat: hips, lights, speaker cones, sparks, the bouncing car. Separate clocks look like noise, one clock looks like energy.
 - Go wide when the whole body is the joke. Alternate with 2-second close-ups and inserts (a shoe, a face), so the wide shots stay fresh.
 - Give two dancers the same step a quarter or half a beat apart. In perfect unison they look copied.
-- Dance steps are in [`moves.py`](films/farty-boys/film/moves.py), for any `Actor`. How the song was made: [VOICES.md](VOICES.md#a-song).
+- Dance steps are in [`moves.py`](films/farty-boys/film/moves.py), for any `Actor`. More, called out by name and mixed into each other, are in [`dance.py`](films/shrimp-dance/film/dance.py). For a new film with its own rooms, [`film.py`](films/say-it-out-loud/film/film.py) and [`acting.py`](films/say-it-out-loud/film/acting.py) of Say It Out Loud know nothing about their story: `shots.py` and `place.py` say it all. How the song was made: [VOICES.md](VOICES.md#a-song).
 - Leave the band out of the silence completely, and hold it for a second or more before the small sound.
 
 **Getting notes back**

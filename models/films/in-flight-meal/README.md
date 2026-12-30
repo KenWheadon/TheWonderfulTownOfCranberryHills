@@ -2,9 +2,7 @@
 
 Sushi Man flies to work, cannot get past an airliner, and saves everybody on board by throwing sushi into their mouths. They all turn into birds. Three of them are birds that cannot fly, and they grab on to him. So he eats a giant sushi himself, becomes a whale, and flies away with them.
 
-**Fourth cut, made from Ken's notes. Not approved yet.** What this cut is and how to carry on: [HANDOFF.md](HANDOFF.md).
-
-Not published. Watch the light preview here: [in-flight-meal-preview.mp4](in-flight-meal-preview.mp4), 1:11 with the end card, 640x360. The full version has not been rendered.
+Ken approved this cut as is on Dec 30, 2026, and it needs no larger render. It is the fourth cut, after Ken's notes. It is not on the playlist yet. How to change it: [HANDOFF.md](HANDOFF.md). Watch it here: [in-flight-meal-preview.mp4](in-flight-meal-preview.mp4), 1:11 with the end card, 640x360.
 
 ## Set it up
 

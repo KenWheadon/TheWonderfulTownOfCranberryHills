@@ -17,48 +17,58 @@ This is the hand-off for the collected print book (KDP paperback, 7 × 10 in). E
 - **Case reports are split into 2 pages, both headed "CASE REPORTS".** Cases 1–3 go on the first bonus page after chapter 3. Cases 4–6 go in the back after all chapters.
 - **Spaghetti tally** ("kill count") goes after chapter 6 (Second Opinion), before the Fresh Pasta bonus comic.
 - **Every leftover bonus page becomes an ad page.**
-- **Author's note** is the third-last page. **The sound effects guide** is the last facing spread, so readers can find it easily.
+- **No author's note** (Ken, Dec 29: the book already has the about-the-author page), and so no ad page at the back. **The sound effects guide** is the last facing spread (260–261), so readers can find it easily.
 - **Line-up page** is kept and should be made as finished art.
 - **Copyright:**
   - "© 2026 Ken Wheadon. All rights reserved."
   - The Wonderful Town of Cranberry Hills, Shrimp Detective and all characters, names and designs are Ken's trademarks.
   - No Creative Commons anywhere in the book. The repo licence is separate: see the root LICENSE.
 - **Teaser** is built around chapters 7 and 8, Noise Complaint and Root Cause. Both chapter PDFs are now in `models/manga/`. Ken's hook: "What can he do when the one thing he's good at, shooting people that he thinks are committing crimes, is no longer an option?"
-- **Repo changes:** push to the repo only when Ken okays it. The cover refit waits for Ken's yes.
+- **Repo changes:** push to the repo only when Ken okays it. Dec 29, Ken asked for the work to be picked up and finished; it is on the branch `shrimp-detective-volume-1-finish` (not merged, no PR). The cover refit to 262 pages is done there too.
 
-## Page plan (264 pages)
+## Ken's review notes, Dec 29 (all done on the branch)
+
+- Melikoi off the page-4 splash: he gives the story away (`build/splash_fix.py`, `wel_nomel` in `build/book_panels.py`).
+- Title page and copyright page redesigned (`build/pages1.py`).
+- Margins: every word, balloon outline included, inside the safe area (150 px from every edge of the file). `page.py` now keeps the whole balloon inside; chapters 2–6 and Fresh Pasta were lettered again from `print-art/`. Chapter 1's inked panels at this version are not in the repo, so its four balloons that crossed the line were moved in the page files (`build/balloons_ch1.py`). The gingham back pages were pulled inside with `build/fitsafe.py`.
+- Backgrounds: white, never black, except for memories. `bg='black'` became `'white'` in chapters 2–6 and Fresh Pasta; chapter 1 pages 01 and 10 were changed in the files (`build/gutters_ch1.py`). The rule is now rule 13 in `../PANEL-GUIDE.md`. Ken then asked for flashbacks to be dark wherever possible: Finger Food's "ten years ago" pages (book 83 and 84) have black page backgrounds; book 82 is one full-bleed picture, so it has no page background to change. Angel Hair's one-panel flashback (book 109) got a dark caption. Fresh Pasta is told as a memory from start to finish, so Ken asked for all of it dark: every page with a page background in `source/filmfp/panels.py` now has `bg='black'` (full-page splash pictures have none to change).
+- Spaghetti tally: Shrimp shot three witnesses in Angel Hair; only Eye Witness himself got the empty clicks (`build/pages3.py`).
+- No author's note, and no ad page at the back: 262 pages. Cover refit to 262 (spine 0.590 in, PASS).
+- Ads: redone in Ken's Movies project (branch `claude/project-thread-pikwfb`, 11 ads) and merged here on Dec 29 at Ken's word.
+- Every reference inside the book checked against the 262 pages (contents, the 20 sound effects, case reports, tally, residents, printed numbers). Two fixed with `build/refs.py`: the contents page now calls the sound guide by its printed title, HOW TO READ THE NOISES, and Melikoi's entry on page 253 says he is also in Fresh Pasta. The tally's numbers were all counted and are right.
+- One light review PDF only (about 110 dpi). The 300 dpi print PDF only once Ken is happy.
+
+## Page plan (262 pages)
 
 | Page | What | Source | State |
 |---|---|---|---|
-| 1 | Title page | `pages/title.png` | first draft, needs Ken's look |
-| 2 | Copyright and credits | `pages/copyright.png` | first draft, needs Ken's look |
-| 3 | Contents | `pages/contents.png` | done, bottom line needs updating (see below) |
-| 4 | Splash: Welcome to Cranberry Hills | `pages/splash.png` | done (new street art) |
+| 1 | Title page | `pages/title.png` | redesigned Dec 29 (full-page picture, logo over it), for Ken's look |
+| 2 | Copyright, credits and dedication | `pages/copyright.png` | police evidence log; dedication to Jessy-jean Kafka in its own box at the foot (Ken, Dec 29), for his look |
+| 3 | Contents | `pages/contents.png` | done (bottom line updated, `build/pages3.py`) |
+| 4 | Splash: Welcome to Cranberry Hills | `pages/splash.png` | done; Melikoi taken out Dec 29 (spoiler) |
 | 5–30 | Ch 1 Al Dente | `pages/al-dente/` | chapter |
 | 31–60 | Ch 2 The Cut | `pages/the-cut/` | chapter; p60 credit removed in build |
 | 61–95 | Ch 3 Finger Food | `pages/finger-food/` | chapter |
 | 96 | Case reports, cases 1–3 | `pages/case1.png` | done |
 | 97–137 | Ch 4 Angel Hair | `pages/angel-hair/` | chapter |
-| 138 | Ad | see `ads/` | to do |
+| 138 | Ad: the classifieds | `pages/ad-138.png` | redone in Ken's Movies project, merged Dec 29 |
 | 139–175 | Ch 5 Served Cold | `pages/served-cold/` | chapter |
-| 176 | Ad | see `ads/` | to do |
+| 176 | Ad: the morning classifieds | `pages/ad-176.png` | redone in Ken's Movies project, merged Dec 29 |
 | 177–221 | Ch 6 Second Opinion | `pages/second-opinion/` | chapter |
-| 222 | Spaghetti tally | `pages/tally.png` | done; repaint its page number to 222 |
+| 222 | Spaghetti tally | `pages/tally.png` | done; the build repaints its number |
 | 223–251 | Bonus: Fresh Pasta | `pages/fresh-pasta/` | chapter (no end page to drop, odd span is fine) |
 | 252–253 | Residents of Cranberry Hills | `pages/res1.png`, `pages/res2.png` | done |
-| 254–255 | The Line-up (spread) | not made yet | to do |
-| 256 | Case reports, cases 4–6 | `pages/case2.png` | retitle needed (see below) |
-| 257 | Ad | see `ads/` | to do |
-| 258 | Teaser: next volume | `pages/teaser.png` | first draft, needs fixes |
-| 259 | About the author | `pages/author.png` | needs Ken's two photos |
-| 260 | Thank you / Case closed | `pages/thanks.png` | first draft |
-| 261 | Author's note | `pages/note.png` | first draft |
-| 262–263 | How to read the sounds (sound effects guide) | `pages/sfx1.png`, `pages/sfx2.png` | done; page refs checked |
-| 264 | Blank | | pure white, no number |
+| 254–255 | The Line-up (spread) | `pages/lineup1.png`, `pages/lineup2.png` | done (`build/lineup.py`) |
+| 256 | Case reports, cases 4–6 | `pages/case2.png` | done (retitled CASE REPORTS) |
+| 257 | Teaser: next volume | `pages/teaser.png` | fixes done, for Ken's look |
+| 258 | About the author | `pages/author.png` | done: Ken's photo and Squidward, Mortimer, Optimus and Hamantha (the stray); cropped photos in `photos/`, placed by `build/author_photos.py`. Ken okayed them for the public repo |
+| 259 | Thank you / Case closed | `pages/thanks.png` | first draft |
+| 260–261 | How to read the noises (sound effects guide) | `pages/sfx1.png`, `pages/sfx2.png` | done; page refs checked |
+| 262 | Blank | | pure white, no number |
 
-Chapter starts are odd pages: 5, 31, 61, 97, 139, 177, 223. If the page count changes, check that this still holds.
+Chapter starts are odd pages: 5, 31, 61, 97, 139, 177, 223. The back runs 252–262. If the page count changes, check that this still holds.
 
-## Pages still to do, with briefs
+## Page briefs (what each new page holds and how it is made)
 
 The house style for bonus pages:
 - Red gingham with a dot screen. Tile: `build/ging_tile.png`, 190 px period.
@@ -73,25 +83,13 @@ Helpers are in `build/design.py`: `ging()`, `title()`, `box()`, `para()`, `art()
 
 `pages/splash.png`. Shrimp walks toward camera down the street with Melikoi (blue), Salandra, the client, Dennis, the cyclops, the clown, Chief Eel and the pig man around him. The gingham "WELCOME TO CRANBERRY HILLS / PLEASE DO NOT STAND STILL." band is at the bottom. Staging is the `wel` shot in `build/book_panels.py`.
 
-### The Line-up, pages 254–255: to do
+### The Line-up, pages 254–255: done
 
-A police line-up spread.
-- **Order, left to right:** clown, client, Chief Eel, Dennis, Salandra, Melikoi (blue), cyclops, pig man, and a fire hydrant at the end.
-- All face camera against a height-chart wall.
-- Add a "THE LINE-UP" Bangers title and number plates 1–9.
-- Draw sweat drops on the hydrant.
-- Lay Shrimp's huge shadow over everyone. Use the silhouette from `cover/art/shrimp.png` alpha as a dark dot screen.
-- Page-number boxes 254 and 255. Split into two PNGs (`lineup1.png`, `lineup2.png`).
-
-The staging is the `lineup` shot in `build/book_panels.py`.
-- Shot settings: 4276 × 2600, `ground='white'`, and `fgx=('fire_hydrant',)` so `ink.py` writes `lineup_a.png`, an alpha mask of the figures.
-- A quarter-size rough checked out: everyone faces camera and the mask works. The full-size render was stopped before it finished.
-
-To render:
-1. Append `build/book_panels.py` to `source/film6/panels.py` in a working copy.
-2. Run `SC=1 python comic.py lineup`, then `SC=1 BLUE=1 python ink.py lineup`.
-   - `ink.py` needs one change for Melikoi's blue outside chapters 5 and fp: `BL=BOOK in('5','fp') or bool(os.environ.get('BLUE'))`.
-3. Draw the height chart, title, plates, sweat and shadow in PIL, behind and over the masked figures.
+`pages/lineup1.png` and `pages/lineup2.png`, drawn by `build/lineup.py` from the inked shot in `print-art/book/` (`lineup.png` at 2x, mask `lineup_a.png`).
+- Order, left to right: clown, client, Chief Eel, Dennis | Salandra, Melikoi (blue), cyclops, pig man, and the red fire hydrant from Served Cold, still in the hat, sweating. Plates 1–9 on the floor, height chart in feet, "THE LINE-UP" title, Shrimp's shadow as a dot screen over the middle.
+- The figures are cut apart and re-spaced so nobody stands in the fold: four on the left page, four and the hydrant on the right.
+- To render the shot again: append `build/book_panels.py` to `source/film6/panels.py` in a chapter 6 workspace, then `python comic.py lineup` and `BLUE=1 python ink.py lineup` (the `BLUE` switch is now in `source/film/ink.py`). Takes about 4 minutes plus inking.
+- Poly Haven was out of reach when it was rendered (Dec 29), so the street textures, sky and props were stand-ins. Only the masked figures are used, so this does not show. The hydrant comes from `print-art/chapter-5/3c.png`.
 
 ### Title page, page 1: first draft
 
@@ -109,10 +107,9 @@ To render:
 
 No ISBN: KDP assigns one. Add it if Ken buys his own. Drawn by `build/pages1.py`.
 
-### Case reports: cases 1–3 done, cases 4–6 need a retitle
+### Case reports: done
 
-- `pages/case1.png` (page 96) already says CASE REPORTS.
-- `pages/case2.png` (page 256) is still titled "ALL SOLVED". Cover that title and redraw it as "CASE REPORTS" in the same style. Its page-number box should read 256.
+- `pages/case1.png` (page 96) and `pages/case2.png` (page 256) both say CASE REPORTS. `build/pages3.py` copied the head of case1 over case2. The build paints the page numbers.
 
 ### Teaser, page 258: first draft, needs fixes
 
@@ -123,15 +120,13 @@ No ISBN: KDP assigns one. Add it if Ken buys his own. Drawn by `build/pages1.py`
 4. "What does a detective do when he can't shoot the problem?"
 5. SHRIMP DETECTIVE WILL RETURN. / Volume 2: Noise Complaint and Root Cause
 
-Fixes needed:
-- The Shrimp art is too tall and covers the top lines. Shrink it, or move the text into a box.
-- The page-number box sits on top of the "Volume 2" line. Move that line up.
+Fixed (Dec 29): the Shrimp art is shrunk to fit between the top lines and the box, and the "Volume 2" line sits clear of the page-number box.
 
 Drawn by `build/pages2.py`.
 
-### About the author, page 259: needs Ken's photos
+### About the author, page 258: done
 
-`pages/author.png` still has the "PHOTO OF KEN GOES HERE" and "CAT PHOTO" boxes. Ken has to supply both photos.
+Ken's photo and his four cats, named: Squidward and Mortimer (hairless), Optimus (the Maine Coon), Hamantha (the stray). `build/author_photos.py` places the cropped photos from `photos/` on the page.
 
 ### Thank you, page 260: first draft
 
@@ -141,33 +136,34 @@ Drawn by `build/pages2.py`.
 
 `pages/note.png`: gingham with a white box. The text is from the plan doc, signed "Ken" in red, with the hydrant art. Drawn by `build/pages2.py`.
 
-### Ads, pages 138, 176 and 257: to do
+### Ads, pages 138, 176 and 257: done, for Ken's look
 
-These have their own work-in-progress folder at [`ads/`](ads/), with its own README. Finish the three ad pages there, then drop them into the build at 138, 176 and 257. Each ad page keeps a page-number box.
+`ads/ads.py PAGE` draws each page into `pages/ad-PAGE.png`, with the copy from `ads/README.md`. The page number decides the layout, so a page can move or a fourth can be added in `LAYOUT`. 138: the classifieds. 176: a magazine back page with coupons. 257: posters on a brick wall. All the copy is draft for Ken to cut or change.
 
-### Contents bottom line
+### Contents bottom line: done
 
-`pages/contents.png` needs its bottom line to read "FRESH PASTA: PAGE 223. RESIDENTS AND MORE: PAGE 252. HOW TO READ THE SOUNDS: PAGE 262". The six chapter page numbers on it are already right. Repaint the bottom strip (x 162–1976, y 2710–2774) white and redraw the line in Comic Neue Bold 38, centred at (1069, 2742).
+`build/pages3.py` repainted it. The bottom line reads "FRESH PASTA: PAGE 223. RESIDENTS AND MORE: PAGE 252. HOW TO READ THE NOISES: PAGE 260". The six chapter page numbers on it are already right. Repaint the bottom strip (x 162–1976, y 2710–2774) white and redraw the line in Comic Neue Bold 38, centred at (1069, 2742).
 
 ## Build
 
-`build/build.py REPO OUT.pdf build/draft.json DPI QUALITY` makes the interior PDF from the chapter folders plus `pages/*.png`. It writes `build/log.json` with the page map.
+    python models/manga/book/build/build.py . OUT.pdf 300 92     # print quality
+    python models/manga/book/build/build.py . OUT.pdf 110 72     # light review copy for a phone (the only review copy)
 
-**It still needs rework to match the plan above:**
-- Turn off the label strip (`STRIP`) and its "Page n · …" and "review copy" text.
-- Remove the Cover A and Cover B pages and the "DRAFT LAYOUT" label in `draft()`.
-- Set the PDF title to "Shrimp Detective".
-- Replace the old `BACK` list and fillers with the 264-page plan: case1 after Finger Food, ads after Angel Hair and Served Cold, tally after Second Opinion, then the back matter in table order.
-- Call `renum.renum(im, n)` on every chapter page. Chapter PNGs from The Cut onward print numbers 2 higher than their new place, left over from 2 Al Dente pages being removed earlier. For example, `second-opinion/10.png` prints 189 but sits on p187. `renum` finds the number box and repaints it. It returns 'busy' for full-bleed art and leaves those pages alone. It was checked on every chapter page.
-- Apply The Cut p60 credit fill (see Decisions).
-- Make page 264 pure white.
+`build/build.py` makes the interior PDF from the chapter folders plus `pages/*.png`, following the page plan above. It checks the plan (262 pages, every chapter start and back page in its place) before it writes anything, and writes `build/log.json` with the page map. Reworked Dec 29:
+- No label strip, no cover pages, no draft marks. PDF title "Shrimp Detective".
+- `renum.renum` repaints every chapter page's number to its place. Full-bleed art pages (`busy`) and pages with no number (`none`) are left alone: 82 and 11 of them; the 11 were checked by eye.
+- The Cut p60 credit is filled black. Back-matter pages get their number box. Page 262 is pure white.
+- The PDF holds JPEGs at the DPI given. For the KDP upload use 300 dpi; a lossless upload would need PNG images instead.
 
 The chapter files themselves should get the same page-number fix before the final upload, but only after Ken okays it.
 
-`build/patch.py` and `build/draft.py` were used once to turn the old draft PDFs into `pages/*.png`. They aren't needed again, since the PNGs are here.
+`build/patch.py` and `build/draft.py` were used once to turn the old draft PDFs into `pages/*.png`. They aren't needed again, since the PNGs are here. `build/draft.json` is no longer read.
 
 ## Cover
 
-The pushed cover (`models/manga/cover/`, commit 7cd08ec) is sized for 246 pages. The spine is pages × 0.002252 in.
-- At 264 pages the spine is 0.5945 in and the full wrap is about 14.845 × 10.25 in (`python cover.py 264`).
-- Refit only once the final page count is settled and Ken says yes.
+Refit to 262 pages on Dec 29 (`python cover.py 262` in `models/manga/cover/`): spine 0.590 in, full wrap 14.840 × 10.25 in, KDP check PASS. If the count changes again, run it again with the new number. The spaghetti car is off the back at Ken's word (Dec 29); the barcode corner is plain red.
+
+## Still open
+
+- **Ken's look** at the redesigned title and copyright pages, the teaser, thank you and the line-up.
+- The chapter PNGs' own page numbers, once Ken okays changing them.

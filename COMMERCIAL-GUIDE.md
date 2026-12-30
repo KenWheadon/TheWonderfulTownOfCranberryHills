@@ -1,8 +1,8 @@
 # How to make a Cranberry Hills commercial
 
-A 12 to 20 second advertisement for a business in the town, which is also a small Shrimp Detective film and a promotion for the book. The businesses are the ones with an ad in Shrimp Detective Volume 1. The commercial can be for Volume 1 or for Volume 2: only the book in the last picture changes, and for Volume 2 the last line can lean on its cover, "There's been a complaint."
+A 12 to 20 second advertisement for a business in the town, which is also a small Shrimp Detective film and a promotion for the book. The businesses are the ones with an ad in Shrimp Detective Volume 1. The commercial can be for any volume: only the book in the last picture changes, and for Volume 2 the last line can lean on its cover, "There's been a complaint."
 
-The model is the [Tony's Pizza commercial](models/films/tonys-pizza/). Ken's words on it: "perfect, amazing, it's great". This guide says what that film does, second by second, and why. **Copy the structure, not the surface.** No other ad needs spit, a mustache or a dive onto the floor. It needs its own version of each.
+The model is the [Tony's Pizza commercial](models/films/tonys-pizza/). Ken's words on it: "perfect, amazing, it's great". This guide says what that film does, second by second, and why. **Copy the structure, not the surface.** No other ad needs spit, a mustache or a dive onto the floor. It needs its own version of each. Then read [what the three Volume 3 ads added](#what-the-three-volume-3-ads-added): they show how to keep the shape and still surprise somebody who has seen the others.
 
 Each point is marked by where it comes from, as in the [story guide](STORY-GUIDE.md), whose rules hold here too:
 
@@ -133,6 +133,88 @@ The last picture is the cover of Volume 1 ("Everything is a crime.") standing on
 
 **Do** put the book inside this shop's own mess: on a rug, in a dryer, on the bank's counter.
 
+## What the three Volume 3 ads added
+
+[Melikoi, Also a Detective](models/films/melikoi-also-a-detective/), [Doreen's Diner](models/films/doreens-diner/) and [Sole Mates Shoes](models/films/sole-mates-shoes/) were approved on Dec 30, 2026 with the words "absolute gold". That was said of all three together, without reasons. So below, what happens on the screen is **Seen**, and why it worked is our **Reading**. We looked for what they do and Tony's Pizza does not.
+
+### 1. The proof climbs from a thing, to a customer, to the detective (Seen)
+
+| | On a thing, no words | On a customer | On Shrimp Detective |
+|---|---|---|---|
+| Melikoi | A handbag is solved | A missing husband is found | "Same hat! Same coat! Way cooler!", to his face |
+| Doreen | Honey runs out of her hair onto pancakes | The trucker gets the bees too | He has waited so long that he has cobwebs |
+| Sole Mates | One shoe on its own | Pig Man and Granny are tied for life | "And your sole mate is HIM!" |
+
+*Why:* it is one joke, and it is understood by the second step. The third step is the same joke happening to the one person who will not put up with it, so his entrance is not an interruption. It is the next customer.
+
+**Do** use one idea for the whole ad, and let him be the third person it happens to. Tony's Pizza has three offers. These have one offer with three victims.
+
+### 2. The viewer knows how it ends, so change one thing about the ending (Seen)
+
+By now people wait for the bang. Each of these keeps the bang and changes one part:
+
+- **Who he shoots:** a rival, and not a stranger (Melikoi).
+- **Who is the spaghetti:** Shrimp Detective himself (Doreen).
+- **Who fires:** both of them, at the same moment, at the same man (Sole Mates).
+
+The first two were asked for (Creator). *Why:* the pattern does the setting up, and the change is the joke. It only works while most ads keep the pattern, so him losing has to stay rare.
+
+**Do** name, before you write a script, the one part you are changing. **Don't** change two, and don't repeat one of these three straight away.
+
+### 3. The last words hand the seller's own promise back (Seen)
+
+- "Every case solved! Same day!" comes back as "Identity theft. Case closed. **Same day.**"
+- "Slow food. Slower service." is answered by the fastest order in the ad: "One spaghetti." and, about four seconds later, "**Order up.**"
+- "A perfect match!" ends as "They do **fit**, though."
+
+*Why:* in an ad this short, people still remember the first line at the last one. It closes the circle without anybody explaining.
+
+**Do** plant the last line in the first ten seconds, as an ordinary piece of selling. Naming the crime is still his job. A second character may have one more line after his, if it is quieter and gives something away (Melikoi likes the shoes).
+
+### 4. "Extreme" has a different speed for each seller (Seen)
+
+Melikoi brags and never stops moving. Doreen is flat, bored and does not look up. The shoe salesman shouts through his tears, because he believes in love. In Doreen's Diner the camera is in a hurry and she is not, and the gap between them is the joke.
+
+**Do** pick one feeling for the seller (envy, boredom, heartbreak) and take that to the end. If the seller is slow, let the camera, the bees and the customers do the rushing.
+
+### 5. Two characters with a history need no setting up (Seen)
+
+Melikoi is in all three, and his envy of Shrimp Detective is the whole of the first one: his office is a shrine, the statue's plaque says HIM, and his own hat still has its price tag. Nobody says aloud that he is envious.
+
+*Why:* a feud gives the crime a reason. People who know the films get more, and people who don't still see one blue shrimp copying an orange one.
+
+**Do** look for a regular who has something against, or in common with, the business. Use the town as customers too: Pig Man, Granny and the trucker are funnier than strangers. **Don't** put Melikoi in every ad from now on.
+
+### 6. It can be seen coming, the second time (Seen)
+
+He is the statue in the first shot. In the diner the camera flies past the back of his head in the first second, and the cook in the hatch behind Doreen is Melikoi all along. Nothing points at either. (In Sole Mates both are behind curtains, so there the surprise is the joke.)
+
+**Do** hide him, and the person who gets him, in a shot where people are looking at the seller.
+
+### 7. The silence can be longer than Tony's (Seen)
+
+| | Music stops | The bang or zap | Without music |
+|---|---|---|---|
+| Tony's Pizza | 0:12.7 | 0:13.6 | 0.9 s |
+| Melikoi | 0:13.1 | 0:14.7 | 1.6 s |
+| Sole Mates | 0:11.9 | 0:13.9 | 2.0 s |
+| Doreen | 0:09.7 | 0:16.3 | 6.6 s |
+
+What stops the music is something that happens in the picture: a statue turns its head, a menu comes down, two people look at each other. Doreen's is so long because two people talk in it, both of them flatly.
+
+**Do** let one small movement stop the music, and give everybody time to understand it. Hold a real silence, with no sound at all, for about half a second before the shot.
+
+### 8. Few words, and one last joke on the book shot (Seen)
+
+They have 25 to 28 words each, in seven lines, and three or four shots where nobody speaks, counting the book. On the book shot something is still going on: the price tag on the hat, a blue hand reaching for the other hat, one shoe left over.
+
+### What they cost us, so you can skip it
+
+- **Length:** they run 21 to 22 seconds, a little over the 20. It was accepted, but cut an offer before you go further.
+- **A shop's name that is a pun has to be heard, not only read.** "Sole Mates Shoes" was misheard as something else on a noisy phone until it was said slower. Play every line through a phone in a noisy room, and check that nobody hears a rude word in it.
+- **Regulars with an ElevenLabs voice:** write all the scripts first, then record each voice once, with pauses, and cut it. One recording did three ads.
+- **Look at one full-size picture of every close shot before the long render.** A gap at Granny's waist could not be seen in the small strips.
+
 ## His entrance is never the same twice
 
 Tony's Pizza used the simple one: in from the side, gun out. It is used up. (Creator: something unexpected that feels part of the commercial.)
@@ -144,7 +226,7 @@ Places to look (Reading):
 - **He is part of the ad.** The happy customer who gives the testimonial, the "after" in before and after, the small print.
 - **He was only passing by,** and the seller starts it. (Dennis)
 
-Two of these are used: he was one of the ducks' neighbours inside the machine in [Gary's Snacks](models/films/garys-snacks/), and a coat on the rail in [Suds & Duds](models/films/suds-and-duds/). Under the lid is used too, in [First National Bank](models/films/first-national-bank/).
+Two of these are used: he was one of the ducks' neighbours inside the machine in [Gary's Snacks](models/films/garys-snacks/), and a coat on the rail in [Suds & Duds](models/films/suds-and-duds/). Under the lid is used too, in [First National Bank](models/films/first-national-bank/). For Volume 3 he was a statue of himself ([Melikoi](models/films/melikoi-also-a-detective/)), a customer with cobwebs ([Doreen's Diner](models/films/doreens-diner/)) and the prize behind a curtain ([Sole Mates Shoes](models/films/sole-mates-shoes/)). He need not win every time: in Doreen's Diner he is the spaghetti. All of those are used up now.
 
 Two tests. Could he be seen, on a second viewing, before he acts? And does the seller bring it on himself?
 
@@ -214,3 +296,6 @@ Small things that cost time:
 12. Does something of the seller's land on the spaghetti?
 13. Is the book in the last picture, in this shop's mess?
 14. Is it 12 to 20 seconds, and does it work with the sound off?
+15. Is it one joke that happens to a thing, then to a customer, then to him?
+16. Which one part of the usual ending did you change?
+17. Does the last line hand back something the seller promised in the first ten seconds?

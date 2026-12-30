@@ -105,7 +105,8 @@
   "voice_name": "Knox",
   "id": "cgLpYGyXZhkyalKZ0xeZ",
   "films": [
-   "tandem"
+   "tandem",
+   "mess-him-up"
   ],
   "delivery": ""
  },
@@ -134,7 +135,8 @@
   "id": "M5E055lOUxMi0kJpGyE9",
   "films": [
    "the-cut",
-   "duty-free"
+   "duty-free",
+   "mess-him-up"
   ],
   "delivery": "very polite"
  },
@@ -399,7 +401,12 @@
    "angel-hair",
    "served-cold",
    "second-opinion",
-   "noise-complaint"
+   "noise-complaint",
+   "shrimp-dance",
+   "melikoi-also-a-detective",
+   "doreens-diner",
+   "sole-mates-shoes",
+   "i-dont-know"
   ],
   "delivery": "dry, tired, short sentences"
  },
@@ -430,7 +437,9 @@
   "id": "zYcjlYFOd3taleS0gkk3",
   "films": [
    "served-cold",
-   "fresh-pasta"
+   "fresh-pasta",
+   "melikoi-also-a-detective",
+   "sole-mates-shoes"
   ],
   "delivery": "jealous"
  },
@@ -439,7 +448,8 @@
   "voice_name": "Charlie",
   "id": "V1ThYH2bR7pWHIpXpKPj",
   "films": [
-   "finger-food"
+   "finger-food",
+   "mess-him-up"
   ],
   "delivery": ""
  },
@@ -551,7 +561,8 @@
   "voice_name": "Frankie Slim",
   "id": "eWmswbut7I70CIuRsFwP",
   "films": [
-   "nobody-in-my-house"
+   "nobody-in-my-house",
+   "off-the-table"
   ],
   "delivery": ""
  },
@@ -560,7 +571,8 @@
   "voice_name": "George, perpetually exasperated",
   "id": "O9Nfm6ANLL7Jj3qDdBKR",
   "films": [
-   "short-stack"
+   "short-stack",
+   "an-arm-and-a-leg"
   ],
   "delivery": "manic"
  },
@@ -616,7 +628,9 @@
   "voice_name": "Money Mike",
   "id": "0CMJAmlZa2gMxKuJObfG",
   "films": [
-   "business-is-good"
+   "business-is-good",
+   "an-arm-and-a-leg",
+   "off-the-table"
   ],
   "delivery": ""
  },
@@ -680,7 +694,8 @@
   "voice_name": "Patrick",
   "id": "QfWDA4yqzh5toI9L6KNS",
   "films": [
-   "business-meh"
+   "business-meh",
+   "off-the-table"
   ],
   "delivery": ""
  },

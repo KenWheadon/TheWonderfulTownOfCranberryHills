@@ -4,9 +4,38 @@ Every reusable module, taken from the newest film that has it. Older films keep 
 
 Made by reading the code; signatures are exact. `python models/tools/code_index.py` rebuilds it.
 
+## about
+
+[`films/i-dont-know/film/about.py`](films/i-dont-know/film/about.py) (in 4 films)
+
+about.py : what the README and the script say about this film
+
+
+## acting
+
+[`films/i-dont-know/film/acting.py`](films/i-dont-know/film/acting.py) (in 4 films)
+
+acting.py : short words for what people do in a shot. Places are metres; for hands: out to that side, forward, up, from the middle of the chest.
+
+- `ev(v, t)`
+- `looks(*k, w=0.9, d=0.22)`: [(second, place), ...]: looks there from then on
+- `H(x, f, u, dir=(0, 0.3, -1), palm=(-1, 0, 0), grip=22, pole=(0.8, -0.2, -0.7), **k)`
+- `frame_hands(a, t, spec)`
+- `KH(*K, d=0.24, wob=0.008)`: hands that move from pose to pose: (second, {L:pose, R:pose}) or (second, pose for both). A pose may be a function of the time
+- `ONB(*K, b0=0.0, **k)`: the same with beats of the song in place of seconds
+- `seat(z=0.79, hip=0.93, fwd=0.34, up=0.3, chest=lambda t: (3, 0, 0), pelvis=(-4, 0, 0), y=0.0)`: sitting: z of the seat, height of this person's hips standing
+- `P(x, y, yaw=0, z=0.0, **k)`: somebody standing there. seq=dance steps, in beats of the song
+- `spit(t0, d=0.6, **k)`
+- `spits(L, d=0.35)`: several, one after another
+- `rear(L, d=0.5, b=3, k=1.0)`: what a big man's back does when the words come out: back, then forward
+- `toss(R, t0, t1, p0, p1, h=0.5, seed=1, big=1.25, stay=None, until=None, spin=7.0, flat=(0, 0, 0), slow=None)`: one slice of pastrami from p0 to p1 (places, or functions of the time). stay: it lies there afterwards, turned by flat
+- `blast(R, t0, to, n=20, who='y', dur=0.3, speed=5.5, spread=0.16, nuts=3, seed=2, dust=160, haze=4, big=1.1, **k)`
+- `goat(R, at, yaw=0, z=0.0, bob=0.0, nod=0.0, turn=None, chew=(), jaw=1.0, letter='g', tilt=0.0, s=1.0)`: the goat in the tie. at, z, yaw, nod, turn: numbers or functions of the time; bob: how much of him keeps time; he sings what the shot's vo has under his letter
+- `singer_mouth(o)`: after bar.jaw: no curtain between the lips: dark red inside, a tongue, and the bottom teeth, which are the only front teeth a goat has
+
 ## actor
 
-[`films/in-flight-meal/film/actor.py`](films/in-flight-meal/film/actor.py) (in 46 films)
+[`films/i-dont-know/film/actor.py`](films/i-dont-know/film/actor.py) (in 59 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -132,7 +161,7 @@ The sky over Cranberry Hills: a sky with painted clouds, the town and the sea fa
 
 ## animals
 
-[`films/how-do-i-look/film/animals.py`](films/how-do-i-look/film/animals.py) (in 8 films)
+[`films/i-dont-know/film/animals.py`](films/i-dont-know/film/animals.py) (in 12 films)
 
 Animals as single meshes with painted colours, facing -Y, standing on the floor. animal(name) -> object
 
@@ -142,9 +171,16 @@ Animals as single meshes with painted colours, facing -Y, standing on the floor.
 - `seal(L=1.55)`
 - `soldier(n, hat=True)`: an animal still wearing its helmet, with shape keys: turn (head to its left), nod (head up)
 
+## animatic
+
+[`films/shrimp-dance/film/animatic.py`](films/shrimp-dance/film/animatic.py) (in 1 films)
+
+animatic.py SOUND.wav OUT.mp4 : the board pictures, each held for as long as its shot lasts, with the rough sound
+
+
 ## bank
 
-[`films/farty-boys-promo/film/bank.py`](films/farty-boys-promo/film/bank.py) (in 29 films)
+[`films/i-dont-know/film/bank.py`](films/i-dont-know/film/bank.py) (in 39 films)
 
 First National Bank: the street front, the marble hall, the teller's window, and the giant burger ticker.
 
@@ -164,7 +200,7 @@ First National Bank: the street front, the marble hall, the teller's window, and
 
 ## bar
 
-[`films/how-do-i-look/film/bar.py`](films/how-do-i-look/film/bar.py) (in 2 films)
+[`films/i-dont-know/film/bar.py`](films/i-dont-know/film/bar.py) (in 6 films)
 
 Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon, the goat who drove here.
 
@@ -187,7 +223,7 @@ Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon
 
 ## base
 
-[`films/in-flight-meal/film/base.py`](films/in-flight-meal/film/base.py) (in 40 films)
+[`films/i-dont-know/film/base.py`](films/i-dont-know/film/base.py) (in 53 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -212,9 +248,16 @@ Shared helpers: materials, boxes, imports, skinned creatures.
 - `shoot(path)`
 - `fresh()`
 
+## beats
+
+[`films/i-dont-know/film/beats.py`](films/i-dont-know/film/beats.py) (in 6 films)
+
+beats.py : no song in this one, so a beat is half a second.
+
+
 ## bike
 
-[`films/farty-boys-promo/film/bike.py`](films/farty-boys-promo/film/bike.py) (in 26 films)
+[`films/i-dont-know/film/bike.py`](films/i-dont-know/film/bike.py) (in 33 films)
 
 The tandem: modelled in metres, front towards -Y, wheels on z=0. key(frame, matrix, metres rolled, crank angle).
 
@@ -243,11 +286,11 @@ The birds that cannot fly, and what they become. Sculpted in code: smooth blobs,
 - `scarf(c, rx, ry, r, m)`
 - `pillbox(c, r, h, m, g, tilt=(0, 0, 0))`: the cabin crew's little hat
 - class `Ostrich(size=1.0)`, methods run: the flight attendant: hat, scarf, 2.0 m. Her legs run whether there is ground or not
-- class `Whale(size=1.0, wet=True)`, methods prof, swim, cups: 22 m of humpback, nose at y=-11. It keeps the napkin, the sleep mask and the little red hat.
+- class `Whale(size=1.0, wet=True, who='three')`, methods prof, three_wear, on, wrap, sushi_wear, swim, cups: 22 m of humpback, nose at y=-11. It keeps what people were wearing: who='three' the napkin, the sleep mask and the little red hat; who='sushi' Sushi Man's hair and topknot, headband, beard, eyebrows and apron.
 
 ## blaze
 
-[`films/mood-lighting/film/blaze.py`](films/mood-lighting/film/blaze.py) (in 2 films)
+[`films/housewarming/film/blaze.py`](films/housewarming/film/blaze.py) (in 3 films)
 
 Fire, smoke and water out of camera-facing cards. B=Blaze(sc,cam); add emitters (functions of the time that return cards); B.tick(t) refills the meshes. A card: (centre bottom or middle, width, height, cell 0..63, strength, alpha, roll, up-vector or None). All paths are in metres, all times in seconds of the shot.
 
@@ -293,9 +336,38 @@ The stunt bowl: a wooden wall-of-death bowl with a flat floor, a curved transiti
 - `outside(hole=None, lights=True)`: the fairground at night: dark grass, the bowl's striped outer wall, small tents and strings of lamps
 - `patch(fr, t0, fps=24, H=HOLE, seed=5)`: the boards that fill the hole, until t0
 
+## bs
+
+[`films/sole-mates-shoes/film/bs.py`](films/sole-mates-shoes/film/bs.py) (in 3 films)
+
+bs.py AD OUT.jpg [ids]: contact sheet of the stills with their words on
+
+
+## busstop
+
+[`films/i-dont-know/film/busstop.py`](films/i-dont-know/film/busstop.py) (in 1 films)
+
+place.py : the street of The Shrimp Dance, by day, all made in code. stop() is the wide pavement with the bus stop; street(names) any other stretch. The pole has two signs: BUS, and one that says NO LOITERING, which has a poster taped over it. Boombox, bench, open manhole.
+
+- `picture(name, w, h, draw)`
+- `fit(d, s, w, big=400, wt='ExtraBold')`
+- `sign_art(im, d)`
+- `shrimp_art(d, cx, cy, R, col, dark)`: a curled shrimp, drawn by a detective
+- `poster_art(im, d)`
+- `imat(name, p, rough=0.6, **k)`
+- `board(name, w, h, m, nx=1, nz=1)`: a flat picture, middle at the origin, facing -Y
+- `pole()`
+- class `Poster()`, methods set: the dance poster. Taped over the sign; swing(t) lets the top go, fall(t) seconds since it let go altogether
+- `bench()`
+- class `Boombox()`, methods tick: an enormous one. Origin under its middle, faces -Y, .84 wide
+- `manhole(at, lid=None)`: an open manhole and its lid beside it
+- `sky(res, spp)`
+- `street(res, spp, names, ys=4.9, x=(-14, 14), near=False, mid=0.0, seed=2, props=True)`
+- `stop(res, spp, near=False, hole=True)`
+
 ## cast
 
-[`films/in-flight-meal/film/cast.py`](films/in-flight-meal/film/cast.py) (in 48 films)
+[`films/i-dont-know/film/cast.py`](films/i-dont-know/film/cast.py) (in 61 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -309,7 +381,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## cast2
 
-[`films/in-flight-meal/film/cast2.py`](films/in-flight-meal/film/cast2.py) (in 13 films)
+[`films/off-the-table/film/cast2.py`](films/off-the-table/film/cast2.py) (in 16 films)
 
 The mark: a cheerful tourist. And a stand-in for the detective until the real one is in the building.
 
@@ -330,7 +402,7 @@ Who is on board. s Sushi Man, a the flight attendant, b the businessman from the
 
 ## cat
 
-[`films/business-meh/film/cat.py`](films/business-meh/film/cat.py) (in 1 films)
+[`films/off-the-table/film/cat.py`](films/off-the-table/film/cat.py) (in 3 films)
 
 BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small. meh() -> person Head space: origin at the bottom of the neck, -Y forward, Z up. h.P_(p) puts a head-space point into the rig's rest space.
 
@@ -347,7 +419,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/in-flight-meal/film/character.py`](films/in-flight-meal/film/character.py) (in 52 films)
+[`films/i-dont-know/film/character.py`](films/i-dont-know/film/character.py) (in 65 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -422,7 +494,7 @@ The past: a concert grand on a dark stage, and the sunny street where he once wa
 
 ## court
 
-[`films/farty-boys-promo/film/court.py`](films/farty-boys-promo/film/court.py) (in 20 films)
+[`films/i-dont-know/film/court.py`](films/i-dont-know/film/court.py) (in 29 films)
 
 Rug Court: walnut panels, a high bench, a witness stand, twelve rolled-up rugs in the jury box, exhibits that can be eaten, and a lamp.
 
@@ -458,7 +530,7 @@ Rug Court: walnut panels, a high bench, a witness stand, twelve rolled-up rugs i
 
 ## crew
 
-[`films/mood-lighting/film/crew.py`](films/mood-lighting/film/crew.py) (in 3 films)
+[`films/housewarming/film/crew.py`](films/housewarming/film/crew.py) (in 4 films)
 
 The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the ice shop owner, n Nana. MAKE[letter]() Everybody of the crew has a FIRE tank and a WATER tank on the back, a flame nozzle in the right hand and a water nozzle in the left.
 
@@ -479,7 +551,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/in-flight-meal/film/crowd.py`](films/in-flight-meal/film/crowd.py) (in 39 films)
+[`films/i-dont-know/film/crowd.py`](films/i-dont-know/film/crowd.py) (in 52 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -493,7 +565,7 @@ The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the g
 
 ## cust
 
-[`films/in-flight-meal/film/cust.py`](films/in-flight-meal/film/cust.py) (in 7 films)
+[`films/i-dont-know/film/cust.py`](films/i-dont-know/film/cust.py) (in 17 films)
 
 The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
@@ -506,9 +578,20 @@ The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 - `phone()`
 - `tan(k)`: hold bright skin back under the daylight from the windows
 
+## cuts
+
+[`films/off-the-table/film/cuts.py`](films/off-the-table/film/cuts.py) (in 1 films)
+
+cuts.py : lines cut out of older recordings, or put together from two of them. Nothing here is a new recording.
+
+- `fade(a, i=0.006, o=0.02)`
+- `cut(n, a, b)`
+- `join(a, b, x=0.014)`
+- `save(n, a, words)`
+
 ## cyclops
 
-[`films/how-do-i-look/film/cyclops.py`](films/how-do-i-look/film/cyclops.py) (in 36 films)
+[`films/i-dont-know/film/cyclops.py`](films/i-dont-know/film/cyclops.py) (in 49 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -524,15 +607,61 @@ The Cyclops: one big clouded eye in the middle of the face, real lids that slide
 - `curls(h)`
 - `tunic(s, name, meta)`: cream wool with a blue Greek key band at the hem
 - `key_image()`
-- `cyclops(dress=None, puff=None, shoes=False)`
+- `cyclops()`
 - `corner(h)`
 - `mouth_y(h, z)`
 - `sandals(h)`: flip-flops: it is laundry day
 - `lid_weights(kind, a)`
 
+## dance
+
+[`films/i-dont-know/film/dance.py`](films/i-dont-know/film/dance.py) (in 5 films)
+
+dance.py : the four steps of the Shrimp Dance for any Actor, on the beat. They are arrest orders: Hands up. Get down. Little legs. Step back. D=routine([(beat,'up'),(beat,'down'),...], b0=beat of the shot's second 0, ph=beats late, k=how big) -> dict(dance=..., hands=..., root=...) for an Actor. Steps: idle nod groove sway up down legs back freeze. A step holds until the next one. 'back' hops backwards twice and stays there; 'home' comes forward again while grooving.
+
+- `tri(x)`
+- `idle(b)`
+- `nod(b)`
+- `sway(b)`
+- `groove(b)`
+- `up(b)`
+- `down(b)`
+- `legs(b)`
+- `back(b)`
+- `freeze(b)`
+- `pose(t, a, f, frame='body')`
+- `a_swing(b)`
+- `a_up(b)`
+- `a_down(b)`
+- `a_legs(b)`
+- `a_hang(b)`
+- `blend(x, y, u)`
+- `routine(seq, b0=0.0, ph=0.0, k=1.0, blend_=0.42, arms=None, start=0.0)`: seq in the same beats as b0
+
+## deal
+
+[`films/off-the-table/film/deal.py`](films/off-the-table/film/deal.py) (in 1 films)
+
+OFF THE TABLE: everything that ends up on the table, and then off it. The table's sign, the gold pen, the case of money, the zebra's ticket, the clipboard, and the loose parts of Gold Suit Man: Limb (an arm or a leg that can move by itself), Whole (his body or his head, put anywhere).
+
+- `root(n)`
+- `into(e, L)`
+- `table(M)`
+- `sign()`: a little card in a brass foot: THIS TABLE FOR SALE; the same on both sides
+- `pen()`: a fat gold fountain pen lying along X
+- `wad(k=0)`
+- `case()`: a gold briefcase full of money, open; the hinge is at +X, so it faces -X
+- `ticket(n='2')`
+- `clipboard()`: held flat: the paper looks up +Z, the top edge is at +Y
+- `biro()`
+- `keep(k)`: only one part of him: 'armL', 'armR', 'legL', 'legR', 'body' (no arms, legs or head) or 'head'
+- class `Loose(h, **k)`
+- class `Limb(k, fn)`, methods solve, world: an arm or a leg. fn(t) -> dict(w=wrist or ankle, d1=, d2= directions of the upper and lower half, hd= direction of the hand or foot, pn= which way the palm (or the toes' top) looks, curl=[(a,b,c) for index, middle, ring, pinky], thumb=degrees)
+- class `Whole(h, M, head=False)`, methods world: a bust, a torso or a head, put anywhere. M(t): the world matrix of its foot point (where the legs were) or, for the head, of the middle of the head
+
 ## deli
 
-[`films/how-do-i-look/film/deli.py`](films/how-do-i-look/film/deli.py) (in 27 films)
+[`films/i-dont-know/film/deli.py`](films/i-dont-know/film/deli.py) (in 33 films)
 
 Pastrami and nutmeg. Slices fly, slap onto faces and stay there, bent to the face; nutmeg comes whole and as dust.
 
@@ -561,7 +690,7 @@ Pastrami and nutmeg. Slices fly, slap onto faces and stay there, bent to the fac
 
 ## den
 
-[`films/mood-lighting/film/den.py`](films/mood-lighting/film/den.py) (in 10 films)
+[`films/off-the-table/film/den.py`](films/off-the-table/film/den.py) (in 12 films)
 
 The back room: the sushi bar's shell turned gambling den, a green table under a low lamp, cards, the sword, the wallet, the tongue.
 
@@ -591,7 +720,7 @@ dennis_vo.py ASSETS : Dennis as a lawyer on local TV. Kokoro says the lines in h
 
 ## diner
 
-[`films/lunch-ends-at-two/film/diner.py`](films/lunch-ends-at-two/film/diner.py) (in 5 films)
+[`films/off-the-table/film/diner.py`](films/off-the-table/film/diner.py) (in 13 films)
 
 The diner. The counter runs along X at y=0, its top at Z0. The kitchen is at -Y, the customers and the street at +Y.
 
@@ -612,6 +741,13 @@ The diner. The counter runs along X at y=0, its top at Z0. The kitchen is at -Y,
 - `condiments(M, home=(0.36, 0.05), box_=False, catch=False)`: a little town of things to hide behind
 - `world()`
 - `build(view, lines=None, cond=True)`: view: 'K' towards the kitchen, 'W' towards the windows
+
+## docs
+
+[`films/i-dont-know/film/docs.py`](films/i-dont-know/film/docs.py) (in 5 films)
+
+docs.py FOLDER : writes README.md and SCRIPT.md of the film from the shot list
+
 
 ## ducks
 
@@ -647,7 +783,7 @@ Customers' hands that pick nuggets up, and the chosen nugget: dipped head first,
 
 ## eel
 
-[`films/how-do-i-look/film/eel.py`](films/how-do-i-look/film/eel.py) (in 32 films)
+[`films/i-dont-know/film/eel.py`](films/i-dont-know/film/eel.py) (in 45 films)
 
 The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and head of a laced moray.
 
@@ -661,7 +797,7 @@ The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and
 
 ## ew
 
-[`films/how-do-i-look/film/ew.py`](films/how-do-i-look/film/ew.py) (in 12 films)
+[`films/i-dont-know/film/ew.py`](films/i-dont-know/film/ew.py) (in 19 films)
 
 Eye Witness: a nervous man in a suit and a bow tie whose whole head is one eye. h=witness() -> a Folk (faces -Y, feet at h.ground). Shape keys on the lids: blinkA (half shut) then blink (shut), one after the other so the lid stays round; shock, frown, worry, aa ee oo mm (the lids do the talking). h.gaze(frames,T,fn): fn(t) -> (right, up) in degrees, where the pupil points; h.pupil(frames,T,fn): fn(t) -> size, 1 is normal.
 
@@ -686,13 +822,87 @@ New for part 2: the tatami, the manhole man as a very long rug, the soy dish, an
 
 ## extras
 
-[`films/business-meh/film/extras.py`](films/business-meh/film/extras.py) (in 2 films)
+[`films/time-out/film/extras.py`](films/time-out/film/extras.py) (in 3 films)
 
-Mop, clipboard, loose fries.
+extras.py : small things that happen in Time Out: a hat that hangs in the air, chips, a coffee pot that goes on pouring, a grey slice, a holiday drink.
 
-- `mop()`: origin on the floor in the middle of the head, handle up +Z; the head is .34 wide along X
-- `clipboard()`
-- `loose(L)`
+- `key(o, M, f, s=1.0)`
+- `hatstay(R, w, t0, t1)`: he goes, the hat stays until t1
+- `hatoff(R, w, at, rot)`
+- `EAT(*T, rest=None)`: the bag in the left hand; a chip goes in at each T
+- `chips(R, w, T, grey=False)`
+- `POUR(pot, back=None)`: right hand on the coffee pot. back: the second she takes it again
+- `pour(R, w, pot, mug, leave=None, back=None)`
+- `topple(t0, t1)`: he leans on the wall, and finds out
+- `greyslice(R, t0)`
+- `specs(R, at, t0, t1)`: the glasses stay a little longer than what was behind them. Seen from the back
+- `drink(R)`: a coconut, a straw, a small umbrella
+- `strawhat(at)`
+- `cream(R)`: who, me?
+
+## fight
+
+[`films/mess-him-up/film/fight.py`](films/mess-him-up/film/fight.py) (in 1 films)
+
+fight.py : what MESS HIM UP needs on top of the town: the punch-drunk extras (wallet, shaker, steam, aura, comet, shock ring, a frog-shaped hole, a dry cleaner's rail) and the poses. Poses are written in the person's own directions: (left, forward, up) in metres from the chest.
+
+- `bl(a, b, u)`
+- `lerp_pose(a, b, u)`
+- `P_(at, dir=(0, 1, 0), palm=(0, 0, -1), grip=70, pole=(0.6, -0.3, -0.8))`
+- `between(keys, t, ease=smooth)`
+- `arms(L=None, R=None, shake=0.0, sp=31.0)`: keys for the Left hand and the Right hand: [(second, P_(...)), ...] or f(t) -> P_
+- `B_(hip=(0, 0, 0), pelvis=(0, 0, 0), chest=(0, 0, 0), knee=0.3, L=Z4, R=Z4, up=0.0)`
+- `body(keys)`
+- `tinted(m, name, col)`: puts a colour over a material; returns the slider
+- `redden(h, fr, T, f)`
+- `spots(ob, L, fr, T, co='co')`: sauce on clothes and skin. L=[(centre, radius, second it lands)], in the object's rest coordinates; co: an attribute to use instead of the vertices
+- `skin_points(a, f, names=None)`: the outside of a person as he stands at frame f, for noodles to lie on: (tree, points, normals)
+- `copy_mesh(L, keep=None, name='copy')`: these objects as they are now, as one still mesh in world coordinates
+- `glow(name, col, power, edge=0.5, rim=False)`: light without a surface: strongest in the middle, or at the rim
+- class `Aura(n=170, seed=2, col=(1.0, 0.36, 0.03), power=0.55)`, methods set: tongues of light that stand on a person. set(points on his skin now, how much)
+- class `Trail(P, length=0.35, r=0.42, name='Trail', col=(1.0, 0.36, 0.05), power=2.6, core=True)`, methods tick: a tail of fire along a path: P(seconds) -> place; runs back `len` seconds
+- `ring(fr, T, t0, at, r1=7.0, life=0.8, normal=(0, 0, 1), thick=0.35, col=(1, 0.85, 0.6), power=1.3)`: a shock wave: a flat ring of light that runs outwards
+- `bolt(fr, T, t0, a, b, seed=1, life=0.16)`: lightning
+- `wallet()`
+- `shaker()`: a protein shaker. Origin in the middle of the fist, stands along Z
+- `frog_outline(k=1.0)`: a frog with his arms and legs out, as seen from the front
+- `hole(at, k=1.0, when=None)`: a hole in the shop front, in the shape of a frog, with broken wall round it. A dark place behind it
+- `cracks(at, R=2.0, seed=3)`: the ground, broken from one point
+- `film_mat()`
+- `bag(z0, z1, rx=0.4, ry=0.33, parent=None)`: a dry cleaner's plastic cover: closed over the shoulders, open below
+- `hanger(z, parent=None, w=0.27, up=0.3)`
+- `rail(x0, x1, y, z)`
+- `coat(col, parent, z, seed=1)`: somebody else's clothes, in a bag
+- `ticket(s, parent, at, turn=0)`
+- `hanky(at)`: a clean handkerchief for the prize to lie on
+- `stain(h, ST, hits, fr, T)`: ST: [(which hit, 'suit'|'head', x, z, radius)]. hits: {hit: second it lands (-9 = before)}. x to his left; on the suit z from the ground, on the head in the head's own measure
+- class `Steam(a, f, seed=4, ear=(0.082, 0.02, 0.085))`, methods tick: steam out of both ears
+- class `AuraOn(a, f, wind=lambda t: (0, 0, 1), size=1.0, **k)`, methods tick
+- `with_shaker(until=None, floor=WK)`: he carries it in his right hand, until he lets go
+- `rip(t0, z=0.92)`: he tears his top off: two halves fly away. The same top is underneath
+- `steam(f)`
+- `aura(f, **k)`
+- `tear(t0, side=-1)`
+- `floaters(f)`: bins and pebbles that no longer weigh anything. f(t): height 0..1
+- `bolts(L)`
+- `ringat(t0, at, **k)`
+- `cracked(at, R_=2.0)`
+- `trail(P, t0=-9, t1=99, **k)`
+- `puffat(t0, at, size, n=9, seed=0, **k)`
+- `flashat(t0, at, w, **k)`
+- `bitsat(t0, at, kinds, **k)`
+- `rubble(t0, at, n=60, seed=2, cone=None, v=(2.0, 8.0))`: lumps of wall that fly out and lie down
+- `frog_hole(at, k=1.0, t0=-9)`
+- `wisps(L, seed=5, size=0.1, col=(0.3, 0.3, 0.31))`: thin smoke going up from places. L: [(x,y,z)] or f(t)->[...]
+- `soot(R)`
+- `cleaned(at, z, sway)`: the dry cleaner's rail: the frog in his bag, and other people's coats
+- `clouds(t0)`: a floor of cloud, and the hole he makes in it
+- `frogfeet(R)`: his own feet: long toes with round tips
+- `leftover(h, hits, fr, T)`: noodles that stay on him: one over his head after the second hit, one on his shoulder after the first
+- `reach(goal, amt, sag=0.06, ends=0.2)`: the middle finger reaches out for goal(R,t); the others hang
+- `nose(R, t)`
+- `lapel(R, t)`
+- `tear_mat()`: clear water: you see the skin through it, brighter, and a hard highlight
 
 ## flamesim
 
@@ -724,7 +934,7 @@ A person in the air. Fly(person, pose=fn, path=fn): pose(t) says where the limbs
 
 ## folk
 
-[`films/in-flight-meal/film/folk.py`](films/in-flight-meal/film/folk.py) (in 44 films)
+[`films/i-dont-know/film/folk.py`](films/i-dont-know/film/folk.py) (in 57 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -750,7 +960,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/in-flight-meal/film/food.py`](films/in-flight-meal/film/food.py) (in 33 films)
+[`films/i-dont-know/film/food.py`](films/i-dont-know/film/food.py) (in 46 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -784,7 +994,7 @@ Taco shoes, cheeseburgers with a money band, the skateboard, and everything that
 
 ## frogs
 
-[`films/business-meh/film/frogs.py`](films/business-meh/film/frogs.py) (in 9 films)
+[`films/off-the-table/film/frogs.py`](films/off-the-table/film/frogs.py) (in 12 films)
 
 The Yakuza Frogs: suits, wide wet heads that talk, croaking throats, gold eyes that blink one at a time. frog('boss'|'deal'|'big'|'small')
 
@@ -845,7 +1055,7 @@ Gary: a vending machine with eyes, a flap for a mouth, a bow tie, and nothing bu
 
 ## gear
 
-[`films/farty-boys-promo/film/gear.py`](films/farty-boys-promo/film/gear.py) (in 39 films)
+[`films/i-dont-know/film/gear.py`](films/i-dont-know/film/gear.py) (in 52 films)
 
 The POCKETMAX: a handheld the size of a television, its rubber neck strap, the X-ray spine, and the living room.
 
@@ -864,7 +1074,7 @@ The POCKETMAX: a handheld the size of a television, its rubber neck strap, the X
 
 ## goods
 
-[`films/mood-lighting/film/goods.py`](films/mood-lighting/film/goods.py) (in 9 films)
+[`films/off-the-table/film/goods.py`](films/off-the-table/film/goods.py) (in 11 films)
 
 The contraband: bread, bananas, a lamp in a tie, a gnome in a pram, one carton of milk. And the mall cop's scooter, the folding table.
 
@@ -887,7 +1097,7 @@ The contraband: bread, bananas, a lamp in a tie, a gnome in a pram, one carton o
 
 ## gown
 
-[`films/farty-boys-promo/film/gown.py`](films/farty-boys-promo/film/gown.py) (in 20 films)
+[`films/sole-mates-shoes/film/gown.py`](films/sole-mates-shoes/film/gown.py) (in 23 films)
 
 Judge Berber and the prosecutor. The wig is the only judge's wig in the world made of pure wool.
 
@@ -941,26 +1151,35 @@ The haunted blender. Origin at the middle of its foot, Z up, its face looks alon
 
 ## hear
 
-[`films/how-do-i-look/film/hear.py`](films/how-do-i-look/film/hear.py) (in 4 films)
+[`films/i-dont-know/film/hear.py`](films/i-dont-know/film/hear.py) (in 13 films)
 
-hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the mix, and in the mix as a phone in a noisy room plays it
+hear.py SOUND.wav : two speech recognisers listen to the finished mix, shot by shot
 
-- `engines()`
-- `load(p)`
-- `hear(r, a, pad=0.4)`
-- `norm(s)`
-- `phone(a, snr=14)`: a small speaker, across a room with some noise
+
+## hear3
+
+[`films/sole-mates-shoes/film/hear3.py`](films/sole-mates-shoes/film/hear3.py) (in 3 films)
+
+hear3.py [AD MIX.wav] : two speech recognisers listen to every line alone, or in a mix (also as a phone in a noisy room plays it)
+
+
+## hearlines
+
+[`films/i-dont-know/film/hearlines.py`](films/i-dont-know/film/hearlines.py) (in 2 films)
+
+hearlines.py [names] : two speech recognisers listen to each line on its own
+
 
 ## hearmix
 
-[`films/in-flight-meal/film/hearmix.py`](films/in-flight-meal/film/hearmix.py) (in 1 films)
+[`films/i-dont-know/film/hearmix.py`](films/i-dont-know/film/hearmix.py) (in 5 films)
 
-recognise every line inside the finished mix
+hearmix.py [FILE] a-b ... : two speech recognisers listen to the finished sound (out/mix.wav, or a film) between these beats of the song, or between seconds with an s in front
 
 
 ## home
 
-[`films/farty-boys-promo/film/home.py`](films/farty-boys-promo/film/home.py) (in 15 films)
+[`films/i-dont-know/film/home.py`](films/i-dont-know/film/home.py) (in 25 films)
 
 Shrimp's dining room, his wife (spaghetti), and the evidence. home(door) builds the room; Wife(...) is a person-shaped figure of noodles that can slump into a pile on her chair; burns() are the two marks on the wall; suspect() is a meatball.
 
@@ -976,22 +1195,18 @@ Shrimp's dining room, his wife (spaghetti), and the evidence. home(door) builds 
 
 ## house
 
-[`films/business-is-good/film/house.py`](films/business-is-good/film/house.py) (in 2 films)
+[`films/housewarming/film/house.py`](films/housewarming/film/house.py) (in 3 films)
 
-The zebra's house. pad(): his front room, x along the room, front door in the wall at -X. yard(): the outside, front door at (0,3) facing -Y, path, pavement, street. Both return a dict; 'door' is a function key(frame, 0 shut .. 1 wide open).
+HOUSEWARMING: the Chief's front room with nothing in it but the marks of what was, and everything that is delivered to it. room(door, burnt): the room. The back wall is at y=Y1 with the window in the middle and the front door at x=D0..D1, opening outwards into the night. door(t) 0 shut .. 1 open. burnt 0..1: soot on everything, for after. delivery(): the delivery man. stand(): the hot dog stand, without its umbrella (it is indoors), origin under its middle, long side along X, sign towards -Y. pillow(), clipboard(): what he brings. Scorch marks on the floor are where the couch and the armchair stood.
 
-- `paper()`
-- `portrait(at, w, rot=0)`
-- `leaf(hinge, axis_deg, w=1.26, h=2.13, out=False)`: the front door: purple, gold studs, a lion-size knocker. Hinged at its left edge; leaf runs along local +X
-- `neon(txt, at, size, col, rot=(90, 0, 0), emit=9, w=0.0)`
-- `ball(at, r=0.24)`
-- `pad(sofa=True, lampgone=False)`
-- `siding(name, col)`
-- `gable(x0, x1, y0, y1, z, rise, m, over=0.35)`
-- `window(x, y, z, w, h, glow, tr, face=-1)`
-- `yard()`
-- `cupboard()`: looking out from inside a kitchen cupboard; opening at y=0, camera behind it at +y
-- `cup()`: looking up out of a coffee cup; the rim is at z=.16
+- `rounded(c, w, d, r, n=6, z=0.0)`: a rounded rectangle outline in XY, counter-clockwise
+- `scorch(c, s, seed=0, k=1.0, z=0.0016, name='scorch')`: a black mark on the floor the shape of what burned there: soft at the edge, darkest inside
+- `soot_wall(x, y0, y1, z1, k=1.0, name='wsoot')`: the shadow a fire leaves going up a wall at x, between y0 and y1
+- `room(door=0.0, burnt=0.0, bulb=True)`
+- `delivery()`
+- `pillow()`: a throw pillow, 44 cm square, 14 thick, middle at the origin, faces towards -Y
+- `clipboard()`: held at its bottom edge, the board standing up, the paper towards -Y
+- `stand()`: the hot dog stand of Second Opinion, without its umbrella: indoors. Returns the root to move
 
 ## hunt
 
@@ -1017,11 +1232,45 @@ What Root Cause adds to Noise Complaint: burglars, the bullet tree's face, the f
 
 ## join
 
-[`films/mood-lighting/film/join.py`](films/mood-lighting/film/join.py) (in 1 films)
+[`films/i-dont-know/film/join.py`](films/i-dont-know/film/join.py) (in 6 films)
 
-join.py : the pictures of the final cut: cut, punch in, shake, flash, title, end card -> out/seq2
+join.py OUT.mp4 : checks that every picture is there, makes the tape look like tape, writes the credits on the last card, and makes the film with its sound (out/mix.wav). SRC=out/draft, BR=2600 (kbit/s), ANY=1 for a rough cut that holds the last picture there is
 
-- `frame(job)`
+- `over(p, q, dr)`
+
+## jugg
+
+[`films/i-dont-know/film/jugg.py`](films/i-dont-know/film/jugg.py) (in 1 films)
+
+Juggernaut: a very large chinchilla on two legs, with a small handbag. Her fur is so dense that spaghetti only happens to the top of it. h=juggernaut(spots=[...]) -> a Folk (rig faces -Y, feet at h.ground, about 2.15 m to the ears). The fur is one mesh of soft tufts that moves with the rig; h.patches[i] is the fur round spot i, h.noodles[i] the spaghetti that takes its place. A spot is (turn, height): degrees round the body from the front, metres above the floor. Shape keys on the head: aa ee oo mm ff gape chew (mouth), frown shock smile (ears), lids() for the eyelids, gaze_x gaze_z. bag(): the handbag. donut(bites)
+
+- `sculpt(s)`
+- `cached(name, make)`
+- `cubes(fn, lo, hi, h)`
+- `normals(v, F)`
+- `headform(X, Y, Z)`
+- `jawweight(v)`
+- `jaw(P, w, deg)`
+- `facial(P, w, front)`: the same mouth shapes for skin and for fur. front: how much a point belongs to the lips
+- `earform(sx, n=34, k=12)`: round, thin, far too large
+- `turned(P, o, ax, deg)`
+- `torsoform(X, Y, Z)`
+- `limb(a, b, c, r)`
+- `lids(val, bl)`: how much of which eyelid shape: val, the face (frown, shock, smile); bl, how far into a blink (0 to 1)
+- `roots(v, F, n, rg, dens=None)`
+- `tufts(p, n, flow, L, w, rg)`: soft three-sided blades. p, n, flow (N,3); L, w (N,) -> verts (N*10,3), faces, how far along (N*10)
+- `furmesh(h, name, p, n, flow, L, w, W, white, rg, bone=None, shapes=None, dark=None)`: W: (N, bones) weights per tuft, or bone: the whole of it on one bone
+- `furmat()`
+- `noodle_mesh(h, name, c, nr, W, rg, n=95, R=0.105, out=0.1)`: a patch of spaghetti that grows where fur was
+- `juggernaut(spots=(), R=0.115, light=1.0)`
+- `hidden(s)`: only hands and feet are bare
+- `paws(h)`
+- `skinmat()`
+- `put(o, k, x)`
+- `head(h, lay, rg, light)`
+- `tail(h, rg, light)`: a bottle brush
+- `bag()`: a very small, very good handbag. Origin at the top of the handle
+- `donut(bites=0, big=1.35)`: pink, with sprinkles. bites: how many are gone, always from the same side. Flat, hole along Z
 
 ## kitchen
 
@@ -1043,7 +1292,7 @@ Granny's kitchen and its haunted appliances. Back wall y=2.6, front wall y=-3.4,
 
 ## kitset
 
-[`films/farty-boys-promo/film/kitset.py`](films/farty-boys-promo/film/kitset.py) (in 36 films)
+[`films/i-dont-know/film/kitset.py`](films/i-dont-know/film/kitset.py) (in 49 films)
 
 film.py PROJECT.json MODE [--shot ID] [--frames A-B] MODE: board (one or more stills per shot) | animatic (rough video frames) | still | final
 
@@ -1084,7 +1333,7 @@ The laundromat: washers, dryers, folding table, counter, and the change machine 
 
 ## law
 
-[`films/first-national-bank/film/law.py`](films/first-national-bank/film/law.py) (in 4 films)
+[`films/sole-mates-shoes/film/law.py`](films/sole-mates-shoes/film/law.py) (in 7 films)
 
 Dennis's commercial: the courtroom, three exhibits that can be eaten, an empty stand, and the book.
 
@@ -1138,7 +1387,7 @@ Every line of the FARTY BOYS promo. | is a pause. The promise is Ken's: "Come do
 
 ## lips
 
-[`films/in-flight-meal/film/lips.py`](films/in-flight-meal/film/lips.py) (in 48 films)
+[`films/i-dont-know/film/lips.py`](films/i-dont-know/film/lips.py) (in 61 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1148,7 +1397,7 @@ Lip movement from a voice recording and its words: loudness decides how far, the
 
 ## loot
 
-[`films/business-is-good/film/loot.py`](films/business-is-good/film/loot.py) (in 3 films)
+[`films/off-the-table/film/loot.py`](films/off-the-table/film/loot.py) (in 4 films)
 
 What he steals, each standing on z=0 with its front to -Y: vase, lamp, toilet, atm, and his own shell. MAKE[name]() -> object with .root
 
@@ -1166,7 +1415,7 @@ What he steals, each standing on z=0 with its front to -Y: vase, lamp, toilet, a
 
 ## lrset
 
-[`films/lunch-run/film/lrset.py`](films/lunch-run/film/lrset.py) (in 1 films)
+[`films/i-dont-know/film/lrset.py`](films/i-dont-know/film/lrset.py) (in 5 films)
 
 Sets for LUNCH RUN: home-made grass, trees, sky, lamps and shop fronts (no downloads), the country road from Tandem, and a street that can run downhill.
 
@@ -1196,7 +1445,7 @@ Sets for LUNCH RUN: home-made grass, trees, sky, lamps and shop fronts (no downl
 
 ## man
 
-[`films/business-is-good/film/man.py`](films/business-is-good/film/man.py) (in 1 films)
+[`films/off-the-table/film/man.py`](films/off-the-table/film/man.py) (in 3 films)
 
 The man from "Business Is Good": gold suit, disco-ball glasses, pointed teeth, and a body that comes apart. h=man(lost={'armL','armR','legR','legL','body'}) builds him without those parts; h.region['armL'] are the meshes of one part. freeze(h,'armL',joint) turns a part, in the pose of the current frame, into one loose object.
 
@@ -1237,9 +1486,24 @@ What Market Price adds to Root Cause: a street in flames, the price of spaghetti
 - `cityextra(k, TICK)`: ring of BANG over the skyline; fires go out as it passes; then the weather changes
 - `extras(shot, A, fr, T, TICK, key, hide, THING)`
 
+## master
+
+[`films/i-dont-know/film/master.py`](films/i-dont-know/film/master.py) (in 4 films)
+
+master.py : what every song mix ends with: voices made clear, the words on top, one loudness (-14 LUFS), and a table of how far the words stand above everything else.
+
+- `presence(v)`
+- `singer(k)`
+- `squash(v, th=0.1, r=0.45)`
+- `each(b, f)`
+- `dull(b, f)`
+- `env(b, w)`
+- `loudness(p)`
+- `master(path, band, vox, kb=0.55, quiet=())`: band: the music (N,2). vox: the singers. fx, mu, vo, loud: from sound.py. quiet: (second, second) where there must be nothing at all but what is in vo
+
 ## mel
 
-[`films/farty-boys-promo/film/mel.py`](films/farty-boys-promo/film/mel.py) (in 15 films)
+[`films/i-dont-know/film/mel.py`](films/i-dont-know/film/mel.py) (in 25 films)
 
 Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spaghetti eye beams, his shrine office, a business card, sunglasses, a ball of noodles in mid-air.
 
@@ -1262,18 +1526,169 @@ Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spagh
 - `picture(f, at, w, h, face='-Y', crop=(0, 0, 1, 1), tilt=0.0)`: a framed photograph. crop: x0,y0,x1,y1 of the picture, y up
 - `lair(door=None, open_=True)`
 
+## merge
+
+[`films/shrimp-dance/film/merge.py`](films/shrimp-dance/film/merge.py) (in 1 films)
+
+merge.py : the singers made one at a time (song.py FOLDER c) put together: out/song.npz and words.json
+
+
+## mix3
+
+[`films/sole-mates-shoes/film/mix3.py`](films/sole-mates-shoes/film/mix3.py) (in 3 films)
+
+AD=mel|din|sho mix3.py OUT.wav : the sound of one Volume 3 commercial. Everything is made here except the voices. The tools (thuds, wet sounds, the gun, the room, the final levels) come from the Dennis commercial's mix.py. buses: vo voices, fx what goes under a line, pt short hits that stay loud under a line, mu music, am the room
+
+- `put(b, a, t, g=1.0, pan=0.0)`
+- `fade(a, i=0.004, o=0.05)`
+- `sos(x, f, k)`
+- `line(p)`
+- `thud(b, t, g=0.5, f=60, p=0.0)`
+- `slap(b, t, g=0.5, p=0.0)`
+- `wet(b, t, g=0.4, n=6, p=0.0, r=1.0, sp=0.05)`
+- `whoosh(b, t, d=0.35, g=0.3, p=0.0, up=False)`
+- `bang(t, g=1.0, p=0.2)`
+- `cock(t, g=0.42, p=0.3)`
+- `zap(t, d=0.42, g=0.5, p=0.0)`: two eye beams: a falling buzz that sizzles
+- `hum(t, d, g=0.18, p=0.0)`
+- `slump(t, g=1.0, p=0.0, big=1.0)`
+- `flop(t, g=0.3, p=0.0)`
+- `ding(t, f=2093.0, g=0.3, p=0.0, d=1.3, b=None)`
+- `step_(b, t, g=0.2, p=0.0)`
+- `boing(t, f=180, g=0.25, p=0.0)`
+- `pluck(t, d, m, g=0.2, p=0.0, br=0.5, b=None)`: a string: a burst of noise in a loop
+- `twang(t, d, m, g=0.2, p=0.0)`
+- `bass(t, d, m, g=0.3)`
+- `kick_(t, g=0.5)`
+- `clap(t, g=0.2)`
+- `hat(t, g=0.06, d=0.04)`
+- `brush(t, g=0.06)`
+- `brass(t, d, m, g=0.06, p=0.0)`
+- `epiano(t, d, m, g=0.06, p=0.0)`
+- `violin(t, d, m, g=0.05, p=0.0, to=None)`
+- `box(t, m, g=0.07, p=0.0)`
+- `chord3(t, ms, g, d, ins)`
+- `room(x, d=0.35, w=0.1)`
+- `limit(x, c)`
+- `lufs(p)`
+
 ## mocap
 
-[`films/in-flight-meal/film/mocap.py`](films/in-flight-meal/film/mocap.py) (in 46 films)
+[`films/i-dont-know/film/mocap.py`](films/i-dont-know/film/mocap.py) (in 59 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
 - class `Clip(path)`, methods sample
+- `calm(c, name, sig=14)`: a man standing still trembles in the recording; slowed down and seen close, that is a twitch
 - `clip(name)`
+
+## mortgage
+
+[`films/an-arm-and-a-leg/film/mortgage.py`](films/an-arm-and-a-leg/film/mortgage.py) (in 1 films)
+
+The set of AN ARM AND A LEG: Pancake Man's little blue house (it moves), the lawn, the hole and its water, the rate board, Nelson's table, the giant spatula, and the kitchen seen from inside (it turns). Metres; +X right, +Y away from the camera, Z up. The house stands at (0,4.8,0) with its front door at y=3, facing -Y.
+
+- `pick(o, p)`
+- `jug(M=None)`
+- `candle()`
+- `glass()`
+- `rose()`
+- `fork_big()`
+- `table(level=0, wet=False)`: Nelson's garden table. It gets a little nicer every time we look: 0 plate, 1 syrup, 2 candle, 3 wine, 4 rose
+- `fence()`
+- `patch(x0, x1, y0, y1, z, m, name='g')`
+- `ground(state)`: state: 'house' = the house stands there, 'dirt' = it has just left, 'hole' = water where it was
+- `house()`: everything hangs on one empty, so key the empty. its child 'leaf' is the door (turn it round Z), KNOB its handle in house coordinates
+- `board(at=(-3.75, -0.55, 0), turn=18)`: the rate board: three numbers on cards that spin round a rod, like at a petrol station. b.card(t0,a,b) -> object to key about X
+- `card(b, front, back, ax=1.25)`: a big number card on the board's rod; front shows at angle 0, back at 180 degrees
+- `spatula()`: a spatula for turning houses. Origin where the blade meets the handle, blade along +X, handle along -X and up
+- class `Water(amp=lambda t: 0.03, z=-0.1, off=None)`, methods set: the pond in the hole; amp(t) how rough
+- `ico()`
+- `drops_mat()`
+- class `Spray(p0, v0, t0, size, m=None, g=9.8, floor=None, life=9.0, drag=0.0, stretch=0.0, name='spray')`, methods set: drops thrown from src(k) at times t0(k); all numpy. p0,v0: (n,3), t0: (n,), size (n,)
+- class `Crown(at, t0, r0=2.6, v=2.2, h=2.6, dur=1.1, sy=0.85)`, methods set: the sheet of water that stands up round a big splash
+- `dust(at, t0, n=260, R=3.2, seed=1, col=(0.62, 0.5, 0.36), vz=2.2)`
+- `sign(lines=('FOR SALE', 'AN ARM', 'AND A LEG'))`
+- `out(q, state='house', H=None, level=0, rate=('4%', '9%'), spp=3, brd=True, res=(960, 540))`
+- `fish_scatter(n, seed=2, box_=((-1.6, -1.2, -1.1), (1.6, 1.5, 1.2)), mk=None)`
+- `kitchen(wet=True)`: one room on one empty, which can be turned. Open towards the camera. The window is in the back wall
+- `lamp()`: hangs from (0,0,0)
+- `inside(q, spp=3, res=(960, 540), wet=True)`
+
+## mortgage_acts
+
+[`films/an-arm-and-a-leg/film/mortgage_acts.py`](films/an-arm-and-a-leg/film/mortgage_acts.py) (in 1 films)
+
+AN ARM AND A LEG: the staging, one function per shot. Each builds who and what is in the shot and returns the camera.
+
+- `H(at, dir=(0, 1, 0.2), palm=(-1, 0, 0), grip=20, w=1.0, pole=(0.7, -0.3, -0.8), **k)`
+- `hands(**Q_)`: places relative to the chest: x outwards, y forwards, z up; or world=1
+- `both(a, b)`: hands of a, with those of b on top
+- `lean(k=0.0, z=0.0, p=0.0, s=0.8)`
+- `actor(R, w, h, mo=STAND, at=(0, 0), yaw=0, world=None, tl=None, **k)`
+- `finish(R, w, a, fr=None)`
+- `pancake(R, mo=STAND, mug=None, swing=0.03, parts=(), bites=(), **k)`
+- `loc(a, t)`: his own space: x to his left, -y in front, z up from the floor he stands on
+- `held(R, o, a, hand, M=Matrix(), s=1.0)`
+- `gold(R, lost=(), lose=None, cut=None, mo=STAND, tilt=None, **k)`
+- `part(k, h_=STIFF)`: one loose part of Gold Suit Man, as an object with its cut end at the origin and its length down -Z
+- `sit(t, s, G, P)`
+- `fork_at(tip, dr, w=1.0, n=(0, 0, -1))`: right hand holding the fork so that its points are at tip(t), pointing along dr(t)
+- `nelson(R, seat=True, fork=True, bib=False, wet=False, **k)`
+- `napkin(h, R, show=None)`: a white napkin tied round his neck, lying on the shirt
+- `LK(p, w=0.9)`
+- `Cam(at, look, lens, focus, fstop=8.0, **k)`
+- `door(R, h, a)`
+- `move(R, h, M)`
+- `spin(R, c, k)`
+- `bob(t, p=0.0)`
+- `S01(R)`
+- `S02(R)`
+- `S03(R)`
+- `S04(R)`
+- `S05(R)`
+- `up(t, t0=1.35, a=2.4, z1=99)`
+- `hang(H_, kick=1.0, sway=1.0, hand='R')`: dangling by one hand from the door knob; H_(t) is the house
+- `S06(R)`
+- `falling(R, HM, t0, n=46)`: earth dropping from under the house as it goes up
+- `S07(R)`
+- `S08(R)`
+- `S09(R)`
+- `S10(R)`
+- `bubbles(at, t0, n=30, v=0.35, seed=2, sz=0.05, spread=0.5, life=1.6, flat=True)`: bubbles that sit on the water for a while
+- `fish(seed)`
+- `S11(R)`
+- `soak(R, a)`: weed on his head, drops off the end of his nose and the table
+- `water_in(R, n=70, seed=1, up_=lambda t: V((0, 0, 1)))`: bubbles going up through the kitchen
+- `murk(R)`
+- `swim(R, L, W=lambda t: Matrix())`
+- `S12(R)`
+- `S13(R)`
+- `S14(R)`
+- `flip(t, t0=0.55, t1=2.45, top=5.6)`: the house from the pond, once over, to its roof in the hole
+- `S15(R)`
+- `S16(R)`
+- `S17(R)`
+- `upside(R, level=2, brd=False, rate=('0%', '9%'), open_=100, HM=None)`
+- `S18(R)`
+- `S19(R)`
+- `bottle()`
+- `S20(R)`
+- `hammer()`
+- `signs(R)`
+- `S21(R)`
+- `stem(R, a, arm_=None, leg_=None, W=lambda t: 1.0)`: the arm (hand up) and the leg (shoe up) in his two arms, like a big bunch of flowers
+- `S22(R)`
+- `S23(R)`
+- `S24(R)`
+- `S25(R)`
+- `S26(R)`
+- `S27(R)`
+- `S28(R)`
 
 ## moth
 
-[`films/how-do-i-look/film/moth.py`](films/how-do-i-look/film/moth.py) (in 21 films)
+[`films/i-dont-know/film/moth.py`](films/i-dont-know/film/moth.py) (in 31 films)
 
 Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth head that talks, chews and blinks, big amber eyes, feather antennae and wings.
 
@@ -1298,7 +1713,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/in-flight-meal/film/motion.py`](films/in-flight-meal/film/motion.py) (in 52 films)
+[`films/i-dont-know/film/motion.py`](films/i-dont-know/film/motion.py) (in 65 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1339,9 +1754,16 @@ moves.py : dance steps for Actor(dance=...). A step is a function of time that s
 - `point(ph=0)`: Saturday night: a finger to the sky and a hand on the belt
 - `arms(*k, d=0.3)`: [(time, arms), ...] one after another
 
+## mug
+
+[`films/i-dont-know/film/mug.py`](films/i-dont-know/film/mug.py) (in 2 films)
+
+mug.py : the Snail's photograph for the WANTED poster, once, into t/mug.png
+
+
 ## nana
 
-[`films/in-flight-meal/film/nana.py`](films/in-flight-meal/film/nana.py) (in 14 films)
+[`films/i-dont-know/film/nana.py`](films/i-dont-know/film/nana.py) (in 26 films)
 
 Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
@@ -1356,7 +1778,7 @@ Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
 ## noir
 
-[`films/farty-boys-promo/film/noir.py`](films/farty-boys-promo/film/noir.py) (in 18 films)
+[`films/i-dont-know/film/noir.py`](films/i-dont-know/film/noir.py) (in 28 films)
 
 Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's office, a rotary phone, the client, pearls, a badge, a fork, muzzle flashes.
 
@@ -1384,7 +1806,7 @@ Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's
 
 ## noise
 
-[`films/farty-boys-promo/film/noise.py`](films/farty-boys-promo/film/noise.py) (in 13 films)
+[`films/i-dont-know/film/noise.py`](films/i-dont-know/film/noise.py) (in 22 films)
 
 NOISE COMPLAINT: the people who were (or looked) too loud, the one-man band, two cops and their car, the library, papers, notebook, cricket, loading the revolver. MAKE[letter](d) builds a person; b bongos, c chips, l librarian, q mime, u loud look, h loud shirt, p bread, e elbows, k j cops, n the noisy man.
 
@@ -1445,7 +1867,7 @@ Pasta that used to be something else: the tongue's droop, the sword's droop, the
 
 ## noon
 
-[`films/lunch-ends-at-two/film/noon.py`](films/lunch-ends-at-two/film/noon.py) (in 1 films)
+[`films/i-dont-know/film/noon.py`](films/i-dont-know/film/noon.py) (in 9 films)
 
 Mr. Noon, who has a clock for a head, and Doreen, whose hair is a beehive. Also the bowl, the spoon, the pie, the flip clock and the ketchup. N=Noon(person); every picture: N.pose(f, M, minutes, ...) where M carries rest space to the world with the head bone.
 
@@ -1488,7 +1910,7 @@ Nug the nugget and Fry the french fry: one skin with a mouth cut into it (shape 
 
 ## office
 
-[`films/business-meh/film/office.py`](films/business-meh/film/office.py) (in 1 films)
+[`films/off-the-table/film/office.py`](films/off-the-table/film/office.py) (in 3 films)
 
 Business Meh's corner office, the boardroom, and all the food.
 
@@ -1515,7 +1937,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/in-flight-meal/film/oldcast.py`](films/in-flight-meal/film/oldcast.py) (in 39 films)
+[`films/i-dont-know/film/oldcast.py`](films/i-dont-know/film/oldcast.py) (in 52 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -1552,7 +1974,7 @@ Fight effects: gunfire, bullets sliced into sushi, glowing knife arcs, shock rin
 
 ## opinion
 
-[`films/farty-boys-promo/film/opinion.py`](films/farty-boys-promo/film/opinion.py) (in 14 films)
+[`films/i-dont-know/film/opinion.py`](films/i-dont-know/film/opinion.py) (in 24 films)
 
 SECOND OPINION: the wife in her bowl, Salandra, the experts, the hot dog vendor, and the places they work. Bowl(): a mixing bowl of spaghetti with a red hat and pearls, one empty to move. MAKE[letter]() builds a person. clinic, theatre, hall, couch, lab, pad, space, cart: the sets.
 
@@ -1628,7 +2050,7 @@ The ox. Mesh and joint weights: animaJS bull (MIT, maxliebscher). The walk, stan
 
 ## pancakeman
 
-[`films/business-meh/film/pancakeman.py`](films/business-meh/film/pancakeman.py) (in 4 films)
+[`films/off-the-table/film/pancakeman.py`](films/off-the-table/film/pancakeman.py) (in 7 films)
 
 The pancake man: a stack of pancakes for a body, a big sweaty human face, human arms and legs, briefs, socks, a tie. He can be bitten (pieces out of any pancake) and pancakes can be pulled out of him, which makes him shorter.
 
@@ -1678,7 +2100,7 @@ The Farty Boys' car, and the tower that shows how high it bounces. The car goes 
 
 ## pasta
 
-[`films/first-national-bank/film/pasta.py`](films/first-national-bank/film/pasta.py) (in 8 films)
+[`films/sole-mates-shoes/film/pasta.py`](films/sole-mates-shoes/film/pasta.py) (in 11 films)
 
 FRESH PASTA: young Melikoi, his mom, the school photographer and the janitor; the kitchen, picture day, the fridge photo. MAKE[letter](d) builds a person; m Melikoi aged seven (or Mom, with who='mom', when she is the one whose eyes glow), o Mom, p the photographer, j the janitor.
 
@@ -1702,7 +2124,7 @@ FRESH PASTA: young Melikoi, his mom, the school photographer and the janitor; th
 
 ## paws
 
-[`films/finger-food/film/paws.py`](films/finger-food/film/paws.py) (in 1 films)
+[`films/mess-him-up/film/paws.py`](films/mess-him-up/film/paws.py) (in 2 films)
 
 Spaghetti Hands: a concert pianist in tails whose hands are spaghetti. man(hands=False) -> Folk, cut off at the cuffs (hands=True keeps his real ones). Paw(actor,'Left',...) : one spaghetti hand. Five limp fingers of noodles hang from the cuff and are simulated; pose(t) can take over and make a hand of any size out of them. Call .tick(t).
 
@@ -1713,7 +2135,7 @@ Spaghetti Hands: a concert pianist in tails whose hands are spaghetti. man(hands
 - class `Skin(n, k, rad, sides, sauce, name)`, methods set
 - `frames(X)`: frames that do not twist along curves X (g,k,3) -> T,A,B
 - `core_mat()`
-- class `Paw(a, S, L=0.46, R=0.0165, m=17, rad=0.0046, floor=0.0, pose=None, w=None, rr=None, solids=(), t1=6.0, seed=1, meat=True, grow=None, hide=None, balls=True, wind=0.0, nr=None, jolt=None)`, methods base, roots, sim, guide, noodles, tick: L finger length, R finger radius, m noodles a finger. pose(t)->(5,K,3) with weight w(t). solids: [(lo,hi)] boxes the noodles lie on. grow(t) scales radius and length
+- class `Paw(a, S, L=0.46, R=0.0165, m=17, rad=0.0046, floor=0.0, pose=None, w=None, rr=None, solids=(), t1=6.0, seed=1, meat=True, grow=None, hide=None, balls=True, wind=0.0, nr=None, jolt=None, cols=(), damp=0.988)`, methods base, roots, sim, guide, noodles, tick: L finger length, R finger radius, m noodles a finger. pose(t)->(5,K,3) with weight w(t). solids: [(lo,hi)] boxes the noodles lie on. grow(t) scales radius and length
 - `bez(a, b, c, d, n)`
 - `big_hand(root, rd, O, d, n, S, curl=0.3, rope=10, wob=0.0, left=1)`: a hand of size S (palm width about .7 S) at wrist O, fingers along d, palm facing n, on a rope of noodles that leaves the cuff `root` along rd
 - `big_r(S, rope=10)`
@@ -1735,7 +2157,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/in-flight-meal/film/people.py`](films/in-flight-meal/film/people.py) (in 49 films)
+[`films/i-dont-know/film/people.py`](films/i-dont-know/film/people.py) (in 62 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -1763,7 +2185,7 @@ The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuma
 
 ## pizza
 
-[`films/first-national-bank/film/pizza.py`](films/first-national-bank/film/pizza.py) (in 7 films)
+[`films/sole-mates-shoes/film/pizza.py`](films/sole-mates-shoes/film/pizza.py) (in 10 films)
 
 I SAW THAT: Eye Witness orders a pizza at Tony's, where the kitchen is open and he can see everything. MAKE[letter](d) builds a person: e Eye Witness, c the pizza cook, p Pig Man. pizza() builds the shop; title() the pizza box card. The things that move (the dough, the trash-can lid, the raccoon, spit, mud) are set per shot and played by extras().
 
@@ -1796,50 +2218,77 @@ I SAW THAT: Eye Witness orders a pizza at Tony's, where the kitchen is open and 
 
 ## place
 
-[`films/a-regular-day/film/place.py`](films/a-regular-day/film/place.py) (in 1 films)
+[`films/i-dont-know/film/place.py`](films/i-dont-know/film/place.py) (in 7 films)
 
-The koi garden with its house, the country road, and the market street.
+place.py : the two places of I DON'T KNOW. street(): a sunny pavement. station(): the Cranberry Hills police, with a longer cell than last time, a sign that counts the days since the last escape, donuts, a plant. Station: the desk is at y=0, people face -y, the cell is on the right. The bars at the front of the cell come in states: new, hole, curtain, bow, gone. cage(): what became of them round a chair.
 
-- `nz(x, y, s=0)`
-- `pond_r(a)`
-- `pond_d(x, y)`: <1 inside the pond
-- `shore(a, k=1.0)`
-- `height(x, y)`
-- `ground(m, n=150, size=60)`
-- `ground_mat()`
-- `water(z=-0.14, size=(7.6, 5.4), tint=(0.55, 0.72, 0.62), ripple=None, wave=1.0, fps=24, fr=())`: clear water: sees through when looked down on, mirrors at a glance. ripple=[(x,y,t0)]
-- `fog(at, w, h, a=0.5, col=(0.86, 0.88, 0.9), seed=0, turn=0, drift=(0.1, 0.02), scale=0.35, flat=False, power=1.0, fps=24, soft=0.35, emit=1.0, base=0)`: a soft drifting sheet of mist, upright (or lying flat)
-- `flora(names)`: heavy plants are kept in one .blend and appended by name
-- `bamboo_kinds(k=3)`
-- `inst(objs, pts, name='i')`
-- `rock(at, turn=0, s=0.4, i=0, sz=None, tilt=(0, 0))`
-- `toro(at, s=1.0, turn=0, lit=0)`: stone lantern
-- `bridge(at, turn=0, L=4.2, w=1.15, h=0.62)`
-- `paving(pts, m, r=0.34, seed=0, z=0.0)`: irregular flat stepping stones
-- `tiled(x0, x1, ridge_y, ridge_z, eave_y, eave_z, m, pitch=0.27, course=0.24, parent=None)`: one curved slope of round grey tiles, from ridge to eave
-- `roof(x0, x1, y0, y1, ze, zr, m, wood, over=0.9, gable=0.5, parent=None)`
-- `shoji(x0, x1, y, z0, z1, wood, paper, nx=3, nz_=5, parent=None)`
-- `house_mats()`
-- `house(open_=True)`
-- `room(M)`: what stands inside: bedding, screen, scroll, tea, lamp
-- `quilt(m, y0, y1, z, puff=0.0, fold=0.0)`: bed cover draped over the sleeper
-- `garden(view='wide', mist=1.0, inside=False, fps=24, ripple=None, koi=True, plants=True, fr=(1,), pondfog=10)`
-- `pathfree(x, y)`
-- `clipped(R)`: cloud-pruned azaleas: a dome dressed in small leaves
-- `lilies(R)`
-- `fence()`: bamboo fence with a roofed gate on the west side
-- `gate(M)`
-- `redden()`
-- `fresher()`: the scanned plants are dark and dry: lift them to a wet morning green
-- `ridge(y, h, col, seed, peak=None, gap=None)`: a ring of hills round the whole set, y metres away; peak=(bearing deg from north, half width deg, height)
-- `hills(warm=0.0)`
-- `cloth(x0, x1, y, z0, z1, m, slits=3, parent=None, sway=0.03, seed=0)`: noren: a hanging split curtain
-- `shop(at, turn, M, w=5.0, col=(0.05, 0.09, 0.22), seed=0)`: two-storey wooden shop, front along local -Y
-- `stall(kind, M, FPS=24)`
-- `road_ground(folder='park_dirt', size=2.4, tint=(0.95, 0.82, 0.68))`
-- `street(mist=1.0, merch=True, fps=24)`
-- `road(mist=1.0, length=60)`: country track between wet rice fields; the ox walks north along x=0
-- `room_light(e=70)`: light through the open doors, plus a low warm lamp, so the room reads
+- `capless()`
+- `make(w, d)`
+- `F(s, w='Black')`
+- `pic(name, W_, H_, dr, bg=(238, 236, 228))`
+- `a_sign(im, d)`
+- `a_num(n)`
+- `a_unit(w)`
+- `a_donuts(im, d)`
+- `counter(R, n=((-9, 0),), unit=None, tape=-9.0)`: the sign. n: [(second, number), ...]; unit: a piece of paper over DAYS, stuck on at second `tape`
+- `hw(z)`: how far from her middle a bar has to go at that height: feet, belly, neck, ears
+- `bar(state, i, z)`
+- `barpath(state, i)`
+- `rope(P, n=NP)`: evenly spaced points along a smooth line through P
+- `steel()`
+- `tubes(paths, r, name='bars')`
+- `front(R, state='new', r=0.016, to=None, u=None)`: to, u: bends towards that state, u(t) 0..1
+- `bow(r)`: the bars in the middle, tied. The rest are held aside, like curtains
+- `cage(at, r=0.024, R_=0.8, H=2.55)`: a birdcage, in police steel
+- `chair(at, yaw=0)`
+- `plant(at, dead=False)`
+- `donutbox(n=6)`: open, on the desk. n: how many are left
+- `monitor(on=True)`: an old television on the desk, its back to us
+- `station(R, bars='new', thick=0.016, to=None, u=None, door=0.0, count=None, unit=None, tape=-9.0, donuts=6, greens=True, lampk=1.0, tv=False, clock=(10, 10), dark=1.0, front_=None)`
+- `street(R, names=('SOUP', 'CLOCKS', 'SANDWICHES', 'BUTTONS'), near=False)`
+- `build(R, where='station', **k)`
+- `handbag(R, w='j', side='Left', drop=None)`: over her wrist
+- `bagon(R, at, yaw=0)`
+- `snack(R, w='j', side='Right', bites=((-9, 0),), until=99, frm=-9)`: a donut in her hand. bites: [(second, how many bites are gone)]
+- `hatfly(R, w='o', t0=1.0, t1=1.9, side='Right')`: his cap: from his hand on to his head
+- `noodles(R, n, t0, frm, seed=1, speed=(1.5, 4.0), up=(1.0, 3.4), floor=WK, land=None)`: spaghetti in the air. frm(k): where noodle k leaves. land: a place some of them end on
+- `draped(R, w, items, frm=-9)`: noodles that stay on somebody: [(part of him, place in his rest pose, how wide)], for hats and shoulders
+- `slurp(R, t0, t1, w='j', side='Right', n=5)`: a few noodles between her hand and her mouth that get shorter from t0 to t1
+- `after(R)`: the spaghetti on her. d['spag']: one (from, until) per spot
+- `spotw(R, i, t, w='j')`: where spot i is in the room
+
+## place_k
+
+[`films/time-out/film/place_k.py`](films/time-out/film/place_k.py) (in 1 films)
+
+place.py : Doreen's Diner on karaoke day, and everybody in it. The stage stands where the window booths were, the audience sits on the counter stools with their backs to the counter. x runs along the counter (y=0), the kitchen is at -y, the stage at y=3..4.45, .22 up. Screen: what the karaoke machine shows; it thinks the singing could be better.
+
+- `doreen()`
+- `fit(d, s, w, big=400, wt='ExtraBold')`
+- `picture(k)`: k: kind|words|more. T title, L a line of the song with so many words lit, W a remark, S the score
+- `glow(name, p, k=1.3)`
+- `pane(w, h, m, name='pane')`
+- `screen(R, states)`: states: [(second, key)]; each holds until the next
+- `curtain(R, sway=0.0)`: gold foil strips, the cheapest glamour there is
+- `mic(x, y=3.12, h=1.42, tilt=0.0)`
+- `stage(R, states, sway=0.0, mics=True)`
+- `front(M)`: the window side without the booths that stood where the stage is
+- `sign(kind='wall')`: KARAOKE TODAY. ONE SONG = ONE SOUP.
+- `table(x, y, salad=True)`
+- `bowl(R, at=None)`: the prize. at: a place or a function of the time
+- `lights(R, view, show)`
+- `build(R, view='W', states=((0, 'T|KARAOKE|one song = one soup'),), show=0.0, sway=0.0, card=None, mics=True, tab=True, salad=True, soup=True, stools=True)`: view: W towards the stage (no kitchen), K towards the kitchen, A both
+
+## place_n
+
+[`films/say-it-out-loud/film/place_n.py`](films/say-it-out-loud/film/place_n.py) (in 1 films)
+
+place_n.py : small things that happen in Say It Out Loud: the order pad with a slice on it, pastrami in Mr. Noon's face, pastrami coming down.
+
+- `pad(R, w, slice_=None)`: an order pad in the left hand and a pencil in the right; slice_: the second at which the slice on it is eaten (the right hand takes it instead of the pencil)
+- `facefull(R, w, L, src)`: L: (second, place on the clock face (x, out, z), turn, size): slices that fly in from src and stick to Mr. Noon's face, and slide a little
+- `rain(R, n, t0, t1, at, seed=1)`: slices coming down on a party
+- `tear(R, w, t0, t1)`: one tear, from a man who does not
 
 ## places
 
@@ -1857,9 +2306,37 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 - `street(kind='banana')`: facades at y=3 looking at -Y, pavement 0..3, road below 0
 - `mall(kind='gnome')`: a corridor along X, 6.6 wide, shops both sides
 
+## precinct
+
+[`films/i-dont-know/film/precinct.py`](films/i-dont-know/film/precinct.py) (in 1 films)
+
+place.py : the two ends of the telephone line. SHOP: Madame Hem's, which has less in it every time we look. STATION: the Cranberry Hills police, one long desk, five telephones, one cell. Shop: she stands behind the counter at x=4.76, looking at -x; the runway is at x=0, the street door at -y. Station: the desk is at y=0, the officers face -y, the cell is on the right.
+
+- `pc(g, *a, **k)`
+- `first()`
+- `third()`
+- `big()`
+- `beanie()`
+- `burglar()`: striped shirt, mask, beanie (as in Market Price)
+- `sack(words=('NOT', 'MINE'), fat=1.0)`
+- `goods()`: what the Snail wants from the counter side of the shop, each one a maker
+- `dress_form()`
+- `shop(R, gone=(), phone=True, sign=True)`: gone: any of r0 r1 r2 r3 (the rails) chairs shirts till form curtain signs counter, or 'all'
+- `snail(R, at, yaw=0, go=None, v=0.0, load=(), look=None, face=None, z=0.0, s=1.35, s_front=False)`: the Snail. go(t): metres so far. load: what he has on his back, from: rail, till, form, chairs, umb, sign, curtain, dummyrail
+- `cord_between(R, a, b, n=46, sag=0.16)`: a curly cord that stretches as far as it has to. a, b: places or functions of the time
+- `ear_matrix(R, w, side)`: the handset, held at a person's ear on that side: +1 left, -1 right
+- `phone(R, at, turn=0, holder=None, side=1, mic=False, ring=None, lift=None, rest=None, cord=True, via=None, tomic=None)`: at: where it stands. holder: a letter; the handset is at that person's ear, or (mic) in the hand like a microphone. lift: from that second only. ring: hops on these seconds. rest: (place, turn) of a handset off the hook
+- `picture(name, W_, H_, dr)`
+- `pane(w, h, m, at)`
+- `font(s, w='Black')`
+- `wanted(im, d)`
+- `days(im, d)`
+- `station(R, ring=(), call=0, door=0.0, lampk=1.0, phones=True)`: ring: seconds when all the telephones hop. call: which phone the call is on. door: how far the cell is open, degrees, or a function of the time
+- `build(R, where='shop', **k)`
+
 ## props
 
-[`films/in-flight-meal/film/props.py`](films/in-flight-meal/film/props.py) (in 44 films)
+[`films/i-dont-know/film/props.py`](films/i-dont-know/film/props.py) (in 57 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -1889,9 +2366,32 @@ Fat Rat: a man with a rat's face, more or less. Built like the pig man (folk.py)
 - `bright(o, k=0.55)`: small eyes under a heavy brow go black in shade: they glow a little, so they always read
 - `rat(light=False)`
 
+## reach
+
+[`films/arms-length/film/reach.py`](films/arms-length/film/reach.py) (in 1 films)
+
+Things that are only in ARM'S LENGTH: the grabber, its tag, the receipt, the counter that floats, the yellow line, the scanner and the stamp.
+
+- `root(n)`
+- `par(e, L)`
+- `since(n0)`
+- `aim(p, q, roll=0)`: held at p, cups at q: local +Y runs along the tube, +Z is up
+- `tag(e, at=(0, 0.3, -0.03), k=1.0)`
+- `grabber(op=0.0, tagged=True)`: returns the root; its two jaws are called runner_jaw and turn in local Z: 0 is shut, 1 wide open
+- `jaws(e, k)`
+- `receipt(l=0.17, w=0.058)`: hangs from the origin, printed side towards -Y
+- `sign(e=None)`: the wet floor sign, with words that can be read
+- `line(y=-1.83, x=1.1, words=True, flip=False)`
+- `counter()`
+- `scanner()`
+- `form()`: returns form on the counter, for the stamp
+- `inked()`
+- `stamp()`
+- `pocket(h, full=True)`: the breast pocket of his suit, on his left, and what sticks out of it
+
 ## record
 
-[`films/how-do-i-look/film/record.py`](films/how-do-i-look/film/record.py) (in 3 films)
+[`films/how-do-i-look/film/record.py`](films/how-do-i-look/film/record.py) (in 4 films)
 
 Records Madame Hem (Kokoro, new voice) and, until the ElevenLabs file is here, a stand-in for Eye Witness. Writes vo/*.mp3 and words.json
 
@@ -1939,7 +2439,7 @@ Chez Bernard: a small candle-lit restaurant at night. Also the waiter, the bag o
 
 ## rider
 
-[`films/farty-boys-promo/film/rider.py`](films/farty-boys-promo/film/rider.py) (in 26 films)
+[`films/sole-mates-shoes/film/rider.py`](films/sole-mates-shoes/film/rider.py) (in 30 films)
 
 Seats, stands and pedals a person. pose(t) returns, in the space of a moving frame M (front = -Y, floor = z 0): M, hips, pelvis=(forward, yaw, roll) degrees, spine (total bend), feet {side: (ball of foot, heel-up degrees, toe-out)}, knee (outward spread), head (yaw, nod, roll), hands (world targets as in actor.py), look (world point, weight), grow
 
@@ -1949,7 +2449,7 @@ Seats, stands and pedals a person. pose(t) returns, in the space of a moving fra
 
 ## room
 
-[`films/lunch-ends-at-two/film/room.py`](films/lunch-ends-at-two/film/room.py) (in 1 films)
+[`films/time-out/film/room.py`](films/time-out/film/room.py) (in 6 films)
 
 The diner for LUNCH ENDS AT TWO: both sides of the room at once, a door that opens, a fan, the hot street outside.
 
@@ -2027,7 +2527,7 @@ ROOT CAUSE: the woods, the bullet tree, the hole, the roots and the pot they gro
 
 ## rugs
 
-[`films/first-national-bank/film/rugs.py`](films/first-national-bank/film/rugs.py) (in 5 films)
+[`films/sole-mates-shoes/film/rugs.py`](films/sole-mates-shoes/film/rugs.py) (in 8 films)
 
 RUG EXCHANGE, the commercial. The shop front from Rug Pull in daylight, its salesman (a loud suit and a loose toupee), and rugs that get pulled out from under people. MAKE[letter](d) builds a person: r the salesman, p Pig Man, g Granny, b the gym guy, s Shrimp Detective. book() is the end card, extras() plays the rugs.
 
@@ -2086,6 +2586,7 @@ IN-FLIGHT MEAL: what is where in each shot. X is film.Ctx: X.person, X.world, X.
 - `fall(H, v, off=(0, 0))`
 - `wind(X, n=16, seed=1, v=34.0, box=(3.2, -1.4, 5.0, 3.2))`: thin streaks that go up: how fast they are falling
 - `S01(X)`
+- `S01A(X)`: he flies through the air: beside him, clouds going past, the town and the sea far below
 - `S02(X)`
 - `cabin_folk(X, b=None, t_=None)`
 - `S03(X)`
@@ -2117,30 +2618,31 @@ IN-FLIGHT MEAL: what is where in each shot. X is film.Ctx: X.person, X.world, X.
 - `S22B(X)`: close: his face between an ostrich and a penguin, with a hen on his head
 - `S23(X)`
 - `bigroll()`
+- `cling(X, pos=lambda t: V((0, 0, 0)), on=lambda t: True, look={}, **k)`: they hold on to him, whatever he is doing
 - `S24(X)`
-- `S25(X)`
+- `S25(X)`: he does not hand it out. He eats it himself, all of it, in one go
 - `whale(X, path, jaw=None, lid=lambda t: 0.0, up=lambda t: 0.28 * sin(2 * pi * 0.55 * t), side=lambda t: 0.0, on=lambda t: True, sc=1.0, fin=None)`
+- `smwhale(X, path, jaw=None, **k)`: Sushi Man, a whale
+- `back(w, x, y)`
+- `riders(X, WM, w, look={}, flapk=None, run=0.12, size=1.0, shift=0.0, on=lambda t: True, hop=lambda t, i: 0.0, **k)`: the three on his back, holding on
 - `S26(X)`
 - `pole(X, frm, tip, L, sc=1.0, kind='salmon', size=20.0, on=lambda t: True)`: one long chopstick, a string and the bait. frm(t), tip(t): its ends; L(t): length of string; returns where the salmon hangs
 - `rider(X, WM, w, look, aim, tipL=4.6, soot=0.55, **k)`: he stands on its nose, holding the chopstick with both hands. WM(t): the whale's matrix; aim(t): where the tip points, in the whale's space
 - `S27(X)`: table service: he stands on its nose and turns to the big eye beside him
 - `S27B(X)`
 - `towers(X, items)`: tall neighbours, close to the camera, with proper windows
-- `S28(X)`
-- `S29(X)`
-- `S29B(X)`: beside him, at the speed of the whale. The town goes by underneath
-- `S30(X)`
-- `S31(X)`
-- `rings(X)`
-- `S32(X)`
-- `spout(X, at, t0, n=70, h=4.2)`
-- `S33(X)`
-- `S34(X)`
-- `S35(X)`: one of the three has not been awake until now
+- `S27(X)`: from behind: he passes the camera and flies away over the town, towards the hills, with the three on his back and the flock after him
+
+## score_din
+
+[`films/doreens-diner/film/score_din.py`](films/doreens-diner/film/score_din.py) (in 1 films)
+
+- `buzz(t, d, g=0.02, p=0.0)`
+- `lounge(a, b, first=0)`
 
 ## score_lib
 
-[`films/mood-lighting/film/score_lib.py`](films/mood-lighting/film/score_lib.py) (in 1 films)
+[`films/housewarming/film/score_lib.py`](films/housewarming/film/score_lib.py) (in 2 films)
 
 - `spec(a, f)`
 - `voice(a)`
@@ -2167,9 +2669,22 @@ IN-FLIGHT MEAL: what is where in each shot. X is film.Ctx: X.person, X.world, X.
 - `pad(s, t, d, ns, g=0.05, a=0.4)`
 - `muzak(a, b, g=1.0, start=0)`
 
+## score_mel
+
+[`films/melikoi-also-a-detective/film/score_mel.py`](films/melikoi-also-a-detective/film/score_mel.py) (in 1 films)
+
+- `jingle(a, b, riffs, horn=True)`
+
+## score_sho
+
+[`films/sole-mates-shoes/film/score_sho.py`](films/sole-mates-shoes/film/score_sho.py) (in 1 films)
+
+- `sniff(t, g=0.1, p=0.0)`
+- `waltz(a, b, first=0)`
+
 ## score_tail
 
-[`films/mood-lighting/film/score_tail.py`](films/mood-lighting/film/score_tail.py) (in 1 films)
+[`films/housewarming/film/score_tail.py`](films/housewarming/film/score_tail.py) (in 2 films)
 
 - `room(x, d=0.4, w=0.12)`
 - `limit(x, c)`
@@ -2212,7 +2727,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/in-flight-meal/film/setpieces.py`](films/in-flight-meal/film/setpieces.py) (in 49 films)
+[`films/i-dont-know/film/setpieces.py`](films/i-dont-know/film/setpieces.py) (in 62 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -2238,7 +2753,7 @@ The grocery store, parking lot, carts, corral, cars and $100 bill.
 
 ## setroom
 
-[`films/how-do-i-look/film/setroom.py`](films/how-do-i-look/film/setroom.py) (in 13 films)
+[`films/i-dont-know/film/setroom.py`](films/i-dont-know/film/setroom.py) (in 19 films)
 
 The sushi bar at night: hinoki counter, cedar walls, paper windows, lanterns. Metres. The door is at +Y, the counter at -Y.
 
@@ -2253,7 +2768,7 @@ The sushi bar at night: hinoki counter, cedar walls, paper windows, lanterns. Me
 
 ## sets
 
-[`films/well-well-well/film/sets.py`](films/well-well-well/film/sets.py) (in 5 films)
+[`films/i-dont-know/film/sets.py`](films/i-dont-know/film/sets.py) (in 9 films)
 
 The country road (runs along X, the bike rides towards +X, the camera stays on the -Y side) and the city street with the shoe shop.
 
@@ -2274,7 +2789,7 @@ The country road (runs along X, the bike rides towards +X, the camera stays on t
 
 ## sets2
 
-[`films/mood-lighting/film/sets2.py`](films/mood-lighting/film/sets2.py) (in 1 films)
+[`films/housewarming/film/sets2.py`](films/housewarming/film/sets2.py) (in 2 films)
 
 MOOD LIGHTING: the front room, the hotel by night, its lobby, and everything that lights or does not light. home(), night(), lobby()
 
@@ -2301,7 +2816,7 @@ MOOD LIGHTING: the front room, the hotel by night, its lobby, and everything tha
 
 ## shop
 
-[`films/how-do-i-look/film/shop.py`](films/how-do-i-look/film/shop.py) (in 1 films)
+[`films/i-dont-know/film/shop.py`](films/i-dont-know/film/shop.py) (in 4 films)
 
 Madame Hem's shop: a runway where the fitting rooms should be. build() makes the room. The runway runs along y, from the curtain at y=5.4 to its end at y=-2.2, 2.8 wide and .5 high. The counter is on the right, x=3.7..4.3, y=-4.4..-2.2; she stands behind it. The street is at y=-6.4.
 
@@ -2320,6 +2835,15 @@ Madame Hem's shop: a runway where the fitting rooms should be. build() makes the
 - `signs(wet=False)`
 - `build(people=True, shirts=True, counter=True, hang=(0, 1, 2, 3), sheer=1.0, dim=1.0)`: dim: 1 the shop; .3 the house lights go down and the runway comes up
 
+## shotkit
+
+[`films/sole-mates-shoes/film/shotkit.py`](films/sole-mates-shoes/film/shotkit.py) (in 3 films)
+
+What the three shot lists share. 24 pictures a second, metres and seconds. Hands: H([outwards, forwards, up] from the middle of the chest, fingers, palm, grip).
+
+- `P(**k)`
+- class `Film(set_, **k)`
+
 ## shout
 
 [`films/first-national-bank/film/shout.py`](films/first-national-bank/film/shout.py) (in 5 films)
@@ -2330,15 +2854,15 @@ shout.py ASSETS : Tony's lines as a man who sells pizza by shouting. Kokoro says
 
 ## shrimp
 
-[`films/how-do-i-look/film/shrimp.py`](films/how-do-i-look/film/shrimp.py) (in 28 films)
+[`films/i-dont-know/film/shrimp.py`](films/i-dont-know/film/shrimp.py) (in 39 films)
 
-Detective Shrimp: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
+Shrimp Detective: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
 
 - `build()`
 - `shell()`
 - `tubes(paths, radii, sides=8)`: many tapering tubes in one mesh: paths (n,k,3), radii (n,k) -> verts, faces
 - `spline(pts, k=26)`
-- `shrimp(hat=True, wet=0, lady=False, shape=None, dress=None, neck=False, plain=False, drop=0.0)`
+- `shrimp(hat=True, wet=0, lady=False)`
 - `trouser(m, z)`: everything below z on the suit is dark trousers
 - `coat(h, g_='outfit_toigo_male_double-breasted_suit', white=None, low=0.4)`: the long skirt of the trench coat, belt, buckle, epaulettes and a turned-up collar
 - `tail(h, sk)`: a curled, ringed tail with a fan, coming out under the back of the coat
@@ -2362,9 +2886,21 @@ Where this film meets part 1's detective: his arms, the revolver, and what its b
 - `crown(w, at, top, A, t1, fr, T, key)`: what lands on top of the pile
 - `spaghetti(shot, A, ST, fr, T, TICK, mode, key, hide)`
 
+## singer
+
+[`films/i-dont-know/film/singer.py`](films/i-dont-know/film/singer.py) (in 4 films)
+
+singer.py : makes Kokoro voices sing. S=Singers(KOKORO_FOLDER, {letter: voice}); S.sing(who, phonemes, midi note, seconds) puts one spoken syllable on one note with WORLD, S.shout(...) lifts a spoken line, track(...) lays a whole part. The method of Farty Boys and The Shrimp Dance.
+
+- class `Singers(folder, voices)`, methods style, trim, spoken, ons, sing, part
+- `mp3(path, v, peak=0.8)`
+- `words(H, **k)`: adds to words.json, safely when several singers run at once
+- `phrase(S, who, text, notes, at, speed=0.85, vib=0.35, rate=5.6, late=0.28, bleat=0.0, seed=0, cent=0, sib=2.2, glide=0.06)`: notes as in Singers.part -> samples, second at which they start, syllable times
+- `phrases(S, who, P, at, N, late=0.0, **k)`: P: [(text, notes[, extra settings of phrase])]. late: seconds behind the beat
+
 ## slime
 
-[`films/lunch-ends-at-two/film/slime.py`](films/lunch-ends-at-two/film/slime.py) (in 2 films)
+[`films/off-the-table/film/slime.py`](films/off-the-table/film/slime.py) (in 7 films)
 
 Everything that comes out of Business Meh: crusty tears, snot strings, bubbles, geysers, puddles, floods. The meshes are named runner_* and get new points before every picture (R.tick), so nothing is key-framed.
 
@@ -2384,7 +2920,7 @@ Everything that comes out of Business Meh: crusty tears, snot strings, bubbles, 
 
 ## snail
 
-[`films/how-do-i-look/film/snail.py`](films/how-do-i-look/film/snail.py) (in 6 films)
+[`films/i-dont-know/film/snail.py`](films/i-dont-know/film/snail.py) (in 10 films)
 
 The snail burglar: striped jersey, eye mask on his stalks, and somebody else's property where his shell should be. s=Snail(spec); s.bake(frames,T,vo) local axes: the head points to -Y, the floor is z=0; about 1.9 m long, eyes 1.12 m up
 
@@ -2397,15 +2933,25 @@ The snail burglar: striped jersey, eye mask on his stalks, and somebody else's p
 
 ## song
 
-[`films/farty-boys/film/song.py`](films/farty-boys/film/song.py) (in 1 films)
+[`films/please-hold/film/song.py`](films/please-hold/film/song.py) (in 4 films)
 
-song.py KOKORO_FOLDER : the Farty Boys song, sung by Kokoro voices. Each syllable is spoken once, then put on its note and its beat with WORLD. Writes vo/{n,k,j}_song.mp3 (one track per singer, as long as the song, for the lips), out/{gang,...}.npy for the mix, and the syllable times into words.json. The words are Ken's. The melody, the chords and the beat are drafts.
+song.py KOKORO_FOLDER [letters] : the hold music of the Cranberry Hills police. o the first officer (the lead), s the second officer (high), t the guard (middle), b the big one (bass), r the burglar, who has one note. Every phrase is spoken in one breath and then bent to the tune (singer.phrase), so the words stay words.
 
-- `third(m)`: the note two steps up in C major
+- `tone(L, m)`
+- `pads(b0, b1, k)`
+- `busy(b0, b1)`
+
+## songcheck
+
+[`films/i-dont-know/film/songcheck.py`](films/i-dont-know/film/songcheck.py) (in 5 films)
+
+songcheck.py LETTERS a-b ... : two speech recognisers listen to these singers (out/*_song.npy), one by one and all together, between these beats
+
+- `hear(r, a)`
 
 ## spag
 
-[`films/farty-boys-promo/film/spag.py`](films/farty-boys-promo/film/spag.py) (in 27 films)
+[`films/i-dont-know/film/spag.py`](films/i-dont-know/film/spag.py) (in 37 films)
 
 Shot things turn to spaghetti. Spag(objects or points, at, t0) : the victim stands for a moment as itself, made of noodles, then slumps into a pile with sauce and meatballs. Call .tick(t) before every picture. .top(t) is the height of the pile, so a hat can land on it.
 
@@ -2413,6 +2959,13 @@ Shot things turn to spaghetti. Spag(objects or points, at, t0) : the victim stan
 - `surface(objs, n=26000, seed=1)`: points spread over the skins of objects as they are now (world space)
 - `heap(n, k, R, H, rg, step)`: n noodles lying in a mound: loops that follow its surface
 - class `Spag(src, at, t0, R=0.52, H=0.3, n=520, k=40, rad=0.0058, hold=0.34, floor=0.0, seed=1, sides=6, meat=5, still=False, drop=1.0, name='runner_spag')`, methods hgt, top, dome, basil, pos, skin, tick
+
+## spans
+
+[`films/mess-him-up/film/spans.py`](films/mess-him-up/film/spans.py) (in 1 films)
+
+spans.py : where there is voice in every recording, from the loudness
+
 
 ## sprops
 
@@ -2436,7 +2989,7 @@ Things: sushi, the knife, the carbine, and the poof.
 
 ## stack
 
-[`films/business-meh/film/stack.py`](films/business-meh/film/stack.py) (in 4 films)
+[`films/off-the-table/film/stack.py`](films/off-the-table/film/stack.py) (in 7 films)
 
 The pancakes: Gus (bottom), Mabel, Jack, and little Dollar on top. Walter the waffle uses the same body. Each one is soft: opening the mouth lifts its front, and everybody above rides along. Fronts face -Y; origin at the bottom centre.
 
@@ -2464,7 +3017,7 @@ sticks.py out.png clip[:t0:t1] ... : stick-figure strips, 14 poses each, with ti
 
 ## store
 
-[`films/return-window/film/store.py`](films/return-window/film/store.py) (in 1 films)
+[`films/arms-length/film/store.py`](films/arms-length/film/store.py) (in 2 films)
 
 MEGA MART: the returns desk, the wall of things people brought back, and the aisles behind the queue.
 
@@ -2478,7 +3031,7 @@ MEGA MART: the returns desk, the wall of things people brought back, and the ais
 
 ## street
 
-[`films/farty-boys-promo/film/street.py`](films/farty-boys-promo/film/street.py) (in 37 films)
+[`films/i-dont-know/film/street.py`](films/i-dont-know/film/street.py) (in 46 films)
 
 The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags and Cheetos.
 
@@ -2497,12 +3050,19 @@ The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags 
 
 ## strip
 
-[`films/how-do-i-look/film/strip.py`](films/how-do-i-look/film/strip.py) (in 3 films)
+[`films/arms-length/film/strip.py`](films/arms-length/film/strip.py) (in 5 films)
+
+
+## strips
+
+[`films/i-dont-know/film/strips.py`](films/i-dont-know/film/strips.py) (in 1 films)
+
+strips.py OUT.jpg S01 S02 ... : the test pictures of each shot, in order, to judge the movement
 
 
 ## supers
 
-[`films/farty-boys-promo/film/supers.py`](films/farty-boys-promo/film/supers.py) (in 7 films)
+[`films/sole-mates-shoes/film/supers.py`](films/sole-mates-shoes/film/supers.py) (in 10 films)
 
 The words on the picture, as a local TV ad would set them. draw(im,sup,t) -> im with the words that show at t.
 
@@ -2538,6 +3098,14 @@ takes.py: records the final takes, polishes them, and makes the cuckoo. Writes v
 - `save(n, a)`
 - `pipe(notes, air=0.05, seed=5)`: a cuckoo clock: two little organ pipes and a puff of air. No voice, so no words. notes = (start, length, Hz, loudness)
 
+## tape
+
+[`films/i-dont-know/film/tape.py`](films/i-dont-know/film/tape.py) (in 1 films)
+
+tape.py : what a shot with mono='03:12:07' looks like: the station's own camera, in black and white, with the time on it
+
+- `tape(im, s, t)`
+
 ## tmg
 
 [`films/farty-boys-promo/film/tmg.py`](films/farty-boys-promo/film/tmg.py) (in 4 films)
@@ -2568,7 +3136,7 @@ Disco Toad: the head of the Yakuza Frogs (frogs.py), with real warts, and mirror
 
 ## toppings
 
-[`films/lunch-ends-at-two/film/toppings.py`](films/lunch-ends-at-two/film/toppings.py) (in 5 films)
+[`films/off-the-table/film/toppings.py`](films/off-the-table/film/toppings.py) (in 13 films)
 
 Everything they try on. Each maker returns objects placed in the frame of Jack's top (tj) or Dollar's top (td); z=0 is the surface.
 
@@ -2593,19 +3161,20 @@ Everything they try on. Each maker returns objects placed in the frame of Jack's
 
 ## town
 
-[`films/mood-lighting/film/town.py`](films/mood-lighting/film/town.py) (in 4 films)
+[`films/i-dont-know/film/town.py`](films/i-dont-know/film/town.py) (in 7 films)
 
-Main Street: BAKERY, FIRE EXTINGUISHERS, ICE, FIREWORKS ... street(); engine(at,yaw); balloons, banner, cake.
+The street in Cranberry Hills: shop fronts on both sides of a road that can run downhill (towards +X), rugs, the lid, dust.
 
-- `street(opening=True)`
-- `banner(s='GRAND OPENING')`: hangs under the awning
-- `balloon(col, i)`
-- `engine(at=(0, 0), yaw=0)`: a fire engine, 7.6 m, nose towards +X
-- `cake(soggy=False)`: on a plate, z=0 under the plate; one candle
+- `town(x0, x1, k=0.0, names=None, near=True, seed=2, mid=0.0, props=True, ends=True, cars=())`: k: how far the road falls for every metre along +X. names: shop signs from the middle outwards, first one centred on x=mid
+- `goods(name, a, b, e, R)`: what the shop sells, in its window; all flat against the back
+- `hedge_end()`
+- `slab(L, W, T, cols, name, seed, sag=0.0, fr=0.05, layers=1)`: a folded rug, thick and soft: length along Y, width along X, bottom at z=0
+- `yanked(rest, t0, hand, cols, name, seed, fr, FPS, L=1.6, W=1.0, z0=0.012, lag=0.0)`: a rug lying at rest=(x,y) that is grabbed by its +X edge at t0 and flies after the hand
+- `puffs(fr, FPS, src, n=26, seed=1, col=(0.8, 0.74, 0.66), size=0.16, life=0.55, rise=0.35, drift=(0, 0, 0), op=0.3)`: soft balls of dust: src(i,n) -> (birth second, place)
 
 ## troupe
 
-[`films/in-flight-meal/film/troupe.py`](films/in-flight-meal/film/troupe.py) (in 33 films)
+[`films/i-dont-know/film/troupe.py`](films/i-dont-know/film/troupe.py) (in 46 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -2691,7 +3260,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/in-flight-meal/film/uniform.py`](films/in-flight-meal/film/uniform.py) (in 25 films)
+[`films/i-dont-know/film/uniform.py`](films/i-dont-know/film/uniform.py) (in 37 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 
@@ -2735,9 +3304,62 @@ Every rider with their ride. A Unit hangs under one empty that follows the wall;
 - class `Fed()`, methods make
 - `megaphone()`: bell towards -Y, handle down through the origin
 
+## v3
+
+[`films/sole-mates-shoes/film/v3.py`](films/sole-mates-shoes/film/v3.py) (in 3 films)
+
+THE VOLUME 3 COMMERCIALS: Melikoi's office with a statue in it, Doreen's Diner, and Sole Mates Shoes, a shop that sells single shoes. MAKE[letter](d) builds a person: s Shrimp Detective, m Melikoi (cook=1: in a paper hat), c the client with the pearls, h her husband, d Doreen, t the trucker, g Granny, p Pig Man, v the shoe salesman. place(shot,...) builds a set, extras(shot,...) plays the props.
+
+- `view()`
+- `words(s, at, size, m, rot=(90, 0, 0), font=FAT, depth=0.0)`
+- `under(o, e)`
+- `heart(w, d, m, name='heart')`
+- `shoe_mat(side)`: red glitter on one foot, a white sock on the other
+- `buckle(w=0.05)`
+- `one_shoe(h, side='Right')`
+- `shoe(h=None)`: the red shoe on its own: heel at the origin, toe towards -Y, sole on z=0
+- `melikoi(d)`
+- `hero(d)`
+- `husband(d)`
+- `skirt(h)`: a long tweed skirt, closed underneath, that hangs from her hips
+- `granny(d)`
+- `pig(d)`
+- `trucker(d)`
+- `client(d)`
+- `seller(d)`: he believes in love. Pink suit, heart in the buttonhole, and he has been crying since 1994
+- `doreen(d)`
+- `sit(t, s, G_, P)`
+- `book(at, yaw=0.16, back=-0.06, s=1.0)`: Volume 3. The cover is not settled: film/cover-3.png is the draft title page of the rough book
+- `lair(W)`
+- `handbag()`: red, with a gold clasp. Stands on z=0
+- `magnifier(big=0.06)`: held at his eye: a rim, a handle, and the enormous eye behind the glass. Origin in the middle of the glass, faces -Y, handle down -Z
+- `sign(M, x0, x1, z0, z1, L)`
+- `diner(view_)`
+- `pancakes(n=5, honey=1.0)`: a stack on a plate, origin under the plate
+- `hon()`
+- `pool(z, R, seed=2, drip=1)`: honey lying on top of a stack and running down the side
+- `web(a, b, c, n=8, k=9, r=0.001)`: a cobweb in the corner a, stretched between a-b and a-c
+- `menu()`: a big menu that opens like a book. Origin at the bottom of the fold, faces -Y
+- `shoebox(cols=0, lid=True, label='SINGLE', open_=False)`: origin in the middle of the bottom, label towards -Y
+- `shop(W)`
+- `curtain(m, x0, x1, z1, y, n=60, fold=0.028, k=7.0)`
+- `spotl(at, to, w, deg=34, col=(1, 0.93, 0.84))`
+- `heart_tag(txt='SINGLE')`: a paper heart on a string
+- `rose()`
+- `KEEP_heart()`
+- `place(shot, fr, T, key, hide, THING, TICK)`
+- `headm(a, t)`
+- `ev(v, t)`
+- `facing(at, yaw=0, p=0, r=0, s=1.0)`
+- `extras(shot, A, fr, T, key, hide, THING, TICK)`
+- `solved()`: a case file, stamped
+- `cup()`
+- `pad()`
+- `pot()`
+
 ## veh
 
-[`films/farty-boys-promo/film/veh.py`](films/farty-boys-promo/film/veh.py) (in 14 films)
+[`films/i-dont-know/film/veh.py`](films/i-dont-know/film/veh.py) (in 23 films)
 
 Things to ride, in metres, front towards -Y, wheels on z=0. Each is a class with .root (an empty) and .roll(frame, metres).
 
@@ -2756,9 +3378,23 @@ Things to ride, in metres, front towards -Y, wheels on z=0. Each is a class with
 - class `Car(kind)`, methods build: an open car. L, W, H scale it; the small one belongs to the clown
 - `flash(car, fr, fps=24)`: red and blue take turns
 
+## vo3
+
+[`films/sole-mates-shoes/film/vo3.py`](films/sole-mates-shoes/film/vo3.py) (in 3 films)
+
+vo3.py KOKORO_DIR : every voice in the three Volume 3 commercials. Melikoi (m1-m7) and Shrimp Detective (s1-s3) are ElevenLabs recordings, cut at the pauses; Doreen (d1-d6, her own voice) and the shoe salesman (v1-v5) are Kokoro. Writes vo/NAME.mp3 and words.json
+
+- `raw(f, af='')`
+- `save(n, P, polish='n')`: P: [(gap before, sound, words)]
+- `ends(y, a=0.006, b=0.03)`
+- `tempo(y, r)`
+- `cut(y, th)`
+- `say(txt, st, sp, pitch=0.0)`
+- `weep(v, lift, wide, hold, vib=0.022)`: louder, higher, with a wobble in it and a sob at the front of the long vowels
+
 ## voice
 
-[`films/lunch-ends-at-two/film/voice.py`](films/lunch-ends-at-two/film/voice.py) (in 1 films)
+[`films/sole-mates-shoes/film/voice.py`](films/sole-mates-shoes/film/voice.py) (in 4 films)
 
 voice.py: the same polish for every spoken line: less mud, more consonants, even loudness
 
@@ -2769,14 +3405,52 @@ voice.py: the same polish for every spoken line: less mud, more consonants, even
 
 ## voices
 
-[`films/in-flight-meal/film/voices.py`](films/in-flight-meal/film/voices.py) (in 5 films)
+[`films/i-dont-know/film/voices.py`](films/i-dont-know/film/voices.py) (in 11 films)
 
-- `main(only=None)`
-- `hear()`
+voices.py KOKORO_FOLDER [names] : the spoken lines of I Don't Know, made with Kokoro.
+
+- `clean(s)`
+- `style(K, v)`: 'a+b' an even blend, 'a*.6+b*.4' not
+- `say(K, parts, voice, speed, pitch)`: parts: words, or a number of seconds of silence -> samples and [start, end, words]
+
+## void
+
+[`films/time-out/film/void.py`](films/time-out/film/void.py) (in 1 films)
+
+void.py : Vice Principal Void, a person-shaped hole with a bun, half-moon glasses and a very long finger. Behind the outline there is nothing, and in the nothing there are stars. v=Void(R, at=(x,y), yaw=0, rise=1, head=(forward,side,down), look=place, ...) : every argument a number, a list of [second, value] or a function of the time. The whole body is computed for each picture (R.TICK), nothing is keyed. hole(R,at,open) is the way to the shadow dimension; fall() and lift() take somebody down and up again; hollow() is what comes back.
+
+- `dark(name='Void', rim=1.0, sun=False, stars=1.0)`: black, with stars that do not move when it does: a window, not a surface. sun: what is behind it after a holiday
+- `ring_z()`
+- `tubev(P, R, n, ref=(0, 0, 1))`: rings of a tube through points
+- `tubef(m, n, b)`
+- class `Void(R, at=(0, 0), yaw=0.0, z=0.0, rise=1.0, head=(0, 0, 0), look=None, lid=0.42, low=0.12, brow=0.55, eyes=1.0, gaze=(0, 0), hands=None, mouth='v', frown=0.5, roll=0.0, sun=False, size=1.0, wide=0.0, letter='v', lips=1.0)`, methods g, frame, world, mouth, hand, verts, armv, faces, upd
+- `hole(R, at, open_, r=0.52, z=0.006, sun=False)`: open_: 0..1 over the time
+- `fall(t0, then=None, depth=2.6)`: down the hole at t0: a short look at the camera, then gravity. then=(t1, seconds): and up again, like a lift
+- `lift(t1, d=1.0, depth=2.6)`
+- `hollow(R, objs, k, eyes=())`: k: 0 as before .. 1 grey, with the dark behind the eyes. objs: everything that belongs to the person
+
+## wash
+
+[`films/off-the-table/film/wash.py`](films/off-the-table/film/wash.py) (in 1 films)
+
+OFF THE TABLE: what is offered, and what washes it away. card(): a folded card that stands up; plate(): a name plate; lamp(): his lamp, with its price tag; house(): the Zebra's house, the real one, small enough for a table; Curtain: slime running off the front edge; lot(): where the house used to be.
+
+- `card(lines, w=0.27, h=0.185, cross=None)`: lines=[(text, z, size, 'k' or 'r')]; the same on both sides. The foot is at z=0, it faces -Y
+- `plate(t1, t2=None, w=0.46)`
+- `lamp(tag='FOR SALE', k=0.62)`
+- `siding(name, col, pitch=0.17)`: boards, measured on the thing itself, so that they move with it
+- `gable(x0, x1, y0, y1, z, rise, m, over=0.35)`
+- `window(x, y, z, w, h, glow, tr)`
+- `neon(txt, at, size, col, emit=7)`
+- `house(k=0.078)`: the front of it is as in Nobody in My House; the middle of its floor is the origin, and it faces -Y
+- `money(n=7, seed=1)`: a raft of bundles
+- class `Curtain(R, amount, x0=TX0 + 0.02, x1=TX1 - 0.02, res=0.0075, rows=80, y=-TY - 0.004, top=TZ + 0.006, m=None)`, methods tick: slime running down from the front edge of the table to the floor. amount(X,t): 0..1 along the edge
+- `sky()`
+- `lot(plot=True)`: his front garden, exactly as it was, and a rectangle where the house stood
 
 ## wear
 
-[`films/how-do-i-look/film/wear.py`](films/how-do-i-look/film/wear.py) (in 1 films)
+[`films/i-dont-know/film/wear.py`](films/i-dont-know/film/wear.py) (in 4 films)
 
 Everything they try on. cyc(look), wit(look) -> a dressed person; hem() the shopkeeper; dummy() a shop-window mannequin. looks: tunic (his own, with a stain), white, floral, work, zebra, neck (turtleneck), rain, clean (his own again)
 
@@ -2861,7 +3535,7 @@ The dry meadow: a bathtub, a pipe, a standpipe with a gauge, and the well. Every
 
 ## zebra
 
-[`films/business-is-good/film/zebra.py`](films/business-is-good/film/zebra.py) (in 2 films)
+[`films/off-the-table/film/zebra.py`](films/off-the-table/film/zebra.py) (in 3 films)
 
 The zebra: a man-shaped zebra dressed as an over-the-top 1980s big shot. Giant fluffy purple striped coat, cane with a diamond gorilla head, giant glitzed aviators, gold helmet with a plume, chain with a medallion. zebra() -> person; cane() -> object, origin where the hand holds it Face keys: aa ee oo mm ff smile frown shock blink lid perk flat slip eyes_left eyes_right eyes_up eyes_down
 
@@ -2884,7 +3558,7 @@ The zebra: a man-shaped zebra dressed as an over-the-top 1980s big shot. Giant f
 
 ## zhead
 
-[`films/business-is-good/film/zhead.py`](films/business-is-good/film/zhead.py) (in 2 films)
+[`films/off-the-table/film/zhead.py`](films/off-the-table/film/zhead.py) (in 3 films)
 
 zhead.py: turns the Poly Haven horse bust (CC0) into the zebra's head once: even on both sides, a mouth that opens, stripes, and stores it in zhead.npz
 

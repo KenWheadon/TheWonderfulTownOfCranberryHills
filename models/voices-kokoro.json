@@ -88,6 +88,8 @@
  "Pizza cook": {"voice": "am_fenrir+am_onyx", "speed": 0.86, "pitch": -1.0},
  "Second burglar": {"voice": "am_adam", "speed": 1.02, "pitch": -1.0},
  "The man in the coat": {"voice": "am_echo", "speed": 0.92, "pitch": -1.5},
+ "Vice Principal Void": {"voice": "bf_emma+bm_lewis", "speed": 0.86, "pitch": -2.0},
+ "Delivery man": {"voice": "am_onyx+am_michael", "speed": 0.92, "pitch": -0.5},
  "Captain of Cranberry Air": {"voice": "bm_george+am_michael", "speed": 0.92, "pitch": -1.5},
  "Flight attendant": {"voice": "af_heart+bf_emma", "speed": 0.95}
 }

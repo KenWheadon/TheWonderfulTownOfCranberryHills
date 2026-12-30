@@ -78,7 +78,7 @@ L={
 '22a':[b((.22,.24),'I KNOW.','w',size=62,tail=.4),b((.80,.24),'I KNOW.','w',size=62,tail=.4)],
 '22b':[b((.20,.14),'EVENING, SIR.','k',size=62,tail=.45)],
 '22c':[b((.79,.22),'LOVE THE TIE.',(1.05,.45),size=62,tail=.7),jp((.10,.40),'？',150,jit=0)],
-'23a':[shout((.50,.12),'FREEZE!\nFASHION POLICE!',(1.0,.30),size=110,tail=.35),jp((.10,.50),'カッ',260,fill=R,halo=Wh)],
+'23a':[shout((.50,.12),'FREEZE!\nFASHION POLICE!',(1.0,.30),size=96,tail=.35),jp((.10,.50),'カッ',260,fill=R,halo=Wh)],
 '24a':[b((.76,.18),"I'VE BEEN\nLOOKING FOR YOU.",'s',size=60,tail=.4)],
 '24b':[b((.24,.13),'NO, DETECTIVE.','k',size=60,tail=.4),b((.74,.88),"WE'VE BEEN LOOKING FOR YOU.",'k',size=58,tail=.3),glints((.18,.55,80),(.84,.52,100))],
 '25a':[b((.24,.09),'MONDAY. TUESDAY.','j',size=58,tail=.4),b((.74,.92),'WEDNESDAY. THURSDAY...',(.52,.25),size=58,tail=.10)],
