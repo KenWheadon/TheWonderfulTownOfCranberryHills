@@ -1433,6 +1433,7 @@ Episodes: 4, 16, 17, 25, 45, 57, 62
 - [Say It Out Loud](../models/films/say-it-out-loud/): Karaoke day at Doreen's Diner: one song, one soup. The mime and the blind Cyclops would like some soup, so they sing a duet. The mime makes no sound and the Cyclops's words come out as pastrami. Then a slice lands on the salad of the goat in the tie, who eats everything, the words included, and has a very good voice. Not on the playlist yet.
 - [Please Hold](../models/films/please-hold/): Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not on the playlist yet.
 - [Mess Him Up](../models/films/mess-him-up/): Spaghetti Hands wants his wallet back, so he and the frog boss settle it with their fists. His are spaghetti. The Gym Guy happens to walk past and thinks it is the greatest fight he has ever seen, more so with every limp hit. Not on the playlist yet.
+- [An Arm and a Leg](../models/films/an-arm-and-a-leg/): Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. Not on the playlist yet.
 
 ## Continuity desk
 

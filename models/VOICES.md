@@ -120,13 +120,13 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | The Snail | Pauly | `OBLxU3DhFiBOh33EeRvi` |  | on-my-break, nobody-in-my-house, business-is-good |
 | The seagull | Pauly | `OBLxU3DhFiBOh33EeRvi` |  | nugget |
 | The Zebra | Frankie Slim | `eWmswbut7I70CIuRsFwP` |  | nobody-in-my-house |
-| Pancake Man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` | manic | short-stack |
+| Pancake Man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` | manic | short-stack, cut again for an-arm-and-a-leg |
 | Office man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` |  | job-security |
 | Businessman in the diner |  | `caEnMOdY2i3Qam4WK9D4` |  | short-stack, business-meh |
 | Foodie |  | `TAYLCUPP8QbKEvsDVJnZ` |  | short-stack |
 | Ice shop owner |  | `TAYLCUPP8QbKEvsDVJnZ` |  | job-security |
 | Trucker |  | `BIDecpCwOWfm9O9hqJ2Q` |  | short-stack, business-meh |
-| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good |
+| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good, cut again for an-arm-and-a-leg |
 | Fire Chief |  | `U0xH5XqH9N0NawL9bdEo` |  | job-security |
 | Brenda (fire crew, restaurant manager) |  | `hgnWqggl2GuD6Xmc3ymR` | flat | job-security, nugget |
 | Business Meh's assistant |  | `hgnWqggl2GuD6Xmc3ymR` |  | business-meh |
@@ -243,7 +243,7 @@ Used by `record_line.py --character`, from [`voices-kokoro.json`](voices-kokoro.
 | Gym guy | `am_eric+am_fenrir` | 0.72 |  |  |  |
 | The Gamer | `am_fenrir+am_santa` | 0.72 |  | +5 |  |
 | The kicker | `bm_george` | 1.03 | +1 |  |  |
-| Nelson | `af_nova+af_river` | 0.94 | -1 |  | loose |
+| Nelson | `af_nova+af_river` | 0.94 | -1 |  | loose. Used in an-arm-and-a-leg |
 | Dot | `af_bella+bf_lily` | 0.92 | +1 |  |  |
 | Kaylee | `af_kore+bf_lily` | 0.72 | -1 |  | loose |
 | Taco Shoes Guy | `am_fenrir+am_liam` | 0.96 |  |  |  |
