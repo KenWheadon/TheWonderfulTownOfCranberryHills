@@ -107,7 +107,7 @@ def contents():
         d.text((x + cw / 2, y + 760), f"CASE {c['n']}", font=CB(40), fill=K, anchor='mm'); t = name(c).upper(); d.text((x + cw / 2, y + 836), t, font=fit(t, BANG, cw - 76, 98), fill=R if c['title'] else GREY, anchor='mm')
         d.text((x + cw / 2, y + 922), f"PAGE {c['start']}", font=CB(50), fill=K, anchor='mm')
     r = (S0 + 20, 2610, S1 - 20, 2830); box(im, r, w=12); d.text((W / 2, 2664), 'OTHER EVIDENCE', font=BANG(66), fill=R, anchor='mm')
-    t = f"{name(CH['bonus']).upper()}: PAGE {CH['bonus']['start']}.  RESIDENTS AND MORE: PAGE {PAGE['res1']}."; d.text((W / 2, 2730), t, font=CB(42), fill=K, anchor='mm'); d.text((W / 2, 2786), f"HOW LOUD IS THAT NOISE: PAGE {PAGE['sfx1']}.", font=CB(42), fill=K, anchor='mm'); save(im, 'contents')
+    t = f"{name(CH['bonus']).upper()}: PAGE {CH['bonus']['start']}.  THE LINE-UP: PAGE {PAGE['lineup1']}."; d.text((W / 2, 2730), t, font=CB(42), fill=K, anchor='mm'); d.text((W / 2, 2786), f"HOW LOUD IS THAT NOISE: PAGE {PAGE['sfx1']}.", font=CB(42), fill=K, anchor='mm'); save(im, 'contents')
 
 # ---------------------------------------------------------------- 4. splash: everybody is being very quiet
 @page
@@ -190,60 +190,19 @@ def tally():
     for i, t in enumerate(L): d.text(((b[0] + b[2]) / 2, 2264 + i * 66), t, font=CB(46), fill=R if i == len(L) - 1 else K, anchor='mm')
     save(im, 'tally')
 
-# ---------------------------------------------------------------- residents
-RES = [
- [('SHRIMP DETECTIVE', 'every chapter', 'Took four hundred noise complaints personally. Has cried once, for work.', 'OUT OF BULLETS', ('chapter-8/35a', .47, .49, .80)),
-  ('THE BONGO PLAYER', 'Noise Complaint, Joy Ride, Farty Boys', 'Loudness: medium. Tuesdays only. Would have stopped if somebody had asked. Somebody asked.', 'SPAGHETTI', ('chapter-7/5b', .52, .22, .26)),
-  ('THE WOMAN WITH THE CHIPS', 'Noise Complaint, Root Cause', 'Extra crunch. Did not hear the complaint over the chips.', 'SPAGHETTI, STILL CRUNCHY', ('chapter-7/10b', .57, .52, .30)),
-  ('THE LIBRARIAN', 'Noise Complaint, Market Price, Joy Ride, Bench Warrant, Farty Boys', 'Asked for silence. It was the loudest thing in the building.', 'SPAGHETTI, OVERDUE', ('chapter-7/14a', .57, .52, .34)),
-  ('THE MIME', 'Noise Complaint, Root Cause, Market Price, Bench Warrant, Farty Boys', 'Eleven complaints. Denied nothing.', 'SPAGHETTI, QUIETLY', ('chapter-7/18a', .45, .27, .34)),
-  ('THE FOUR WHO LOOKED LOUD', 'Noise Complaint, one loaf in Market Price and Bench Warrant', "A shirt, a loaf, some elbows, and a man who hadn't said anything yet.", 'THEY COULD HAVE', 'four')],
- [('THE CRICKET', 'Noise Complaint', 'Chirped. It was very quiet at the time, so everybody noticed.', 'VERY SMALL SPAGHETTI', ('chapter-7/29c', .57, .50, .56)),
-  ('THE OFFICERS', 'Noise Complaint, Root Cause, Market Price, Bench Warrant, Farty Boys', 'Hands over their ears since Tuesday. Nobody has been able to tell them anything.', 'WHAT?!', ('chapter-7/42c', .72, .48, .30)),
-  ('THE NOISY MAN', 'Noise Complaint, Root Cause, Market Price, Farty Boys', 'Plays everything, in front of the bank, all night. Was told that everyone had complained. Nodded. Got louder.', 'LOUD', ('chapter-7/37c', .53, .54, .62)),
-  ('THE BURGLAR', 'Root Cause, Market Price', 'Was told to freeze. Gave it a minute. Carries a sack that is not his. It says so.', 'GONE', ('chapter-8/10b', .58, .42, .74)),
-  ('THE BULLET TREE', 'Root Cause', 'Used to be dripping with ammunition. Ten years without a letter. Technically a potted plant.', 'WATERED, ONCE', ('chapter-8/20a', .46, .42, .44)),
-  ('SALANDRA', 'Joy Ride', 'Asked for one nice evening. No clues, no shooting, no crimes. Then she read a label.', 'ARMED', ('page:joy-ride/33', .36, .535, .33))],
- [('THE MAN IN THE SANDALS', 'Crime of Fashion', 'Also in the socks. Somebody shined a light on them and said no. Then he said it again.', 'TWICE', ('page:crime-of-fashion/04', .57, .36, .46)),
-  ('THE WOMAN IN THE SWEATER', 'Crime of Fashion', 'They taped off the sweater. She was still in it. It is a nice sweater, probably.', 'CRIME SCENE', ('page:crime-of-fashion/09', .60, .27, .44)),
-  ('THE MAN IN THE BARREL', 'Crime of Fashion', 'Found it on the curb. It was made for a very small amount of pickles.', 'AN IMPROVEMENT', ('page:crime-of-fashion/10', .52, .46, .66)),
-  ('THE MAN IN THE TIE', 'Crime of Fashion', 'Hired as bait. Asked when he should put on the costume. Has never had a ticket.', 'LOVE THE TIE', 'tie'),
-  ('CAPTAIN COUTURE', 'Crime of Fashion', 'Fashion Police. Eight thousand sequins, all on duty. Carries scissors the length of an arm.', 'SPAGHETTI, SHOES FINE', 'captain'),
-  ('OFFICER CUFF', 'Crime of Fashion', 'Fashion Police. Can see the belt. Wishes he could not.', 'SPAGHETTI, SHOES ALSO FINE', 'cuff')]]
-CUT = dict(tie=('lineup3', .738, .385, .19), captain=('window3', .323, .44, .30), cuff=('window3', .608, .40, .30))      # out of the pictures made for the line-up: centre and width, shares of the width
-def residents(key, head, L):
-    im = ging(); d = ImageDraw.Draw(im); title(im, head, W / 2, 340, 250 if len(head) < 14 else 225, rot=-2); x0, x1 = S0 + 40, S1 - 40; h = 362; aw = 352
-    for i, e in enumerate(L):
-        y = 532 + i * (h + 17)
-        if not e: held(im, (x0, y, x1, y + h), 'THIS ROOM IS EMPTY', 'held for somebody from chapters 9 to 12'); continue
-        box(im, (x0, y, x1, y + h), w=10); n, seen, tx, st, a = e
-        if a == 'four':
-            for j, q in enumerate([('chapter-7/24a', .53, .33, .16), ('chapter-7/25a', .48, .20, .40), ('chapter-7/26a', .52, .55, .46), ('chapter-7/23b', .52, .30, .20)]): im.paste(crop(*q, (aw // 2, (h - 12) // 2)), (x0 + 6 + (j % 2) * (aw // 2), y + 6 + (j // 2) * ((h - 12) // 2)))
-            d.line((x0 + 6 + aw // 2, y, x0 + 6 + aw // 2, y + h), fill=K, width=7); d.line((x0, y + h // 2, x0 + aw + 6, y + h // 2), fill=K, width=7)
-        elif a in CUT: im.paste(crop('book2/' + CUT[a][0], *CUT[a][1:], (aw, h - 12)), (x0 + 6, y + 6))
-        else: im.paste(crop(*a, (aw, h - 12)), (x0 + 6, y + 6))
-        d.line((x0 + aw + 9, y, x0 + aw + 9, y + h), fill=K, width=9); X = x0 + aw + 44; d.text((X, y + 24), n, font=BANG(72), fill=R); d.text((X, y + 112), 'SEEN IN: ' + seen, font=CI(36), fill=K); yy = para(im, tx, X, y + 164, x1 - X - 30, CB(44), lead=1.22); d.text((X, y + h - 62), 'STATUS: ' + st, font=CB(40), fill=R)
-        if yy > y + h - 64: print('   ! resident text low', n)
-    save(im, key)
-@page
-def res1(): residents('res1', 'NOISY RESIDENTS', RES[0])
-@page
-def res2(): residents('res2', 'OF CRANBERRY HILLS', RES[1])
-@page
-def res3(): residents('res3', 'FASHION VICTIMS', RES[2])
-
-# ---------------------------------------------------------------- teaser: what is in his pocket
+# ---------------------------------------------------------------- teaser: what comes in Volume 3
 @page
 def teaser():
     im = blank(K); d = ImageDraw.Draw(im); sc = dots((W, H), step=22, r=4, col=(60, 60, 60)); im.paste(sc, (0, 0), sc); d.text((W / 2, 300), 'NEXT TIME IN CRANBERRY HILLS', font=BANG(110), fill=R, anchor='mm')
-    # Ken's idea for Volume 3 (December 29): he finally gets to the bottom of Cranberry Hills, why the residents are the way they are, and what that means. The words are a draft
+    # hints at what really happens in chapters 13 to 18, without giving away how any of it ends (Ken, December 30): Mr. Finley on fire, the hole and the subway, the Yakuza frogs, the shrimp husband.
+    # The pictures are panels of those chapters at print size: 13 page 2, 14 page 7, 18 page 2. The words are a draft
     f_ = CI(66); x, w_, h = 289, 1560, 520
-    for i, (a, t, right) in enumerate([(('page:market-price/10', .53, .247, .72), 'THE CHIEF IS AN EEL.', 0), (('page:bench-warrant/30', .50, .655, .80), 'THE WITNESS IS AN EYE.', 1), (('chapter-8/20a', .47, .39, .80), 'THE TREE GROWS BULLETS.', 0)]):
+    for i, (a, t, right) in enumerate([(('book2/next_finley', .50, .413, 1.), 'A MAN IS ON FIRE.', 0), (('book2/next_frogs', .50, .525, 1.), 'THE FROGS HAVE A PLAN.', 1), (('book2/next_hat', .50, .59, 1.), 'HIS HAT IS ON THE WALL.', 0)]):
         y = 430 + i * (h + 34); im.paste(crop(*a, (w_, h)), (x, y)); d.rectangle((x - 8, y - 8, x + w_ + 8, y + h + 8), outline=WH, width=10)
         tw = d.textlength(t, font=f_); q = (x + w_ - tw - 110 if right else x + 34, y + h - 134); d.rectangle((*q, q[0] + tw + 76, q[1] + 100), fill=WH, outline=K, width=8); d.text((q[0] + 38 + tw / 2, q[1] + 51), t, font=f_, fill=K, anchor='mm')
     d.text((W / 2, 2190), 'Nobody in this town has ever asked why.', font=CB(74), fill=WH, anchor='mm'); d.text((W / 2, 2325), 'IN VOLUME 3, HE ASKS.', font=BANG(170), fill=R, anchor='mm')
-    for i, t in enumerate(['Shrimp Detective gets to the bottom of Cranberry Hills.', 'He may not like what it means.', 'He is a shrimp.']): d.text((W / 2, 2458 + i * 82), t, font=CB(60), fill=WH, anchor='mm')
-    d.text((W / 2, 2765), 'SHRIMP DETECTIVE WILL RETURN.', font=BANG(120), fill=R, anchor='mm'); save(im, 'teaser')
+    for i, t in enumerate(['He finds a hole with no bottom.', 'He takes the subway to look for it.', 'Then he tries being a husband.']): d.text((W / 2, 2458 + i * 82), t, font=CB(60), fill=WH, anchor='mm')
+    d.text((W / 2, 2765), 'SHRIMP DETECTIVE MIGHT RETURN.', font=BANG(120), fill=R, anchor='mm'); save(im, 'teaser')
 
 # ---------------------------------------------------------------- thank you
 @page
