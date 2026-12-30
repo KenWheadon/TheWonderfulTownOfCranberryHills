@@ -56,6 +56,7 @@
  "The Snail": {"voice": "am_michael+bm_lewis", "speed": 0.99, "pitch": 1.0},
  "The seagull": {"voice": "am_michael+bm_lewis", "speed": 0.97, "pitch": 1.0},
  "The Zebra": {"voice": "bm_lewis", "speed": 0.83, "pitch": 2.0},
+ "Barb": {"voice": "af_sarah", "speed": 0.86, "pitch": -1.0},
  "Pancake Man": {"voice": "am_fenrir+bm_lewis", "speed": 0.72, "lift": 6.5},
  "Office man": {"voice": "am_fenrir+bm_lewis", "speed": 0.74, "lift": 8.0},
  "Businessman in the diner": {"voice": "am_michael+am_puck", "speed": 0.83, "pitch": 1.0},

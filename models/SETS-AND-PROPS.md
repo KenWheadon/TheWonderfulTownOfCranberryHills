@@ -26,6 +26,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Police station: a desk with five telephones, a cell with a door that swings, a WANTED poster, DAYS SINCE THE LAST SONG | `place.station()` | please-hold |
 | Police station with bars that bend while you watch: her outline, curtains, a bow, or gone; a sign with DAYS, HOURS or MINUTES SINCE THE LAST ESCAPE | `place.station(bars=..., to=..., unit=...)` | i-dont-know |
 | Madame Hem's clothes shop, with less and less in it | `place.shop(gone=...)` | please-hold |
+| Mane Street Market, a supermarket: a checkout with a moving belt, a till with a screen, sliding doors, a self checkout, a sign that says THE SCANNER IS ALWAYS RIGHT, a pyramid of cans, a wall of padlocks, and a bean aisle by day and at night with the lamps going off | `market.front()`, `market.locks()`, `market.aisle()`, `market.Till` | not-beans |
 | Laundromat | `laundro.py` | loose-change |
 | Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
 | Big store with a returns desk | `store.py` | return-window, arms-length |
@@ -125,6 +126,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | A floor of clouds that somebody flies through | `fight.clouds()` | mess-him-up |
 | A telephone at somebody's ear or in a hand like a microphone, with a cord that stretches across a room | `place.phone()`, `place.cord_between()` | please-hold |
 | A birdcage for a person; donuts with bites out of them, and their box; a plant that turns into spaghetti; security camera pictures with the time on them | `place.cage()`, `place.snack()`, `place.donutbox()`, `plantgone` in `shots.py`, `tape.tape()` | i-dont-know |
+| Can of beans with zebra stripes, padlock that closes, with a price tag, can opener, paper bag big enough for a Zebra, rug with somebody under it, scanner gun, price gun | `market.can`, `market.padlock`, `market.padtag`, `market.opener`, `market.paperbag`, `market.ghost`, `cast3.scangun`, `cast3.pricegun` | not-beans |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -155,6 +157,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
 | A slow double bass strut with finger snaps and a clarinet, for somebody who has just walked out of jail, and steel bars that groan, made in code | i-dont-know |
 | A slow waltz on a diner radio, one bar of lift music and a ding, a low organ for the shadow dimension, a steel drum after a holiday, made in code | time-out |
+| Supermarket ceiling music, and the Zebra's own slap bass groove played over it, made in code | not-beans |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |

@@ -21,11 +21,11 @@ Each entry gives the code that builds the character and the film to copy it from
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
 | Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh; the boss in mess-him-up, with better eyelids |
 | The Snail | `snail.Snail`, what he steals `loot.py`; on the ground with a shop on his back `place.snail()` | business-is-good; robbing a shop in please-hold, with somebody's wallet in mess-him-up |
-| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good, off-the-table |
+| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good, not-beans, off-the-table |
 | Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh, arms-length (Todd) |
 | Blind Cyclops | `cyclops.cyclops()` | second-opinion, time-out |
 | Daniel | `cast.json`, built by `character.Human` | mane-street |
-| Unicorn | `unicorn.py`, mesh in `assets/shared/unicorn.npz` | mane-street |
+| Unicorn | `unicorn.py`, mesh in `assets/shared/unicorn.npz` | mane-street; as a customer, not-beans |
 
 ## One film so far
 
@@ -107,7 +107,8 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 | Tracksuit Crab as a gummy bear | `bear.BearCrab` | final-form |
 | Manhole Man, called Sewer Man here | `cast2.SewerMan` | final-form |
 | Gnomes | `cast2.Gnomes`, `cast2.Gnome` | final-form |
-| Bean Can Woman | `cast2.Clerk`; in the bathroom, `bath.py` and `cast.make_woman()` | final-form; bean-can-woman |
+| Bean Can Woman | `cast2.Clerk`; in the bathroom, `bath.py` and `cast.make_woman()`; in her can and a shower cap, `cast3.beanlady()` | final-form; bean-can-woman; not-beans |
+| Barb, checkout 1 at Mane Street Market | `cast3.barb()` | not-beans |
 | Channel 8 News Anchor | `cast2.Anchor` | final-form |
 | Spaghetti Hands in a polo shirt | `chars.make_man()`, `noodles.Noodles`; as the notary, `cast2.Notary`; as the eye doctor, `film.doc()` | spaghetti-hands; final-form; blind-spot |
 | The cop | `chars.make_cop()` | spaghetti-hands |
