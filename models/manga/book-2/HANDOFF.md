@@ -14,7 +14,7 @@ Written December 29, 2026, for whoever picks the book up next. The finished book
 
 ## Half done
 
-- Nothing in the drawing. Every page is at print size and no words stand in the bleed area (December 30).
+- Nothing. Ken called the book good on December 30, and the 294-page print file was made that day. Every page is at print size and no words stand in the bleed area (December 30).
 - Ken has the first review copy (December 29). His notes so far: page 1 is him slurping a noodle, and a cover wrap with the bongo player and the mime. Both done. Every new joke is a draft.
 
 ## Run it again
