@@ -6,7 +6,7 @@ Made by reading the code; signatures are exact. `python models/tools/code_index.
 
 ## actor
 
-[`films/hold-the-pastrami/film/actor.py`](films/hold-the-pastrami/film/actor.py) (in 44 films)
+[`films/how-do-i-look/film/actor.py`](films/how-do-i-look/film/actor.py) (in 45 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -101,7 +101,7 @@ The three Volume 2 commercials: Gary's break room, Dot's laundromat, Brenda's ba
 
 ## animals
 
-[`films/hold-the-pastrami/film/animals.py`](films/hold-the-pastrami/film/animals.py) (in 7 films)
+[`films/how-do-i-look/film/animals.py`](films/how-do-i-look/film/animals.py) (in 8 films)
 
 Animals as single meshes with painted colours, facing -Y, standing on the floor. animal(name) -> object
 
@@ -133,7 +133,7 @@ First National Bank: the street front, the marble hall, the teller's window, and
 
 ## bar
 
-[`films/hold-the-pastrami/film/bar.py`](films/hold-the-pastrami/film/bar.py) (in 1 films)
+[`films/how-do-i-look/film/bar.py`](films/how-do-i-look/film/bar.py) (in 2 films)
 
 Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon, the goat who drove here.
 
@@ -156,7 +156,7 @@ Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon
 
 ## base
 
-[`films/farty-boys-promo/film/base.py`](films/farty-boys-promo/film/base.py) (in 38 films)
+[`films/how-do-i-look/film/base.py`](films/how-do-i-look/film/base.py) (in 39 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -241,7 +241,7 @@ The stunt bowl: a wooden wall-of-death bowl with a flat floor, a curved transiti
 
 ## cast
 
-[`films/hold-the-pastrami/film/cast.py`](films/hold-the-pastrami/film/cast.py) (in 46 films)
+[`films/how-do-i-look/film/cast.py`](films/how-do-i-look/film/cast.py) (in 47 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -280,7 +280,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/hold-the-pastrami/film/character.py`](films/hold-the-pastrami/film/character.py) (in 50 films)
+[`films/how-do-i-look/film/character.py`](films/how-do-i-look/film/character.py) (in 51 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -412,7 +412,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/hold-the-pastrami/film/crowd.py`](films/hold-the-pastrami/film/crowd.py) (in 37 films)
+[`films/how-do-i-look/film/crowd.py`](films/how-do-i-look/film/crowd.py) (in 38 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -441,7 +441,7 @@ The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
 ## cyclops
 
-[`films/hold-the-pastrami/film/cyclops.py`](films/hold-the-pastrami/film/cyclops.py) (in 35 films)
+[`films/how-do-i-look/film/cyclops.py`](films/how-do-i-look/film/cyclops.py) (in 36 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -457,7 +457,7 @@ The Cyclops: one big clouded eye in the middle of the face, real lids that slide
 - `curls(h)`
 - `tunic(s, name, meta)`: cream wool with a blue Greek key band at the hem
 - `key_image()`
-- `cyclops()`
+- `cyclops(dress=None, puff=None, shoes=False)`
 - `corner(h)`
 - `mouth_y(h, z)`
 - `sandals(h)`: flip-flops: it is laundry day
@@ -465,7 +465,7 @@ The Cyclops: one big clouded eye in the middle of the face, real lids that slide
 
 ## deli
 
-[`films/hold-the-pastrami/film/deli.py`](films/hold-the-pastrami/film/deli.py) (in 26 films)
+[`films/how-do-i-look/film/deli.py`](films/how-do-i-look/film/deli.py) (in 27 films)
 
 Pastrami and nutmeg. Slices fly, slap onto faces and stay there, bent to the face; nutmeg comes whole and as dust.
 
@@ -580,7 +580,7 @@ Customers' hands that pick nuggets up, and the chosen nugget: dipped head first,
 
 ## eel
 
-[`films/farty-boys-promo/film/eel.py`](films/farty-boys-promo/film/eel.py) (in 31 films)
+[`films/how-do-i-look/film/eel.py`](films/how-do-i-look/film/eel.py) (in 32 films)
 
 The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and head of a laced moray.
 
@@ -594,12 +594,12 @@ The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and
 
 ## ew
 
-[`films/first-national-bank/film/ew.py`](films/first-national-bank/film/ew.py) (in 11 films)
+[`films/how-do-i-look/film/ew.py`](films/how-do-i-look/film/ew.py) (in 12 films)
 
 Eye Witness: a nervous man in a suit and a bow tie whose whole head is one eye. h=witness() -> a Folk (faces -Y, feet at h.ground). Shape keys on the lids: blinkA (half shut) then blink (shut), one after the other so the lid stays round; shock, frown, worry, aa ee oo mm (the lids do the talking). h.gaze(frames,T,fn): fn(t) -> (right, up) in degrees, where the pupil points; h.pupil(frames,T,fn): fn(t) -> size, 1 is normal.
 
 - `eye_mat()`
-- `witness()`
+- `witness(dress=None, puff=None)`
 
 ## extra
 
@@ -644,7 +644,7 @@ flamesim.py : makes fire, smoke and water spray once and stores them as picture 
 
 ## folk
 
-[`films/hold-the-pastrami/film/folk.py`](films/hold-the-pastrami/film/folk.py) (in 42 films)
+[`films/how-do-i-look/film/folk.py`](films/how-do-i-look/film/folk.py) (in 43 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -861,7 +861,7 @@ The haunted blender. Origin at the middle of its foot, Z up, its face looks alon
 
 ## hear
 
-[`films/hold-the-pastrami/film/hear.py`](films/hold-the-pastrami/film/hear.py) (in 3 films)
+[`films/how-do-i-look/film/hear.py`](films/how-do-i-look/film/hear.py) (in 4 films)
 
 hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the mix, and in the mix as a phone in a noisy room plays it
 
@@ -1051,7 +1051,7 @@ Every line of the FARTY BOYS promo. | is a pause. The promise is Ken's: "Come do
 
 ## lips
 
-[`films/hold-the-pastrami/film/lips.py`](films/hold-the-pastrami/film/lips.py) (in 46 films)
+[`films/how-do-i-look/film/lips.py`](films/how-do-i-look/film/lips.py) (in 47 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1177,16 +1177,18 @@ Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spagh
 
 ## mocap
 
-[`films/hold-the-pastrami/film/mocap.py`](films/hold-the-pastrami/film/mocap.py) (in 44 films)
+[`films/how-do-i-look/film/mocap.py`](films/how-do-i-look/film/mocap.py) (in 45 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
 - class `Clip(path)`, methods sample
 - `clip(name)`
+- `straight(base, t0, t1)`
+- `clip(name)`
 
 ## moth
 
-[`films/farty-boys-promo/film/moth.py`](films/farty-boys-promo/film/moth.py) (in 20 films)
+[`films/how-do-i-look/film/moth.py`](films/how-do-i-look/film/moth.py) (in 21 films)
 
 Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth head that talks, chews and blinks, big amber eyes, feather antennae and wings.
 
@@ -1211,7 +1213,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/hold-the-pastrami/film/motion.py`](films/hold-the-pastrami/film/motion.py) (in 50 films)
+[`films/how-do-i-look/film/motion.py`](films/how-do-i-look/film/motion.py) (in 51 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1254,7 +1256,7 @@ moves.py : dance steps for Actor(dance=...). A step is a function of time that s
 
 ## nana
 
-[`films/hold-the-pastrami/film/nana.py`](films/hold-the-pastrami/film/nana.py) (in 12 films)
+[`films/how-do-i-look/film/nana.py`](films/how-do-i-look/film/nana.py) (in 13 films)
 
 Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
@@ -1428,7 +1430,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/hold-the-pastrami/film/oldcast.py`](films/hold-the-pastrami/film/oldcast.py) (in 37 films)
+[`films/how-do-i-look/film/oldcast.py`](films/how-do-i-look/film/oldcast.py) (in 38 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -1648,7 +1650,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/hold-the-pastrami/film/people.py`](films/hold-the-pastrami/film/people.py) (in 47 films)
+[`films/how-do-i-look/film/people.py`](films/how-do-i-look/film/people.py) (in 48 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -1772,7 +1774,7 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 
 ## props
 
-[`films/hold-the-pastrami/film/props.py`](films/hold-the-pastrami/film/props.py) (in 42 films)
+[`films/how-do-i-look/film/props.py`](films/how-do-i-look/film/props.py) (in 43 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -1804,11 +1806,10 @@ Fat Rat: a man with a rat's face, more or less. Built like the pig man (folk.py)
 
 ## record
 
-[`films/mood-lighting/film/record.py`](films/mood-lighting/film/record.py) (in 2 films)
+[`films/how-do-i-look/film/record.py`](films/how-do-i-look/film/record.py) (in 3 films)
 
-record.py [line ...] : the lines of the film with Kokoro, through models/tools/record_line.py. Set REPO to the repository folder, then run from the working folder made by setup_film.py.
+Records Madame Hem (Kokoro, new voice) and, until the ElevenLabs file is here, a stand-in for Eye Witness. Writes vo/*.mp3 and words.json
 
-- `one(k)`
 
 ## rest
 
@@ -2051,7 +2052,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/hold-the-pastrami/film/setpieces.py`](films/hold-the-pastrami/film/setpieces.py) (in 47 films)
+[`films/how-do-i-look/film/setpieces.py`](films/how-do-i-look/film/setpieces.py) (in 48 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -2077,7 +2078,7 @@ The grocery store, parking lot, carts, corral, cars and $100 bill.
 
 ## setroom
 
-[`films/hold-the-pastrami/film/setroom.py`](films/hold-the-pastrami/film/setroom.py) (in 12 films)
+[`films/how-do-i-look/film/setroom.py`](films/how-do-i-look/film/setroom.py) (in 13 films)
 
 The sushi bar at night: hinoki counter, cedar walls, paper windows, lanterns. Metres. The door is at +Y, the counter at -Y.
 
@@ -2138,6 +2139,27 @@ MOOD LIGHTING: the front room, the hotel by night, its lobby, and everything tha
 - `key_()`
 - `clerk()`: the calmest person in the room: navy uniform, gold buttons, a pillbox cap
 
+## shop
+
+[`films/how-do-i-look/film/shop.py`](films/how-do-i-look/film/shop.py) (in 1 films)
+
+Madame Hem's shop: a runway where the fitting rooms should be. build() makes the room. The runway runs along y, from the curtain at y=5.4 to its end at y=-2.2, 2.8 wide and .5 high. The counter is on the right, x=3.7..4.3, y=-4.4..-2.2; she stands behind it. The street is at y=-6.4.
+
+- `planks(name, a, b, w=0.14, rough=0.42)`
+- `area(at, look, size, e, col=(1, 1, 1), sy=None)`
+- `shirt(m, s=1.0, seed=0, btn=True, name='shirt')`: a shirt on a hanger, seen from the front: x across, z down from the hook, thin in y; faces -y
+- `rail(at, yaw, cols, seed=1, n=16, w=1.5, z=1.75)`: a rail of clothes hanging side by side, seen end-on from the front
+- `curtain()`
+- `chair(at, yaw)`
+- `register()`: an old brass cash register with NO SALE flags; faces the shopkeeper's side. Returns (root, drawer, flag)
+- `receipt(n=1.0)`: a strip of paper from the register over the edge of the counter to the floor; n = metres of it
+- `umbrella(col=(0.02, 0.02, 0.025))`: opens with o['open'] through its shape key: origin in the hand, up is +z
+- `water(k=0.62)`
+- `tear(r=1.0)`: a drop, round below, pointed above, 1 m across at size 1; origin in its middle
+- class `Flood(at, t0, v=5.2, level=0.95, crest=0.85)`, methods front, height, set: a ring of water running out from (x0,y0) over everything. set(t) rebuilds it; front(t) is its radius
+- `signs(wet=False)`
+- `build(people=True, shirts=True, counter=True, hang=(0, 1, 2, 3), sheer=1.0, dim=1.0)`: dim: 1 the shop; .3 the house lights go down and the runway comes up
+
 ## shout
 
 [`films/first-national-bank/film/shout.py`](films/first-national-bank/film/shout.py) (in 5 films)
@@ -2148,15 +2170,15 @@ shout.py ASSETS : Tony's lines as a man who sells pizza by shouting. Kokoro says
 
 ## shrimp
 
-[`films/farty-boys-promo/film/shrimp.py`](films/farty-boys-promo/film/shrimp.py) (in 27 films)
+[`films/how-do-i-look/film/shrimp.py`](films/how-do-i-look/film/shrimp.py) (in 28 films)
 
-Shrimp Detective: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
+Detective Shrimp: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
 
 - `build()`
 - `shell()`
 - `tubes(paths, radii, sides=8)`: many tapering tubes in one mesh: paths (n,k,3), radii (n,k) -> verts, faces
 - `spline(pts, k=26)`
-- `shrimp(hat=True, wet=0, lady=False)`
+- `shrimp(hat=True, wet=0, lady=False, shape=None, dress=None, neck=False, plain=False, drop=0.0)`
 - `trouser(m, z)`: everything below z on the suit is dark trousers
 - `coat(h, g_='outfit_toigo_male_double-breasted_suit', white=None, low=0.4)`: the long skirt of the trench coat, belt, buckle, epaulettes and a turned-up collar
 - `tail(h, sk)`: a curled, ringed tail with a fan, coming out under the back of the coat
@@ -2202,7 +2224,7 @@ Everything that comes out of Business Meh: crusty tears, snot strings, bubbles, 
 
 ## snail
 
-[`films/mood-lighting/film/snail.py`](films/mood-lighting/film/snail.py) (in 5 films)
+[`films/how-do-i-look/film/snail.py`](films/how-do-i-look/film/snail.py) (in 6 films)
 
 The snail burglar: striped jersey, eye mask on his stalks, and somebody else's property where his shell should be. s=Snail(spec); s.bake(frames,T,vo) local axes: the head points to -Y, the floor is z=0; about 1.9 m long, eyes 1.12 m up
 
@@ -2315,7 +2337,7 @@ The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags 
 
 ## strip
 
-[`films/hold-the-pastrami/film/strip.py`](films/hold-the-pastrami/film/strip.py) (in 2 films)
+[`films/how-do-i-look/film/strip.py`](films/how-do-i-look/film/strip.py) (in 3 films)
 
 
 ## supers
@@ -2593,6 +2615,31 @@ voices.py KOKORO_FOLDER [line ...] : records the lines in lines.py with Kokoro. 
 
 - `lifted(v, sr, st, wide=1.0)`: the same speaker, higher, and with more song in the sentence
 - `toned(v, sr, P)`
+
+## wear
+
+[`films/how-do-i-look/film/wear.py`](films/how-do-i-look/film/wear.py) (in 1 films)
+
+Everything they try on. cyc(look), wit(look) -> a dressed person; hem() the shopkeeper; dummy() a shop-window mannequin. looks: tunic (his own, with a stain), white, floral, work, zebra, neck (turtleneck), rain, clean (his own again)
+
+- `shiny(col, rough=0.16)`: a wet-look plastic coat
+- `rib(name, col, n=70, k=1.0)`: rib knit: runs up and down round a tube (attribute 'rest')
+- `tube(rows, m, name, n=64, cy=0.0, shapes=None)`: rows: [(z, rx, ry, y offset)] -> a sock of a mesh round the head; shapes {name: rows}
+- `keys(o, sh)`
+- `folds(rows, k=0.006, every=0.045)`: a pushed-down knit: soft rolls
+- `hat_souwester(h, c, rx, ry, top, name='rainhat')`: a yellow rain hat with a long back brim; c = middle of its rim
+- `garment_front(h, g)`
+- `stain(h, g, L, seed=1, k=1.15)`: slices of pastrami and a brown smear stuck on the chest of garment g: L=[(x,z,turn)] from the middle of the chest
+- `smear(h, part, spots, col=(0.3, 0.1, 0.05), r=0.09)`: old gravy-brown patches in the cloth itself; spots in rest space (x,z) from the chest
+- `knit(col)`: the plain sweater and jeans, with the picture on the chest gone and the wool cream
+- `fedora(h, c, k, name='fedora', col=(0.62, 0.44, 0.24))`
+- `trim(o, z)`: what is under the hat is under the hat
+- `cyc(look)`
+- `clear(name, col=(1, 1, 1), k=0.1, rough=0.03)`: see-through plastic: mostly transparent, shiny at the edges
+- `goggle(h, up=0)`: one very large lens on a strap; up: pushed up onto the forehead, degrees
+- `wit(look)`
+- `hem()`: Madame Hem: tall, black, a tape measure, not impressed
+- `dummy(dress=None, col=(0.86, 0.84, 0.8))`: a shop-window mannequin without a face
 
 ## wfx
 

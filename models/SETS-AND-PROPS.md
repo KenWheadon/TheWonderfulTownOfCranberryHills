@@ -12,6 +12,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Brick tunnel, stone chamber, glowing thread | `under.py` | rug-pull-3 |
 | Sushi bar at night | `setroom.py` | omakase |
 | Sushi bar with a long counter, signs and a door to the night street | `bar.room()` | hold-the-pastrami |
+| Clothes shop with a runway, a curtain, a counter, rails of clothes and a street outside, all made in code | `shop.build()`; `dim=` turns the house lights down | how-do-i-look |
 | Misty koi garden, house, market street, rice-field road | `place.py` | a-regular-day |
 | Living room with a giant console | `gear.py` | portable |
 | Country road, shoe shop street | `sets.py` | tandem |
@@ -97,6 +98,9 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |
 | Rugs yanked out from under somebody at full speed, a pile on the back seat, a pig sandwich | `town.yanked`, `town.slab`, `Load` in `film.py` | lunch-run |
 | Nigiri on trays, in pyramids and in a boat; a whole salmon that flaps, droops and wraps round a face; car keys; a goat in a sports car | `bar.tray`, `bar.pyramid`, `bar.boat`, `bar.salmon`, `bar.car_keys`, `bar.goat_car` | hold-the-pastrami |
+| Outfits for big and small people: dinner jacket, florals, overalls, evening gowns, raincoats, and a turtleneck that swells and pulls down | `wear.cyc`, `wear.wit` | how-do-i-look |
+| Brass cash register with a flag, a receipt of any length, umbrellas that open, a shirt on a hanger, a shop mannequin | `shop.register`, `shop.receipt`, `shop.umbrella`, `shop.shirt`, `wear.dummy` | how-do-i-look |
+| One enormous tear, and the flood that comes out of it | `shop.tear`, `shop.Flood` | how-do-i-look |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -118,6 +122,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Bar blues, spaghetti western | the-cut |
 | Showdown western, made in code | lunch-ends-at-two |
 | Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
+| Runway strut with a four on the floor beat, vibraphone waltz, surf guitar for a snail, made in code | how-do-i-look |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |

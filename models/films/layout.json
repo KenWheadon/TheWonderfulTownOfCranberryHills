@@ -3873,5 +3873,49 @@
    "troupe",
    "uniform"
   ]
+ },
+ "how-do-i-look": {
+  "code": "film",
+  "shared": {},
+  "polyhaven": [],
+  "mocap": [
+   "104_44",
+   "132_42",
+   "137_24",
+   "77_02"
+  ],
+  "modules": [
+   "actor",
+   "animals",
+   "bar",
+   "base",
+   "cast",
+   "character",
+   "crowd",
+   "cyclops",
+   "deli",
+   "eel",
+   "ew",
+   "film",
+   "folk",
+   "lips",
+   "mix",
+   "mocap",
+   "moth",
+   "motion",
+   "nana",
+   "oldcast",
+   "people",
+   "props",
+   "record",
+   "setpieces",
+   "setroom",
+   "shop",
+   "shots",
+   "shrimp",
+   "snail",
+   "story",
+   "wear"
+  ]
  }
 }

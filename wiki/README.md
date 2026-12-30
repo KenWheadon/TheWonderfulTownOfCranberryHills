@@ -1428,6 +1428,7 @@ Episodes: 4, 16, 17, 25, 45, 57, 62
 
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
+- [How Do I Look?](../models/films/how-do-i-look/): The blind Cyclops needs one clean shirt, and Madame Hem's shop has a runway where the fitting rooms should be. Every time he asks Eye Witness "How do I look?", the question comes out as pastrami and ruins the outfit. One tear floods the shop, and a snail gets away with a suit. Not on the playlist yet.
 
 ## Continuity desk
 

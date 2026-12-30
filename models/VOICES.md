@@ -101,7 +101,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | FBI agent one |  | `MYiFAKeVwcvm4z9VsFAR` |  | the-bowl |
 | Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint |
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
-| Eye Witness |  | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair |
+| Eye Witness | Timmy - Anxious Nerd | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair, i-saw-that, how-do-i-look |
 | Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold |
 | Spaghetti Hands | Charlie | `V1ThYH2bR7pWHIpXpKPj` |  | finger-food |
 | Salandra |  | `JaagUurP1dmW3WscoJ79` |  | second-opinion |
@@ -185,6 +185,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The man in the coat | `am_echo` | .92 | -1.5 | market-price |
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two |
 | Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami |
+| Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |
