@@ -6,7 +6,7 @@ H_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H_)
 from motion import curve, smooth
 from shots import SHOTS,START,FPS
 V=Vector; pi=math.pi; Tr=Matrix.Translation; R_=lambda a,x:Matrix.Rotation(a,4,x)
-QUALITY=dict(board=((960,540),10),test=((384,216),3),draft=((960,540),3))
+QUALITY=dict(board=((960,540),10),test=((384,216),3),draft=((960,540),2))
 ev=lambda v,t:v(t) if callable(v) else curve([[a,list(b) if isinstance(b,(list,tuple)) else b] for a,b in v],t) if isinstance(v,(list,tuple)) and v and isinstance(v[0],(list,tuple)) else v
 def auto_blinks(sid,w,s):
     r=random.Random(sid+w); L=[]; t=r.uniform(.6,2.2)
@@ -90,7 +90,7 @@ def build(shot,mode,frames,res,spp):
     # ---- the unicorn
     if 'u' in shot:
         d=shot['u']; fn=d['fn']; u=U.Unicorn(fn,FPS,fr,dens=d.get('dens',.7),warm=d.get('warm',.6)); R.u=u; idx=sorted(fr); full=list(range(fr[0],fr[-1]+1))
-        it=dict(bill=lambda:SP.bill(.40,.17),opener=lambda:MK.opener()[0])[d['mouth']]() if d.get('mouth') else None; R.item=it; want=[f for f in full if f in set(fr)]
+        it=dict(bill=lambda:SP.bill(.40,.17),opener=lambda:MK.opener(1.7))[d['mouth']]() if d.get('mouth') else None; R.item=it; want=[f for f in full if f in set(fr)]
         if it:
             for f,m,h_ in zip(want,u.mouth,u.headR):
                 H4=Matrix(np.array(h_).tolist()).to_4x4(); H4=Matrix(tuple(tuple(r) for r in np.array(h_)[:3,:3])).to_4x4(); off=d.get('off',(0,0,0)); key(it,Tr(V(m.tolist()))@H4@Tr(off)@R_(math.radians(d.get('mz',0)),'Z')@R_(math.radians(d.get('mx',0)),'X')@Tr((-(d.get('mid',.20)),0,0)),f)

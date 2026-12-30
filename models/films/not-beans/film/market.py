@@ -180,14 +180,17 @@ def aisle(res,spp,tag='full',on=None,gone=False,day=1.,filled=False):
     gondola(-13.9,-w-.1,0,-1,21,top=2.5); gondola(w+.1,13.9,0,-1,22,top=2.5); gondola(-13.9,13.9,-4.4,1,23,top=2.5)
     R['tag']=t=empty('tag',(0,-.03,BZ-.052)); o=board('tagf',.54,.20,imat('TagF',tagpic('title' if tag=='title' else 'full'),.5),t); R['cut']=c=board('tagc',.29,.20,imat('TagC',tagpic('cut'),.45),t); c.location=(.125,-.006,.004); c.rotation_euler=(0,math.radians(-5),0); c.hide_render=tag!='cut'
     R['lamps']=lamps(-11,11,-4.4,0,4,1,190*day,on); return R
-def opener():
+def opener(k=None):
     """an electric can opener that somebody can hold in their teeth. Origin at the handle, working end along +X"""
     e=empty('opener'); rd=mat('OpR',(.78,.03,.03),.25,Coat_Weight=.4); st=mat('OpS',(.80,.80,.82),.16,1.); bk=mat('OpK',(.02,.02,.02),.4)
     base.boxes([((-.13,-.032,-.030),(.10,.032,.030),0),((.10,-.040,-.045),(.235,.040,.055),0),((-.04,-.018,.030),(.02,.018,.036),1)],[rd,bk],'opb',.012,e); wh=empty('wheel',(.185,-.052,-.012)); wh.parent=e; wh.rotation_euler=(0,0,0); n=18; P=[];Fc=[]
     for s_ in(-.006,.006):
         for i in range(n*2): a=pi*i/n; r=.046 if i%2 else .036; P.append((r*math.cos(a),s_,r*math.sin(a)))
     m=n*2; Fc=[tuple(range(m)),tuple(range(2*m-1,m-1,-1))]+[(i,(i+1)%m,m+(i+1)%m,m+i) for i in range(m)]; mesh('gear',P,Fc,st,False,wh); lathe([(0,-.012),(.012,-.012),(.012,.012),(0,.012)],st,16,'hub',wh).rotation_euler=(pi/2,0,0)
-    boxes([((.215,-.075,.018),(.252,-.045,.034))],[st],'blade',.004,e); return e,wh
+    boxes([((.215,-.075,.018),(.252,-.045,.034))],[st],'blade',.004,e)
+    for t in('CAN OPENER',): o=text(t,(-.016,-.0345,0),.037,mat('OpT',(1,1,1),.5),(90,0,0)); o.parent=e   # so nobody has to guess
+    if k: e.scale=(k,)*3; return e
+    return e,wh
 def padlock(k=1.):
     """a big brass padlock. Origin at the bottom, faces -Y. Returns (root, shackle)"""
     e=empty('lock'); e.scale=(k,)*3; br=mat('Brass',(.86,.56,.16),.24,1.); st=mat('LkS',(.82,.82,.84),.14,1.); kk=mat('LkK',(.02,.02,.02),.4); box((-.045,-.016,0),(.045,.016,.075),br,'lb',.008,e); s_=empty('shk',(0,0,.075)); s_.parent=e; base.tube([(-.030,0,-.01),(-.030,0,.035)]+[(-.030*math.cos(a),0,.035+.030*math.sin(a)) for a in np.linspace(0,pi,14)[1:-1]]+[(.030,0,.035),(.030,0,.002)],[.0072]*16,st,12,parent=s_)

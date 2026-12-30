@@ -1235,7 +1235,7 @@ market.py : inside Mane Street Market, for Not Beans. The checkout (front) and t
 - `front(res, spp, scr='idle', pyr=True, sun=1.0, night=False, doors=0.0)`: the checkout. Returns a dict with the till, the self checkout, the doors and the gate posts
 - `pyramid(at, n=6, k=1.12)`
 - `aisle(res, spp, tag='full', on=None, gone=False, day=1.0, filled=False)`: the bean aisle. The shelves face -Y, their front edge is at y=0. on = brightness of each of the 4 rows of lamps
-- `opener()`: an electric can opener that somebody can hold in their teeth. Origin at the handle, working end along +X
+- `opener(k=None)`: an electric can opener that somebody can hold in their teeth. Origin at the handle, working end along +X
 - `padlock(k=1.0)`: a big brass padlock. Origin at the bottom, faces -Y. Returns (root, shackle)
 - `rug(png='rug_persian')`
 - `ghost(h=2.05, r0=0.2, r1=0.47, seed=3, n=120, m=54, top=0.42)`: a rug thrown over somebody: the rug's middle is on his head, it falls in folds to the floor. Base at z=0
