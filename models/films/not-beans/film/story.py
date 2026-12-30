@@ -3,8 +3,8 @@ import bpy,sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert
 from shots import SHOTS
 from PIL import Image,ImageDraw,ImageFont
 os.chdir(os.path.dirname(H)); I='/usr/share/fonts/opentype/inter/Inter-%s.otf'; F=lambda w,s:ImageFont.truetype(I%w,s); A,B,SB=F('Bold',20),F('Regular',17),F('SemiBold',17); W,h,T=480,270,140; R=(len(SHOTS)+3)//4; TOP=112; o=Image.new('RGB',(4*(W+16)+16,TOP+R*(h+T)+4),(250,246,238)); d=ImageDraw.Draw(o); INK,RED=(40,20,30),(150,8,40)
-sec=round(sum(s['s'] for s in SHOTS)); d.text((16,16),'NOT BEANS',font=F('ExtraBold',40),fill=RED); d.text((290,34),f"The Wonderful Town of Cranberry Hills   |   storyboard, {len(SHOTS)} shots, about {sec//60} min {sec%60} s",font=B,fill=INK); d.text((16,68),'The Zebra goes out for a padlock. The till reads his stripes and says he is beans, 1.99. The till is never wrong.',font=B,fill=(90,66,72))
-PICK={'S36':4.4}; INSET=()
+sec=round(sum(s['s'] for s in SHOTS)); d.text((16,16),'NOT BEANS',font=F('ExtraBold',40),fill=RED); d.text((290,34),f"The Wonderful Town of Cranberry Hills   |   storyboard, {len(SHOTS)} shots, about {sec//60} min {sec%60} s",font=B,fill=INK); d.text((16,68),'The Zebra goes out for a padlock. The scanner reads his stripes and says he is beans. The scanner is always right.',font=B,fill=(90,66,72))
+PICK={}; INSET=()
 def wrap(t,f,w):
     L=[];c=''
     for q in t.split():

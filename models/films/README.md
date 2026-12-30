@@ -46,7 +46,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Hold the Pastrami](hold-the-pastrami/) | 23 | 1:25 |  | The blind Cyclops asks Sushi Man to hold the pastrami, but his words come out as pastrami, and Sushi Man takes them as ingredients. A goat wants his car keys. Not published yet, with the video in the folder. |
 | [How Do I Look?](how-do-i-look/) | 37 | 1:59 |  | The blind Cyclops needs one clean shirt, from a shop with a runway instead of fitting rooms. He asks Eye Witness how he looks, and the question ruins every outfit. A snail leaves with a suit. Not published yet, with the video in the folder. |
 | [The Shrimp Dance](shrimp-dance/) | 29 | 1:26 |  | Shrimp Detective tries to start a dance craze at a bus stop, and the whole town joins in, because his calls are the things he shouts at suspects. Then his poster falls off the sign under it: NO LOITERING. Not published yet, with the video in the folder. |
-| [Not Beans](not-beans/) | 41 | 2:07 |  | The Zebra goes to the supermarket for a padlock, and the till reads his stripes as beans, 1.99. He isn't paying for himself, so he goes on the shelf, until the Unicorn comes in at closing time with a hundred dollars. Not published yet, with the video in the folder. |
+| [Not Beans](not-beans/) | 27 | 1:19 |  | The Zebra goes to the supermarket for a padlock, and the scanner reads his stripes as beans. The scanner is always right, so he goes on the shelf, and everybody buys beans except him, until the Unicorn comes in. Not published yet, with the video in the folder. |
 
 ## Promos
 

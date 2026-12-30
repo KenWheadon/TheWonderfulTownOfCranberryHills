@@ -1224,6 +1224,7 @@ market.py : inside Mane Street Market, for Not Beans. The checkout (front) and t
 - `mid(d, xy, s, f, fill)`
 - `screen(k)`
 - `tagpic(k)`
+- `always(at=(0.62, 2.05, 2.5), w=1.75)`
 - `can(at, turn=0, k=1.0, parent=None)`: one can of beans. All cans share their meshes
 - `cans(P, k=1.0)`: many at once: P = (x,y,z,turn)
 - `gondola(x0, x1, y, face, seed, z0=0.16, top=2.3, gap=())`: shelves of goods along X; face -1 looks at -Y
@@ -1237,6 +1238,8 @@ market.py : inside Mane Street Market, for Not Beans. The checkout (front) and t
 - `aisle(res, spp, tag='full', on=None, gone=False, day=1.0, filled=False)`: the bean aisle. The shelves face -Y, their front edge is at y=0. on = brightness of each of the 4 rows of lamps
 - `opener(k=None)`: an electric can opener that somebody can hold in their teeth. Origin at the handle, working end along +X
 - `padlock(k=1.0)`: a big brass padlock. Origin at the bottom, faces -Y. Returns (root, shackle)
+- `padtag(e, k=1.0)`: the shop's yellow label on a padlock: it hangs off the front
+- `locks(res, spp)`: the padlock department: a wall of them on hooks, y=0 is the wall and it faces -Y
 - `rug(png='rug_persian')`
 - `ghost(h=2.05, r0=0.2, r1=0.47, seed=3, n=120, m=54, top=0.42)`: a rug thrown over somebody: the rug's middle is on his head, it falls in folds to the floor. Base at z=0
 - `paperbag(w=0.86, d=0.7, h=1.0)`: a giant paper bag, open at the top. Origin at the middle of its floor

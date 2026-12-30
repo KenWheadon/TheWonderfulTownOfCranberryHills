@@ -51,6 +51,7 @@ def build(shot,mode,frames,res,spp):
     # ---- the place
     if st=='front': R.S=MK.front(res,spp,**kw)
     elif st=='aisle': R.S=MK.aisle(res,spp,**kw)
+    elif st=='locks': R.S=MK.locks(res,spp,**kw)
     elif st=='yard': R.S=HO.yard(); sc=bpy.context.scene
     elif st=='pad': R.S=HO.pad(**kw)
     elif st=='card': N.TITLE[:]=['NOT\nBEANS',shot.get('size_',.26)]; N.card(res,spp); R.S={}
@@ -117,7 +118,7 @@ def build(shot,mode,frames,res,spp):
         for m in bpy.data.materials:
             for n in (m.node_tree.nodes if m.node_tree else ()):
                 if n.type=='TEX_NOISE' and not n.inputs['Detail'].is_linked: n.inputs['Detail'].default_value=min(2.5,n.inputs['Detail'].default_value)
-    r.use_motion_blur=False; r.use_persistent_data=True; v=sc.view_settings; v.view_transform='AgX'; v.look='AgX - Medium High Contrast'; v.exposure=shot.get('exposure',dict(yard=.35,pad=.15,card=.4,front=-.15,aisle=-.15 if shot.get('st',{}).get('day',1) else 0.).get(st,0.)); r.image_settings.file_format='PNG'; r.image_settings.compression=15
+    r.use_motion_blur=False; r.use_persistent_data=True; v=sc.view_settings; v.view_transform='AgX'; v.look='AgX - Medium High Contrast'; v.exposure=shot.get('exposure',dict(yard=.35,pad=.15,card=.4,front=-.15,locks=-.15,aisle=-.15 if shot.get('st',{}).get('day',1) else 0.).get(st,0.)); r.image_settings.file_format='PNG'; r.image_settings.compression=15
     def go(f): sc.frame_set(f); [x.tick(T(f)) for x in TICK]
     return sc,go,NF
 def main():

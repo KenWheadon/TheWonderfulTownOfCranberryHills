@@ -43,7 +43,7 @@ def _screen(L,tot,flash=None):
             c=(10,20,24) if on else (190,220,220); d.text((52,y+2),a,font=F(74),fill=c); w=d.textlength(b,font=F(74)); d.text((W-52-w,y+2),b,font=F(74),fill=c); y+=116
         if tot: d.line((40,Hh-126,W-40,Hh-126),fill=(90,150,150),width=5); d.text((52,Hh-108),'TOTAL',font=F(70),fill=(255,255,255)); w=d.textlength(tot,font=F(70)); d.text((W-52-w,Hh-108),tot,font=F(70),fill=(255,255,255))
     return go
-SCREENS=dict(idle=([],''),lock=([('PADLOCK','6.50')],'6.50'),beans=([('PADLOCK','6.50'),('BEANS','1.99')],'8.49'),paper=([('PADLOCK','6.50'),('BEANS','1.99'),('TOILET PAPER','8.99')],'17.48'),cheap=([('CAN OPENER','4.00'),('BEANS','.49')],'4.49'))
+SCREENS=dict(mine=([('BEANS','.49')],'.49'),idle=([],''),lock=([('PADLOCK','6.50')],'6.50'),beans=([('PADLOCK','6.50'),('BEANS','1.99')],'8.49'),paper=([('PADLOCK','6.50'),('BEANS','1.99'),('TOILET PAPER','8.99')],'17.48'),cheap=([('CAN OPENER','4.00'),('BEANS','.49')],'4.49'))
 def screen(k): return picture('scr_'+k,1100,620,_screen(*SCREENS[k]))
 def tagpic(k):
     def go(im,d):
@@ -53,6 +53,15 @@ def tagpic(k):
     def tit(im,d):
         W,Hh=im.size; d.rectangle((0,0,W,Hh),fill=(255,214,40)); d.rectangle((10,10,W-10,Hh-10),outline=(20,16,10),width=8); mid(d,(W*.5,Hh*.5),'NOT BEANS',F(142),(20,16,10))
     return picture('tag199',900,330,go) if k=='full' else picture('tagtitle',900,330,tit) if k=='title' else picture('tag49',520,360,cut)
+def _always(im,d):
+    """the sign behind checkout 1, with a scanner that is very sure of itself"""
+    W,Hh=im.size; d.rectangle((0,0,W,Hh),fill=(255,214,40)); d.rectangle((14,14,W-14,Hh-14),outline=(20,16,10),width=12); K_=(20,16,10); mid(d,(W*.625,Hh*.21),'THE SCANNER',F(118),K_); mid(d,(W*.625,Hh*.47),'IS ALWAYS',F(118),K_); mid(d,(W*.625,Hh*.77),'RIGHT',F(196),(200,16,20))
+    x,y=W*.145,Hh*.36; d.polygon([(x-20,y+60),(x+62,y+60),(x+40,y+270),(x-52,y+270)],fill=(12,92,70)); d.rounded_rectangle((x-120,y-105,x+120,y+95),44,fill=(12,92,70),outline=K_,width=9); d.rectangle((x-90,y-128,x+90,y-98),fill=(230,20,20),outline=K_,width=7)
+    for s in(-1,1): d.ellipse((x+s*48-30,y-60,x+s*48+30,y),fill=(255,255,255)); d.ellipse((x+s*48-12,y-46,x+s*48+12,y-18),fill=K_)
+    d.arc((x-66,y-30,x+66,y+66),20,160,fill=(255,255,255),width=13)
+def always(at=(.62,2.05,2.50),w=1.75):
+    h=w*.46; k=mat('AlwK',(.03,.03,.03),.5); box((at[0]-w/2-.02,at[1],at[2]-h/2-.02),(at[0]+w/2+.02,at[1]+.03,at[2]+h/2+.02),k,'always',.01); o=board('alwaysp',w,h,imat('Always',picture('always',1500,690,_always),.5,emit=.35)); o.location=(at[0],at[1]-.004,at[2])
+    for sx in(-1,1): base.tube([(at[0]+sx*w*.42,at[1]+.015,at[2]+h/2),(at[0]+sx*w*.42,at[1]+.015,H)],[.007,.007],mat('Wire',(.2,.2,.2),.5),6)
 # ---------------------------------------------------------------- goods
 _can={}
 def can(at,turn=0,k=1.,parent=None):
@@ -153,7 +162,7 @@ def front(res,spp,scr='idle',pyr=True,sun=1.,night=False,doors=0.):
     # a rack of small things by the till, can openers at the front of it
     rk=mat('Rack',(.10,.10,.11),.4,.5); box((-1.62,.80,0),(-1.18,1.14,1.35),rk,'rack',.01); r=random.Random(8); boxes([((-1.60+.105*i,.765,.35+.23*j),(-1.60+.105*i+.09,.80,.35+.23*j+.17),r.randrange(9)) for i in range(4) for j in range(4)],[mat(f'Gd{i}',c,.42) for i,c in enumerate(GOODS)],'packs')
     for a in((-.2,-2.2),(3.6,.6),(-4.2,.8)): pass
-    R['lamps']=lamps(-7,7,YD+.4,10.5,4,5,72 if not night else 40); return R
+    always(); R['lamps']=lamps(-7,7,YD+.4,10.5,4,5,72 if not night else 40); return R
 def pyramid(at,n=6,k=1.12):
     r=.215*k; h=.268*k; P=[]; rr=random.Random(2)
     for l in range(n):
@@ -194,7 +203,27 @@ def opener(k=None):
 def padlock(k=1.):
     """a big brass padlock. Origin at the bottom, faces -Y. Returns (root, shackle)"""
     e=empty('lock'); e.scale=(k,)*3; br=mat('Brass',(.86,.56,.16),.24,1.); st=mat('LkS',(.82,.82,.84),.14,1.); kk=mat('LkK',(.02,.02,.02),.4); box((-.045,-.016,0),(.045,.016,.075),br,'lb',.008,e); s_=empty('shk',(0,0,.075)); s_.parent=e; base.tube([(-.030,0,-.01),(-.030,0,.035)]+[(-.030*math.cos(a),0,.035+.030*math.sin(a)) for a in np.linspace(0,pi,14)[1:-1]]+[(.030,0,.035),(.030,0,.002)],[.0072]*16,st,12,parent=s_)
-    lathe([(0,-.001),(.010,-.001),(.010,.001),(0,.001)],kk,20,'kh',e).__setattr__('rotation_euler',(pi/2,0,0)); e.children[-1].location=(0,-.0165,.034); box((-.0035,-.0178,.012),(.0035,-.0160,.034),kk,'kh2',0,e); return e,s_
+    kh=lathe([(0,-.001),(.010,-.001),(.010,.001),(0,.001)],kk,20,'kh',e); kh.rotation_euler=(pi/2,0,0); kh.location=(0,-.0165,.034); box((-.0035,-.0178,.012),(.0035,-.0160,.034),kk,'kh2',0,e); return e,s_
+def padtag(e,k=1.):
+    """the shop's yellow label on a padlock: it hangs off the front"""
+    def go(im,d): W,Hh=im.size; d.rectangle((0,0,W,Hh),fill=(255,214,40)); d.rectangle((9,9,W-9,Hh-9),outline=(20,16,10),width=9); mid(d,(W/2,Hh*.30),'PADLOCK',F(104),(20,16,10)); mid(d,(W/2,Hh*.70),'6.50',F(150),(200,16,20))
+    o=board('padtag',.084*k,.042*k,imat('PadT',picture('padtag',600,300,go),.5,emit=.15),e); o.location=(0,-.0200,.036); return o
+def locks(res,spp):
+    """the padlock department: a wall of them on hooks, y=0 is the wall and it faces -Y"""
+    base.stage(res,spp,None,.0,None,0,clamp=6); R={}; shell(-7,3.2,-14,14); R['world']=world((1,.97,.93),.27); w=2.6; gr=mat('PegG',(.035,.22,.13),.55); st=mat('LkS',(.82,.82,.84),.14,1.); rl=mat('Rail',(.80,.10,.08),.4)
+    box((-14,.6,0),(14,.7,H),mat('WallS',(.80,.77,.68),.7)); boxes([((-w,0,.25),(w,.06,2.62),0),((-w-.05,-.03,0),(-w,.09,2.70),1),((w,-.03,0),(w+.05,.09,2.70),1),((-w,-.03,2.62),(w,.09,2.70),1)],[gr,rl],'peg'); r=random.Random(9)
+    a,s_=padlock(1.); src=[q for q in a.children_recursive if q.type=='MESH']; me=[(q.data,q.matrix_world.copy()) for q in src]; bpy.context.view_layer.update(); me=[(q.data,q.matrix_world.copy()) for q in src]
+    for q in(*src,s_,a): q.location.z-=50 if q is a else 0
+    rows=[(.50,3.0,8),(.98,2.5,10),(1.40,2.1,12),(1.78,1.8,14),(2.12,1.6,16)]; tg=mat('PadY',(1.,.67,.03),.5); hooks=[];tags=[]
+    for z,k,n in rows:
+        for i in range(n):
+            x=(i+.5-n/2)*(2*w-.3)/n; hooks.append(((x-.006,-.12,z+.135*k-.012),(x+.006,0,z+.135*k),0)); M=Matrix.Translation((x,-.06-.016*k,z))@Matrix.Rotation(r.uniform(-.10,.10),4,'Y')@Matrix.Rotation(r.uniform(-.2,.2),4,'Z')@Matrix.Scale(k,4)
+            for d_,m in me: o=link(bpy.data.objects.new('pl',d_)); o.matrix_world=M@m
+        tags+=[((x_-.16,-.035,z-.115),(x_+.16,-.022,z-.035),0) for x_ in np.linspace(-w+.5,w-.5,4)]; hooks.append(((-w,-.030,z-.12),(w,0,z-.03),1))
+    boxes(hooks,[st,rl],'hooks'); boxes(tags,[tg],'tags'); ik=mat('PadI',(.02,.016,.01),.5)
+    for z,k,n in rows:
+        for x_,p_ in zip(np.linspace(-w+.5,w-.5,4),('6.50',)*4): text(p_,(x_,-.037,z-.105),.075,ik,(90,0,0),.001)
+    hang('PADLOCKS',(0,-.10,3.22),3.3,.66,(.62,.03,.03),.50); gondola(-13.9,-w-.15,0,-1,31,top=2.5); gondola(w+.15,13.9,0,-1,32,top=2.5); gondola(-13.9,13.9,-4.4,1,33,top=2.5); R['lamps']=lamps(-11,11,-4.4,0,4,1,190); return R
 def rug(png='rug_persian'):
     p=GEN+png+'.png'; return imat('RugM',p,.95)
 def ghost(h=2.05,r0=.20,r1=.47,seed=3,n=120,m=54,top=.42):

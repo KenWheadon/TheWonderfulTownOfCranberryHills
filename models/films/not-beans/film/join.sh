@@ -13,13 +13,13 @@ for s in SHOTS:
         for x in f: last=x if os.path.exists(x) else last or have[0]; g.append(last)
         f=g
     elif m: print(s['id'],'missing',len(m),'of',n); bad=1; continue
-    if s['id']=='S41':
+    if s['id']=='S27':
         for i in range(n):
             t=i/24; q=f"out/title/{s['id']}_{i+1:04d}.png"; im=Image.open(f[i]).convert('RGBA').resize((960,540)); o=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(o); a=lambda t0:int(255*min(1,max(0,t-t0)/.2)); k=dict(anchor='mm',stroke_width=4)
-            d.text((480,96),'THE WONDERFUL TOWN OF CRANBERRY HILLS',font=FT('Bold',24),fill=(*INK,a(.5)),stroke_fill=(*HALO,a(.5)),**k)
-            d.text((480,136),'starring  THE ZEBRA  and  THE UNICORN',font=FT('SemiBold',22),fill=(*INK,a(.8)),stroke_fill=(*HALO,a(.8)),**k)
-            d.text((480,166),'with  BARB,  THE BEAN CAN WOMAN  and  THE MIME',font=FT('SemiBold',17),fill=(*INK,a(1.1)),stroke_fill=(*HALO,a(1.1)),**k)
-            for j,x in enumerate(CR): d.text((480,494+19*j),x,font=FT('Medium',13),fill=(*INK,a(.5)),stroke_fill=(*HALO,a(.5)),anchor='mm',stroke_width=3)
+            d.text((480,96),'THE WONDERFUL TOWN OF CRANBERRY HILLS',font=FT('Bold',24),fill=(*INK,a(.25)),stroke_fill=(*HALO,a(.25)),**k)
+            d.text((480,136),'starring  THE ZEBRA  and  THE UNICORN',font=FT('SemiBold',22),fill=(*INK,a(.5)),stroke_fill=(*HALO,a(.5)),**k)
+            d.text((480,166),'with  BARB  and  THE BEAN CAN WOMAN',font=FT('SemiBold',17),fill=(*INK,a(.75)),stroke_fill=(*HALO,a(.75)),**k)
+            for j,x in enumerate(CR): d.text((480,494+19*j),x,font=FT('Medium',13),fill=(*INK,a(.25)),stroke_fill=(*HALO,a(.25)),anchor='mm',stroke_width=3)
             Image.alpha_composite(im,o).convert('RGB').save(q,compress_level=1); f[i]=q
     L+=f
 print(len(L),'pictures',len(L)/24,'s')
