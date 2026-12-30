@@ -1,8 +1,9 @@
 """mix.py OUT.wav : HOW DO I LOOK? soundtrack. Voices from vo/, every effect and all the music is made here, from nothing."""
 import sys,os,subprocess,numpy as np, bpy
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
-from shots import SHOTS,START,TOTAL
-SR=44100; END=3.6; N=int((TOTAL+END)*SR); rng=np.random.default_rng(3); T=lambda s,t=0.:START[s]+t; D={s['id']:s['s'] for s in SHOTS}; E=lambda s:START[s]+D[s]; pi=np.pi
+from shots import FILM as SHOTS,START,TOTAL,IN,OUT
+SR=44100; END=3.6; N=int((TOTAL+END)*SR); rng=np.random.default_rng(3); T=lambda s,t=0.:START[s]+max(0.,t-IN[s]); E=lambda s:START[s]+OUT[s]-IN[s]   # t is counted in the whole shot, before it was trimmed
+inside=lambda s,q:IN[s]<=q<OUT[s]; pi=np.pi
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{H}/../{p}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
 fx,mu,vo=(np.zeros((N,2)) for _ in range(3))
 def put(b,a,t,g=1.,pan=0.):
@@ -70,9 +71,11 @@ def shrug(t,g=.1,pan=0.): rub(t,.35,g,1.,);
 t=np.arange(N)/SR; put(fx,filt(noise(N/SR+.01)[:N],50,280)*(.8+.2*np.sin(2*pi*.13*t)),0,.010); i=int(TOTAL*SR); fx[i:]=0
 def steps(sid,t0,t1,p,g=.22,pan=0.):
     q=t0
-    while q<t1: step(T(sid,q),g,pan); tok(T(sid,q+.01),g*.5,300,pan); q+=p
+    while q<t1:
+        if inside(sid,q): step(T(sid,q),g,pan); tok(T(sid,q+.01),g*.5,300,pan)
+        q+=p
 # ---- effects, shot by shot
-for q in(.25,1.0,1.75,2.5,3.2): tok(T('S01',q),.24,1250,.15+.1*q)
+for q in(.25,1.0,1.75,2.5,3.2): inside('S01',q) and tok(T('S01',q),.24,1250,.15+.1*q)
 steps('S01',.45,3.9,.74,.26,.3); shing(T('S01',.05),.16)
 breath(T('S02',4.0),1.)
 spew(T('S03',.4),1.6,T('S03',.95),7,1.,-.1); [nut(T('S03',q),.16,.3) for q in(1.2,1.8)]; [slapw(T('S03',q),.45,.5) for q in(.95,1.15,1.35,1.5,1.7)]
@@ -80,8 +83,8 @@ cash(T('S04',2.3)); rub(T('S05',.02),.3,.12,1.)
 rub(T('S06',.15),.4,.14,1.); squeak(T('S06',.70),.62); squeak(T('S06',1.25),.62,1.15); shrug(T('S06',1.75))
 breath(T('S07',3.0),1.)
 spew(T('S08',.0),.42,T('S08',.20),6,1.1,.1); slapw(T('S08',.32),1.1,.1,190); cash(T('S08',1.15),.40)
-breath(T('S13',2.38),1.); spew(T('S13',2.5),.75,T('S13',2.72),9,1.1); cash(T('S14',2.25)); cash(T('S15',.45),.42,0.); rub(T('S15',.6),.6,.20,9.)
-steps('S10',.35,3.9,.50,.30); steps('S11',.05,2.1,.50,.40); steps('S16',.1,1.4,.50,.3,-.1); steps('S17',.1,1.4,.50,.36,-.1); steps('S22',.2,2.9,.59,.32)
+breath(T('S13',2.38),1.); spew(T('S13',2.5),.75,T('S13',2.72),9,1.1); cash(T('S14',2.25))
+steps('S10',.35,3.9,.50,.30); steps('S16',.1,1.4,.50,.3,-.1); steps('S17',.1,1.4,.50,.36,-.1); steps('S22',.2,2.9,.59,.32)
 for s_,q in(('S16',1.45),('S17',1.45),('S18',2.45)): spew(T(s_,q),.50,T(s_,q+.12),6,1.1)
 for q in(.25,.55,.85): cash(T('S19',q),.34)
 rub(T('S19',.35),.7,.24,11.); swish(T('S20',.25),.4,.22); shing(T('S21',.02),.18); squeak(T('S21',1.30),.2,.4)
@@ -90,18 +93,19 @@ rub(T('S24',.1),.6,.16,2.); creak(T('S25',1.0),3.0,.34); rub(T('S25',1.6),.5,.20
 t4=T('S25',4.05); impact(t4,.20); spew(t4,.6,t4+.12,12,1.3); fwop(t4-.01,.5); patter(t4+.3,.6,.12)
 [slapw(T('S26',q),.30,.3*(-1)**i,330) for i,q in enumerate((.15,.55))]; [put(fx,fade(filt(noise(.14),300,2600)*np.sin(pi*X(.14)/.14),.01,.03),T('S26',.5+.27*i),.13,.1) for i in range(6)]
 for q in(1.0,1.27,1.54): cash(T('S26',q),.34)
-[step(T('S27',.25+.62*i),.55) for i in range(6)]; [rub(T('S27',.25+.62*i),.3,.10,2.) for i in range(6)]
-breath(T('S28',1.52),1.); fwop(T('S28',1.25),.62,.1); spew(T('S28',1.9),.75,None); patter(T('S28',2.05),.9,.30,34); [slapw(T('S28',q),.25,0,320) for q in(2.7,2.9,3.1)]; drip(T('S28',3.3),.2)
+[(step(T('S27',.26+.62*i),.55),rub(T('S27',.26+.62*i),.3,.10,2.)) for i in range(2,6) if .25+.62*i<OUT['S27']-.1]
+breath(T('S28',1.52),1.); fwop(T('S28',1.25),.62,.1); spew(T('S28',1.9),.75,None); patter(T('S28',2.05),.9,.30,34); [slapw(T('S28',q),.25,0,320) for q in(2.7,2.9,3.1)]
 [tok(T('S30',q),.07,2300+200*i,(-1)**i*.3) for i,q in enumerate((.6,.9,1.05,1.3,1.42,1.6,1.75,2.0,2.3,2.6,2.9))]
 [rub(T('S31',.5+.25*i),.22,.14,3.) for i in range(7)]; [drip(T('S31',q),.22) for q in(1.3,1.9,2.3)]
 [put(fx,fade(filt(noise(.16),900,5000)*np.sin(pi*X(.16)/.16)**2,.01,.03),T('S32',q),.10,-.2) for q in(.12,.34)]
 # one tear, and what it does
-d=1.72; x=X(d); f=130+260*(x/d)**2; put(fx,fade(room(np.sin(2*pi*np.cumsum(f*(1+.03*np.sin(2*pi*7*x)))/SR)*(x/d)**1.2,.6,.2),.1,.02),T('S33'),.13)
+d=T('S33',1.72)-T('S33'); x=X(d); f=130+260*(x/d)**2; put(fx,fade(room(np.sin(2*pi*np.cumsum(f*(1+.03*np.sin(2*pi*7*x)))/SR)*(x/d)**1.2,.6,.2),.1,.02),T('S33'),.13)
 t0=T('S33',1.69); impact(t0,.34); d=T('S35')-t0+.5; x=X(d); w=filt(noise(d),45,1500)*np.interp(x,[0,.05,.6,d-1.0,d],[.2,1,.9,.6,0])*(.8+.2*np.sin(2*pi*.9*x))+.5*filt(noise(d),1500,7000)*np.interp(x,[0,.08,1.2,d-.8,d],[0,1,.45,.2,0]); w/=np.percentile(np.abs(w),99.5); put(fx,w,t0,.42)
 [slapw(t0+.02+.05*i,.6,.3*(-1)**i,130+20*i) for i in range(6)]; swish(T('S34',.5),.7,.5,-.2); [drip(T('S34',.2+.2*i),.2,rng.uniform(-.5,.5)) for i in range(10)]
-[drip(T('S35',q),.34*k,p) for q,k,p in((.15,1.,-.3),(.50,.8,.3),(.78,.6,0),(1.75,.4,.4),(2.9,.35,-.4),(4.2,.5,.3),(5.0,.5,-.2))]; rub(T('S35',4.0),.4,.12,2.); rub(T('S35',4.9),.4,.12,2.)
-[drip(T('S36',q),.30,p) for q,p in((.1,.2),(.38,-.3),(.7,.1),(2.68,.2))]; cash(T('S36',2.82),.55,.2,True)
-[drip(T('S37',q),.22,p) for q,p in((.2,.2),(.7,-.3),(1.2,.4))]; breath(T('S37',2.32),1.15); [fwop(T('S37',2.40+.012*i),.75-.05*i,(-.4,.4,-.1,.2,0)[i]) for i in range(5)]
+[drip(T('S35',q),.34*k,p) for q,k,p in((.15,1.,-.3),(.50,.8,.3),(.78,.6,0),(1.75,.4,.4),(2.9,.35,-.4),)]; rub(T('S35',3.7),.4,.12,2.)
+rub(T('S36',.05),.4,.14,2.); [drip(T('S36',q),.25,p) for q,p in((.4,.3),(1.3,-.3))]; breath(T('S36',1.74),1.15)
+spew(T('S37',.10),.50,T('S37',.24),9,1.25,-.1); [slapw(T('S37',q),.9-.15*i,-.2,170+40*i) for i,q in enumerate((.26,.36,.47))]; slapw(T('S37',.34),.55,.3,420); [nut(T('S37',q),.16,-.2) for q in(.75,.95)]; [drip(T('S37',q),.32,p) for q,p in((1.05,.3),(1.55,-.3),(2.2,.1))]; squeak(T('S37',1.80),.30,.8)
+[drip(T('S38',q),.24,p) for q,p in((.12,.2),(2.08,-.3))]; cash(T('S38',2.20),.62,.2)
 def pluck(m,d=1.6,br=.55,g=1.):
     """a steel string"""
     f=hz(m); P=int(SR/f); b=rng.uniform(-1,1,P); b=np.convolve(b,np.ones(3)/3,'same')*(1-br)+b*br; n=int(d*SR); o=np.empty(n); prev=0.; damp=.996 if m<55 else .993
@@ -162,47 +166,50 @@ def runway(t,d,at=0.,up=0,g=1.,tune_=1,b=B,full=1):
     L=L[:n]; k=int(.012*SR); L[-k:]*=np.linspace(1,0,k)[:,None]; i=int(t*SR); mu[i:i+n]+=L[:len(mu)-i]*g*.62
 def cut(t):
     i=int(t*SR); k=int(.012*SR); mu[i-k:i]*=np.linspace(1,0,k)[:,None]; mu[i:]=0
-def tune(t,L,g=.19):
-    for q,d,m in L: M(reed(m,d),t+q,g,.0)
+def tune(t,L,g=.19,k=1.):
+    for q,d,m in L: M(reed(m,d*k),t+q*k,g,.0)
+def out_(a,b):
+    """the music goes away between a and b"""
+    i,j=int(a*SR),int(b*SR); mu[i:j]*=np.linspace(1,0,j-i)[:,None]; mu[j:]=0
 # S01 a quiet shop: a small waltz for vibraphone
 w=.44; a=T('S01',.1)
 for i,(r_,c_) in enumerate(((48,(64,67)),(45,(60,64)),(50,(65,69)),(43,(62,65)),(48,(64,67)),(45,(60,64)))):
     q=a+3*w*i
     if q<T('S02',3.4): M(pizz(r_),q,.20,-.2); [M(pizz(m),q+w*k,.12,.2) for k in(1,2) for m in c_]
 for q,m in((0,79),(2,76),(3,72),(5,76),(6,77),(7,81),(8,77),(9,74),(11,71)): M(vibe(m),a+w*q,.13,.1)
-tune(T('S02',.35),((0,.30,60),(.32,.30,64),(.64,.62,67),(1.35,.22,65),(1.60,.5,64),(2.2,.22,62),(2.45,.75,60)),.18); cut(T('S02',3.55))
+tune(T('S02',.35),((0,.30,60),(.32,.30,64),(.64,.62,67),(1.35,.22,65),(1.60,.5,64),(2.2,.22,62),(2.45,.75,60)),.18,.80); cut(T('S02',3.55))
 M(low(38,1.4,1.,.5),T('S02',3.0),.05)
 M(taiko(1.,50,1.4),T('S03',.40),.55); M(strings((50,51,57),2.6,1.,.1,1.),T('S03',.4),.06)
 M(pizz(48),T('S05',.10),.22); M(pizz(55),T('S05',1.6),.16)
 [M(pizz(m),T('S06',q),.18,p) for q,m,p in((.05,48,-.2),(.40,51,.2),(3.5,55,.1),(3.8,48,-.1))]
-tune(T('S07',.30),((0,.22,67),(.24,.22,69),(.48,.60,72),(1.15,.22,71),(1.4,.22,69),(1.65,.8,67)),.18); M(strings((55,60,64),2.4,1.,.5),T('S07',.2),.045); cut(T('S07',2.62)); M(low(38,.75,1.,.4),T('S07',2.62),.06)
+tune(T('S07',.30),((0,.22,67),(.24,.22,69),(.48,.60,72),(1.15,.22,71),(1.4,.22,69),(1.65,.8,67)),.18,.80); M(strings((55,60,64),2.4,1.,.5),T('S07',.2),.045); cut(T('S07',2.62)); M(low(38,.75,1.,.4),T('S07',2.62),.06)
 M(taiko(1.,52,.9),T('S08',.02),.5)
-M(pizz(48),T('S09',.2),.2); M(strings((57,60,64),1.0,1.,.9,1.),T('S09',1.95),.05); [M(clap(),T('S09',2.0+.25*i),.25+.07*i) for i in range(4)]; M(kick(),T('S09',2.75),.35)
+M(pizz(48),T('S09',.2),.2); M(strings((57,60,64),1.0,1.,.9,1.),T('S09',1.95),.05); [M(clap(),T('S09',2.0+.25*i),.25+.09*i) for i in range(2)]
 # S10 to S13: the runway
-t0=T('S10'); runway(t0,T('S12')-t0,0.,0,1.)
-t1=T('S12'); runway(t1,T('S13')-t1,(t1-t0)/B,0,.34,0,B,0); M(strings((57,64,69,72,76),2.9,1.,.5),t1+.05,.085); [M(vibe(m,2.),t1+.25+.12*i,.07,.4*(-1)**i) for i,m in enumerate((76,81,84,88,93,88,84))]
-t2=T('S13'); runway(t2,2.02,(t2-t0)/B,0,.62,0,B,1); M(low(38,.5,1.,.2),T('S13',2.02),.05); M(taiko(1.,50,1.2),T('S13',2.5),.55)
+t0=T('S10'); runway(t0,T('S12')-t0,3.,0,1.)
+t1=T('S12'); runway(t1,T('S13')-t1,3+(t1-t0)/B,0,.34,0,B,0); M(strings((57,64,69,72,76),2.9,1.,.5),t1+.05,.085); [M(vibe(m,2.),t1+.25+.12*i,.07,.4*(-1)**i) for i,m in enumerate((76,81,84,88,93,88,84))]
+t2=T('S13'); runway(t2,T('S13',2.02)-t2,3+(t2-t0)/B,0,.62,0,B,1); M(low(38,.5,1.,.2),T('S13',2.02),.05); M(taiko(1.,50,1.2),T('S13',2.5),.55)
 M(reed(57,.7),T('S14',.1),.10); M(reed(56,.6),T('S14',2.0),0.)
 # the montage, a step higher every time
-M(taiko(1.,50,.9),T('S16',1.45),.5); runway(T('S16'),1.42,0.,2,1.); M(taiko(1.,50,.9),T('S17',1.45),.5); runway(T('S17'),1.42,4.,4,1.); M(taiko(1.,50,.9),T('S18',2.45),.5); runway(T('S18'),1.95,8.,7,1.); M(strings((52,53),.55,1.,.3,1.),T('S18',1.95),.05)
+M(taiko(1.,50,.9),T('S16',1.45),.5); runway(T('S16'),T('S16',1.42)-T('S16'),1.,2,1.); M(taiko(1.,50,.9),T('S17',1.45),.5); runway(T('S17'),T('S17',1.42)-T('S17'),5.,4,1.); M(taiko(1.,50,.9),T('S18',2.45),.5); runway(T('S18'),T('S18',1.95)-T('S18'),10.,7,1.); M(strings((52,53),.55,1.,.3,1.),T('S18',1.95),.05)
 [M(pizz(m),T('S20',q),.18,p) for q,m,p in((.05,48,-.2),(.30,52,.2),(.55,55,0))]; M(vibe(84,1.8),T('S20',.6),.16)
 # S21 the band puts on a turtleneck too
-i0=int(T('S21')*SR); runway(T('S21'),2.55,0.,0,1.3); i1=int(T('S22')*SR); z_=mu[i0:i1].copy(); mu[i0:i1]=np.stack([filt(z_[:,c],30,330) for c in(0,1)],1)*.95
-t3=T('S22'); runway(t3,T('S23',1.08)-t3,8.,0,1.)
+i0=int(T('S21')*SR); runway(T('S21'),E('S21')-T('S21')-.02,1.,0,1.3); i1=int(T('S22')*SR); z_=mu[i0:i1].copy(); mu[i0:i1]=np.stack([filt(z_[:,c],30,330) for c in(0,1)],1)*.95
+t3=T('S22'); runway(t3,T('S23',1.08)-t3,10.,0,1.)
 M(koto(74,2.0),T('S24',.72),.12); M(koto(67,2.0),T('S24',2.5),.10)
 d=3.0; M(strings((50,51,56,57),d,1.,2.6,1.),T('S25',1.05),.085); x=X(d); M(fade(np.sin(2*pi*np.cumsum(110*2**(1.6*x/d))/SR)*(x/d)**1.5,.2,.01),T('S25',1.05),.05); cut(T('S25',4.04)); M(taiko(1.2,46,1.6),T('S25',4.05),.60)
 # S27 heroes, slowly
 a=T('S27'); [M(taiko(1.1,50,1.3),a+.62*2*i,.50) for i in range(3)]; [M(clap(),a+.62*(2*i+1),.26) for i in range(3)]
 for q,ms in((0,(45,57,60,64)),(1.24,(41,57,60,65)),(2.48,(43,55,59,62))): M(low(ms[0],1.4,1.,.1),a+q,.10); M(strings(ms[1:],1.5,1.,.12),a+q,.075)
 for q,d_,m in((0,.9,69),(.93,.28,72),(1.24,.9,77),(2.17,.28,76),(2.48,1.3,74)): M(twang(m-12,1.6),a+q,.22,-.1); M(lead(m,d_),a+q,.07,.1)
-M(low(38,1.2,1.,.5),T('S28',.15),.05); M(strings((57,58),1.6,1.,1.2,1.),T('S28',.3),.05); M(taiko(1.,60,.8),T('S28',1.25),.35)
+out_(T('S28')-.05,T('S28')+.25); M(low(38,1.2,1.,.5),T('S28',.15),.05); M(strings((57,58),1.6,1.,1.2,1.),T('S28',.3),.05); M(taiko(1.,60,.8),T('S28',1.25),.35)
 # S29 no stains
 a=T('S29',.55); M(strings((48,60,64,67,72,76),3.3,1.,.5),a,.085); [M(vibe(m,2.2),a+1.0+.13*i,.09,.4*(-1)**i) for i,m in enumerate((72,76,79,84,88,91,96,91,88,84,79,76))]
-i=int(T('S30',.1)*SR); j=int(T('S29',3.6)*SR); mu[j:i]*=np.linspace(1,0,i-j)[:,None]; mu[i:]=0
+out_(T('S29',3.15),T('S30',.7))
 [M(vibe(m,1.8),T('S30',.35+.33*i),.10,.3*(-1)**i) for i,m in enumerate((96,93,90,87))]; M(strings((62,63),1.7,1.,1.,1.),T('S30',2.0),.05)
 M(low(36,2.6,1.,1.5),T('S31',.1),.10); M(strings((60,61,66),2.3,1.,2.,1.),T('S31',.3),.06)
 tune(T('S32',.35),((0,.4,64),(.45,.4,67),(.9,.75,72),(1.75,.22,71),(2.0,.7,69)),.15); M(strings((53,57,60,64),2.7,1.,.6),T('S32',.15),.055)
-M(strings((55,56,61,62),1.6,1.,1.4,1.),T('S33',.05),.055); cut(T('S33',1.68)); M(taiko(1.3,42,2.0),T('S33',1.69),.75)
+M(strings((55,56,61,62),1.2,1.,1.0,1.),T('S33',.05),.055); cut(T('S33',1.68)); M(taiko(1.3,42,2.0),T('S33',1.69),.75)
 # S34 the snail, surfing
 b=.36; a=T('S33',1.75); e=T('S35'); n=int((e-a)/(b/2))
 rf=(40,40,40,40,43,43,45,45,40,40,40,40,47,45,43,41)
@@ -210,9 +217,8 @@ for i in range(n): m=rf[i%16]+12; M(twang(m,.32)*(1 if i%2==0 else .75),a+i*b/2,
 for i in range(int((e-a)/b)): M(kick(),a+i*b,.38); M(clap(),a+i*b+b/2,.20)
 for q,d_,m in((0,.5,76),(.54,.3,79),(.9,.5,81),(1.44,.8,76)): M(twang(m,1.2),T('S34',.25)+q,.26,.15)
 cut(T('S35',.05))
-a=T('S35',3.35); M(strings((48,55,60,64,67),3.0,1.,.9),a,.075); tune(a+.25,((0,.35,64),(.38,.35,67),(.76,.9,72)),.15); i=int(T('S36',.3)*SR); j=int(T('S35',5.3)*SR); mu[j:i]*=np.linspace(1,0,i-j)[:,None]; mu[i:]=0
-M(pizz(48),T('S36',.55),.16)
-tune(T('S37',.25),((0,.22,60),(.24,.22,64),(.48,.6,67)),.15); cut(T('S37',1.45)); M(strings((62,63),.95,1.,.8,1.),T('S37',1.42),.05)
+a=T('S35',3.20); M(strings((48,55,60,64,67),3.2,1.,.9),a,.085); tune(T('S36',.05),((0,.20,67),(.22,.20,69),(.44,.50,72),(.98,.18,74),(1.18,.45,76)),.17); cut(T('S36',1.72))   # he is so happy
+M(taiko(1.,50,1.2),T('S37',.12),.55); M(pizz(48),T('S37',1.30),.13); M(pizz(55),T('S38',.10),.12)
 # the end card
 e=TOTAL+.05; runway(e,2.0,4.,0,.9); M(stab((57,60,64,67,69),.7),e+2.0,.36); M(kick(),e+2.0,.5); M(bass(33,.8),e+2.0,.25); cash(e+2.55,.40,0.)
 # ---- together

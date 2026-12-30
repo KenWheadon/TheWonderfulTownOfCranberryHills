@@ -2,7 +2,7 @@
 
 Twenty-one seconds in a shop that sells every shoe single. The other one belongs to a stranger, and the salesman, who cries on everybody, is sure that you are meant for each other. Pig Man gets Granny. Shrimp Detective gets Melikoi.
 
-One of the three commercials for Shrimp Detective Volume 3, with [Melikoi, Also a Detective](../melikoi-also-a-detective/) and [Doreen's Diner](../doreens-diner/). The business is one of those that advertise in Volume 1. **Volume 3 has no cover yet**, so the book in the last picture wears the draft title page of the [rough book](../../manga/VOLUME-3.md). The storyboard was approved on Dec 29, 2026. How to make the next one: [the commercial guide](../../../COMMERCIAL-GUIDE.md).
+One of the three commercials for Shrimp Detective Volume 3, with [Melikoi, Also a Detective](../melikoi-also-a-detective/) and [Doreen's Diner](../doreens-diner/). The business is one of those that advertise in Volume 1. **Volume 3 has no cover yet**, so the book in the last picture wears the draft title page of the [rough book](../../manga/VOLUME-3.md). The storyboard was approved on Dec 29, 2026, and the finished film on Dec 30: "absolute gold". How to make the next one, with [what these three taught us](../../../COMMERCIAL-GUIDE.md#what-the-three-volume-3-ads-added): [the commercial guide](../../../COMMERCIAL-GUIDE.md).
 
 Watch it here: [sole-mates-commercial.mp4](sole-mates-commercial.mp4), 0:21, 1280x720. It is not published yet.
 

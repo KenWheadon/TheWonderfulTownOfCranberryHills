@@ -1,6 +1,6 @@
 # Cranberry Hills Wiki
 
-The official registry of The Wonderful Town of Cranberry Hills: 66 episodes, 88 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
+The official registry of The Wonderful Town of Cranberry Hills: 76 episodes, 91 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
 
 ## Episodes
 
@@ -558,7 +558,7 @@ This city never sleeps. Shrimp found out why: four hundred noise complaints, and
 
 *Part 1 of 3; continues in Root Cause (ep. 55) and Market Price. Shrimp's bullets are finite and come from somewhere. Manga chapter 7.*
 
-Citizens: Shrimp, The Noisy Man
+Citizens: Shrimp, The Noisy Man, The Mime
 
 Threads: Shrimp Detective
 
@@ -730,6 +730,122 @@ Threads: Sushi Man
 
 Film: [hold-the-pastrami](../models/films/hold-the-pastrami/)
 
+### 67. [Gary's Snacks](https://www.youtube.com/watch?v=4dYF-qktHt4&list=PLNmQumVO6xuE)
+
+A nineteen-second commercial, one of three for Shrimp Detective Volume 2. Gary the vending machine has stopped hiding his ducks: hot ducks, cold ducks, diet ducks, family size, and no complaints. Then Shrimp Detective, who has been behind the ducks the whole time, files one: "There's been a complaint." Gary's bow tie lands on the spaghetti and the ducks go free. (Film: Gary's Snacks.)
+
+*Volume 2 commercial. Gary no longer hides the ducks he was ashamed of on his date with Denise. "There's been a complaint" is the Volume 2 cover line.*
+
+Citizens: Gary, Duck, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [garys-snacks](../models/films/garys-snacks/)
+
+### 68. [The shrimp dance](https://www.youtube.com/watch?v=_y0iZbrKZzk&list=PLNmQumVO6xuE)
+
+Shrimp Detective tapes a poster over a sign at a bus stop and tries to start a dance craze. The calls are the things he shouts at suspects anyway — hands up, get down, little legs, step back — so everybody he stops joins in: Cheeto Clown, Doreen, Pig Man, the Cyclops (saved from an open manhole by the step back), Manhole Man, Eye Witness, the mime, and the Snail, who is a boombox now. Mr. Noon does not join in. He is waiting for the bus. Then the poster falls off and the sign underneath says NO LOITERING, which is a crime, and Shrimp has to arrest the whole troupe, himself included. (Film: The Shrimp Dance.)
+
+*The dance calls are Shrimp's suspect commands. The mime sings every word and not a sound comes out. Loitering is a crime, even choreographed.*
+
+Citizens: Shrimp, Mr. Noon, Snail, Cheeto Clown, Doreen, Sushi Man, Pig Man, Cyclops, Manhole Man, Eye Witness, The Mime
+
+Threads: Shrimp Detective
+
+Film: [shrimp-dance](../models/films/shrimp-dance/)
+
+### 69. [Suds and duds](https://www.youtube.com/watch?v=Ly83a6N3-q4&list=PLNmQumVO6xuE)
+
+A twenty-second commercial, one of three for Shrimp Detective Volume 2. Dot's laundromat gets pastrami out, washes dirty money extra fluffy, and asks no questions, a sock stuck to her head the whole time. One of the coats on the rail does ask: Shrimp Detective, hanging between the other coats, rules that money laundering is a crime. Even on cold. The sock lands on the spaghetti. (Film: Suds & Duds.)
+
+*Volume 2 commercial. Dot knows how to get pastrami out because the Cyclops ruined her whites with it.*
+
+Citizens: Dot, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [suds-and-duds](../models/films/suds-and-duds/)
+
+### 70. [First national bank](https://www.youtube.com/watch?v=X0qx9Y4BXpY&list=PLNmQumVO6xuE)
+
+A twenty-second commercial, one of three for Shrimp Detective Volume 2. Brenda the teller never blinks and never raises her voice: your savings are kept warm (they are burgers), interest is paid in pickles, and the bank cooks its own books, on a grill, well done. There are two covered dishes on the counter and she only talks about one of them. Under the other lid is Shrimp Detective. "Cooking the books is a crime." The lid drops back over him; Brenda's glasses land on the spaghetti. (Film: First National Bank.)
+
+*Volume 2 commercial. The bank still does cheeseburgers; the account book is flipped like a patty.*
+
+Citizens: Brenda the Teller, Shrimp
+
+Threads: Shrimp Detective, The Burger Crash
+
+Film: [first-national-bank](../models/films/first-national-bank/)
+
+### 71. [Say it loud (soup dance)](https://www.youtube.com/watch?v=-Wsc_o4ARbw&list=PLNmQumVO6xuE)
+
+Karaoke day at Doreen's Diner: one song, one soup. The mime and the blind Cyclops would like some soup, so they sing a duet — the mime makes no sound and the Cyclops's words come out as pastrami. Then a slice lands on the salad of the goat in the tie, who eats everything, the words included, and turns out to have a very good voice. "Say it out loud." One song, one soup, and that is their soup. (Film: Say It Out Loud.)
+
+*The Goat, last seen driving home from Sushi Man's, eats the Cyclops's words and sings them. Doreen's diner runs on soup-for-song economics.*
+
+Citizens: Doreen, The Mime, Cyclops, The Goat
+
+Film: [say-it-out-loud](../models/films/say-it-out-loud/)
+
+### 72. [Melikoi, also a detective](https://www.youtube.com/watch?v=sMe89DTbMqU&list=PLNmQumVO6xuE)
+
+A twenty-two-second commercial, one of three for Shrimp Detective Volume 3. Melikoi solves every case the same day, because he did it, with his eyes: a handbag, a missing husband, found him. Same hat, same coat, way cooler. The statue of Shrimp Detective he leans on turns out to be Shrimp Detective. "Identity theft. Case closed. Same day." Melikoi's hat, price tag and all, lands on the spaghetti. (Film: Melikoi, Also a Detective.)
+
+*Volume 3 commercial; the first where the seller is a regular. Melikoi's eye beams turn things into spaghetti, and he takes credit same day.*
+
+Citizens: Melikoi, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [melikoi-also-a-detective](../models/films/melikoi-also-a-detective/)
+
+### 73. [Doreen's Diner](https://www.youtube.com/watch?v=6p3ILDaxBxE&list=PLNmQumVO6xuE)
+
+A twenty-one-second commercial, one of three for Shrimp Detective Volume 3. Doreen does not look up: fresh honey straight from the waitress, bees included, slow food, slower service. One customer has cobwebs. He ordered spaghetti yesterday, and he gets it — this time Shrimp Detective is the spaghetti, his own hat landing on top, while Melikoi cooks in the hatch in a paper hat with the price tag still on. "Order up." (Film: Doreen's Diner.)
+
+*Volume 3 commercial. Doreen is the only seller who does not shout. The honey comes out of her beehive hair, bees included.*
+
+Citizens: Doreen, Shrimp, Melikoi
+
+Threads: Shrimp Detective
+
+Film: [doreens-diner](../models/films/doreens-diner/)
+
+### 74. [Sole Mates Shoes](https://www.youtube.com/watch?v=fv3TEckhNAg&list=PLNmQumVO6xuE)
+
+A twenty-one-second commercial, one of three for Shrimp Detective Volume 3. Every shoe is sold single; the other one belongs to a stranger, and the salesman, in a pink suit with a heart in the buttonhole, cries on everybody and is sure you are meant for each other. Pig Man gets Granny, tied for life. Shrimp Detective gets Melikoi, in the matching shoe. Bullet and eye beams arrive together, so the salesman is a double portion — the only thing the two have ever agreed on. "Matchmaking is a crime." "They do fit, though." (Film: Sole Mates Shoes.)
+
+*Volume 3 commercial. Pig Man and Granny are tied for life by one red shoe each. Shrimp and Melikoi agree on exactly one thing.*
+
+Citizens: The Shoe Salesman, Pig Man, Granny, Shrimp, Melikoi
+
+Threads: Shrimp Detective
+
+Film: [sole-mates-shoes](../models/films/sole-mates-shoes/)
+
+### 75. [How do I look?](https://www.youtube.com/watch?v=Sb2PgZCcRMU&list=PLNmQumVO6xuE)
+
+The blind Cyclops needs one clean shirt, and Madame Hem's shop has a runway where the fitting rooms should be. Every time he asks Eye Witness "How do I look?", the question comes out as pastrami and nutmeg and ruins the outfit. Eye Witness saw that — that is his eye — then, under pressure, saw nothing, no stains, a clean shirt. You stain it, you buy it. (Film: How Do I Look?)
+
+*Eye Witness can be talked out of what he saw. The Cyclops's politeness remains a laundry hazard.*
+
+Citizens: Cyclops, Eye Witness, Madame Hem
+
+Film: [how-do-i-look](../models/films/how-do-i-look/)
+
+### 76. [Mess him up](https://www.youtube.com/watch?v=-avso8EELsU&list=PLNmQumVO6xuE)
+
+Spaghetti Hands wants his wallet back, so he and the frog boss settle it with their fists. His are spaghetti. The Gym Guy happens to walk past and thinks it is the greatest fight he has ever seen, more so with every limp hit: mess him up, show him the pain, one punch — it was seven. Nobody taught him that. He plays the piano. (Film: Mess Him Up.)
+
+*Spaghetti Hands fights with spaghetti. The Gym Guy commentates like it is a title bout.*
+
+Citizens: Spaghetti Hands, Yakuza Frogs, Gym Guy
+
+Threads: Shrimp Detective
+
+Film: [mess-him-up](../models/films/mess-him-up/)
+
 ## Citizens
 
 ### Bean Can Woman (unconfirmed)
@@ -744,7 +860,7 @@ Teller at First National Bank, where the bank just does cheeseburgers now (ep. 1
 
 - Catchphrase: Next.
 - Voice: Flat.
-- Episodes: 12, 25, 43, 44
+- Episodes: 12, 25, 43, 44, 70
 
 ### Business Meh
 
@@ -773,7 +889,7 @@ Never stops eating Cheetos; pulls fresh bags from his wig and collar. His whole 
 
 - Catchphrase: They just keep getting PULLED!
 - Visual: Blue curly hair, white face paint, red/yellow polka-dot clown suit.
-- Episodes: 4, 11, 16, 17, 18, 19, 25, 26, 42, 45, 48, 57, 65
+- Episodes: 4, 11, 16, 17, 18, 19, 25, 26, 42, 45, 48, 57, 65, 68
 
 ### Chief Eel
 
@@ -787,7 +903,7 @@ An enormous blind Cyclops who taps his way around with a cane. His speech comes 
 
 - Visual: Enormous, one eye, cane.
 - Voice: Speaks pastrami and nutmeg; subtitles carry the words.
-- Episodes: 13, 14, 66
+- Episodes: 13, 14, 66, 68, 71, 75
 
 ### Daniel
 
@@ -826,13 +942,13 @@ Works the diner counter; has worked there a long time and has never hurried in h
 
 - Catchphrase: Lunch ends at two.
 - Visual: Beehive hair; bees.
-- Episodes: 54
+- Episodes: 54, 68, 71, 73
 
 ### Dot
 
 Runs the laundromat; nothing surprises her. Wore the Cyclops's pastrami and nutmeg, guessed he wanted to arm wrestle, and pointed out the change machine behind him only after he had paid in sandwich. (Script: Loose Change.)
 
-- Episodes: 13
+- Episodes: 13, 69
 
 ### Dry Eye Eel
 
@@ -846,7 +962,7 @@ Very dry. These are his eyes; this is his tracksuit. Loves gummy bears, eats nea
 
 The ducks of Duck Date: Gary dispenses them, Denise is made of them, and the bottom one has a voice like gravel (ep. 15).
 
-- Episodes: 15, 65, 66
+- Episodes: 15, 65, 66, 67
 
 ### Dylan
 
@@ -862,7 +978,7 @@ A witness whose whole head is one enormous eye. Name: Witness. First name: Eye. 
 - Catchphrase: I saw... everything.
 - Visual: Head is one enormous eye.
 - Voice: Nervous.
-- Episodes: 48, 58
+- Episodes: 48, 58, 68, 75
 
 ### Fat Rat
 
@@ -900,7 +1016,7 @@ A vending machine in a bow tie who dispenses ducks. It has always been ducks. On
 
 - Catchphrase: It's ducks. It's always been ducks.
 - Visual: Vending machine, bow tie; ducks visible behind the glass.
-- Episodes: 15
+- Episodes: 15, 67
 
 ### Ghost Toaster
 
@@ -936,7 +1052,7 @@ Tracksuit Crab and his two kids; the film is made with the same three characters
 
 A little old lady. Pedals backwards on Pig Man's tandem (ep. 11); her toaster called her crusty, so she called in the Ghost Toasters (ep. 18). A separate character model and voice from Nana; the laundromat's little old lady in Loose Change uses this voice, though the wiki lists her as Nana.
 
-- Episodes: 11, 18, 62, 65
+- Episodes: 11, 18, 62, 65, 74
 
 ### Gummy Bears (unconfirmed)
 
@@ -946,7 +1062,7 @@ A little old lady. Pedals backwards on Pig Man's tandem (ep. 11); her toaster ca
 
 Bikes every day, at the gym; no help on a real tandem (ep. 11).
 
-- Episodes: 11, 62, 65
+- Episodes: 11, 62, 65, 76
 
 ### Haunted Blender
 
@@ -1000,6 +1116,13 @@ A cherry. Appears in The Form - Part 4. In the captions, Dry Eye Eel does not ea
 
 - Episodes: 31
 
+### Madame Hem
+
+Runs a clothing shop with a runway where the fitting rooms should be. You stain it, you buy it — a policy the blind Cyclops tested repeatedly with pastrami. (Film: How Do I Look?)
+
+- Catchphrase: You stain it. You buy it.
+- Episodes: 75
+
 ### Mall Cop
 
 Rides a scooter. Stopped the Yakuza Frogs' garden-gnome baby (paid six hundred, sells for four, ouch) and pursued the Snail's stolen toilet at full speed before saluting his principles. Name confirmed by script; previously listed as Mall Security Guard.
@@ -1014,7 +1137,7 @@ An absurdly long man who lives under a manhole cover, which he wears like a hat;
 
 - Catchphrase: They just... keep... getting pulled.
 - Visual: Snake-long body in a suit, manhole cover worn as a hat, single shoe.
-- Episodes: 4, 5, 18, 19, 36, 37, 38, 41, 45, 57, 65
+- Episodes: 4, 5, 18, 19, 36, 37, 38, 41, 45, 57, 65, 68
 
 ### Melikoi
 
@@ -1023,7 +1146,7 @@ A raw blue shrimp in the same hat and trench coat as Shrimp, who turned Salandra
 - Catchphrase: Nobody should be allowed to be that cool. It's... a crime.
 - Visual: Raw blue shrimp, trench coat, fedora with the price tag still on; eyes glow before the beams.
 - Voice: Jealous.
-- Episodes: 49, 56
+- Episodes: 49, 56, 72, 73, 74
 
 ### Moray Eel
 
@@ -1055,7 +1178,7 @@ A gunslinger with a clock for a head. Never late. Wanted a bowl of soup; soup is
 
 - Catchphrase: I'm never late.
 - Visual: Clock head under a hat; a cuckoo lives in the hat.
-- Episodes: 54
+- Episodes: 54, 68
 
 ### Nana
 
@@ -1099,7 +1222,7 @@ A pig man in overalls (addressed in court as Mister Pig; previously listed as Ta
 
 - Catchphrase: Two seats... One me.
 - Visual: Pig head, blue overalls over red checkered shirt, four legs.
-- Episodes: 11, 17, 18, 19, 25, 42, 54, 58, 59, 62, 65
+- Episodes: 11, 17, 18, 19, 25, 42, 54, 58, 59, 62, 65, 68, 74
 
 ### Regular Lawyer (unconfirmed)
 
@@ -1127,7 +1250,7 @@ Shrimp Detective. "The name's Shrimp. I'm a detective." Solves every crime by sh
 - Catchphrase: Case closed.
 - Visual: Shrimp head with long feelers, trench coat, fedora, revolver.
 - Voice: Hard-boiled voiceover: dry, tired, short sentences.
-- Episodes: 26, 28, 41, 47, 48, 49, 50, 51, 55, 60, 61, 62, 63, 64
+- Episodes: 26, 28, 41, 47, 48, 49, 50, 51, 55, 60, 61, 62, 63, 64, 67, 68, 69, 70, 72, 73, 74
 
 ### Snail
 
@@ -1135,7 +1258,7 @@ A very large snail burglar in a burglar mask, too slow to flee, so he claims to 
 
 - Catchphrase: I'm the vase.
 - Visual: Enormous snail, burglar mask.
-- Episodes: 33, 34, 41, 53
+- Episodes: 33, 34, 41, 53, 68
 
 ### Spaghetti Hands
 
@@ -1143,7 +1266,7 @@ A man with spaghetti for hands, in white tie and tails. Once a concert pianist, 
 
 - Catchphrase: Ten years ago, you shot my hands! I was a concert pianist!
 - Visual: Tails and white cuffs; two limp handfuls of spaghetti, sometimes a meatball.
-- Episodes: 7, 36, 38, 47
+- Episodes: 7, 36, 38, 47, 76
 
 ### Stack of Three Llamas (unconfirmed)
 
@@ -1158,7 +1281,7 @@ Ninjutsu sushi chef. His magic sushi turns whoever eats it into something else: 
 - Catchphrase: Yes. A regular day in the life for me. Sushi man.
 - Visual: Sushi chef with headband and knife.
 - Voice: Deadpan, few words.
-- Episodes: 2, 3, 17, 18, 19, 57, 66
+- Episodes: 2, 3, 17, 18, 19, 57, 66, 68
 
 ### Taco Shoes Guy
 
@@ -1228,7 +1351,7 @@ A businessman who ate one piece of Sushi Man's salmon and became a goat in a tie
 
 - Catchphrase: I drove here.
 - Visual: A goat, in a tie.
-- Episodes: 66
+- Episodes: 66, 71
 
 ### The Haunted Fridge
 
@@ -1256,6 +1379,14 @@ Brings Sushi Man his mail, gets a flicked piece of koi, and becomes an ox in a p
 Found on top of Salandra and questioned under a desk lamp as Shrimp's one suspect; said nothing, sweated sauce, and was told not to leave town (ep. 48). The surgeons saved it: it recovers in a very small hospital bed with a drip of marinara (ep. 50).
 
 - Episodes: 48, 50
+
+### The Mime (unconfirmed)
+
+A mime who is always at work on his wall. Got eleven noise complaints without making a sound, was one of the people quieted that night, and never said goodbye. Danced at the bus stop and sang the first verse of a duet at Doreen's Diner, in complete silence. The mime never speaks, in any film (Creator). (Films: Noise Complaint, The Shrimp Dance, Say It Out Loud.)
+
+- Visual: Striped shirt, beret, white face with a black line through each eye.
+- Voice: None. He never speaks (Creator).
+- Episodes: 51, 68, 71
 
 ### The Noisy Man
 
@@ -1298,6 +1429,13 @@ A seagull in the parking lot who greets Nug as cousin, asks how much of him is a
 
 - Catchphrase: COUSIN!
 - Episodes: 44
+
+### The Shoe Salesman (unconfirmed)
+
+Sells every shoe single at Sole Mates Shoes; the other one belongs to a stranger, and he is sure you are meant for each other. Pink suit, heart in the buttonhole, cries on everybody. Matched Pig Man with Granny and Shrimp Detective with Melikoi, and was shot into a double portion of spaghetti for it. Name unconfirmed. (Film: Sole Mates Shoes.)
+
+- Visual: Pink suit, heart in the buttonhole, tears.
+- Episodes: 74
 
 ### The Tourist
 
@@ -1346,7 +1484,7 @@ Four frogs in suits: boss, dealer, big one, small one. Their card game is cuttin
 
 - Catchphrase: That was the game.
 - Visual: Frogs in suits; dealer has a very long tongue.
-- Episodes: 28, 30, 41
+- Episodes: 28, 30, 41, 76
 
 ### Zebra
 
@@ -1380,7 +1518,7 @@ Episodes: 14, 18
 
 Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The seven films up to Noise Complaint are manga chapters 1 to 7. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
 
-Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56, 60, 61, 62, 63, 64
+Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56, 60, 61, 62, 63, 64, 67, 68, 69, 70, 72, 73, 74, 76
 
 ### Sushi Man
 
@@ -1398,7 +1536,7 @@ Episodes: 19
 
 The banks just do cheeseburgers now: forty bucks is four cheeseburgers in ten-dollar money bands. Moray Eel went all in and exploded when burgers crashed to $0.00 (tacos too); he came back as loan officer and exploded again when Judge Berber ate the entire money supply. Dry Eye Eel, heavily invested, explodes at zero as well, and free crashed burgers were used to extract him from the liquefied Tracksuit Crab. (Scripts: Shell Company, No Standing; creator's notes.)
 
-Episodes: 12, 23, 24, 25
+Episodes: 12, 23, 24, 25, 70
 
 ### The Form
 
@@ -1428,8 +1566,8 @@ Episodes: 4, 16, 17, 25, 45, 57, 62
 
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
-- [How Do I Look?](../models/films/how-do-i-look/): The blind Cyclops needs one clean shirt, and Madame Hem's shop has a runway where the fitting rooms should be. Every time he asks Eye Witness "How do I look?", the question comes out as pastrami and ruins the outfit. One tear floods the shop, and a snail gets away with a suit. Not on the playlist yet.
-- [The Shrimp Dance](../models/films/shrimp-dance/): Shrimp Detective tries to start a dance craze at a bus stop, and the whole town joins in, because his calls are the things he shouts at suspects. Then his poster falls off the sign under it: NO LOITERING. He has to shoot his whole troupe on the beat. Mr. Noon, who really is waiting for the bus, is left. Not on the playlist yet.
+- [Please Hold](../models/films/please-hold/): Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not on the playlist yet.
+- [An Arm and a Leg](../models/films/an-arm-and-a-leg/): Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. Not on the playlist yet.
 
 ## Continuity desk
 

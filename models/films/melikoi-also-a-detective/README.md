@@ -2,7 +2,7 @@
 
 Twenty-two seconds in an office that is a shrine to somebody else. Melikoi solves every case the same day, because he did it, with his eyes. A handbag, then a missing husband. Then he leans on his statue of Shrimp Detective.
 
-One of the three commercials for Shrimp Detective Volume 3, with [Doreen's Diner](../doreens-diner/) and [Sole Mates Shoes](../sole-mates-shoes/). The business is one of those that advertise in Volume 1. **Volume 3 has no cover yet**, so the book in the last picture wears the draft title page of the [rough book](../../manga/VOLUME-3.md). The storyboard was approved on Dec 29, 2026. How to make the next one: [the commercial guide](../../../COMMERCIAL-GUIDE.md).
+One of the three commercials for Shrimp Detective Volume 3, with [Doreen's Diner](../doreens-diner/) and [Sole Mates Shoes](../sole-mates-shoes/). The business is one of those that advertise in Volume 1. **Volume 3 has no cover yet**, so the book in the last picture wears the draft title page of the [rough book](../../manga/VOLUME-3.md). The storyboard was approved on Dec 29, 2026, and the finished film on Dec 30: "absolute gold". How to make the next one, with [what these three taught us](../../../COMMERCIAL-GUIDE.md#what-the-three-volume-3-ads-added): [the commercial guide](../../../COMMERCIAL-GUIDE.md).
 
 Watch it here: [melikoi-commercial.mp4](melikoi-commercial.mp4), 0:22, 1280x720. It is not published yet.
 

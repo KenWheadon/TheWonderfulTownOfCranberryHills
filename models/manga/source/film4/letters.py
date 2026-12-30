@@ -60,7 +60,7 @@ L={
 '12a':[jp((.13,.42),'ウーン',100)],
 '12b':[b((.76,.80),'NOBODY.','s',size=56,tail=.4)],
 '12c':[b((.50,.84),'YOU TURNED ME\nINTO SPAGHETTI.','e',size=54,tail=.4)],
-'12d':[F(K,r0=480),cap((.07,.06),'LITERALLY\nTWO DAYS AGO.',size=50)],
+'12d':[F(K,r0=480),cap((.07,.06),'LITERALLY\nTWO DAYS AGO.',size=50,dark=True)],
 '12e':[b((.76,.76),"THIS ISN'T\nABOUT YOU, CHIEF.",'s',size=56,tail=.45)],
 '13a':[cap((.10,.08),'I HAD ONE SUSPECT.',size=70)],
 '14a':[b((.23,.24),'YOU WERE\nFOUND...','s',size=60,tail=.5)],
