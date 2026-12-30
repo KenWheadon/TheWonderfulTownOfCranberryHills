@@ -19,6 +19,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Country road with a billboard, trees and sky, all made in code | `sets.py`, `lrset.py` | lunch-run |
 | Shop street by day that can run downhill | `town.town()` | lunch-run |
 | Shop street by day with a bus stop: a bench, a sign on a pole, names on the shops as you like, and an open manhole | `place.stop()`, `place.street()`, `place.manhole` | shrimp-dance |
+| Shop street by day with a crossing, from both sides of the road, names on the shops as you like and things in the windows | `place.street()`, `town.py`, `rh.crossing`, `rh.bounce` | red-handed |
 | Laundromat | `laundro.py` | loose-change |
 | Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
 | Big store with a returns desk | `store.py` | return-window |
@@ -106,6 +107,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Brass cash register with a flag, a receipt of any length, umbrellas that open, a shirt on a hanger, a shop mannequin | `shop.register`, `shop.receipt`, `shop.umbrella`, `shop.shirt`, `wear.dummy` | how-do-i-look |
 | One enormous tear, and the flood that comes out of it | `shop.tear`, `shop.Flood` | how-do-i-look |
 | A poster that curls, comes off and falls; a boombox whose lights keep time, on the ground or on the Snail | `place.Poster`, `place.Boombox` | shrimp-dance |
+| Handprints on walls, stones, rugs and clothes; hands that change colour; a colour chart | `rh.prints`, `rh.onbody`, `rh.handcolor`, `rh.chart` | red-handed |
+| Pedestrian light with a red hand and a white man; a carpet standing up in handcuffs; a doormat; snack bags, orange and HOT | `rh.signal`, `rh.standing`, `rh.welcome`, `rh.held` | red-handed |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -129,6 +132,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
 | Runway strut with a four on the floor beat, vibraphone waltz, surf guitar for a snail, made in code | how-do-i-look |
 | Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
+| Tiptoe tune for pizzicato and clarinet, a very small police march with a tuba, and a crossing light that ticks for both, made in code | red-handed |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |

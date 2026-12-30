@@ -6,7 +6,7 @@ Each entry gives the code that builds the character and the film to copy it from
 
 | Character | Code | Copy from |
 |---|---|---|
-| Cheeto Clown | `oldcast.clown()` | second-opinion |
+| Cheeto Clown | `oldcast.clown()` | second-opinion; with hands that change colour, `rh.handcolor`, red-handed |
 | Cheeto Clown, giant rug Leviathan | `levi.py`, class `Levi` | rugnarok |
 | Manhole Man | `oldcast.Snake`; standing anywhere with working arms, `Cast.snake` in `film.py` | second-opinion; ghost-toasters |
 | Sushi Man | `people.chef()`, knife and sushi in `props.py` | second-opinion |
@@ -21,7 +21,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
 | Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh |
 | The Snail | `snail.Snail`, what he steals `loot.py` | business-is-good |
-| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good |
+| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good; on and off his red carpet in red-handed |
 | Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh |
 | Blind Cyclops | `cyclops.cyclops()` | second-opinion |
 | Daniel | `cast.json`, built by `character.Human` | mane-street |
@@ -40,12 +40,12 @@ Each entry gives the code that builds the character and the film to copy it from
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food |
 | Eye Witness | `ew.witness()`, in other clothes `wear.wit()` | second-opinion, how-do-i-look, dancing in shrimp-dance |
-| Tony's pizza cook, paper hat and mustache | `pizza.cook()` | i-saw-that, with angry eyebrows and shouting in tonys-pizza |
+| Tony's pizza cook, paper hat and mustache | `pizza.cook()` | i-saw-that, with angry eyebrows and shouting in tonys-pizza; caught red handed in red-handed |
 | Rug Exchange salesman, plaid suit and loose hairpiece | `rugs.MAKE['r']`, hairpiece `rugs.toupee()` | rug-exchange |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
 | Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance |
-| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo |
+| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo; with a colour chart in red-handed |
 | The cricket | `noise.cricket()` | noise-complaint |
 | The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
 | Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |

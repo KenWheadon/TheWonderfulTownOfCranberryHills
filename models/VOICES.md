@@ -178,8 +178,11 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
 | Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two, shrimp-dance |
-| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause |
-| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause |
+| First officer | `am_eric` | 1.12, calm .94 | 1, lift 3 | root-cause, calm in red-handed |
+| Second officer | `af_sky+bf_lily` | 1.05, calm .90 | lift 2.5 | root-cause, calm in red-handed |
+| Cheeto Clown, until his ElevenLabs voice can be used | `am_adam+am_puck` | .86 | lift 0 to 6 | red-handed |
+| Granny | `am_echo+am_santa` | .84 | +2 | red-handed |
+| The Zebra, until his ElevenLabs voice can be used | `bm_lewis` | .86 | +2 | red-handed |
 | The noisy man | `am_puck+am_fenrir` | .85 | 1, lift 4.5 | root-cause |
 | The bullet tree | `bf_isabella+bf_emma` | .92 | -3 | root-cause |
 | Burglar | `am_puck` | 1.05 | 1.5 | root-cause |
@@ -195,7 +198,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | His mom | `af_nicole` | .85 | | fresh-pasta |
 | School photographer | `bm_george` | .85 | | fresh-pasta |
 | School janitor | `am_michael` | .88 | | fresh-pasta |
-| Pizza cook | `am_fenrir+am_onyx` | .86 | -1 | i-saw-that. Shouting in tonys-pizza: [`shout.py`](films/tonys-pizza/film/shout.py) |
+| Pizza cook | `am_fenrir+am_onyx` | .86 to .92 | -1 | i-saw-that, red-handed. Shouting in tonys-pizza: [`shout.py`](films/tonys-pizza/film/shout.py) |
 | Rug Exchange salesman | `am_puck` .6 + `am_eric` .4 | .80 to 1.05 | shouted | rug-exchange, made with [`sell.py`](films/rug-exchange/film/sell.py) |
 | Dennis the moth, selling | `af_aoede+af_sky` | 1.05 to 1.20 | -3, pushed | dennis-attorney-at-law, made with [`dennis_vo.py`](films/dennis-attorney-at-law/film/dennis_vo.py) |
 | Gary, selling | `af_aoede+af_sky` | .90 to 1.05 | -3, pushed | garys-snacks, made with [`say_ads.py`](films/garys-snacks/film/say_ads.py) |

@@ -6,7 +6,7 @@ Made by reading the code; signatures are exact. `python models/tools/code_index.
 
 ## actor
 
-[`films/sole-mates-shoes/film/actor.py`](films/sole-mates-shoes/film/actor.py) (in 49 films)
+[`films/sole-mates-shoes/film/actor.py`](films/sole-mates-shoes/film/actor.py) (in 50 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -120,7 +120,7 @@ animatic.py SOUND.wav OUT.mp4 : the board pictures, each held for as long as its
 
 ## bank
 
-[`films/sole-mates-shoes/film/bank.py`](films/sole-mates-shoes/film/bank.py) (in 33 films)
+[`films/sole-mates-shoes/film/bank.py`](films/sole-mates-shoes/film/bank.py) (in 34 films)
 
 First National Bank: the street front, the marble hall, the teller's window, and the giant burger ticker.
 
@@ -163,7 +163,7 @@ Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon
 
 ## base
 
-[`films/sole-mates-shoes/film/base.py`](films/sole-mates-shoes/film/base.py) (in 43 films)
+[`films/sole-mates-shoes/film/base.py`](films/sole-mates-shoes/film/base.py) (in 44 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -198,7 +198,7 @@ beats.py : the clock of THE SHRIMP DANCE. 11 pictures to a beat, about 131 beats
 
 ## bike
 
-[`films/sole-mates-shoes/film/bike.py`](films/sole-mates-shoes/film/bike.py) (in 30 films)
+[`films/sole-mates-shoes/film/bike.py`](films/sole-mates-shoes/film/bike.py) (in 31 films)
 
 The tandem: modelled in metres, front towards -Y, wheels on z=0. key(frame, matrix, metres rolled, crank angle).
 
@@ -263,7 +263,7 @@ bs.py AD OUT.jpg [ids]: contact sheet of the stills with their words on
 
 ## cast
 
-[`films/sole-mates-shoes/film/cast.py`](films/sole-mates-shoes/film/cast.py) (in 51 films)
+[`films/sole-mates-shoes/film/cast.py`](films/sole-mates-shoes/film/cast.py) (in 52 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -302,7 +302,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/sole-mates-shoes/film/character.py`](films/sole-mates-shoes/film/character.py) (in 55 films)
+[`films/sole-mates-shoes/film/character.py`](films/sole-mates-shoes/film/character.py) (in 56 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -377,7 +377,7 @@ The past: a concert grand on a dark stage, and the sunny street where he once wa
 
 ## court
 
-[`films/sole-mates-shoes/film/court.py`](films/sole-mates-shoes/film/court.py) (in 24 films)
+[`films/sole-mates-shoes/film/court.py`](films/sole-mates-shoes/film/court.py) (in 25 films)
 
 Rug Court: walnut panels, a high bench, a witness stand, twelve rolled-up rugs in the jury box, exhibits that can be eaten, and a lamp.
 
@@ -434,7 +434,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/sole-mates-shoes/film/crowd.py`](films/sole-mates-shoes/film/crowd.py) (in 42 films)
+[`films/sole-mates-shoes/film/crowd.py`](films/sole-mates-shoes/film/crowd.py) (in 43 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -463,7 +463,7 @@ The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
 ## cyclops
 
-[`films/sole-mates-shoes/film/cyclops.py`](films/sole-mates-shoes/film/cyclops.py) (in 40 films)
+[`films/sole-mates-shoes/film/cyclops.py`](films/sole-mates-shoes/film/cyclops.py) (in 41 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -595,7 +595,7 @@ The diner. The counter runs along X at y=0, its top at Z0. The kitchen is at -Y,
 
 ## docs
 
-[`films/shrimp-dance/film/docs.py`](films/shrimp-dance/film/docs.py) (in 1 films)
+[`films/red-handed/film/docs.py`](films/red-handed/film/docs.py) (in 2 films)
 
 docs.py FOLDER : writes README.md and SCRIPT.md of the film from the shot list
 
@@ -634,7 +634,7 @@ Customers' hands that pick nuggets up, and the chosen nugget: dipped head first,
 
 ## eel
 
-[`films/sole-mates-shoes/film/eel.py`](films/sole-mates-shoes/film/eel.py) (in 36 films)
+[`films/sole-mates-shoes/film/eel.py`](films/sole-mates-shoes/film/eel.py) (in 37 films)
 
 The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and head of a laced moray.
 
@@ -648,7 +648,7 @@ The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and
 
 ## ew
 
-[`films/sole-mates-shoes/film/ew.py`](films/sole-mates-shoes/film/ew.py) (in 16 films)
+[`films/sole-mates-shoes/film/ew.py`](films/sole-mates-shoes/film/ew.py) (in 17 films)
 
 Eye Witness: a nervous man in a suit and a bow tie whose whole head is one eye. h=witness() -> a Folk (faces -Y, feet at h.ground). Shape keys on the lids: blinkA (half shut) then blink (shut), one after the other so the lid stays round; shock, frown, worry, aa ee oo mm (the lids do the talking). h.gaze(frames,T,fn): fn(t) -> (right, up) in degrees, where the pupil points; h.pupil(frames,T,fn): fn(t) -> size, 1 is normal.
 
@@ -698,7 +698,7 @@ flamesim.py : makes fire, smoke and water spray once and stores them as picture 
 
 ## folk
 
-[`films/sole-mates-shoes/film/folk.py`](films/sole-mates-shoes/film/folk.py) (in 47 films)
+[`films/sole-mates-shoes/film/folk.py`](films/sole-mates-shoes/film/folk.py) (in 48 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -724,7 +724,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/sole-mates-shoes/film/food.py`](films/sole-mates-shoes/film/food.py) (in 36 films)
+[`films/sole-mates-shoes/film/food.py`](films/sole-mates-shoes/film/food.py) (in 37 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -819,7 +819,7 @@ Gary: a vending machine with eyes, a flap for a mouth, a bow tie, and nothing bu
 
 ## gear
 
-[`films/sole-mates-shoes/film/gear.py`](films/sole-mates-shoes/film/gear.py) (in 43 films)
+[`films/sole-mates-shoes/film/gear.py`](films/sole-mates-shoes/film/gear.py) (in 44 films)
 
 The POCKETMAX: a handheld the size of a television, its rubber neck strap, the X-ray spine, and the living room.
 
@@ -932,9 +932,24 @@ hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the m
 hear3.py [AD MIX.wav] : two speech recognisers listen to every line alone, or in a mix (also as a phone in a noisy room plays it)
 
 
+## heard
+
+[`films/red-handed/film/heard.py`](films/red-handed/film/heard.py) (in 1 films)
+
+heard.py [LINE...] : a speech recogniser listens to each line alone
+
+- `hear(a)`
+
+## hearmix
+
+[`films/red-handed/film/hearmix.py`](films/red-handed/film/hearmix.py) (in 1 films)
+
+hearmix.py [MIX.wav] : a speech recogniser listens for every line inside the finished mix
+
+
 ## home
 
-[`films/sole-mates-shoes/film/home.py`](films/sole-mates-shoes/film/home.py) (in 19 films)
+[`films/sole-mates-shoes/film/home.py`](films/sole-mates-shoes/film/home.py) (in 20 films)
 
 Shrimp's dining room, his wife (spaghetti), and the evidence. home(door) builds the room; Wife(...) is a person-shaped figure of noodles that can slump into a pile on her chair; burns() are the two marks on the wall; suspect() is a meatball.
 
@@ -1017,7 +1032,7 @@ Granny's kitchen and its haunted appliances. Back wall y=2.6, front wall y=-3.4,
 
 ## kitset
 
-[`films/sole-mates-shoes/film/kitset.py`](films/sole-mates-shoes/film/kitset.py) (in 40 films)
+[`films/sole-mates-shoes/film/kitset.py`](films/sole-mates-shoes/film/kitset.py) (in 41 films)
 
 film.py PROJECT.json MODE [--shot ID] [--frames A-B] MODE: board (one or more stills per shot) | animatic (rough video frames) | still | final
 
@@ -1112,7 +1127,7 @@ Every line of the FARTY BOYS promo. | is a pause. The promise is Ken's: "Come do
 
 ## lips
 
-[`films/sole-mates-shoes/film/lips.py`](films/sole-mates-shoes/film/lips.py) (in 51 films)
+[`films/sole-mates-shoes/film/lips.py`](films/sole-mates-shoes/film/lips.py) (in 52 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1140,7 +1155,7 @@ What he steals, each standing on z=0 with its front to -Y: vase, lamp, toilet, a
 
 ## lrset
 
-[`films/shrimp-dance/film/lrset.py`](films/shrimp-dance/film/lrset.py) (in 2 films)
+[`films/red-handed/film/lrset.py`](films/red-handed/film/lrset.py) (in 3 films)
 
 Sets for LUNCH RUN: home-made grass, trees, sky, lamps and shop fronts (no downloads), the country road from Tandem, and a street that can run downhill.
 
@@ -1213,7 +1228,7 @@ What Market Price adds to Root Cause: a street in flames, the price of spaghetti
 
 ## mel
 
-[`films/sole-mates-shoes/film/mel.py`](films/sole-mates-shoes/film/mel.py) (in 19 films)
+[`films/sole-mates-shoes/film/mel.py`](films/sole-mates-shoes/film/mel.py) (in 20 films)
 
 Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spaghetti eye beams, his shrine office, a business card, sunglasses, a ball of noodles in mid-air.
 
@@ -1284,7 +1299,7 @@ AD=mel|din|sho mix3.py OUT.wav : the sound of one Volume 3 commercial. Everythin
 
 ## mocap
 
-[`films/sole-mates-shoes/film/mocap.py`](films/sole-mates-shoes/film/mocap.py) (in 49 films)
+[`films/sole-mates-shoes/film/mocap.py`](films/sole-mates-shoes/film/mocap.py) (in 50 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
@@ -1293,7 +1308,7 @@ Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. C
 
 ## moth
 
-[`films/sole-mates-shoes/film/moth.py`](films/sole-mates-shoes/film/moth.py) (in 25 films)
+[`films/sole-mates-shoes/film/moth.py`](films/sole-mates-shoes/film/moth.py) (in 26 films)
 
 Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth head that talks, chews and blinks, big amber eyes, feather antennae and wings.
 
@@ -1318,7 +1333,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/sole-mates-shoes/film/motion.py`](films/sole-mates-shoes/film/motion.py) (in 55 films)
+[`films/sole-mates-shoes/film/motion.py`](films/sole-mates-shoes/film/motion.py) (in 56 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1376,7 +1391,7 @@ Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
 ## noir
 
-[`films/sole-mates-shoes/film/noir.py`](films/sole-mates-shoes/film/noir.py) (in 22 films)
+[`films/sole-mates-shoes/film/noir.py`](films/sole-mates-shoes/film/noir.py) (in 23 films)
 
 Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's office, a rotary phone, the client, pearls, a badge, a fork, muzzle flashes.
 
@@ -1404,7 +1419,7 @@ Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's
 
 ## noise
 
-[`films/sole-mates-shoes/film/noise.py`](films/sole-mates-shoes/film/noise.py) (in 17 films)
+[`films/sole-mates-shoes/film/noise.py`](films/sole-mates-shoes/film/noise.py) (in 18 films)
 
 NOISE COMPLAINT: the people who were (or looked) too loud, the one-man band, two cops and their car, the library, papers, notebook, cricket, loading the revolver. MAKE[letter](d) builds a person; b bongos, c chips, l librarian, q mime, u loud look, h loud shirt, p bread, e elbows, k j cops, n the noisy man.
 
@@ -1535,7 +1550,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/sole-mates-shoes/film/oldcast.py`](films/sole-mates-shoes/film/oldcast.py) (in 42 films)
+[`films/sole-mates-shoes/film/oldcast.py`](films/sole-mates-shoes/film/oldcast.py) (in 43 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -1572,7 +1587,7 @@ Fight effects: gunfire, bullets sliced into sushi, glowing knife arcs, shock rin
 
 ## opinion
 
-[`films/sole-mates-shoes/film/opinion.py`](films/sole-mates-shoes/film/opinion.py) (in 18 films)
+[`films/sole-mates-shoes/film/opinion.py`](films/sole-mates-shoes/film/opinion.py) (in 19 films)
 
 SECOND OPINION: the wife in her bowl, Salandra, the experts, the hot dog vendor, and the places they work. Bowl(): a mixing bowl of spaghetti with a red hat and pearls, one empty to move. MAKE[letter]() builds a person. clinic, theatre, hall, couch, lab, pad, space, cart: the sets.
 
@@ -1755,7 +1770,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/sole-mates-shoes/film/people.py`](films/sole-mates-shoes/film/people.py) (in 52 films)
+[`films/sole-mates-shoes/film/people.py`](films/sole-mates-shoes/film/people.py) (in 53 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -1783,7 +1798,7 @@ The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuma
 
 ## pizza
 
-[`films/sole-mates-shoes/film/pizza.py`](films/sole-mates-shoes/film/pizza.py) (in 10 films)
+[`films/sole-mates-shoes/film/pizza.py`](films/sole-mates-shoes/film/pizza.py) (in 11 films)
 
 I SAW THAT: Eye Witness orders a pizza at Tony's, where the kitchen is open and he can see everything. MAKE[letter](d) builds a person: e Eye Witness, c the pizza cook, p Pig Man. pizza() builds the shop; title() the pizza box card. The things that move (the dough, the trash-can lid, the raccoon, spit, mud) are set per shot and played by extras().
 
@@ -1816,7 +1831,7 @@ I SAW THAT: Eye Witness orders a pizza at Tony's, where the kitchen is open and 
 
 ## place
 
-[`films/shrimp-dance/film/place.py`](films/shrimp-dance/film/place.py) (in 2 films)
+[`films/red-handed/film/place.py`](films/red-handed/film/place.py) (in 3 films)
 
 place.py : the street of The Shrimp Dance, by day, all made in code. stop() is the wide pavement with the bus stop; street(names) any other stretch. The pole has two signs: BUS, and one that says NO LOITERING, which has a poster taped over it. Boombox, bench, open manhole.
 
@@ -1833,7 +1848,7 @@ place.py : the street of The Shrimp Dance, by day, all made in code. stop() is t
 - class `Boombox()`, methods tick: an enormous one. Origin under its middle, faces -Y, .84 wide
 - `manhole(at, lid=None)`: an open manhole and its lid beside it
 - `sky(res, spp)`
-- `street(res, spp, names, ys=4.9, x=(-14, 14), near=False, mid=0.0, seed=2, props=True)`
+- `street(res, spp, names, ys=4.9, x=(-14, 14), near=False, mid=0.0, seed=2, props=True, hue=0)`
 - `stop(res, spp, near=False, hole=True)`
 
 ## places
@@ -1854,7 +1869,7 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 
 ## props
 
-[`films/sole-mates-shoes/film/props.py`](films/sole-mates-shoes/film/props.py) (in 47 films)
+[`films/sole-mates-shoes/film/props.py`](films/sole-mates-shoes/film/props.py) (in 48 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -1931,6 +1946,56 @@ Chez Bernard: a small candle-lit restaurant at night. Also the waiter, the bag o
 - `light()`
 - `chips()`: a pillow bag, 20 cm wide, standing, front to -Y
 - `waiter()`
+
+## rh
+
+[`films/red-handed/film/rh.py`](films/red-handed/film/rh.py) (in 1 films)
+
+rh.py : what RED-HANDED needs on top of the street: a crossing with its light, a colour chart, handprints, rugs that are carried, rolled, pulled and arrested, handcuffs, the emergency bag, sauce. Things that move take do=[thing(...)] in shots.py; each returns a function of R (film.py): R.fr pictures, R.T(f) seconds, R.key, R.hide, R.A people.
+
+- `M_(n, *a, **k)`
+- `picture(name, w, h, draw, mode='RGB', bg=(255, 255, 255))`
+- `hand(d, cx, cy, s, fill, spread=1.0, grow=0.0)`: an open hand, s = its height in pixels, thumb on the right
+- `imat(name, path, rough=0.5, emit=0.0, alpha=False)`
+- `board(name, w, h, m, nx=1, ny=1, parent=None)`: a picture standing up, facing -Y, its middle at the origin
+- `crossing(x0=-1.7, x1=1.7)`
+- `led(kind)`
+- `signal(at=(2.35, 2.45), states=((-9, 'hand'),), face=0, size=1.05, z=2.35, post=True)`: the light: states=((second, 'hand' or 'man'), ...)
+- `bounce(k=1.0)`: the near side of the street is in the shade: light that comes back from the sunny side
+- `chart_art(im, d)`
+- `chart()`
+- `showchart(who='j', S='Right', to=None, tilt=0.0, turn=0.0, size=1.0, t0=-9, t1=99)`: the chart in somebody's hand, facing the way to(t) says (a world point) or the way they face
+- `print_png(k)`
+- `pmat(col, k)`
+- `print_(at, n=(0, 0, 1), up=(0, 1, 0), size=0.24, col=ORANGE, k=0, mirror=False, parent=None, lift=0.006)`: a handprint: at a place, on a surface that faces n, fingers towards up
+- `prints(L, t0=None)`: many of them. L=[(at,n,up,size,colour)]; t0: second they show
+- `onbody(h, x, z, size=0.21, col=ORANGE, back=False, roll=0.0, bone='Spine2', k=1)`: a handprint on what somebody wears; x and z in the rest pose
+- `handcolor(h, col=ORANGE, amount=1.0, keys=None, R=None, wrist=0.05, part='body')`: both hands covered in something. keys=[(second, colour, amount), ...]
+- `red_art(im, d)`
+- `welcome_art(im, d)`
+- `persian_o(im, d)`
+- `rugmat(kind)`
+- `carpet(kind, at, W=1.9, D=1.25, yaw=0.0, z=WK, pull=None, lift=None, wave=1.0, t1=None)`: a rug on the ground; pull(t) metres it has been dragged along yaw, lift(t) how high that edge is held
+- `roll(kind, L=1.25, r=0.105)`: a rolled rug along Z, its middle at the origin
+- `underarm(kind, who='c', S='Left', L=1.2, off=(0.275, -0.02, -0.17), pitch=10, t0=-9, t1=99, r=0.095)`: a rolled rug carried under an arm
+- `standing(kind, at, z=WK, L=1.55, r=0.13, tilt=0.0, cuffs=True, path=None, turn=0.0)`: a rolled carpet on its end, in handcuffs. path(t) -> (x,y,bob) moves it
+- `mesh_torus(R0, r, m)`
+- `cuffsbetween(who='o', to=None, S='Right')`: handcuffs from somebody's wrist to a carpet
+- class `Mat_()`: the WELCOME mat: stiff, .96 by .62. e carries it; prints hang on it. Lying: face up
+- `welcome(M, prnts=(), t0=-9, t1=99, W=0.96, H=0.62)`: M(t,R) -> its matrix: X along the words, Z up the mat, faces -Y. prnts=[(x,z,colour,second,roll)]
+- `flat(at, yaw=0, z=WK, lift=0.026)`
+- `hot_png()`
+- `orange_png()`: the everyday bag, the colour of what is in it, so that nobody takes it for the hot one
+- `bagob(hot=False, full=1.0)`
+- `held(hot=False, who='c', S='Left', t0=-9, t1=99, size=1.22, full=1.0, off=(0.0, -0.02, 0.085), tip=None, face=None, yaw=0.0)`: a snack bag in a hand. tip(t): radians it is turned upside down
+- `snackbit(when, who='c', S='Right', hot=False)`: a Cheeto in the fingers while when(t)
+- `crumbs(t0, at, n=16, v=(0, 0, 1.4), spread=0.6, seed=1, hot=False, z=WK, size=1.8)`: Cheetos in the air, then on the ground
+- `smat()`
+- `pot()`
+- `blob(at, r, seed=1, z=None, flatk=0.1, parent=None)`: a puddle of sauce
+- `splash(t0, at, n=40, v=(0, 0, 3.0), spread=1.0, seed=2, z=WK, size=0.03)`
+- `sweat(who='c', L=((-0.055, 0.1, 0), (0.06, 0.08, 0.4), (-0.03, 0.125, 0.8), (0.035, 0.13, 0.2)), t0=0.0)`: drops that run down a face. L=(x, height over the mouth, second)
+- `dust(t0, at, n=14, seed=1, size=0.15, z=WK)`
 
 ## rider
 
@@ -2022,7 +2087,7 @@ ROOT CAUSE: the woods, the bullet tree, the hole, the roots and the pot they gro
 
 ## rugs
 
-[`films/sole-mates-shoes/film/rugs.py`](films/sole-mates-shoes/film/rugs.py) (in 8 films)
+[`films/sole-mates-shoes/film/rugs.py`](films/sole-mates-shoes/film/rugs.py) (in 9 films)
 
 RUG EXCHANGE, the commercial. The shop front from Rug Pull in daylight, its salesman (a loud suit and a loose toupee), and rugs that get pulled out from under people. MAKE[letter](d) builds a person: r the salesman, p Pig Man, g Granny, b the gym guy, s Shrimp Detective. book() is the end card, extras() plays the rugs.
 
@@ -2152,7 +2217,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/sole-mates-shoes/film/setpieces.py`](films/sole-mates-shoes/film/setpieces.py) (in 52 films)
+[`films/sole-mates-shoes/film/setpieces.py`](films/sole-mates-shoes/film/setpieces.py) (in 53 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -2193,7 +2258,7 @@ The sushi bar at night: hinoki counter, cedar walls, paper windows, lanterns. Me
 
 ## sets
 
-[`films/shrimp-dance/film/sets.py`](films/shrimp-dance/film/sets.py) (in 6 films)
+[`films/red-handed/film/sets.py`](films/red-handed/film/sets.py) (in 7 films)
 
 The country road (runs along X, the bike rides towards +X, the camera stays on the -Y side) and the city street with the shoe shop.
 
@@ -2279,7 +2344,7 @@ shout.py ASSETS : Tony's lines as a man who sells pizza by shouting. Kokoro says
 
 ## shrimp
 
-[`films/sole-mates-shoes/film/shrimp.py`](films/sole-mates-shoes/film/shrimp.py) (in 32 films)
+[`films/sole-mates-shoes/film/shrimp.py`](films/sole-mates-shoes/film/shrimp.py) (in 33 films)
 
 Detective Shrimp: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
 
@@ -2361,7 +2426,7 @@ songcheck.py [who ...] : two speech recognisers listen to the singers alone and 
 
 ## spag
 
-[`films/sole-mates-shoes/film/spag.py`](films/sole-mates-shoes/film/spag.py) (in 31 films)
+[`films/sole-mates-shoes/film/spag.py`](films/sole-mates-shoes/film/spag.py) (in 32 films)
 
 Shot things turn to spaghetti. Spag(objects or points, at, t0) : the victim stands for a moment as itself, made of noodles, then slumps into a pile with sauce and meatballs. Call .tick(t) before every picture. .top(t) is the height of the pile, so a hat can land on it.
 
@@ -2434,7 +2499,7 @@ MEGA MART: the returns desk, the wall of things people brought back, and the ais
 
 ## street
 
-[`films/sole-mates-shoes/film/street.py`](films/sole-mates-shoes/film/street.py) (in 41 films)
+[`films/sole-mates-shoes/film/street.py`](films/sole-mates-shoes/film/street.py) (in 42 films)
 
 The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags and Cheetos.
 
@@ -2453,7 +2518,9 @@ The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags 
 
 ## strip
 
-[`films/how-do-i-look/film/strip.py`](films/how-do-i-look/film/strip.py) (in 3 films)
+[`films/red-handed/film/strip.py`](films/red-handed/film/strip.py) (in 4 films)
+
+strip.py OUT.jpg COLS KIND SHOT... : the moving test as a sheet, every picture in order
 
 
 ## supers
@@ -2549,11 +2616,11 @@ Everything they try on. Each maker returns objects placed in the frame of Jack's
 
 ## town
 
-[`films/shrimp-dance/film/town.py`](films/shrimp-dance/film/town.py) (in 5 films)
+[`films/red-handed/film/town.py`](films/red-handed/film/town.py) (in 6 films)
 
 The street in Cranberry Hills: shop fronts on both sides of a road that can run downhill (towards +X), rugs, the lid, dust.
 
-- `town(x0, x1, k=0.0, names=None, near=True, seed=2, mid=0.0, props=True, ends=True, cars=())`: k: how far the road falls for every metre along +X. names: shop signs from the middle outwards, first one centred on x=mid
+- `town(x0, x1, k=0.0, names=None, near=True, seed=2, mid=0.0, props=True, ends=True, cars=(), hue=0)`: k: how far the road falls for every metre along +X. names: shop signs from the middle outwards, first one centred on x=mid
 - `goods(name, a, b, e, R)`: what the shop sells, in its window; all flat against the back
 - `hedge_end()`
 - `slab(L, W, T, cols, name, seed, sag=0.0, fr=0.05, layers=1)`: a folded rug, thick and soft: length along Y, width along X, bottom at z=0
@@ -2562,7 +2629,7 @@ The street in Cranberry Hills: shop fronts on both sides of a road that can run 
 
 ## troupe
 
-[`films/sole-mates-shoes/film/troupe.py`](films/sole-mates-shoes/film/troupe.py) (in 36 films)
+[`films/sole-mates-shoes/film/troupe.py`](films/sole-mates-shoes/film/troupe.py) (in 37 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -2648,7 +2715,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/sole-mates-shoes/film/uniform.py`](films/sole-mates-shoes/film/uniform.py) (in 28 films)
+[`films/sole-mates-shoes/film/uniform.py`](films/sole-mates-shoes/film/uniform.py) (in 29 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 
@@ -2747,7 +2814,7 @@ THE VOLUME 3 COMMERCIALS: Melikoi's office with a statue in it, Doreen's Diner, 
 
 ## veh
 
-[`films/sole-mates-shoes/film/veh.py`](films/sole-mates-shoes/film/veh.py) (in 18 films)
+[`films/sole-mates-shoes/film/veh.py`](films/sole-mates-shoes/film/veh.py) (in 19 films)
 
 Things to ride, in metres, front towards -Y, wheels on z=0. Each is a class with .root (an empty) and .roll(frame, metres).
 
@@ -2793,12 +2860,15 @@ voice.py: the same polish for every spoken line: less mud, more consonants, even
 
 ## voices
 
-[`films/shrimp-dance/film/voices.py`](films/shrimp-dance/film/voices.py) (in 5 films)
+[`films/red-handed/film/voices.py`](films/red-handed/film/voices.py) (in 6 films)
 
-voices.py KOKORO_FOLDER : the spoken lines made with Kokoro: Mr. Noon, Doreen, and stand-ins for Shrimp Detective until his ElevenLabs recording is here (cutvo.py replaces them).
+voices.py KOKORO_FOLDER [LINE...] : every spoken line of RED-HANDED, made with Kokoro (free, on this computer). Settings per character come from models/voices-kokoro.json, a little calmer or louder per line. c the Cheeto Clown, k the officer, j his partner, g Granny, z the Zebra, o Tony's cook. The first letter of a line's name is who says it.
 
-- `clean(s)`
-- `save(n, v)`
+- `cut(v, th=0.012)`
+- `world(v, lift, wide=1.0, eq=0.0)`
+- `press(y, k)`
+- `main()`
+- `merge()`
 
 ## wear
 
@@ -2887,7 +2957,7 @@ The dry meadow: a bathtub, a pipe, a standpipe with a gauge, and the well. Every
 
 ## zebra
 
-[`films/business-is-good/film/zebra.py`](films/business-is-good/film/zebra.py) (in 2 films)
+[`films/red-handed/film/zebra.py`](films/red-handed/film/zebra.py) (in 3 films)
 
 The zebra: a man-shaped zebra dressed as an over-the-top 1980s big shot. Giant fluffy purple striped coat, cane with a diamond gorilla head, giant glitzed aviators, gold helmet with a plume, chain with a medallion. zebra() -> person; cane() -> object, origin where the hand holds it Face keys: aa ee oo mm ff smile frown shock blink lid perk flat slip eyes_left eyes_right eyes_up eyes_down
 
@@ -2910,7 +2980,7 @@ The zebra: a man-shaped zebra dressed as an over-the-top 1980s big shot. Giant f
 
 ## zhead
 
-[`films/business-is-good/film/zhead.py`](films/business-is-good/film/zhead.py) (in 2 films)
+[`films/red-handed/film/zhead.py`](films/red-handed/film/zhead.py) (in 3 films)
 
 zhead.py: turns the Poly Haven horse bust (CC0) into the zebra's head once: even on both sides, a mouth that opens, stripes, and stores it in zhead.npz
 
