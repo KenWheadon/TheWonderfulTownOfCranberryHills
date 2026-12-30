@@ -563,3 +563,65 @@ Yeah, we like to [music] fart. We are
 the boys. We the boys.
 [music]
 >> I'd like to withdraw the complaint.
+
+## 61. Tony's Pizza (g3uEPWeSeF4)
+Tony's Pizza. Free spit with every
+order.
+Extra spin. Just ask. Floor pizza half
+price. No substitutions.
+>> One substitution.
+[music]
+
+## 62. Rug Exchange (I82GVPN9pF8)
+Rug exchange. Every rug pulled by hand.
+[music]
+Stand in the middle.
+We do the rest. Group [music] riots.
+All sales final.
+>> Rug poles are a crime.
+
+## 63. Dennis (2cFT-i-JQII)
+Did you do it? Can they prove it?
+[music]
+No evidence. I aged. No, the detective.
+>> Ruining a thread count this high, that's
+a crime.
+
+## 64. Farty Boys Promo (jV0Tp1NiFc8)
+Come down to the farty boys. You can
+become a farty boy.
+>> Boys
+boys.
+>> Farty boys.
+
+## 65. Lunch Run (aXkfbzeES8M)
+Sandwich today only
+bread.
+Bread.
+Mustard.
+Where's the meat?
+Oh, [gasps]
+I'm the ham.
+[groaning]
+One sandwich to me.
+I'm vegetarian.
+
+## 66. Hold the pastrami (ebBsmSc-hgM)
+[music]
+Is it good? Yes.
+I drove here.
+[music]
+Welcome.
+[music]
+Pastrarami [music] with nutmeg.
+Order up.
+More pastrami.
+So much pastrami.
+[music]
+>> [music]
+[music]
+>> salmon.
+[music]
+[music]
+Hm. No nutmeg.
+>> [music]

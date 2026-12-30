@@ -32,7 +32,8 @@
         40,
         45,
         48,
-        57
+        57,
+        65
       ],
       "id": 12,
       "name": "Cheeto Clown",
@@ -62,7 +63,8 @@
       "catchphrase": "",
       "episodeIds": [
         13,
-        14
+        14,
+        66
       ],
       "id": 28,
       "name": "Cyclops",
@@ -107,7 +109,8 @@
       "episodeIds": [
         16,
         25,
-        48
+        48,
+        63
       ],
       "id": 21,
       "name": "Dennis",
@@ -299,7 +302,8 @@
         37,
         36,
         38,
-        57
+        57,
+        65
       ],
       "id": 11,
       "name": "Manhole Man",
@@ -410,7 +414,9 @@
         40,
         54,
         58,
-        59
+        59,
+        62,
+        65
       ],
       "id": 7,
       "name": "Pig Man",
@@ -433,7 +439,11 @@
         50,
         51,
         55,
-        60
+        60,
+        61,
+        62,
+        63,
+        64
       ],
       "id": 3,
       "name": "Shrimp",
@@ -469,7 +479,8 @@
         17,
         18,
         19,
-        57
+        57,
+        66
       ],
       "id": 1,
       "name": "Sushi Man",
@@ -663,7 +674,9 @@
       "bio": "The ducks of Duck Date: Gary dispenses them, Denise is made of them, and the bottom one has a voice like gravel (ep. 15).",
       "catchphrase": "",
       "episodeIds": [
-        15
+        15,
+        65,
+        66
       ],
       "id": 14,
       "name": "Duck",
@@ -863,7 +876,8 @@
       "episodeIds": [
         7,
         34,
-        60
+        60,
+        64
       ],
       "id": 40,
       "name": "The Police",
@@ -1046,7 +1060,9 @@
       "catchphrase": "",
       "episodeIds": [
         11,
-        18
+        18,
+        62,
+        65
       ],
       "id": 67,
       "name": "Granny",
@@ -1060,7 +1076,9 @@
       "bio": "Bikes every day, at the gym; no help on a real tandem (ep. 11).",
       "catchphrase": "",
       "episodeIds": [
-        11
+        11,
+        62,
+        65
       ],
       "id": 68,
       "name": "Gym Guy",
@@ -1217,7 +1235,8 @@
       "episodeIds": [
         51,
         55,
-        60
+        60,
+        64
       ],
       "id": 79,
       "name": "The Noisy Man",
@@ -1315,7 +1334,8 @@
       "bio": "Cook at Tony's Pizza, where the kitchen can be seen from the counter and everything is seen. Spits on the dough, drops it in the mud puddle outside, fishes the first one back out of the trash, where a raccoon lives. Whether Tony is the cook or merely the name over the door is unconfirmed. (Film: I Saw That.)",
       "catchphrase": "",
       "episodeIds": [
-        58
+        58,
+        61
       ],
       "id": 86,
       "name": "Tony",
@@ -1323,6 +1343,34 @@
       "socialHandle": "",
       "status": "unconfirmed",
       "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Salesman at the Rug Exchange, in a loud suit and a loose hairpiece. Every rug pulled by hand, and he means it: Pig Man goes up feet first, then Granny, the gym guy and Pig Man all at once at the group rate. All sales are final. His hairpiece is a rug too, and it lands on the spaghetti. (Film: Rug Exchange.)",
+      "catchphrase": "Every rug pulled by hand!",
+      "episodeIds": [
+        62
+      ],
+      "id": 87,
+      "name": "The Rug Salesman",
+      "personality": "",
+      "socialHandle": "",
+      "status": "unconfirmed",
+      "visualNotes": "Loud suit, loose hairpiece.",
+      "voiceNotes": "Shouted, like local television."
+    },
+    {
+      "bio": "A businessman who ate one piece of Sushi Man's salmon and became a goat in a tie. \"I drove here.\" Spent the rest of the evening getting his car keys back, then drove home. The sign said customers may change. Name unconfirmed. (Film: Hold the Pastrami.)",
+      "catchphrase": "I drove here.",
+      "episodeIds": [
+        66
+      ],
+      "id": 88,
+      "name": "The Goat",
+      "personality": "",
+      "socialHandle": "",
+      "status": "unconfirmed",
+      "visualNotes": "A goat, in a tie.",
       "voiceNotes": ""
     }
   ],
@@ -2717,6 +2765,118 @@
       "title": "Farty Boys",
       "url": "https://www.youtube.com/watch?v=DeKok68u9dg&list=PLNmQumVO6xuE",
       "videoId": "DeKok68u9dg"
+    },
+    {
+      "characterIds": [
+        86,
+        3
+      ],
+      "film": "tonys-pizza",
+      "id": 61,
+      "number": 61,
+      "storyBits": "First of the commercials for the businesses that advertise in Shrimp Detective Volume 1. The spit from ep. 58 is now the selling point.",
+      "summary": "A twenty-second commercial. The cook bursts up from under his own counter and sells it all proudly: free spit with every order, extra spit — just ask — floor pizza half price, and no substitutions. Then Shrimp Detective comes in from the side, gun out. \"One substitution.\" The cook's paper hat lands on the spaghetti. (Film: Tony's Pizza.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Tony's Pizza",
+      "url": "https://www.youtube.com/watch?v=g3uEPWeSeF4&list=PLNmQumVO6xuE",
+      "videoId": "g3uEPWeSeF4"
+    },
+    {
+      "characterIds": [
+        87,
+        7,
+        67,
+        68,
+        3
+      ],
+      "film": "rug-exchange",
+      "id": 62,
+      "number": 62,
+      "storyBits": "Second Volume 1 advertiser commercial. The shop from ep. 4 in daylight; the ticker still says SHAG 0.00, PULLED. The salesman's hairpiece is also a rug.",
+      "summary": "A twenty-second commercial. A salesman in a loud suit and a loose hairpiece sells rugs that are pulled by hand, and he means it: stand in the middle, we do the rest. Pig Man goes up feet first, then Granny, the gym guy and Pig Man all at once at the group rate. All sales final. Shrimp Detective comes in from the side and names the crime: \"Rug pulls are a crime.\" The salesman's hairpiece lands on the spaghetti. (Film: Rug Exchange.)",
+      "threadIds": [
+        2,
+        11
+      ],
+      "title": "Rug Exchange",
+      "url": "https://www.youtube.com/watch?v=I82GVPN9pF8&list=PLNmQumVO6xuE",
+      "videoId": "I82GVPN9pF8"
+    },
+    {
+      "characterIds": [
+        21,
+        3
+      ],
+      "film": "dennis-attorney-at-law",
+      "id": 63,
+      "number": 63,
+      "storyBits": "Third Volume 1 advertiser commercial. Dennis ate Exhibits A through D in Rug Court (ep. 16); here that is what he sells.",
+      "summary": "A twenty-second commercial. Dennis, moth and defense lawyer, has one method: he eats the evidence. \"Did you do it? Can they prove it? No evidence? I ate it!\" A ski mask, a crowbar and the getaway car, before and after, and he gets rounder every time. Then he takes a bite out of the wrong trench coat — Shrimp Detective, only walking past in the background. \"Ruining a thread count this high? That's a crime.\" The card that says EXHIBIT D lands on the spaghetti. (Film: Dennis, Attorney at Law.)",
+      "threadIds": [
+        5,
+        11
+      ],
+      "title": "Dennis",
+      "url": "https://www.youtube.com/watch?v=2cFT-i-JQII&list=PLNmQumVO6xuE",
+      "videoId": "2cFT-i-JQII"
+    },
+    {
+      "characterIds": [
+        79,
+        40,
+        3
+      ],
+      "film": "farty-boys-promo",
+      "id": 64,
+      "number": 64,
+      "storyBits": "Promo for Farty Boys (ep. 60), filed as an episode because it is on the playlist. You can become a Farty Boy.",
+      "summary": "An eleven-second promo for ep. 60. \"Come down to the Farty Boys. You can become a Farty Boy.\" Five people twerk in a pink car that bounces twenty storeys high, past Shrimp Detective getting some air on the roof. He says nothing. His tail does. Nobody has stopped twerking. (Film: Farty Boys Promo.)",
+      "threadIds": [
+        11
+      ],
+      "title": "Farty Boys Promo",
+      "url": "https://www.youtube.com/watch?v=jV0Tp1NiFc8&list=PLNmQumVO6xuE",
+      "videoId": "jV0Tp1NiFc8"
+    },
+    {
+      "characterIds": [
+        7,
+        12,
+        11,
+        14,
+        67,
+        68
+      ],
+      "film": "lunch-run",
+      "id": 65,
+      "number": 65,
+      "storyBits": "Sequel to Tandem (ep. 11). Sandwich today only; Pig Man is the ham; the second head is vegetarian.",
+      "summary": "A billboard on a country road: a sandwich, today only. Pig Man grows two more legs — two seats, four legs, one pig — and collects one at full speed on the tandem. \"BREAD!\" Two toast-colored rugs yanked out from under the Cheeto Clown. \"BREAD!\" The lid clean off Manhole Man. \"MUSTARD!\" A duck. The duck has a question: \"Where's the meat?\" Pig Man looks at the duck. He looks at himself. \"OHHH. I'm the ham!\" In he goes, back legs still pedaling, a pig sandwich flying downhill past the sandwich shop while Granny and the gym guy watch. He cannot eat it, because he is in it. POP: a second head. \"One sandwich. TWO me!\" The second head is vegetarian. (Film: Lunch Run.)",
+      "threadIds": [],
+      "title": "Lunch Run",
+      "url": "https://www.youtube.com/watch?v=aXkfbzeES8M&list=PLNmQumVO6xuE",
+      "videoId": "aXkfbzeES8M"
+    },
+    {
+      "characterIds": [
+        1,
+        28,
+        88,
+        14
+      ],
+      "film": "hold-the-pastrami",
+      "id": 66,
+      "number": 66,
+      "storyBits": "Customers may change. Politeness increases the pastrami. The goat drives home.",
+      "summary": "A quiet standing sushi bar, late. The sign says PLEASE NOTE: CUSTOMERS MAY CHANGE, and they do — a businessman eats one piece of salmon and is a goat in a tie. \"I drove here.\" Then the blind Cyclops ducks in and politely asks for one salmon, hold the pastrami, but his words come out as pastrami, with nutmeg, and Sushi Man takes them as ingredients. \"Pastrami. With nutmeg. Order up.\" The more politely the Cyclops says no, the more pastrami there is, until the counter is full and there is a boat. \"So... much pastrami.\" To be polite he eats one piece. Poof: exactly the same, except his words now come out as salmon, and he finally gets his salmon. Hm. No nutmeg. In the background the goat gets his car keys back and drives home. (Film: Hold the Pastrami.)",
+      "threadIds": [
+        1
+      ],
+      "title": "Hold the pastrami",
+      "url": "https://www.youtube.com/watch?v=ebBsmSc-hgM&list=PLNmQumVO6xuE",
+      "videoId": "ebBsmSc-hgM"
     }
   ],
   "threads": [
@@ -2724,7 +2884,8 @@
       "description": "Judge Berber presides, Dennis the moth defends, and the Prosecutor suffers. Rug Court ends for lack of evidence, witness, and jury; Parking Court ends when the court loses standing, literally. (Scripts: Rug Court, No Standing.)",
       "episodeIds": [
         16,
-        25
+        25,
+        63
       ],
       "id": 5,
       "status": "confirmed",
@@ -2761,7 +2922,11 @@
         51,
         55,
         56,
-        60
+        60,
+        61,
+        62,
+        63,
+        64
       ],
       "id": 11,
       "status": "confirmed",
@@ -2775,7 +2940,8 @@
         17,
         18,
         19,
-        57
+        57,
+        66
       ],
       "id": 1,
       "status": "confirmed",
@@ -2842,7 +3008,8 @@
         17,
         25,
         45,
-        57
+        57,
+        62
       ],
       "id": 2,
       "status": "confirmed",
@@ -2859,16 +3026,6 @@
       "film": "market-price",
       "note": "Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.",
       "title": "Market Price"
-    },
-    {
-      "film": "hold-the-pastrami",
-      "note": "The blind Cyclops goes to Sushi Man's bar and politely asks him to hold the pastrami, but his words come out as pastrami, and Sushi Man takes them as ingredients. Magic sushi turns a businessman into a goat, who wants his car keys. Not on the playlist yet.",
-      "title": "Hold the Pastrami"
-    },
-    {
-      "film": "lunch-run",
-      "note": "Pig Man wants a sandwich, today only, so he collects one at full speed on the tandem: Cheeto Clown's rugs, Manhole Man's lid and a duck. He finds out he is the ham, and grows a second head to eat it, which is vegetarian. Not on the playlist yet.",
-      "title": "Lunch Run"
     }
   ]
 }
