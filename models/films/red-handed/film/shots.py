@@ -51,6 +51,7 @@ def P(at,yaw=0,**k):
 SMILE={'smile':[[0,.75]]}; STERN={'frown':[[0,.28]]}; WORRY={'shock':[[0,.6]],'sad':[[0,.4]]}
 # ---- sitting on the ground, legs out
 GSIT=float(os.environ.get('GSIT','.69'))     # Granny is shorter
+ZSIT=float(os.environ.get('ZSIT','.79'))
 TONYH=3
 def SITG(t,ph=0.,lean=8,open_=.02,drop=.79): return dict(hip=(0,-.16,-drop),pelvis=(-14,0,0),chest=(lean+1.2*sin(t*1.7+ph),0,1.5*sin(t*1.1+ph)),knee=.30,feet=dict(Left=(open_,.52,.055,12,-52),Right=(open_,.56,.055,14,-52)))
 def SITD(ph=0.,lean=8,drop=.79,**k): return dict(dance=lambda t:SITG(t,ph,lean,drop=drop),plant=False,floor=False,**k)
@@ -190,7 +191,7 @@ SH('Still orange',4.4,'Two-shot','The officers are there at once. The clown know
 SH('Under arrest',2.9,'Medium','The carpet stands up straight, in handcuffs. "Carpet, you are under arrest."',set=ST(*CARPETSHOP,cross=False,hue=4),vo=[('k_arrest',.40)],
    k=P((.62,3.2),332,hands=HANDS(pose((.05,.36,-.12),(-.5,.7,.2),(0,0,-1),60),pose((.16,.34,.16),(.05,.7,.7),(-.6,-.2,-.6),70,point=1)),look=at_(-.42,2.95,1.55),dance=TALK([.6,1.3,1.8]),stuck=[OPR]),do=[RH.prints(PZ),RH.standing('redc',(-.42,3.0),L=1.62,r=.135,turn=.1)],cam=dict(at=[[0,(.05,.45,1.42)],[2.9,(.05,.62,1.40)]],look=(.12,3.1,1.12),lens=30,focus='k'),board=[1.3])
 SH("Where it's going",3.9,'High two-shot','"That is my carpet!" "Not where it\'s going."',set=ST(*CARPETSHOP,cross=False,hue=4),vo=[('z_that',.25),('k_going',2.25)],
-   z=P((-.55,2.55),0,**ZL,hands=HANDS(pose((.42,.18,.20),(.8,.4,.3),(0,1,0),6),pose((.42,.18,.20),(.8,.4,.3),(0,1,0),6)),face={'frown':[[0,.6]],'shock':[[0,.4]],'lid':[[0,.1]]}),k=P((.72,3.95),348,hands=HANDS(HIPS,pose((.40,.12,-.06),(.8,.4,.2),(0,-.2,-1),30)),look=looks((0,(-.5,3.0,.4)),(3.3,(0,-1,1.5))),dance=TALK([2.5,3.0]),stuck=[OPR]),do=[RH.prints(PZ),RH.standing('redc',(.12,3.95),L=1.62,r=.135)],
+   z=P((-.72,2.95),20,**SITD(0,4,ZSIT),hands=HANDS([[0,pose((.30,.40,-.05),(.1,.8,.6),(0,0,1),8)],[1.55,LAP]],[[0,LAP]]),look=looks((0,(.9,2.0,1.35)),(1.7,(.8,3.4,1.5))),face={'frown':[[0,.6]],'shock':[[0,.4]],'lid':[[0,.1]]}),k=P((.72,3.95),348,hands=HANDS(HIPS,pose((.40,.12,-.06),(.8,.4,.2),(0,-.2,-1),30)),look=looks((0,(-.5,3.0,.4)),(3.3,(0,-1,1.5))),dance=TALK([2.5,3.0]),stuck=[OPR]),do=[RH.prints(PZ),RH.standing('redc',(.12,3.95),L=1.62,r=.135)],
    cam=dict(at=[[0,(-.10,-.05,1.95)],[3.9,(-.06,.20,1.90)]],look=(.0,3.45,.92),lens=28,fstop=11,focus=(0,3.2,.8)),board=[.9,2.9])
 # ================================================================ 5. an honest rug
 MATC=(.95,3.95)
@@ -223,7 +224,7 @@ CSIT=lambda **k:P(CK,0,**SITD(0,2),paint=[(0,RH.RED,1.)],**k)
 SH('He took my mat',2.2,'Medium','He sits up in it. "He took my mat!" Both hands in the air, and both of them red.',set=ST(*TONY,cross=False,hue=3),vo=[('o_mat',.40)],
    o=CSIT(hands=HANDS([[0,pose((.36,.12,-.45),(.3,.8,-.3),(0,0,-1),10)],[.28,COOKUP]],[[0,pose((.36,.12,-.45),(.3,.8,-.3),(0,0,-1),10)],[.28,COOKUP]]),look=at_(.5,-1,1.5),face={'manic':[[0,.8]],'shock':[[0,.5]]}),do=[lambda R:SAUCE(R),potdown],cam=dict(at=[[0,(.05,.35,1.15)],[2.2,(.05,.75,1.12)]],look=(.08,3.45,.86),lens=31,focus='o'),board=[1.1])
 SH("That's red",2.0,'Close-up','The chart comes in next to one of them. "That\'s red."',set=ST(*TONY,cross=False,hue=3),vo=[('j_red3',.55)],
-   o=CSIT(hands=HANDS(COOKUP,COOKUP),look=looks((0,(.75,2.6,1.35)),(1.2,(.2,-1,1.4))),face={'manic':[[0,.3]],'shock':[[0,.9]]}),j=P((1.28,3.55),62,dance=lambda t:dict(hip=(0,-.12,-.10),pelvis=(18,0,0),chest=(36,0,0),knee=.4),hands=HANDS(HANG,HANG,extra=reach('Right',(.66,2.86,1.02))),look=at_(.4,3.1,1.2)),do=[lambda R:SAUCE(R),RH.showchart('j','Right',(.7,-3,1.1),size=.78)],
+   o=CSIT(hands=HANDS(COOKUP,COOKUP),look=looks((0,(.75,2.6,1.35)),(1.2,(.2,-1,1.4))),face={'manic':[[0,.3]],'shock':[[0,.9]]}),j=P((1.10,3.50),62,dance=lambda t:dict(hip=(0,-.16,-.30),pelvis=(18,0,0),chest=(34,0,0),knee=.7),hands=HANDS(HANG,HANG,extra=reach('Right',(.60,2.86,.66))),look=at_(.2,2.9,1.0)),do=[lambda R:SAUCE(R),RH.showchart('j','Right',(.7,-3,1.1),size=.78)],
    cam=dict(at=[[0,(.38,1.00,1.22)],[2.0,(.38,1.10,1.22)]],look=(.42,3.2,1.12),lens=33,fstop=11,focus=(.4,3.1,1.1)),board=[1.0])
 SH('Red handed',5.0,'Medium wide','"Red handed." Click. "It\'s only sauce!" "It\'s red."',set=ST(*TONY,cross=False,hue=3),vo=[('k_handed',.40),('o_its',2.05),('j_its',3.60)],
    o=P((0.,3.35),0,hands=HANDS([[0,COOKUP],[1.2,pose((.02,.36,-.10),(-.4,.9,.1),(-.8,0,-.3),30)]],[[0,COOKUP],[1.2,pose((.02,.34,-.14),(-.4,.9,.1),(-.8,0,-.3),30)]],d=.18),look=looks((0,(.8,3.2,1.6)),(2.0,(-.8,3.0,1.6))),face={'manic':[[0,.6]],'shock':[[0,.5]]},dance=TALK([2.3,2.7],0,1.8),paint=[(0,RH.RED,1.)]),
