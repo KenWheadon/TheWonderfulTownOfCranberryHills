@@ -161,7 +161,8 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The gnome who speaks | `bm_fable` | .95 | +7 | final-form |
 | Spaghetti Hands | `am_michael` | .70 to .88 | | spaghetti-hands, final-form |
 | The cop | `am_onyx` | .86 | | spaghetti-hands |
-| Bean Can Woman | `af_heart` | .80 to .92 | | bean-can-woman, final-form |
+| Bean Can Woman | `af_heart` | .80 to .92 | | bean-can-woman, final-form, not-beans |
+| Barb, checkout 1 | `af_sarah` | .86 | -1 | not-beans |
 | Her husband | `am_puck` | .95 | | bean-can-woman |
 | Channel 8 News Anchor | `bm_george` | .86 to .92 | | bean-can-woman, final-form |
 | Old lady at the crossing | `bf_isabella` | .72 | | the-other-side |

@@ -21,11 +21,11 @@ Each entry gives the code that builds the character and the film to copy it from
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
 | Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh |
 | The Snail | `snail.Snail`, what he steals `loot.py` | business-is-good |
-| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good |
+| The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good, not-beans |
 | Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh |
 | Blind Cyclops | `cyclops.cyclops()` | second-opinion |
 | Daniel | `cast.json`, built by `character.Human` | mane-street |
-| Unicorn | `unicorn.py`, mesh in `assets/shared/unicorn.npz` | mane-street |
+| Unicorn | `unicorn.py`, mesh in `assets/shared/unicorn.npz` | mane-street; as a customer, not-beans |
 
 ## One film so far
 
@@ -44,7 +44,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Rug Exchange salesman, plaid suit and loose hairpiece | `rugs.MAKE['r']`, hairpiece `rugs.toupee()` | rug-exchange |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
-| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance |
+| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and shops in not-beans |
 | Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo |
 | The cricket | `noise.cricket()` | noise-complaint |
 | The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
@@ -102,7 +102,8 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 | Tracksuit Crab as a gummy bear | `bear.BearCrab` | final-form |
 | Manhole Man, called Sewer Man here | `cast2.SewerMan` | final-form |
 | Gnomes | `cast2.Gnomes`, `cast2.Gnome` | final-form |
-| Bean Can Woman | `cast2.Clerk`; in the bathroom, `bath.py` and `cast.make_woman()` | final-form; bean-can-woman |
+| Bean Can Woman | `cast2.Clerk`; in the bathroom, `bath.py` and `cast.make_woman()`; in her can and a shower cap, `cast3.beanlady()` | final-form; bean-can-woman; not-beans |
+| Barb, checkout 1 at Mane Street Market | `cast3.barb()` | not-beans |
 | Channel 8 News Anchor | `cast2.Anchor` | final-form |
 | Spaghetti Hands in a polo shirt | `chars.make_man()`, `noodles.Noodles`; as the notary, `cast2.Notary` | spaghetti-hands; final-form |
 | The cop | `chars.make_cop()` | spaghetti-hands |

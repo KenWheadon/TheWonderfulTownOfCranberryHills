@@ -1430,6 +1430,7 @@ Episodes: 4, 16, 17, 25, 45, 57, 62
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
 - [How Do I Look?](../models/films/how-do-i-look/): The blind Cyclops needs one clean shirt, and Madame Hem's shop has a runway where the fitting rooms should be. Every time he asks Eye Witness "How do I look?", the question comes out as pastrami and ruins the outfit. One tear floods the shop, and a snail gets away with a suit. Not on the playlist yet.
 - [The Shrimp Dance](../models/films/shrimp-dance/): Shrimp Detective tries to start a dance craze at a bus stop, and the whole town joins in, because his calls are the things he shouts at suspects. Then his poster falls off the sign under it: NO LOITERING. He has to shoot his whole troupe on the beat. Mr. Noon, who really is waiting for the bus, is left. Not on the playlist yet.
+- [Not Beans](../models/films/not-beans/): The Zebra needs a padlock, because somebody could be in his house. The till at Mane Street Market reads his stripes as beans, 1.99, and he isn't paying for himself. He goes on the shelf, under a rug the Bean Can Woman puts over him, and then down to forty nine cents. In the dark he is sure of one thing: nobody's in his house. Then the Unicorn comes in with a hundred dollars and a can opener. Not on the playlist yet.
 
 ## Continuity desk
 
