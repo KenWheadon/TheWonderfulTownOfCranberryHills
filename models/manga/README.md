@@ -10,10 +10,10 @@
 | 6 | [Second Opinion](second-opinion-chapter-6.pdf) | [second-opinion](../films/second-opinion/) |
 | 7 | [Noise Complaint](noise-complaint-chapter-7.pdf) | [noise-complaint](../films/noise-complaint/) |
 | 8 | [Root Cause](root-cause-chapter-8.pdf) | [root-cause](../films/root-cause/) |
-| 9 | [Market Price](market-price-chapter-9-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [market-price](../films/market-price/) |
-| 10 | [Crime of Fashion](crime-of-fashion-chapter-10-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [storyboard](source/film10/storyboard/), no film |
-| 11 | [Joy Ride](joy-ride-chapter-11-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | no film |
-| 12 | [Bench Warrant](bench-warrant-chapter-12-rough.pdf), script and rough pages. Approved; the 300 dpi pages are not made yet | [timed storyboard](source/film12/storyboard/bench-warrant-storyboard.mp4), no film |
+| 9 | [Market Price](pages/market-price/), finished pages at 300 dpi. [Script and rough pages](market-price-chapter-9-rough.pdf) | [market-price](../films/market-price/) |
+| 10 | [Crime of Fashion](pages/crime-of-fashion/), finished pages at 300 dpi. [Script and rough pages](crime-of-fashion-chapter-10-rough.pdf) | [storyboard](source/film10/storyboard/), no film |
+| 11 | [Joy Ride](pages/joy-ride/), finished pages at 300 dpi. [Script and rough pages](joy-ride-chapter-11-rough.pdf) | no film |
+| 12 | [Bench Warrant](pages/bench-warrant/), finished pages at 300 dpi. [Script and rough pages](bench-warrant-chapter-12-rough.pdf) | [timed storyboard](source/film12/storyboard/bench-warrant-storyboard.mp4), no film |
 | 13 | [Smoking Gun](smoking-gun-chapter-13-rough.pdf), script and rough pages, the first chapter of Volume 3. Waiting for notes | no film |
 | 14 | [Shell Game](shell-game-chapter-14-rough.pdf), script and rough pages, the second chapter of Volume 3. Waiting for notes | no film |
 | 15 | [Tunnel Vision](tunnel-vision-chapter-15-rough.pdf), script and rough pages, the third chapter of Volume 3. Waiting for notes | no film |

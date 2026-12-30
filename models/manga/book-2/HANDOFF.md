@@ -5,16 +5,16 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
 ## Done
 
 - The branch holds main as of `11cee40` with Volume 1's book build merged in, and everything for this book in `models/manga/book-2/`. Main has since gained a wiki update (`6f9d7a1`), not merged here; it touches no manga.
-- A plan for six chapters (7 to 12) and a bonus comic: 296 pages for now, in `build/plan.py`.
+- A plan for six chapters (7 to 12) and a bonus comic: 298 pages, the last one blank, in `build/plan.py`.
 - Chapters 7, Noise Complaint (book pages 5-48), and 8, Root Cause (49-90), are in. 23 of their pages are lettered again in `chapters/` so whole balloons stay inside KDP's safe area. The originals in `../pages/` are untouched.
 - Drawn new for this book: title, copyright form, contents, splash, two case report pages, two classified ad pages with ten pictures, spaghetti tally, two residents pages, the line-up spread, teaser, thank you, two pages on noises. The author page is Volume 1's, used as it is.
-- Chapters 9, Market Price (91-126), 11, Joy Ride (171-215), and 12, Bench Warrant (217-253), are in, in their approved rough pages, taken from the rough PDFs by `build/rough.py`. Finished pages in `../pages/market-price/`, `../pages/joy-ride/` and `../pages/bench-warrant/` replace them by themselves.
-- Chapter 10, Crime of Fashion (129-169), is in the same way, and so are its people: splash, line-up, a third residents page (288), tally, case report, sound guide. New pictures: `build/book_panels10.py`.
-- No slot is open any more. The review PDF (all 296 pages) was looked through as small page images. The PDF is not in the repository; the command below makes it in seconds.
+- Chapters 9 to 12 (91-126, 129-169, 171-215, 217-253) are in, finished at 300 dpi, from `../pages/`. Their inked pictures are in `../print-art/`.
+- The people of chapter 10 are on the extra pages: splash, line-up, a third residents page (288), tally, case report, sound guide. New pictures: `build/book_panels10.py`.
+- No slot is open any more. The review PDF was looked through as small page images. The PDF is not in the repository; the command below makes it in seconds.
 
 ## Half done
 
-- Chapters 9 to 12 are rough pages. The 300 dpi pages wait for Ken's word.
+- Nothing in the drawing. Every page is at print size and no words stand in the bleed area (December 30).
 - Ken has the first review copy (December 29). His notes so far: page 1 is him slurping a noodle, and a cover wrap with the bongo player and the mime. Both done. Every new joke is a draft.
 
 ## Run it again
@@ -26,17 +26,19 @@ Written December 29, 2026, for whoever picks the book up next. Branch: `shrimp-d
     python build/lineup.py                        # the line-up spread
     python build/letter.py                        # chapter pages lettered for the book
     python ads/ads.py                             # the classifieds
-    python build/build.py review.pdf 78 34        # the one light review copy, under 20 MB for a phone
+    python build/build.py review.pdf 78 34        # the light review copy, under 20 MB for a phone
+    python build/build.py print.pdf 300 88        # the print file for KDP, about 490 MB
+    python build/edges.py FONT.otf                # words in the pictures that cross the safe line
     python build/sheet.py out.jpg 8 220 pages/*.png   # contact sheet, for checking
 
 `build.py` refuses 300 dpi while a slot is open or a chapter is still rough. Rendering new pictures needs `bpy==5.3.1` and the steps in `TODO.md`. The inked pictures are all in `print-art/` and `ads/art/`; the raw Blender buffers behind them were too big to keep (about 2 GB) and come back by running those steps.
 
 ## Left to do
 
-1. Chapter 10 (nothing in yet): lay it in as `TODO.md`, Adding a chapter, says. Chapters 9, 11 and 12: the 300 dpi render, when Ken asks for it.
+1. Chapters 9 to 12 at 300 dpi: done December 30.
 2. The bonus comic, Farty Boys, is in (December 29).
 3. Fill the gaps listed above.
-4. Show Ken the review PDF. After his okay: the 300 dpi interior, then the cover in `cover/` again (first version made December 29), whose spine width depends on the final page count.
+4. Show Ken the finished book. If the page count changes, run `cover/cover.py` again.
 5. Check the copyright year before print.
 
 ## Ken's rules

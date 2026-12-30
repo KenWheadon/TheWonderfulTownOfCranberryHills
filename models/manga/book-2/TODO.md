@@ -5,13 +5,13 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 ## Where it stands
 
 - Six chapters planned, 7 to 12, then a bonus comic. **7, Noise Complaint, and 8, Root Cause, are in.**
-- **9, Market Price, 11, Joy Ride, and 12, Bench Warrant, are in, in their approved rough pages** (Ken asked for them, December 29). `build/rough.py` takes them out of the rough PDFs. The finished 300 dpi pages wait for Ken's word and replace the rough ones by themselves once they are in `../pages/market-price/`, `../pages/joy-ride/` and `../pages/bench-warrant/`.
-- **10, Crime of Fashion, is in, in its approved rough pages** (Ken approved it and asked for it here, December 29). Every chapter is in now. He also asked for its people on the extra pages: the man in the barrel, the bait in the tie, the Fashion Police.
+- **9, Market Price, 11, Joy Ride, and 12, Bench Warrant, are in, finished at 300 dpi** (Ken asked for the print run on December 29; done December 30, 2026).
+- **10, Crime of Fashion, is in, finished at 300 dpi** (Ken approved it and asked for it here, December 29). Every chapter is in now. He also asked for its people on the extra pages: the man in the barrel, the bait in the tie, the Fashion Police.
 - Chapters 11 (Joy Ride) and 12 (Bench Warrant) carry on as comics without a film first. From the next story on: storyboard, then film, then graphic novel. (Ken, December 29)
 - The bonus comic, **Farty Boys**, is in (December 29): 31 pages. Its last page is only the credit, so it is left out.
-- A first cover wrap is in `cover/`, for the planned 296 pages. No 300 dpi render of the inside. One light review PDF only.
+- The cover wrap is in `cover/`, for 298 pages. The 300 dpi inside is built with the command in HANDOFF.md; it is about 490 MB, so it is not in git.
 
-## Page plan: 296 pages for now
+## Page plan: 298 pages
 
 `python build/plan.py` prints it. No length is assumed any more.
 
@@ -23,14 +23,14 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | 4 | Splash: Welcome back to Cranberry Hills | draft; now with the man in the barrel, the man in the tie and the Fashion Police (Ken, December 29) |
 | 5-48 | Ch 7 Noise Complaint, 44 pages | in |
 | 49-90 | Ch 8 Root Cause, 42 pages | in |
-| 91-126 | Ch 9 Market Price, 36 pages | in, rough pages |
+| 91-126 | Ch 9 Market Price, 36 pages | in, 300 dpi |
 | 127 | Case reports 7, 8, 9 | draft |
 | 128 | They looked loud: the four from chapter 7, on the line-up's wall | draft; Ken asked for them on the blank page (December 29). Drawn by `build/lineup.py` |
-| 129-169 | Ch 10 Crime of Fashion, 41 pages | in, rough pages |
+| 129-169 | Ch 10 Crime of Fashion, 41 pages | in, 300 dpi |
 | 170 | Classifieds, evening edition | draft |
-| 171-215 | Ch 11 Joy Ride, 45 pages | in, rough pages |
+| 171-215 | Ch 11 Joy Ride, 45 pages | in, 300 dpi |
 | 216 | Classifieds, weekend edition | draft |
-| 217-253 | Ch 12 Bench Warrant, 37 pages | in, rough pages |
+| 217-253 | Ch 12 Bench Warrant, 37 pages | in, 300 dpi |
 | 254 | Spaghetti tally | counted, chapters 7 to 12: 20 and all the criminals |
 | 255-285 | Bonus: Farty Boys, 31 pages | in |
 | 286-287 | Noisy residents of Cranberry Hills | full; Salandra took the last place |
@@ -40,7 +40,9 @@ The second collected book (KDP paperback, 7 x 10 in), in the shape of [Volume 1]
 | 292 | Teaser | draft, from Ken's idea for Volume 3: he gets to the bottom of Cranberry Hills, why the residents are the way they are (December 29) |
 | 293 | About the author | Volume 1's page, used as it is |
 | 294-295 | How loud is that noise? (sound guide) | page numbers read from the chapters' lettering; two noises from chapter 10 |
-| 296 | Thank you | draft; the last page was blank before. It says "some of the cases" started as films, because 10, 11 and 12 did not |
+| 296 | Personals, eight small ads by people from the book | draft jokes; Ken asked for a bonus page so that the last page can be blank (December 29). `ads/ads.py 3` |
+| 297 | Thank you | draft. It says "some of the cases" started as films, because 10, 11 and 12 did not |
+| 298 | Blank | Ken: the very last page stays blank |
 
 ## Adding a chapter
 
@@ -61,9 +63,9 @@ In `chapters/`, made by `build/letter.py`; the chapter files themselves are unto
 
 In Farty Boys, pages 256, 257, 258 and 285 are lettered again for the same reason: whole balloons inside the safe line.
 
-Chapter 9's last page (126) has lost its end note too: `rough-fix/market-price/35.png` replaces the rough page. When the finished art of chapter 9 is here, run `build/letter.py 9`; a small stray curve on his coat, low in the middle, comes out from under the note and can be painted white. Chapter 10's last page (169) is without its note in `rough-fix/crime-of-fashion/40.png`. Chapters 11 and 12 have no end note.
+The end notes are gone from the last pages of chapter 9 (126) and chapter 10 (169): `build/letter.py 9` and `10`.
 
-Chapters 9 to 12 come from their rough PDFs, so they are not lettered again yet. In chapter 10 some of the Japanese sound effects on full pages stand a little over the safe line; the words are inside. Check the safe line when their finished pages arrive: add them to `build/letter.py` if needed. Their pictures on the contents, case reports and residents are cut from rough pages (`page:` in `build/pages.py`); change them to inked pictures then.
+Chapters 9 to 12 are lettered with the safe area built in: balloons, words and sound effects, the Japanese ones too, with their white edge (`../source/film/page.py`). Shop signs and other words in the pictures of any chapter: `build/edges.py` finds the ones that cross the safe line and takes them out of the book's copy of the page (32, 50, 57 and 278). For chapters 9 to 12 `../source/film/comic.py` hides such signs while drawing.
 
 ## Files
 

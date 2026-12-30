@@ -1,19 +1,15 @@
 {
- "total": 296,
- "in_this_pdf": 296,
+ "total": 298,
+ "in_this_pdf": 298,
  "open_slots": [],
- "rough": [
-  "Market Price",
-  "Crime of Fashion",
-  "Joy Ride",
-  "Bench Warrant"
- ],
+ "rough": [],
  "numbers": {
   "no number": 3,
-  "number": 17,
+  "number": 18,
   "none": 19,
-  "busy": 63,
-  "ok": 194
+  "busy": 64,
+  "ok": 193,
+  "blank": 1
  },
  "pages": [
   {
@@ -269,7 +265,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "noise-complaint",
-   "file": "pages/noise-complaint/27.png",
+   "file": "book-2/chapters/noise-complaint/27.png",
    "number": "busy"
   },
   {
@@ -413,7 +409,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "root-cause",
-   "file": "pages/root-cause/01.png",
+   "file": "book-2/chapters/root-cause/01.png",
    "number": "ok"
   },
   {
@@ -469,7 +465,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "root-cause",
-   "file": "pages/root-cause/08.png",
+   "file": "book-2/chapters/root-cause/08.png",
    "number": "ok"
   },
   {
@@ -741,7 +737,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/00.png",
+   "file": "pages/market-price/00.png",
    "number": "ok"
   },
   {
@@ -749,7 +745,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/01.png",
+   "file": "pages/market-price/01.png",
    "number": "ok"
   },
   {
@@ -757,7 +753,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/02.png",
+   "file": "pages/market-price/02.png",
    "number": "busy"
   },
   {
@@ -765,7 +761,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/03.png",
+   "file": "pages/market-price/03.png",
    "number": "ok"
   },
   {
@@ -773,7 +769,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/04.png",
+   "file": "pages/market-price/04.png",
    "number": "ok"
   },
   {
@@ -781,7 +777,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/05.png",
+   "file": "pages/market-price/05.png",
    "number": "ok"
   },
   {
@@ -789,7 +785,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/06.png",
+   "file": "pages/market-price/06.png",
    "number": "busy"
   },
   {
@@ -797,7 +793,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/07.png",
+   "file": "pages/market-price/07.png",
    "number": "ok"
   },
   {
@@ -805,7 +801,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/08.png",
+   "file": "pages/market-price/08.png",
    "number": "ok"
   },
   {
@@ -813,7 +809,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/09.png",
+   "file": "pages/market-price/09.png",
    "number": "ok"
   },
   {
@@ -821,7 +817,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/10.png",
+   "file": "pages/market-price/10.png",
    "number": "ok"
   },
   {
@@ -829,7 +825,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/11.png",
+   "file": "pages/market-price/11.png",
    "number": "ok"
   },
   {
@@ -837,7 +833,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/12.png",
+   "file": "pages/market-price/12.png",
    "number": "ok"
   },
   {
@@ -845,7 +841,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/13.png",
+   "file": "pages/market-price/13.png",
    "number": "busy"
   },
   {
@@ -853,7 +849,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/14.png",
+   "file": "pages/market-price/14.png",
    "number": "ok"
   },
   {
@@ -861,7 +857,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/15.png",
+   "file": "pages/market-price/15.png",
    "number": "ok"
   },
   {
@@ -869,7 +865,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/16.png",
+   "file": "pages/market-price/16.png",
    "number": "none"
   },
   {
@@ -877,7 +873,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/17.png",
+   "file": "pages/market-price/17.png",
    "number": "ok"
   },
   {
@@ -885,7 +881,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/18.png",
+   "file": "pages/market-price/18.png",
    "number": "ok"
   },
   {
@@ -893,7 +889,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/19.png",
+   "file": "pages/market-price/19.png",
    "number": "ok"
   },
   {
@@ -901,7 +897,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/20.png",
+   "file": "pages/market-price/20.png",
    "number": "ok"
   },
   {
@@ -909,7 +905,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/21.png",
+   "file": "pages/market-price/21.png",
    "number": "none"
   },
   {
@@ -917,7 +913,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/22.png",
+   "file": "pages/market-price/22.png",
    "number": "ok"
   },
   {
@@ -925,7 +921,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/23.png",
+   "file": "pages/market-price/23.png",
    "number": "ok"
   },
   {
@@ -933,7 +929,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/24.png",
+   "file": "pages/market-price/24.png",
    "number": "ok"
   },
   {
@@ -941,7 +937,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/25.png",
+   "file": "pages/market-price/25.png",
    "number": "busy"
   },
   {
@@ -949,7 +945,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/26.png",
+   "file": "pages/market-price/26.png",
    "number": "ok"
   },
   {
@@ -957,7 +953,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/27.png",
+   "file": "pages/market-price/27.png",
    "number": "ok"
   },
   {
@@ -965,7 +961,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/28.png",
+   "file": "pages/market-price/28.png",
    "number": "busy"
   },
   {
@@ -973,7 +969,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/29.png",
+   "file": "pages/market-price/29.png",
    "number": "busy"
   },
   {
@@ -981,7 +977,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/30.png",
+   "file": "pages/market-price/30.png",
    "number": "ok"
   },
   {
@@ -989,7 +985,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/31.png",
+   "file": "pages/market-price/31.png",
    "number": "ok"
   },
   {
@@ -997,7 +993,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/32.png",
+   "file": "pages/market-price/32.png",
    "number": "ok"
   },
   {
@@ -1005,7 +1001,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/33.png",
+   "file": "pages/market-price/33.png",
    "number": "ok"
   },
   {
@@ -1013,7 +1009,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/34.png",
+   "file": "pages/market-price/34.png",
    "number": "ok"
   },
   {
@@ -1021,7 +1017,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "market-price",
-   "file": "book-2/rough/market-price/35.png",
+   "file": "book-2/chapters/market-price/35.png",
    "number": "none"
   },
   {
@@ -1045,7 +1041,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/00.png",
+   "file": "pages/crime-of-fashion/00.png",
    "number": "none"
   },
   {
@@ -1053,7 +1049,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/01.png",
+   "file": "pages/crime-of-fashion/01.png",
    "number": "ok"
   },
   {
@@ -1061,7 +1057,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/02.png",
+   "file": "pages/crime-of-fashion/02.png",
    "number": "busy"
   },
   {
@@ -1069,7 +1065,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/03.png",
+   "file": "pages/crime-of-fashion/03.png",
    "number": "busy"
   },
   {
@@ -1077,7 +1073,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/04.png",
+   "file": "pages/crime-of-fashion/04.png",
    "number": "ok"
   },
   {
@@ -1085,7 +1081,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/05.png",
+   "file": "pages/crime-of-fashion/05.png",
    "number": "ok"
   },
   {
@@ -1093,7 +1089,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/06.png",
+   "file": "pages/crime-of-fashion/06.png",
    "number": "none"
   },
   {
@@ -1101,7 +1097,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/07.png",
+   "file": "pages/crime-of-fashion/07.png",
    "number": "ok"
   },
   {
@@ -1109,7 +1105,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/08.png",
+   "file": "pages/crime-of-fashion/08.png",
    "number": "none"
   },
   {
@@ -1117,7 +1113,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/09.png",
+   "file": "pages/crime-of-fashion/09.png",
    "number": "ok"
   },
   {
@@ -1125,7 +1121,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/10.png",
+   "file": "pages/crime-of-fashion/10.png",
    "number": "busy"
   },
   {
@@ -1133,7 +1129,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/11.png",
+   "file": "pages/crime-of-fashion/11.png",
    "number": "ok"
   },
   {
@@ -1141,7 +1137,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/12.png",
+   "file": "pages/crime-of-fashion/12.png",
    "number": "ok"
   },
   {
@@ -1149,7 +1145,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/13.png",
+   "file": "pages/crime-of-fashion/13.png",
    "number": "busy"
   },
   {
@@ -1157,7 +1153,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/14.png",
+   "file": "pages/crime-of-fashion/14.png",
    "number": "ok"
   },
   {
@@ -1165,7 +1161,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/15.png",
+   "file": "pages/crime-of-fashion/15.png",
    "number": "ok"
   },
   {
@@ -1173,7 +1169,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/16.png",
+   "file": "pages/crime-of-fashion/16.png",
    "number": "ok"
   },
   {
@@ -1181,7 +1177,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/17.png",
+   "file": "pages/crime-of-fashion/17.png",
    "number": "ok"
   },
   {
@@ -1189,7 +1185,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/18.png",
+   "file": "pages/crime-of-fashion/18.png",
    "number": "none"
   },
   {
@@ -1197,7 +1193,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/19.png",
+   "file": "pages/crime-of-fashion/19.png",
    "number": "ok"
   },
   {
@@ -1205,7 +1201,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/20.png",
+   "file": "pages/crime-of-fashion/20.png",
    "number": "ok"
   },
   {
@@ -1213,7 +1209,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/21.png",
+   "file": "pages/crime-of-fashion/21.png",
    "number": "none"
   },
   {
@@ -1221,7 +1217,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/22.png",
+   "file": "pages/crime-of-fashion/22.png",
    "number": "ok"
   },
   {
@@ -1229,15 +1225,15 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/23.png",
-   "number": "ok"
+   "file": "pages/crime-of-fashion/23.png",
+   "number": "busy"
   },
   {
    "page": 153,
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/24.png",
+   "file": "pages/crime-of-fashion/24.png",
    "number": "ok"
   },
   {
@@ -1245,7 +1241,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/25.png",
+   "file": "pages/crime-of-fashion/25.png",
    "number": "ok"
   },
   {
@@ -1253,7 +1249,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/26.png",
+   "file": "pages/crime-of-fashion/26.png",
    "number": "ok"
   },
   {
@@ -1261,7 +1257,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/27.png",
+   "file": "pages/crime-of-fashion/27.png",
    "number": "ok"
   },
   {
@@ -1269,7 +1265,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/28.png",
+   "file": "pages/crime-of-fashion/28.png",
    "number": "ok"
   },
   {
@@ -1277,7 +1273,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/29.png",
+   "file": "pages/crime-of-fashion/29.png",
    "number": "ok"
   },
   {
@@ -1285,7 +1281,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/30.png",
+   "file": "pages/crime-of-fashion/30.png",
    "number": "ok"
   },
   {
@@ -1293,7 +1289,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/31.png",
+   "file": "pages/crime-of-fashion/31.png",
    "number": "ok"
   },
   {
@@ -1301,7 +1297,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/32.png",
+   "file": "pages/crime-of-fashion/32.png",
    "number": "ok"
   },
   {
@@ -1309,7 +1305,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/33.png",
+   "file": "pages/crime-of-fashion/33.png",
    "number": "ok"
   },
   {
@@ -1317,7 +1313,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/34.png",
+   "file": "pages/crime-of-fashion/34.png",
    "number": "ok"
   },
   {
@@ -1325,7 +1321,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/35.png",
+   "file": "pages/crime-of-fashion/35.png",
    "number": "ok"
   },
   {
@@ -1333,7 +1329,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/36.png",
+   "file": "pages/crime-of-fashion/36.png",
    "number": "ok"
   },
   {
@@ -1341,15 +1337,15 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/37.png",
-   "number": "busy"
+   "file": "pages/crime-of-fashion/37.png",
+   "number": "ok"
   },
   {
    "page": 167,
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/38.png",
+   "file": "pages/crime-of-fashion/38.png",
    "number": "busy"
   },
   {
@@ -1357,7 +1353,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/39.png",
+   "file": "pages/crime-of-fashion/39.png",
    "number": "none"
   },
   {
@@ -1365,7 +1361,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "crime-of-fashion",
-   "file": "book-2/rough/crime-of-fashion/40.png",
+   "file": "book-2/chapters/crime-of-fashion/40.png",
    "number": "none"
   },
   {
@@ -1381,7 +1377,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/00.png",
+   "file": "pages/joy-ride/00.png",
    "number": "ok"
   },
   {
@@ -1389,7 +1385,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/01.png",
+   "file": "pages/joy-ride/01.png",
    "number": "none"
   },
   {
@@ -1397,7 +1393,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/02.png",
+   "file": "pages/joy-ride/02.png",
    "number": "busy"
   },
   {
@@ -1405,7 +1401,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/03.png",
+   "file": "pages/joy-ride/03.png",
    "number": "ok"
   },
   {
@@ -1413,7 +1409,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/04.png",
+   "file": "pages/joy-ride/04.png",
    "number": "ok"
   },
   {
@@ -1421,7 +1417,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/05.png",
+   "file": "pages/joy-ride/05.png",
    "number": "busy"
   },
   {
@@ -1429,7 +1425,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/06.png",
+   "file": "pages/joy-ride/06.png",
    "number": "ok"
   },
   {
@@ -1437,7 +1433,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/07.png",
+   "file": "pages/joy-ride/07.png",
    "number": "ok"
   },
   {
@@ -1445,7 +1441,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/08.png",
+   "file": "pages/joy-ride/08.png",
    "number": "ok"
   },
   {
@@ -1453,7 +1449,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/09.png",
+   "file": "pages/joy-ride/09.png",
    "number": "ok"
   },
   {
@@ -1461,7 +1457,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/10.png",
+   "file": "pages/joy-ride/10.png",
    "number": "ok"
   },
   {
@@ -1469,7 +1465,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/11.png",
+   "file": "pages/joy-ride/11.png",
    "number": "ok"
   },
   {
@@ -1477,7 +1473,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/12.png",
+   "file": "pages/joy-ride/12.png",
    "number": "busy"
   },
   {
@@ -1485,7 +1481,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/13.png",
+   "file": "pages/joy-ride/13.png",
    "number": "ok"
   },
   {
@@ -1493,7 +1489,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/14.png",
+   "file": "pages/joy-ride/14.png",
    "number": "ok"
   },
   {
@@ -1501,7 +1497,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/15.png",
+   "file": "pages/joy-ride/15.png",
    "number": "ok"
   },
   {
@@ -1509,7 +1505,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/16.png",
+   "file": "pages/joy-ride/16.png",
    "number": "busy"
   },
   {
@@ -1517,7 +1513,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/17.png",
+   "file": "pages/joy-ride/17.png",
    "number": "ok"
   },
   {
@@ -1525,7 +1521,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/18.png",
+   "file": "pages/joy-ride/18.png",
    "number": "busy"
   },
   {
@@ -1533,7 +1529,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/19.png",
+   "file": "pages/joy-ride/19.png",
    "number": "ok"
   },
   {
@@ -1541,7 +1537,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/20.png",
+   "file": "pages/joy-ride/20.png",
    "number": "busy"
   },
   {
@@ -1549,7 +1545,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/21.png",
+   "file": "pages/joy-ride/21.png",
    "number": "ok"
   },
   {
@@ -1557,7 +1553,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/22.png",
+   "file": "pages/joy-ride/22.png",
    "number": "ok"
   },
   {
@@ -1565,7 +1561,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/23.png",
+   "file": "pages/joy-ride/23.png",
    "number": "ok"
   },
   {
@@ -1573,7 +1569,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/24.png",
+   "file": "pages/joy-ride/24.png",
    "number": "ok"
   },
   {
@@ -1581,7 +1577,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/25.png",
+   "file": "pages/joy-ride/25.png",
    "number": "ok"
   },
   {
@@ -1589,7 +1585,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/26.png",
+   "file": "pages/joy-ride/26.png",
    "number": "busy"
   },
   {
@@ -1597,7 +1593,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/27.png",
+   "file": "pages/joy-ride/27.png",
    "number": "ok"
   },
   {
@@ -1605,7 +1601,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/28.png",
+   "file": "pages/joy-ride/28.png",
    "number": "ok"
   },
   {
@@ -1613,7 +1609,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/29.png",
+   "file": "pages/joy-ride/29.png",
    "number": "ok"
   },
   {
@@ -1621,7 +1617,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/30.png",
+   "file": "pages/joy-ride/30.png",
    "number": "busy"
   },
   {
@@ -1629,7 +1625,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/31.png",
+   "file": "pages/joy-ride/31.png",
    "number": "ok"
   },
   {
@@ -1637,7 +1633,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/32.png",
+   "file": "pages/joy-ride/32.png",
    "number": "busy"
   },
   {
@@ -1645,7 +1641,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/33.png",
+   "file": "pages/joy-ride/33.png",
    "number": "ok"
   },
   {
@@ -1653,7 +1649,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/34.png",
+   "file": "pages/joy-ride/34.png",
    "number": "ok"
   },
   {
@@ -1661,7 +1657,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/35.png",
+   "file": "pages/joy-ride/35.png",
    "number": "ok"
   },
   {
@@ -1669,7 +1665,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/36.png",
+   "file": "pages/joy-ride/36.png",
    "number": "ok"
   },
   {
@@ -1677,7 +1673,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/37.png",
+   "file": "pages/joy-ride/37.png",
    "number": "busy"
   },
   {
@@ -1685,7 +1681,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/38.png",
+   "file": "pages/joy-ride/38.png",
    "number": "ok"
   },
   {
@@ -1693,7 +1689,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/39.png",
+   "file": "pages/joy-ride/39.png",
    "number": "ok"
   },
   {
@@ -1701,7 +1697,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/40.png",
+   "file": "pages/joy-ride/40.png",
    "number": "ok"
   },
   {
@@ -1709,7 +1705,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/41.png",
+   "file": "pages/joy-ride/41.png",
    "number": "busy"
   },
   {
@@ -1717,7 +1713,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/42.png",
+   "file": "pages/joy-ride/42.png",
    "number": "ok"
   },
   {
@@ -1725,7 +1721,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/43.png",
+   "file": "pages/joy-ride/43.png",
    "number": "busy"
   },
   {
@@ -1733,7 +1729,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "joy-ride",
-   "file": "book-2/rough/joy-ride/44.png",
+   "file": "pages/joy-ride/44.png",
    "number": "busy"
   },
   {
@@ -1749,7 +1745,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/00.png",
+   "file": "pages/bench-warrant/00.png",
    "number": "busy"
   },
   {
@@ -1757,15 +1753,15 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/01.png",
-   "number": "ok"
+   "file": "pages/bench-warrant/01.png",
+   "number": "busy"
   },
   {
    "page": 219,
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/02.png",
+   "file": "pages/bench-warrant/02.png",
    "number": "ok"
   },
   {
@@ -1773,7 +1769,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/03.png",
+   "file": "pages/bench-warrant/03.png",
    "number": "busy"
   },
   {
@@ -1781,7 +1777,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/04.png",
+   "file": "pages/bench-warrant/04.png",
    "number": "busy"
   },
   {
@@ -1789,7 +1785,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/05.png",
+   "file": "pages/bench-warrant/05.png",
    "number": "ok"
   },
   {
@@ -1797,7 +1793,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/06.png",
+   "file": "pages/bench-warrant/06.png",
    "number": "ok"
   },
   {
@@ -1805,7 +1801,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/07.png",
+   "file": "pages/bench-warrant/07.png",
    "number": "ok"
   },
   {
@@ -1813,7 +1809,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/08.png",
+   "file": "pages/bench-warrant/08.png",
    "number": "ok"
   },
   {
@@ -1821,7 +1817,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/09.png",
+   "file": "pages/bench-warrant/09.png",
    "number": "ok"
   },
   {
@@ -1829,7 +1825,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/10.png",
+   "file": "pages/bench-warrant/10.png",
    "number": "ok"
   },
   {
@@ -1837,7 +1833,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/11.png",
+   "file": "pages/bench-warrant/11.png",
    "number": "busy"
   },
   {
@@ -1845,7 +1841,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/12.png",
+   "file": "pages/bench-warrant/12.png",
    "number": "ok"
   },
   {
@@ -1853,7 +1849,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/13.png",
+   "file": "pages/bench-warrant/13.png",
    "number": "ok"
   },
   {
@@ -1861,7 +1857,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/14.png",
+   "file": "pages/bench-warrant/14.png",
    "number": "ok"
   },
   {
@@ -1869,7 +1865,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/15.png",
+   "file": "pages/bench-warrant/15.png",
    "number": "ok"
   },
   {
@@ -1877,7 +1873,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/16.png",
+   "file": "pages/bench-warrant/16.png",
    "number": "busy"
   },
   {
@@ -1885,7 +1881,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/17.png",
+   "file": "pages/bench-warrant/17.png",
    "number": "ok"
   },
   {
@@ -1893,7 +1889,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/18.png",
+   "file": "pages/bench-warrant/18.png",
    "number": "busy"
   },
   {
@@ -1901,7 +1897,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/19.png",
+   "file": "pages/bench-warrant/19.png",
    "number": "busy"
   },
   {
@@ -1909,7 +1905,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/20.png",
+   "file": "pages/bench-warrant/20.png",
    "number": "ok"
   },
   {
@@ -1917,7 +1913,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/21.png",
+   "file": "pages/bench-warrant/21.png",
    "number": "busy"
   },
   {
@@ -1925,7 +1921,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/22.png",
+   "file": "pages/bench-warrant/22.png",
    "number": "busy"
   },
   {
@@ -1933,7 +1929,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/23.png",
+   "file": "pages/bench-warrant/23.png",
    "number": "ok"
   },
   {
@@ -1941,7 +1937,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/24.png",
+   "file": "pages/bench-warrant/24.png",
    "number": "ok"
   },
   {
@@ -1949,7 +1945,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/25.png",
+   "file": "pages/bench-warrant/25.png",
    "number": "ok"
   },
   {
@@ -1957,7 +1953,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/26.png",
+   "file": "pages/bench-warrant/26.png",
    "number": "none"
   },
   {
@@ -1965,7 +1961,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/27.png",
+   "file": "pages/bench-warrant/27.png",
    "number": "ok"
   },
   {
@@ -1973,7 +1969,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/28.png",
+   "file": "pages/bench-warrant/28.png",
    "number": "ok"
   },
   {
@@ -1981,7 +1977,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/29.png",
+   "file": "pages/bench-warrant/29.png",
    "number": "busy"
   },
   {
@@ -1989,7 +1985,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/30.png",
+   "file": "pages/bench-warrant/30.png",
    "number": "ok"
   },
   {
@@ -1997,7 +1993,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/31.png",
+   "file": "pages/bench-warrant/31.png",
    "number": "ok"
   },
   {
@@ -2005,7 +2001,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/32.png",
+   "file": "pages/bench-warrant/32.png",
    "number": "ok"
   },
   {
@@ -2013,7 +2009,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/33.png",
+   "file": "pages/bench-warrant/33.png",
    "number": "ok"
   },
   {
@@ -2021,7 +2017,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/34.png",
+   "file": "pages/bench-warrant/34.png",
    "number": "ok"
   },
   {
@@ -2029,7 +2025,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/35.png",
+   "file": "pages/bench-warrant/35.png",
    "number": "ok"
   },
   {
@@ -2037,7 +2033,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "bench-warrant",
-   "file": "book-2/rough/bench-warrant/36.png",
+   "file": "pages/bench-warrant/36.png",
    "number": "busy"
   },
   {
@@ -2237,7 +2233,7 @@
    "stands_for": 1,
    "kind": "ch",
    "what": "farty-boys",
-   "file": "pages/farty-boys/23.png",
+   "file": "book-2/chapters/farty-boys/23.png",
    "number": "busy"
   },
   {
@@ -2380,9 +2376,25 @@
    "page": 296,
    "stands_for": 1,
    "kind": "bk",
+   "what": "personals",
+   "file": "book-2/pages/personals.png",
+   "number": "number"
+  },
+  {
+   "page": 297,
+   "stands_for": 1,
+   "kind": "bk",
    "what": "thanks",
    "file": "book-2/pages/thanks.png",
    "number": "number"
+  },
+  {
+   "page": 298,
+   "stands_for": 1,
+   "kind": "bk",
+   "what": "blank",
+   "file": null,
+   "number": "blank"
   }
  ]
 }

@@ -95,7 +95,7 @@ def copyright_():
 def contents():
     im = ging(); d = ImageDraw.Draw(im); title(im, 'MORE CASE FILES', W / 2, 340, 250, rot=-2)
     gx, gy = 36, 40; cw = (S1 - S0 - 40 - 2 * gx) // 3; ch = 985; x0, y0 = S0 + 20, 560
-    art_ = {7: ('chapter-7/0a', .5, .47, .92), 8: ('chapter-8/14a', .40, .57, .62), 9: ('page:market-price/00', .5, .575, .78), 10: ('page:crime-of-fashion/00', .5, .56, .80), 11: ('page:joy-ride/00', .5, .59, .74), 12: ('page:bench-warrant/00', .49, .595, .86)}
+    art_ = {7: ('chapter-7/0a', .5, .47, .92), 8: ('chapter-8/14a', .40, .57, .62), 9: ('page:market-price/00', .5, .575, .78), 10: ('page:crime-of-fashion/00', .5, .578, .79), 11: ('page:joy-ride/00', .5, .59, .74), 12: ('page:bench-warrant/00', .52, .568, .79)}
     for i, c in enumerate(CHAPTERS[:6]):
         x, y = x0 + (i % 3) * (cw + gx), y0 + (i // 3) * (ch + gy); box(im, (x, y, x + cw, y + ch), w=12); q = (x + 6, y + 6, cw - 12, 700)
         if c['n'] in art_:
