@@ -35,8 +35,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | Nug the nugget, Fry | `nug.Nug`, `nug.Fry` | nugget |
 | The seagull | `gull.Gull` | nugget |
 | Dylan and Brenda, restaurant crew | `staff.dylan()`, `staff.brenda()` | nugget |
-| Pancake Man | `pancakeman.py`, class `Stack` | short-stack |
-| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good |
+| Pancake Man | `pancakeman.py`, class `Stack` | short-stack; with a coffee, floating or upside down, `pancake()` in `mortgage_acts.py`, an-arm-and-a-leg |
+| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food |
 | Eye Witness | `ew.witness()`, in other clothes `wear.wit()` | second-opinion, how-do-i-look, dancing in shrimp-dance |
@@ -63,7 +63,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Haunted toaster, fridge, washer, stove, microwave, kettle | `kitchen.py` | ghost-toasters |
 | The Gamer, the kicker | `cast.gamer()`, `cast.kicker()` | second-opinion |
 | Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company |
-| Dot, Nelson, Kaylee | `crowd.py` | loose-change; Dot sells in suds-and-duds |
+| Dot, Nelson, Kaylee | `crowd.py` | loose-change; Dot sells in suds-and-duds; Nelson at breakfast next door in an-arm-and-a-leg |
 | Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
 | Mr. Finley in his go-kart, Dry Eye Eel, as plain meshes for the manga | `town.guest()`, made by `avatars/bake_fin.py` and `bake_eel.py` | manga chapter 13, `manga/source/film13` |
 | Crab family and Manhole Man in a manga street | `town.crab()`, `town.snake()` | manga chapter 13 |

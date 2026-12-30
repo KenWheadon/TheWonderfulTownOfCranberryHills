@@ -3989,6 +3989,58 @@
    "voices"
   ]
  },
+ "an-arm-and-a-leg": {
+  "code": "film",
+  "shared": {},
+  "polyhaven": [],
+  "mocap": [
+   "09_01",
+   "17_08",
+   "49_02",
+   "77_02"
+  ],
+  "modules": [
+   "actor",
+   "base",
+   "cast",
+   "character",
+   "crowd",
+   "cyclops",
+   "deli",
+   "diner",
+   "eel",
+   "ew",
+   "film",
+   "folk",
+   "food",
+   "gear",
+   "kitset",
+   "lips",
+   "lrset",
+   "man",
+   "mix",
+   "mocap",
+   "mortgage",
+   "mortgage_acts",
+   "moth",
+   "motion",
+   "nana",
+   "oldcast",
+   "pancakeman",
+   "people",
+   "props",
+   "setpieces",
+   "sets",
+   "shop",
+   "shots",
+   "shrimp",
+   "stack",
+   "story",
+   "toppings",
+   "troupe",
+   "wear"
+  ]
+ },
  "melikoi-also-a-detective": {
   "code": "film",
   "shared": {

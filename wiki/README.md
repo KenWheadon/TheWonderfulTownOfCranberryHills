@@ -1430,6 +1430,7 @@ Episodes: 4, 16, 17, 25, 45, 57, 62
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
 - [How Do I Look?](../models/films/how-do-i-look/): The blind Cyclops needs one clean shirt, and Madame Hem's shop has a runway where the fitting rooms should be. Every time he asks Eye Witness "How do I look?", the question comes out as pastrami and ruins the outfit. One tear floods the shop, and a snail gets away with a suit. Not on the playlist yet.
 - [The Shrimp Dance](../models/films/shrimp-dance/): Shrimp Detective tries to start a dance craze at a bus stop, and the whole town joins in, because his calls are the things he shouts at suspects. Then his poster falls off the sign under it: NO LOITERING. He has to shoot his whole troupe on the beat. Mr. Noon, who really is waiting for the bus, is left. Not on the playlist yet.
+- [An Arm and a Leg](../models/films/an-arm-and-a-leg/): Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. Not on the playlist yet.
 
 ## Continuity desk
 
