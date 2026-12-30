@@ -87,5 +87,7 @@
  "Burglar": {"voice": "am_puck", "speed": 1.05, "pitch": 1.5},
  "Pizza cook": {"voice": "am_fenrir+am_onyx", "speed": 0.86, "pitch": -1.0},
  "Second burglar": {"voice": "am_adam", "speed": 1.02, "pitch": -1.0},
- "The man in the coat": {"voice": "am_echo", "speed": 0.92, "pitch": -1.5}
+ "The man in the coat": {"voice": "am_echo", "speed": 0.92, "pitch": -1.5},
+ "Captain of Cranberry Air": {"voice": "bm_george+am_michael", "speed": 0.92, "pitch": -1.5},
+ "Flight attendant": {"voice": "af_heart+bf_emma", "speed": 0.95}
 }

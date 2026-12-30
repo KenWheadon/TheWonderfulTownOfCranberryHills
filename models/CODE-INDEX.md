@@ -6,7 +6,7 @@ Made by reading the code; signatures are exact. `python models/tools/code_index.
 
 ## actor
 
-[`films/how-do-i-look/film/actor.py`](films/how-do-i-look/film/actor.py) (in 45 films)
+[`films/in-flight-meal/film/actor.py`](films/in-flight-meal/film/actor.py) (in 46 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -99,6 +99,37 @@ The three Volume 2 commercials: Gary's break room, Dot's laundromat, Brenda's ba
 - `extras(set_, shot, A, fr, T, key, hide, THING)`
 - `late(shot, A, fr, T, hide, gun)`: a detective nobody can see until t
 
+## air
+
+[`films/in-flight-meal/film/air.py`](films/in-flight-meal/film/air.py) (in 1 films)
+
+The sky over Cranberry Hills: a sky with painted clouds, the town and the sea far below, a small airline and its one airliner, the cabin, a cockpit nose, an explosion, a big splash. Everything is made in code. Metres, Z up, people face -Y.
+
+- `mesh(name, v, f, m=None, smooth=True, col=None)`
+- `painted(name, rough=0.8, haze=0.0, **k)`: base colour from the Color attribute; haze: metres at which 63 percent is lost to the air
+- `airy(m, haze, col=HAZE)`
+- `sky(sun=(0.55, -0.45, 0.62), energy=5.2, warm=(1, 0.9, 0.74), strength=0.72, dusk=0.0)`: gradient sky, brighter near the horizon, haze below it
+- `cloud_image(i)`
+- `cloud(at, size, k=0, face=None, turn=0.0, a=1.0)`: a painted cloud, width `size` metres, that faces the point `face`
+- `clouds(items, face)`
+- `town(z=0.0, seed=2, R=1500, fine=0, hills=True, dens=1.0, haze=8000.0)`: streets, houses, a small downtown at the origin, trees, a beach at x of about 620 and the sea beyond it
+- `sea(z=0.0, haze=8000.0, scale=0.05, x0=520, strength=0.55, deep=(0.01, 0.095, 0.17))`
+- `text(s, size, m, ext=0.004)`
+- `section(y)`: radius and height of the fuselage's middle at y metres from the nose
+- `airliner(glass=True)`
+- `cabin(rows=4, extra=())`: a stretch of cabin: aisle along Y at x=0, seats face -Y, camera ahead of them looking +Y
+- `seatobj(at, seat=None, head=None, arm=None, yaw=0.0)`
+- `trolley()`: the drinks trolley: 30 cm wide, faces -Y, stands on z=0
+- `fire_mat(i)`
+- `boom(at, t0, fr, T, size=10.0, n=15, seed=1, slow=1.0, cool=1.0)`: a fireball that rolls up into dark smoke, and pieces of airliner
+- `debris(at, t0, fr, T, n=40, speed=16.0, seed=3, fall=6.0, size=1.0, rise=0.0)`
+- `splash(at, t0, fr, T, size=12.0, n=460, seed=2, slow=0.75)`: a crown of water: many drops, foam in the middle, a ring that runs out
+- `puff_mat(i, col, emit=0.55)`
+- `lump()`
+- `ball(col, emit=0.55)`
+- `setball(o, g, f, at, r, gone, on=True, top=1.4)`
+- `poof(at, t0, fr, T, size=1.0, seed=0, slow=1.0, n=11)`: a burst of magic smoke
+
 ## animals
 
 [`films/how-do-i-look/film/animals.py`](films/how-do-i-look/film/animals.py) (in 8 films)
@@ -156,7 +187,7 @@ Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon
 
 ## base
 
-[`films/how-do-i-look/film/base.py`](films/how-do-i-look/film/base.py) (in 39 films)
+[`films/in-flight-meal/film/base.py`](films/in-flight-meal/film/base.py) (in 40 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -190,6 +221,29 @@ The tandem: modelled in metres, front towards -Y, wheels on z=0. key(frame, matr
 - `pedal(i, side, a)`: pedal axle in bike space; i=0 front, 1 rear; side +1 = rider's left
 - `arc(c, r, a0, a1, n, x=0)`
 - class `Tandem()`, methods key
+
+## birds
+
+[`films/in-flight-meal/film/birds.py`](films/in-flight-meal/film/birds.py) (in 1 films)
+
+The birds that cannot fly, and what they become. Sculpted in code: smooth blobs, turned into a mesh, with painted colours. Hen, Penguin, Ostrich, Whale. All face -Y. pose(f, M, ...) sets a key for frame f. Ducks and the gull are in ducks.py and gull.py.
+
+- `sculpt(name, parts, h, k=0.05, smooth=True)`: parts=[('e',centre,radii,colour) | ('c',a,b,ra,rb,colour)], h: grid step, k: how softly they melt together
+- `plumage(name, rough=0.8, scale=60.0, bump=0.5, dist=0.012, sheen=0.25)`
+- `recolour(o, fn)`
+- `eye(at, r, n, parent, iris=(0.85, 0.45, 0.06), white=None, lid=(0.8, 0.5, 0.4), pup=0.5)`: an eye that looks along n, with a lid that closes: returns the lid's pivot
+- class `Bird()`, methods base, pivot, put, pose, at
+- `gingham(q, attr=None)`: red and white check, squares of q metres
+- `bib(w, h, z, front, n=14, k=16, name='bib', wave=0.02)`: a napkin: w wide, h long, hanging from z; front(x,z) gives the y of the chest
+- `ell(c, r)`
+- class `Hen(size=1.0)`: the man who ordered the chicken. .62 m tall at size 1
+- class `Penguin(size=1.0)`: the man who slept through it: sleep mask, neck pillow, .95 m
+- `sleepmask(c, rx, ry, h, m=None, n=48)`
+- `neckpillow(c, R, r, col=(0.08, 0.42, 0.46))`
+- `scarf(c, rx, ry, r, m)`
+- `pillbox(c, r, h, m, g, tilt=(0, 0, 0))`: the cabin crew's little hat
+- class `Ostrich(size=1.0)`, methods run: the flight attendant: hat, scarf, 2.0 m. Her legs run whether there is ground or not
+- class `Whale(size=1.0, wet=True)`, methods prof, swim: 22 m of humpback, nose at y=-11. It keeps the napkin, the sleep mask and the little red hat.
 
 ## blaze
 
@@ -241,7 +295,7 @@ The stunt bowl: a wooden wall-of-death bowl with a flat floor, a curved transiti
 
 ## cast
 
-[`films/how-do-i-look/film/cast.py`](films/how-do-i-look/film/cast.py) (in 47 films)
+[`films/in-flight-meal/film/cast.py`](films/in-flight-meal/film/cast.py) (in 48 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -255,11 +309,24 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## cast2
 
-[`films/hold-the-pastrami/film/cast2.py`](films/hold-the-pastrami/film/cast2.py) (in 12 films)
+[`films/in-flight-meal/film/cast2.py`](films/in-flight-meal/film/cast2.py) (in 13 films)
 
 The mark: a cheerful tourist. And a stand-in for the detective until the real one is in the building.
 
 - `mark()`
+
+## cast_air
+
+[`films/in-flight-meal/film/cast_air.py`](films/in-flight-meal/film/cast_air.py) (in 1 films)
+
+Who is on board. s Sushi Man, a the flight attendant, b the businessman from the diner, c the captain, t the trucker who sleeps, g the gym guy, f the foodie, m Nana. n is Granny, at home on her balcony.
+
+- `chef()`
+- `soot(h, k=0.8)`: he has been too close to an airliner
+- `business()`
+- `trucker()`
+- `captain()`
+- `attendant()`
 
 ## cat
 
@@ -280,7 +347,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/how-do-i-look/film/character.py`](films/how-do-i-look/film/character.py) (in 51 films)
+[`films/in-flight-meal/film/character.py`](films/in-flight-meal/film/character.py) (in 52 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -412,7 +479,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/how-do-i-look/film/crowd.py`](films/how-do-i-look/film/crowd.py) (in 38 films)
+[`films/in-flight-meal/film/crowd.py`](films/in-flight-meal/film/crowd.py) (in 39 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -426,7 +493,7 @@ The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the g
 
 ## cust
 
-[`films/mood-lighting/film/cust.py`](films/mood-lighting/film/cust.py) (in 6 films)
+[`films/in-flight-meal/film/cust.py`](films/in-flight-meal/film/cust.py) (in 7 films)
 
 The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
@@ -548,7 +615,7 @@ The diner. The counter runs along X at y=0, its top at Z0. The kitchen is at -Y,
 
 ## ducks
 
-[`films/first-national-bank/film/ducks.py`](films/first-national-bank/film/ducks.py) (in 7 films)
+[`films/in-flight-meal/film/ducks.py`](films/in-flight-meal/film/ducks.py) (in 8 films)
 
 Ducks in five colours that quack, look about, nod and fly, and Denise: a trench coat full of them. All face -Y.
 
@@ -642,9 +709,22 @@ flamesim.py : makes fire, smoke and water spray once and stores them as picture 
 - `tongues(seed, H=280, W=200, frames=64, blend=18)`: tongues of flame: noise that streams upwards and eats into a flame-shaped body
 - `one(k)`
 
+## fly
+
+[`films/in-flight-meal/film/fly.py`](films/in-flight-meal/film/fly.py) (in 1 films)
+
+A person in the air. Fly(person, pose=fn, path=fn): pose(t) says where the limbs point, path(t) gives the matrix of the body's middle. Directions are in the person's own space: they face -Y, up is Z, their left is +X.
+
+- class `Fly(person, pose, path, look=None, hands=None, clip_name='77_02')`, methods world, solve
+- `flap(rate=2.3, amp=52, mid=12, legs=0.0, ph=0.0, one=None, stop=None)`: regular human arms, used as wings. one: 'Left' keeps that arm out of it
+- `bob(t, rate=2.3, amp=0.1, ph=0.0)`
+- `flail(seed=0, k=1.0, rate=1.0, sit=False)`
+- `still(arms=None, sit=False, spine=(4, 0))`: standing or sitting quietly; arms={S:(upper,fore)}
+- `P(at, yaw=0.0, pitch=0.0, roll=0.0)`: a place in the air. pitch 90 = flat on the front, head first
+
 ## folk
 
-[`films/how-do-i-look/film/folk.py`](films/how-do-i-look/film/folk.py) (in 43 films)
+[`films/in-flight-meal/film/folk.py`](films/in-flight-meal/film/folk.py) (in 44 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -670,7 +750,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/hold-the-pastrami/film/food.py`](films/hold-the-pastrami/film/food.py) (in 32 films)
+[`films/in-flight-meal/film/food.py`](films/in-flight-meal/film/food.py) (in 33 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -834,7 +914,7 @@ grid.py OUT.jpg COLS files... : test pictures side by side
 
 ## gull
 
-[`films/business-meh/film/gull.py`](films/business-meh/film/gull.py) (in 2 films)
+[`films/in-flight-meal/film/gull.py`](films/in-flight-meal/film/gull.py) (in 3 films)
 
 The seagull, made from the project's duck: longer legs, narrow hooked bill, grey wings with black tips, a pale eye that has seen things. Faces -Y.
 
@@ -870,6 +950,13 @@ hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the m
 - `hear(r, a, pad=0.4)`
 - `norm(s)`
 - `phone(a, snr=14)`: a small speaker, across a room with some noise
+
+## hearmix
+
+[`films/in-flight-meal/film/hearmix.py`](films/in-flight-meal/film/hearmix.py) (in 1 films)
+
+recognise every line inside the finished mix
+
 
 ## home
 
@@ -1051,7 +1138,7 @@ Every line of the FARTY BOYS promo. | is a pause. The promise is Ken's: "Come do
 
 ## lips
 
-[`films/how-do-i-look/film/lips.py`](films/how-do-i-look/film/lips.py) (in 47 films)
+[`films/in-flight-meal/film/lips.py`](films/in-flight-meal/film/lips.py) (in 48 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1177,13 +1264,11 @@ Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spagh
 
 ## mocap
 
-[`films/how-do-i-look/film/mocap.py`](films/how-do-i-look/film/mocap.py) (in 45 films)
+[`films/in-flight-meal/film/mocap.py`](films/in-flight-meal/film/mocap.py) (in 46 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
 - class `Clip(path)`, methods sample
-- `clip(name)`
-- `straight(base, t0, t1)`
 - `clip(name)`
 
 ## moth
@@ -1213,7 +1298,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/how-do-i-look/film/motion.py`](films/how-do-i-look/film/motion.py) (in 51 films)
+[`films/in-flight-meal/film/motion.py`](films/in-flight-meal/film/motion.py) (in 52 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1256,7 +1341,7 @@ moves.py : dance steps for Actor(dance=...). A step is a function of time that s
 
 ## nana
 
-[`films/how-do-i-look/film/nana.py`](films/how-do-i-look/film/nana.py) (in 13 films)
+[`films/in-flight-meal/film/nana.py`](films/in-flight-meal/film/nana.py) (in 14 films)
 
 Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
@@ -1430,7 +1515,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/how-do-i-look/film/oldcast.py`](films/how-do-i-look/film/oldcast.py) (in 38 films)
+[`films/in-flight-meal/film/oldcast.py`](films/in-flight-meal/film/oldcast.py) (in 39 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -1650,7 +1735,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/how-do-i-look/film/people.py`](films/how-do-i-look/film/people.py) (in 48 films)
+[`films/in-flight-meal/film/people.py`](films/in-flight-meal/film/people.py) (in 49 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -1774,7 +1859,7 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 
 ## props
 
-[`films/how-do-i-look/film/props.py`](films/how-do-i-look/film/props.py) (in 43 films)
+[`films/in-flight-meal/film/props.py`](films/in-flight-meal/film/props.py) (in 44 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -1978,6 +2063,77 @@ The card trick, running behind everything: the dealer shows a deck, the big one 
 - class `Scam(c, X)`, methods props
 - `blend(A, B, k)`
 
+## scenes
+
+[`films/in-flight-meal/film/scenes.py`](films/in-flight-meal/film/scenes.py) (in 1 films)
+
+IN-FLIGHT MEAL: what is where in each shot. X is film.Ctx: X.person, X.world, X.clouds, X.cam, X.sushi, X.poof. In the falling shots everybody hangs near the origin and the town and the clouds come up.
+
+- `T_(x, y=0, z=0)`
+- `sm(a, b, t)`
+- `shadowed()`
+- `seat_for(X, path, on=None)`: an airline seat that stays with somebody who is still buckled in
+- `frozen(o)`: a still copy of a posed person, light enough to have dozens
+- `crowd(X, n, seed, where, spin=0.5, fall=0.0)`: passengers further off: plain figures in their own clothes, arms and legs out
+- `luggage(X, n, seed, where, spin=1.2)`
+- `cap_for(o, kind='captain')`: what a passenger keeps after the poof, on a duck
+- class `Duck_(kind='white', keep=None, size=1.5, i=0)`, methods go
+- `gull(X, path, on=lambda t: True, rate=2.6, wing=lambda t: True, ph0=0.0)`
+- `balcony(z=0.0)`: forty floors up: rail, flower boxes, a door, and the rest of the tower
+- `can()`
+- `granny(X, look, **k)`
+- `rig3(X, hen=None, ost=None, pen=None, on=lambda t: True, run=1.0, flapk=None, look={}, talk=True, lids=(0.0, 0.0))`: the three that cannot fly. each: path(t)
+- `fall(H, v, off=(0, 0))`
+- `wind(X, n=16, seed=1, v=34.0, box=(3.2, -1.4, 5.0, 3.2))`: thin streaks that go up: how fast they are falling
+- `S01(X)`
+- `S02(X)`
+- `cabin_folk(X, b=None, t_=None)`
+- `S03(X)`
+- `ways(t)`
+- `S04(X)`
+- `S05(X)`
+- `S06(X)`
+- `S07(X)`
+- `S08(X)`
+- `S09(X)`
+- `S10(X)`
+- `fan(X, a, S, n=4, on=lambda t: True)`: pieces of salmon held between the fingers
+- `S11(X)`
+- `S12(X)`
+- `into(a, t0, t1, frm)`: a straight flight into somebody's mouth
+- `S13(X)`
+- `S14(X)`
+- `flock(X, base, lead=True, n=9, rate=3.4, wing=lambda t: True, scale=1.9, quack=None, places=None)`
+- `S15(X)`
+- `trio_at(t, k=0)`
+- `S16(X)`
+- `S17(X)`
+- `S18(X)`
+- `S19(X)`
+- `S20(X)`
+- `S21(X)`
+- `hold(X, t0, drop, pos=lambda t: V((0, 0, 0)), yaw=10, **k)`: all three in his arms: the ostrich under the right one, the penguin under the left, the hen in front
+- `S22(X)`
+- `S23(X)`
+- `bigroll()`
+- `S24(X)`
+- `S25(X)`
+- `whale(X, path, jaw=None, lid=lambda t: 0.0, up=lambda t: 0.28 * sin(2 * pi * 0.55 * t), side=lambda t: 0.0, on=lambda t: True, sc=1.0, fin=None)`
+- `S26(X)`
+- `pole(X, frm, tip, L, sc=1.0, kind='salmon', size=20.0, on=lambda t: True)`: one long chopstick, a string and the bait. frm(t), tip(t): its ends; L(t): length of string; returns where the salmon hangs
+- `rider(X, WM, w, look, aim, tipL=4.6, soot=0.55, **k)`: he stands on its nose, holding the chopstick with both hands. WM(t): the whale's matrix; aim(t): where the tip points, in the whale's space
+- `S27(X)`
+- `towers(X, items)`: tall neighbours, close to the camera, with proper windows
+- `S28(X)`
+- `S29(X)`
+- `S30(X)`
+- `S31(X)`
+- `rings(X)`
+- `S32(X)`
+- `spout(X, at, t0, n=70, h=4.2)`
+- `S33(X)`
+- `S34(X)`
+
 ## score_lib
 
 [`films/mood-lighting/film/score_lib.py`](films/mood-lighting/film/score_lib.py) (in 1 films)
@@ -2052,7 +2208,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/how-do-i-look/film/setpieces.py`](films/how-do-i-look/film/setpieces.py) (in 48 films)
+[`films/in-flight-meal/film/setpieces.py`](films/in-flight-meal/film/setpieces.py) (in 49 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -2445,7 +2601,7 @@ Main Street: BAKERY, FIRE EXTINGUISHERS, ICE, FIREWORKS ... street(); engine(at,
 
 ## troupe
 
-[`films/hold-the-pastrami/film/troupe.py`](films/hold-the-pastrami/film/troupe.py) (in 32 films)
+[`films/in-flight-meal/film/troupe.py`](films/in-flight-meal/film/troupe.py) (in 33 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -2531,7 +2687,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/hold-the-pastrami/film/uniform.py`](films/hold-the-pastrami/film/uniform.py) (in 24 films)
+[`films/in-flight-meal/film/uniform.py`](films/in-flight-meal/film/uniform.py) (in 25 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 
@@ -2609,12 +2765,10 @@ voice.py: the same polish for every spoken line: less mud, more consonants, even
 
 ## voices
 
-[`films/farty-boys-promo/film/voices.py`](films/farty-boys-promo/film/voices.py) (in 4 films)
+[`films/in-flight-meal/film/voices.py`](films/in-flight-meal/film/voices.py) (in 5 films)
 
-voices.py KOKORO_FOLDER [line ...] : records the lines in lines.py with Kokoro. Writes vo/<line>.mp3 and words.json. Without names it records what is missing or has changed.
-
-- `lifted(v, sr, st, wide=1.0)`: the same speaker, higher, and with more song in the sentence
-- `toned(v, sr, P)`
+- `main(only=None)`
+- `hear()`
 
 ## wear
 

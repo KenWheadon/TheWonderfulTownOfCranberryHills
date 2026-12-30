@@ -1,0 +1,41 @@
+"""IN-FLIGHT MEAL: the shot list. s seconds, board: the moments of the storyboard stills, vo: (line, second it starts).
+Who speaks is the first letter of a line: n Granny, s Sushi Man, a the flight attendant, b the businessman, c the captain. What happens in a shot is in scenes.py."""
+SHOTS=[
+ dict(id='S01',s=4.6,board=[2.6],name='Flying to work?',size='Wide',vo=[('n1',.75),('s1',2.85)],what='Morning. Granny waters her flowers, forty floors up. Sushi Man comes by, flapping his regular human arms. "Flying to work?" "No."'),
+ dict(id='S02',s=4.0,board=[2.0],name='Never late',size='Tracking',vo=[('s2',.60)],what='High over Cranberry Hills. "Nine o\'clock. Never late." The title.'),
+ dict(id='S03',s=4.0,board=[1.2,3.0],name='Chicken, or fish?',size='Medium wide',vo=[('a1',.45),('b1',2.25)],what='Cranberry Air, breakfast. "Chicken, or fish?" "Chicken." The trucker next to him is asleep, and will stay that way.'),
+ dict(id='S04',s=3.6,board=[1.3,2.6],name='Excuse me',size='Over his shoulder',what='An airliner, straight ahead. He goes left. It goes left. He goes right. It goes right.'),
+ dict(id='S05',s=2.1,board=[1.0],name='After you',size='Medium close-up',vo=[('c1',.45)],what='The captain is a polite man. "After you."'),
+ dict(id='S06',s=2.1,board=[1.0],name='No, after you',size='Medium close-up',vo=[('s3',.35)],what='So is Sushi Man. "After you."'),
+ dict(id='S07',s=2.5,board=[.6,1.55,2.2],name='Both',size='Wide, side on',what='A pause. Then both of them go. BOOM.'),
+ dict(id='S08',s=3.6,board=[.5,2.2],name='Traffic',size='Close-up',vo=[('s4',1.75)],what='The smoke clears. He is covered in soot, with his hair smoking, and still flapping. "Traffic."'),
+ dict(id='S09',s=5.0,board=[1.0,3.6],name='We have begun our descent',size='Wide, from above',vo=[('c2',.65)],what='The sky is full of passengers. The captain still has his microphone. "Ladies and gentlemen. We have begun our descent."'),
+ dict(id='S10',s=4.0,board=[1.2,2.9],name='Still chicken',size='Medium wide',vo=[('a2',.40),('b2',2.15)],what='Service goes on. "Chicken, or fish?" "Still chicken."'),
+ dict(id='S11',s=3.0,board=[1.6],name='We only have fish',size='Medium close-up',vo=[('s5',.95)],what='Sushi Man drops into the picture with a fan of sushi in each hand. "We only have fish."'),
+ dict(id='S12',s=1.5,board=[.7],name='Service',size='Low, slow motion',what='He throws the lot.'),
+ dict(id='S13',s=3.0,board=[.5,1.0,2.2],name='The captain has the fish',size='Medium',what='One goes in. Gulp. Poof. The captain is a duck in a captain\'s cap.'),
+ dict(id='S14',s=2.8,board=[.4,1.3,2.4],name='Poof, poof, poof',size='Medium wide',what='The gym guy, the foodie and Nana: a yellow duck, a gull and a black duck.'),
+ dict(id='S15',s=3.9,board=[1.6],name='Cruising altitude',size='Tracking',vo=[('c3',.45)],what='The passengers form up. "We have now reached our cruising altitude."'),
+ dict(id='S16',s=3.0,board=[.3,1.0,2.4],name='Three more',size='Medium wide',what='The last three get theirs too. Poof. A hen, an ostrich, a penguin. They keep falling.'),
+ dict(id='S17',s=3.6,board=[1.0,2.8],name='One chicken',size='Medium close-up',vo=[('a3',.35),('b3',2.15)],what='The ostrich looks at the hen. "One chicken." The hen looks at itself. "Thank you."'),
+ dict(id='S18',s=3.1,board=[1.6],name='You are birds',size='Medium',vo=[('s6',.25)],what='Sushi Man comes alongside. "You are birds. Fly."'),
+ dict(id='S19',s=3.7,board=[.8,2.6],name='I just run',size='Medium wide',vo=[('b4',.30),('a4',2.05)],what='"I\'m a chicken." "I just run." She does. It does not help. The penguin snores.'),
+ dict(id='S20',s=2.3,board=[1.2],name='How do you do it?',size='Close-up',vo=[('b5',.70)],what='The hen flaps as hard as it can, and watches how he does it. "How do you do it?"'),
+ dict(id='S21',s=2.4,board=[1.2],name='Do what?',size='Medium close-up',vo=[('s7',.75)],what='Flapping. "Do what?"'),
+ dict(id='S22',s=3.2,board=[1.0,2.0,2.9],name='No hands',size='Medium wide',what='He grabs all three. It takes both arms. He looks at his arms. They drop out of the picture.'),
+ dict(id='S23',s=2.2,board=[1.0],name='Down',size='From above',what='The city gets bigger.'),
+ dict(id='S24',s=2.7,board=[1.5],name='Family size',size='Medium',vo=[('s9',.90)],what='He lets go, and takes out a roll the size of a car tyre. "Family size."'),
+ dict(id='S25',s=1.9,board=[.5,1.1],name='One bite each',size='Close-up',what='Three beaks, one roll. POOF.'),
+ dict(id='S26',s=3.4,board=[.7,2.2],name='This is not better',size='Wide',vo=[('b6',1.55)],what='Out of the smoke comes one giant whale, with a napkin, a sleep mask and a little red hat. "This is not better."'),
+ dict(id='S27',s=5.4,board=[1.0,4.0],name='I\'ll have the fish',size='Medium wide',vo=[('a5',.35),('b7',2.85)],what='Sushi Man lands on its nose and hangs a piece of salmon off a chopstick. "Sir? Chicken, or fish?" The whale looks at it. "Fine. I\'ll have the fish."'),
+ dict(id='S28',s=3.4,board=[1.6],name='Follow the salmon',size='Wide',what='The whale swims after it, between the towers, wherever he points it.'),
+ dict(id='S29',s=3.0,board=[1.7],name='Forty floors up',size='Wide',what='Granny waters her flowers. A whale goes by.'),
+ dict(id='S30',s=2.6,board=[1.0,2.0],name='Out to sea',size='Wide',what='Over the beach he flicks the salmon far out to sea. The whale goes after it.'),
+ dict(id='S31',s=2.9,board=[.4,1.3],name='Splash',size='Very wide',what='Splash.'),
+ dict(id='S32',s=4.0,board=[2.0],name='We have landed',size='Wide',vo=[('c4',.45)],what='Calm water. The flock sits on the whale. "We have landed. Please remain seated."'),
+ dict(id='S33',s=4.7,board=[1.2,3.6],name='You can fly?',size='Medium wide',vo=[('b8',.35),('s10',2.85)],what='The whale looks up at him, flapping there. "Wait. You can fly?" "Of course not."'),
+ dict(id='S34',s=3.9,board=[1.2,3.0],name='Just a sushi man',size='Medium close-up',vo=[('s11',.45)],what='"I\'m just a sushi man." And he flies to work.'),
+]
+START={}; _t=0
+for _s in SHOTS: START[_s['id']]=_t; _t+=round(_s['s']*24)/24
+TOTAL=_t

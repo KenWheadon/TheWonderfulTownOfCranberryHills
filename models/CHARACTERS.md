@@ -54,6 +54,12 @@ Each entry gives the code that builds the character and the film to copy it from
 | Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two |
 | The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`; as a man `film.py`, `specs` | hold-the-pastrami |
 | Madame Hem, who runs the clothes shop with the runway, with a tape measure round her neck | `wear.hem()` | how-do-i-look |
+| The captain of Cranberry Air, who never lets go of his microphone, later a duck in his cap | `cast_air.MAKE['c']` | in-flight-meal |
+| The flight attendant in a red pillbox hat, later an ostrich in it | `cast_air.MAKE['a']`, `birds.Ostrich` | in-flight-meal |
+| A hen with a napkin round its neck, once a businessman | `birds.Hen` | in-flight-meal |
+| A penguin in a sleep mask and a neck pillow, once a trucker, never awake | `birds.Penguin` | in-flight-meal |
+| A giant whale that used to be three people, in a napkin, a sleep mask and a little red hat | `birds.Whale` | in-flight-meal |
+| Sushi Man, flying: anybody in the air, flapping, falling or not minding | `fly.Fly` with `flap`, `flail`, `still`, `bob` | in-flight-meal |
 | Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
 | Disco Toad, warty and covered in mirror tiles | `toad.toad()`, `toad.twinkle()` | mood-lighting |
 | Hotel clerk in a red cap | `sets2.clerk()` | mood-lighting |

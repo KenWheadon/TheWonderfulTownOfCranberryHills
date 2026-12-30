@@ -186,6 +186,9 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two |
 | Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami |
 | Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look |
+| The captain, later a duck | `bm_george+am_michael` | .92 | -1.5 | in-flight-meal |
+| Flight attendant, later an ostrich | `af_heart+bf_emma` | .95 | | in-flight-meal |
+| Businessman, later a hen | `am_michael+am_puck` | .83 | +1 | in-flight-meal |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |
