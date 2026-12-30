@@ -73,6 +73,8 @@ The town is big, and its citizens have their own business. Let it carry on behin
 
 One side story with an ending beats several without. In Lunch Ends at Two an eel hits a ketchup bottle, and nothing comes out. Later time stops, the ketchup hangs in the air, and the waitress slides his plate under it on her way past. (Reading)
 
+**A side story shares a shot. It never gets one of its own.** The first [Not Beans](models/films/not-beans/) had the Mime shopping behind the Zebra, and then a shot of closing time in which he walked home with his bags. Ken called the night and the Mime "just unneeded" (Creator). The approved cut has no side story at all, so an episode can do without one. (Reading)
+
 **Do** give the background story a beginning and an end. **Don't** let it wink at us, get explained, or pull the eye away from the line that matters.
 
 ### 7. Nothing is fatal, and nothing is forgotten (Reading)
@@ -101,6 +103,10 @@ Pay off what you set up. In Market Price, Shrimp Detective gives his button for 
 
 Let each beat cause the next. A policeman holds off a burglar with a noodle, and in the next scene the noodle was simply gone. Now the burglar slurps it out of his hand and says "Yummy!" That is a joke, and it explains why the police have nothing left. (Creator)
 
+Prove a thing once, then move on. The first Not Beans scanned the Zebra four times and held a can up next to his face. Now it is one scan, one sign that says THE SCANNER IS ALWAYS RIGHT, and one try on his other side: "Still beans." The next step is the door, and the scanner only comes back at the end, when somebody is buying him. (Reading)
+
+A prop you add has to be paid off, and the payoff costs shots. A hundred-dollar bill and a trip home with the Unicorn helped to make Not Beans two minutes long. If the story works without the prop, cut it, or let it pass by in one shot: the can opener that ended the first cut now only rides the belt behind him. (Reading)
+
 **Do** finish with something we have already seen: the pig's four legs meet a two-for-one shoe sale. **Don't** repeat a step with a new prop, or bring in a new idea to escape the ending.
 
 Don't let the audience see the gag coming. If we know what happens when he looks, make him try hard not to, have somebody push, and let something else (a flash) make it happen. (Creator, on Fresh Pasta)
@@ -112,6 +118,8 @@ On My Break lost its last thirteen shots because the best joke came before them.
 Mood Lighting ends on "Chapter one. Nobody paid for the hotel." An officer who turned up at the door after that was cut, because the police had already chased them. Wanted ends on "So the law can be bought." (Creator)
 
 Market Price went on for five more shots after its big bang: free spaghetti the next morning, then the chief with a pile of new complaints. All of it went. Now everybody turns into spaghetti, the drummer says "That was... a little loud.", Shrimp Detective says "Shhh.", and it is over. (Creator)
+
+**Stop when they get what they came to want.** The Zebra spends the film insisting that he is not beans, and then nobody buys him. In the first Not Beans he said "I'm beans." at shot 30 of 41, and the film went on to a sale, a ride home and a locked house with a can opener in it. Ken's note was to end at the till, with him "happy to be bought finally". Now "I'm beans!" is the last line. (Creator) So a happy ending is allowed, and a twist after it is a second ending that takes the first one back. (Reading)
 
 One exception: when the picture is the punchline, one short, silent look may follow the last line. Lunch Ends at Two ends on "Give it a minute.", and then on a man who cannot touch his soup, looking at it. That look is the last beat, and nothing comes after it. (Reading)
 
@@ -152,6 +160,10 @@ If the audience has to work out what happened, the joke is gone. Show the setup,
 - Mom first held up a poster that was already burnt. It got funnier when she holds up a fresh one, and Mr. Finley reads it, says "Oh", burns it, and looks at her through the hole: "Never seen him in my life."
 - Small print is a joke only if the headline is huge, the print is really tiny, somebody mentions it, and then the camera goes in and stays until we have read it. Once. Going in again on every poster was too much.
 
+- **Show the errand before anything goes wrong.** The first Not Beans opened at the till, and Ken did not know that the thing being scanned was a padlock. Now the Zebra walks in, finds a wall of padlocks, picks one and says why. After that, the beans are a surprise.
+- **Show the impossible thing happening.** His stripes crossed the scanner while he leaned in to talk, and it was not clear that his neck had been scanned. Now a red beam goes up his neck before the beep.
+- **Put the rule of the place on the wall.** A sign, and a clerk who points at it, is quicker than arguing about it.
+
 **Do** cut to the thing somebody is talking about. **Don't** explain in a line what the picture should have shown.
 
 - Two burglars in Market Price shouted "Give me your sack!" and "No, give me YOUR sack!", and then they just had each other's sacks. Now we watch both sacks change hands in one shot. If a line promises an action, show the action.
@@ -185,7 +197,7 @@ None of these are rules. They are tools for when an idea asks for them, and most
 
 ## Check a new idea or script
 
-Answer yes or no. Fix each no before you draw anything.
+Answer yes or no. Fix each no before you draw anything. Give the shot number that proves each yes: the first Not Beans answered yes to every question here, and still had to be recut.
 
 1. Could you say what they want in five words, and is it small?
 2. Is there one impossible thing that everybody treats as normal?
@@ -195,19 +207,20 @@ Answer yes or no. Fix each no before you draw anything.
 6. Is at least one side calm in every scene?
 7. Does each step make the same idea work harder?
 8. Does the ending use something we have already seen?
-9. Is the last beat the funniest, with nothing after it?
-10. Is somebody in the background busy with their own life?
+9. Is the last beat the funniest, with nothing after it? Find the shot where they get what they came to want. Is that the ending?
+10. If somebody in the background is busy with their own life, does it all happen behind the main story, without a shot of its own?
 11. Is every line and every scene needed? Try the film without each one.
 12. Is every word clean, on the page and read aloud?
 13. Can every line be understood the first time, and is each one funny to hear?
 14. Could the audience guess the next beat? Then make the character fight it, and let something else tip it over.
-15. Would somebody who sees each gag once, without the script, know what happened and why?
+15. Would somebody who sees each gag once, without the script, know what happened and why? Test it on the storyboard: hide the captions, and have somebody who has not read the script (or a fresh AI session) say what happens in each shot.
 16. Does everything that somebody buys, takes or is given get used, in front of us?
 17. Does each scene cause the next one, or explain what has changed since?
 18. Read each line next to its picture. Does the line add something that the picture does not show?
 19. Is there a moment of real feeling, and is the camera close enough for it?
 20. Which moment would you retell to a friend? If you cannot name one, the answer is no.
 21. Does it work on a phone with the sound off? Whatever the joke depends on has to be big enough to see.
+22. Do we see them go after the small thing before anything impossible happens?
 
 ## What two rounds of notes did to one film
 
@@ -225,6 +238,21 @@ Answer yes or no. Fix each no before you draw anything.
 | The drummer is touched, seen from afar | Pure horror, face filling the screen | Go in close when it hits them |
 | "Shhh" read out as letters, "One." unclear | A real shush, a clear word | Every sound is heard and checked |
 
+## What one round of notes did to another
+
+[Not Beans](models/films/not-beans/) went from 41 shots and 2:07 to 27 shots and 1:19. The first cut had "a core that I think is okay" (Ken). The second keeps that core and was approved as it was.
+
+| Before | After | Why |
+|---|---|---|
+| Opens at the till | He walks in and picks a padlock off a wall of them | Show the errand first |
+| His stripes brush the scanner as he talks | A red beam goes up his neck | Show the impossible thing happening |
+| Four scans and a can held up to his face | One scan, one sign, one more try | Prove it once |
+| Closing time, the dark, the Mime's shopping | Gone | A side story never gets its own shot |
+| "I'm beans." and eleven more shots | "I'm beans!" and the title | Stop when they get what they came to want |
+| Ends locked in with a can opener | Ends happy on the belt | A twist after the ending takes it back |
+
+What stayed was the joke Ken called "really funny": Bean Can Woman says "There's no beans here.", the Zebra says "Thank you!", and she covers him with a rug.
+
 ## Pitch an episode in eight lines
 
 Fill this in, or ask an AI to, before writing a script.
@@ -236,6 +264,6 @@ Fill this in, or ask an AI to, before writing a script.
 - **Steps:** four to six, each making the same idea work harder
 - **Turn:** what we saw earlier, and how it comes back
 - **Last beat:** the final line or picture
-- **In the background:** who else is there, and what they are up to
+- **In the background:** who else is there, and what they are up to, or nobody
 
 Most films run from one minute to two and a half, with a new shot every three or four seconds.
