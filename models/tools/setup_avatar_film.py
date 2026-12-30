@@ -5,7 +5,7 @@
     python models/tools/setup_avatar_film.py final-form --group 5      # the long episode, one scene group at a time
     python models/tools/setup_avatar_film.py --list
 
-These 17 films use other people and other voices than the films setup_film.py builds: bodies from
+These 18 films use other people and other voices than the films setup_film.py builds: bodies from
 vrm-avatar-maker (CC0) and speech from Kokoro, which runs on your own computer. What it does:
  1. copies the film's code, and files it borrows from other films (films/layout-avatar.json)
  2. rewrites the `~/w` paths in the code so they point at the new folder

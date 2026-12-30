@@ -34,7 +34,7 @@ cd workspace/al-dente/film
 ../../../venv/bin/python film.py board --shot S01
 ```
 
-The picture lands in `workspace/al-dente/out/board/S01/`. `setup_film.py --list` names the other films. The 17 [avatar films](AVATAR-FILMS.md) have their own tool, `setup_avatar_film.py`. On Windows use `venv\Scripts\python`; the Python parts work there, the `.sh` helper scripts need WSL or Git Bash. The code was written and tested on Linux.
+The picture lands in `workspace/al-dente/out/board/S01/`. `setup_film.py --list` names the other films. The 18 [avatar films](AVATAR-FILMS.md) have their own tool, `setup_avatar_film.py`. On Windows use `venv\Scripts\python`; the Python parts work there, the `.sh` helper scripts need WSL or Git Bash. The code was written and tested on Linux.
 
 The helper scripts look for `venv` or `.venv` inside the film's workspace. Link or copy yours there before you use them.
 

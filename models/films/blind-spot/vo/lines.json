@@ -1,0 +1,224 @@
+{
+"e1": {
+"dur": 2.0832916666666668,
+"ph": "aɪ kˈɑːnt fˈaɪnd ɐ ɡˈʌmi bˈeə.",
+"text": "I can't find a gummy bear.",
+"voice": "bm_lewis"
+},
+"e2": {
+"dur": 1.6854166666666666,
+"ph": "aɪv lˈʊkt ˈɛvɹɪwˌeə.",
+"text": "I've looked everywhere.",
+"voice": "bm_lewis"
+},
+"e3": {
+"dur": 1.5414166666666667,
+"ph": "dɹˈaɪ ˈaɪ ˈiːl.",
+"text": "Dry Eye Eel.",
+"voice": "bm_lewis"
+},
+"e4": {
+"dur": 1.6594166666666668,
+"ph": "ðə fˈɜːst tˈuː wˈɜːdz.",
+"text": "The first two words.",
+"voice": "bm_lewis"
+},
+"e5": {
+"dur": 1.4140416666666666,
+"ph": "aɪv nˈəʊtɪst.",
+"text": "I've noticed.",
+"voice": "bm_lewis"
+},
+"e6": {
+"dur": 1.873875,
+"ph": "ɑː ðəʊz ɡˈʌmi bˈeəz?",
+"text": "Are those gummy bears?",
+"voice": "bm_lewis"
+},
+"e7": {
+"dur": 1.239,
+"ph": "ɡˈʌmi bˈeə.",
+"text": "Gummy bear.",
+"voice": "bm_lewis"
+},
+"e8": {
+"dur": 1.7583333333333333,
+"ph": "tˈuː ɡˈʌmi bˈeəz.",
+"text": "Two gummy bears.",
+"voice": "bm_lewis"
+},
+"e9": {
+"dur": 1.631875,
+"ph": "ðats ɐ hˈəʊl bˈaɡ.",
+"text": "That's a whole bag.",
+"voice": "bm_lewis"
+},
+"e10": {
+"dur": 1.4554583333333333,
+"ph": "juː hˈəʊld stˈɪl.",
+"text": "You hold still.",
+"voice": "bm_lewis"
+},
+"e11": {
+"dur": 1.781375,
+"ph": "aɪ kan sˈiː maɪ ʃˈuːz.",
+"text": "I can see my shoes.",
+"voice": "bm_lewis"
+},
+"e12": {
+"dur": 1.2852083333333333,
+"ph": "ɡˈʌmi bˈeə?",
+"text": "Gummy bear?",
+"voice": "bm_lewis"
+},
+"e13": {
+"dur": 1.3462916666666667,
+"ph": "bˈɪt sˈɒlti.",
+"text": "Bit salty.",
+"voice": "bm_lewis"
+},
+"e14": {
+"dur": 1.491125,
+"ph": "ɡˈʌmi bˈeə.",
+"text": "Gummy bear.",
+"voice": "bm_lewis"
+},
+"e15": {
+"dur": 1.8114583333333334,
+"ph": "ðat ɡˈaɪz ɡˈɒt wˌɒn.",
+"text": "That guy's got one.",
+"voice": "bm_lewis"
+},
+"e16": {
+"dur": 2.20275,
+"ph": "ðə wˈɒn ɪn maɪ tɹˈaksuːt.",
+"text": "The one in my tracksuit.",
+"voice": "bm_lewis"
+},
+"k1": {
+"dur": 1.1842083333333333,
+"ph": "ðæts ɐ wˈɔːkˈɪn.",
+"text": "That's a walk-in.",
+"voice": "af_heart"
+},
+"k2": {
+"dur": 1.0202083333333334,
+"ph": "nˈeɪm, plˈiːz?",
+"text": "Name, please?",
+"voice": "af_heart"
+},
+"k3": {
+"dur": 1.2236666666666667,
+"ph": "ɹˈiːzən fɔːɹ vˈɪzɪt?",
+"text": "Reason for visit?",
+"voice": "af_heart"
+},
+"k4": {
+"dur": 1.2833333333333334,
+"ph": "nˈoʊ fˈuːd ɪn hˈɪɹ.",
+"text": "No food in here.",
+"voice": "af_heart"
+},
+"k5": {
+"dur": 1.3012083333333333,
+"ph": "ðɛɹˌɑːɹ nˈoʊ bˈiːnz.",
+"text": "There are no beans.",
+"voice": "af_heart"
+},
+"d1": {
+"dur": 1.4671666666666667,
+"ph": "ɹˈiːd ðə tˈɑːp lˈaɪn.",
+"text": "Read the top line.",
+"voice": "am_michael"
+},
+"d2": {
+"dur": 1.1324583333333333,
+"ph": "ænd ðə nˈɛkst wˌʌn?",
+"text": "And the next one?",
+"voice": "am_michael"
+},
+"d3": {
+"dur": 1.306625,
+"ph": "ænd ðə bˈɑːɾəm lˈaɪn?",
+"text": "And the bottom line?",
+"voice": "am_michael"
+},
+"d4": {
+"dur": 1.5907916666666666,
+"ph": "juː nˈiːd ˈaɪ dɹˈɑːps.",
+"text": "You need eye drops.",
+"voice": "am_michael"
+},
+"d5": {
+"dur": 1.0590833333333334,
+"ph": "hˈoʊld stˈɪl.",
+"text": "Hold still.",
+"voice": "am_michael"
+},
+"d6": {
+"dur": 1.21525,
+"ph": "ðeɪɚ wˈɜːkɪŋ.",
+"text": "They're working.",
+"voice": "am_michael"
+},
+"d7": {
+"dur": 1.5342916666666666,
+"ph": "ðæt wʌz jʊɹ lˈɛft wˌʌn.",
+"text": "That was your left one.",
+"voice": "am_michael"
+},
+"d8": {
+"dur": 1.5439166666666666,
+"ph": "wɪɹ dˈʌn wɪððə tʃˈɑːɹt.",
+"text": "We're done with the chart.",
+"voice": "am_michael"
+},
+"d9": {
+"dur": 1.0038333333333334,
+"ph": "wˌʌt ɡˈaɪ?",
+"text": "What guy?",
+"voice": "am_michael"
+},
+"e17": {
+"dur": 1.6977916666666666,
+"ph": "ɛkskjˈuːs mˌiː. sˌɜː?",
+"text": "Excuse me. Sir?",
+"voice": "bm_lewis"
+},
+"e18": {
+"dur": 1.6460416666666666,
+"ph": "hiː sˈiːmz fɹˈɛndli.",
+"text": "He seems friendly.",
+"voice": "bm_lewis"
+},
+"e19": {
+"dur": 1.5322083333333334,
+"ph": "nˈaʊ hiːz lˈiːvɪŋ.",
+"text": "Now he's leaving.",
+"voice": "bm_lewis"
+},
+"e20": {
+"dur": 1.0589166666666667,
+"ph": "ɡɛt bˈak hˈiə!",
+"text": "Get back here!",
+"voice": "bm_lewis"
+},
+"k6": {
+"dur": 1.2520416666666667,
+"ph": "ðæts ɐ wˈɔːkˈaʊt.",
+"text": "That's a walk-out.",
+"voice": "af_heart"
+},
+"k7": {
+"dur": 1.3905416666666666,
+"ph": "ðɛɹˌɑːɹ nˈoʊ bˈiːnz.",
+"text": "There are no beans.",
+"voice": "af_heart"
+},
+"e21": {
+"dur": 2.2676666666666665,
+"ph": "aɪ lˈɒst hˌɪm ɪnðə dˈɑːk.",
+"text": "I lost him in the dark.",
+"voice": "bm_lewis"
+}
+}
