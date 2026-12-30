@@ -195,6 +195,9 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Pizza cook | `am_fenrir+am_onyx` | .86 | -1 | i-saw-that. Shouting in tonys-pizza: [`shout.py`](films/tonys-pizza/film/shout.py) |
 | Rug Exchange salesman | `am_puck` .6 + `am_eric` .4 | .80 to 1.05 | shouted | rug-exchange, made with [`sell.py`](films/rug-exchange/film/sell.py) |
 | Dennis the moth, selling | `af_aoede+af_sky` | 1.05 to 1.20 | -3, pushed | dennis-attorney-at-law, made with [`dennis_vo.py`](films/dennis-attorney-at-law/film/dennis_vo.py) |
+| Gary, selling | `af_aoede+af_sky` | .90 to 1.05 | -3, pushed | garys-snacks, made with [`say_ads.py`](films/garys-snacks/film/say_ads.py) |
+| Dot, selling | `af_bella+bf_lily` | .95 to 1.10 | +1, pushed | suds-and-duds, made with `say_ads.py` |
+| Brenda the Teller, selling | `af_bella+af_sky` | .90 to 1.00 | -2, flat | first-national-bank, made with `say_ads.py` |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 

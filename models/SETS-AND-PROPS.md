@@ -79,6 +79,9 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Sauce or cement poured over a person | `pancakeman.goo` | short-stack |
 | Bites that stay bitten | `eaten.py`, `film.bitten` | nugget, rug-court |
 | Bites out of a car, a knitted mask or a coat somebody is wearing | `law.eat()` | dennis-attorney-at-law |
+| Slices of pastrami or pickle that hit the camera, a rag that wipes it, fluffy money out of a dryer | `ads2.sudsextras`, `ads2.pickle`, `ads2.fluffy` | suds-and-duds, first-national-bank |
+| Silver lids that lift, a book on a grill with flames, a loan stamp | `ads2.cloche`, `ads2.ledger`, `ads2.grill`, `ads2.flames`, `ads2.stamp` | first-national-bank |
+| Hot, cold, flat and giant ducks; coats on a rail | `ads2.ducks`, `ads2.rail` | garys-snacks, suds-and-duds |
 | Eye beams that bend and bounce | `mel.Beams` | served-cold |
 | Flying chips, a sea of chips | `chips.py` | the-bowl |
 | Rubble, dust, flying rugs, diamond hands | `fx.py` | rugnarok |

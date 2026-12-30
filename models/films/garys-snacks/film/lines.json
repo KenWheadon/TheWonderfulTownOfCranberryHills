@@ -1,0 +1,113 @@
+{
+ "v1": {
+  "voice": {
+   "af_aoede": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -3,
+  "say": [
+   {
+    "text": "Gary's Snacks!",
+    "speed": 0.95,
+    "lift": 3.5,
+    "wide": 1.5,
+    "gap": 0,
+    "hold": [
+     [
+      0.7,
+      0.95,
+      1.4
+     ]
+    ]
+   }
+  ]
+ },
+ "v2": {
+  "voice": {
+   "af_aoede": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -3,
+  "say": [
+   {
+    "text": "Hot ducks!",
+    "speed": 0.95,
+    "lift": 3,
+    "wide": 1.4,
+    "gap": 0,
+    "hold": []
+   },
+   {
+    "text": "Cold ducks!",
+    "speed": 0.95,
+    "lift": 2.5,
+    "wide": 1.4,
+    "gap": 0.14,
+    "hold": []
+   }
+  ]
+ },
+ "v3": {
+  "voice": {
+   "af_aoede": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -3,
+  "say": [
+   {
+    "text": "Diet ducks!",
+    "speed": 0.9,
+    "lift": 3,
+    "wide": 1.35,
+    "gap": 0,
+    "hold": []
+   }
+  ]
+ },
+ "v4": {
+  "voice": {
+   "af_aoede": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -3,
+  "say": [
+   {
+    "text": "Family size!",
+    "speed": 1.0,
+    "lift": 5,
+    "wide": 1.8,
+    "gap": 0,
+    "hold": [
+     [
+      0.55,
+      0.95,
+      1.5
+     ]
+    ]
+   }
+  ]
+ },
+ "v5": {
+  "voice": {
+   "af_aoede": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": -3,
+  "say": [
+   {
+    "text": "No complaints!",
+    "speed": 1.05,
+    "lift": 4,
+    "wide": 1.7,
+    "gap": 0,
+    "hold": [
+     [
+      0.6,
+      0.9,
+      1.3
+     ]
+    ]
+   }
+  ]
+ }
+}
