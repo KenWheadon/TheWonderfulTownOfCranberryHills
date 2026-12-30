@@ -1,8 +1,8 @@
-"""Blind Spot: joins the pictures. edit.py [W] -> cut/%05d.jpg and preview.mp4. The eye's own view gets a round edge; black where he eats it and where the carpet lands."""
+"""Blind Spot: joins the pictures. edit.py [W] -> cut/%05d.jpg and preview.mp4. The eye's own view gets a round edge; black where he eats it."""
 import json,os,sys,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 D='~/w/';W=int(sys.argv[1]) if len(sys.argv)>1 else 854;ED=json.load(open(D+'edit.json'))['ed'];os.makedirs(D+'cut',exist_ok=True)
-EYE={'shoes','eat','pov1','pov2','pov3','pov4'};TITLE=70
+EYE={'shoes','eat','pov1','pov2','look','pov3'};TITLE=70
 F='/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf'
 def edge(w,h):
     y,x=np.mgrid[0:h,0:w];r=np.hypot((x-w/2)/(w*.575),(y-h/2)/(h*.68));v=np.clip((1.02-r)/.16,0,1);v=v*v*(3-2*v);s=1-.28*np.clip(r-.45,0,1)**1.5;return (v*s)[...,None]
@@ -20,7 +20,6 @@ for name,a,k in ED:
             if E is None or E.shape[:2]!=(h,w):E=edge(w,h)
             q=q*E*np.array([1.02,1.0,.965],dtype=np.float32)
             if name=='eat':q=q*float(np.clip((2.25-i/24)/.10,0,1))
-            if name=='pov4' and i>=54:q=q*0                  # the carpet is over the eye
             im=Image.fromarray(np.clip(q,0,255).astype(np.uint8))
         im.save(f'{D}cut/{n:05d}.jpg',quality=95);n+=1
 print('pictures',n,'missing',len(miss),miss[:5])

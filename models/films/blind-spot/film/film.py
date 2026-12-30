@@ -81,7 +81,7 @@ def base(where='street',eel=True,clerk=False,doc=False,bear=True,bottle=False):
     for o in C.ob:o.hide_render=st
     c=bpy.context.scene.cycles;c.use_fast_gi=st;c.fast_gi_method='REPLACE';c.ao_bounces_render=1
     SUN_.hide_render=False;SUN_.data.energy=4.4 if st else 3.2;SUN_.rotation_euler=SD0 if st else Vector((-.18,-.80,.50)).normalized().to_track_quat('Z','Y').to_euler();SKY.inputs[1].default_value=.15 if st else .05
-    C.door.rotation_euler=(0,0,0);BG.hide_render=not(eel and bear);BG2.hide_render=True;E.show(eel);CK.show(clerk);DR.show(doc);BT.show(bottle);DP.hide_render=FOGO.hide_render=True
+    C.door.rotation_euler=(0,0,0);C.door.location=P(DX[1],cl.Y0-.06);BG.hide_render=not(eel and bear);BG2.hide_render=True;E.show(eel);CK.show(clerk);DR.show(doc);BT.show(bottle);DP.hide_render=FOGO.hide_render=True
     for o in STOOL:o.hide_render=True
     RUG.show(False);RUG2.show(False);PU.show(False);PU2.show(False);GN.clear();FA.at(0,[])
     for o in BALL+CRM+[EAR]:o.hide_render=True

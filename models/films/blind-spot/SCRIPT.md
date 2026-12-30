@@ -1,6 +1,6 @@
 # Blind Spot, the script
 
-32 shots, 1:58 with the title. The names are those in [`shots.py`](film/shots.py).
+30 shots, 1:47 with the title. The names are those in [`shots.py`](film/shots.py).
 
 *(walk) A city pavement in the morning. DRY EYE EEL walks towards us, looking everywhere.*
 
@@ -8,11 +8,11 @@
 
 **EEL:** I've looked everywhere.
 
-*(rev) From behind. A huge green gummy bear is stuck to his back. A gnome runs after it with its arms out, and jumps.*
+*(rev) From behind. A huge green gummy bear is stuck to his back.*
 
 *(door) EYE DOCTOR. WALK-INS WELCOME. He walks into the glass door.*
 
-*(glass) From inside: one cheek slides down the glass. BEAN CAN WOMAN is at the front desk, in her can.*
+*(flip) From inside: he is flat against the glass. BEAN CAN WOMAN is at the front desk, in her can. The whole door tips over, top first, with him on it. He slides down it on his front, across the floor and up to her can. The door swings shut. She looks down.*
 
 **BEAN CAN WOMAN:** That's a walk-in.
 
@@ -34,7 +34,7 @@
 
 **BEAN CAN WOMAN:** No food in here.
 
-*(noticed) Behind him, the gnome jumps for the bear.*
+*(noticed) He stands there with the bear on his back.*
 
 **EEL:** I've noticed.
 
@@ -44,7 +44,7 @@
 
 *A carpet rolls out over them.*
 
-**BEAN CAN WOMAN:** There are no beans.
+**BEAN CAN WOMAN:** There are no gummy bears.
 
 *(chart1) The doctor is SPAGHETTI HANDS. He points at the eye chart with a hand that can't.*
 
@@ -124,24 +124,14 @@
 
 **EEL:** He seems friendly.
 
-*(pov3) He walks over to the man. The man walks away.*
+*(look) The doctor bends down and looks straight into the eye.*
 
-**EEL:** Now he's leaving.
+**SPAGHETTI HANDS:** Oh. Is that an eyeball?
 
-**EEL:** Get back here!
+*(pov3) He walks over to the man. The man walks away. He runs.*
 
-*(run) He chases himself across the clinic, hits the can, spins Bean Can Woman round, hits the door and is gone.*
+**EEL:** Oh! He's getting away!
 
-**BEAN CAN WOMAN:** That's a walk-out.
-
-*(spill) Half the can is on the floor. She looks at it. She looks at us.*
-
-**BEAN CAN WOMAN:** There are no beans.
-
-*(pov4) Through the eye, still on the floor. The carpet rolls towards us. Black.*
-
-*(end) The street, at noon, in full sun. No eyes. The bear is still on his back. The gnome sits on his arm and eats its ear.*
-
-**EEL:** I lost him in the dark.
+*(out) From behind the eye. He runs into the glass door. It tips over with him on it and drops him in the street, feet last. It swings shut. The eye turns round and looks at us.*
 
 *Title: BLIND SPOT. He has one.*

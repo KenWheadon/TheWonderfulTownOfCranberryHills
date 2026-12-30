@@ -4,28 +4,22 @@ K2=(-.95,-1.55)                   # Bean Can Woman later on
 def hop(t,p=.42):q=(t%p)/p;return .16*4*q*(1-q)
 def s_walk(t):
     base();d=.70*t;y=1.9-d;ph=2*math.pi*d/.62;walk(E,EX,y,0,d,L=.62,lift=.07,lean=3);bear();lk=ss(2.2,2.7,t)-ss(3.4,4.0,t)*1.7;E.done(t,'e1' if t<2.7 else 'e2',.45 if t<2.7 else 2.95,head=(.03+.02*math.sin(ph),.27+.008*math.sin(ph+1),.012*math.sin(ph/2)),yaw=26*lk,pitch=3);cam((EX+.42,y-2.05,1.62),(EX+.03,y,1.60),40,focus=(EX,y-.25,1.72),fs=2.6,t=t)
-def s_rev(t):
-    base();d=3.5+.62*t;y=1.9-d;walk(E,EX,y,0,d,L=.62,lift=.07,lean=2);B_=bear();E.done(t,head=(.03,.27,0),yaw=20*math.sin(t*1.7));u=ss(.9,1.9,t);gy=y+2.6-1.95*u-.0*t;h=hop(t-1.9) if t>1.9 else 0
-    GN.set(0,EX+.02+.5*(1-u),gy,-8*(1-u),z=Z0+h,pose='run' if t<1.9 else 'carry',ph=(t*3.0)*7.5);cam((EX+.55,y+3.25-.12*t,1.25),(EX,y,1.04),36,focus=B_.translation+Vector((0,.05,.15)),fs=3.2,t=t)
 def s_door(t):
     T=1.75;base();d=min(t,T)*.80;x=-1.80-d;walk(E,x,0,-90,d,L=.62,lift=.07,lean=3,amp=1-ss(T-.15,T+.15,t));B_=bear();b=ss(T-.02,T+.05,t);w=b*math.exp(-max(0,t-T)*7)*math.cos(max(0,t-T)*26);E.done(t,head=(.03-.11*b-.05*w,.27+.02*w,0),pitch=2-9*b+9*w,roll=5*w,open=.10*b*(t<T+.2),lid=.44+.4*b*(t<T+.35))
     cam((.55,-3.05,1.45),(-2.95,-.05,1.90),30,focus=(-3.0,0,1.7),fs=4,t=t,shake=.5*b*math.exp(-max(0,t-T)*9))
-def s_glass(t):
-    base('clinic',clerk=True);k=ss(.15,2.5,t);E.put(CX-1.05,cl.Y0-.06-.31,180,z=-E.floor-.06,lean=6);bear();E.sides();E.done(t,head=(.175,.25-.19*k,.03),pitch=-4,yaw=62,roll=-10-10*k,open=.20+.10*k,lids=(.44,.30),low=.18+.3*k)
-    clerk(CX-1.86,-2.86,118,t,'k1',.75,look=(6,8));_f=E.fh.tip();_r=.050+.02*math.sin(t*4);FOGO.hide_render=False;FOGO.matrix_world=Matrix.Translation((_f.x-.02,cl.Y0-.050,_f.z-.03))@Matrix.Rotation(math.pi/2,4,'X')@Matrix.Scale(2*_r,4);cam(P(-.66,-1.30,1.52),P(-1.42,-3.9,1.50),33,focus=P(-1.80,-2.86,1.35).lerp(P(-1.05,cl.Y0,1.5),.45),fs=8,t=t)
 def atdesk(t,say=None,off=0,**k):
     stand(CX+RX,RY,RYAW);B_=bear();kk=dict(head=(0,.27+br(t),0),pitch=8);kk.update(k);E.done(t,say,off,**kk);return B_
 def s_desk(t):
-    base('clinic',clerk=True);atdesk(t,'e3',1.75);clerk(CX+KX,KY,KYAW,t,'k2',.35,look=(0,2+14*(1-ss(.0,.3,t))));u=ss(1.5,2.5,t);GN.set(0,CX-.05-.32*u,-3.6+.95*u,-150+10*u,pose='run' if t<2.5 else 'stand',ph=t*22 if t<2.5 else t);cam(P(1.05,.05,1.55),P(-1.12,-1.62,1.17),30,focus=P(-1.2,-1.6,1.4),fs=5,t=t)
+    base('clinic',clerk=True);atdesk(t,'e3',1.75);clerk(CX+KX,KY,KYAW,t,'k2',.35,look=(0,2+14*(1-ss(.0,.3,t))));u=ss(1.5,2.5,t);cam(P(1.05,.05,1.55),P(-1.12,-1.62,1.17),30,focus=P(-1.2,-1.6,1.4),fs=5,t=t)
 def s_reason(t):
     base('clinic',clerk=True);atdesk(t);clerk(CX+KX,KY,KYAW,t,'k3',.30,look=(0,1),browInnerUp=.2);cam(P(-.42,-1.95,1.62),P(KX+.02,KY,1.32),46,focus=P(KX,KY-.05,1.38),fs=2.8,t=t)
 def s_two(t):
     base('clinic',clerk=True);atdesk(t,'e4',.50,yaw=6*math.sin(t*.8));clerk(CX+KX,KY,KYAW,t);cam(P(-1.62,-1.72,1.68),P(RX-.02,RY-.02,1.69),36,focus=E.fh.H@Vector((0,-.12,0)),fs=2.6,t=t)
 def s_food(t):
     base('clinic',clerk=True);atdesk(t);u=ss(.15,.55,t)-ss(1.9,2.2,t);clerk(CX+KX,KY,KYAW,t,'k4',.65,look=(-16*u,2),side=-9*u,browDown=.35);cam(P(-.78,-1.62,1.52),P(KX+.0,KY+.02,1.33),50,focus=P(KX,KY-.05,1.38),fs=3.2,t=t)
-GNOT=(CX+RX+.55*math.sin(D2(RYAW))*-1,RY+.55*math.cos(D2(RYAW)),RYAW);NCAM=((RX-2.0*math.cos(D2(RYAW)),RY-2.0*math.sin(D2(RYAW)),1.40),(RX,RY,1.27),26)
+GNOT=(CX+RX+.55*math.sin(D2(RYAW))*-1,RY+.55*math.cos(D2(RYAW)),RYAW);NCAM=((RX-2.0*math.cos(D2(RYAW)),RY-2.0*math.sin(D2(RYAW)),1.45),(RX,RY,1.42),31)
 def s_noticed(t):
-    base('clinic',clerk=True);atdesk(t,'e5',.55);h=2.0*hop(t+.1,.55);GN.set(0,*GNOT,z=h,pose='carry',ph=t*22);cam(P(*NCAM[0]),P(*NCAM[1]),NCAM[2],focus=E.fh.H@Vector((0,-.12,0)),fs=5,t=t)
+    base('clinic',clerk=True);atdesk(t,'e5',.55);h=2.0*hop(t+.1,.55);cam(P(*NCAM[0]),P(*NCAM[1]),NCAM[2],focus=E.fh.H@Vector((0,-.12,0)),fs=5,t=t)
 PUP=(-1.30,-1.56)
 def s_beans(t):
     base('clinic',clerk=True);T0=3.95;dn=ss(1.15,1.75,t)-ss(T0-.1,T0+.45,t);stand(CX+RX,RY,RYAW,lean=42*dn,arms=dn<.05);bear()
@@ -80,7 +74,7 @@ def pov(t,tgt=(.12,1.0,1.12),foc=None,lens=17,roll=0):cam(P(*E0),P(*tgt),lens,fo
 def lookback(t,say=None,off=0,**k):
     stand(CX+SX,SY,0);B_=bear();kk=dict(head=(0,.27+br(t),0),lid=1,low=.7);kk.update(k);E.done(t,say,off,**kk);gone(0,1);return B_
 def s_pov1(t):
-    base('clinic',doc=True);lookback(t,yaw=10*math.sin(t*1.1));doc(CX+D9[0]+.15,D9[1]+.25,-140,t,look=(0,4),swing=sway(t,.4));k=ss(.35,1.35,t);GN.set(0,CX-.42,1.62,120,z=0,pose='stand',ph=t*2);z=ss(1.5,3.3,t);pov(t,tgt=(.12+.08*z,1.0,1.12+.14*z),foc=P(SX,SY+.2,1.2).lerp(P(.25,2.55,.2),1-k),lens=18+20*z,roll=9*(1-ss(0,.5,t)))
+    base('clinic',doc=True,clerk=True);clerk(CX+KX,KY,KYAW,t);lookback(t,yaw=10*math.sin(t*1.1));doc(CX+D9[0]+.15,D9[1]+.25,-140,t,look=(0,4),swing=sway(t,.4));k=ss(.35,1.35,t);z=ss(1.5,3.3,t);pov(t,tgt=(.12+.08*z,1.0,1.12+.14*z),foc=P(SX,SY+.2,1.2).lerp(P(.25,2.55,.2),1-k),lens=18+20*z,roll=9*(1-ss(0,.5,t)))
     CAM.data.dof.aperture_fstop=5.6 if k>.99 else .25+5.3*k
 def s_close(t):
     base('clinic');lookback(t,'e14',1.15,pitch=2-6*ss(.4,1.1,t),yaw=2*math.sin(t*.9));u=ss(0,3.2,t);cam(P(SX+.10,SY-1.35+.30*u,1.70),E.fh.H@Vector((0,-.10,.0)),62,focus=E.fh.H@Vector((0,-.16,0)),fs=2.6,t=t)
@@ -88,37 +82,53 @@ def s_guy(t):
     base('clinic',doc=True);u=ss(3.7,4.1,t);p=ss(.25,.6,t);stand(CX+SX,SY,0,arms=False);E.reach('l',(.31,-.03,E.pz-.04),pole=(1,.9,0),hand=(.05,-.2,-1));E.curl('l',22);w=E.arm.matrix_world@Vector((-.30,-.06,E.pz-.02));q=P(SX-.24,SY-.50,1.36);E.hand('r',w.lerp(q,p),d=(.1*p,-.4-.6*p,-1+1.05*p),curl=22,pole=(-1,.4,-.6))
     for f_ in('middle','ring','pinky'):
         for n in'123':E.R[f'{f_}_0{n}_r']=Matrix.Rotation(D2(22+44*p)*-1,3,(E.head['pinky_01_r']-E.head['index_01_r']).normalized())
-    bear();say=('e15',.5) if t<3 else ('e16',4.0);E.done(t,*say,head=(0,.27+br(t),0),lid=1,low=.7,pitch=2);gone(0,1);a=ss(2.2,2.6,t);doc(CX+.62,.02,-160+30*a,t,'d9',2.65,look=(38*a-24*ss(4.6,5.0,t),2),swing=sway(t,.4),browDown=.3);GN.set(0,CX+.05,1.72,-10,z=hop(t),pose='carry',ph=t*22);cam(P(2.35,.02,1.55),P(.34,.72,1.42),34,focus=P(.3,.8,1.5),fs=5,t=t)
+    bear();say=('e15',.5) if t<3 else ('e16',4.0);E.done(t,*say,head=(0,.27+br(t),0),lid=1,low=.7,pitch=2);gone(0,1);a=ss(2.2,2.6,t);doc(CX+.62,.02,-160+30*a,t,'d9',2.65,look=(38*a-24*ss(4.6,5.0,t),2),swing=sway(t,.4),browDown=.3);cam(P(2.35,.02,1.55),P(.34,.72,1.42),34,focus=P(.3,.8,1.5),fs=5,t=t)
 def wave(t,a,b):
     u=ss(a,a+.4,t)-ss(b-.4,b,t);w=E.arm.matrix_world@Vector((-.31,-.03,E.pz-.04));q=E.arm.matrix_world@Vector((-.36+.10*math.sin((t-a)*11),-.18,E.head['neck_01'].z+.36));E.reach('l',(.31,-.03,E.pz-.04),pole=(1,.9,0),hand=(.05,-.2,-1));E.curl('l',22);E.hand('r',w.lerp(q,u),d=(.25*math.sin((t-a)*11)*u,-.15,-1+2*u),curl=22-16*u,pole=(-1,.5,-.5));return u
 def s_pov2(t):
-    base('clinic',doc=True);stand(CX+SX,SY,0,arms=False);wave(t,1.75,4.0);bear();E.done(t,'e17' if t<3.2 else 'e18',.45 if t<3.2 else 4.05,head=(0,.27+br(t),0),lid=1,low=.7);gone(0,1);u=ss(2.9,3.3,t)-ss(4.6,5.0,t);doc(CX+D9[0]+.15,D9[1]+.10,-150,t,look=(20*u,4),rh=(P(1.22,.42,1.08+.46*u),(.3,.1,.9*u-.6)),swing=(1.4*math.sin(t*9)*u,0,0));GN.set(0,CX+.22,1.42,0,z=hop(t),pose='carry',ph=t*22);pov(t,tgt=(.14,1.0,1.14),lens=20)
+    base('clinic',doc=True,clerk=True);clerk(CX+KX,KY,KYAW,t);stand(CX+SX,SY,0,arms=False);wave(t,1.75,4.0);bear();E.done(t,'e17' if t<3.2 else 'e18',.45 if t<3.2 else 4.05,head=(0,.27+br(t),0),lid=1,low=.7);gone(0,1);u=ss(2.9,3.3,t)-ss(4.6,5.0,t);doc(CX+D9[0]+.15,D9[1]+.10,-150,t,look=(20*u,4),rh=(P(1.22,.42,1.08+.46*u),(.3,.1,.9*u-.6)),swing=(1.4*math.sin(t*9)*u,0,0));pov(t,tgt=(.14,1.0,1.14),lens=20)
 RYW=math.degrees(math.atan2(-1.30,4.85))
 def runpos(s):
     """metres run from the test spot towards the door"""
     a=D2(RYW);return SX+math.sin(a)*s,SY-math.cos(a)*s
 def spd(t):
     """distance after t seconds: walks, then runs"""
-    return .55*max(0,t-.35)+(0 if t<2.3 else 1.15*(t-2.3)**2)
+    return .55*max(0,t-.35)+(0 if t<1.9 else 1.15*(t-1.9)**2)
 def s_pov3(t):
-    base('clinic',doc=True,clerk=True);d=spd(t);x,y=runpos(d);r=ss(2.3,2.8,t);walk(E,CX+x,y,RYW*ss(.3,.9,t),d,L=.42+.38*r,lift=.07+.08*r,lean=2+12*r,amp=ss(.3,.7,t),run=0 if t<2.5 else 1);bear();E.done(t,'e19' if t<2.4 else 'e20',.40 if t<2.4 else 2.55,head=(.02+.05*r,.27-.04*r,0),lid=1,low=.7);gone(0,1);doc(CX+D9[0]+.15,D9[1]+.10,-150+60*ss(.6,1.6,t),t,look=(20*ss(.6,1.6,t),4),swing=sway(t,.4));clerk(CX+K2[0],K2[1],25,t,look=(0,16));gd=max(0,d-.62);gx,gy=runpos(gd-.35);GN.set(0,CX+gx+.05,gy,RYW,z=0 if t>.9 else hop(t),pose='run',ph=(d+1)*7.5*1.4);k=ss(.6,3.2,t);pov(t,tgt=(.12-.40*k,1.0-1.4*k,1.12-.24*k),foc=P(x,y+.2,1.1),lens=17)
-def s_run(t):
-    TB=.62;TD=1.50;base('clinic',clerk=True);v=3.0;d0=.95;TS=TD;d=d0+v*min(t,TD);x,y=runpos(d);out=max(0,t-TD-.50);am=1
-    if t>TD:am=1-ss(TD,TD+.1,t)+ss(TD+.45,TD+.6,t)
-    d2=d+2.6*out;x2,y2=runpos(d2);walk(E,CX+x2,y2,RYW,d2,L=.80,lift=.15,lean=14-16*(ss(TD,TD+.05,t)-ss(TD+.4,TD+.55,t)),amp=max(.05,am),run=1);bear();b=(t>TD)*math.exp(-max(0,t-TD)*8);E.done(t,head=(.07-.13*b,.23+.03*b*math.cos((t-TD)*28),0),pitch=-10*b,lid=1,low=.7,open=.25*b);gone(0,1)
-    C.door.rotation_euler=(0,0,D2(88*ss(TD+.38,TD+.62,t)-60*ss(TD+1.0,TD+1.6,t)));z=max(0,t-TB);wb=(t>TB)*math.exp(-z*2.4);clerk(CX+K2[0],K2[1],25-70*wb*math.sin(min(1.57,z*7))+12*ss(2.2,2.6,t),t,'k6',2.45,tilt=(9*wb*math.sin(z*12),12*wb*math.cos(z*12)),look=(0,8),browInnerUp=.4,jawOpen=.1*wb);PU2.splash(P(-.42,-.62),t-TB,P(K2[0]+.08,K2[1]+.05,.86),(.75,1.35,1.5));g=d0-1.1+2.9*t;gx,gy=runpos(min(g,6.3));GN.set(0,CX+gx+.12,gy,RYW,z=0,pose='run',ph=g*7.5*1.4);cam(P(1.55,-3.15,1.42),P(-.75,-1.95-1.25*ss(.85,1.4,t)+.75*ss(2.1,2.6,t),1.06+.1*ss(2.1,2.6,t)),25,focus=P(-.7,-2,1.2),fs=6,t=t,shake=.8*wb*(z<.3)+.6*b)
-def spilled():PU2.splash(P(-.42,-.62),9,P(K2[0]+.08,K2[1]+.05,.86),(.75,1.35,1.5))
-def s_spill(t):
-    base('clinic',clerk=True,eel=False);dn=ss(.25,.6,t)-ss(1.15,1.45,t);clerk(CX+K2[0],K2[1],158,t,'k7',1.35,look=(-6*dn,2+34*dn));spilled();cam(P(-.28,1.06,.55),P(-.76,-1.3,.66),26,focus=P(K2[0],K2[1]+.1,1.0),fs=5.6,t=t)
-def s_pov4(t):
-    base('clinic',doc=True,clerk=True,eel=False);clerk(CX+K2[0],K2[1],172,t,look=(0,12-10*ss(0,.4,t)),tilt=(7*math.sin(math.pi*max(0,min(1,(t-.95)/.35))),0));doc(CX+D9[0]+.35,D9[1]+.10,-90,t,look=(30,4),swing=sway(t,.4));spilled();u=max(0,t-1.10);q=(u/1.15)**1.3 if u>0 else .0;a_=P(-.62,-1.0);b_=P(E0[0],E0[1]);L=(b_-a_).length;u_=min(q,1.02)*(L-.02)+.02;fz=max(0,1.9-4.9*t*t) if t<.622 else .05*abs(math.sin(max(0,min(1,(t-.622)/.16))*math.pi));RUG2.at(a_,b_,u_,L=L+.9,dz=fz,th=.016);u and PU2.cover(a_,b_,u_);z=ss(1.7,2.25,t);pov(t,tgt=(-.36+.2*z,-1.0,.62-.45*z),foc=P(-.7,-1.2,1.0),lens=25)
-def s_end(t):
-    base();E.put(-1.55,-.6,168,z=-E.floor+Z0,lean=1.2*math.sin(t*1.9),arms=0) if 0 else E.put(-1.55,-.6,168,z=-E.floor+Z0,lean=1.2*math.sin(t*1.9));E.sides();E.reach('l',(.20,-.10,E.pz+.12),pole=(1,.15,.1),hand=(-.7,-.6,-.3));E.curl('l',30);B_=bk();BG.hide_render=True;BG2.hide_render=False;BG2.matrix_world=B_;l=ss(.35,.85,t)-ss(3.7,4.3,t);E.done(t,'e21',1.15,head=(.0,.27+br(t),0),yaw=-74*l,pitch=2,lid=1,low=.7);gone(0,1);p=B_@Vector((-.17,0,.90));w=E.arm.matrix_world@E.pos('lowerarm_l');GN.set(0,w.x-.02,w.y-.03,76,z=w.z+.035,pose='chew',ph=t*7 if t<.5 or t>3.6 else 3.5+.6*math.sin(t*2),size=.92,tilt=6);m_=GN.grip(0).lerp(GN.mouth(0),.35);e_=.060-.012*ss(3.6,6.0,t);EAR.hide_render=False;EAR.matrix_world=Matrix.Translation(m_+Vector((.02,-.01,.01)))@Matrix.Rotation(.5,4,'Y')@Matrix.Diagonal((e_*.8,e_*.6,e_*1.15,1))
-    for i,o in enumerate(CRM):
-        z=t-3.7-i*.33
-        if z>0:
-            q=GN.mouth(0)+Vector((.02*math.sin(i*5),-.05,-.03));v=q.z-4.9*z*z;o.hide_render=False;o.matrix_world=Matrix.Translation((q.x+.10*math.sin(i*7)*z,q.y-.12*z,max(Z0+.01,v)))@Matrix.Rotation(z*9+i,4,'X')@Matrix.Scale(.022,4)
-    cam((-1.00,-3.50+.05*t,1.60),(-1.56,-.5,1.50),42,focus=B_@Vector((0,-.2,.5)),fs=4,t=t)
-SHOTS=[('walk',5.1,s_walk),('rev',3.7,s_rev),('door',3.1,s_door),('glass',2.6,s_glass),('desk',3.6,s_desk),('reason',1.8,s_reason),('two',2.6,s_two),('food',2.4,s_food),('noticed',2.5,s_noticed),('beans',6.0,s_beans),
+    base('clinic',doc=True,clerk=True);d=spd(t);x,y=runpos(d);r=ss(1.9,2.4,t);walk(E,CX+x,y,RYW*ss(.3,.9,t),d,L=.42+.38*r,lift=.07+.08*r,lean=2+12*r,amp=ss(.3,.7,t),run=0 if t<2.1 else 1);bear();E.done(t,'e19',.35,head=(.02+.05*r,.27-.04*r,0),lid=1,low=.7);gone(0,1);doc(CX+D9[0]+.15,D9[1]+.10,-150+60*ss(.6,1.6,t),t,look=(20*ss(.6,1.6,t),4),swing=sway(t,.4));clerk(CX+KX,KY,KYAW,t,look=(0,4));gd=max(0,d-.62);gx,gy=runpos(gd-.35);k=ss(.6,3.2,t);pov(t,tgt=(.12-.40*k,1.0-1.4*k,1.12-.24*k),foc=P(x,y+.2,1.1),lens=17)
+
+# ---------------------------------------------------------------- the door that turns over
+DY_=cl.Y0-.06;DH=1.15
+def door(th):
+    """turned th degrees about a level axis at half its height; the top goes inwards"""
+    C.door.location=P(DX[1],0)+Vector((0,DY_,DH))+Matrix.Rotation(-D2(th),3,'X')@Vector((0,0,-DH));C.door.rotation_euler=(-D2(th),0,0)
+def on_door(th,up=0):return Matrix.Translation((0,DY_,DH))@Matrix.Rotation(-D2(th),4,'X')@Matrix.Translation((0,-DY_,up-DH))
+def mixm(a,b,k):
+    la,qa,_=a.decompose();lb,qb,_=b.decompose();return Matrix.Translation(la.lerp(lb,k))@qa.slerp(qb,k).to_matrix().to_4x4()
+def s_rev(t):
+    base();d=3.5+.62*t;y=1.9-d;walk(E,EX,y,0,d,L=.62,lift=.07,lean=2);B_=bear();E.done(t,head=(.03,.27,0),yaw=24*math.sin(t*2.0));cam((EX+.50,y+2.75-.18*t,1.50),(EX+.02,y,1.42),36,focus=B_.translation+Vector((0,.05,.15)),fs=3.2,t=t)
+def s_flip(t0):
+    t=t0 if t0<.5 else min(.5+(t0-.5)*.7,1.9) if t0<2.5 else t0-.6            # the turn itself plays slower, so that it can be read
+    base('clinic',clerk=True);th=7*ss(.15,.55,t)+111*ss(.55,1.12,t)**1.3+62*ss(1.72,2.10,t);z=t-2.10;th+=(16*math.exp(-3.2*z)*math.sin(z*13) if z>0 else 0);door(th)
+    x=CX-1.05;f=ss(.55,1.35,t);E.put(x,DY_-.31+.06*f,180,z=-E.floor-.02,lean=6*(1-f));A=E.arm.matrix_world.copy();up=.75*max(0,min(1,(t-.85)/.55))**2
+    T1=1.40;end_=-2.38;land=ss(1.18,1.48,t);v=max(0,t-1.30);ys=-3.55+(end_+3.55)*(1-math.exp(-v*3.2));fl=Matrix.Translation((x,cl.Y0+0+(ys-cl.Y0)-.0,.17))@Matrix.Rotation(-D2(90),4,'X')@Matrix.Rotation(math.pi,4,'Z')
+    bump=.05*abs(math.sin(min(1,max(0,(t-1.48)/.22))*math.pi));A2=on_door(th if t<1.42 else 118,up)@A;M_=mixm(A2,Matrix.Translation((0,0,bump))@fl,land);E.arm.matrix_world=M_
+    E.sides();bear();sq=1-ss(.70,1.0,t);g=ss(.9,1.3,t);E.done(t,head=(.175*sq-.02*g,.25-.10*ss(.1,.6,t)*sq+.03*g,.03*sq),pitch=-4*sq-84*g,yaw=62*sq,roll=-14*sq,open=.22*sq+.5*ss(.6,.9,t)*(1-ss(1.5,1.9,t))+.05,lids=(.44+.3*ss(.6,.8,t)*(1-ss(2.1,2.3,t)),.30+.4*ss(.6,.8,t)*(1-ss(2.1,2.3,t))),low=.18+.1*sq)
+    k=ss(1.5,2.1,t);clerk(CX+KX,KY,KYAW+14*k,t0,'k1',3.35,look=(4*k,4+20*k*(1-.55*ss(2.55,2.75,t))));cam(P(*FCAM[0]),P(*FCAM[1]),FCAM[2],focus=P(-1.1,-2.6,.8),fs=6,t=t,shake=.5*(t>1.46)*math.exp(-max(0,t-1.46)*9))
+FCAM=((.75,.30,1.12),(-1.15,-2.75,.88),25)
+def s_look(t):
+    base('clinic',doc=True,clerk=True);lookback(t,yaw=6*math.sin(t));clerk(CX+KX,KY,KYAW,t);k=ss(.10,.80,t);doc(CX+.62,1.42,192,t,'d10',1.0,look=(0,3+34*k),lean=50*k,up=-.50*k,rh=(P(.34,2.02,1.0-.56*k),(-.1,.3,-1)),swing=sway(t,.8),browInnerUp=.5*k);pov(t,tgt=(.24+.13*k,1.0,1.12+.02*k),foc=P(.58,1.8,.95).lerp(P(SX,SY,1.2),1-k),lens=20)
+OD0=2.03
+def s_out(t):
+    TH=.98;base('clinic',doc=True,clerk=True);d=min(OD0+3.0*t,OD0+3.0*TH);x,y=runpos(d);yw=RYW*(1-ss(.6,TH,t));u=max(0,t-TH);th=-(8*ss(0,.10,u)+118*ss(.10,.62,u)**1.2+234*ss(.62,1.25,u));z=u-1.25;th-=(14*math.exp(-3.*z)*math.sin(z*12) if z>0 else 0);door(th)
+    xe=CX-1.05;X=CX+x+(xe-CX-x)*ss(.5,TH,t);walk(E,X,min(1e9,max(y,DY_+.33)),yw,d,L=.80,lift=.15,lean=14-10*ss(0,.1,u),amp=1-ss(0,.1,u),run=1-ss(0,.1,u))
+    if u>0:
+        A=E.arm.matrix_world.copy();up=.2*ss(.15,.5,u)+4.2*max(0,u-.45)**1.5;E.arm.matrix_world=on_door(max(th,-122),up)@A
+    if u>1.05:E.show(False);BG.hide_render=True
+    else:bear();E.done(t,head=(.07-.02*ss(0,.1,u),.23,0),pitch=-30*ss(.1,.5,u),lid=1,low=.7,open=.2*ss(0,.1,u)*(1-ss(.3,.5,u)));gone(0,1)
+    h=.035*abs(math.sin(min(1,max(0,u-.02)/.24)*math.pi));ball(1,Vector(P(E0[0],E0[1]))+Vector((0,0,RB+h)),d=Vector((-.12+.06*math.sin(u*9)*math.exp(-u*3),-.02,.80)).lerp(Vector((.36,.90,.26)),ss(1.5,2.1,u)),k=1.95)
+    q=ss(.1,1.3,t);doc(CX+1.12,-.45,-150+88*q,t,look=(18*q,4),swing=sway(t,.5));clerk(CX+KX,KY,KYAW-22*ss(.6,1.4,t),t,look=(-26*ss(.6,1.4,t),4));cam(P(*OCAM[0]),P(*OCAM[1]),OCAM[2],focus=P(E0[0],E0[1],.1).lerp(P(-.9,-3,1),ss(.1,.5,t)*.8),fs=11,t=t*.4,shake=.35*(u>0)*math.exp(-u*9))
+OCAM=((.46,3.27,.13),(-.40,-1.0,.43),28)
+SHOTS=[('walk',5.1,s_walk),('rev',2.8,s_rev),('door',2.45,s_door),('flip',4.7,s_flip),('desk',3.6,s_desk),('reason',1.8,s_reason),('two',2.6,s_two),('food',2.4,s_food),('noticed',2.3,s_noticed),('beans',6.0,s_beans),
 ('chart1',2.5,s_chart1),('e1',2.2,s_e1),('chart2',1.8,s_chart2),('e2',2.7,s_e2),('chart3',5.1,s_chart3),('diag',2.8,s_diag),('hold',3.9,s_hold),('drop',2.9,s_drop),('work',3.7,s_work),('shoes',2.9,s_shoes),('eat',2.6,s_eat),('salty',4.8,s_salty),('roll',2.3,s_roll),
-('pov1',3.2,s_pov1),('close',5.2,s_close),('guy',6.6,s_guy),('pov2',6.0,s_pov2),('pov3',3.9,s_pov3),('run',4.0,s_run),('spill',3.2,s_spill),('pov4',3.3,s_pov4),('end',6.2,s_end)]
+('pov1',3.2,s_pov1),('close',5.2,s_close),('guy',6.2,s_guy),('pov2',5.8,s_pov2),('look',2.9,s_look),('pov3',2.7,s_pov3),('out',4.1,s_out)]

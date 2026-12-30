@@ -48,9 +48,9 @@ def hit(t,ms,g):
 
 W='~/w/'
 # in which shot, and at which second of it, each line starts: the same numbers as in shots.py
-OFF=dict(e1=('walk',.45),e2=('walk',2.95),k1=('glass',.75),k2=('desk',.35),e3=('desk',1.75),k3=('reason',.30),e4=('two',.50),k4=('food',.65),e5=('noticed',.55),e6=('beans',2.05),k5=('beans',4.0),
+OFF=dict(e1=('walk',.45),e2=('walk',2.95),k1=('flip',3.35),k2=('desk',.35),e3=('desk',1.75),k3=('reason',.30),e4=('two',.50),k4=('food',.65),e5=('noticed',.55),e6=('beans',2.05),k5=('beans',4.0),
 d1=('chart1',.55),e7=('e1',.55),d2=('chart2',.35),e8=('e2',.50),d3=('chart3',.25),e9=('chart3',2.95),d4=('diag',.65),d5=('hold',.35),e10=('hold',1.85),d6=('work',1.95),e11=('shoes',.6),e12=('eat',.45),e13=('salty',1.45),d7=('salty',2.85),
-e14=('close',1.15),d8=('close',3.2),e15=('guy',.5),d9=('guy',2.65),e16=('guy',4.0),e17=('pov2',.45),e18=('pov2',4.05),e19=('pov3',.40),e20=('pov3',2.55),k6=('run',2.45),k7=('spill',1.35),e21=('end',1.15))
+e14=('close',1.15),d8=('close',3.2),e15=('guy',.5),d9=('guy',2.65),e16=('guy',4.0),e17=('pov2',.45),e18=('pov2',4.05),d10=('look',1.0),e19=('pov3',.35))
 FAR=('d8',)
 def crackle(t0,d,n,g,lo=1200,hi=7000,pan=0):
     """dry skin: many tiny snaps"""
@@ -99,13 +99,12 @@ def steps(sh,v,L,n,off=0,g=.16):
     for k in range(n):step(T(sh,off+(k*L+.1)/v),g);swoosh(T(sh,off+(k*L-.1)/v),.22,g*.55,.25*(-1)**k)
 
 json.dump({k:T(sh,o) for k,(sh,o) in OFF.items()},open(W+'onsets.json','w'))
-IN=lambda sh:sh not in('walk','rev','door','end')
+IN=lambda sh:sh not in('walk','rev','door')
 for k,(sh,o) in OFF.items():
     x=wav(W+f'tts/{k}.wav')
     if k[0]=='e':en=lp(np.abs(x),18);x=x+.12*en*bp(rng.standard_normal(len(x)),1800,6000)       # a trace of dust, the words stay clean
     x=voicefix(x,k[0]=='e')
     if IN(sh):x=room(x,.11,.12)
-    if k=='e20':x=x*1.12
     put('vox',T(sh,o),x,1.,dict(e=0,k=.12,d=-.10)[k[0]] if sh!='guy' else dict(e=.12,d=-.15)[k[0]]);VT.append((T(sh,o),T(sh,o)+LN[k]['dur']))
 # ---------------------------------------------------------------- effects
 ex=lambda s:np.arange(int(s*SR))/SR
@@ -113,6 +112,9 @@ def bonk(t0,g=1.,glass=True):
     e=ex(.9);x=np.sin(2*np.pi*(150*e+4*(1-np.exp(-e/.02))))*np.exp(-e/.07)+.7*np.sin(2*np.pi*430*e)*np.exp(-e/.10)+.45*np.sin(2*np.pi*760*e)*np.exp(-e/.14)+.5*bp(noise(.9),400,3000)*np.exp(-e/.012)
     if glass:x=x+.16*np.sin(2*np.pi*1730*e)*np.exp(-e/.30)+.10*np.sin(2*np.pi*2610*e)*np.exp(-e/.22)
     put('fx',t0,x,.75*g)
+def clack(t0,g=.8):
+    """the door falls back into its frame"""
+    e=ex(.35);put('fx',t0,(thud(120,.05,.35)[:len(e)]+.6*np.sin(2*np.pi*310*e)*np.exp(-e/.05)+.3*np.sin(2*np.pi*890*e)*np.exp(-e/.06)+.5*bp(noise(.35)[:len(e)],500,4000)*np.exp(-e/.008)),g*.6)
 def squeak(t0,d,g,f0=1150,f1=760):
     """a dry nose sliding down a window"""
     e=ex(d);f=f0*(f1/f0)**(e/d)*(1+.03*np.sin(2*np.pi*13*e));p=2*np.pi*np.cumsum(f)/SR;w=(.55+.45*np.sin(2*np.pi*17*e))*np.minimum(1,np.minimum(e/.05,(d-e)/.1));put('fx',t0,(np.sin(p)+.5*np.sin(2*p)+.25*np.sin(3*p))*w,g)
@@ -136,10 +138,13 @@ def marble(t0,d,g,decel=1.6):
 def rugroll(t0,d,g):e=ex(d);n=lp(noise(d)[:len(e)],900)+.5*bp(noise(d)[:len(e)],600,2600)*(.5+.5*np.sin(2*np.pi*np.cumsum(5+14*e/d)/SR));put('fx',t0,n*np.minimum(1,np.minimum(e/.08,(d-e)/.05))*(.5+.5*e/d),g)
 def flop(t0,g=.5):put('fx',t0,thud(95,.07,.3)+.6*bp(noise(.3),200,1400)*env(int(.3*SR),.002,.035),g)
 steps('walk',.70,.62,6);creak(T('walk',2.2),.4,.08);creak(T('walk',3.5),.45,.08)
-steps('rev',.62,.62,4);patter('rev',.85,1.9,.13,8.5);hops('rev',1.95,3.7,.42,.12);chews('rev',9,9)
-steps('door',.80,.62,3);bonk(T('door',1.75),1.);crackle(T('door',1.76),.5,26,.30);creak(T('door',2.2),.5,.08)
-squeak(T('glass',.12),.62,.10);squeak(T('glass',1.95),.5,.09,900,640)
-patter('desk',1.55,2.5,.11,8.5,-.4);creak(T('two',.05),.3,.06);creak(T('food',.15),.4,.05,300);hops('noticed',.45,2.5,.55,.10,.3)
+steps('rev',.62,.62,3)
+steps('door',.80,.62,3);bonk(T('door',1.75),1.);crackle(T('door',1.76),.5,26,.30)
+squeak(T('flip',.02),.50,.12);creak(T('flip',.15),.55,.30,130);swoosh(T('flip',.55),.80,.34,-.2,250,2200);creak(T('flip',.62),.7,.22,95)
+squeak(T('flip',1.02),.72,.16,700,1500);tick(T('flip',1.40),.25,800);flop(T('flip',1.88),.95);bonk(T('flip',1.88),.30,False);swoosh(T('flip',1.9),.95,.22,.1,900,5200);squeak(T('flip',2.15),.55,.07,1500,1050)
+swoosh(T('flip',2.22),.48,.24,-.2,250,1800);clack(T('flip',2.68),.9);ding(T('flip',2.72),.20,4200)
+for k_,o in enumerate((2.86,3.02)):creak(T('flip',o),.13,.13*.6**k_,150)
+creak(T('two',.05),.3,.06);creak(T('food',.15),.4,.05,300)
 for i in range(26):
     t=-.55+i*.085+.40
     if t>0:bean(T('beans',t),.16)
@@ -158,35 +163,30 @@ swoosh(T('eat',.0),.7,.09);creak(T('eat',.1),.6,.13);sniffs('eat',.0,.42,4.6,.34
 chews('salty',-.3,.75,.24,2.1,300,2000);gulp(T('salty',.85),.55);creak(T('salty',2.55),.4,.08)
 step(T('roll',.62),.22);tick(T('roll',.60),.30,1250);marble(T('roll',.62),1.25,.34,1.5);swoosh(T('roll',.15),.4,.10)
 marble(T('pov1',.0),.25,.10,5.)
-creak(T('close',.4),.6,.10);swoosh(T('guy',.22),.35,.12);creak(T('guy',2.2),.35,.05,300);hops('guy',.42,2.4,.42,.05,.4);hops('guy',4.2,6.5,.42,.05,.4)
+creak(T('close',.4),.6,.10);swoosh(T('guy',.22),.35,.12);creak(T('guy',2.2),.35,.05,300)
 swoosh(T('pov2',1.75),.35,.10)
 for k in range(5):swoosh(T('pov2',2.15+k*.29),.22,.06,.3*(-1)**k)
 for k in range(4):squish_(T('pov2',3.05+k*.35),.08)
-hops('pov2',.42,5.9,.42,.09)
 # the walk becomes a run: a step wherever the distance passes another stride
-spd=lambda t:.55*max(0,t-.35)+(0 if t<2.3 else 1.15*(t-2.3)**2);n_=0
-for t in np.arange(0,3.9,1/240):
+spd=lambda t:.55*max(0,t-.35)+(0 if t<1.9 else 1.15*(t-1.9)**2);n_=0
+for t in np.arange(0,2.68,1/240):
     if spd(t)>(n_+.5)*.50*(1+.08*n_):step(T('pov3',t),.17+.01*n_);swoosh(T('pov3',t)-.05,.18,.06);n_+=1
-patter('pov3',.95,3.9,.10,9.)
-for k in range(6):step(T('run',.02+k*.267),.30)
-patter('run',.4,2.1,.14,9.5,.2)
-flop(T('run',.62),.8);put('fx',T('run',.62),ring([392,611,987,1490],[.5,.35,.25,.15],[.4,.3,.22,.1],1.2),.42)
-for i in range(44):bean(T('run',.62+.45+i*.012+rng.uniform(0,.2)),.15)
-bonk(T('run',1.50),1.1);crackle(T('run',1.5),.3,18,.25);creak(T('run',1.88),.35,.14,150);ding(T('run',1.95),.16,4200)
-for k in range(5):step(T('run',2.05+k*.27),.16*(1-.17*k),-.5)
-swoosh(T('spill',.25),.3,.04)
-for o in(.55,1.05):bean(T('spill',o),.12)
-swoosh(T('pov4',.1),.5,.16,0,300,1500);flop(T('pov4',.63),1.0);rugroll(T('pov4',1.10),1.15,.62);flop(T('pov4',2.28),.75)
-chews('end',.0,.5,.12,1.1,500,3000);creak(T('end',.35),.5,.09);chews('end',3.6,6.3,.55,1.11,400,3200)
+swoosh(T('look',.1),.6,.09);creak(T('look',.12),.35,.05,300)
+for o in(.35,.7,1.1,1.6,2.3):squish_(T('look',o),.12)
+for k in range(4):step(T('out',.0+k*.262),.26-.03*k);swoosh(T('out',-.04+k*.262),.18,.06)
+bonk(T('out',.98),1.05);crackle(T('out',.99),.3,18,.25);creak(T('out',1.02),.5,.26,110);swoosh(T('out',1.08),.75,.30,-.1,250,2200);squeak(T('out',1.38),.45,.13,800,1500)
+tick(T('out',.99),.10,1250);tick(T('out',1.23),.22,1250);flop(T('out',1.98),.35);swoosh(T('out',1.8),.42,.20,-.1,250,1800);clack(T('out',2.22),.8);ding(T('out',2.25),.16,4200)
+for k_,o in enumerate((2.38,2.60,2.82)):creak(T('out',o),.13,.10*.6**k_,150)
+marble(T('out',2.48),.6,.22,1.2);plop(T('out',3.06),.16,430)
 # ---------------------------------------------------------------- air: the street, the clinic with its fridge-like hum
 nn=N+SR*4;am=lp(rng.standard_normal(nn),300)*.016+bp(rng.standard_normal(nn),300,1500)*.004*(1+.5*np.sin(2*np.pi*.11*np.arange(nn)/SR));ti=np.arange(nn)/SR;hum=(np.sin(2*np.pi*120*ti)*.5+np.sin(2*np.pi*240*ti)*.35+np.sin(2*np.pi*480*ti)*.10)*.004+bp(rng.standard_normal(nn),400,2200)*.0012
-out=np.zeros(nn);out[:int(end('door')*SR)]=1;BLK=T('pov4',2.35);out[int(T('end')*SR):int(end('end')*SR)]=1;ins=np.zeros(nn);ins[int(T('glass')*SR):int(BLK*SR)]=1
+out=np.zeros(nn);out[:int(end('door')*SR)]=1;ins=np.zeros(nn);ins[int(T('flip')*SR):int(end('out')*SR)]=1
 sf_=lambda x:np.convolve(x[::480],np.ones(5)/5,'same').repeat(480)[:nn];x_=am*out+hum*ins*1.6;B['amb'][:,0]=x_;B['amb'][:,1]=np.roll(am,1733)*out+np.roll(hum,997)*ins*1.6
-for t in list(np.arange(.8,end('door')-1,1.0))+list(np.arange(T('end',.3),end('end')-.4,.9)):
+for t in list(np.arange(.8,end('door')-1,1.0)):
     if rng.random()<.5:
         for k in range(rng.integers(2,5)):n=int(.06*SR);e=np.arange(n)/SR;f=rng.uniform(3400,4600);put('amb',t+rng.uniform(0,.3)+k*.11,np.sin(2*np.pi*(f*e+f*2*e*e))*np.hanning(n),.014,.6 if k%2 else -.5)
 # ---------------------------------------------------------------- music: his own walking bass, the tune of his first film
-walk(T('walk',.05),T('rev',.0),.46,.34);hit(T('rev',.02),(45,57,60,64,69),.40);walk(T('rev',.9),T('door',1.60),.40,.34,1,4)
+walk(T('walk',.05),T('rev',.0),.46,.34);hit(T('rev',.02),(45,57,60,64,69),.40);walk(T('rev',.7),T('door',1.60),.40,.34,1,4);hit(T('flip',4.55),(45,51),.22)
 hit(T('desk',.05),(45,),.26);hit(T('desk',3.35),(44,51),.22);hit(T('two',2.2),(45,52,57),.28);hit(T('noticed',2.0),(44,50),.26)
 walk(T('beans',.05),T('beans',1.3),.42,.24,0,0,0);hit(T('beans',5.45),(45,57,60),.32)
 hit(T('chart1',.05),(45,52),.24);hit(T('e1',1.85),(45,51),.24);hit(T('e2',2.3),(45,52,57),.26);walk(T('chart3',1.45),T('chart3',2.6),.23,.24,0,8,0);hit(T('chart3',4.65),(45,57,60,64),.32)
@@ -199,10 +199,9 @@ def glow(t0,t1,g=.085,box=True):
         for k,m in enumerate((81,85,88,93,92,88,85,88,81,85,88,93,97,93,88,85,81,88)):
             if .1+k*.26<t1-t0-.5:put('mus',t0+.1+k*.26,ring([440*2**((m-69)/12),880*2**((m-69)/12)*1.003],[.55,.18],[.5,.12],1.2),g,.4*math.sin(k))
 glow(T('pov1',1.05),T('close',3.05),.10)
-hit(T('close',4.75),(45,51),.20);hit(T('guy',3.75),(44,50),.20);hit(T('guy',6.15),(45,52),.22)
-walk(T('pov2',.0),T('pov2',5.9),.52,.18,0,0,0);walk(T('pov3',.3),T('pov3',2.4),.30,.28,1,0);walk(T('pov3',2.4),T('run',1.48),.19,.36,1,8)
-hit(T('run',3.7),(44,51),.22);hit(T('spill',2.85),(45,51),.22);walk(T('pov4',1.1),T('pov4',2.25),.19,.26,0,8,0)
-e0=end('end');hit(T('end',3.55),(45,52,57),.22);hit(e0+.10,(45,57,60,64,69),.40);walk(e0+.55,e0+2.2,.40,.30,1,12);hit(e0+2.25,(45,57,64),.3)
+hit(T('close',4.75),(45,51),.20);hit(T('guy',3.75),(44,50),.20);hit(T('guy',5.8),(45,52),.22)
+walk(T('pov2',.0),T('pov2',5.7),.52,.18,0,0,0);hit(T('look',2.6),(44,50),.20);walk(T('pov3',.0),T('pov3',1.85),.30,.28,1,0);walk(T('pov3',1.9),T('out',.95),.19,.36,1,8)
+e0=end('out');hit(T('out',3.10),(45,51,57),.26);hit(e0+.10,(45,57,60,64,69),.40);walk(e0+.55,e0+2.2,.40,.30,1,12);hit(e0+2.25,(45,57,64),.3)
 mu=B['mus'];B['mus']=np.stack([lp(mu[:,c]-lp(mu[:,c],85),6200,1) for c in(0,1)],1)*.62;B['fx']*=1.25;B['vox']*=1.15
 # ---- mix: bed ducks well under every line
 v=np.abs(B['vox']).max(1);hop=480;ev=np.array([v[i:i+hop].max() for i in range(0,len(v),hop)]);k=np.exp(-.5*(np.arange(-40,41)/13)**2);ev=np.interp(np.arange(len(v)),np.arange(len(ev))*hop,np.convolve(np.minimum(1,ev*8),k/k.sum(),'same'))[:,None];ev=np.clip(ev*1.25,0,1)

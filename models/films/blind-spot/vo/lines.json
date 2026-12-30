@@ -120,9 +120,9 @@
 "voice": "af_heart"
 },
 "k5": {
-"dur": 1.3012083333333333,
-"ph": "ðɛɹˌɑːɹ nˈoʊ bˈiːnz.",
-"text": "There are no beans.",
+"dur": 1.5643333333333334,
+"ph": "ðɛɹˌɑːɹ nˈoʊ ɡˈʌmi bˈɛɹz.",
+"text": "There are no gummy bears.",
 "voice": "af_heart"
 },
 "d1": {
@@ -192,33 +192,15 @@
 "voice": "bm_lewis"
 },
 "e19": {
-"dur": 1.5322083333333334,
-"ph": "nˈaʊ hiːz lˈiːvɪŋ.",
-"text": "Now he's leaving.",
+"dur": 1.696875,
+"ph": "ˈəʊ! hiːz ɡˌɛtɪŋ ɐwˈeɪ!",
+"text": "Oh! He's getting away!",
 "voice": "bm_lewis"
 },
-"e20": {
-"dur": 1.0589166666666667,
-"ph": "ɡɛt bˈak hˈiə!",
-"text": "Get back here!",
-"voice": "bm_lewis"
-},
-"k6": {
-"dur": 1.2520416666666667,
-"ph": "ðæts ɐ wˈɔːkˈaʊt.",
-"text": "That's a walk-out.",
-"voice": "af_heart"
-},
-"k7": {
-"dur": 1.3905416666666666,
-"ph": "ðɛɹˌɑːɹ nˈoʊ bˈiːnz.",
-"text": "There are no beans.",
-"voice": "af_heart"
-},
-"e21": {
-"dur": 2.2676666666666665,
-"ph": "aɪ lˈɒst hˌɪm ɪnðə dˈɑːk.",
-"text": "I lost him in the dark.",
-"voice": "bm_lewis"
+"d10": {
+"dur": 1.6024583333333333,
+"ph": "ˈoʊ. ɪz ðæt ɐn ˈaɪbɔːl?",
+"text": "Oh. Is that an eyeball?",
+"voice": "am_michael"
 }
 }
