@@ -30,13 +30,13 @@ def blorf(t,g,pan=0.):
     """a jar giving up"""
     d=.42; x=X(d); f=150-70*x/d+22*np.sin(2*pi*17*x); s_=2*((np.cumsum(f)/SR)%1)-1; lay(fade(room(band(s_,330+260*x.mean(),170)+.5*band(s_,800,200)*(x<.2)+.35*filt(noise(d),200,1500)*(.5+.5*np.sin(2*pi*21*x)),.3,.1)*1.,.006,.15),t,g,pan)
 # ---- voices: rumble out, consonants up, every line at one level
-LV={'s14':1.35,'b10':.62,'a10':.62,'t10':.62}; SP=[]
+LV={}; SP=[]
 def clear(a):
     X_=np.fft.rfft(a); q=np.fft.rfftfreq(len(a),1/SR); g=(1-1/(1+(q/90)**6))*(1+.55*np.exp(-((np.log2(np.maximum(q,1)/3400))/.8)**2)); a=np.fft.irfft(X_*g,len(a)); k=int(.03*SR); e=np.sqrt(np.convolve(a**2,np.ones(k)/k,'same'))+1e-6; r=np.percentile(e,92); return a*np.clip((r/np.maximum(e,.12*r))**.35,.6,1.9)
 for s in SHOTS:
     for n,t in s.get('vo',[]):
         a=clear(load('vo/'+n)); a=a/np.sqrt(np.mean(a[abs(a)>.03*abs(a).max()]**2))*.17
-        big=n=='s14'          # out of a whale
+        big=False          # out of a whale
         if big: a=room(a,.7,.16,90,1800)+0; a=a/np.sqrt(np.mean(a[abs(a)>.03*abs(a).max()]**2))*.17
         if n in('c2','c3','c4'): m=filt(a,420,3600); a=.35*a+m*1.15; a=np.tanh(a*4)/4; a=a/np.sqrt(np.mean(a[abs(a)>.03*abs(a).max()]**2))*.17       # the captain has his microphone
         SP.append((n,T(s['id'],t),T(s['id'],t)+len(a)/SR)); put(vo,fade(room(a,.35,.04,300,4000),.004,.05),T(s['id'],t),LV.get(n,1.),{'n':-.15,'b':.08,'a':-.08,'t':-.05}.get(n[0],0.))
@@ -107,10 +107,8 @@ shing(T('S24',.45),.35); rub(T('S24',.35),.4,.3,2); impact(T('S24',.78),.10); lo
 def bubbles(t,n=14,g=.13):
     for i in range(n): d=rng.uniform(.05,.11); x=X(d); f=rng.uniform(320,900); put(fx,fade(np.sin(2*pi*np.cumsum(f*(1+1.6*x/d))/SR)*np.sin(pi*x/d),.004,.02),t+.055*i+rng.uniform(0,.03),g*rng.uniform(.5,1.),rng.uniform(-.3,.4))
 loop(T('S26'),E('S26'),wind,.052,.2,.05); moan(T('S26',.35),1.4,95,190,.26); [swish(T('S26',.4+.43*i),.38,.5,.4*(-1)**i) for i in range(6)]; [tok(T('S26',.9+.14*i),.22,f) for i,f in enumerate((420,560,340))]; cluck(T('S26',1.5),.13)
-for s_ in('S28','S28B','S30'): loop(T(s_),E(s_),breeze,.036,.05,.05); [put(fx,fade(filt(noise(.9),70,420)*np.sin(pi*X(.9)/.9)**2,.1,.2),T(s_,.1+.87*i),.13) for i in range(3)]
-moan(T('S28',.6),1.6,120,210,.13); [quack(T('S28',q),.10,p) for q,p in((.4,-.5),(1.3,.3),(2.5,-.2))]; cluck(T('S28B',.35),.14); snore(T('S28B',.8),.06,.4); wings(T('S28B'),E('S28B'),11,.04); moan(T('S30',1.2),1.1,120,260,.16); cluck(T('S30',1.5),.10)
-slide(T('S31',.0),.60,900,300,.05); splash(T('S31',.62),1.15); splash(T('S31',1.04),.5); loop(T('S31',1.0),E('S33'),waves,.022,.8,.8); loop(T('S34'),E('S34'),waves,.010,.5,.3)
-spout(T('S32',2.77),.42); [quack(T('S32',q),.09,p) for q,p in((.3,.3),(3.65,-.4))]; [tok(T('S34',q),.12,300) for q in(.75,1.10)]; bubbles(T('S34',2.15)); [bubbles(T('S34',q),2,.06) for q in(3.0,3.3)]
+loop(T('S27'),E('S27'),lambda d:breeze(d)*np.interp(X(d),[0,d],[1.1,.6]),.040,.05,.4); [put(fx,fade(filt(noise(.9),70,420)*np.sin(pi*X(.9)/.9)**2,.1,.2),T('S27',.05+.87*i),.20*.62**i) for i in range(5)]
+moan(T('S27',.35),1.6,120,210,.20); moan(T('S27',2.7),1.3,120,200,.05); cluck(T('S27',.5),.13); [quack(T('S27',q),g,p) for q,g,p in((1.25,.13,-.4),(1.6,.10,.3),(2.5,.05,-.1))]
 # ---- music
 def pluck(m,d=1.6,br=.55,g=1.):
     """a steel string"""
@@ -179,13 +177,9 @@ tick(T('S18'),E('S18'),.30,.18); tick(T('S19'),E('S19'),.27,.18,1); tick(T('S20'
 M(strings((50,54,57),1.3,1.,.3),T('S22',.05),.055); cut(E('S22')); M(pizz(62),T('S22B',.30),.24,-.3); M(pizz(61),T('S22B',.82),.24,.3); M(strings((74,75,69),2.2,1.,.1,1.),T('S23'),.085); [M(taiko(1.,66,.3),T('S23',.18*i),.20) for i in range(12)]; [M(koto(86-3*i,.6),T('S23',.16*i),.18,.4*(-1)**i) for i in range(12)]; cut(E('S23'))
 M(shaku(69,.9),T('S24',.05),.08); M(gong(3.,1.),T('S24',.80),.20); M(taiko(1.2,50,1.4),T('S24',.80),.55); [M(taiko(1.,74,.25),T('S25',.065*i),.05+.012*i) for i in range(16)]; cut(T('S25',1.06)); M(pizz(62),T('S25',1.80),.24)
 [M(horn(m,1.8),T('S26',.12),.14) for m in(38,45,50)]; M(taiko(1.3,44,1.8),T('S26',.1),.6); cut(E('S26'))
-theme(T('S28'),T('S31',.60),1.25,0,.38); 
-for q,d,m in((0,1.5,74),(1.5,.5,73),(2,1.6,69)): M(horn(m+5,d*.38+.12),T('S28')+16*.38+q*.38,.12); 
-M(strings((55,62,67,71),1.7,1.,.1),T('S28')+16*.38,.085); [M(taiko(1.,54,.6),T('S28')+(16+i)*.38,.2) for i in range(6)]; cut(T('S31',.62))
-M(strings((50,57,62,66),4.2,1.,1.4),T('S31',1.6),.042); [M(koto(m,2.4),T('S32',q),.16,.2) for q,m in((.05,62),(3.5,69),(3.75,74))]; cut(E('S32')+.02)
-M(koto(62,2.4),T('S34',.15),.16); M(pizz(74),T('S34',.75),.10); M(pizz(74),T('S34',1.10),.10)       # then nothing at all, for the last word
+a=T('S27'); b_=4.4/13.; theme(a,E('S27')+.35,1.25,0,b_); M(strings((50,57,62,66,69),1.9,1.,.1),a+12*b_,.07)       # the last note rings into the end card
 # the end card
-e=TOTAL+.02; dong(e,.45); muzak(e+.55,TOTAL+END-.9,1.2,0); [M(vibe(m,2.),TOTAL+END-.95,.06) for m in(60,64,67,72)]
+e=TOTAL+.02; dong(e+.45,.40); muzak(e+1.0,TOTAL+END-.9,1.2,0); [M(vibe(m,2.),TOTAL+END-.95,.06) for m in(60,64,67,72)]
 # ---- together
 def follow(a,att,rel):
     """how loud the voices are, seen a moment ahead, so the rest is already down when they speak"""

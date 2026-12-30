@@ -1,10 +1,10 @@
 # In-Flight Meal
 
-Sushi Man flies to work, cannot get past an airliner, and saves everybody on board by throwing sushi into their mouths. They all turn into birds. Three of them are birds that cannot fly, and they grab on to him. So he eats a giant sushi himself, becomes a whale, and carries them down into the sea. "Sushi Man! You can fly?" "Blub."
+Sushi Man flies to work, cannot get past an airliner, and saves everybody on board by throwing sushi into their mouths. They all turn into birds. Three of them are birds that cannot fly, and they grab on to him. So he eats a giant sushi himself, becomes a whale, and flies away with them.
 
-**Third cut, made from Ken's notes. Not approved yet.** What this cut is and how to carry on: [HANDOFF.md](HANDOFF.md).
+**Fourth cut, made from Ken's notes. Not approved yet.** What this cut is and how to carry on: [HANDOFF.md](HANDOFF.md).
 
-Not published. Watch the light preview here: [in-flight-meal-preview.mp4](in-flight-meal-preview.mp4), 1:26 with the end card, 640x360. The full version has not been rendered.
+Not published. Watch the light preview here: [in-flight-meal-preview.mp4](in-flight-meal-preview.mp4), 1:11 with the end card, 640x360. The full version has not been rendered.
 
 ## Set it up
 
@@ -31,13 +31,12 @@ All of them are Kokoro voices for now. Sushi Man's usual ElevenLabs voice, Taro,
 
 | Character | Lines | Voice | Speed | Pitch |
 |---|---|---|---|---|
-| Sushi Man, later a whale | `s2` to `s7`, `s9`, `s14` | `am_echo` | 0.85; `s2` 1.02, `s5` 0.92, `s6` 0.90, `s14` 0.80 | 0 |
-| The captain, later a duck | `c2` to `c4` | `bm_george+am_michael` | 0.92 | -1.5 |
-| The flight attendant, later an ostrich | `a2` to `a4`, `a9`, `a10` | `af_heart+bf_emma` | 0.95 | 0 |
-| The businessman, later a hen | `b1`, `b3` to `b5`, `b9`, `b10` | `am_michael+am_puck` | 0.83 | 1 |
-| The trucker, later a penguin | `t10` | `am_liam+am_santa` | 0.84 | 1 |
+| Sushi Man, later a whale | `s2` to `s7`, `s9` | `am_echo` | 0.85; `s2` 1.02, `s5` 0.92, `s6` 0.90 | 0 |
+| The captain, later a duck | `c2`, `c3` | `bm_george+am_michael` | 0.92 | -1.5 |
+| The flight attendant, later an ostrich | `a2` to `a4` | `af_heart+bf_emma` | 0.95 | 0 |
+| The businessman, later a hen | `b1`, `b3` to `b5` | `am_michael+am_puck` | 0.83 | 1 |
 
-"Blub." is written "Blubb!" for the voice: "Blub." came back from the speech recogniser as other words. The other recordings in `vo/` belong to the second cut.
+The other recordings in `vo/` belong to earlier cuts. The trucker, later a penguin, only snores.
 
 ## Credits
 
@@ -50,7 +49,7 @@ Everything else is in [CREDITS.md](../../CREDITS.md).
 
 ## Shots
 
-32 shots, 83 seconds, and an end card of 3 seconds.
+26 shots, 68 seconds, and an end card of 3 seconds.
 
 | Shot | Name | Seconds | What happens |
 |---|---|---|---|
@@ -79,10 +78,4 @@ Everything else is in [CREDITS.md](../../CREDITS.md).
 | S24 | Family size | 2.35 | They hold on to him. He takes out a roll the size of a car tyre. "Family size." |
 | S25 | All of it | 2.65 | He does not hand it out. He eats it himself, in one go, and chews. A thought. POOF. |
 | S26 | Sushi Man, a whale | 2.9 | Out of the smoke comes a giant whale with a headband, a topknot, a beard and an apron, flapping its fins the way he flapped his arms. The three land on its back. |
-| S28 | The ride | 2.5 | He flies down between the towers with the three on his back. The flock keeps up. |
-| S28B | Hold on | 2.1 | On his back. The hen flaps along. The penguin snores. |
-| S30 | Out to sea | 2.1 | Over the beach, and down. |
-| S31 | Splash | 2.2 | Splash. |
-| S32 | We have landed | 3.45 | Calm water. Everybody sits on Sushi Man. "We have landed. Please remain seated." |
-| S33 | You can fly? | 3.75 | It dawns on them. "Oh my goodness." "Sushi Man!" All three: "You can fly?" Even the one who is asleep. |
-| S34 | Blub | 3.6 | His face. A long look. He blinks. "Blub." |
+| S27 | Off to work | 4.4 | And he flies away over the town, flapping his fins, with the three on his back and the flock after him. He gets smaller and smaller. |

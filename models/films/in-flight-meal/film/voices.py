@@ -23,14 +23,6 @@ L={
  'b5':(BZ,"How do you do it?"),
  's7':(SM,"Do what?"),
  's9':(SM,"Family size."),
- 'c4':(CP,"We have landed. Please remain seated."),
- # third cut: Sushi Man is the whale, and the three who ride him ask him
- 'b9':(BZ,"Oh my goodness."),
- 'a9':(AT,"Sushi Man!"),
- 'b10':(BZ,"You can fly?"),
- 'a10':(AT,"You can fly?"),
- 't10':(TK,"You can fly?"),
- 's14':(dict(SM,s=.80,p=0),"Blubb!"),
 }
 def main(only=None):
     from kokoro_onnx import Kokoro

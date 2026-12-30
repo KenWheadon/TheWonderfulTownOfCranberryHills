@@ -27,13 +27,7 @@ SHOTS=[
  dict(id='S24',s=2.35,a=5,board=[1.5],name='Family size',size='Medium',vo=[('s9',.90)],what='They hold on to him. He takes out a roll the size of a car tyre. "Family size."'),
  dict(id='S25',s=2.65,board=[.35,.8,1.5,2.2],name='All of it',size='Close-up',what='He does not hand it out. He eats it himself, in one go, and chews. A thought. POOF.'),
  dict(id='S26',s=2.9,a=7,board=[.9,2.2],name='Sushi Man, a whale',size='Wide',what='Out of the smoke comes a giant whale with a headband, a topknot, a beard and an apron, flapping its fins the way he flapped his arms. The three land on its back.'),
- dict(id='S28',s=2.5,a=7,board=[1.6],name='The ride',size='Wide',what='He flies down between the towers with the three on his back. The flock keeps up.'),
- dict(id='S28B',s=2.1,board=[1.0],name='Hold on',size='Medium close-up',what='On his back. The hen flaps along. The penguin snores.'),
- dict(id='S30',s=2.1,a=5,board=[.6,1.8],name='Out to sea',size='Wide',what='Over the beach, and down.'),
- dict(id='S31',s=2.2,a=2,board=[.4,1.3],name='Splash',size='Very wide',what='Splash.'),
- dict(id='S32',s=3.45,a=7,board=[2.0],name='We have landed',size='Wide',vo=[('c4',.45)],what='Calm water. Everybody sits on Sushi Man. "We have landed. Please remain seated."'),
- dict(id='S33',s=3.75,board=[.8,1.75,2.7],name='You can fly?',size='Medium',vo=[('b9',.30),('a9',1.45),('b10',2.35),('a10',2.35),('t10',2.35)],what='It dawns on them. "Oh my goodness." "Sushi Man!" All three: "You can fly?" Even the one who is asleep.'),
- dict(id='S34',s=3.6,board=[.4,2.0,2.8],name='Blub',size='Close-up',vo=[('s14',1.60)],what='His face. A long look. He blinks. "Blub."'),
+ dict(id='S27',s=4.4,board=[.5,1.6,3.0],name='Off to work',size='Wide, from behind',what='And he flies away over the town, flapping his fins, with the three on his back and the flock after him. He gets smaller and smaller.'),
 ]
 START={}; _t=0
 for _s in SHOTS: START[_s['id']]=_t; _t+=round(_s['s']*24)/24

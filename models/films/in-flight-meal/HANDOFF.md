@@ -1,8 +1,8 @@
 # In-Flight Meal: hand-off
 
-A Sushi Man short, 1:26 with the end card, 32 shots, on the branch `sushi-man-commute`.
+A Sushi Man short, 1:11 with the end card, 26 shots, on the branch `sushi-man-commute`.
 
-**This is the third cut, made from Ken's notes of December 30, 2026. He has not approved it yet. The full render is on hold: do not start it until Ken asks for it.** The branch is not merged and has no pull request.
+**This is the fourth cut, made from Ken's notes of December 30, 2026. He has not approved it yet. The full render is on hold: do not start it until Ken asks for it.** The branch is not merged and has no pull request.
 
 What the notes were and what changed: [SCRIPT.md](SCRIPT.md). The story is Ken's.
 
@@ -29,6 +29,6 @@ SRC=out/preview WH=640x360 BR=900 PRE=medium OUT=out/in-flight-meal-preview.mp4 
 ```
 
 - The `4` is how many shots render at once, one per processor core.
-- Rendered pictures are not in the repository, so the first preview draws all 1989. After that, delete `out/preview/S05` to draw only S05 again.
+- Rendered pictures are not in the repository, so the first preview draws all 1623. After that, delete `out/preview/S05` to draw only S05 again.
 - When a line, a cut or a sound changes, run `mix.py` and `join.sh` again.
 - `python film/story.py` makes the storyboard and the shot tables again from the finished pictures.

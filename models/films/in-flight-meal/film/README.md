@@ -11,6 +11,6 @@
 - `look.py`: one picture of one model.
 - **Haze:** a surface that glows a little counts as a lamp in Cycles, and a town is a lot of surface. `film.py` sets `emission_sampling='NONE'` on every material, which made the town shots three times as fast.
 - Sound: `mix.py out/mix.wav`, then `join.sh` adds the title and the end card and makes the mp4. The mix is at -14 LUFS and prints how far each line is above everything else.
-- `hearmix.py`: a speech recogniser listens to every line in the finished mix, and got all 23 right. "Only fish." and "I only run." were not understood, so they became "We only have fish." and "I just run." Nobody has checked the music and the effects by ear yet.
-- Sushi Man as a whale: `smwhale` in `scenes.py`. `riders` puts the three birds on his forehead, half as big again as they are, so that they can be seen on 22 metres of whale; `seated` puts the flock behind them. `cling` holds the three on to him while he is still a man.
+- `hearmix.py`: a speech recogniser listens to every line in the finished mix, and got every one right. "Only fish." and "I only run." were not understood, so they became "We only have fish." and "I just run." Nobody has checked the music and the effects by ear yet.
+- Sushi Man as a whale: `smwhale` in `scenes.py`. `riders` puts the three birds on his forehead, half as big again as they are, so that they can be seen on 22 metres of whale. `cling` holds the three on to him while he is still a man.
 - `voices.py rec s14` records single lines, `sheet.sh` puts storyboard stills side by side, `story.py` makes the storyboard page.

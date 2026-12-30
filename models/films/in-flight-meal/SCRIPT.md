@@ -1,6 +1,6 @@
 # In-Flight Meal
 
-A Cranberry Hills short, 83 seconds. Sushi Man flies to work.
+A Cranberry Hills short, 68 seconds. Sushi Man flies to work.
 
 ## The story
 
@@ -8,9 +8,11 @@ Sushi Man flies through the air by flapping his regular human arms. An airliner 
 
 Now the sky is full of passengers, and nobody makes a fuss about it. The captain announces the descent. The flight attendant is still serving breakfast. "Chicken, or fish?" "Chicken." Sushi Man drops in. "Unfortunately, we just have fish." He throws it into every mouth there is, and everybody becomes a bird.
 
-The businessman who wanted chicken is a chicken. The flight attendant is an ostrich, and the trucker, who never wakes up, is a penguin. None of them can fly, so they grab on to Sushi Man, and there go both his arms. He takes out a giant sushi, eats all of it himself and becomes a whale, with his headband, his topknot, his beard and his apron. They ride him between the towers and down into the ocean. "Oh my goodness. Sushi Man! You can fly?"
+The businessman who wanted chicken is a chicken. The flight attendant is an ostrich, and the trucker, who never wakes up, is a penguin. None of them can fly, so they grab on to Sushi Man, and there go both his arms. He takes out a giant sushi, eats all of it himself and becomes a whale, with his headband, his topknot, his beard and his apron. And he flies away, with the three on his back.
 
-"Blub."
+## What changed in the fourth cut (Ken's note, December 30, 2026)
+
+It ends with Sushi Man turning into a giant whale and flying away. No ocean, and nothing after it: "It's a lot stronger just there." S27 is new. The ride between the towers, the splash, "We have landed.", "You can fly?" and "Blub." are gone; they are in the branch's history, in commit a287a2d.
 
 ## What changed in the third cut (Ken's notes, December 30, 2026)
 
@@ -21,8 +23,7 @@ The businessman who wanted chicken is a chicken. The flight attendant is an ostr
 | "Chicken, or fish?" should be heard for the first time in the fall, so no "Still chicken" | "Chicken." |
 | "Unfortunately, we just have fish." | New line |
 | The three birds grab on to him; he makes the giant sushi and turns himself into a whale | S22 to S26. He eats it himself |
-| They all ride him down into the ocean | S28, S28B, S30, S31 |
-| "Oh my goodness, Sushi Man, you can fly?" "Blub." | S33, S34. It ends there |
+| The ride down into the ocean, "You can fly?", "Blub." | Made, then cut again in the fourth cut |
 
 Gone with them: the salmon on a chopstick, "Carpool.", "I'm just a sushi man." and "Did I miss breakfast?" They are in the branch's history, in commit 7b923f5.
 
@@ -107,26 +108,4 @@ Gone with them: the salmon on a chopstick, "Carpool.", "I'm just a sushi man." a
 
 **S26 Sushi Man, a whale** (60.3 s, 2.9 s). Wide. Out of the smoke comes a giant whale with a headband, a topknot, a beard and an apron, flapping its fins the way he flapped his arms. The three land on its back.
 
-**S28 The ride** (63.2 s, 2.5 s). Wide. He flies down between the towers with the three on his back. The flock keeps up.
-
-**S28B Hold on** (65.7 s, 2.1 s). Medium close-up. On his back. The hen flaps along. The penguin snores.
-
-**S30 Out to sea** (67.8 s, 2.1 s). Wide. Over the beach, and down.
-
-**S31 Splash** (69.9 s, 2.2 s). Very wide. Splash.
-
-**S32 We have landed** (72.1 s, 3.45 s). Wide. Calm water. Everybody sits on Sushi Man. "We have landed. Please remain seated."
-
-- The captain: "We have landed. Please remain seated."
-
-**S33 You can fly?** (75.5 s, 3.75 s). Medium. It dawns on them. "Oh my goodness." "Sushi Man!" All three: "You can fly?" Even the one who is asleep.
-
-- The businessman: "Oh my goodness."
-- The flight attendant: "Sushi Man!"
-- The businessman: "You can fly?"
-- The flight attendant: "You can fly?"
-- The trucker, asleep: "You can fly?"
-
-**S34 Blub** (79.3 s, 3.6 s). Close-up. His face. A long look. He blinks. "Blub."
-
-- Sushi Man: "Blub."
+**S27 Off to work** (63.2 s, 4.4 s). Wide, from behind. And he flies away over the town, flapping his fins, with the three on his back and the flock after him. He gets smaller and smaller.
