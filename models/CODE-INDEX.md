@@ -35,7 +35,7 @@ acting.py : short words for what people do in a shot. Places are metres; for han
 
 ## actor
 
-[`films/mess-him-up/film/actor.py`](films/mess-him-up/film/actor.py) (in 53 films)
+[`films/arms-length/film/actor.py`](films/arms-length/film/actor.py) (in 54 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -192,7 +192,7 @@ Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon
 
 ## base
 
-[`films/mess-him-up/film/base.py`](films/mess-him-up/film/base.py) (in 47 films)
+[`films/arms-length/film/base.py`](films/arms-length/film/base.py) (in 48 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -289,7 +289,7 @@ bs.py AD OUT.jpg [ids]: contact sheet of the stills with their words on
 
 ## cast
 
-[`films/mess-him-up/film/cast.py`](films/mess-him-up/film/cast.py) (in 55 films)
+[`films/arms-length/film/cast.py`](films/arms-length/film/cast.py) (in 56 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -303,7 +303,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## cast2
 
-[`films/hold-the-pastrami/film/cast2.py`](films/hold-the-pastrami/film/cast2.py) (in 12 films)
+[`films/arms-length/film/cast2.py`](films/arms-length/film/cast2.py) (in 13 films)
 
 The mark: a cheerful tourist. And a stand-in for the detective until the real one is in the building.
 
@@ -311,7 +311,7 @@ The mark: a cheerful tourist. And a stand-in for the detective until the real on
 
 ## cat
 
-[`films/business-meh/film/cat.py`](films/business-meh/film/cat.py) (in 1 films)
+[`films/arms-length/film/cat.py`](films/arms-length/film/cat.py) (in 2 films)
 
 BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small. meh() -> person Head space: origin at the bottom of the neck, -Y forward, Z up. h.P_(p) puts a head-space point into the rig's rest space.
 
@@ -328,7 +328,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/mess-him-up/film/character.py`](films/mess-him-up/film/character.py) (in 59 films)
+[`films/arms-length/film/character.py`](films/arms-length/film/character.py) (in 60 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -460,7 +460,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/mess-him-up/film/crowd.py`](films/mess-him-up/film/crowd.py) (in 46 films)
+[`films/arms-length/film/crowd.py`](films/arms-length/film/crowd.py) (in 47 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -474,7 +474,7 @@ The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the g
 
 ## cust
 
-[`films/please-hold/film/cust.py`](films/please-hold/film/cust.py) (in 12 films)
+[`films/arms-length/film/cust.py`](films/arms-length/film/cust.py) (in 13 films)
 
 The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
@@ -489,7 +489,7 @@ The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
 ## cyclops
 
-[`films/mess-him-up/film/cyclops.py`](films/mess-him-up/film/cyclops.py) (in 44 films)
+[`films/arms-length/film/cyclops.py`](films/arms-length/film/cyclops.py) (in 45 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -597,7 +597,7 @@ dennis_vo.py ASSETS : Dennis as a lawyer on local TV. Kokoro says the lines in h
 
 ## diner
 
-[`films/say-it-out-loud/film/diner.py`](films/say-it-out-loud/film/diner.py) (in 10 films)
+[`films/arms-length/film/diner.py`](films/arms-length/film/diner.py) (in 11 films)
 
 The diner. The counter runs along X at y=0, its top at Z0. The kitchen is at -Y, the customers and the street at +Y.
 
@@ -660,7 +660,7 @@ Customers' hands that pick nuggets up, and the chosen nugget: dipped head first,
 
 ## eel
 
-[`films/mess-him-up/film/eel.py`](films/mess-him-up/film/eel.py) (in 40 films)
+[`films/arms-length/film/eel.py`](films/arms-length/film/eel.py) (in 41 films)
 
 The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and head of a laced moray.
 
@@ -788,7 +788,7 @@ flamesim.py : makes fire, smoke and water spray once and stores them as picture 
 
 ## folk
 
-[`films/mess-him-up/film/folk.py`](films/mess-him-up/film/folk.py) (in 51 films)
+[`films/arms-length/film/folk.py`](films/arms-length/film/folk.py) (in 52 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -814,7 +814,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/mess-him-up/film/food.py`](films/mess-him-up/film/food.py) (in 40 films)
+[`films/arms-length/film/food.py`](films/arms-length/film/food.py) (in 41 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -848,7 +848,7 @@ Taco shoes, cheeseburgers with a money band, the skateboard, and everything that
 
 ## frogs
 
-[`films/mess-him-up/film/frogs.py`](films/mess-him-up/film/frogs.py) (in 10 films)
+[`films/arms-length/film/frogs.py`](films/arms-length/film/frogs.py) (in 11 films)
 
 The Yakuza Frogs: suits, wide wet heads that talk, croaking throats, gold eyes that blink one at a time. frog('boss'|'deal'|'big'|'small')
 
@@ -909,7 +909,7 @@ Gary: a vending machine with eyes, a flap for a mouth, a bow tie, and nothing bu
 
 ## gear
 
-[`films/mess-him-up/film/gear.py`](films/mess-him-up/film/gear.py) (in 47 films)
+[`films/arms-length/film/gear.py`](films/arms-length/film/gear.py) (in 48 films)
 
 The POCKETMAX: a handheld the size of a television, its rubber neck strap, the X-ray spine, and the living room.
 
@@ -1109,7 +1109,7 @@ Granny's kitchen and its haunted appliances. Back wall y=2.6, front wall y=-3.4,
 
 ## kitset
 
-[`films/mess-him-up/film/kitset.py`](films/mess-him-up/film/kitset.py) (in 44 films)
+[`films/arms-length/film/kitset.py`](films/arms-length/film/kitset.py) (in 45 films)
 
 film.py PROJECT.json MODE [--shot ID] [--frames A-B] MODE: board (one or more stills per shot) | animatic (rough video frames) | still | final
 
@@ -1204,7 +1204,7 @@ Every line of the FARTY BOYS promo. | is a pause. The promise is Ken's: "Come do
 
 ## lips
 
-[`films/mess-him-up/film/lips.py`](films/mess-him-up/film/lips.py) (in 55 films)
+[`films/arms-length/film/lips.py`](films/arms-length/film/lips.py) (in 56 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1391,12 +1391,11 @@ AD=mel|din|sho mix3.py OUT.wav : the sound of one Volume 3 commercial. Everythin
 
 ## mocap
 
-[`films/mess-him-up/film/mocap.py`](films/mess-him-up/film/mocap.py) (in 53 films)
+[`films/arms-length/film/mocap.py`](films/arms-length/film/mocap.py) (in 54 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
 - class `Clip(path)`, methods sample
-- `calm(c, name, sig=14)`: a man standing still trembles in the recording; slowed down and seen close, that is a twitch
 - `clip(name)`
 
 ## mortgage
@@ -1530,7 +1529,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/mess-him-up/film/motion.py`](films/mess-him-up/film/motion.py) (in 59 films)
+[`films/arms-length/film/motion.py`](films/arms-length/film/motion.py) (in 60 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1580,7 +1579,7 @@ mug.py : the Snail's photograph for the WANTED poster, once, into t/mug.png
 
 ## nana
 
-[`films/please-hold/film/nana.py`](films/please-hold/film/nana.py) (in 20 films)
+[`films/arms-length/film/nana.py`](films/arms-length/film/nana.py) (in 21 films)
 
 Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
@@ -1727,7 +1726,7 @@ Nug the nugget and Fry the french fry: one skin with a mouth cut into it (shape 
 
 ## office
 
-[`films/business-meh/film/office.py`](films/business-meh/film/office.py) (in 1 films)
+[`films/arms-length/film/office.py`](films/arms-length/film/office.py) (in 2 films)
 
 Business Meh's corner office, the boardroom, and all the food.
 
@@ -1754,7 +1753,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/mess-him-up/film/oldcast.py`](films/mess-him-up/film/oldcast.py) (in 46 films)
+[`films/arms-length/film/oldcast.py`](films/arms-length/film/oldcast.py) (in 47 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -1867,7 +1866,7 @@ The ox. Mesh and joint weights: animaJS bull (MIT, maxliebscher). The walk, stan
 
 ## pancakeman
 
-[`films/an-arm-and-a-leg/film/pancakeman.py`](films/an-arm-and-a-leg/film/pancakeman.py) (in 5 films)
+[`films/arms-length/film/pancakeman.py`](films/arms-length/film/pancakeman.py) (in 6 films)
 
 The pancake man: a stack of pancakes for a body, a big sweaty human face, human arms and legs, briefs, socks, a tie. He can be bitten (pieces out of any pancake) and pancakes can be pulled out of him, which makes him shorter.
 
@@ -1974,7 +1973,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/mess-him-up/film/people.py`](films/mess-him-up/film/people.py) (in 56 films)
+[`films/arms-length/film/people.py`](films/arms-length/film/people.py) (in 57 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -2084,7 +2083,7 @@ Where they get caught: the border post, a shopping street, the mall. border(), s
 
 ## props
 
-[`films/mess-him-up/film/props.py`](films/mess-him-up/film/props.py) (in 51 films)
+[`films/arms-length/film/props.py`](films/arms-length/film/props.py) (in 52 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -2113,6 +2112,29 @@ Fat Rat: a man with a rat's face, more or less. Built like the pig man (folk.py)
 - `ear(sx, m, sk)`: round, thin and far too large, like a satellite dish
 - `bright(o, k=0.55)`: small eyes under a heavy brow go black in shade: they glow a little, so they always read
 - `rat(light=False)`
+
+## reach
+
+[`films/arms-length/film/reach.py`](films/arms-length/film/reach.py) (in 1 films)
+
+Things that are only in ARM'S LENGTH: the grabber, its tag, the receipt, the counter that floats, the yellow line, the scanner and the stamp.
+
+- `root(n)`
+- `par(e, L)`
+- `since(n0)`
+- `aim(p, q, roll=0)`: held at p, cups at q: local +Y runs along the tube, +Z is up
+- `tag(e, at=(0, 0.3, -0.03), k=1.0)`
+- `grabber(op=0.0, tagged=True)`: returns the root; its two jaws are called runner_jaw and turn in local Z: 0 is shut, 1 wide open
+- `jaws(e, k)`
+- `receipt(l=0.17, w=0.058)`: hangs from the origin, printed side towards -Y
+- `sign(e=None)`: the wet floor sign, with words that can be read
+- `line(y=-1.83, x=1.1, words=True, flip=False)`
+- `counter()`
+- `scanner()`
+- `form()`: returns form on the counter, for the stamp
+- `inked()`
+- `stamp()`
+- `pocket(h, full=True)`: the breast pocket of his suit, on his left, and what sticks out of it
 
 ## record
 
@@ -2382,7 +2404,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/mess-him-up/film/setpieces.py`](films/mess-him-up/film/setpieces.py) (in 56 films)
+[`films/arms-length/film/setpieces.py`](films/arms-length/film/setpieces.py) (in 57 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -2555,7 +2577,7 @@ singer.py : makes Kokoro voices sing. S=Singers(KOKORO_FOLDER, {letter: voice});
 
 ## slime
 
-[`films/sole-mates-shoes/film/slime.py`](films/sole-mates-shoes/film/slime.py) (in 5 films)
+[`films/arms-length/film/slime.py`](films/arms-length/film/slime.py) (in 6 films)
 
 Everything that comes out of Business Meh: crusty tears, snot strings, bubbles, geysers, puddles, floods. The meshes are named runner_* and get new points before every picture (R.tick), so nothing is key-framed.
 
@@ -2644,7 +2666,7 @@ Things: sushi, the knife, the carbine, and the poof.
 
 ## stack
 
-[`films/an-arm-and-a-leg/film/stack.py`](films/an-arm-and-a-leg/film/stack.py) (in 5 films)
+[`films/arms-length/film/stack.py`](films/arms-length/film/stack.py) (in 6 films)
 
 The pancakes: Gus (bottom), Mabel, Jack, and little Dollar on top. Walter the waffle uses the same body. Each one is soft: opening the mouth lifts its front, and everybody above rides along. Fronts face -Y; origin at the bottom centre.
 
@@ -2672,7 +2694,7 @@ sticks.py out.png clip[:t0:t1] ... : stick-figure strips, 14 poses each, with ti
 
 ## store
 
-[`films/return-window/film/store.py`](films/return-window/film/store.py) (in 1 films)
+[`films/arms-length/film/store.py`](films/arms-length/film/store.py) (in 2 films)
 
 MEGA MART: the returns desk, the wall of things people brought back, and the aisles behind the queue.
 
@@ -2705,7 +2727,7 @@ The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags 
 
 ## strip
 
-[`films/an-arm-and-a-leg/film/strip.py`](films/an-arm-and-a-leg/film/strip.py) (in 4 films)
+[`films/arms-length/film/strip.py`](films/arms-length/film/strip.py) (in 5 films)
 
 
 ## supers
@@ -2776,7 +2798,7 @@ Disco Toad: the head of the Yakuza Frogs (frogs.py), with real warts, and mirror
 
 ## toppings
 
-[`films/say-it-out-loud/film/toppings.py`](films/say-it-out-loud/film/toppings.py) (in 10 films)
+[`films/arms-length/film/toppings.py`](films/arms-length/film/toppings.py) (in 11 films)
 
 Everything they try on. Each maker returns objects placed in the frame of Jack's top (tj) or Dollar's top (td); z=0 is the surface.
 
@@ -2814,7 +2836,7 @@ The street in Cranberry Hills: shop fronts on both sides of a road that can run 
 
 ## troupe
 
-[`films/mess-him-up/film/troupe.py`](films/mess-him-up/film/troupe.py) (in 40 films)
+[`films/arms-length/film/troupe.py`](films/arms-length/film/troupe.py) (in 41 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -2900,7 +2922,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/mess-him-up/film/uniform.py`](films/mess-him-up/film/uniform.py) (in 31 films)
+[`films/arms-length/film/uniform.py`](films/arms-length/film/uniform.py) (in 32 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 

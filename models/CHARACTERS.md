@@ -22,7 +22,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh; the boss in mess-him-up, with better eyelids |
 | The Snail | `snail.Snail`, what he steals `loot.py`; on the ground with a shop on his back `place.snail()` | business-is-good; robbing a shop in please-hold, with somebody's wallet in mess-him-up |
 | The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good |
-| Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh |
+| Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh, arms-length (Todd) |
 | Blind Cyclops | `cyclops.cyclops()` | second-opinion |
 | Daniel | `cast.json`, built by `character.Human` | mane-street |
 | Unicorn | `unicorn.py`, mesh in `assets/shared/unicorn.npz` | mane-street |
@@ -31,7 +31,7 @@ Each entry gives the code that builds the character and the film to copy it from
 
 | Character | Code | Copy from |
 |---|---|---|
-| Business Meh, the giant hairless cat | `cat.meh()`, his slime `slime.py` | business-meh |
+| Business Meh, the giant hairless cat | `cat.meh()`, his slime `slime.py` | business-meh, arms-length |
 | Nug the nugget, Fry | `nug.Nug`, `nug.Fry` | nugget |
 | The seagull | `gull.Gull` | nugget |
 | Dylan and Brenda, restaurant crew | `staff.dylan()`, `staff.brenda()` | nugget |

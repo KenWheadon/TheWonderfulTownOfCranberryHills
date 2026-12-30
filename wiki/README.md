@@ -1568,6 +1568,7 @@ Episodes: 4, 16, 17, 25, 45, 57, 62
 - [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
 - [Please Hold](../models/films/please-hold/): Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not on the playlist yet.
 - [An Arm and a Leg](../models/films/an-arm-and-a-leg/): Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. Not on the playlist yet.
+- [Arm's Length](../models/films/arms-length/): Business Meh, who cries when anything is an arm away, returns a grabber to Mega Mart because you have to hold it. The counter is six feet from the line, and Todd can't come around it, so Meh cries until the counter floats to him. The receipt is in his own pocket. That is also too far. Not on the playlist yet.
 
 ## Continuity desk
 
