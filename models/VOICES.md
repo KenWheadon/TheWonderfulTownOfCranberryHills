@@ -194,6 +194,9 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Vice Principal Void | `bf_emma+bm_lewis` | .86 | -2, and an octave lower under it: `under()` in [`voices.py`](films/time-out/film/voices.py) | time-out |
 | Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami, sung in say-it-out-loud |
 | Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look, please-hold |
+| The captain, later a duck | `bm_george+am_michael` | .92 | -1.5 | in-flight-meal |
+| Flight attendant, later an ostrich | `af_heart+bf_emma` | .95 | | in-flight-meal |
+| Businessman, later a hen | `am_michael+am_puck` | .83 | +1 | in-flight-meal |
 | Juggernaut | `af_river` .6 + `af_heart` .4 | .70 to .92 | -2 | i-dont-know |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |

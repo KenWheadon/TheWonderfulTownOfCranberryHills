@@ -3981,6 +3981,48 @@
    "wear"
   ]
  },
+ "in-flight-meal": {
+  "code": "film",
+  "shared": {},
+  "polyhaven": [],
+  "mocap": [
+   "17_08",
+   "77_02",
+   "80_02"
+  ],
+  "modules": [
+   "actor",
+   "air",
+   "base",
+   "birds",
+   "cast",
+   "cast2",
+   "cast_air",
+   "character",
+   "crowd",
+   "cust",
+   "ducks",
+   "film",
+   "fly",
+   "folk",
+   "food",
+   "gull",
+   "lips",
+   "look",
+   "mix",
+   "mocap",
+   "motion",
+   "nana",
+   "oldcast",
+   "people",
+   "props",
+   "scenes",
+   "setpieces",
+   "shots",
+   "troupe",
+   "uniform"
+  ]
+ },
  "shrimp-dance": {
   "code": "film",
   "shared": {

@@ -13,6 +13,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Sushi bar at night | `setroom.py` | omakase |
 | Sushi bar with a long counter, signs and a door to the night street | `bar.room()` | hold-the-pastrami |
 | Clothes shop with a runway, a curtain, a counter, rails of clothes and a street outside, all made in code | `shop.build()`; `dim=` turns the house lights down | how-do-i-look |
+| The sky over town: painted clouds, the town from any height, the coast and the sea, all made in code | `air.sky`, `air.cloud`, `air.town`, `air.sea` | in-flight-meal |
+| Cranberry Air: the airliner from outside, its cabin with seats and a trolley, all made in code | `air.airliner`, `air.cabin`, `air.trolley` | in-flight-meal |
 | Misty koi garden, house, market street, rice-field road | `place.py` | a-regular-day |
 | Living room with a giant console | `gear.py` | portable |
 | Country road, shoe shop street | `sets.py` | tandem |
@@ -117,6 +119,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Outfits for big and small people: dinner jacket, florals, overalls, evening gowns, raincoats, and a turtleneck that swells and pulls down | `wear.cyc`, `wear.wit` | how-do-i-look |
 | Brass cash register with a flag, a receipt of any length, umbrellas that open, a shirt on a hanger, a shop mannequin | `shop.register`, `shop.receipt`, `shop.umbrella`, `shop.shirt`, `wear.dummy` | how-do-i-look |
 | One enormous tear, and the flood that comes out of it | `shop.tear`, `shop.Flood` | how-do-i-look |
+| Explosion, falling luggage and seats, a poof of smoke, a splash as big as a whale, quick to render | `air.boom`, `air.debris`, `air.poof`, `air.splash` | in-flight-meal |
 | A poster that curls, comes off and falls; a boombox whose lights keep time, on the ground or on the Snail | `place.Poster`, `place.Boombox` | shrimp-dance |
 | Offer card that stands up, FOR SALE and SOLD lamp, negotiator's name plate, the Zebra's house at table size, his front garden without the house | `wash.py` | off-the-table |
 | Gold case of money, bundle of notes, fat gold pen, waiting ticket, clipboard and biro | `deal.py` | off-the-table |
@@ -149,6 +152,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Showdown western, made in code | lunch-ends-at-two |
 | Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
 | Runway strut with a four on the floor beat, vibraphone waltz, surf guitar for a snail, made in code | how-do-i-look |
+| Airline muzak that carries on after the plane has gone, koto and taiko hero theme, made in code | in-flight-meal |
 | Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
 | Smug boardroom jazz: walking bass, finger snaps, vibraphone and a trumpet with a plunger, and a very sad string section for the crying, made in code | off-the-table |
 | Ukulele strut, slap bass and brass, and a slow waltz that gains an instrument each time the table does, made in code | an-arm-and-a-leg |
