@@ -31,13 +31,13 @@ Each entry gives the code that builds the character and the film to copy it from
 
 | Character | Code | Copy from |
 |---|---|---|
-| Business Meh, the giant hairless cat | `cat.meh()`, his slime `slime.py`, a paw that pushes things `shots.paw()`, asleep `film.heap()` | business-meh, off-the-table |
+| Business Meh, the giant hairless cat | `cat.meh()`, his slime `slime.py`; slime that runs over the edge of a table `wash.Curtain`, talking with his hands `shots.wavy()` | business-meh, off-the-table |
 | Business Meh's assistant, plum suit and short afro | `film.make('a')`, from `uniform.man()` | off-the-table |
 | Nug the nugget, Fry | `nug.Nug`, `nug.Fry` | nugget |
 | The seagull | `gull.Gull` | nugget |
 | Dylan and Brenda, restaurant crew | `staff.dylan()`, `staff.brenda()` | nugget |
 | Pancake Man | `pancakeman.py`, class `Stack` | short-stack |
-| Gold Suit Man, who comes apart | `man.man()`, `man.split()`; one arm or leg that moves by itself `deal.Limb`, his bust, body or head put anywhere `deal.Whole` | business-is-good, off-the-table |
+| Gold Suit Man, who comes apart | `man.man()`, `man.split()`; one arm or leg that moves by itself `deal.Limb` | business-is-good, off-the-table |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food |
 | Eye Witness | `ew.witness()`, in other clothes `wear.wit()` | second-opinion, how-do-i-look, dancing in shrimp-dance |

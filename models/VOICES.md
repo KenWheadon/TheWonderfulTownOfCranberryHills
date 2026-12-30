@@ -117,7 +117,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Security guard |  | `7Nn6g4wKiuh6PdenI9wx` |  | duty-free, on-my-break |
 | The Snail | Pauly | `OBLxU3DhFiBOh33EeRvi` |  | on-my-break, nobody-in-my-house, business-is-good |
 | The seagull | Pauly | `OBLxU3DhFiBOh33EeRvi` |  | nugget |
-| The Zebra | Frankie Slim | `eWmswbut7I70CIuRsFwP` |  | nobody-in-my-house |
+| The Zebra | Frankie Slim | `eWmswbut7I70CIuRsFwP` |  | nobody-in-my-house, off-the-table |
 | Pancake Man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` | manic | short-stack |
 | Office man | George, perpetually exasperated | `O9Nfm6ANLL7Jj3qDdBKR` |  | job-security |
 | Businessman in the diner |  | `caEnMOdY2i3Qam4WK9D4` |  | short-stack, business-meh |

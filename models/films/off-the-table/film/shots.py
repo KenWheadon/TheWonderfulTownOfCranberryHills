@@ -1,7 +1,7 @@
 """OFF THE TABLE. 24 pictures a second, metres and seconds.
-m Business Meh, at the left end of the table and looking along +X; p Gold Suit Man, at the right end; a the assistant, behind the table; z the zebra, who is next.
-yaw 0 faces -Y, 90 faces +X. Things are pushed off the front edge, towards the camera (-Y)."""
-import math
+m Business Meh, at the left end of the table and looking along +X; p Gold Suit Man, the Zebra's negotiator, at the right end; a the assistant, behind the table with the lamp; z the Zebra.
+yaw 0 faces -Y, 90 faces +X.  He waves his arms about whenever he talks, and never reaches for anything.  What is offered is washed off the front edge (-Y) by what comes out of his face."""
+import math, numpy as np
 from mathutils import Vector, Matrix, Quaternion
 from motion import curve, smooth
 V=Vector; sin,cos,pi=math.sin,math.cos,math.pi; S=smooth; TZ=.76; Z0=1.05; SEAT=-.42
@@ -26,200 +26,174 @@ def C(at,look,lens,focus,fstop=5.6,**k): return dict(at=at,look=look,lens=lens,f
 def TR(x,y,z,yaw=0,p=0,r=0): return Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(yaw),4,'Z')@Matrix.Rotation(math.radians(p),4,'X')@Matrix.Rotation(math.radians(r),4,'Y')
 still=lambda *a:(lambda t,R,M=TR(*a):M)
 
+def sob(t0,t1,a=6.,b=4.2,base=2.):
+    """shoulders going"""
+    return lambda t:(ev(base,t)+(a*abs(sin(t*b*pi/2)) if t0<t<t1 else 0),1.5*sin(t*3.1))
+FLAIL=lambda p=0:dict(L=H(lambda t:(.34+.08*sin(t*9+p),.20+.12*sin(t*11+p),.22+.12*sin(t*13+p)),dir=(.3,.2,1),palm=(0,1,0),grip=5),R=H(lambda t:(.34+.08*sin(t*10+p+1),.20+.12*sin(t*12+p+2),.22+.12*sin(t*9+p+1)),dir=(.3,.2,1),palm=(0,1,0),grip=5))
+def wave(X,Y,t,t0=.0,z=.0):
+    import numpy as np
+    from slime import lumps
+    f=(-2.6+3.6*max(0,t-t0)); d=f-X+.25*np.sin(Y*4+t*2); return np.where(d>0,(.018+.085*np.exp(-(d/.35)**2))*np.sqrt(np.clip(d/.08,0,1))*(1+.3*lumps(X,Y,t*3,.5)),0)
+def flood(level):
+    def h(X,Y,t):
+        from slime import lumps
+        return ev(level,t)*(1+.10*lumps(X,Y,t*1.6,.16))+.010*lumps(X,Y,t*3,.5)
+    return h
+def pool_(*cs,**k):
+    def h(X,Y,t):
+        import slime
+        if not hasattr(h,'f'): h.f=slime.pool(cs,**k)
+        return h.f(X,Y,t)
+    return h
+
 from deal import TX0,TX1,TY
-import re
 RX=lambda d:Matrix.Rotation(math.radians(d),4,'X'); RY=lambda d:Matrix.Rotation(math.radians(d),4,'Y'); RZ=lambda d:Matrix.Rotation(math.radians(d),4,'Z'); TT=lambda *p:Matrix.Translation(p[0] if len(p)==1 else p)
-BM=(-2.84,0); BP=(-.24,0); BA=(-1.58,1.00); BZ_=(2.15,-.78)
-EYEM=V((-2.72,0,1.24)); EYEP=V((-.36,0,1.27)); G=9.8
-DESK=dict(L=H((.20,.30,-.27),grip=10),R=H((.20,.30,-.27),grip=10))
-SMUG=dict(sad=.12,perk=.7,angry=.25)
+BM=(-2.84,0); BP=(-.24,0); BA=(-1.60,.90); BZ=(.16,.70); G=9.8
+EYEM=V((-2.72,0,1.24)); EYEP=V((-.36,0,1.27)); EYEZ=V((.04,.70,1.86)); LAMP=(-1.27,.34,TZ)
+DESK=dict(L=H((.20,.30,-.27),grip=10),R=H((.20,.30,-.27),grip=10)); SMUG=dict(sad=.12,perk=.7,angry=.25); SAD=dict(sad=1.,frown=1.,flat=1.); GRIN=dict(grin=.95)
 R_={}
-# ---------------------------------------------------------------- how things leave the table
-def off(x,keys,tf,vy=-.6,z=0.,rot=None,spin=220.,g=G):
-    """pushed along Y by keys until second tf, then over the front edge and down"""
-    def f(t,R=None):
-        y=ev(keys,min(t,tf)); u=max(0,t-tf); M=TT(x,y+vy*u,TZ+z-.5*g*u*u)@RX(spin*u); return M@rot if rot is not None else M
-    return f
-def paw(x,keys,tf,r=.03,up=.075,lift=(.22,.45),away=(.35,.6),h0=(.20,.30,-.27),gap=.045,reach=.165,side='L'):
-    """Business Meh's paw: rises, comes down behind the thing, follows it to the edge, and goes home.  lift: seconds it goes up and lands; away: after tf"""
-    s=1 if side=='L' else -1; home=V((BM[0]+.33,s*.19,TZ+.05)); t0,t1=lift; Y0=ev(keys,0)
-    def at_(t):
-        q=V((x-reach,ev(keys,min(t,tf))+r+gap,TZ+up)); a0,a1=tf+away[0],tf+away[1]
-        if t<t0: return home
-        if t<t1: u=(t-t0)/(t1-t0); p=home.lerp(V((x-reach,Y0+r+gap+.02,TZ+up)),S(u)); p.z+=.17*math.sin(pi*min(1,u*1.0))*(1-.2*u); return p
-        if t<a0: return q
-        u=min(1,(t-a0)/(a1-a0)); p=V((x-reach,ev(keys,tf)+r+gap,TZ+up)).lerp(home,S(u)); p.z+=.10*math.sin(pi*u); return p
-    k=lambda t:S((t-t0)/(t1-t0))*(1-S((t-tf-away[0])/(away[1]-away[0])))
-    d0,d1=V((0,1,.1)),V((-.28,1,-.16)); p0,p1=V((0,0,-1)),V((-1,-.25,-.15))
-    hand=dict(L=H(at_,dir=lambda t:d0.lerp(d1,k(t)),palm=lambda t:p0.lerp(p1,k(t)),grip=lambda t:10+6*k(t),pole=(.7,-.4,-.5),world=True),R=DESK['R'])
-    def lean(t):
-        y=at_(t).y; return (4+10*k(t),-46*k(t)*S((.30-y)/.75))
-    return hands(**hand),lean
+win=lambda t,a,b,i=.25,o=.3:S((t-a)/i)*(1-S((t-b)/o))
+def wavy(*ws,big=1.,sp=1.,base=(.20,.30,-.27),p=0.):
+    """he talks with his hands: up and all over the place during the windows ws=[(from,to)], and back on the table"""
+    def one(q,sg):
+        k=lambda t:max([0.]+[win(t,a,b) for a,b in ws])
+        at_=lambda t:V(base).lerp(V((.34+.09*big*sin(t*7.3*sp+q),.27+.05*sin(t*5.1*sp+q),.07+.13*big*sin(t*9.2*sp+q*1.3))),k(t))
+        return H(at_,dir=lambda t:V((0,1,.1)).lerp(V((.35+.35*sin(t*7.3*sp+q),.45,1.+.3*sin(t*6*sp+q))),k(t)),palm=lambda t:V((0,0,-1)).lerp(V((-.2,.9,.2)),k(t)),grip=lambda t:10+8*sin(t*8+q)*k(t))
+    return hands(L=one(.3+p,1),R=one(1.9+p,-1))
 def M(**k):
-    """Business Meh in his chair, looking at the man at the other end"""
     d=P(*BM,90,.2,z=SEAT,look=at(EYEP,.92),hands=hands(**DESK),face=dict(SMUG)); d.update(k); return d
-GRIN=dict(grin=.95)
 def B(**k):
     d=P(*BP,-90,.9,z=SEAT,look=at(EYEM,.9),hands=hands(**DESK),face=dict(GRIN),blinks=[]); d.update(k); return d
-WRITE=lambda t0=0,t1=99:hands(L=H((.13,.27,-.21),dir=(-.55,.75,.25),palm=(-.2,.1,1),grip=28),R=H(lambda t:((.045+.02*sin(t*3.1),.275+.01*sin(t*23)*(t0<t<t1),-.115+.012*sin(t*17)*(t0<t<t1)) if t0-.25<t<t1 else (.13,.25,-.05)),dir=(-.45,.75,-.35),palm=(-.5,-.1,-.8),grip=48))
+HOLD=lambda f=.44,z=-.16:hands(L=H((.225,.45,-.13),dir=(.15,1,.15),palm=(1,.1,-.1),grip=26),R=H((.16,.32,-.27),dir=(-.5,1,.1),grip=10))
+UP=lambda:hands(L=H((.075,.20,.47),dir=(-.25,.15,1),palm=(-1,0,0),grip=26,pole=(.9,.2,-.4)),R=H((.075,.20,.47),dir=(-.25,.15,1),palm=(-1,0,0),grip=26,pole=(.9,.2,-.4)))
 def A(**k):
-    d=P(*BA,0,.4,z=SEAT,look=at((-1.55,-1.2,1.22),.85),hands=WRITE(),hold=dict(Right='biro'),lean=5.,face=dict(smile=.1)); d.update(k); return d
+    d=P(*BA,0,.4,z=SEAT,look=at((-1.6,-1.6,1.24),.85),hands=HOLD(),lean=3.,face=dict(smile=.12)); d.update(k); return d
 def Z(**k):
-    d=P(*BZ_,-90,.6,z=SEAT,look=at(EYEP,.7),hands=hands(L=H((.10,.24,-.10),dir=(-.5,.5,.6),palm=(-.3,-1,.1),grip=50),R=H((.17,.30,-.28),grip=20)),face=dict(lid=.35)); d.update(k); return d
-def board(t,R):
-    a=R.A['a']; c=a.chest(t)[0]; return TT(c+V((0,-.31,-.17)))@RX(-38)@RZ(180)
-def tick2(t,R):
-    a=R.A['z']; g=a.grip('Left',t); return TT(g.translation+V((-.01,0,.045)))@RZ(-90)@RX(-8)
-CLIP=('clipboard',board,{}); TICK=('ticket',tick2,{}); SX,SY=-1.92,.365; SIGN=('sign',still(SX,SY,TZ),{})
-CASE=lambda x,y=0.:('case',still(x,y,TZ),{})
+    d=P(*BZ,-90,.6,look=at(EYEM,.7),hands=hands(L=H((.20,.10,-.42),dir=(0,.2,-1),palm=(-1,0,0),grip=20),R=H((.20,.10,-.42),dir=(0,.2,-1),palm=(-1,0,0),grip=20)),face={}); d.update(k); return d
+LMP=('lamp',still(*LAMP),{})
+def aloft(t,R):
+    """the lamp between her hands, above her head"""
+    a=R.A['a']; p=(a.grip('Left',t).translation+a.grip('Right',t).translation)/2; return TT(p+V((0,0,-.12)))@RZ(math.degrees(a.world(t).to_euler().z))
+LUP=('lamp',aloft,{})
+# ---------------------------------------------------------------- the offers
+OX=-2.17; OFF_=(OX,0,TZ); OYAW=-52
+CX=-1.98; HX=-1.70
+slide=lambda x0,x1,t0,d:(lambda t:x0+(x1-x0)*(1-(1-min(1,max(0,(t-t0)/d)))**2.4))
+def wash(x,y,t0,tf,yaw=0,turn=40,dx=0,lift=.012,vy=-.55,spin=150,z=0,bob=.004):
+    """picked up by the slime at t0, over the front edge at tf, and down"""
+    def f(t,R=None):
+        u=min(1,max(0,(t-t0)/(tf-t0))); k=u*u*(3-2*u)*.4+u*u*.6; Y=y+(-TY-.02-y)*k; w=max(0,t-tf); q=S((t-t0)/.4)
+        return TT(x+dx*k,Y+vy*w,TZ+z+lift*q+bob*q*sin(t*7+x*9)*(w==0)-.5*G*w*w*.8)@RX(min(170,8*q*u+30*S((u-.8)/.2)*0+spin*w*1.6))@RZ(yaw+turn*k)@RX(3*sin(t*5)*q)
+    return f
+def drop_(x,y,yaw,t0,h=.5,z=0):
+    """falls on the table and bounces once"""
+    def f(t,R=None):
+        u=max(0,t-t0); T0=math.sqrt(2*h/G); q=h-.5*G*u*u if u<T0 else .10*h*4*((u-T0)/.16)*(1-(u-T0)/.16)*.5 if u-T0<.16 else 0; return TT(x,y,TZ+z+q)@RZ(yaw)
+    return f
+def adrift(x,y,z,yaw=0,p=0.,dx=0,dy=0,k=1.,turn=0):
+    return lambda t,R=None:TT(x+dx*t,y+dy*t,z+.012*k*sin(t*2.1+p))@RZ(yaw+turn*t+3*sin(t*1.3+p))@RX(4*k*sin(t*1.7+p))@RY(4*k*sin(t*1.9+p+1))
+def sail(a,b,t0,t1,yaw0,yaw1,p=0.,k=1.):
+    """floats from a to b"""
+    def f(t,R=None): u=S((t-t0)/(t1-t0)); q=V(a).lerp(V(b),u); return TT(q+V((0,0,.012*k*sin(t*2.1+p))))@RZ(yaw0+(yaw1-yaw0)*u)@RX(4*k*sin(t*1.7+p))@RY(4*k*sin(t*1.9+p+1))
+    return f
+# ---------------------------------------------------------------- the slime
+TB=(TX0+.02,TX1-.02,-TY,TY); ROOM=(-4.1,2.9,-4.1,2.9)
+top=lambda *c,**k:dict(b=TB,z=TZ,res=.016,h=pool_(*c,**k))
+LEFT1=top((-2.52,0,.20),(-2.38,-.16,.17),th=.010)                       # what is left of the first time
+LEFT2=top((-2.48,0,.40),(-2.15,-.20,.40),(-2.2,.18,.30),(-1.85,-.2,.33),th=.011)
+bump=lambda x0,w,t0,t1,k=1.:(lambda X,t:k*np.exp(-((X-x0)/w)**2)*S((t-t0)/(t1-t0)))
+LEVEL=TZ+.045
+deep=lambda l=LEVEL:dict(b=ROOM,z=0,res=.07,h=(lambda X,Y,t:l+.012*lumps(X,Y,t*2.2,.35)+.004*lumps(X,Y,t*3,1.3)))
+def lumps(*a):
+    from slime import lumps as L; return L(*a)
+WET=dict(cry=.7,snot_=.75,hang=.05)
 # ---------------------------------------------------------------- where the camera stands
-WIDE=lambda s,k=.10:C([(0,(-1.55,-3.10,1.40)),(s,(-1.55,-3.10+k,1.40))],(-1.55,.3,1.30),34,(-1.55,0,1.1),9.)
-FACE=lambda s=0:C((-1.10,-.70,1.27),(-2.55,-.06,1.045),33,'m',6.)          # Business Meh, over the things in front of him
-MCU=lambda:C((-1.72,-.34,1.24),(-2.75,.02,1.19),37,'m',4.5)
-MAN=lambda:C((-1.62,-.50,1.32),(-.34,-.13,1.16),32,'p',8.)
-ASS=lambda:C((-1.44,-.62,1.33),(-1.60,.95,1.03),32,'a',5.)
-SIDE=lambda:C((-1.55,-2.42,1.16),(-1.55,.1,1.05),28,(-1.5,0,1.),9.)
-# ---------------------------------------------------------------- the arm, the legs and the rest
-FL=(0,0,-1)
-def drum(t,r=2.6): return [(18+16*max(0,sin(t*r*2*pi-i*.75)),24,12) for i in range(4)]
-def flat_arm(x,y0,keys,t0,drop=.18,ang=90,tf=9,curl=None):
-    """an arm lying across the table, palm down, fingers towards the back"""
-    def f(t):
-        d=V((math.cos(math.radians(ang)),math.sin(math.radians(ang)),0)); y=ev(keys,min(t,tf)) if keys else y0; u=max(0,t-t0); b=max(0,drop*(1-u/.12)) if u<.12 else .035*abs(sin((u-.12)*16))*math.exp(-(u-.12)*9)
-        return dict(w=V((x,y,TZ+.052+b)),d1=d+V((0,0,.02)),d2=d+V((0,0,.05)),hd=d+V((0,0,-.10)),pn=FL,curl=(curl or drum)(t),thumb=14)
-    return f
-def swat(kind,t0,t1,x=-2.10,ang=90,v=3.4):
-    """thrown on the table at t0, hit by a paw at t1"""
-    def f(t):
-        u=(t-t0)/.24; k=min(1,max(0,u)); w=max(0,t-t1); a=math.radians(ang+560*w*(1 if kind[-1]=='L' else -1)*.8); d=V((math.cos(a),math.sin(a),0)); y=.17-v*w; z=TZ+.06+(1-k)*.25+.9*(1-k)*k*0-(.5*G*max(0,w-.17)**2); p=V((x+(1-k)*1.6,y,z+.55*4*k*(1-k)*.25))
-        if kind[:3]=='arm': return dict(w=p,d1=d,d2=d,hd=d+V((0,0,-.05)),pn=FL,curl=[(20,20,10)]*4,thumb=16)
-        return dict(w=p+V((0,0,.02)),d1=d,d2=d,hd=V((-d.y*.25,d.x*.25,1)) if 0 else d*.25+V((0,0,1)),pn=-d,pa=V((0,0,1)))
-    return f
-def bat(hits,s=1):
-    """quick slaps: hits=[(second, side)]"""
-    def go(sd):
-        sg=1 if sd=='L' else -1; home=V((BM[0]+.33,sg*.19,TZ+.05))
-        def f(t):
-            p=home.copy()
-            for h,k in hits:
-                if k!=sd: continue
-                u=t-h
-                if -.26<u<=-.06: q=S((u+.26)/.20); p=home.lerp(V((-2.28,.34,TZ+.24)),q)
-                elif -.06<u<=.10: q=S((u+.06)/.16); p=V((-2.28,.34,TZ+.24)).lerp(V((-2.24,-.30,TZ+.08)),q)
-                elif .10<u<.34: q=S((u-.10)/.24); p=V((-2.24,-.30,TZ+.08)).lerp(home,q)
-            return p
-        return f
-    act=lambda t,sd:max([0]+[S((t-h+.30)/.14)*(1-S((t-h-.12)/.2)) for h,k in hits if k==sd])
-    hh={sd:H(go(sd),dir=lambda t,sd=sd:V((0,1,.1)).lerp(V((-.3 if sd=='L' else .3,1,-.1)),act(t,sd)),palm=lambda t,sd=sd:V((0,0,-1)).lerp(V((-1,-.2,-.1)) if sd=='L' else V((1,-.2,-.1)),act(t,sd)),grip=12,pole=(.7,-.4,-.5),world=True) for sd in 'LR'}
-    lean=lambda t:(6,-34*max([0]+[S((t-h+.05)/.14)*(1-S((t-h-.12)/.22)) for h,k in hits])+12*max([0]+[S((t-h+.28)/.12)*(1-S((t-h+.05)/.10)) for h,k in hits]))
-    return hands(**hh),lean
-# ---------------------------------------------------------------- the pushes
-PEN_K=[(1.55,-.02),(2.35,-.09),(2.75,-.10),(3.45,-.30),(3.75,-.31),(4.55,-.485)]; PEN_T=4.50
-CASE_X=-2.03; CASE_K=[(.55,-.02),(.80,-.07),(1.15,-.50)]; CASE_T=1.08
-ARM_K=[(1.45,.30),(2.2,.06)]
-def hang(t,x=-2.10):
-    """the arm hangs outside the table by its fingers"""
-    t0=.0; W=V((x,-TY-.030,TZ-.082)); up=[S((t-q)/.10) for q in LIFT]; fall=max(0,t-LIFT[3]-.42); sw=.10*sin(t*2.6)*(fall==0)
-    c=[]
-    for i in range(4): a=up[i]; w=8*sin(t*21+i)*(1-a)*(t>.5)*.35; c.append((82*(1-a)-14*a+w,22*(1-a),14*(1-a)))
-    d=V((sw,-.05,-1)); W=W-V((0,.10*fall,.5*G*fall*fall))
-    if fall>0: c=[(75,70,50)]*4
-    return dict(w=W,d1=-d,d2=-d,hd=V((0,0,1)) if fall==0 else V((0,-.3*min(1,fall*4),1)),pn=(0,1,0),curl=c,thumb=24 if fall==0 else -10)
-LIFT=(1.05,1.75,2.45,3.25)
-def picker(t):
-    """one claw, going from finger to finger"""
-    xs=[-2.10+.030-.021*i for i in range(4)]; p=V((-2.42,.02,TZ+.22)); base=p.copy()
-    for i,q in enumerate(LIFT):
-        a=S((t-q+.40)/.26); p=p.lerp(V((xs[i]-.13,-TY+.20,TZ+.135)),a); d=max(0,1-abs(t-q+.02)/.13); p=p+V((.012,-.035,-.052))*S(d)
-    return p.lerp(base,S((t-LIFT[3]-.25)/.4))
-HEAD_Z=.117
-HK=[(0,0),(1.05,0),(2.6,-.27),(2.8,-.275),(3.7,-.418)]; HT=6.22
-def headM(t):
-    """his head on the table, facing Business Meh; pushed to the edge, where it stops, and then it does not"""
-    y=ev(HK,t); tip=0
-    if 3.7<=t<HT: tip=9*math.exp(-(t-3.7)*1.2)*abs(sin((t-3.7)*5.5))+3
-    u=max(0,t-HT); q=S(u/.16)*.045; y=y-q; r=tip+S(u/.30)*60+max(0,u-.2)*260; f=max(0,u-.17); z=TZ+HEAD_Z-.5*G*f*f; sq=2.5*sin(t*31)*(1.05<t<2.6 or 2.8<t<3.7)
-    return TT(-2.10,y-.25*f,z)@RX(r)@RZ(ev([(0,-62),(1.05,-62),(2.6,-8),(2.8,-8),(3.7,24)],t)+sq*.5)
-def headpaw(t):
-    r=.105; a=S((t-.35)/.5); home=V((-2.42,.30,TZ+.30)); y=ev(HK,min(t,3.7)); q=V((-2.27,y+r+.05,TZ+.13)); p=home.lerp(q,a)
-    b=S((t-4.05)/.5); p=p.lerp(V((-2.38,.10,TZ+.30)),b)                     # he takes his paw away
-    c=S((t-6.00)/.20); p=p.lerp(V((-2.27,-.418+r+.05,TZ+.13)),c); p=p+V((0,-.05,0))*S((t-HT)/.12); return p.lerp(V((-2.40,.12,TZ+.24)),S((t-6.65)/.4))
-SIGN_K=[(1.35,.365),(2.75,-.485)]; SIGN_T=2.65
-ALL=('armL','armR','legL','legR')
-def pull(t0):
-    """the tablecloth trick: the body goes, the head has not noticed yet"""
-    def body(t): u=max(0,t-t0); y=-3.6*u; f=max(0,u-.12); return TT(-2.05,y,TZ+.01-.5*G*f*f)@RX(-200*f)@RZ(-90)
-    def head(t):
-        u=max(0,t-t0-.60); h=.690; f=math.sqrt(2*h/G); z=max(0,h-.5*G*u*u) if u<f else .055*abs(sin((u-f)*13))*math.exp(-(u-f)*7); w=max(0,u-f); return TT(-2.13,0,TZ+HEAD_Z+z)@RZ(-90+16*math.exp(-w*3.2)*sin(w*15)*(w>0))@RY(7*math.exp(-w*2.6)*sin(w*17)*(w>0))
-    return body,head
-BODY_T=.95; PB,PH=pull(BODY_T)
-def bust(t,x=-2.05,t0=.42):
-    u=(t-t0); z=max(0,1.1-.5*G*max(0,t-.0)**2*1.25) if u<0 else .05*abs(sin(u*15))*math.exp(-u*8); return TT(x,0,TZ+.01+z)@RZ(-90)@RY(3*sin(u*14)*math.exp(-u*5)*(u>0))
-# ---------------------------------------------------------------- the floor, at the end
-FX,FY=-2.45,-1.66
-def curl(t,s,Gm,Pm):
-    """a cat asleep: knees up, back round, chin down"""
-    br=1.6*sin(t*2*pi/2.6); X_=lambda b,a:s._turn(Gm,Pm,b,(Gm[b]@Matrix.Rotation(math.radians(a),3,'X')@Gm[b].inverted()))
-    X_('Spine',16+br); X_('Spine1',12); X_('Spine2',10); X_('Neck',10); X_('Head',8)
-    for b,a in(('Neck',22),('Head',38)): ax=(Gm[b]@V((0,0,1))).normalized(); s._turn(Gm,Pm,b,Matrix.Rotation(math.radians(a),3,ax))
-    for S_,a,b,c in(('Left',-104,112,24),('Right',-92,120,20)): X_(S_+'UpLeg',a); X_(S_+'Leg',b); X_(S_+'Foot',c)
+WIDE=lambda s,k=.12,x=-1.45:C([(0,(x,-3.25,1.42)),(s,(x,-3.25+k,1.42))],(x,.3,1.13),29,(x,.2,1.1),9.)
+SIDE=lambda x=-1.48:C((x,-3.05,1.30),(x,.1,1.20),29,(x,0,1.),9.)
+MCU=lambda:C((-1.45,-.72,1.27),(-2.72,.0,1.19),40,'m',5.)
+MAN=lambda:C((-1.75,-.45,1.33),(-.30,.0,1.20),36,'p',7.)
+DUO=lambda:C((-2.15,-.72,1.46),(-.07,.28,1.35),33,'p',8.)
+ZEB=lambda:C((-1.45,-.02,1.72),(.10,.70,1.69),40,'z',5.6)
+ASS=lambda:C((-1.42,-.72,1.28),(-1.48,.85,1.10),34,'a',6.)
+OVER=lambda:C((-2.60,-.34,1.14),(-1.55,.06,.90),29,OFF_,7.)          # along the table, from beside him
+FRONT=lambda x=-2.05:C((x+.12,-1.42,1.10),(x,0,.90),31,(x,-.1,.9),8.)
 SHOTS=[
- dict(id='S01',s=3.0,name='FOR SALE',size='wide shot',board=[2.0],title=1,what='The boardroom. Business Meh, a giant hairless cat, at one end of a small table. Gold Suit Man at the other. The assistant takes the minutes. "Good morning."',vo=[('a0',1.55)],
-  who=dict(m=M(),p=B(),a=A(look=lambda t:((-1.55,-1.3,1.3),.85),hands=WRITE(9,10))),props=[SIGN,CLIP],cam=WIDE(3.)),
- dict(id='S02',s=2.5,name='THE SIGN',size='insert',board=[1.2],what='THIS TABLE FOR SALE. "This table is for sale."',vo=[('a1',.30)],who=dict(a=A(hands=WRITE(9,10))),props=[SIGN,CLIP],cam=C([(0,(SX-.05,-.40,.98)),(2.5,(SX-.04,-.32,.965))],(SX+.03,SY,.885),44,(SX,SY,.87),5.)),
- dict(id='S03',s=2.5,name='BUSINESS IS GOOD',size='medium shot',board=[1.2],what='The customer: a gold suit, disco glasses, pointed teeth. "Business is good!" Behind him, the Zebra is next.',vo=[('p1',.40)],who=dict(p=B(lean=[(0,(2,0)),(.4,(2,0)),(.7,(9,0)),(2.5,(7,0))]),z=Z()),props=[TICK],cam=MAN()),
- dict(id='S04',key=4.5,s=2.1,name='IN OTHER WORDS',size='medium shot',board=[1.],what='The assistant translates. "He would like to buy it."',vo=[('a2',.30)],who=dict(a=A(look=lambda t:(V(EYEP).lerp(V(EYEM),S((t-.15)/.35)),.8),hands=WRITE(9,10))),props=[CLIP,SIGN],cam=ASS()),
- dict(id='S05',s=2.4,name='BUSINESS',size='close-up',board=[1.2],what='Business Meh considers it. "Business."',vo=[('m1',.75)],who=dict(m=M(blinks=[.45],lean=[(0,(2,0)),(2.4,(5,0))])),cam=MCU()),
- dict(id='S06',key=4.5,s=2.9,name='THE FLOOR',size='medium shot',board=[1.4],what='It goes into the minutes. "Mister Meh has the floor."',vo=[('a3',.50)],who=dict(a=A(look=lambda t:(V((-1.55,.60,1.0)).lerp(V((-2.3,-.4,1.25)),S((t-.25)/.3)-S((t-2.2)/.3)),.8),hands=WRITE(2.2,9))),props=[CLIP,SIGN],cam=ASS()),
- dict(id='S07',s=3.1,name='AN OFFER',size='side view',board=[1.7],what='He slides a gold pen across. "There is an offer on the table."',vo=[('a4',.75)],
-  who=dict(m=M(look=lambda t:(V(EYEP).lerp(V((-2.15,0,TZ)),S((t-.9)/.3)),.9)),p=B(lean=[(0,(6,0)),(.35,(20,0)),(.8,(20,0)),(1.5,(4,0))],hands=hands(L=H((.20,.30,-.27),grip=10),R=H([(0,(.14,.32,-.26)),(.25,(.13,.34,-.26)),(.55,(.08,.56,-.24)),(1.0,(.10,.50,-.22)),(1.6,(.20,.30,-.27))],dir=(.05,1,-.05),grip=14))),a=A(look=lambda t:(V((-.9,0,TZ)).lerp(V((-2.1,0,TZ)),S((t-.5)/.4)).lerp(V((-1.5,-1.4,1.2)),S((t-1.3)/.4)),.8),hands=WRITE(9,10))),
-  props=[('pen',lambda t,R:TT(-.86-1.29*(1-(1-min(1,max(0,(t-.38)/.95)))**2.4),-.02,TZ+.020)@RZ(8*sin(min(t,1.33)*9)*max(0,1.33-t)),{}),SIGN,CLIP],cam=SIDE()),
- dict(id='S08',s=5.9,name='THE PEN',size='medium close-up, one shot',board=[1.0,3.6],what='He looks at the pen. He looks at the man. One paw comes up. He pushes it, slowly, to the edge, and never looks away. Tink.',vo=[],
-  who=dict(m=(lambda q:M(hands=q[0],lean=q[1],look=lambda t:(V((-2.15,0,TZ)).lerp(EYEP,S((t-.55)/.25)),.93),blinks=[.62],face=dict(SMUG,eyes_down=[(0,.5),(.5,.5),(.8,0)])))(paw(-2.15,PEN_K,PEN_T,r=.020,up=.06,lift=(.95,1.5),gap=.050))),
-  props=[('pen',off(-2.15,PEN_K,PEN_T,vy=-.25,z=.020,spin=60),{})],cam=C([(0,(-1.24,-.80,1.17)),(5.9,(-1.32,-.78,1.18))],(-2.44,-.12,.955),31,'m',7.)),
- dict(id='S09',key=4.5,s=2.4,name='OFF',size='medium shot',board=[1.2],what='That is clear enough. She writes it down. "The offer is off the table."',vo=[('a5',.35)],who=dict(a=A(look=lambda t:(V((-2.0,-.9,.5)).lerp(V((-1.5,-1.4,1.25)),S((t-.25)/.3)),.8),hands=WRITE(9,10))),props=[CLIP,SIGN],cam=ASS()),
- dict(id='S10',s=2.2,name='STILL GOOD',size='medium shot',board=[1.2],what='The smile holds. "Business is good."',vo=[('p3',.45)],who=dict(p=B(look=lambda t:(V((-2.1,-.9,.3)).lerp(EYEM,S((t-.2)/.2)),.9),face=dict(grin=[(0,.35),(.25,.35),(.5,.95)])),z=Z(look=lambda t:(V((-2.0,-.9,.6)).lerp(EYEP,S((t-.8)/.3)),.7))),props=[TICK],cam=MAN()),
- dict(id='S11',s=2.7,name='MONEY',size='side view',board=[1.7],what='THUMP. A gold case full of money, open, at his end. "There is money on the table."',vo=[('a6',.60)],
-  who=dict(m=M(face=dict(SMUG,perk=[(0,.7),(.3,.7),(.45,1.2)],shock=[(.28,0),(.4,.5),(1.4,.1)])),p=B(hands=hands(**{k:H([(0,(.27,.42,-.02)),(.28,(.27,.42,-.20)),(.7,(.27,.42,-.20)),(1.2,(.24,.30,-.26))],dir=(-.1,1,.05),palm=(-1,0,-.2),grip=16) for k in 'LR'}),lean=[(0,(8,0)),(.7,(12,0)),(1.3,(3,0))]),a=A(look=lambda t:(V((-1.0,0,.9)).lerp(V((-1.5,-1.4,1.2)),S((t-.5)/.3)),.8),hands=WRITE(9,10))),
-  props=[('case',lambda t,R:TT(-.98,0,TZ+(max(0,.22-.5*G*t*t*.62) if t<.27 else .008*abs(sin((t-.27)*24))*math.exp(-(t-.27)*10))),{}),SIGN,CLIP],cam=SIDE()),
- dict(id='S12',s=4.2,name='SO FAR',size='side view, one shot',board=[1.7],what='Business Meh wants to push it. It is three feet away. He holds out one limp arm for about an inch, and gives up. "Meh."',vo=[('m13',3.05)],
-  who=dict(m=M(look=lambda t:(V((-1.05,0,.95)).lerp(EYEP,S((t-2.6)/.3)),.9),lean=[(0,(3,0)),(.8,(3,0)),(1.5,(14,-6)),(2.2,(15,-6)),(2.8,(-3,0))],hands=hands(R=DESK['R'],L=H([(0,(.20,.30,-.27)),(.7,(.20,.30,-.27)),(1.35,(.12,.36,.02)),(2.1,(.12,.37,.0)),(2.5,(.17,.32,-.26))],dir=[(0,(0,1,.1)),(.7,(0,1,.1)),(1.35,(0,1,-.45)),(2.1,(0,1,-.6)),(2.5,(0,1,.1))],grip=[(0,10),(1.3,2),(2.1,2),(2.6,12)],pole=(.5,-.3,-.9))),face=dict(sad=[(0,.12),(1.6,.12),(2.1,.8),(3.2,.3)],perk=[(0,1),(1.7,1),(2.2,.1)],flat=[(1.8,0),(2.3,.4),(3.3,.1)])),p=B(look=lambda t:(EYEM.lerp(V((-2.3,0,.9)),S((t-1.2)/.3)-S((t-2.6)/.3)),.9),lean=3.),a=A(look=lambda t:(V((-2.2,0,1.0)),.8),hands=WRITE(9,10))),
-  props=[CASE(-.98),SIGN,CLIP],cam=SIDE()),
- dict(id='S13',s=2.7,name='SO HELPFUL',size='side view',board=[1.3],what='He is a helpful man. He slides the money the whole way over. "Business is good!"',vo=[('p2',.95)],
-  who=dict(m=M(look=lambda t:(V((-.98-1.05*S((t-.35)/.75),0,.92)).lerp(EYEP,S((t-1.5)/.3)),.9),face=dict(SMUG,perk=[(0,.1),(.5,.1),(.9,1)])),p=B(root=lambda t:V((0,-.46*(S((t-.25)/.7)-S((t-1.35)/.6)),.30*(S((t-.1)/.4)-S((t-1.45)/.6)))),lean=[(0,(8,0)),(.35,(26,0)),(1.0,(44,0)),(1.35,(40,0)),(2.0,(4,0))],hands=hands(**{k:H(lambda t,s_=s_:(min(-.98-1.05*S((t-.35)/.75)+.36,-.62) if t<1.15 else -1.67+(1.1)*S((t-1.15)/.6),s_*.17,TZ+.12),dir=(-.05,1,.0),palm=(-.1,.2,-1),grip=8,world=True,w=[(0,1),(1.3,1),(1.6,0)]) for k,s_ in(('L',-1),('R',1))})),a=A(look=lambda t:(V((-.98-1.05*S((t-.35)/.75),0,.9)),.8),hands=WRITE(9,10))),
-  props=[('case',lambda t,R:TT(-.98-1.05*S((t-.35)/.75),0,TZ),{}),SIGN,CLIP],cam=SIDE()),
- dict(id='S14',s=2.3,name='THE MONEY',size='medium close-up',board=[.95,1.6],what='One push. CRASH. He never looks away.',vo=[],who=dict(m=(lambda q:M(hands=q[0],lean=q[1]))(paw(CASE_X,CASE_K,CASE_T,r=.27,up=.10,lift=(.02,.42),away=(.25,.5),reach=.20,gap=.03))),
-  props=[('case',off(CASE_X,CASE_K,CASE_T,vy=-1.3,spin=75),{})],bills=[(CASE_T+.26,(-2.0,-.80,.35),40,(3.4,6.2),2.6)],cam=FACE()),
- dict(id='S15',key=4.5,s=2.6,name='OFF AGAIN',size='medium shot',board=[1.2],what='Money comes down like snow. "The money is off the table."',vo=[('a7',.45)],who=dict(a=A(look=lambda t:(V((-1.5,-1.4,1.25)),.8),hands=WRITE(9,10))),props=[CLIP,SIGN],bills=[(-.5+.42*i,(-1.55,.95,2.25),9,(.2,.9),.5,.5) for i in range(7)],cam=ASS()),
- dict(id='S16',s=1.9,name='MEH',size='close-up',board=[1.],what='"Meh."',vo=[('m13',.55)],who=dict(m=M(blinks=[.3])),cam=MCU()),
- dict(id='S17',key=4.5,s=2.4,name='THE PRICE',size='medium shot',board=[1.2],what='She translates again. "That will cost you an arm."',vo=[('a8',.35)],who=dict(a=A(look=lambda t:(V(EYEM).lerp(EYEP,S((t-.1)/.3)),.75),hands=WRITE(9,10))),props=[CLIP,SIGN],cam=ASS()),
- dict(id='S18',s=2.9,name='AN ARM',size='medium shot',board=[1.0,2.5],what='He looks at his arm. He looks at the cat. Pop. Behind him, the Zebra looks at his own.',vo=[],
-  who=dict(p=B(lose='armR',tl=1.72,look=lambda t:(EYEM.lerp(V((-.55,.32,1.0)),S((t-.25)/.2)-S((t-1.15)/.2)),.95),face=dict(grin=[(0,.9),(.3,.2),(1.2,.2),(1.45,1.15)]),hands=hands(R=H([(0,(.20,.30,-.27)),(.35,(.22,.34,-.10)),(1.0,(.22,.36,-.04)),(9,(.22,.36,-.04))],dir=[(0,(0,1,.1)),(.4,(0,.7,.8)),(9,(0,.7,.8))],palm=(-1,-.2,0),grip=[(0,10),(.6,6),(.85,30),(1.1,8)]),L=H([(0,(.20,.30,-.27)),(1.2,(.20,.30,-.27)),(1.55,(-.19,.26,-.06)),(1.72,(-.19,.26,-.06)),(2.1,(-.10,.50,.02)),(2.5,(-.04,.62,-.10))],dir=[(0,(0,1,.1)),(1.2,(0,1,.1)),(1.55,(-1,.3,.1)),(9,(-1,.5,.1))],palm=[(0,(0,0,-1)),(1.2,(0,0,-1)),(1.55,(0,-1,0)),(9,(0,-1,0))],grip=[(0,10),(1.3,8),(1.6,55)]))),z=Z(look=lambda t:(V(EYEP).lerp(V((1.86,-.36,.85)),S((t-2.05)/.25)),.85),hands=hands(L=H((.10,.24,-.10),dir=(-.5,.5,.6),palm=(-.3,-1,.1),grip=50),R=H([(0,(.17,.30,-.28)),(1.95,(.17,.30,-.28)),(2.4,(.16,.32,-.10))],dir=[(0,(0,1,.1)),(2.,(0,1,.1)),(2.4,(0,.6,.8))],palm=(-1,-.2,0),grip=12)))),
-  props=[TICK],carry=('armR',1.72),cam=MAN()),
- dict(id='S19',s=2.7,name='ON THE TABLE',size='medium close-up',board=[1.0,2.3],what='The arm lands on the table and drums its fingers. Business Meh looks at it. Here comes the paw.',vo=[],
-  who=dict(m=(lambda q:M(hands=q[0],lean=q[1],look=lambda t:(EYEP.lerp(V((-2.1,.1,.85)),S((t-.35)/.2)-S((t-1.0)/.25)),.93),blinks=[1.05]))(paw(-2.10,[(1.75,.42),(2.7,.02)],9,r=.012,up=.06,lift=(1.2,1.62),gap=.03))),
-  limbs=[('armR',flat_arm(-2.10,.30,[(1.75,.30),(2.7,-.10)],.30))],cam=FACE()),
- dict(id='S20',s=4.6,name='HOLDING ON',size='close-up, one shot',board=[.7,2.2,3.5],what='It will not let go of the edge. He lifts the fingers with one claw. One. Two. Three. Four.',vo=[],
-  who=dict(m=M(at=(-2.80,.02),lean=(lambda t:(22,-20)),look=lambda t:(V((-2.10,-TY,TZ)).lerp(EYEP,S((t-4.0)/.25)),.95),hands=hands(R=H((.24,.20,-.24),grip=12),L=H(picker,dir=(-.42,1,-.62),palm=(-.35,-.3,-1),grip=lambda t:16,pole=(.7,-.2,-.2),world=True)))),limbs=[('armR',hang)],cam=C([(0,(-1.74,-1.08,.99)),(4.6,(-1.79,-1.03,.985))],(-2.29,-.25,.945),28,(-2.12,-.44,.80),7.)),
- dict(id='S21',key=4.5,s=1.7,name='AND A LEG',size='medium shot',board=[.8],what='"And a leg."',vo=[('a9',.30)],who=dict(a=A(look=lambda t:(EYEP,.75),hands=WRITE(9,10))),props=[CLIP,SIGN],cam=ASS()),
- dict(id='S22',full=1,s=3.0,name='PAYMENT',size='medium close-up',board=[.45,1.35,2.2],what='A leg. Swat. The other leg. Swat. The other arm. Swat. He is not even looking.',vo=[],
-  who=dict(m=(lambda q:M(hands=q[0],lean=q[1],blinks=[]))(bat([(.62,'L'),(1.40,'R'),(2.18,'L')]))),limbs=[('legR',swat('legR',.02,.62,ang=84)),('legL',swat('legL',.82,1.40,ang=100)),('armL',swat('armL',1.60,2.18,ang=80))],show={'legR':(0,.62+1.0),'legL':(.80,9),'armL':(1.58,9)},cam=FACE()),
- dict(id='S23',s=3.0,name='EVERYTHING',size='side view',board=[1.5],what='THUMP. What is left of him lands on the table, very pleased. The chair is empty. "Everything is on the table."',vo=[('a10',.85)],
-  who=dict(m=M(look=lambda t:(V((-2.05,0,1.2)),.9),face=dict(SMUG,shock=[(.40,0),(.5,.5),(1.4,.1)])),a=A(look=lambda t:(V((-2.0,0,1.2)).lerp(V((-1.5,-1.4,1.2)),S((t-.7)/.3)),.8),hands=WRITE(9,10))),bust=dict(M=bust,lost=ALL,face=dict(GRIN)),chairs=['p'],props=[SIGN,CLIP],cam=SIDE()),
- dict(id='S24',s=2.8,name='THE TABLECLOTH TRICK',size='medium close-up',board=[.6,1.3,2.4],what='One quick pull. The body goes. The head has not noticed yet. Then it drops.',vo=[],
-  who=dict(m=M(look=lambda t:(V((-2.05,0,1.42)).lerp(V((-2.05,0,.90)),S((t-1.62)/.3)),.92),lean=lambda t:(12,-30*(S((t-.85)/.16)-S((t-1.5)/.4))+8*(S((t-.5)/.25)-S((t-.85)/.1))),hands=hands(L=H([(0,(-2.51,.19,TZ+.05)),(.45,(-2.48,.22,TZ+.18)),(.72,(-2.30,.19,TZ+.22)),(.92,(-2.30,.18,TZ+.22)),(1.10,(-2.26,-.40,TZ+.16)),(1.5,(-2.26,-.38,TZ+.14)),(2.0,(-2.51,.19,TZ+.05))],dir=(-.25,1,-.05),palm=(-1,-.2,0),grip=22,world=True),R=DESK['R']))),bodyonly=PB,head=dict(M=PH,face=dict(grin=[(0,.95),(1.4,.95),(1.55,.4)],shock=[(1.35,0),(1.5,.9)])),cam=C((-.86,-1.52,1.40),(-2.30,-.04,1.17),32,'m',9.)),
- dict(id='S25',s=3.4,name='ALL HE HAS LEFT',size='close-up',board=[1.4,2.9],what='A head on a table. "Business... is good." Behind him, the Zebra, still in his chair, rolls quietly out of the building.',vo=[('p4',.65)],
-  who=dict(z=Z(path=lambda t:(2.15+.04*S(t/.9),-.78-1.5*(max(0,t-.85)/2.2)**1.5,-90),look=lambda t:((-3,-.4,1.35),.9),hands=hands(**{k:H((.20,.30,-.26),grip=20) for k in 'LR'}),face=dict(lid=.0,flat=.8))),head=dict(M=lambda t:TT(-1.80,.02,TZ+HEAD_Z)@RZ(-90),sweat=1,face=dict(grin=[(0,.4),(.5,.8),(2.6,.8),(3.1,.25)],shock=[(2.5,0),(3.,.5)])),chairs=['p'],cam=C([(0,(-2.42,-.20,1.03)),(3.4,(-2.34,-.18,1.02))],(-1.70,-.055,.925),31,'p',11.)),
- dict(id='S26',s=2.0,name='THE EYES',size='extreme close-up',board=[.4,1.6],what='His pupils open, all the way.',vo=[],who=dict(m=M(look=lambda t:(V((-1.7,-.02,1.0)),.93),blinks=[],face=dict(SMUG,shock=[(.6,0),(1.2,.35)],perk=[(.6,.7),(1.1,1.2)]))),pupil=[(0,(.27,.52)),(.55,(.27,.52)),(1.35,(.66,.70)),(2,(.68,.71))],cam=C([(0,(-2.12,-.13,1.19)),(2.0,(-2.22,-.11,1.20))],(-2.75,.0,1.235),52,'m',8.)),
- dict(id='S27',s=7.6,name='THE EDGE',size='medium close-up, one shot',board=[2.4,4.6,6.32],what='He pushes the head, very slowly, to the edge. It stops. He takes his paw away. Nobody breathes. "Business is..." Tap. From the floor: "...good."',vo=[('pe',5.25),('pg',7.0)],
-  who=dict(m=M(look=lambda t:(V((-2.10,ev(HK,t),.92)).lerp(V((-1.3,-.6,1.2)),S((t-4.1)/.3)-S((t-5.45)/.12)).lerp(V((-2.1,-.8,.3)),S((t-6.5)/.2)),.93),lean=lambda t:(12,-30*S((.28-headpaw(t).y)/.55)),blinks=[4.75],hands=hands(L=H(headpaw,dir=(-.28,1,-.1),palm=(-1,-.2,-.1),grip=14,pole=(.7,-.4,-.5),world=True),R=DESK['R']))),head=dict(M=headM,face=dict(grin=[(0,.6),(1.1,.6),(1.6,.1),(4.1,.1),(5.0,.95)],shock=[(1.,0),(1.4,.8),(4.2,.8),(4.8,0)]),sweat=1),cam=C([(0,(-1.22,-1.02,1.17)),(4.,(-1.30,-1.12,1.15)),(7.6,(-1.30,-1.12,1.15))],[(0,(-2.35,-.05,1.0)),(4.,(-2.32,-.20,.99)),(7.6,(-2.32,-.20,.99))],33,(-2.15,-.15,1.0),8.)),
- dict(id='S28',s=5.6,name='THE TABLE',size='wide shot',board=[2.0,4.2],what='One thing is left: the sign. Off it goes. "The table... is off the table."',vo=[('a11',3.10)],
-  who=dict(m=(lambda q:M(at=(-2.68,0),hands=q[0],lean=lambda t:(q[1](t)[0]+16*(S(t/.8)-S((t-2.95)/.7)),q[1](t)[1]),look=lambda t:(V((-1.9,-.8,.4)).lerp(V((-1.95,0,.9)),S((t-.2)/.3)).lerp(V((-1.3,-2.6,1.35)),S((t-1.0)/.3)),.9)))(paw(-1.92,SIGN_K,SIGN_T,r=.03,up=.075,lift=(.55,1.25),away=(.3,.6),gap=.115)),a=A(look=lambda t:(V((-1.95,-.2,.9)).lerp(V((-1.95,-.9,.4)),S((t-2.4)/.25)).lerp(V((-1.5,-2.4,1.3)),S((t-2.95)/.3)),.8),hands=WRITE(9,10))),chairs=['p'],props=[('sign',lambda t,R:off(-1.92,SIGN_K,SIGN_T,vy=-.5,spin=150)(t)@RX(-10*(1.3<t<2.65)),{}),CLIP],cam=WIDE(5.6,.2)),
- dict(id='S29',key=4.5,s=2.4,name='WHERE DID HE GO?',size='medium shot',board=[1.4],what='He is gone. Something heavy lies down on something expensive. The assistant looks over the edge.',vo=[],who=dict(a=A(at=(-1.58,.72),lean=[(0,(5,0)),(.5,(5,0)),(1.3,(30,0))],look=lambda t:(V((-1.5,-1.4,1.2)).lerp(V((-1.7,-1.7,.1)),S((t-.45)/.35)),.9),hands=WRITE(9,10))),props=[CLIP],chairs=['m'],cam=C((-1.35,-1.35,1.22),(-1.72,.8,1.08),33,'a',7.)),
- dict(id='S30',s=6.0,name='THE FLOOR',size='top shot',board=[2.5],what='From above: the pen, the money, two arms, two legs, a gold suit. On top of all of it, curled up around the head, Business Meh is asleep, purring. "Mister Meh has the floor."',vo=[('a12',1.35)],heap=1,rimk=0.,
-  cam=C([(0,(FX-.03,FY-.02,2.30)),(6.0,(FX-.03,FY-.02,2.86))],(FX-.03,FY,0),30,(FX,FY,.35),9.,roll=180)),
+ dict(id='S01',s=4.2,name='GOOD MORNING',size='wide shot',board=[1.,3.3],what='A boardroom. Business Meh, a giant hairless cat in a suit, is explaining something to nobody in particular, with his arms. His assistant has a lamp. "Good morning, Business Meh." "Business."',vo=[('a0',.45),('m1',2.65)],
+  who=dict(m=M(hands=wavy((-1,1.9),(2.5,4.0)),look=at([(0,(-1.2,-.8,1.3)),(1.7,(-1.2,-.8,1.3)),(2.2,(-1.6,.8,1.25)),(4.5,(-1.6,.8,1.25))],.8)),a=A(look=at((-2.7,0,1.25),.8))),props=[LMP],cam=C([(0,(-1.60,-3.05,1.40)),(4.5,(-1.68,-2.75,1.38))],[(0,(-1.60,.3,1.12)),(4.5,(-1.70,.3,1.12))],30,(-1.6,.2,1.1),9.)),
+ dict(id='S02',key=2.6,s=1.7,name='FOR SALE',size='insert',board=[1.],what='The lamp on the table. It has a price tag: FOR SALE.',who=dict(a=A()),props=[LMP],cam=C([(0,(-1.19,-.44,1.04)),(2.,(-1.20,-.34,1.03))],(-1.30,.34,1.00),36,(-1.27,.28,.98),5.6)),
+ dict(id='S03',s=2.9,name='ANYBODY WITH A LAMP',size='medium shot',board=[1.8],what='The Zebra, in from the street. "You see anybody with a lamp?"',vo=[('z21',.95)],
+  who=dict(z=Z(clip='07_01',time=lambda t:.05+min(t,.9),path=lambda t:(.95-.79*S(t/.95) if 0 else .16+.95*(1-min(1,t/.9))**1.6,.70,-90),look=at([(0,(-1.5,-1.2,1.5)),(1.2,(-2.,-.9,1.4)),(2.0,(-1.9,1.3,1.5)),(2.9,(-1.9,1.3,1.5))],.85),hands=hands(**{k:H([(0,(.20,.10,-.40)),(.8,(.20,.10,-.40)),(1.15,(.28,.30,-.10)),(2.5,(.29,.31,-.08))],dir=[(0,(0,.2,-1)),(.8,(0,.2,-1)),(1.15,(.5,1,.2)),(9,(.5,1,.2))],palm=[(0,(-1,0,0)),(.8,(-1,0,0)),(1.15,(-.2,0,1)),(9,(-.2,0,1))],grip=16) for k in 'LR'}))),chairs='mp',cam=ZEB()),
+ dict(id='S04',key=2.6,s=2.95,name='IT IS FOR SALE',size='two-shot',board=[1.6],what='The lamp could not be easier to see. Nobody moves. "It\'s for sale."',vo=[('a1',1.15)],
+  who=dict(m=M(look=at([(0,tuple(EYEZ)),(.5,tuple(EYEZ)),(.8,(-1.4,.36,1.05)),(1.9,(-1.4,.36,1.05)),(2.2,tuple(EYEZ)),(3.3,tuple(EYEZ))],.9),hands=wavy((2.0,2.9))),a=A(look=at(EYEZ,.75))),props=[LMP],cam=C((-1.42,-1.62,1.28),(-2.03,.42,1.10),31,'a',7.)),
+ dict(id='S05',s=2.1,name='THAT IS MY LAMP',size='medium close-up',board=[1.],what='"That\'s my lamp."',vo=[('zl',.35)],
+  who=dict(z=Z(look=at((-1.6,.36,1.15),.9),hands=hands(L=H((.20,.10,-.42),dir=(0,.2,-1),palm=(-1,0,0),grip=20),R=H([(0,(.20,.10,-.40)),(.35,(.10,.42,-.12)),(2.1,(.10,.42,-.13))],dir=[(0,(0,.2,-1)),(.35,(.05,1,-.25)),(9,(.05,1,-.25))],palm=(-1,0,0),grip=[(0,20),(.35,58)])))),cam=ZEB()),
+ dict(id='S06',key=2.6,s=2.3,name='THEN MAKE AN OFFER',size='medium close-up',board=[1.2],what='"Then make an offer."',vo=[('a2',.35)],who=dict(a=A(look=at(EYEZ,.75))),props=[LMP],cam=ASS()),
+ dict(id='S07',s=3.1,name='BUSINESS IS GOOD',size='medium shot',board=[.4,1.6],what='The Zebra steps aside, and Gold Suit Man rolls in on the best chair. "BUSINESS IS GOOD!"',vo=[('p1',1.0)],chairs='m',
+  who=dict(p=B(own=1,path=lambda t:(-.24+2.2*(1-S(t/.85)),.0,-90-25*(1-S(t/1.0))),hands=wavy((.75,2.5),big=.8,p=.6)),z=Z(at=(.30,.80),look=at((-.2,.0,1.3),.8))),cam=C((-2.05,-.60,1.45),(-.10,.28,1.38),31,'p',8.)),
+ dict(id='S08',s=2.9,name='THE NEGOTIATOR',size='insert',board=[1.5],what='He puts down a name plate: NEGOTIATOR, for the Zebra. "The Zebra has a negotiator."',vo=[('a3',.55)],
+  who=dict(p=B(hands=hands(L=H((.20,.30,-.27),grip=10),R=H([(0,(.02,.44,-.06)),(.22,(.02,.44,-.19)),(.55,(.02,.44,-.19)),(.95,(.20,.30,-.27))],dir=[(0,(-.2,1,-.4)),(.55,(-.2,1,-.4)),(.95,(0,1,.1))],grip=30)))),props=[('negotiator',lambda t,R:TT(-.80,.0,TZ+.12*(1-min(1,max(0,t/.22)))**1.5)@RZ(-90),{})],cam=C([(0,(-1.42,-.10,.98)),(2.9,(-1.34,-.09,.97))],(-.72,0,.87),40,(-.82,0,.84),6.3)),
+ dict(id='S09',s=3.4,name='THE TWO SIDES',size='side view',board=[.8,2.6],what='The two sides open. "Business." "Business is good."',vo=[('m6',.3),('p3',1.75)],
+  who=dict(m=M(hands=wavy((.15,1.3))),p=B(hands=wavy((1.6,3.1),p=.6)),a=A(look=lambda t:(EYEM if t<1.5 else EYEP,.8)),z=Z()),props=[LMP,('negotiator',still(-.80,0,TZ,-90),{})],cam=SIDE()),
+ dict(id='S10',s=3.4,name='AN OFFER ON THE TABLE',size='along the table',board=[.4,2.0],what='An offer slides down the table and stops one foot in front of him: $20. "There is an offer on the table."',vo=[('a4',1.15)],
+  who=dict(z=Z(),p=B(lean=[(0,(16,0)),(.7,(16,0)),(1.3,(2,0)),(9,(2,0))],hands=hands(L=DESK['L'],R=H([(0,(.05,.50,-.20)),(.3,(.05,.54,-.20)),(1.,(.20,.30,-.27))],grip=14)))),props=[('offer',(lambda q:lambda t,R:TT(q(t),0,TZ)@RZ(-86))(slide(-.95,OX+.12,.05,1.0)),{}),('negotiator',still(-.80,.20,TZ,-90),{})],cam=OVER()),
+ dict(id='S11',s=2.0,name='OOH',size='medium close-up',board=[1.],what='He is delighted. "Ooh!" His arms go up.',vo=[('m2o',.45)],
+  who=dict(m=M(look=at((OX,0,.85),.9),lean=[(0,(3,0)),(.35,(3,0)),(.7,(10,0)),(9,(11,0))],hands=wavy((.3,1.7),big=.5,sp=1.3),face=dict(perk=[(0,.5),(.3,.5),(.5,1.3)],shock=[(.3,0),(.5,.9),(2,.7)],smile=[(.4,0),(.9,.8)]))),props=[('offer',still(*OFF_,-40),{})],cam=MCU()),
+ dict(id='S12',s=4.2,name='ONE FOOT',size='side view',board=[1.7,3.0],what='DISTANCE TO OFFER: 1 FOOT. One arm comes up by about an inch, hangs there and gives up. "Aaah... it\'s so FAR!"',vo=[('m3',1.55)],
+  who=dict(m=M(look=at((OX,0,.86)),lean=[(0,(8,0)),(.9,(8,0)),(1.6,(13,0)),(2.6,(15,0)),(3.9,(4,0))],hands=hands(L=DESK['L'],R=H([(0,(.20,.27,-.27)),(.8,(.20,.27,-.27)),(1.5,(.15,.23,.05)),(2.8,(.15,.24,.03)),(3.4,(.18,.30,-.28)),(5.2,(.18,.30,-.28))],dir=[(0,(0,1,.1)),(.8,(0,1,.1)),(1.5,(0,1,-.35)),(2.8,(0,1,-.55)),(3.4,(0,1,0))],grip=[(0,12),(1.5,2),(2.8,2),(3.4,16)],pole=(.5,-.3,-.9))),face=dict(perk=[(0,1),(1.,1),(1.7,0)],flat=[(1.,0),(1.7,.45)],sad=[(1.1,0),(1.7,1)],frown=[(1.3,0),(2.,1)],eyes_down=.4)))
+  ,props=[('offer',still(*OFF_,OYAW),{})],weep=dict(cry=[(2.8,.12),(4.7,.4)]),cam=C((-2.24,-1.62,1.12),(-2.36,0,1.03),37,(-2.3,-.1,1.),9.)),
+ dict(id='S13',s=2.6,name='HIS EYES',size='extreme close-up',board=[2.],what='His enormous crusty eyes fill up. His lip goes.',
+  who=dict(m=M(lean=4.,look=at((-1.7,-.05,1.20),.9),blinks=[.8],face=dict(sad=1.,flat=1.,frown=[(0,.6),(1.5,1.1)],eyes_down=[(0,.5),(.7,.5),(1.1,0)],shock=[(1.,0),(1.6,.25)],mm=[(0,0),(2.6,0)]))),weep=dict(cry=[(0,.2),(.5,.3),(2.5,1.15)],snot_=[(1.0,0),(2.5,.9)],hang=[(1.1,.02),(2.6,.06)]),cam=C([(0,(-1.88,-.10,1.24)),(2.6,(-2.02,-.05,1.255))],[(0,(-2.63,0,1.235)),(2.6,(-2.63,0,1.225))],[(0,62),(2.6,64)],'m',8.)),
+ dict(id='S14',s=5.3,name='HE CRIES',size='medium close-up',board=[2.,4.6],what='He sobs. Snot reaches the table in strings, a booger bubble grows as big as his head and bursts, and the slime starts to spread, past the offer.',vo=[('m5a',.05)],
+  who=dict(m=M(lean=sob(.2,5.6,5.,3.6,[(0,(4)),(2.,8),(4,15),(5.6,20)]) if 0 else (lambda t:(4+3*t+5*abs(sin(t*3.6*pi/2)),1.5*sin(t*3.1))),look=at([(0,(-1.5,0,1.35)),(3.4,(-1.4,0,1.25)),(5.6,(-1.8,0,1.0))],.8),hands=wavy((.0,2.3),(4.3,4.9),big=.7,sp=1.1),blinks=[],face=dict(SAD,blink=[(0,.6),(2.6,.7),(3.1,0),(3.9,0),(4.2,.8)],shock=[(2.9,0),(3.3,.9),(3.8,.9),(4.1,0)],gape=[(0,.25),(.5,.40),(2.5,.40),(3.0,0),(4.0,0),(4.3,.5)])))
+  ,props=[('offer',still(*OFF_,OYAW),{})],sheets=[top((-2.55,0,[(.3,0),(5.6,.40)]),(-2.48,-.10,[(1.,0),(5.6,.38)]),(-2.44,.12,[(1.6,0),(5.6,.36)]),(-2.25,-.05,[(3.6,0),(5.6,.30)]),th=.013)],cam=C([(0,(-1.05,-.62,1.20)),(5.6,(-1.16,-.58,1.16))],[(0,(-2.52,.0,1.07)),(5.6,(-2.46,.0,1.02))],35,'m',7.),weep=dict(cry=1.25,snot_=[(0,.9),(.8,1.)],hang=[(0,.06),(1.2,.22),(5.6,.34)],bubble=[dict(r=[(1.7,0),(2.2,.03),(2.7,.07),(3.1,.10),(3.6,.155),(3.9,.165)],pop=3.9,side=1)])),
+ dict(id='S15',s=4.8,name='OFF THE TABLE',size='table level',board=[1.2,2.5,3.4],what='The slime picks up the offer, carries it to the edge and pours it over. "The offer is off the table."',vo=[('a5',2.75)],
+  who=dict(m=M(lean=lambda t:(20+5*abs(sin(t*3.6*pi/2)),1.5*sin(t*3)),look=at((-2.0,0,.95),.8),blinks=[],face=dict(SAD,gape=.45,blink=.6))),props=[('offer',wash(OX,0,.45,2.25,OYAW,46,.10),{})],sheets=[top((-2.50,0,.42),(-2.44,-.10,.40),(-2.20,-.05,[(-2,.10),(0,.30),(2,.42),(5,.44)]),(-2.12,-.32,[(.5,0),(1.8,.34),(5,.38)]),th=.015)],curtain=[bump(-2.10,.20,1.35,2.3)],weep=dict(cry=1.25,snot_=1.,hang=.32),cam=C([(0,(-1.84,-1.62,1.10)),(5,(-1.86,-1.72,1.06))],[(0,(-2.18,-.05,.99)),(1.4,(-2.18,-.05,.99)),(2.5,(-2.16,-.10,.88)),(5,(-2.16,-.10,.88))],30,(-2.12,-.25,.85),9.)),
+ dict(id='S16',s=3.3,name='A HARD BARGAINER',size='two-shot',board=[.9,2.4],what='The other side has never seen anyone bargain this hard. They look at each other. "Business... is good."',vo=[('p4',.95)],
+  who=dict(p=B(look=lambda t:(EYEM.lerp(EYEZ+V((-.1,-.1,0)),win(t,.45,1.1,.3,.35)),.85),face=dict(grin=[(0,.95),(.3,.4),(.9,.4),(1.3,.95)]),hands=hands(L=DESK['L'],R=H([(0,(.20,.30,-.27)),(2.1,(.20,.30,-.27)),(2.6,(.10,.18,-.34)),(3.3,(.10,.18,-.36))],grip=20))),z=Z(look=lambda t:(EYEM.lerp(EYEP,win(t,.6,2.6)),.85),lean=[(0,(2,0)),(.6,(2,0)),(1.2,(14,8)),(2.3,(14,8)),(2.9,(3,0))])),props=[('negotiator',still(-.80,0,TZ,-90),{})],cam=DUO()),
+ dict(id='S17',s=3.05,name='MONEY ON THE TABLE',size='front view',board=[.3,1.8],what='A gold case full of money slides in and stops in the same place. "There is money on the table."',vo=[('a6',1.0)],
+  who=dict(m=M(look=at((CX,0,.9),.85),face=dict(perk=[(0,.2),(.6,1.2)],shock=[(.5,0),(.7,.7)],sad=[(0,.7),(.7,.1)])),a=A(look=at((CX,0,.9),.7))),props=[LMP,('case',(lambda q:lambda t,R:TT(q(t),0,TZ+.004))(slide(-.2,CX,.0,.75)),{})],sheets=[LEFT1],curtain=[lambda X,t:.5*np.exp(-((X+2.10)/.16)**2)],weep=WET,cam=C((-2.0,-1.62,1.28),(-1.99,.18,.98),32,(CX,0,.9),8.)),
+ dict(id='S18',s=3.75,name='ARMS',size='medium close-up',board=[1.2,3.0],what='His arms go everywhere except towards the money. "And I have ARMS... but I don\'t WANNA!"',vo=[('m9',.35)],
+  who=dict(m=M(look=at([(0,(-1.3,-.6,1.3)),(2.2,(-1.3,-.6,1.3)),(2.7,(CX,0,.9)),(4,(CX,0,.9))],.85),lean=[(0,(3,0)),(1,(0,6)),(1.7,(0,-6)),(2.4,(8,0)),(4,(12,0))],hands=hands(**{k:(lambda q:H(lambda t,q=q:V((.20,.30,-.27)).lerp(V((.36+.08*sin(t*8+q),.24+.06*sin(t*6+q),.14+.16*sin(t*10+q))),win(t,.3,2.0,.25,.5)),dir=lambda t,q=q:V((0,1,.1)).lerp(V((.4+.4*sin(t*8+q),.3,1.)),win(t,.3,2.0,.25,.5)),palm=lambda t:V((0,0,-1)).lerp(V((0,1,.1)),win(t,.3,2.,.25,.5)),grip=8))(0 if k=='L' else 2.2) for k in 'LR'}),face=dict(sad=[(0,.4),(1.9,.4),(2.4,1.)],flat=[(1.9,0),(2.4,1)],frown=[(1.9,0),(2.5,1.)],shock=[(0,.3),(2,.3),(2.4,0)]))),props=[('case',still(CX,0,TZ+.004),{})],sheets=[LEFT1],weep=dict(cry=[(0,.7),(2,.8),(3.4,1.25)],snot_=1.,hang=[(0,.05),(4,.16)]),cam=C((-1.62,-1.02,1.32),(-2.70,.0,1.17),40,'m',6.)),
+ dict(id='S19',s=4.8,name='THE MONEY GOES',size='front view',board=[1.2,2.8,4.],what='More comes out than last time. It runs over the edge like a waterfall and takes the money with it, case and all.',vo=[('m5b',.0)],
+  who=dict(m=M(lean=lambda t:(12+7*abs(sin(t*4.2*pi/2)),2*sin(t*3)),look=at((-1.9,-.1,1.25),.8),blinks=[],hands=wavy((-1,9),big=.9,sp=1.15),face=dict(SAD,gape=.75,blink=.55)),a=A(look=at((-2.0,-.2,.8),.8),lean=[(0,(3,0)),(.8,(3,0)),(1.4,(-8,0))],hands=hands(**{k:H([(0,(.225,.45,-.13) if k=='L' else (-.10,.42,-.13)),(.9,(.225,.45,-.13) if k=='L' else (-.10,.42,-.13)),(1.6,(.075,.20,.47))],dir=[(0,(-.1,1,.15)),(.9,(-.1,1,.15)),(1.6,(-.25,.15,1))],palm=(-1,-.1,0),grip=26,pole=(.9,.2,-.4)) for k in 'LR'}),face=dict(shock=.7,gape=.2)))
+  ,props=[('lamp',lambda t,R:TT(LAMP).lerp(aloft(t,R),S((t-.95)/.25)),{}),('case',wash(CX,0,.9,3.0,0,-20,.02,vy=-.5,spin=60),{}),*[('wad',wash(CX+x,y,a,b,w,120,x*.3,lift=.02,vy=-.6,spin=320,z=.0),dict(on=a)) for x,y,a,b,w in((-.10,-.22,.7,1.5,20),(.06,-.24,.8,1.75,70),(.16,-.20,1.0,2.0,130),(-.16,-.10,1.1,2.25,10),(.22,-.05,1.3,2.5,50),(-.04,-.20,1.7,2.75,95),(.12,-.22,2.0,3.2,40),(-.12,-.18,2.4,3.6,15))]]
+  ,sheets=[top((-2.48,0,.46),(-2.2,-.15,[(-1,.30),(2,.48)]),(-1.9,-.25,[(0,0),(1.8,.44)]),(-1.95,.15,[(.3,0),(2.5,.44)]),(-1.5,-.2,[(1.,0),(3,.36)]),th=.018)],curtain=[lambda X,t:np.exp(-((X+2.0)/(.24+.22*S((t-1)/2)))**4)*S((t-.35)/.9)],weep=dict(cry=1.25,snot_=1.,hang=.32,jet=[(1.0,0),(1.5,.35),(4.8,.45)],jetv=(1.7,.5)),cam=C([(0,(-1.86,-1.92,1.12)),(4.8,(-1.86,-2.02,1.08))],[(0,(-2.02,0,1.00)),(4.8,(-2.0,0,.93))],30,(-2.05,-.3,1.),9.)),
+ dict(id='S20',key=4.,s=2.7,name='THE MONEY IS OFF',size='medium close-up',board=[1.2],what='His assistant is wearing some of it. The lamp is fine. "The money is off the table."',vo=[('a7',.5)],
+  who=dict(a=A(hands=UP(),look=at((-1.6,-1.6,1.24),.9),face=dict(smile=.05),blinks=[.25,2.3])),goo=dict(a=.42),gobs=dict(a=[((.040,.004,.098),.022,1),((-.045,.012,.035),.017,2),((-.03,.03,.165),.045,4)]),props=[LUP],sheets=[LEFT2],cam=C((-1.46,-.62,1.27),(-1.60,.85,1.30),34,'a',6.)),
+ dict(id='S21',s=2.2,name='ONE THING LEFT',size='two-shot',board=[1.3],what='Gold Suit Man looks at the Zebra. The Zebra knows what this means.',
+  who=dict(p=B(look=lambda t:(EYEM.lerp(EYEZ,S((t-.35)/.3)),.9),face=dict(grin=[(0,.3),(.8,.3),(1.2,.95)]),lean=2.),z=Z(look=lambda t:(EYEM.lerp(EYEP,S((t-.7)/.3)).lerp(V((-.2,.3,.6)),S((t-1.5)/.4)),.85),blinks=[1.0,1.35],face=dict(sad=[(1.2,0),(1.8,.9)],lid=[(1.2,0),(1.8,.4)]))),props=[('negotiator',still(-.80,0,TZ,-90),{})],cam=DUO()),
+ dict(id='S22',s=3.6,name='A HOUSE ON THE TABLE',size='front view',board=[.3,2.0],what='The Zebra\'s house lands on the table, lights on. "There is a house on the table."',vo=[('a9',1.05)],
+  who=dict(m=M(look=at((HX,0,1.0),.85),face=dict(perk=[(0,.2),(.5,1.3)],shock=[(.4,0),(.6,1.)],sad=[(0,.7),(.6,.1)]),lean=[(0,(4,0)),(.4,(4,0)),(.55,(-3,0)),(1.2,(3,0))]),a=A(hands=UP(),look=at((HX,0,1.0),.6))),goo=dict(a=.42),props=[LUP,('house',drop_(HX,-.06,0,.0,.75,.006),{})],sheets=[LEFT2],weep=WET,cam=C((-1.62,-2.15,1.32),(-1.98,.1,1.10),31,(HX,-.2,1.),9.,shake=[(0,0),(.38,0),(.42,.016),(.75,0)])),
+ dict(id='S23',s=2.1,name='THAT IS MY HOUSE',size='medium close-up',board=[1.],what='"That\'s my house."',vo=[('z4',.4)],who=dict(z=Z(look=at((HX,0,1.0),.9),face=dict(sad=.9,lid=.2))),cam=ZEB()),
+ dict(id='S24',s=2.8,name='ANOTHER ZIP CODE',size='crash zoom',board=[.4,1.6],what='DISTANCE TO HOUSE: 1 FOOT, 4 INCHES. "It\'s in another ZIP CODE!"',vo=[('m12',.62)],
+  who=dict(m=M(look=at((HX,0,1.05),.85),lean=[(0,(4,0)),(.5,(4,0)),(.7,(-4,0))],hands=wavy((.6,2.6),big=1.1,sp=1.3),blinks=[],face=dict(shock=[(0,.4),(.4,.5),(.6,1.4)],flat=[(.4,0),(.6,1)],sad=[(1.4,0),(2.,1)],frown=[(1.5,0),(2.1,1)]))),props=[('house',still(HX,-.06,TZ+.006),{})],sheets=[LEFT2],weep=dict(cry=[(0,.7),(1.4,.9),(2.8,1.25)],snot_=1.,hang=.05),cam=C((-1.25,-1.30,1.36),[(0,(-2.25,.0,1.06)),(.38,(-2.25,0,1.06)),(.64,(-2.70,0,1.22)),(2.8,(-2.70,0,1.22))],[(0,29),(.38,29),(.64,58),(2.8,62)],'m',8.)),
+ dict(id='S25',s=2.8,name='EVERYTHING COMES OUT',size='medium shot',board=[.9,2.4],what='Then it all comes out at once, from both eyes and both nostrils.',vo=[('m5a',.1)],
+  who=dict(m=M(look=lambda t:(V((-1.4,0,1.2+.35*S((t-.3)/.5))),.8),lean=[(0,(8,0)),(.3,(10,0)),(.7,(-12,0)),(3.2,(-8,0))],hands=hands(**{k:H([(0,(.30,.26,.0)),(.3,(.30,.26,.0)),(.7,(.36,.22,.16)),(3.2,(.38,.2,.18))],dir=(.5,.3,1),palm=(0,.8,-.5),grip=6) for k in 'LR'}),blinks=[],face=dict(SAD,gape=[(0,.3),(.3,.3),(.7,1.1)],blink=[(0,0),(.4,.3)],shock=[(.2,0),(.6,.7)]))),props=[('house',wash(HX,-.06,1.3,4.6,0,14,.10,lift=.03,z=.006),{})],sheets=[top((-2.4,0,.55),(-1.9,.25,[(.6,0),(3.2,.75)]),(-1.8,-.25,[(.6,0),(3.2,.75)]),(-1.3,.05,[(.9,0),(3.2,.9)]),th=.022)],curtain=[lambda X,t:np.exp(-((X+1.9)/(.4+.5*S((t-.5)/2)))**4)*S((t-.6)/.8)],cam=C([(0,(-1.10,-1.30,1.36)),(.4,(-1.10,-1.30,1.36)),(.9,(-.85,-1.72,1.42)),(3.2,(-.80,-1.80,1.42))],[(0,(-2.5,.02,1.18)),(.4,(-2.5,.02,1.18)),(.9,(-2.15,.05,1.16)),(3.2,(-2.1,.05,1.14))],31,'m',8.,shake=[(.3,0),(.7,.008),(3.2,.012)]),weep=dict(cry=1.2,snot_=1.,hang=.15,jet=[(.35,0),(.7,1.)],jetv=(3.4,1.))),
+ dict(id='S26',s=3.6,name='THE FLOOD',size='wide shot',board=[1.2,2.6,3.4],what='The slime takes the room. Everybody slides away in their chairs, and the house goes over the edge. "Business is good!"',vo=[('p2',1.75)],chairs='m',
+  who=dict(m=M(look=at((-1.4,0,1.5),.8),lean=lambda t:(-8+4*abs(sin(t*4*pi/2)),1.5*sin(t*3)),hands=hands(**{k:H((.38,.2,.18),dir=(.5,.3,1),palm=(0,.8,-.5),grip=6) for k in 'LR'}),blinks=[],face=dict(SAD,gape=1.05,blink=.3,shock=.6)),
+   p=B(own=1,path=lambda t:(-.24+.62*max(0,t-1.1)**1.2,-.22*max(0,t-1.1),-90+62*max(0,t-1.1)),hands=wavy((.8,9),big=1.2,sp=1.3),float=lambda t:(0,0,.10*S((t-.8)/2)+.02*sin(t*4))),
+   a=A(own=1,path=lambda t:(-1.60+.52*max(0,t-.8)**1.2,.95+.05*t,-28*max(0,t-.8)),hands=UP(),face=dict(gape=.6,shock=1.),float=lambda t:(0,0,.10*S((t-.5)/2)+.02*sin(t*4+1))),
+   z=Z(path=lambda t:(.16+.50*max(0,t-1.4)**1.2,.85+.1*t,-90-40*max(0,t-1.4)),hands=hands(**FLAIL(2)),face=dict(shock=1.,gape=.8))),goo=dict(a=.45,p=[(.8,0),(2.,.40)],z=[(1.2,0),(2.4,.20)]),props=[LUP,('house',wash(HX+.02,-.18,-1.,1.55,8,30,.0,lift=.03,vy=-.45,spin=30,z=.006),{})]
+  ,sheets=[dict(b=TB,z=TZ,res=.026,h=lambda X,Y,t:.022*(1+.35*lumps(X,Y,t*3,.5))),dict(b=ROOM,z=0,res=.07,h=flood([(0,.04),(4.6,.42)]))],curtain=[lambda X,t:np.ones_like(X)*.95],cam=C([(0,(-1.15,-3.4,1.5)),(4.4,(-.75,-3.4,1.5))],[(0,(-1.15,.3,1.10)),(4.4,(-.75,.3,1.10))],25,(-1.,.2,1.1),9.),weep=dict(cry=1.2,snot_=1.,hang=.2,jet=1.,jetv=(3.4,1.),floor=.2)),
+ dict(id='S27',s=3.6,name='BACK ON THE TABLE',size='at the surface',board=[.8,2.8],what='Silence. The slime is up to the table now. And here comes the offer. "The offer is back on the table."',vo=[('a8',1.35)],
+  who=dict(m=M(look=lambda t:(sail((-1.45,-1.35,LEVEL),(-2.30,-.05,LEVEL),.0,3.6,-10,22)(t).translation,.85),lean=[(0,(2,0)),(9,(2,0))],blinks=[.5,2.2],face=dict(SAD,sad=[(0,1),(2.,1),(2.8,.4)],perk=[(1.6,0),(2.4,1.)],gape=.12))),props=[('offer',sail((-1.45,-1.35,LEVEL-.02),(-2.30,-.05,LEVEL-.02),.0,3.7,-14,24),{}),('negotiator',adrift(-.95,-.35,LEVEL-.015,-30,1.,.06,.02,turn=9),{})],sheets=[deep()],weep=dict(cry=.9,snot_=.9,hang=.05),cam=C([(0,(-1.50,-2.25,1.12)),(3.9,(-1.68,-2.02,1.10))],[(0,(-1.65,-.4,.96)),(3.9,(-2.15,-.2,1.00))],33,[(0,(-1.45,-1.3,.9)),(3.7,(-2.3,-.1,.95))],8.)),
+ dict(id='S28',s=3.6,name='LIKE A SHIP',size='at the surface',board=[1.,3.],what='Then the money. Then the house, like a ship coming in.',
+  who=dict(m=M(look=lambda t:(V((-1.7+.0*t,-.6+.12*t,.98)),.85),hands=hands(L=H((.20,.32,-.13),grip=10),R=H((.20,.32,-.13),grip=10)),face=dict(perk=1.2,shock=[(0,.3),(1.2,1.)],sad=.3)),p=B(own=1,path=lambda t:(.35+.10*t,1.25,-70+14*t),float=lambda t:(0,0,.36+.02*sin(t*2)),hands=hands(**DESK),face=dict(grin=.5),look=at((-1.5,-.3,1.1),.6))),goo=dict(p=.42),props=[('offer',adrift(-2.33,-.02,LEVEL-.02,22,.3),{}),('house',sail((-.75,-1.15,LEVEL-.07),(-1.72,-.18,LEVEL-.07),-.4,4.3,34,6,.5,.6),{}),('raft',sail((-1.55,-1.0,LEVEL-.012),(-2.18,.24,LEVEL-.012),-.8,3.3,0,70,1.),{}),('raft2',sail((-1.95,-1.25,LEVEL-.012),(-2.20,-.26,LEVEL-.012),-.6,3.,30,90,2.),{})],sheets=[deep()],weep=dict(cry=.6,snot_=.8,hang=.04),cam=C([(0,(-1.25,-2.55,1.18)),(4,(-1.55,-2.35,1.16))],[(0,(-1.35,-.3,1.02)),(4,(-1.85,-.1,1.05))],32,[(0,(-.9,-1.1,1.)),(4,(-1.75,-.25,1.))],9.)),
+ dict(id='S29',s=3.0,name='DIRECTLY IN HIS HANDS',size='medium close-up',board=[.4,2.],what='It all bumps into his paws. The crying stops, as if switched off. "Business."',vo=[('m1',1.35)],
+  who=dict(m=M(look=at([(0,(-2.0,-.05,1.)),(.9,(-2.0,-.05,1.)),(1.3,(-1.2,-.5,1.3)),(3,(-1.2,-.5,1.3))],.9),lean=[(0,(9,0)),(.55,(9,0)),(.9,(-1,0))],hands=hands(L=H([(0,(.24,.30,-.12)),(.5,(.24,.30,-.12)),(.8,(.13,.40,-.09)),(3,(.13,.40,-.09))],dir=(-.4,1,.1),palm=(-1,0,-.3),grip=14),R=H([(0,(.24,.30,-.12)),(.5,(.24,.30,-.12)),(.8,(.16,.38,-.09)),(3,(.16,.38,-.09))],dir=(-.4,1,.1),palm=(-1,0,-.3),grip=14)),blinks=[.62,2.6],face=dict(sad=[(0,.6),(.5,.6),(.7,.05)],perk=[(0,.8),(.8,.8)],angry=[(.6,0),(.9,.3)],smile=[(2.0,0),(2.5,.6)],gape=[(0,.3),(.5,.3),(.62,0)]))),props=[('offer',adrift(-2.30,-.34,LEVEL-.02,42,.3),{}),('house',lambda t,R:TT(-1.76-.10*S(t/.5)+.012*sin(t*9)*math.exp(-t*2)*(t>.5),.08,LEVEL-.07+.006*sin(t*2))@RZ(-28+2*sin(t*1.2)),{}),('raft',adrift(-2.10,-.42,LEVEL-.012,70,1.),{})],sheets=[deep()],weep=dict(cry=[(0,.8),(.6,.4)],snot_=[(0,.9),(.6,.9),(1.,.5)],hang=[(0,.06),(.9,.02)]),cam=C((-1.42,-1.42,1.34),(-2.42,-.02,1.12),36,'m',8.)),
+ dict(id='S30',s=3.1,name='THANK GOODNESS',size='two-shot',board=[1.6],what='The deal is done. The assistant floats over with the lamp. "Oh, thank goodness."',vo=[('z14',1.05)],chairs='',
+  who=dict(z=P(-.10,.40,-62,.6,z=.0,look=lambda t:(V((-.55,.10,1.22)),.8),hands=hands(**{k:H([(0,(.20,.30,-.20)),(.3,(.20,.30,-.20)),(.8,(0.1, 0.42, -0.32)),(1.1,(0.085, 0.38, -0.34)),(1.6,(0.085, 0.29, -0.35))],dir=(-.3,1,.2),palm=(-1,0,0),grip=26) for k in 'LR'}),face=dict(smile=[(.8,0),(1.3,.9)],sad=[(0,.5),(1.,0)])),a=A(own=1,path=lambda t:(-1.05-.10*max(0,t-1.),-.10,62-12*max(0,t-1)),float=lambda t:(0,0,.36+.015*sin(t*2)),look=lambda t:(V((-.2,.35,1.55)),.7),hands=hands(**{k:H([(0,(.075,.36,.05)),(.5,(.075,.44,.04)),(.9,(.075,.44,.04)),(1.4,(.20,.30,-.10))],dir=(-.3,1,.2),palm=(-1,0,0),grip=26) for k in 'LR'}))),goo=dict(a=.45,z=.20),props=[('sold',lambda t,R:(lambda p,q:TT(p.lerp(q,S((t-.85)/.2))+V((0,0,-.12)))@RZ(-30))((R.A['a'].grip('Left',t).translation+R.A['a'].grip('Right',t).translation)/2,(R.A['z'].grip('Left',t).translation+R.A['z'].grip('Right',t).translation)/2),{})],sheets=[deep()],cam=C((-1.02,-2.0,1.55),(-.55,.15,1.44),33,'z',7.)),
+ dict(id='S31',s=3.7,name='NEGOTIATING',size='medium shot',board=[1.6,3.4],what='He explains it to everybody, with his arms. "And THAT... is called negotiating."',vo=[('m10',.45)],
+  who=dict(m=M(look=at((-1.2,-1.1,1.32),.92),lean=[(0,(-2,-20)),(4,(0,-22))],hands=wavy((.35,3.0),big=1.0,sp=.85,base=(.22,.32,-.10)),blinks=[.2,3.3],face=dict(perk=.9,angry=.3,smile=[(3.0,0),(3.5,.8)]))),props=[('offer',adrift(-2.30,-.36,LEVEL-.02,42,.3),{}),('house',adrift(-1.98,.22,LEVEL-.07,-24,.5,k=.4),{}),('raft',adrift(-2.05,-.40,LEVEL-.012,70,1.),{}),('raft2',adrift(-2.62,-.46,LEVEL-.012,20,2.),{})],sheets=[deep()],weep=dict(cry=.3,snot_=.45,hang=.02),cam=C([(0,(-1.40,-1.50,1.34)),(4,(-1.52,-1.36,1.34))],(-2.50,.0,1.14),34,'m',8.)),
+ dict(id='S32',plot=False,s=4.3,name='HOME',size='medium shot',board=[1.6,3.8],set='lot',what='The Zebra comes home with his lamp. He is very happy. He puts out a hand for the front door.',
+  who=dict(z=P(0,0,0,.6,clip='07_01',time=lambda t:.05+min(t,2.75),path=lambda t:(0,-.75+3.05*(min(t,2.75)/2.75) if t<2.75 else 2.30,180),look=lambda t:(V((-.05,4.6,1.5)),.7),lean=[(0,(1,0)),(9,(1,0))],hands=hands(L=H((.10,.27,-.12),dir=(-.8,.5,.1),palm=(-.2,-1,0),grip=40),R=H([(0,(.20,.10,-.40)),(2.7,(.20,.10,-.40)),(3.15,(.16,.54,-.05)),(3.45,(.16,.56,-.05)),(3.62,(.16,.52,-.11)),(3.80,(.12,.57,-.01)),(3.98,(.20,.55,-.09)),(4.3,(.16,.56,-.05))],dir=[(0,(0,.2,-1)),(2.7,(0,.2,-1)),(3.2,(0,1,0)),(9,(0,1,0))],palm=(-1,0,-.2),grip=[(0,20),(3.2,20),(3.5,58)])),face=dict(smile=[(0,.8),(3.6,.8),(4.0,0)]))),props=[('sold',lambda t,R:(lambda a:TT(a.chest(t)[0]+V((.02,.30,-.30)))@RZ(180-20))(R.A['z']),{})],keyat=(0,1.5,1.5),cam=C([(0,(1.35,3.6,1.50)),(2.75,(2.02,3.02,1.66)),(4.3,(2.02,2.92,1.66))],[(0,(0,-.2,1.32)),(2.75,(-.02,2.50,1.52)),(4.3,(-.02,2.55,1.53))],31,'z',6.3)),
+ dict(id='S33',s=2.5,name='A BARE RECTANGLE',size='wide shot',board=[1.6],set='lot',what='The path, the letter box, the front steps, the doormat, and a bare rectangle.',
+  who=dict(z=P(0,2.30,180,.6,look=at([(0,(0,5,1.3)),(.7,(0,5,1.3)),(1.1,(2.5,5,1.2)),(1.5,(2.5,5,1.2)),(2.0,(-2.5,5,1.2))],.8),hands=hands(L=H((.10,.27,-.12),dir=(-.8,.5,.1),palm=(-.2,-1,0),grip=40),R=H([(0,(.14,.48,-.16)),(.5,(.14,.48,-.16)),(1.,(.20,.10,-.40)),(9,(.20,.10,-.40))],dir=[(0,(0,1,0)),(.5,(0,1,0)),(1.,(0,.2,-1))],palm=(-1,0,-.2),grip=20)))),props=[('sold',lambda t,R:(lambda a:TT(a.chest(t)[0]+V((.02,.30,-.30)))@RZ(160))(R.A['z']),{})],keyat=(0,2.3,1.3),key=.5,cam=C([(0,(1.9,-4.3,2.35)),(2.5,(1.8,-4.0,2.3))],(.15,3.6,1.0),29,(0,2.3,1.),11.)),
+ dict(id='S34',s=3.3,name='WHERE IS MY HOUSE',size='medium shot',board=[1.2],set='lot',what='He turns to us, with his lamp. "Where\'s my house?"',vo=[('zh',1.05)],
+  who=dict(z=P(-.25,2.45,8,.6,path=lambda t:(-.25,2.45,8+70*(1-S((t+.1)/.7))),look=at([(0,(2.5,5,1.4)),(.3,(.2,-1.2,1.8))],.85),hands=hands(L=H((.10,.27,-.25),dir=(-.8,.5,.1),palm=(-.2,-1,0),grip=40),R=H((.10,.29,-.35),dir=(-.8,.5,.1),palm=(-.2,-.4,1),grip=30)))),props=[('sold',lambda t,R:(lambda a:TT(a.chest(t)[0]+(a.world(t).to_3x3()@V((0,-.30,-.43))))@RZ(math.degrees(a.world(t).to_euler().z)))(R.A['z']),{})],keyat=(0,2.4,1.5),key=.7,cam=C([(0,(.42,.05,1.86)),(3.6,(.40,.20,1.85))],(.16,3.0,1.52),30,'z',9.)),
 ]
+for _s in SHOTS: _s.setdefault('vo',[])
 START={};_t=0.
-for _s in SHOTS: START[_s['id']]=_t; _t+=round(_s['s']*24)/24
+for _s in SHOTS: START[_s['id']]=_t; _t+=_s['s']
 TOTAL=_t
 if __name__=='__main__': print(len(SHOTS),TOTAL)

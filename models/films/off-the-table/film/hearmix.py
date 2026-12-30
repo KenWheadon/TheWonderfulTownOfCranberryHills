@@ -8,6 +8,7 @@ R=ears(1); T_={k:v[1] for k,v in L.items()}|OLD|dict(pe='Business is',pg='good')
 def go(a,b): return ' || '.join(said(r,m[int(max(0,a)*16000):int(b*16000)]) for r in R.values())
 for s in SHOTS:
     for n,t in s.get('vo',[]):
+        if n[:2]=='m5': continue          # crying
         g=START[s['id']]+t; d=len(load16(f'{W}vo/{n}.mp3'))/16000
         if not ph and g-last>.7: print('   between %.1f %.1f |'%(last,g),go(last+.05,g-.05),flush=True)
         h=go(g-.12,g+d+.12); last=g+d; print('ok ' if all(n_(x)==n_(T_[n]) for x in h.split(' || ')) else '?? ',s['id'],n,'|',T_[n],'|',h,flush=True)

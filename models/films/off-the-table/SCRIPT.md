@@ -1,128 +1,156 @@
 # Off the Table
 
-A Cranberry Hills short, 96 seconds. Business Meh is selling a table. It is very hard to give him anything for it.
+A Cranberry Hills short, 110 seconds. Business Meh is selling a lamp. It is very hard to give him anything for it.
 
 ## The story
 
-Business Meh is a cat. He owns a corner office, a suit and a boardroom table, and the table is for sale. Gold Suit Man would like to buy it. Neither of them has ever said much more than one sentence, so the assistant says out loud what is happening, for the minutes.
+Business Meh has a lamp, and it is for sale. The Zebra comes in from the street: has anybody seen anybody with a lamp? It is his lamp. In that case, says the assistant, make an offer.
 
-There is an offer on the table. Business Meh looks at it, looks at the man, and pushes it off with one paw. The offer is off the table. There is money on the table. It is three feet away, so he only pushes it off once the man has helpfully slid it over. The money is off the table. That will cost you an arm. And a leg. Gold Suit Man, who comes apart, pays both, and then the rest. Everything is on the table, and one piece at a time it goes the same way. The Zebra, who is next, rolls quietly out of the building.
+The Zebra has a negotiator. Gold Suit Man rolls in, puts down a name plate that says so, and slides an offer down the table: $20. It stops one foot in front of Business Meh, who is delighted, and who is not going to reach for something a whole foot away. One arm comes up by about an inch. It is so far. He cries, he gets snotty, a booger bubble grows as big as his head and bursts, and the slime picks up the offer and pours it over the edge. The offer is off the table.
 
-At last only the sign is left: THIS TABLE FOR SALE. He pushes that off too. The table is off the table. Then he is gone. He is down there, asleep on all of it, curled up around the head. Mister Meh has the floor.
+The other side has never seen anyone bargain like this. They put money on the table. It stops in the same place, and it goes the same way. There is one thing left. They put the Zebra's house on the table.
+
+This time everything comes out at once. The slime takes the room, the other side, and the house. Then it is quiet. The slime is up to the table now, and everything that was off the table floats back, the offer, the money and the house, until it bumps right into his paws. The crying stops as if somebody switched it off. The Zebra gets his lamp. And that is called negotiating.
+
+The Zebra walks home, very happy, with his lamp. There is a path, a letter box, a doormat, and a bare rectangle.
 
 ## What the jokes stand on
 
-- **Figures of speech, taken literally.** Every line the assistant says is an ordinary thing to say in a meeting, and is also exactly what is in the picture.
-- **He is a cat.** Nobody says it once. He pushes things off a table and looks you in the eye while he does it.
-- **"Mister Meh has the floor"** is said in the sixth shot, when it means that he may speak, and again in the last one, when it means the floor.
-- **"Business is good."** Gold Suit Man says it with an arm less each time, and finishes the last one from the carpet.
-- Nobody is hurt. Gold Suit Man comes apart, as he always has, and is still smiling at the end.
+- **On the table, off the table, back on the table.** Everything the assistant says is an ordinary thing to say in a negotiation, and is also exactly what is in the picture.
+- **He has arms, but he does not want to.** He throws them about whenever he talks. He never once reaches. That is the only reason any of this happens, and nobody in the room works it out.
+- **Crying looks like bargaining.** He would have taken the $20.
+- **The Zebra pays a house for a lamp that was his.** He asked where his lamp was in his last film. Now he has it.
+- **"Business." "Business is good."** Two people who have only ever had one sentence each, negotiating.
+- Nobody is hurt.
 
 ## Voices
 
-The assistant is a free computer voice (Kokoro). Business Meh and Gold Suit Man use their own recordings from their own films. The settings are in the [README](README.md).
+The assistant is a free computer voice (Kokoro). Business Meh, Gold Suit Man and the Zebra use their own recordings from their own films, some of them cut up. The settings are in the [README](README.md).
 
 ## Shot by shot
 
-**S01 For sale** (0.0 s, 3.0 s). Wide shot. The boardroom. Business Meh, a giant hairless cat, at one end of a small table. Gold Suit Man at the other. The assistant takes the minutes. "Good morning."
+**S01 Good morning** (0.0 s, 4.2 s). Wide shot. A boardroom. Business Meh, a giant hairless cat in a suit, is explaining something to nobody in particular, with his arms. His assistant has a lamp. "Good morning, Business Meh." "Business."
 
-- The assistant: "Good morning."
+- The assistant: "Good morning, Business Meh."
+- Business Meh: "Business."
 
-**S02 The sign** (3.0 s, 2.5 s). Insert. THIS TABLE FOR SALE. "This table is for sale."
+**S02 For sale** (4.2 s, 1.7 s). Insert. The lamp on the table. It has a price tag: FOR SALE.
 
-- The assistant: "This table is for sale."
+**S03 Anybody with a lamp** (5.9 s, 2.9 s). Medium shot. The Zebra, in from the street. "You see anybody with a lamp?"
 
-**S03 Business is good** (5.5 s, 2.5 s). Medium shot. The customer: a gold suit, disco glasses, pointed teeth. "Business is good!" Behind him, the Zebra is next.
+- The Zebra: "You see anybody with a lamp?"
+
+**S04 It is for sale** (8.8 s, 2.95 s). Two-shot. The lamp could not be easier to see. Nobody moves. "It's for sale."
+
+- The assistant: "It's for sale."
+
+**S05 That is my lamp** (11.8 s, 2.1 s). Medium close-up. "That's my lamp."
+
+- The Zebra: "That's my lamp."
+
+**S06 Then make an offer** (13.8 s, 2.3 s). Medium close-up. "Then make an offer."
+
+- The assistant: "Then make an offer."
+
+**S07 Business is good** (16.1 s, 3.1 s). Medium shot. The Zebra steps aside, and Gold Suit Man rolls in on the best chair. "BUSINESS IS GOOD!"
 
 - Gold Suit Man: "BUSINESS IS GOOD!"
 
-**S04 In other words** (8.0 s, 2.1 s). Medium shot. The assistant translates. "He would like to buy it."
+**S08 The negotiator** (19.2 s, 2.9 s). Insert. He puts down a name plate: NEGOTIATOR, for the Zebra. "The Zebra has a negotiator."
 
-- The assistant: "He would like to buy it."
+- The assistant: "The Zebra has a negotiator."
 
-**S05 Business** (10.1 s, 2.4 s). Close-up. Business Meh considers it. "Business."
+**S09 The two sides** (22.1 s, 3.4 s). Side view. The two sides open. "Business." "Business is good."
 
 - Business Meh: "Business."
+- Gold Suit Man: "Business is good."
 
-**S06 The floor** (12.5 s, 2.9 s). Medium shot. It goes into the minutes. "Mister Meh has the floor."
-
-- The assistant: "Mister Meh has the floor."
-
-**S07 An offer** (15.4 s, 3.1 s). Side view. He slides a gold pen across. "There is an offer on the table."
+**S10 An offer on the table** (25.5 s, 3.4 s). Along the table. An offer slides down the table and stops one foot in front of him: $20. "There is an offer on the table."
 
 - The assistant: "There is an offer on the table."
 
-**S08 The pen** (18.5 s, 5.9 s). Medium close-up, one shot. He looks at the pen. He looks at the man. One paw comes up. He pushes it, slowly, to the edge, and never looks away. Tink.
+**S11 Ooh** (28.9 s, 2.0 s). Medium close-up. He is delighted. "Ooh!" His arms go up.
 
-**S09 Off** (24.4 s, 2.4 s). Medium shot. That is clear enough. She writes it down. "The offer is off the table."
+- Business Meh: "Ooh!"
+
+**S12 One foot** (30.9 s, 4.2 s). Side view. DISTANCE TO OFFER: 1 FOOT. One arm comes up by about an inch, hangs there and gives up. "Aaah... it's so FAR!"
+
+- Business Meh: "Aaah... it's so FAR!"
+
+**S13 His eyes** (35.1 s, 2.6 s). Extreme close-up. His enormous crusty eyes fill up. His lip goes.
+
+**S14 He cries** (37.8 s, 5.3 s). Medium close-up. He sobs. Snot reaches the table in strings, a booger bubble grows as big as his head and bursts, and the slime starts to spread, past the offer.
+
+- Business Meh: "(crying)"
+
+**S15 Off the table** (43.0 s, 4.8 s). Table level. The slime picks up the offer, carries it to the edge and pours it over. "The offer is off the table."
 
 - The assistant: "The offer is off the table."
 
-**S10 Still good** (26.8 s, 2.2 s). Medium shot. The smile holds. "Business is good."
-
-- Gold Suit Man: "Business is good."
-
-**S11 Money** (29.0 s, 2.7 s). Side view. THUMP. A gold case full of money, open, at his end. "There is money on the table."
-
-- The assistant: "There is money on the table."
-
-**S12 So far** (31.8 s, 4.2 s). Side view, one shot. Business Meh wants to push it. It is three feet away. He holds out one limp arm for about an inch, and gives up. "Meh."
-
-- Business Meh: "Meh."
-
-**S13 So helpful** (36.0 s, 2.7 s). Side view. He is a helpful man. He slides the money the whole way over. "Business is good!"
-
-- Gold Suit Man: "Business is good."
-
-**S14 The money** (38.7 s, 2.3 s). Medium close-up. One push. CRASH. He never looks away.
-
-**S15 Off again** (41.0 s, 2.6 s). Medium shot. Money comes down like snow. "The money is off the table."
-
-- The assistant: "The money is off the table."
-
-**S16 Meh** (43.5 s, 1.9 s). Close-up. "Meh."
-
-- Business Meh: "Meh."
-
-**S17 The price** (45.5 s, 2.4 s). Medium shot. She translates again. "That will cost you an arm."
-
-- The assistant: "That will cost you an arm."
-
-**S18 An arm** (47.9 s, 2.9 s). Medium shot. He looks at his arm. He looks at the cat. Pop. Behind him, the Zebra looks at his own.
-
-**S19 On the table** (50.8 s, 2.7 s). Medium close-up. The arm lands on the table and drums its fingers. Business Meh looks at it. Here comes the paw.
-
-**S20 Holding on** (53.5 s, 4.6 s). Close-up, one shot. It will not let go of the edge. He lifts the fingers with one claw. One. Two. Three. Four.
-
-**S21 And a leg** (58.1 s, 1.7 s). Medium shot. "And a leg."
-
-- The assistant: "And a leg."
-
-**S22 Payment** (59.8 s, 3.0 s). Medium close-up. A leg. Swat. The other leg. Swat. The other arm. Swat. He is not even looking.
-
-**S23 Everything** (62.8 s, 3.0 s). Side view. THUMP. What is left of him lands on the table, very pleased. The chair is empty. "Everything is on the table."
-
-- The assistant: "Everything is on the table."
-
-**S24 The tablecloth trick** (65.8 s, 2.8 s). Medium close-up. One quick pull. The body goes. The head has not noticed yet. Then it drops.
-
-**S25 All he has left** (68.6 s, 3.4 s). Close-up. A head on a table. "Business... is good." Behind him, the Zebra, still in his chair, rolls quietly out of the building.
+**S16 A hard bargainer** (47.8 s, 3.3 s). Two-shot. The other side has never seen anyone bargain this hard. They look at each other. "Business... is good."
 
 - Gold Suit Man: "Business... is good."
 
-**S26 The eyes** (72.0 s, 2.0 s). Extreme close-up. His pupils open, all the way.
+**S17 Money on the table** (51.1 s, 3.05 s). Front view. A gold case full of money slides in and stops in the same place. "There is money on the table."
 
-**S27 The edge** (74.0 s, 7.6 s). Medium close-up, one shot. He pushes the head, very slowly, to the edge. It stops. He takes his paw away. Nobody breathes. "Business is..." Tap. From the floor: "...good."
+- The assistant: "There is money on the table."
 
-- Gold Suit Man: "Business is..."
-- Gold Suit Man: "...good. (from the floor)"
+**S18 Arms** (54.2 s, 3.75 s). Medium close-up. His arms go everywhere except towards the money. "And I have ARMS... but I don't WANNA!"
 
-**S28 The table** (81.6 s, 5.6 s). Wide shot. One thing is left: the sign. Off it goes. "The table... is off the table."
+- Business Meh: "And I have ARMS... but I don't WANNA!"
 
-- The assistant: "The table... is off the table."
+**S19 The money goes** (57.9 s, 4.8 s). Front view. More comes out than last time. It runs over the edge like a waterfall and takes the money with it, case and all.
 
-**S29 Where did he go?** (87.2 s, 2.4 s). Medium shot. He is gone. Something heavy lies down on something expensive. The assistant looks over the edge.
+- Business Meh: "(crying, more)"
 
-**S30 The floor** (89.6 s, 6.0 s). Top shot. From above: the pen, the money, two arms, two legs, a gold suit. On top of all of it, curled up around the head, Business Meh is asleep, purring. "Mister Meh has the floor."
+**S20 The money is off** (62.7 s, 2.7 s). Medium close-up. His assistant is wearing some of it. The lamp is fine. "The money is off the table."
 
-- The assistant: "Mister Meh has the floor."
+- The assistant: "The money is off the table."
+
+**S21 One thing left** (65.4 s, 2.2 s). Two-shot. Gold Suit Man looks at the Zebra. The Zebra knows what this means.
+
+**S22 A house on the table** (67.6 s, 3.6 s). Front view. The Zebra's house lands on the table, lights on. "There is a house on the table."
+
+- The assistant: "There is a house on the table."
+
+**S23 That is my house** (71.2 s, 2.1 s). Medium close-up. "That's my house."
+
+- The Zebra: "That's my house."
+
+**S24 Another zip code** (73.3 s, 2.8 s). Crash zoom. DISTANCE TO HOUSE: 1 FOOT, 4 INCHES. "It's in another ZIP CODE!"
+
+- Business Meh: "It's in another ZIP CODE!"
+
+**S25 Everything comes out** (76.1 s, 2.8 s). Medium shot. Then it all comes out at once, from both eyes and both nostrils.
+
+- Business Meh: "(crying)"
+
+**S26 The flood** (78.9 s, 3.6 s). Wide shot. The slime takes the room. Everybody slides away in their chairs, and the house goes over the edge. "Business is good!"
+
+- Gold Suit Man: "Business is good!"
+
+**S27 Back on the table** (82.5 s, 3.6 s). At the surface. Silence. The slime is up to the table now. And here comes the offer. "The offer is back on the table."
+
+- The assistant: "The offer is back on the table."
+
+**S28 Like a ship** (86.1 s, 3.6 s). At the surface. Then the money. Then the house, like a ship coming in.
+
+**S29 Directly in his hands** (89.7 s, 3.0 s). Medium close-up. It all bumps into his paws. The crying stops, as if switched off. "Business."
+
+- Business Meh: "Business."
+
+**S30 Thank goodness** (92.7 s, 3.1 s). Two-shot. The deal is done. The assistant floats over with the lamp. "Oh, thank goodness."
+
+- The Zebra: "Oh, thank goodness."
+
+**S31 Negotiating** (95.8 s, 3.7 s). Medium shot. He explains it to everybody, with his arms. "And THAT... is called negotiating."
+
+- Business Meh: "And THAT... is called negotiating."
+
+**S32 Home** (99.5 s, 4.3 s). Medium shot. The Zebra comes home with his lamp. He is very happy. He puts out a hand for the front door.
+
+**S33 A bare rectangle** (103.8 s, 2.5 s). Wide shot. The path, the letter box, the front steps, the doormat, and a bare rectangle.
+
+**S34 Where is my house** (106.3 s, 3.3 s). Medium shot. He turns to us, with his lamp. "Where's my house?"
+
+- The Zebra: "Where's my house?"

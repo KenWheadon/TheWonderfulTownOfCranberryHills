@@ -47,57 +47,23 @@ def sweat(h):
         q=P[(np.abs(P[:,0]-x)<.008)&(np.abs(P[:,2]-(e.z+dz))<.008)]
         if len(q): p=q[np.argmin(q[:,1])]; L.append(prim('sph',V((p[0],p[1]-r*.12,p[2])),(2*r,1.3*r,2.8*r),m,bevel=0,seg=12))
     bpy.context.view_layer.update(); h.rigid('Head',L,'sweat')
-def heap(R,M,fr,T):
-    """the floor at the end: everything he was offered, and him"""
-    import deal as DL, cat, actor as X, food as FD, slime as SL, setpieces as SP
-    FX,FY=SH.FX,SH.FY; r=random.Random(5); RO=Matrix.Rotation
-    def limb(k,p,ang,z=.09,bend=0,pn=(0,0,-1),curl=None):
-        d=V((math.cos(math.radians(ang)),math.sin(math.radians(ang)),.02)); d2=Matrix.Rotation(math.radians(bend),3,'Z')@d; q=dict(w=V((*p,z)),d1=d,d2=d2,hd=d2 if k[:3]=='arm' else V((-d2.y,d2.x,.1)),pn=pn if k[:3]=='arm' else d2*-1,pa=(0,0,1) if k[:3]=='leg' else pn,curl=curl or [(20,20,12)]*4,thumb=14); a=DL.Limb(k,lambda t:q); a.bake(fr[:1]); return a
-    limb('armR',(FX+1.12,FY+.50),24); limb('armL',(FX+1.28,FY+.02),-20,bend=25); limb('legR',(FX-.42,FY-.66),-8,z=.10); limb('legL',(FX-1.30,FY-.22),196,z=.10,bend=-30)
-    b=DL.Whole(DL.keep('body'),lambda t:Matrix.Translation((FX-.62,FY+.52,.13))@RO(math.radians(14),4,'Z')@RO(pi/2,4,'Y')@RO(math.radians(-90),4,'Z')); b.bake(fr[:1])
-    c=DL.case(); c.location=(FX+.98,FY-.56,.02); c.rotation_mode='XYZ'; c.rotation_euler=(0,0,2.0); q=DL.pen(); q.location=(FX+.70,FY+.66,.05); q.rotation_mode='XYZ'; q.rotation_euler=(0,0,.7); g=DL.sign(); g.location=(FX+.12,FY-.86,.03); g.rotation_mode='XYZ'; g.rotation_euler=(-pi/2+.1,0,.22); g.rotation_euler=Matrix.Rotation(.22,3,'Z').to_4x4().to_euler(); g.matrix_world=Matrix.Translation((FX+.26,FY+.72,.05))@RO(pi-.10,4,'Z')@RO(-pi/2,4,'X')
-    bm=[SP.bill(.235,.10) for _ in range(1)][0].data; bpy.data.objects.remove([o for o in bpy.data.objects if o.data is bm][0])
-    for i in range(150):
-        a=r.uniform(0,2*pi); d=1.55*math.sqrt(r.random()); o=bpy.data.objects.new('bill',bm); bpy.context.scene.collection.objects.link(o); o.location=(FX+d*math.cos(a)*1.15,FY+d*math.sin(a)*.72,.004+.05*max(0,1-d)*r.random()+.0004*i); o.rotation_euler=(r.uniform(-.12,.12),r.uniform(-.12,.12),r.uniform(0,2*pi)); o.scale=(.95,)*3
-    for i in range(34): w=DL.wad(); w.location=(FX+r.gauss(0,.62),FY+r.gauss(0,.42),.012+.03*r.random()); w.rotation_euler=(r.uniform(-.3,.3),r.uniform(-.3,.3),r.uniform(0,6.28))
-    # the cat
-    h=cat.meh(); BR=lambda t:.5+.5*math.sin(t*2*pi/2.6)
-    HD=V((FX+.08,FY-.39,.15))
-    place=lambda t:Matrix.Translation((FX+.12,FY+.13,.30+.006*BR(t)))@RO(math.radians(8),4,'Z')@RO(math.radians(-82),4,'Y')
-    class Cat(X.Actor):
-        def world(s,t=None):
-            t=s.tw if t is None else t; G,P=s.solve0(t); return place(t)@Matrix.Translation(-P['Hips'])
-        def solve0(s,t):
-            k=round(t*2400)
-            if k not in s.m0:
-                hd=s.k.pop('hands'); s.m0[k]=X.Actor.solve(s,t); s._memo.pop(k,None); s.k['hands']=hd
-            return s.m0[k]
-    def DR(a,t,v,sx=1):
-        q=place(t).to_3x3().inverted()@V(v); return V((sx*q.x,-q.y,q.z))          # a direction in the room, as shots.hands wants it
-    a=Cat.__new__(Cat); a.m0={}; hh=SH.hands(L=SH.H(tuple(HD+V((.02,.17,.12))),dir=lambda t:DR(a,t,(-.05,-1,-.10)),palm=lambda t:DR(a,t,(0,-.1,-1)),grip=26,world=True,pole=(.5,-.5,.5)),R=SH.H(tuple(HD+V((-.20,.13,-.04))),dir=lambda t:DR(a,t,(.35,-1,.1),-1),palm=lambda t:DR(a,t,(1,.2,.2),-1),grip=30,world=True,pole=(.5,-.5,-.5)))
-    X.Actor.__init__(a,h,'77_02',at=(0,0),yaw=0,t0=1.,time=.05,pin=True,floor=False,post=SH.curl,hands=hh); v=a.c.sample(a.ct(0))[1][0]@np.array([0,-1,0]); a.turn=-(math.atan2(v[1],v[0])+pi/2); a._memo.clear(); a.d=dict(face=dict(blink=1.,smile=.8,flat=[(0,.25),(2.9,.25),(3.0,.6),(3.15,.25)],perk=0.),blinks=[])
-    a.bake(fr); face(h,a.d,fr,[],'m',T); R.A['m']=a; SL.Weep(R,a,cry=.12,snot_=0.,hang=.02,floor=0.)
-    tl=SL.Tubes('tail',1,30,cat.skin(),14)
-    def tail(t):
-        u=np.linspace(0,1,30); G,P=a.solve(t); W=a.world(t); p0=np.array(W@(P['Hips']+G['Hips']@(V(h.tailroot)-a.head['Hips']))); an=np.radians(20-205*u); cx,cy=FX+.10,FY+.02; rx,ry=.62,.56; e=np.stack([cx+rx*np.cos(an),cy+ry*np.sin(an),np.full(30,.10)+.02*np.sin(u*5)],1); k=np.clip(u/.22,0,1)[:,None]; k=k*k*(3-2*k); e=p0*(1-k)+e*k; e[:,2]+=.05*np.sin(np.pi*np.clip(u/.25,0,1)); w=np.clip((u-.80)/.2,0,1); e[:,1]+=w*.05*np.sin(t*2.2); tl.set(e,.026*(1-.66*u)*np.minimum(1,(1-u)*14+.2))
-    R.tick.append(tail)
-    hd=DL.Whole(DL.keep('head'),lambda t:Matrix.Translation(HD)@RO(math.radians(168),4,'Z')@RO(math.radians(-84),4,'X'),head=True); hd.d=dict(face=dict(grin=[(0,.95)]),blinks=[]); hd.bake(fr); face(hd.p,hd.d,fr,[],'p',T); R.A['p']=hd
 def build(shot,mode,frames):
     bpy.ops.wm.read_factory_settings(use_empty=True); addon_utils.enable('cycles')
-    import base, office as O, gear as G, actor as X, slime as SL, cat, food as FD, deal as DL, man as MN, setpieces as SPb
+    import base, office as O, gear as G, actor as X, slime as SL, cat, food as FD, deal as DL, man as MN, setpieces as SPb, wash as WS, pancakeman as PM
     O.put=lambda *a,**k:None                                     # the two potted plants came from Poly Haven; the room does without
     base.reset(); FD.reset(); K_=SPb.bill(.17,.074); [k.co.__setitem__(0,k.co.x-.085) for k in K_.data.vertices]; FD._c.update({('bill',i):K_.data for i in range(6)}); K_.location=(0,9,-9); sc=bpy.context.scene; q_=QUALITY[mode]; sc.render.fps=FPS; N=round(shot['s']*FPS); fr=list(range(0,N+2)) if frames is None else sorted({f+d for f in frames for d in(-1,0,1)}); T=lambda f:(f-1)/FPS; vo=list(shot.get('vo',[])); sid=shot['id']; R=Cam(); foc={}; A=R.A={}; R.tick=[]; SH.R_['A']=A
     # ---- the place
-    M=O.pal(); O.world(shot.get('rot',O_ROT)); O.shell(M); O.lights()
-    if not shot.get('heap'): DL.table(M)
-    who=shot.get('who',{}); ch=shot.get('chairs',[])
-    if 'm' in who or 'm' in ch: O.chair(M,(who.get('m',{}).get('at',(-2.84,0))[0]-.26,0,0),90)
-    if 'p' in who or 'p' in ch: O.chair(M,(.02,0,0),-90)
-    if shot.get('heap'): O.chair(M,(-3.10,0,0),90); heap(R,M,fr,T)
+    who=shot.get('who',{}); ch=shot.get('chairs','mp')
+    if shot.get('set')=='lot': WS.lot(shot.get('plot',True)); M=None
+    else:
+        M=O.pal(); O.world(shot.get('rot',O_ROT)); O.shell(M); O.lights(); DL.table(M)
+        if 'm' in ch: O.chair(M,(who.get('m',{}).get('at',(-2.84,0))[0]-.26,0,0),90)
+        if 'p' in ch: O.chair(M,(.02,0,0),-90)
     # ---- the cast
     for w,d_ in who.items():
         d_.setdefault('blinks',auto_blinks(sid,w,shot['s'])); h=make(w,d_); kw={x:d_[x] for x in('time','t0','look','lean','floor','z','root','hands','pin','path','plant','fling') if d_.get(x) is not None}
         if d_.get('z',0)<-.2: kw['post']=SH.sit
+        if 'float' in d_: kw['root']=(lambda a_,b_:lambda t:V(a_(t))+(V(ev(b_,t)) if b_ else V()))(d_['float'],d_.get('root'))
         if isinstance(kw.get('lean'),list): kw['lean']=(lambda k:lambda t:(ev(k,t)[0]+.7*math.sin(t*1.7),ev(k,t)[1]))(kw['lean'])
         if isinstance(kw.get('lean'),(int,float)): kw['lean']=(lambda k:lambda t:(k+.6*math.sin(t*1.7),0))(kw['lean'])
         a=X.Actor(h,d_['clip'],at=d_.get('at',(0,0)),yaw=d_.get('yaw',0),**kw); v=a.c.sample(a.ct(0))[1][0]@np.array([0,-1,0]); a.turn=-(math.atan2(v[1],v[0])+math.pi/2); a._memo.clear(); a.d=d_; A[w]=a
@@ -105,11 +71,14 @@ def build(shot,mode,frames):
         if w not in who: continue
         d_=a.d; h=a.p; a.bake(fr); face(h,d_,fr,vo,w,T)
         for hnd,what in d_.get('hold',{}).items():
-            o=DL.PROPS[what]()
+            o=WS.PROPS[what]()
             for f in fr: key(o,a.grip(hnd,T(f)),f)
-        if w in 'az':
+        for i,(p_,r_,sd) in enumerate(shot.get('gobs',{}).get(w,[])): o=SL.splat(V(h.sk_mouth)+V(p_),(p_[0]*6,-1,.15),r_,sd); bpy.context.view_layer.update(); h.rigid('Head',[o],f'gob{i}')
+        if w in shot.get('goo',{}):
+            ms={m for o in h.parts.values() for m in o.data.materials if m and m.node_tree and 'Principled BSDF' in m.node_tree.nodes and not any(x in m.name.lower() for x in('eye','teeth','tongue','snot'))}; PM.goo(list(ms),(.42,.52,.05),.10,shot['goo'][w],fr,T,seed=len(w)+ord(w)%5)
+        if w in 'az' and M and d_.get('z',0)<-.2 or 'own' in d_:
             c=O.chair(M,(0,0,0))
-            for f in fr: Wd=a.world(T(f)); key(c,Matrix.Translation((Wd.translation.x,Wd.translation.y,(d_.get('z',0)-SH.SEAT)))@Matrix.Rotation(Wd.to_euler().z,4,'Z')@Matrix.Translation((0,.24,0)),f)
+            for f in fr: Wd=a.world(T(f)); key(c,Matrix.Translation((Wd.translation.x,Wd.translation.y,(d_.get('z',0)-SH.SEAT)+(V(d_['float'](T(f))).z if 'float' in d_ else 0)))@Matrix.Rotation(Wd.to_euler().z,4,'Z')@Matrix.Translation((0,.24,0)),f)
         if d_.get('lose'):
             tl=d_['tl']; k=d_['lose']; f0=round(tl*FPS)+1
             if f0 not in fr: a.bake([f0])
@@ -129,7 +98,9 @@ def build(shot,mode,frames):
         d_=dict(shot[nm]); d_['blinks']=[]; h=MN.man(d_['lost']) if nm=='bust' else DL.keep('head')
         if d_.get('sweat'): sweat(h)
         a=DL.Whole(h,d_['M'],nm=='head'); a.d=d_; a.bake(fr); face(h,d_,fr,vo,'p',T); A['p']=a
-    if 'm' in A and not shot.get('heap'): SL.Weep(R,A['m'],floor=0.,cry=.12,snot_=0.,hang=.02)
+    if 'm' in A and M: SL.Weep(R,A['m'],**dict(dict(floor=SH.TZ,cry=.12,snot_=0.,hang=.02),**shot.get('weep',{})))
+    for i,s_ in enumerate(shot.get('sheets',[])): b=s_['b']; SL.Sheet(R,*b,s_['z'],s_['res'],s_['h'],m=WS.pond(),name=f'sheet{i}')
+    for c_ in shot.get('curtain',[]): WS.Curtain(R,c_)
     for w,a in A.items():
         if w in 'mpaz': foc[w]={f:a.mouth(T(f)) for f in fr}
     if 'pupil' in shot:
@@ -141,7 +112,7 @@ def build(shot,mode,frames):
     for i,(t0,p,n,sp,up,*sl) in enumerate(shot.get('bills',[])): FD.debris(fr,T,t0,p,{'bill':n},seed=3+i,speed=sp,up=up,spread=.40 if sl else .16,big=1.25,slow=sl[0] if sl else 1.)
     # ---- the things
     for k_,fn,o_ in shot.get('props',[]):
-        o=DL.PROPS[k_](); mv_=False; first=None
+        o=WS.PROPS[k_](); mv_=False; first=None
         for f in fr:
             t=T(f); m=fn(t,R)
             if first is None: first=m.copy(); key(o,m,f)

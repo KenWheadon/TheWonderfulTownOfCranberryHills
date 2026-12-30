@@ -106,7 +106,8 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Brass cash register with a flag, a receipt of any length, umbrellas that open, a shirt on a hanger, a shop mannequin | `shop.register`, `shop.receipt`, `shop.umbrella`, `shop.shirt`, `wear.dummy` | how-do-i-look |
 | One enormous tear, and the flood that comes out of it | `shop.tear`, `shop.Flood` | how-do-i-look |
 | A poster that curls, comes off and falls; a boombox whose lights keep time, on the ground or on the Snail | `place.Poster`, `place.Boombox` | shrimp-dance |
-| THIS TABLE FOR SALE sign, fat gold pen, gold case of money, bundle of notes, waiting ticket, clipboard and biro | `deal.py` | off-the-table |
+| Offer card that stands up, FOR SALE and SOLD lamp, negotiator's name plate, the Zebra's house at table size, his front garden without the house | `wash.py` | off-the-table |
+| Gold case of money, bundle of notes, fat gold pen, waiting ticket, clipboard and biro | `deal.py` | off-the-table |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -130,7 +131,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Very serious food show: koto, flute, strings and a polite bassoon, made in code | hold-the-pastrami |
 | Runway strut with a four on the floor beat, vibraphone waltz, surf guitar for a snail, made in code | how-do-i-look |
 | Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
-| Smug boardroom jazz: walking bass, finger snaps, vibraphone and a trumpet with a plunger, one beat all through the film, made in code | off-the-table |
+| Smug boardroom jazz: walking bass, finger snaps, vibraphone and a trumpet with a plunger, and a very sad string section for the crying, made in code | off-the-table |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
 | Bossa nova | loose-change |

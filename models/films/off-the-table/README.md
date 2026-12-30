@@ -1,8 +1,8 @@
 # Off the Table
 
-Business Meh, a giant hairless cat in a suit, is selling his boardroom table. Everything Gold Suit Man puts on the table, he pushes off it, while his assistant takes the minutes: the offer is off the table, the money is off the table, and in the end the table is off the table.
+Business Meh, a giant hairless cat in a suit, is selling a lamp, and the Zebra, whose lamp it is, sends in a negotiator. Every offer stops one foot short of his paws. He will wave his arms about, but he will not reach, so he cries, and what comes out of his face washes the offer off the table. The other side has never seen anyone bargain this hard.
 
-A light preview for notes, not published yet. Watch it here: [off-the-table-preview.mp4](off-the-table-preview.mp4), 1:39 with the end card, 768x432. The full version has not been rendered.
+This is the second version, written again from the start after notes on the first. A light preview, not published yet. Watch it here: [off-the-table-preview.mp4](off-the-table-preview.mp4), 1:53 with the end card, 768x432. The full version has not been rendered.
 
 ## Set it up
 
@@ -18,7 +18,8 @@ python film.py board --shot S01
 - Voice recordings: [`vo/`](vo/), one file per line, the assistant's made by [`voices.py`](film/voices.py)
 - Word timings for lip sync: [`words.json`](film/words.json)
 - Notes from the build: [`film/README.md`](film/README.md)
-- The table, the sign, the pen, the case of money, and the loose parts of Gold Suit Man: [`deal.py`](film/deal.py)
+- The offer, the lamp, the name plate, the Zebra's house, the slime running over the edge, and the front garden: [`wash.py`](film/wash.py). The gold case of money: [`deal.py`](film/deal.py)
+- Lines cut or joined from older recordings: [`cuts.py`](film/cuts.py)
 - Motion capture clips (CMU): 77_02, and 07_01 and 88_06 so that the shared cast code loads
 - No Poly Haven downloads, and no recorded sound effects: [`mix.py`](film/mix.py) makes every sound and all the music
 
@@ -26,11 +27,10 @@ python film.py board --shot S01
 
 | Character | Lines | Voice |
 |---|---|---|
-| Business Meh's assistant | `a0` to `a12` | Kokoro `af_river+bf_lily`, speed 0.92, pitch +1.5, `a12` at 0.84. A little lower and slower than her entry in VOICES.md, to match the pitch of her ElevenLabs voice in Business Meh. |
-| Business Meh | `m1`, `m13` | his own ElevenLabs recordings from [Business Meh](../business-meh/) |
-| Gold Suit Man | `p1` to `p4`, and `pe` and `pg`, one recording cut in two | his own ElevenLabs recordings from [Business Is Good](../business-is-good/) |
-
-The Zebra is in it and does not say a word.
+| Business Meh's assistant | `a0` to `a9` | Kokoro `af_river+bf_lily`, speed 0.92, pitch +1.5. A little lower and slower than her entry in VOICES.md, to match the pitch of her ElevenLabs voice in Business Meh. |
+| Business Meh | `m1` to `m12`, `m2o`, and his crying `m5a`, `m5b` | his own ElevenLabs recordings from [Business Meh](../business-meh/); `m2o`, `m5a` and `m5b` are pieces of them |
+| Gold Suit Man | `p1` to `p4` | his own ElevenLabs recordings from [Business Is Good](../business-is-good/) |
+| The Zebra | `z4`, `z14`, `z21`, `zl`, `zh` | his own ElevenLabs recordings from [Nobody in My House](../nobody-in-my-house/). "That's my lamp" and "Where's my house?" are each put together from "That's my house" and "Where's my lamp?" |
 
 ## Credits
 
@@ -43,37 +43,41 @@ Everything else is in [CREDITS.md](../../CREDITS.md).
 
 ## Shots
 
-30 shots, 96 seconds, and an end card of 3 seconds.
+34 shots, 110 seconds, and an end card of 3 seconds.
 
 | Shot | Name | Seconds | What happens |
 |---|---|---|---|
-| S01 | For sale | 3.0 | The boardroom. Business Meh, a giant hairless cat, at one end of a small table. Gold Suit Man at the other. The assistant takes the minutes. "Good morning." |
-| S02 | The sign | 2.5 | THIS TABLE FOR SALE. "This table is for sale." |
-| S03 | Business is good | 2.5 | The customer: a gold suit, disco glasses, pointed teeth. "Business is good!" Behind him, the Zebra is next. |
-| S04 | In other words | 2.1 | The assistant translates. "He would like to buy it." |
-| S05 | Business | 2.4 | Business Meh considers it. "Business." |
-| S06 | The floor | 2.9 | It goes into the minutes. "Mister Meh has the floor." |
-| S07 | An offer | 3.1 | He slides a gold pen across. "There is an offer on the table." |
-| S08 | The pen | 5.9 | He looks at the pen. He looks at the man. One paw comes up. He pushes it, slowly, to the edge, and never looks away. Tink. |
-| S09 | Off | 2.4 | That is clear enough. She writes it down. "The offer is off the table." |
-| S10 | Still good | 2.2 | The smile holds. "Business is good." |
-| S11 | Money | 2.7 | THUMP. A gold case full of money, open, at his end. "There is money on the table." |
-| S12 | So far | 4.2 | Business Meh wants to push it. It is three feet away. He holds out one limp arm for about an inch, and gives up. "Meh." |
-| S13 | So helpful | 2.7 | He is a helpful man. He slides the money the whole way over. "Business is good!" |
-| S14 | The money | 2.3 | One push. CRASH. He never looks away. |
-| S15 | Off again | 2.6 | Money comes down like snow. "The money is off the table." |
-| S16 | Meh | 1.9 | "Meh." |
-| S17 | The price | 2.4 | She translates again. "That will cost you an arm." |
-| S18 | An arm | 2.9 | He looks at his arm. He looks at the cat. Pop. Behind him, the Zebra looks at his own. |
-| S19 | On the table | 2.7 | The arm lands on the table and drums its fingers. Business Meh looks at it. Here comes the paw. |
-| S20 | Holding on | 4.6 | It will not let go of the edge. He lifts the fingers with one claw. One. Two. Three. Four. |
-| S21 | And a leg | 1.7 | "And a leg." |
-| S22 | Payment | 3.0 | A leg. Swat. The other leg. Swat. The other arm. Swat. He is not even looking. |
-| S23 | Everything | 3.0 | THUMP. What is left of him lands on the table, very pleased. The chair is empty. "Everything is on the table." |
-| S24 | The tablecloth trick | 2.8 | One quick pull. The body goes. The head has not noticed yet. Then it drops. |
-| S25 | All he has left | 3.4 | A head on a table. "Business... is good." Behind him, the Zebra, still in his chair, rolls quietly out of the building. |
-| S26 | The eyes | 2.0 | His pupils open, all the way. |
-| S27 | The edge | 7.6 | He pushes the head, very slowly, to the edge. It stops. He takes his paw away. Nobody breathes. "Business is..." Tap. From the floor: "...good." |
-| S28 | The table | 5.6 | One thing is left: the sign. Off it goes. "The table... is off the table." |
-| S29 | Where did he go? | 2.4 | He is gone. Something heavy lies down on something expensive. The assistant looks over the edge. |
-| S30 | The floor | 6.0 | From above: the pen, the money, two arms, two legs, a gold suit. On top of all of it, curled up around the head, Business Meh is asleep, purring. "Mister Meh has the floor." |
+| S01 | Good morning | 4.2 | A boardroom. Business Meh, a giant hairless cat in a suit, is explaining something to nobody in particular, with his arms. His assistant has a lamp. "Good morning, Business Meh." "Business." |
+| S02 | For sale | 1.7 | The lamp on the table. It has a price tag: FOR SALE. |
+| S03 | Anybody with a lamp | 2.9 | The Zebra, in from the street. "You see anybody with a lamp?" |
+| S04 | It is for sale | 2.95 | The lamp could not be easier to see. Nobody moves. "It's for sale." |
+| S05 | That is my lamp | 2.1 | "That's my lamp." |
+| S06 | Then make an offer | 2.3 | "Then make an offer." |
+| S07 | Business is good | 3.1 | The Zebra steps aside, and Gold Suit Man rolls in on the best chair. "BUSINESS IS GOOD!" |
+| S08 | The negotiator | 2.9 | He puts down a name plate: NEGOTIATOR, for the Zebra. "The Zebra has a negotiator." |
+| S09 | The two sides | 3.4 | The two sides open. "Business." "Business is good." |
+| S10 | An offer on the table | 3.4 | An offer slides down the table and stops one foot in front of him: $20. "There is an offer on the table." |
+| S11 | Ooh | 2.0 | He is delighted. "Ooh!" His arms go up. |
+| S12 | One foot | 4.2 | DISTANCE TO OFFER: 1 FOOT. One arm comes up by about an inch, hangs there and gives up. "Aaah... it's so FAR!" |
+| S13 | His eyes | 2.6 | His enormous crusty eyes fill up. His lip goes. |
+| S14 | He cries | 5.3 | He sobs. Snot reaches the table in strings, a booger bubble grows as big as his head and bursts, and the slime starts to spread, past the offer. |
+| S15 | Off the table | 4.8 | The slime picks up the offer, carries it to the edge and pours it over. "The offer is off the table." |
+| S16 | A hard bargainer | 3.3 | The other side has never seen anyone bargain this hard. They look at each other. "Business... is good." |
+| S17 | Money on the table | 3.05 | A gold case full of money slides in and stops in the same place. "There is money on the table." |
+| S18 | Arms | 3.75 | His arms go everywhere except towards the money. "And I have ARMS... but I don't WANNA!" |
+| S19 | The money goes | 4.8 | More comes out than last time. It runs over the edge like a waterfall and takes the money with it, case and all. |
+| S20 | The money is off | 2.7 | His assistant is wearing some of it. The lamp is fine. "The money is off the table." |
+| S21 | One thing left | 2.2 | Gold Suit Man looks at the Zebra. The Zebra knows what this means. |
+| S22 | A house on the table | 3.6 | The Zebra's house lands on the table, lights on. "There is a house on the table." |
+| S23 | That is my house | 2.1 | "That's my house." |
+| S24 | Another zip code | 2.8 | DISTANCE TO HOUSE: 1 FOOT, 4 INCHES. "It's in another ZIP CODE!" |
+| S25 | Everything comes out | 2.8 | Then it all comes out at once, from both eyes and both nostrils. |
+| S26 | The flood | 3.6 | The slime takes the room. Everybody slides away in their chairs, and the house goes over the edge. "Business is good!" |
+| S27 | Back on the table | 3.6 | Silence. The slime is up to the table now. And here comes the offer. "The offer is back on the table." |
+| S28 | Like a ship | 3.6 | Then the money. Then the house, like a ship coming in. |
+| S29 | Directly in his hands | 3.0 | It all bumps into his paws. The crying stops, as if switched off. "Business." |
+| S30 | Thank goodness | 3.1 | The deal is done. The assistant floats over with the lamp. "Oh, thank goodness." |
+| S31 | Negotiating | 3.7 | He explains it to everybody, with his arms. "And THAT... is called negotiating." |
+| S32 | Home | 4.3 | The Zebra comes home with his lamp. He is very happy. He puts out a hand for the front door. |
+| S33 | A bare rectangle | 2.5 | The path, the letter box, the front steps, the doormat, and a bare rectangle. |
+| S34 | Where is my house | 3.3 | He turns to us, with his lamp. "Where's my house?" |

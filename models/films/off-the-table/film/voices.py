@@ -4,21 +4,18 @@ import sys,os,json,re,subprocess,numpy as np,warnings; warnings.filterwarnings('
 W=os.path.expanduser('~/w/'); A=os.path.expanduser('~/w/voice/')
 AS=dict(v='af_river+bf_lily',s=.92,p=1.5)
 L={
- 'a0':(AS,"Good morning."),
- 'a1':(AS,"This table is for sale."),
- 'a2':(AS,"He would like to buy it."),
- 'a3':(AS,"Mister Meh has the floor."),
+ 'a0':(AS,"Good morning, Business Meh."),
+ 'a1':(AS,"It's for sale."),
+ 'a2':(AS,"Then make an offer."),
+ 'a3':(AS,"The Zebra has a negotiator."),
  'a4':(AS,"There is an offer on the table."),
  'a5':(AS,"The offer is off the table."),
  'a6':(AS,"There is money on the table."),
  'a7':(AS,"The money is off the table."),
- 'a8':(AS,"That will cost you an arm."),
- 'a9':(AS,"And a leg."),
- 'a10':(AS,"Everything is on the table."),
- 'a11':(AS,"The table... is off the table."),
- 'a12':(dict(AS,s=.84),"Mister Meh has the floor."),
+ 'a9':(AS,"There is a house on the table."),
+ 'a8':(AS,"The offer is back on the table."),
 }
-OLD={'m1':"Business.",'m13':"Meh.",'p1':"BUSINESS IS GOOD!",'p2':"Business is good.",'p3':"Business is good.",'p4':"Business... is good.",'p6':"",'p7':"",'p9':"",'pa':"",'pb':"",'pd':""}
+OLD={'m1':"Business.",'m2o':"Ooh!",'m3':"Aaah... it's so FAR!",'m9':"And I have ARMS... but I don't WANNA!",'m12':"It's in another ZIP CODE!",'m6':"Business.",'m10':"And THAT... is called negotiating.",'p1':"BUSINESS IS GOOD!",'p4':"Business... is good.",'p2':"Business is good!",'p3':"Business is good.",'z21':"You see anybody with a lamp?",'zl':"That's my lamp.",'z4':"That's my house.",'z14':"Oh, thank goodness.",'zh':"Where's my house?"}
 def main(only=None):
     from kokoro_onnx import Kokoro
     k=Kokoro(A+'kokoro-v1.0.onnx',A+'voices-v1.0.bin'); wj=W+'film/words.json'; J=json.load(open(wj))

@@ -25,8 +25,8 @@ level=lambda a:a/np.sqrt(np.mean(a[abs(a)>.03*abs(a).max()]**2))*.17
 for s in SHOTS:
     for n,t in s.get('vo',[]):
         a=level(clear(load('vo/'+n))); g=1.
-        if n=='pg': a=level(room(filt(a,120,1500)+.10*a,.7,.35,90,1200)); g=.95           # from the floor, face down
-        if n=='a12': g=.92                                                                # nobody wants to wake him
+        if n[:2]=='m5': a=np.tanh(a*1.6)*.75; g=1.15*(1 if s['id']!='S25' else .8)            # crying is not a line, but it should be heard
+        if n in('p2','m2o'): g=1.3
         SP.append((n,T(s['id'],t),T(s['id'],t)+len(a)/SR)); put(vo,fade(room(a,.35,.05,300,4000),.004,.05),T(s['id'],t),g,{'m':-.12,'p':.12}.get(n[0],0.))
 # ---- effects
 def tok(t,g=.4,f=520,pan=0.): d=.16; x=X(d); put(fx,fade(room(np.sin(2*pi*f*x)*np.exp(-x*55)+.5*np.sin(2*pi*f*2.7*x)*np.exp(-x*90)+.4*filt(noise(d),500,4000)*np.exp(-x*120),.4,.15),.0006,.03),t,g*.5,pan)
@@ -75,39 +75,63 @@ def purr(a,z,g):
     """2.6 seconds in and out, the way he breathes in the picture"""
     d=z-a; x=X(d); t=x; br=np.sin(2*pi*t/2.6); rate=25+2*br; p=np.cumsum(rate)/SR; s=np.exp(-((p%1)*9)); n_=noise(d)[:len(x)]; w=band(s-s.mean(),150,110)*1.4+band(s-s.mean(),420,230)*1.5+band(s-s.mean(),950,350)*.6+filt(n_,250,1700)*s*.32; e=.42+.58*np.abs(np.sin(pi*t/2.6)); return w/loud(w)*e*g
 def heart(t,g): [put(fx,fade(np.sin(2*pi*np.cumsum(78*np.exp(-X(.2)*8)+48)/SR)*np.exp(-X(.2)*15),.004,.05),t+q,g*k) for q,k in((0,1),(.17,.7))]
-loop(0,E('S28'),hum,.011,.3,.5)
-# good morning
-pencil(T('S06',2.05),E('S06')); tink(T('S03',1.62),.10,3900,.2)
-scrape(T('S07',.38),T('S07',1.33),.10,1200,6500,70,.05); tink(T('S07',1.33),.10,3300,-.2)
-for a,z,g in((1.55,2.35,.07),(2.75,3.45,.085),(3.75,4.52,.095)): scrape(T('S08',a),T('S08',z),g,900,5500,46)
-swish(T('S08',1.0),.10,.4,-.2); tok(T('S08',1.5),.06,300,-.2); tink(T('S08',4.90),.55); tink(T('S08',5.06),.28,2780); tink(T('S08',5.17),.14,2900)
-tink(T('S10',.42),.16,4100,.2)
-thud(T('S11',.27),.30,120,.15); knock(T('S11',.27),.22,150,.15); jingle(T('S11',.27),12,.30,.4,.15); [tok(T('S11',q),.12,1500,.15) for q in(.02,.10)]
-creak(T('S12',.75),T('S12',1.45),46,.05,-.2); slide(T('S12',2.08),.42,640,230,.045); slapw(T('S12',2.50),.22,-.2,170)
-scrape(T('S13',.35),T('S13',1.10),.15,120,1900,30); knock(T('S13',1.10),.10,170,-.15); jingle(T('S13',1.10),6,.14,.25)
-swish(T('S14',.05),.25,.35,-.2); slapw(T('S14',.52),.20,-.1); scrape(T('S14',.55),T('S14',1.10),.17,120,2400,34); crash(T('S14',1.44),.42); paper(T('S14',1.45),.85,.05)
-paper(T('S15'),2.6,.045)
-[drip(T('S18',q),.03,.2) for q in(.62,)]; squeak(T('S18',1.45),T('S18',1.72),520,900,.06,.2); pop(T('S18',1.72),.30)
-thud(T('S19',.30),.13,150,-.1); slapw(T('S19',.30),.35,-.1)
-t_=T('S19',.62)
-while t_<T('S19',2.62): [tok(t_+.046*i,.13*(1 if t_<T('S19',1.6) else .8),430+40*i,-.1) for i in range(4)]; t_+=1/2.6
-swish(T('S19',1.2),.18,.35,-.2); squeak(T('S19',1.75),T('S19',2.68),300,360,.045)
-[slapw(T('S20',.02+.03*i),.10,-.1,300) for i in range(2)]
-for i,q in enumerate((1.05,1.75,2.45,3.25)): pop(T('S20',q),.07+.015*i); squeak(T('S20',q-.10),T('S20',q),640+90*i,800+110*i,.03)
-slide(T('S20',3.67),.36,900,330,.03); thud(T('S20',4.06),.15,130,-.1)
-for q0,q1,p in((.02,.62,-.1),(.82,1.40,0.),(1.60,2.18,-.1)): swish(T('S22',q0),.35,.22,.2); knock(T('S22',q0+.24),.19,150+30*p,-.1); swish(T('S22',q1-.10),.5,.14,-.2); slapw(T('S22',q1),.85,-.1,300); thud(T('S22',q1+.44),.14,110,.0)
-swish(T('S23',.0),.4,.36); knock(T('S23',.42),.30,112); thud(T('S23',.42),.26,95); [knock(T('S23',.42+q),k,130) for q,k in((.21,.09),(.42,.04))]
-d=.20; w=filt(noise(d),700,8000)*np.sin(pi*(X(d)/d)**.6)**2; put(fx,w/loud(w),T('S24',.86),.22,-.1); lay(fade(room(filt(noise(.12),900,8000)*np.exp(-X(.12)*60),.5,.3),.0005,.03),T('S24',1.02),.20); thud(T('S24',1.42),.12,95)
-slide(T('S24',1.56),.36,980,420,.022)
-for q,g in((1.93,.24),(2.17,.12),(2.41,.05)): knock(T('S24',q),g,330); tok(T('S24',q),g*1.2,720,-.1)
-[drip(T('S25',q),.028,.1) for q in(.30,2.72,3.05)]; wheels(T('S25',.85),E('S25'),.050)
-[heart(T('S26',q),.20) for q in(.15,.85,1.45)]; heart(T('S27',.2),.16)
-squeak(T('S27',1.05),T('S27',2.6),250,290,.05); squeak(T('S27',2.8),T('S27',3.7),270,340,.06); scrape(T('S27',1.05),T('S27',2.6),.05,200,1500,22); scrape(T('S27',2.8),T('S27',3.7),.06,200,1700,24); [tok(T('S27',3.70+q),g,260,-.1) for q,g in((0,.16),(.29,.09),(.57,.05))]
-tok(T('S27',6.21),.34,620,-.1); slapw(T('S27',6.21),.16,-.1); slide(T('S27',6.38),.40,760,300,.022); thud(T('S27',6.80),.24,125); knock(T('S27',6.80),.08,300)
-swish(T('S28',.6),.12,.4,-.2); tok(T('S28',1.27),.10,420,-.2); scrape(T('S28',1.35),T('S28',2.65),.085,250,2600,30,-.15); knock(T('S28',2.98),.17,420,-.1); knock(T('S28',3.06),.07,520,-.1)
-# he lies down on it, all of it
-creak(T('S29',.05),T('S29',.55),38,.07,-.2); thud(T('S29',.62),.20,80,-.1); jingle(T('S29',.64),26,.30,.7); paper(T('S29',.6),1.2,.05); [thud(T('S29',q),g,90,-.1) for q,g in((.95,.13),(1.28,.10))]; jingle(T('S29',1.28),12,.18,.5); squeak(T('S29',1.45),T('S29',1.62),420,520,.03)
-PZ=TOTAL+END-.25; put(fx,fade(purr(T('S29',1.7),PZ,1.),.5,.6)*np.interp(X(PZ-T('S29',1.7)+1)[:len(X(PZ-T('S29',1.7)))]+T('S29',1.7),[T('S30'),T('S30',3.2),T('S30',4.2)],[.085,.085,.14]),T('S29',1.7),1.,-.05); paper(T('S30',.1),.6,.02)
+def gurgle(a,z,g,f=260,pan=-.15,n=26):
+    """slime on the move: a lot of thick bubbles, one after another"""
+    d=z-a; w=np.zeros(int(d*SR)+SR); t=0.
+    while t<d-.05: e=rng.uniform(.05,.16); f0=f*rng.uniform(.6,2.2); x=X(e); v=np.sin(2*pi*np.cumsum(f0*(1+1.1*x/e))/SR)*np.sin(pi*x/e)**1.4*rng.uniform(.25,1); i=int(t*SR); w[i:i+len(v)]+=v; t+=rng.exponential(1/n)
+    w=w[:int(d*SR)]; q=filt(noise(d),120,900)[:len(w)]*(.6+.4*np.sin(2*pi*2.3*X(d)[:len(w)])); w=w/loud(w)+.5*q/loud(q); put(fx,fade(w/loud(w),.15,.2),a,g,pan)
+def pour(a,z,g,lo=250,hi=3200,pan=-.1,i=.3,o=.4):
+    d=z-a; q=filt(noise(d),lo,hi); q*=1+.35*np.interp(np.arange(len(q)),np.arange(0,len(q)+2000,1500)[:len(q)//1500+2],rng.normal(size=len(q)//1500+2)); put(fx,fade(q/loud(q),i,o),a,g,pan)
+def splat(t,g,f=300,pan=-.1): d=.35; x=X(d); lay(fade(room(filt(noise(d),200,2600)*np.exp(-x*20)*(.6+.4*np.sin(2*pi*31*x))+.9*np.sin(2*pi*np.cumsum(f*np.exp(-x*9)+70)/SR)*np.exp(-x*15),.35,.12),.001,.08),t,g,pan)
+def blow(a,z,f0,f1,g,pan=-.1): d=z-a; x=X(d); u=x/d; f=f0*(f1/f0)**u; p=np.cumsum(f)/SR; w=(np.sin(2*pi*p)+.4*np.sin(4*pi*p))*(.55+.45*np.sin(2*pi*(17+9*u)*x)); put(fx,fade(w/loud(w)*(.4+.6*u),.05,.01),a,g,pan)
+def sniff(t,g,d=.35,pan=-.15): x=X(d); n_=filt(noise(d),700,4200)*np.sin(pi*(x/d)**1.6)**1.5*(.55+.45*np.sign(np.sin(2*pi*34*x))); put(fx,fade(n_/loud(n_),.02,.02),t,g,pan)
+def boing(t,g,f=180,pan=0.): d=.5; x=X(d); put(fx,fade(np.sin(2*pi*np.cumsum(f*(1+.35*np.sin(2*pi*13*x)*np.exp(-x*6)))/SR)*np.exp(-x*7),.002,.08),t,g,pan)
+def horn(t,d,g,pan=.1): x=X(d); w=sum(np.sin(2*pi*f*k*x+k)/k for f in(116.5,147.) for k in range(1,9)); w=filt(w,90,1500); put(fx,fade(room(w/loud(w),1.8,.5),.12,.35),t,g,pan)
+def bell(t,g,f=1180,pan=.1): lay(fade(ring((f,f*2.0,f*2.76,f*5.4),1.6,3.4,[1,.6,.5,.25]),.0006,.4),t,g,pan)
+def wave(a,z,g): d=z-a; x=X(d); q=filt(noise(d),60,2400)*np.sin(pi*np.minimum(1,x/d)**.7)**1.2; lay(fade(q,.2,.4),a,g)
+def birds(a,z,g):
+    t=a
+    while t<z-.4: f=rng.uniform(2600,4300); p=rng.uniform(-.7,.7); [put(fx,fade(np.sin(2*pi*np.cumsum(f*(1+.18*np.sin(pi*X(.09)/.09+k)))/SR)*np.sin(pi*X(.09)/.09),.005,.01),t+.13*k,g*rng.uniform(.5,1),p) for k in range(rng.integers(2,5))]; t+=rng.uniform(.5,1.3)
+loop(0,E('S31'),hum,.010,.3,.1)
+# good morning, and the lamp
+[swish(T('S01',q),.10,.22,-.35) for q in(.15,.55,1.0,1.45,2.6,3.0,3.45)]; tink(T('S02',.22),.30,2650); tink(T('S02',.34),.14,3500)
+[tok(T('S03',q),.22,190,.25) for q in(.08,.40,.72)]; jingle(T('S03',.05),9,.18,.8,.25); swish(T('S03',.95),.12,.25,.1)
+swish(T('S05',.10),.22,.25,.15); jingle(T('S05',.30),4,.12,.25,.2)
+wheels(T('S07',.0),T('S07',.85),.05); knock(T('S07',.86),.20,120,.15); swish(T('S07',.95),.2,.25,.15)
+swish(T('S08',.02),.2,.18); knock(T('S08',.22),.40,170); tink(T('S08',.26),.18,2000)
+[swish(T('S09',q),.10,.22,p) for q,p in((.2,-.3),(.6,-.3),(1.0,-.3),(1.7,.3),(2.2,.3),(2.7,.3))]
+# the offer
+paper(T('S10'),.9,.05,.1); scrape(T('S10',.04),T('S10',1.0),.10,1400,6800,60,0.); tok(T('S10',1.03),.16,620)
+swish(T('S11',.35),.22,.2,-.1); [tink(T('S11',1.1+.07*i),.07,2600+500*i) for i in range(4)]
+creak(T('S12',.85),T('S12',1.5),46,.05,-.15); slide(T('S12',3.02),.36,560,200,.05); slapw(T('S12',3.42),.24,-.1,170)
+gurgle(T('S13',.5),T('S13',2.6),.035,420,-.1,14); [drip(T('S13',q),.05,p) for q,p in((1.2,-.3),(1.65,.3),(2.05,-.2),(2.3,.2))]; sniff(T('S13',1.0),.09); sniff(T('S13',1.8),.11,.45); creak(T('S13',1.3),T('S13',2.5),30,.03)
+gurgle(T('S14'),E('S14'),.06,300,-.1,24); blow(T('S14',1.9),T('S14',3.9),170,420,.055); splat(T('S14',3.9),.42,420); pop(T('S14',3.9),.30); [splat(T('S14',q),.10) for q in(.6,1.4,4.4,5.0)]; sniff(T('S14',4.5),.10,.5)
+gurgle(T('S15'),E('S15'),.075,230,-.1,30); pour(T('S15',1.35),E('S15'),.075,220,2600); splat(T('S15',2.95),.20,200); [drip(T('S15',q),.04) for q in(3.4,3.9,4.5)]
+swish(T('S16',.42),.12,.2,.2); tok(T('S16',2.72),.12,300,.2); jingle(T('S16',.75),4,.10,.3,.2)
+# the money
+scrape(T('S17',.0),T('S17',.72),.20,140,2400,34,.1); knock(T('S17',.70),.34,125); jingle(T('S17',.70),8,.2,.35); pour(T('S17'),E('S17'),.022,220,2000); [drip(T('S17',q),.03) for q in(1.1,1.9,2.6)]
+[swish(T('S18',q),.10,.2,(-1)**i*.25) for i,q in enumerate((.35,.65,.95,1.25,1.55,1.85))]; gurgle(T('S18',2.6),E('S18'),.045,360,-.1,18); sniff(T('S18',3.35),.12,.5)
+gurgle(T('S19'),E('S19'),.085,220,-.1,34); pour(T('S19',.4),E('S19'),.12,200,3400); pour(T('S19',1.0),E('S19'),.07,700,5200,-.2); [splat(T('S19',q),.12,p*100+200) for p,q in enumerate((1.75,2.0,2.3,2.75))]; scrape(T('S19',2.0),T('S19',3.0),.10,120,1500,24); splat(T('S19',3.52),.30,150); knock(T('S19',3.52),.28,100); swish(T('S19',1.0),.2,.3,.2)
+[drip(T('S20',q),.05,.1) for q in(.2,.45,2.2,2.5)]; splat(T('S20',2.38),.10,380); pour(T('S20'),E('S20'),.025,220,2000)
+swish(T('S21',.32),.12,.2,.2); swish(T('S21',.68),.10,.2,.3); creak(T('S21',1.5),T('S21',2.3),36,.03,.3); pour(T('S21'),E('S21'),.02,220,2000)
+# the house
+slide(T('S22',.0),.38,1500,500,.06); thud(T('S22',.39),.5,80); crash(T('S22',.39),.30); knock(T('S22',.39),.42,95); splat(T('S22',.41),.2,180); bell(T('S22',.55),.07,1560); knock(T('S22',.55),.12,140); creak(T('S22',.7),T('S22',1.0),60,.03)
+sniff(T('S23',1.6),.08,.4,.2)
+swish(T('S24',.36),.5,.3); [swish(T('S24',q),.14,.2) for q in(.9,1.3,1.7)]; gurgle(T('S24',1.5),E('S24'),.05,380,-.1,18)
+lay(fade(filt(noise(.5),300,4000)*np.linspace(.1,1,int(.5*SR))**2,.05,.02),T('S25',-.12),.16); splat(T('S25',.4),.35,240)
+pour(T('S25',.35),T('S27',.12),.19,150,3600,-.05,.12,.12); pour(T('S25',.6),T('S27',.12),.10,900,6000,-.2,.3,.12); gurgle(T('S25',.35),T('S27',.1),.11,190,-.1,40); [splat(T('S25',q),.18,180+90*i) for i,q in enumerate((.9,1.3,1.9,2.5))]
+wave(T('S26',.2),T('S26',2.6),.17); wheels(T('S26',.8),E('S26'),.045); scrape(T('S26',.1),T('S26',1.5),.12,90,1200,20); splat(T('S26',2.05),.34,120); thud(T('S26',2.05),.24,70); swish(T('S26',2.2),.2,.3,.3)
+# and then it is very quiet
+lap=lambda a,z,g:[wave(q,q+1.1,g*rng.uniform(.6,1)) for q in np.arange(a,z-1.1,.83)]
+lap(T('S27',.2),E('S31'),.022); [drip(T('S27',q),.06,p) for q,p in((.30,.2),(.72,-.3),(1.05,.1),(3.5,.2))]
+horn(T('S28',.35),1.5,.09); bell(T('S28',2.45),.06,1560); gurgle(T('S28'),E('S28'),.022,260,.1,8)
+knock(T('S29',.5),.16,150,-.05); tok(T('S29',.5),.12,420); splat(T('S29',.52),.06); sniff(T('S29',.72),.10,.45)
+swish(T('S30',.6),.10,.3); tink(T('S30',1.0),.14,2650); jingle(T('S30',.95),6,.14,.4,.2)
+[swish(T('S31',q),.12,.24,(-1)**i*.2) for i,q in enumerate((.4,.9,1.5,2.1,2.7))]; tok(T('S31',3.3),.05,300)
+# outside
+loop(T('S32'),TOTAL+.6,lambda d:filt(noise(d),200,1800),.010,.05,.5); birds(T('S32',.2),TOTAL-.3,.022)
+[(tok(T('S32',.1+.52*i),.22,170,0.),jingle(T('S32',.12+.52*i),3,.09,.2,0.)) for i in range(6)]
+swish(T('S32',3.55),.12,.16); swish(T('S32',3.95),.12,.16); birds(T('S33',.2),T('S33',.9),.02); jingle(T('S34',.15),5,.10,.4)
 # ---- music
 M=lambda a,t,g=1.,p=0.: put(mu,a,t,g,p)
 def cut(t,z=None): i=int(t*SR); j=int(z*SR) if z else N; mu[i-660:i]*=np.linspace(1,0,660)[:,None]; mu[i:j]=0
@@ -147,22 +171,37 @@ def club(a,z,g=1.,snaps=1.,bs=1.,br=1.,ch=1.,tune=0.,horn_=0.,k0=0):
                 if horn_: M(mute(m,.34,-1.),t_,.16*g*horn_,-.15)
         k+=1
 def sting(t,g=1.,up=0): [M(mute(m+up,.55,-1.5),t,.12*g,-.1) for m in(60,63,66,70)]; M(bass(36+up,1.2),t,.40*g); M(snap(),t,.5*g)
-sting(.12,.8); club(.70,T('S05',.60),1.,tune=.55,k0=0); cut(T('S05',.62)); sting(T('S05',1.95),.75,-2)
-club(T('S06'),T('S08',.55),1.,k0=8,tune=.25); cut(T('S08',.62),T('S08',.7))
-for i,q in enumerate((1.55,2.10,2.75,3.30,3.75,4.10,4.35)): M(bass((36,37,38,39,40,41,42)[i],.45),T('S08',q),.26); M(snap(),T('S08',q+.2),.10,.25)           # tiptoeing
-club(T('S09'),T('S11',.25),1.,k0=16,tune=.35); cut(T('S11',.27)); club(T('S11',.75),T('S12',.60),1.,k0=1,tune=.45); cut(T('S12',.62))
-M(mute(67,.5,-1.),T('S12',1.2),.11); M(mute(66,.45,0),T('S12',1.75),.10); [M(mute(m,.62 if m==58 else .26,0),T('S12',2.12+.22*i),.10) for i,m in enumerate((63,61,58))]
-club(T('S13'),T('S14',.40),1.1,k0=0,tune=.5,horn_=.2); cut(T('S14',.45)); club(T('S15'),T('S16',.45),1.,k0=8,tune=.2,snaps=.8); cut(T('S16',.47)); sting(T('S16',1.40),.65,-2)
-club(T('S17'),T('S18',.18),1.,k0=16,tune=.2); cut(T('S18',.2)); M(strings((60,61),1.3,1.,.4,1.),T('S18',.25),.045); cut(T('S18',1.70)); sting(T('S18',2.05),.5,3)
-M(bass(36,.5),T('S19',1.0),.3); [M(bass(m,.45),T('S19',1.75+.22*i),.22) for i,m in enumerate((38,39,40,41))]
-for i,q in enumerate((1.05,1.75,2.45,3.25)): M(pluck(60+(0,3,6,9)[i],.9,.25),T('S20',q+.02),.30,.2); M(bass(36+(0,3,6,9)[i],.5),T('S20',q+.02),.26)
-M(strings((69,70),.45,1.,.1,1.),T('S20',3.28),.04)
-club(T('S21'),T('S23',.40),1.15,k0=0,tune=.0,horn_=.65); cut(T('S23',.41)); M(strings((60,64,67,72),1.7,1.,.1),T('S23',.95),.05); [M(vibe(m,1.),T('S23',.95+.09*i),.06,.2) for i,m in enumerate((72,76,79,84))]; cut(E('S23')); [M(brush(.05),T('S24',.07*i),.03+.006*i) for i in range(13)]; cut(T('S24',.95))
-M(pluck(84,.5,.3),T('S24',1.38),.10,.2); M(mute(60,.42,-2.),T('S24',2.33),.12); M(strings((48,49),3.6,1.,1.2,1.),T('S25'),.05); M(bass(31,1.4),T('S26',.5),.42); M(strings((36,43,48),1.7,1.,1.2,1.),T('S26',.25),.075); [M(strings((67+i,68+i),.5,1.,.3),T('S26',.55+.27*i),.03) for i in range(5)]; cut(E('S26'))
-for i in range(9): M(bass(36+(i%2),.4),T('S27',1.05+.30*i),.20+.01*i)                                      # and then nothing, on purpose
-M(strings((36,43),1.3,1.,.6,.6),T('S27',2.4),.05); cut(T('S27',3.72)); M(mute(63,.3,-1.),T('S28',.10),.10); M(mute(60,.4,-1.),T('S28',.40),.10)
-[M(bass(m,.5),T('S28',1.35+.33*i),.26) for i,m in enumerate((43,41,39,38))]; cut(T('S28',2.64))
-sl=((0,60),(1,67),(2,70),(3,63),(4,58),(5,65),(6,68),(7,62),(8,60),(9,67),(10,72)); [M(vibe(m+12,2.2),T('S30',.10+q*.62),.045,.15) for q,m in sl]; M(strings((48,55,63,70),4.2,1.,1.2),T('S30'),.035); M(strings((41,56,60,68),3.2,1.,1.),T('S30',3.0),.030)          # a lullaby made of the same tune
+TK=T('S14')
+sting(.10,.7); club(.62,T('S03',.0),1.,tune=.5,k0=0); cut(T('S03'))
+club(T('S03',.02),T('S04',.02),.8,k0=8,tune=0.,ch=0.); cut(T('S04',.04)); sting(T('S04',2.75),.4,-2)
+[M(bass(m,.5),T('S05',.1+.5*i),.22) for i,m in enumerate((38,37))]; [M(bass(m,.5),T('S06',.15+.5*i),.22) for i,m in enumerate((36,39,41,42))]
+cut(T('S07')); club(T('S07',.02),T('S08',.18),1.1,k0=0,tune=0.,horn_=.7); cut(T('S08',.2)); M(strings((60,64,67,72),1.0,1.,.05),T('S08',.24),.045); [M(vibe(m,.9),T('S08',.24+.07*i),.05,.2) for i,m in enumerate((72,76,79,84))]
+club(T('S09'),T('S10',1.0),.9,k0=16,tune=.2); cut(T('S10',1.02)); [M(bass(m,.5),T('S10',1.15+.54*i),.20) for i,m in enumerate((36,36,39,41))]
+[M(vibe(m,.7),T('S11',1.12+.08*i),.09,.1) for i,m in enumerate((67,72,76,79,84))]; M(strings((60,64,67),1.1,1.,.2),T('S11',.9),.035)
+M(mute(67,.5,-1.),T('S12',.95),.09); M(mute(66,.5,0),T('S12',1.45),.08); M(mute(63,.7,0),T('S12',3.45),.09); M(mute(60,.8,-1.),T('S12',3.95),.09)
+def weepy(a,z,g,up=0,trem=.4):
+    """the saddest string section in the building"""
+    q=((0,67),(1,68),(2,67),(3,63),(4,65),(5,63),(6,62),(7,59),(8,60),(9,63),(10,67),(11,72),(12,71),(13,68)); b=.62; k=0
+    for i,m in q:
+        t=a+i*b
+        if t>z-.2: break
+        d=min(b*1.35,z-t+.25); x=X(d); f=hz(m+12+up)*(1+.011*np.sin(2*pi*5.8*x)*np.clip(x*5,0,1))*2**(-.8*np.exp(-x*13)/12); p=np.cumsum(f)/SR; v=sum(np.sin(2*pi*h*p)/h**1.15 for h in range(1,10)); M(room(fade(filt(v,300,5200),.07,.14),1.3,.3),t,g*.10,-.1)
+        if i%4==0: M(strings(((48,55,63),(44,56,60),(43,53,59),(48,55,63))[i//4%4],min(b*4.2,z-t+.3),1.,.4,trem),t,g*.055)
+weepy(T('S13',.15),T('S15',2.35),1.); cut(T('S15',2.42)); M(bass(31,1.2),T('S15',2.98),.36); M(mute(48,.5,-1.5),T('S15',2.98),.12)
+[M(bass(m,.5),T('S16',.25+.54*i),.24) for i,m in enumerate((36,39,41,42,41))]; [M(snap(),T('S16',.52+1.08*i),.18,.25) for i in range(3)]
+club(T('S17'),T('S18',.05),1.1,k0=0,tune=0.,horn_=.55); cut(T('S18',.07)); club(T('S18',.3),T('S18',2.0),.55,k0=9,tune=.0,ch=.3); cut(T('S18',2.05)); M(mute(60,.7,-2.),T('S18',2.35),.10)
+weepy(T('S18',2.9),T('S19',3.3),1.15,3,.7); cut(T('S19',3.48)); M(bass(31,1.2),T('S19',3.54),.36); M(mute(48,.5,-1.5),T('S19',3.54),.12)
+[M(bass(m,.6),T('S20',.4+.6*i),.20) for i,m in enumerate((36,41,42))]; M(strings((55,58,63),2.4,1.,.8,.3),T('S21',.1),.045); M(mute(63,.6,-1.),T('S21',1.35),.08)
+[M(brush(.05),T('S21',1.7+.065*i),.03+.006*i) for i in range(12)]; cut(T('S22')); M(strings((60,64,67,72,76),2.6,1.,.05),T('S22',.42),.07); [M(mute(m,.5,-1.),T('S22',.42),.10) for m in(60,67,72)]; [M(vibe(m,1.),T('S22',.5+.09*i),.06,.2) for i,m in enumerate((72,76,79,84,88))]
+M(mute(67,.4,0),T('S23',.1),.07); M(mute(63,.8,-1.),T('S23',1.5),.08); cut(T('S24')); M(strings((50,51),.36,1.,.05,1.),T('S24',.0),.05); cut(T('S24',.38)); sting(T('S24',.62-.02),.45,3)
+M(strings((41,42,48),2.0,1.,1.5,1.),T('S24',1.5),.06); cut(T('S25',.33))
+for i,(c,m) in enumerate((((48,55,60,63),36),((49,56,61,65),37),((48,55,60,63),36),((47,55,59,65),35),((48,55,60,63),36),((51,58,63,67),39),((53,56,60,68),41))):
+    t=T('S25',.38+1.0*i)
+    if t<T('S27')-.2: M(strings(c,1.35,1.,.04,.5),t,.085); [M(mute(q+12,.7,-1.),t,.085,p) for q,p in zip(c[1:],(-.3,0,.3))]; M(bass(m,.9),t,.4); M(bass(m,.4),t+.62,.25)
+cut(T('S27',.02),T('S27',.03))                                                           # and then nothing, on purpose
+sl=((0,72),(1,79),(2,82),(3,75),(4,70),(5,77),(6,80),(7,74),(8,72),(9,79),(10,84)); [M(vibe(m,2.0),T('S27',1.0+q*.62),.050,.15) for q,m in sl]; M(strings((48,55,63,70),3.6,1.,1.2),T('S27',1.0),.03); M(strings((51,58,63,67,74),4.0,1.,1.),T('S28',.2),.045); cut(T('S29',.5),T('S29',.52))
+club(T('S29',1.9),T('S30'),.9,k0=0,tune=.5); club(T('S30'),T('S31',.25),.8,k0=8,tune=.3); club(T('S31',.25),T('S32',.02),.9,k0=0,tune=.45); cut(T('S32',.03))
+[M(vibe(m,.8),T('S32',.12+.26*i),.055,.1) for i,m in enumerate((67,72,76,72,79,76,72,76,81,79,76,72))]; [M(pluck(m,.7,.3),T('S32',.12+.52*i),.11,-.1) for i,m in enumerate((48,55,48,55,53,55,48))]; cut(T('S32',3.62)); M(mute(59,.45,-1.5),T('S33',1.15),.10); M(mute(58,.7,-1.),T('S33',1.65),.09)
 e=TOTAL; club(e+.35,e+2.7,.9,k0=0,tune=.6); sting(e+.35+4*BT+.10,.7)
 # ---- together
 def follow(a,att,rel):
