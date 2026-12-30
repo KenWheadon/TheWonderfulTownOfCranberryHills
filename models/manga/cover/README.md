@@ -1,6 +1,6 @@
 # Shrimp Detective, the book cover
 
-[`shrimp-detective-cover.pdf`](shrimp-detective-cover.pdf) is the wrap for the Amazon KDP paperback: back, spine and front in one page, 7 x 10 in book, 600 dpi, CMYK. This one is for **246 pages** (spine 0.554 in): the six chapters, 4 front pages, the bonus page after chapter 1 and 22 back pages.
+[`shrimp-detective-cover.pdf`](shrimp-detective-cover.pdf) is the wrap for the Amazon KDP paperback: back, spine and front in one page, 7 x 10 in book, 600 dpi, CMYK. This one is for **262 pages** (spine 0.590 in), the page plan in [`../book/TODO.md`](../book/TODO.md): 4 front pages, the six chapters and Fresh Pasta, the case reports, two ad pages and 11 back pages.
 
 ![The cover](shrimp-detective-cover-preview.jpg)
 
@@ -16,9 +16,10 @@ It rewrites the PDF and the preview here in about 30 seconds, then checks them a
 
 - `cover.py`: the layout. The words are in `TEXT` at the top. The blurb on the back is a placeholder until Ken writes one.
 - `art/`: the cut-out figures, from the finished pictures of chapters 1 to 4. Nothing needs rendering. If a chapter is redrawn, replace the matching file.
+- `plates.py`: how the front plates were changed for Ken (Dec 29): the Cheato bag became its own picture, `art/bag.png`, so it can stand anywhere, and the back left plate got light meatballs. Not needed again.
 - `lettering.py`: the manga's lettering. The fonts are in `../source/fonts/`.
 
-KDP prints its barcode over the lower right of the back cover (the spaghetti car), so keep words out of that corner. `cover.py` checks this.
+KDP prints its barcode over the lower right of the back cover, and its help says covers with words or pictures there are rejected. Ken had the spaghetti car taken out (Dec 29), so that corner stays plain red: no words, no art, no impact lines. `cover.py` checks this. `art/car.png` is no longer used.
 
 ## Licence
 

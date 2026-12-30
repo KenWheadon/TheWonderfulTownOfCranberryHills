@@ -39,7 +39,7 @@ class Pg:
             for i in range(m*2): an=math.pi*i/m+r.uniform(-.05,.05); e=(1.0 if i%2 else r.uniform(1.20,1.42) if kind=='shout' else r.uniform(1.10,1.2)); q.append((cx+a*e*math.cos(an),cy+b*e*math.sin(an)))
         else:
             for i in range(90): an=2*math.pi*i/90; c,q_=math.cos(an),math.sin(an); e=2/2.5; q.append((cx+a*abs(c)**e*math.copysign(1,c),cy+b*abs(q_)**e*math.copysign(1,q_)))
-        if s.rec and BOOK in('10','11','13','14','15','16','17','18'):      # the whole balloon stays in the safe area, not only its words
+        if s.rec and BOOK in('9','10','11','12','13','14','15','16','17','18'):      # the whole balloon stays in the safe area, not only its words
             X,Y=[p[0] for p in q],[p[1] for p in q]; e=size*.07; ox=max(0,trim.SAFE+e-min(X))-max(0,max(X)-(PW-trim.SAFE-e)); oy=max(0,trim.SAFE+e-min(Y))-max(0,max(Y)-(PH-trim.SAFE-e)); cx+=ox; cy+=oy; q=[(x+ox,y+oy) for x,y in q]; w0=s.rec[-1]; w0['box']=[round(w0['box'][i]+(oy if i%2 else ox)) for i in range(4)]; w0['balloon']=[round(min(X)+ox),round(min(Y)+oy),round(max(X)+ox),round(max(Y)+oy)]
         T=None
         if tip:
@@ -70,7 +70,9 @@ class Pg:
             for M,st in((hm,w1+w2),(em,w1),(fm,0)):
                 g=Image.new('L',(m,m),0); ImageDraw.Draw(g).text((m/2,m/2),c,font=f,fill=255,anchor='mm',stroke_width=int(z*S*st)); g=g.rotate(a+(90 if vert and c in'ー' else 0),Image.BICUBIC); o=(int(sh[0]/2-m/2+r.uniform(0,0)),int(pad+px-m/2)) if vert else (int(pad+px-m/2),int(sh[1]/2-m/2)); M.paste(255,(o[0],o[1]),g)
         if s.rec is not None:
-            M=em if squash==1 else em.resize((em.width,int(em.height*squash))); M=M.rotate(rot,expand=True); bx=M.getbbox(); at=s.keep('sfx',t,at,((bx[0]-M.width/2)/S,(bx[1]-M.height/2)/S,(bx[2]-M.width/2)/S,(bx[3]-M.height/2)/S),size)
+            M=hm if BOOK in('9','10','11','12') and halo is not None else em; M=M if squash==1 else M.resize((M.width,int(M.height*squash))); M=M.rotate(rot,expand=True); bx=M.getbbox(); wide=(bx[2]-bx[0])/S/(PW-2*trim.SAFE)
+            if wide>1 and BOOK in('9','10','11','12'): return s.sfx(at,t,size*.995/wide,rot,fill,edge,halo,fn,jit,seed,vert,grow,squash,w1,w2)      # too wide for the safe area: a little smaller
+            at=s.keep('sfx',t,at,((bx[0]-M.width/2)/S,(bx[1]-M.height/2)/S,(bx[2]-M.width/2)/S,(bx[3]-M.height/2)/S),size)
         for M,c in((hm,halo),(em,edge),(fm,fill)):
             if c is None: continue
             if squash!=1: M=M.resize((M.width,int(M.height*squash)),Image.LANCZOS)

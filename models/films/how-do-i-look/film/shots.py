@@ -170,16 +170,24 @@ def surf(R):
     F=flood(R,(-.28,1.6),-.55,v=4.4,level=1.05,crest=.9); s=R.snail; b=V((.75,-2.0,0))
     def pos(t): y=-2.4-2.3*t; x=.62-.20*t; return V((x,y,max(.0,F.height(x,y,t)-.10+.05*sin(t*7))))
     s.pos=pos; s.bake(R.fr,R.T,[]); d=R.dummy; d._memo.clear(); d.bake(R.fr)
-def wethem(R):
-    till(R,4.6,ding=2.75); a=R.A['h']; h=a.p; m=h.parts['hair'].data.materials[0].node_tree.nodes['Principled BSDF']; m.inputs['Roughness'].default_value=.12; m.inputs['Coat Weight'].default_value=1.
+def wethem(R,ding=2.75):
+    till(R,4.6,ding=ding); a=R.A['h']; h=a.p; m=h.parts['hair'].data.materials[0].node_tree.nodes['Principled BSDF']; m.inputs['Roughness'].default_value=.12; m.inputs['Coat Weight'].default_value=1.
     for g in list(h.garments): q=h.parts[g].data.materials[0].node_tree.nodes['Principled BSDF']; q.inputs['Roughness'].default_value=.55; q.inputs['Coat Weight'].default_value=0.; q.inputs['Specular IOR Level'].default_value=.75
     sk=h.parts['body'].data.materials[0].node_tree.nodes['Principled BSDF']; sk.inputs['Coat Weight'].default_value=1.; sk.inputs['Coat Roughness'].default_value=.05
     r=random.Random(3)
     for i in range(26):
         o=R.S.tear(); x,y,z=r.uniform(4.45,5.0),r.uniform(-3.5,-2.5),r.uniform(1.3,1.9); q=r.uniform(0,1.1)
         for f in R.fr: u=(R.T(f)+q)%1.1; o.location=(x,y,z-4.9*max(0,u-.4)**2); o.scale=(.020*min(1,u*3),)*3; o.keyframe_insert('location',frame=f); o.keyframe_insert('scale',frame=f)
-def finale(R):
-    up=(2.42,2.54); audience_brollies(R,up=up,who='nkeg'); brolly(R,'w','Right',up=up,col=RED); drops(R,((-3,3),(-1.6,1.6),(1.6,3.2)),40)
+def own(R):
+    """he has done it again, to himself; and one slice has found the eye"""
+    a=R.A['c']; h=a.p; v=R.W.smear(h,R.W.TUN,[(.04,.0,1.5),(-.11,-.18,1.1),(.12,-.26,1.0)])
+    for q,x in((0,0.),(.20,0.),(.42,1.),(9,1.)): v.outputs[0].default_value=x; v.outputs[0].keyframe_insert('default_value',frame=round(q*24)+1)
+    L=R.W.stain(h,R.W.TUN,[(.03,.03,.4),(-.12,-.08,1.3),(.12,-.14,2.2),(-.04,-.25,.2),(.16,.06,1.7),(-.02,-.40,2.6)],5,1.3)
+    for i,o in enumerate(L):
+        for f in R.fr: R.hide(o,R.T(f)>=.24+.05*i,f)
+    w=R.A['w']; from ew import R as ER; o=R.D.slice_obj(4)
+    def M(t): W=w.world(t).to_3x3(); p=w.point('Head',w.p.c,t); d=(w.point('Head',w.p.c+V((-.018,-ER*1.10,.022)),t)-p); n=d.normalized(); q=n.to_track_quat('Z','Y').to_matrix().to_4x4(); q.translation=p+d+V((0,0,-.030*S((t-.9)/1.6))); return q@Matrix.Rotation(.5,4,'Z')@Matrix.Scale(1.15,4)
+    place(R,o,M,lambda t:t>=.34); drops(R,((-1.6,1.6),(-.9,1.6),(1.6,3.0)),34)
 # ------------------------------------------------ the film
 SHOTS=[
  dict(id='S01',s=4.2,title=(1.5,4.2),board=[1.6],name="Madame Hem's",size='Wide',vo=[],what='A quiet clothes shop with a runway where the fitting rooms should be. TRY IT ON. WALK IT OUT. A snail is already walking out in something, very slowly. The blind Cyclops taps his way in.',
@@ -292,12 +300,19 @@ SHOTS=[
  dict(id='S35',s=5.6,board=[4.2],name='One clean shirt',size='Two-shot',vo=[('w9',.9)],what='Quiet. Dripping. The flood has washed the old shirt under his raincoat, and it is spotless. "I see... a clean shirt." It is the one he came in with.',
   who=dict(c=C(look='clean',at=(-.72,.35),yaw=12,z=RZ,look_at=at(-.5,-2.5,1.9,w=.5),hands=hands(R=H(seq([3.4,[.10,.36,-.30]],[4.0,[.06,.22,-.02]],[4.7,[.08,.22,-.22]],[5.4,[.05,.22,-.04]]),(-.8,.2,.1),(0,-1,0),10),L=H([.10,.34,-.29],(-.75,.75,-.1),(-.1,-.3,-1),16)),face={'smile':seq([3.4,.2],[4.1,1.]),'hope':seq([3.4,.2],[4.1,.9]),'brow_up':seq([3.4,.1],[4.1,.7])},lid=34),w=E(look='suit',at=(.22,.35),yaw=-30,z=RZ,look_at=at(-.6,-.2,2.0,w=.7),face={'worry':.8,'blink':.12},pupil=lambda t:.9+.5*S((t-1.4)/.5),gaze=lambda t:(-10,2))),goat=dict(turn=[[0,.5]]),do=lambda R:drops(R,((-1.6,1.6),(-.9,1.6),(1.6,3.0)),50),
   cam=dict(at=seq([0,(-.25,-2.75,1.90)],[5.6,(-.25,-2.40,1.92)]),look=(-.25,.35,1.86),lens=32,fstop=6,focus='c')),
- dict(id='S36',s=3.4,board=[1.4],name='You flood it, you buy it',size='Medium',vo=[('h3',.9)],what='Madame Hem, dripping, looks round her shop. "You flood it, you buy it." DING, under water.',
-  who=dict(h=HM(look_at=glance((0,(3.0,-1.0,1.2)),(.55,(0,.3,2.1))),blinks=[.45])),do=lambda R:wethem(R),
-  cam=dict(at=seq([0,(2.85,-3.85,1.58)],[3.4,(3.0,-3.75,1.58)]),look=(4.78,-3.0,1.50),lens=36,fstop=5,focus='h')),
- dict(id='S37',s=3.2,board=[2.75],name='He is going to answer',size='Wide',vo=[],what='The Cyclops is a polite man. He takes a breath to answer. Every umbrella in the shop goes up. Black.',
-  who=dict(c=C(look='clean',at=(-.72,.35),yaw=30,z=RZ,look_at=at(4.6,-3.,1.7,w=.7),hands=hands(**FOLD),lean=lambda t:(5-7*S((t-1.4)/.6),0),face={'smile':seq([0,.8],[1.2,.6],[1.6,0]),'puff':seq([1.7,0],[2.3,1.]),'brow_up':seq([1.4,.3],[2.2,1.])},lid=seq([1.4,32],[2.2,24])),w=E(look='suit',at=(.22,.35),yaw=-10,z=RZ,look_at=glance((0,(3.,-3.,1.7)),(1.7,(-.7,.0,2.2))),face={'shock':seq([1.7,0],[2.0,.9])},pupil=lambda t:1-.4*S((t-1.8)/.2),hands=hands(R=H([.06,.30,-.04],(-.2,.9,.3),(-1,0,0),78),L=HANG)),n=nana(look_at=glance((0,(3.5,-3.,1.6)),(1.8,(-.7,.3,2.1))),hands=HOLD('R')),k=kay(look_at=glance((0,(3.5,-3.,1.6)),(1.7,(-.7,.3,2.1))),hands=HOLD('L')),e=nel(look_at=glance((0,(3.5,-3.,1.6)),(1.8,(-.7,.3,2.1))),hands=HOLD('L'))),goat=dict(turn=[[0,.4]]),do=lambda R:finale(R),
-  cam=dict(at=(-.05,-4.95,1.72),look=(-.02,.3,1.50),lens=29,fstop=9,focus='c')),
+ dict(id='S36',s=2.3,board=[.9],name='My own shirt',size='Close-up',vo=[],sub=[("My own shirt! It's clean!",.05,1.62)],what='It is the shirt he came in with. He has never been so happy. He looks down at it, and he has to say something.',
+  who=dict(c=C(look='clean',at=(-.72,.35),yaw=8,z=RZ,look_at=glance((0,(-.62,-2.5,2.35)),(1.28,(-.68,-.55,1.45))),hands=hands(R=H(seq([0,[.12,.25,-.04]],[.22,[.14,.24,-.24]],[.46,[.12,.25,-.03]],[.70,[.15,.24,-.24]],[.95,[.12,.25,-.06]],[2.3,[.12,.25,-.10]]),(-.7,.2,.6),(0,-1,0),40),L=H(seq([0,[.13,.24,-.24]],[.22,[.12,.25,-.05]],[.46,[.14,.24,-.24]],[.70,[.12,.25,-.05]],[.95,[.13,.25,-.14]],[2.3,[.12,.25,-.12]]),(-.7,.2,.6),(0,-1,0),40)),face={'smile':seq([0,1.],[1.45,1.],[1.75,0]),'hope':seq([0,.9],[1.45,.9],[1.7,0]),'puff':seq([1.62,0],[2.1,1.]),'brow_up':seq([0,.8],[2.,1.])},lid=seq([0,36],[1.6,34],[2.1,24]),lean=lambda t:(4-6*S((t-1.6)/.5),0))),do=lambda R:drops(R,((-1.6,.4),(-.2,1.6),(1.8,3.0)),26),
+  cam=dict(at=seq([0,(-.38,-1.95,2.16)],[2.3,(-.42,-1.80,2.16)]),look=(-.70,.35,2.10),lens=34,fstop=4,focus='c')),
+ dict(id='S37',s=2.5,board=[.32,1.9],name='It was clean',size='Two-shot',vo=[],what='SPLAT. All down his own clean shirt. He is still smiling. Eye Witness, who sees everything, sees pastrami.',
+  who=dict(c=C(look='clean',at=(-.72,.35),yaw=12,z=RZ,look_at=glance((0,(-.68,-.50,1.40)),(1.15,(-.3,-3.,2.1))),hands=hands(R=H([.24,.22,-.16],(-.3,.5,.7),(-.3,-1,0),20),L=H([.24,.22,-.18],(-.3,.5,.7),(-.3,-1,0),20)),lean=lambda t:(blow(.12,.45)(t)[0]+6*(1-S((t-.8)/.5)),0),face={**spit(.12,.45),'smile':seq([.9,0],[1.35,1.]),'hope':seq([.9,0],[1.35,.8])},lid=lidspit(.12,.45,34)),w=E(look='suit',at=(.22,.35),yaw=-24,z=RZ,look_at=glance((0,(-.62,-.2,2.05)),(1.25,(.10,-3.,1.95))),face={'blink':lambda t:.75*math.exp(-((t-.30)/.16)**2)+1.*math.exp(-((t-1.85)/.09)**2),'shock':seq([.2,0],[.5,.6],[1.2,.2])},pupil=lambda t:1.3-.7*S((t-.2)/.2),gaze=lambda t:(-8*(1-S((t-1.25)/.3)),0))),goat=dict(turn=[[0,.5]]),do=lambda R:own(R),
+  blast=[dict(to=(-.70,-.06,1.35),t0=.12,n=26,dust=360,haze=4,nuts=6,dur=.42,speed=5.,spread=.16,stop=1.1,floor=RZ+.01),dict(to=(.18,-.10,2.05),t0=.14,n=7,dust=60,haze=1,nuts=1,dur=.25,speed=6.,spread=.10,stop=.95,seed=4,floor=RZ+.01)],
+  cam=dict(at=seq([0,(-.25,-2.66,1.96)],[2.5,(-.25,-2.54,1.96)]),look=(-.25,.35,1.93),lens=32,fstop=6,focus='c',shake=lambda t:.018*math.exp(-6*max(0,t-.15))*(t>.15))),
+ dict(id='S38',s=2.7,board=[1.1],name='You stain it, you buy it',size='Medium',vo=[('h1',.30)],what='Madame Hem, dripping, has rules. "You stain it, you buy it." It is his own shirt. DING. Black.',
+  who=dict(h=HM(look_at=at(0,.3,2.1),hands=hands(R=POINT(.05),L=H([.13,.33,-.30],(-.5,.8,-.2),(0,-.2,-1),16)),blinks=[])),do=lambda R:wethem(R,2.2),
+  cam=dict(at=seq([0,(2.60,-3.72,1.60)],[2.7,(2.74,-3.67,1.60)]),look=(4.60,-2.62,1.50),lens=44,fstop=5,focus='h')),
 ]
+# the second cut: which seconds of each shot are in the film; a shot that is not here is out
+CUT=dict(S01=(.45,3.7),S02=(1.0,4.4),S03=(.3,2.55),S04=(.25,2.75),S05=(.3,1.9),S06=(.3,3.5),S07=(.65,3.25),S08=(0,1.55),S09=(.25,2.5),S10=(1.5,4.0),S12=(.5,2.65),S13=(.7,3.2),S14=(.45,2.65),S16=(.5,2.0),S17=(.5,2.0),S18=(1.,3.),S19=(.15,1.4),S20=(.4,2.2),S21=(.45,2.2),S22=(1.,3.),S23=(.55,2.35),S24=(.15,2.7),S25=(.55,4.6),S26=(.5,1.8),S27=(1.5,3.6),S28=(.6,3.0),S29=(.45,3.4),S30=(.6,3.6),S31=(.6,2.6),S32=(.35,2.7),S33=(.5,3.0),S34=(.5,2.5),S35=(.55,4.15),S36=(0,2.3),S37=(0,2.4),S38=(.1,2.6))
+FILM=[s for s in SHOTS if s['id'] in CUT]; IN={k:round(a*24)/24 for k,(a,b) in CUT.items()}; OUT={k:round(b*24)/24 for k,(a,b) in CUT.items()}
 START={}; TOTAL=0.
-for _s in SHOTS: START[_s['id']]=TOTAL; TOTAL+=round(_s['s']*24)/24
+for _s in FILM: START[_s['id']]=TOTAL; TOTAL+=OUT[_s['id']]-IN[_s['id']]

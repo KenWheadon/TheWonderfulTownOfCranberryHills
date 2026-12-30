@@ -2,7 +2,7 @@
 
 The Zebra goes to Mane Street Market for a padlock, because somebody could be in his home. The scanner reads the stripes on his neck and says he is beans, and the scanner is always right. He goes on the shelf. Everybody buys beans except him, until there is a customer with a horn.
 
-Not on the playlist yet. This is the second cut, made from Ken's notes. Watch it here: [not-beans.mp4](not-beans.mp4), 1:19, 960x540. The first cut (2:07, 41 shots, with the night, the hundred dollars and the can opener) is in commit `0a78f48` of the branch `not-beans`.
+Ken approved this cut on Dec 30, 2026. Not on the playlist yet. It is the second cut, made from his notes on the first. Watch it here: [not-beans.mp4](not-beans.mp4), 1:19, 960x540. The first cut (2:07, 41 shots, with the night, the hundred dollars and the can opener) is in commit `0a78f48`.
 
 ## Set it up
 

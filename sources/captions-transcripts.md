@@ -625,3 +625,149 @@ So much pastrami.
 [music]
 Hm. No nutmeg.
 >> [music]
+
+## 67. Gary's Snacks (4dYF-qktHt4)
+Gary snacks. [music]
+Hot ducks. Cold ducks.
+Diet ducks. Family size.
+No complaints.
+>> There's been a complaint.
+
+## 68. The shrimp dance (_y0iZbrKZzk)
+This is the shrimp dance. Hands up. Get
+down.
+Little legs.
+Step back.
+That's your part. I'm waiting for the
+bus.
+>> Hands up. Hands up. Hands up. Get down.
+>> Get down.
+>> Get down. Little legs.
+>> Little legs. Little legs. Step back.
+Step back.
+Step back. [music] Step back. Shrimp.
+Shrimp to the shrimp. [singing]
+Nowhere [music] to go. Nowhere to play.
+Shrimp. Shrimp. Do the shrimp.
+Stand around with me. [music]
+>> Hands up.
+>> Hands up.
+>> Get down. Get down. Little legs. Step
+back. [music] Shrimp. Shrimp.
+>> Oh no.
+>> Move along. Move along. [music]
+>> That's not in the song.
+>> Not in the song.
+>> Sorry.
+>> Sorry.
+>> Loitering.
+>> Loitering.
+>> Lovely footwork.
+>> Thank you, Han.
+>> I'm waiting for the bus.
+>> Me, too.
+
+## 69. Suds and duds (Ly83a6N3-q4)
+Suds and duds. We get pastrami out.
+[snorts] Dirty money. We wash it. Extra
+fluffy. No questions asked.
+>> Money laundering is a crime. Even on
+cold.
+
+## 70. First national bank (X0qx9Y4BXpY)
+First National Bank. Your savings kept
+warm.
+We pay interest in pickles. We cook our
+own books.
+Well done.
+>> Cooking the books is a crime.
+
+## 71. Say it loud (soup dance) (-Wsc_o4ARbw)
+One song, one soup. What are you boys
+singing?
+A duet. [music]
+[music]
+>> [music]
+[music]
+>> No song, no soup. [music]
+Say it. Say it. [music] Say [singing] it
+out loud. Say it. Say it. Say it out
+[singing] loud. [music]
+Say it. Say it and say it out loud.
+[music]
+Say it. [singing] Say it and say it out
+loud. [music]
+Beautiful. [music]
+Say
+it [music] out loud. Sing [singing]
+it until you love.
+[music and singing]
+>> One song, one soup.
+>> That is our soup.
+>> It sure is, Han.
+>> [music]
+
+## 72. Melikoi, also a detective (sMe89DTbMqU)
+Melicoy, also a detective. Every case
+solved. Same day.
+It was me. Missing husband. Found him.
+Same hat, same coat. Way cooler.
+Identity theft. Case closed. Same day.
+
+## 73. Doreen's Diner (6p3ILDaxBxE)
+Dorine's Diner. Fresh honey straight
+from the waitress.
+Bees included. Slow food. Slower
+service.
+>> I ordered spaghetti yesterday. That's a
+crime.
+>> One spaghetti.
+Order up. [music]
+
+## 74. Sole Mates Shoes (fv3TEckhNAg)
+Soulmate shoes. Every shoe sold single.
+A perfect match tied for life. And your
+soulmate is him.
+Matchmaking is a crime.
+>> They do fit though.
+
+## 75. How do I look? (Sb2PgZCcRMU)
+You stain it. You buy it. I saw that.
+That's my eye.
+Try it on. Walk it out.
+It's beautiful.
+It was beautiful.
+Cover the mouth.
+I saw nothing.
+No stains. I see no stains.
+Oh no. Nutmeg.
+I see a clean shirt.
+You stain it. If you buy it,
+
+## 76. Mess him up (-avso8EELsU)
+Give me back my wallet.
+>> Certainly. We fight for it with our
+fists.
+>> Fine.
+Wait, wait. Is that a fight?
+>> Oh yeah. Fight.
+>> Oh, he felt that.
+>> This is dry clean only.
+Mess him up, MAN. YEAH, MESS HIM UP.
+[music]
+>> Who taught him that?
+>> Nobody. I play the piano.
+>> You got him RIGHT WHERE YOU WANT HIM.
+>> Take your time.
+Is this Chopa?
+>> Yes. Show pain. YEAH. SHOW HIM THE PAIN.
+Mess him up.
+>> Do you know him? No.
+He messed him up.
+>> Yeah. [screaming]
+[music]
+>> Shall we continue,
+>> please?
+ONE PUNCH. HE DID IT IN ONE PUNCH.
+It was seven.
+>> [music]
