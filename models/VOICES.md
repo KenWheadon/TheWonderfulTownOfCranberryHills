@@ -103,7 +103,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Bowl announcer |  | `GajVvhZvi2sVN7lYuhtB` |  | the-bowl |
 | FBI lead agent |  | `M9UAxraM2w5tCjpOaIB0` |  | the-bowl |
 | FBI agent one |  | `MYiFAKeVwcvm4z9VsFAR` |  | the-bowl |
-| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint, shrimp-dance, melikoi-also-a-detective, doreens-diner, sole-mates-shoes |
+| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint, shrimp-dance, melikoi-also-a-detective, doreens-diner, sole-mates-shoes, i-dont-know |
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
 | Eye Witness | Timmy - Anxious Nerd | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair, i-saw-that, how-do-i-look |
 | Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold, melikoi-also-a-detective, sole-mates-shoes |
@@ -180,19 +180,20 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Firefighter | `am_fenrir` | .80 to .95 | | final-form |
 | Burger ad, Gummy Boogers ad | `am_eric`, `af_bella` | 1.05 | | final-form |
 | Mr. Noon | `am_fenrir+am_onyx` | .84 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud, time-out |
-| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause, the lead in please-hold |
-| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause, sung in please-hold |
-| Third officer, singing | `am_liam+am_michael` | | | please-hold |
-| The big officer | `am_onyx+bm_lewis` | see `voices.py` | | please-hold |
+| First officer | `am_eric` | 1.12 | 1, lift 3 | root-cause, the lead in please-hold; i-dont-know at .84 to 1.02 |
+| Second officer | `af_sky+bf_lily` | 1.05 | lift 2.5 | root-cause, sung in please-hold; i-dont-know |
+| Third officer | `am_liam+am_michael` | 1.05 | | singing in please-hold, one line in i-dont-know |
+| The big officer | `am_onyx+bm_lewis` | see `voices.py` | | please-hold, i-dont-know |
 | The noisy man | `am_puck+am_fenrir` | .85 | 1, lift 4.5 | root-cause |
 | The bullet tree | `bf_isabella+bf_emma` | .92 | -3 | root-cause |
-| Burglar | `am_puck` | 1.05 | 1.5 | root-cause, one note in please-hold |
+| Burglar | `am_puck` | 1.05 | 1.5 | root-cause, one note in please-hold, i-dont-know |
 | Second burglar | `am_adam` | 1.02 | -1 | market-price |
 | The man in the coat | `am_echo` | .92 | -1.5 | market-price |
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud, time-out |
 | Vice Principal Void | `bf_emma+bm_lewis` | .86 | -2, and an octave lower under it: `under()` in [`voices.py`](films/time-out/film/voices.py) | time-out |
 | Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami, sung in say-it-out-loud |
 | Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look, please-hold |
+| Juggernaut | `af_river` .6 + `af_heart` .4 | .70 to .92 | -2 | i-dont-know |
 | Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |

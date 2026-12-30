@@ -24,6 +24,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Doreen's Diner with a line in front of the counter: a pie stand, a wall clock with a second hand, a hanging sign that says PLEASE WAIT YOUR TURN | `place.diner()`, `place.clock()`, `place.pie()`, `place.turn_sign()` | time-out |
 | The shadow dimension: stars for ever, one corner, one chair | `place.shadow()`, `place.chair()` | time-out |
 | Police station: a desk with five telephones, a cell with a door that swings, a WANTED poster, DAYS SINCE THE LAST SONG | `place.station()` | please-hold |
+| Police station with bars that bend while you watch: her outline, curtains, a bow, or gone; a sign with DAYS, HOURS or MINUTES SINCE THE LAST ESCAPE | `place.station(bars=..., to=..., unit=...)` | i-dont-know |
 | Madame Hem's clothes shop, with less and less in it | `place.shop(gone=...)` | please-hold |
 | Laundromat | `laundro.py` | loose-change |
 | Shop street, marble bank hall with a live ticker | `bank.py` | no-standing |
@@ -123,6 +124,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | A hole in a wall in the shape of a frog; a dry cleaner's rail with coats in plastic bags, one of them with a frog in it | `fight.hole()`, `fight.cleaned()` | mess-him-up |
 | A floor of clouds that somebody flies through | `fight.clouds()` | mess-him-up |
 | A telephone at somebody's ear or in a hand like a microphone, with a cord that stretches across a room | `place.phone()`, `place.cord_between()` | please-hold |
+| A birdcage for a person; donuts with bites out of them, and their box; a plant that turns into spaghetti; security camera pictures with the time on them | `place.cage()`, `place.snack()`, `place.donutbox()`, `plantgone` in `shots.py`, `tape.tape()` | i-dont-know |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |
 | Fire, smoke and sparks painted over the pictures | `fx.py`, `burn.py` | burger-crash |
@@ -151,6 +153,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Boxing film orchestra that gets bigger with every hit and stops dead: strings, drums, brass, choir, made in code; Chopin on a piano | mess-him-up |
 | 1980s power ballad: electric piano, pads, guitars, a gated snare, from an amplifier and then from everywhere, made in code | say-it-out-loud |
 | Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
+| A slow double bass strut with finger snaps and a clarinet, for somebody who has just walked out of jail, and steel bars that groan, made in code | i-dont-know |
 | A slow waltz on a diner radio, one bar of lift music and a ding, a low organ for the shadow dimension, a steel drum after a holiday, made in code | time-out |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |

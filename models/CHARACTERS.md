@@ -47,8 +47,9 @@ Each entry gives the code that builds the character and the film to copy it from
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
 | Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud and falls over in time-out, all in silence: he never speaks (Creator); the woman with chips and the man in the loud shirt in time-out |
-| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo, singing in please-hold |
-| Two more police officers, and a burglar with one very good note | `place.third()`, `place.big()`, `place.burglar()` | please-hold |
+| Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo, singing in please-hold; i-dont-know |
+| Two more police officers, and a burglar with one very good note | `place.third()`, `place.big()`, `place.burglar()` | please-hold, i-dont-know |
+| Juggernaut, a chinchilla the size of a wardrobe, with a red handbag. Her fur takes spaghetti shots and there is always more of it | `jugg.juggernaut(spots=...)`, eyelids `jugg.lids()`, handbag `jugg.bag()` | i-dont-know |
 | The cricket | `noise.cricket()` | noise-complaint |
 | The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
 | Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |
