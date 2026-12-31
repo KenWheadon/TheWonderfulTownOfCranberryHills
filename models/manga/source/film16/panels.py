@@ -72,13 +72,13 @@ three('05',p('5a',room(rug=None),(.85,-.05,1.92),(1.62,1.66,1.72),46,roll=-4),p(
 full('06',p('6a',room(on(h_,(-1.2,.1),12,look=(-.9,-4,1.5),f='stern',L=RAISE,R=HIP),dust()),(-.55,-2.75,.85),(-1.05,.2,1.30),33,roll=4))
 # ------------------------------------------------------------------ she goes to work
 DOOR=(.62,1.62); OUT=dict(door=78); SW=dict(look=(-.7,.75,1.55)); HD=((-.75,.55),55); JAR=(-2.08,1.88)
-page('07',(.34,.30,[p('7a',room(on(w_,DOOR,-40,**SW,f='talk'),**OUT),cam=cu('w',14,2,1.05,42,up=.02,roll=-3))],[]),(.62,.66,[p('7b',room(on(h_,*HD,look=(.6,1.6,1.55),f='smile',L=RAISE),dust()),cam=cu('h',-12,2,1.05,40,up=.05,side=.10,roll=3)),p('7c',room(on(w_,DOOR,-40,**SW,f='stern'),**OUT),cam=cu('w',4,2,.72,42,up=.05,roll=-3))],[(.60,.56)]),(1,1,[p('7d',room(jar=2),(-1.90,.95,1.40),(-1.98,1.88,1.20),38,roll=-4)],[]))
+page('07',(.28,.24,[p('7a',room(on(w_,DOOR,-40,**SW,f='talk'),**OUT),cam=cu('w',14,2,1.05,42,up=.02,roll=-3))],[]),(.54,.58,[p('7b',room(on(h_,*HD,look=(.6,1.6,1.55),f='smile')),cam=cu('h',-16,2,.95,40,up=.05,side=.17,roll=3))],[]),(1,1,[p('7c',room(on(w_,DOOR,-40,**SW,f='stern'),**OUT),cam=cu('w',4,2,.72,42,up=.05,roll=-3)),p('7d',room(jar=2),(-1.98,1.12,1.42),(-2.05,1.88,1.24),36,roll=-4)],[(.46,.42)]))
 # ------------------------------------------------------------------ the vase
 VP=Tr(H.VASE); FL=(-1.15,1.12)
 def tiltvase(a): return lambda s:setattr(s,'thing',H.vase(Tr(H.VASE)@Ry(a)))
 def shard(**k): return lambda s:setattr(s,'thing',H.shards(FL,1.45,**k))
-three('08',p('8a',room(on(h_,(-1.55,1.12),-8,look=(-3,-2,2.0),L=A_((.30,.20,.42),(.2,.3,1),(-1,0,0),62)),dust(),st=0),(-1.9,-2.0,1.40),(-1.55,1.4,1.42),30,roll=-3),p('8b',room(on(h_,(-1.75,1.28),-20,look=(-3,-2,1.8),L=RAISE),tiltvase(16),dust(),vase=0,st=0),(-.05,.05,.80),(-1.35,1.6,.98),32,roll=5),p('8c',room(on(h_,(-1.95,.55),-6,look=(-2.4,-3,1.75),f='squint',tail=False),lambda s:H.vase(Tr((-1.12,1.42,.98))@Ry(118)@Rx(20)),vase=0,st=0),(-1.60,-1.10,1.45),(-1.60,.9,1.36),42,roll=-5),y=(.34,.68))
-three('09',p('9a',room(shard(),vase=0,st=0,rug=None),(-1.15,-.35,.62),(-1.15,1.15,.10),36,roll=5),p('9b',room(shard(),on(h_,(-2.45,.55),62,look=(FL[0],FL[1],.1),f='shock',tail=False),vase=0,st=0),cam=cu('h',-26,4,.80,42,up=.05,roll=-5)),p('9c',room(shard(),on(h_,(-2.55,.75),84,aim=(FL[0],FL[1],.05),look=(FL[0],FL[1],.05),f='shout',tail=False),lambda s:s.PT.update(fly=(FL[0],FL[1],.10)),vase=0,st=0,rug=None),(-1.35,-2.15,1.05),(-1.80,.9,.86),29,roll=-6),y=(.30,.56))
+three('08',p('8a',room(on(h_,(-1.55,1.12),-8,look=(-3,-2,2.0),L=A_((.30,.20,.42),(.2,.3,1),(-1,0,0),62)),dust(),st=0),(-1.9,-2.0,1.40),(-1.55,1.4,1.42),30,roll=-3),p('8b',room(on(h_,(-1.75,1.28),-20,look=(-3,-2,1.8),L=RAISE),tiltvase(16),dust(),vase=0,st=0),(-.05,.05,.80),(-1.35,1.6,.98),32,roll=5),p('8c',room(on(h_,(-1.95,.55),14,look=(-1.2,-3,1.70),f='squint',tail=False),lambda s:H.vase(Tr((-1.02,1.42,1.12))@Ry(118)@Rx(20)),vase=0,st=0),(-1.60,-1.10,1.50),(-1.55,.9,1.45),36,roll=-5),y=(.34,.68))
+three('09',p('9a',room(shard(),vase=0,st=0,rug=None),(-1.15,-.35,.62),(-1.15,1.15,.10),36,roll=5),p('9b',room(shard(),on(h_,(-2.45,.55),62,look=(FL[0],FL[1],.1),f='shock',tail=False),vase=0,st=0),cam=cu('h',-34,-6,1.0,42,up=.05,roll=-5)),p('9c',room(shard(),on(h_,(-2.55,.75),84,aim=(FL[0],FL[1],.05),look=(FL[0],FL[1],.05),f='shout',tail=False),lambda s:s.PT.update(fly=(FL[0],FL[1],.10)),vase=0,st=0,rug=None),(-1.35,-2.15,1.05),(-1.80,.9,.86),29,roll=-6),y=(.30,.56))
 def vheap(s): PK.pile(FL,.36,.26,380,.0085,5); H.flowers_on((FL[0],FL[1]-.05,.26))
 two('10',p('10a',room(vheap,lambda s:(PK.splash((FL[0],FL[1],.14),110,(.25,.75),(.25,1.),rad=.0085),H.shards(FL,1.3,7,8,.52)),vase=0,st=0,rug=None),(-1.15,-.55,.72),(-1.15,1.12,.24),36,roll=-5),p('10b',room(vheap,on(h_,(-2.25,.85),70,look=(FL[0],FL[1],.2),f='oh'),vase=0,st=0),(-1.35,-1.75,1.30),(-1.72,.9,.92),30,roll=4),y=.44)
 # ------------------------------------------------------------------ under the rug
@@ -102,7 +102,7 @@ def strands(s,n=15):
     for i in range(5): e=rg.normal(0,.03,3); A.append(np.linspace(np.array(g)+[0,0,.02],np.array(g)+[e[0],e[1],-.24-.05*i],44)+np.sin(np.linspace(0,7,44))[:,None]*.012)
     melt.tubes(A,.0105)
 VHEAP=FH(VC,.44,.32,460,.0095)
-three('13',p('13a',room(vac(0,(-.95,-.38),-72),**RV),(-1.72,-.78,.40),(-.95,-.36,.27),25,roll=11),p('13b',room(on(h_,(-2.35,-.10),70,look=(-1.2,-.6,.5),f=dict(shock=1.3,aa=.6,gape=.5,frown=-.3)),**RV),cam=cu('h',-18,0,.62,40,up=.06,side=-.09,roll=-6)),p('13c',room(on(h_,(-2.35,-.10),68,look=(-.6,-.25,.1),f='half',R=A_((.10,.42,-.10),(-.3,.9,.3),(-1,0,0),62)),VHEAP,strands,**RV),(-1.30,-2.95,1.30),(-1.45,-.1,.92),29,roll=4),y=(.32,.62))
+three('13',p('13a',room(vac(0,(-.95,-.38),-72),**RV),(-1.72,-.78,.40),(-.95,-.36,.27),25,roll=11),p('13b',room(on(h_,(-2.35,-.10),70,look=(-1.2,-.6,.5),f=dict(shock=1.3,aa=.5,frown=-.3)),**RV),cam=cu('h',6,-2,.80,40,up=.05,side=.17,roll=-6)),p('13c',room(on(h_,(-2.35,-.10),68,look=(-.6,-.25,.1),f='half',R=A_((.10,.42,-.10),(-.3,.9,.3),(-1,0,0),62)),VHEAP,strands,**RV),(-1.30,-2.95,1.30),(-1.45,-.1,.92),29,roll=4),y=(.32,.62))
 # ------------------------------------------------------------------ a man in a hat, and a fly
 SH=dict(at=(-.62,.95),yaw=78); ST=(1.55,1.62,1.36); R2=dict(rug=dict(bump=.13,ends=3),vase=0); FX_=(1.47,1.40)
 def flyon(k=1.5,x=FX_[0],z=FX_[1]):
@@ -135,17 +135,17 @@ CARD=lambda s:H.card(Tr((-.02,.02,H.SZ+.02))@Rx(-12),[('ROAST',.090,0),('ROAST O
 KD=H.KID; KS=lambda pose='stand',yaw=10,at=KD:lambda s:s.A.update(k=H.kid(pose,at,yaw))
 three('20',p('20a',kit(on(h_,**CK,look=(0,-1.5,1.2),L=STIR),on(w_,(1.10,.95),-52,look=(0,.7,1.6),f='talk'),spat(),mk(H.pan)),(.45,-2.7,1.55),(.12,.7,1.22),29,roll=-3),p('20b',kit(CARD),(-.02,-1.0,1.36),(-.02,.0,1.15),40,roll=3),p('20c',kit(mk(H.pan)),(.38,-.95,1.42),(.05,-.04,.98),38,roll=-4),y=(.38,.70))
 BALL0=mk(H.toyball,(KD[0]-.62,KD[1]-.45,.13))
-two('21',p('21a',kit(on(h_,(-.30,1.02),188,look=(-2.6,6,1)),KS('stand',-14),BALL0,mk(H.pan)),(-.78,.20,1.66),(-1.62,2.9,1.36),40,roll=-3),p('21b',yard(KS('stand',-18),BALL0),(KD[0]+.55,KD[1]-1.75,.95),(KD[0]-.06,KD[1],.86),40,roll=4),y=.52)
-page('22',(.44,.48,[p('22a',kit(on(h_,(-.30,1.02),188,look=(-2.6,6,1)),KS('stand',-14),BALL0,mk(H.pan)),(-.78,.20,1.66),(-1.62,2.9,1.36),40,roll=3)],[]),(.76,.72,[p('22b',kit(on(h_,(-.62,1.05),20,look=(1.0,.6,1.55),f='stern')),cam=cu('h',-14,0,.90,42,up=.05,side=.04,roll=3)),p('22c',kit(on(w_,(1.0,1.05),-40,look=(-.6,.9,1.6),f='talk')),cam=cu('w',10,0,.85,42,up=.05,roll=-4))],[(.52,.48)]),(1,1,[p('22d',yard(KS('kick',-112,(KD[0]+.30,KD[1])),mk(H.toyball,(KD[0]-1.05,KD[1]-.10,.13)),cans=None),(KD[0]-.40,KD[1]-3.0,.75),(KD[0]-.30,KD[1],.62),34,roll=-3)],[]))
+two('21',p('21a',kit(on(h_,(-.30,1.02),188,look=(-2.6,6,1)),KS('stand',-14),BALL0,mk(H.pan)),(-.86,.55,1.62),(-1.95,3.6,1.20),62,roll=-3),p('21b',yard(KS('stand',-18),BALL0),(KD[0]+.55,KD[1]-1.75,.95),(KD[0]-.06,KD[1],.86),40,roll=4),y=.52)
+page('22',(.44,.48,[p('22a',kit(on(h_,(-.42,1.18),196,look=(-2.6,6,1),tail=False),KS('stand',-14),BALL0,mk(H.pan)),(-.30,-.10,1.70),(-1.10,2.05,1.50),36,roll=3)],[]),(.76,.72,[p('22b',kit(on(h_,(-.62,1.05),20,look=(1.0,.6,1.55),f='stern')),cam=cu('h',-14,0,.90,42,up=.05,side=.04,roll=3)),p('22c',kit(on(w_,(1.0,1.05),-40,look=(-.6,.9,1.6),f='talk')),cam=cu('w',10,0,.85,42,up=.05,roll=-4))],[(.52,.48)]),(1,1,[p('22d',yard(KS('stand',-78,(KD[0]+.30,KD[1])),mk(H.toyball,(KD[0]-1.05,KD[1]-.10,.13)),cans=None),(KD[0]-.40,KD[1]-3.0,.75),(KD[0]-.30,KD[1],.62),34,roll=-3)],[]))
 HITP=(-3.52,6.60,.50)
 def crash(s):
     H.dent(H.CAN,HITP,tilt=16); H.can((H.CAN[0]-.95,H.CAN[1]+.45)); H.clid(Tr((H.CAN[0]-.10,H.CAN[1]-.12,1.32))@Rx(38)@Ry(-28)); n=set(bpy.data.objects); H.toyball((0,0,0),.17); bpy.context.view_layer.update(); d=(V((*H.CAN,HITP[2]))-V(HITP)).normalized(); Q=d.to_track_quat('Z','Y').to_matrix().to_4x4()
     for o in set(bpy.data.objects)-n: o.matrix_world=Tr(HITP)@Q@Matrix.Diagonal((1.12,1.12,.70,1))@Q.inverted()@o.matrix_world
     s.PT.update(b0=HITP,b1=tuple(V((KD[0]+.05,KD[1],.30))),br=(HITP[0],HITP[1],HITP[2]+.17))
 page('23',(.36,.32,[p('23a',kit(on(h_,**CK,look=GOO,f='smile',L=A_((.02,.44,-.02),(-.2,.9,-.2),(-.6,0,-.6),62)),saucing,mk(H.pan)),(.42,-1.55,1.42),(-.12,.45,1.24),33,roll=-3)],[]),(.76,.80,[p('23b',yard(crash,KS('kick',-125,(KD[0]+.10,KD[1]-.05)),cans=None),(-4.05,4.75,.42),(-3.12,6.5,.66),26,roll=8)],[]),(1,1,[p('23c',kit(on(h_,**CK,look=(0,-2,1.5),f='shock')),cam=cu('h',0,0,.46,44,up=.10,roll=3))],[]))
-AT=(-2.35,4.9,1.05)
+AT=(-1.72,3.6,1.12)
 WALLIN=lambda s:H.quad([(-4,1.2,0),(2,1.2,0),(2,1.2,2.9),(-4,1.2,2.9)],'HsWood','inside')
-full('24',p('24a',yard(WALLIN,on(h_,(-1.02,1.72),200,aim=AT,look=AT,f='shout',lean=(14,0),L=A_((.42,.34,-.22),(.2,.6,-.5),(0,0,-1),20),ext=.56,tail=False),lambda s:s.lamp((-1.6,4.2,2.2),(-1.05,1.9,1.5),70,1.),cans=None),(-1.98,3.42,1.26),(-1.16,1.9,1.46),25,roll=-9))
+full('24',p('24a',yard(WALLIN,on(h_,(-1.02,1.84),194,aim=AT,look=AT,f='shout',lean=(20,0),L=A_((.42,.34,-.22),(.2,.6,-.5),(0,0,-1),20),ext=.56,tail=False),lambda s:s.lamp((-1.6,4.2,2.2),(-1.05,1.9,1.5),70,1.),cans=None),(-1.52,2.98,1.13),(-1.12,2.0,1.50),18,roll=-10))
 BU=(-2.12,4.72,1.02)
 def bul(at,d,k=.10):
     def g(s): b=H.base.lathe([(0,-.55),(.24,-.55),(.24,.12),(.21,.32),(.13,.50),(0,.58)],H.m('PkR'),32,'bullet',None); b.matrix_world=Tr(at)@V(d).normalized().to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Scale(k,4); s.PT.update(b0=tuple(at),b1=tuple(V(at)-V(d).normalized()*1.7),br=(at[0],at[1],at[2]+.22*k))
@@ -157,7 +157,7 @@ def heap(k=1.,tie=1,at=KD):
         PK.pile(at,.46*k,.34*k,520,.0105*k,5,seed=8); s.PT['heap']=(at[0],at[1],.42*k)
         if tie: H.tie(Tr((at[0]-.10*k,at[1]-.02 if tie==1 else at[1]+.16*k,.47*k))@Rz(0 if tie==1 else 180)@Rx(-52),1.9*k)
     return g
-three('26',p('26a',yard(heap(.92,2,(-1.62,4.35)),WALLIN,on(h_,(-1.44,1.76),182,look=(-1.62,4.35,.2),f='oh',tail=False),on(w_,(-.86,1.72),176,look=(-1.62,4.35,.2),f='wide',tail=False),lambda s:s.lamp((-1.4,4.2,2.2),(-1.15,1.9,1.5),60,1.),cans=None),(-1.55,6.0,1.12),(-1.20,2.1,1.20),42,roll=3),p('26b',kit(on(h_,(-.62,1.05),20,look=(1.0,.6,1.55),f='half')),cam=cu('h',-14,0,.85,42,up=.05,roll=-3)),p('26c',kit(mk(H.pan,burnt=1)),(.38,-.95,1.42),(.05,-.04,1.02),38,roll=4),y=(.46,.72))
+page('26',(.40,.36,[p('26a',yard(WALLIN,on(h_,(-1.44,1.76),196,look=(-2.65,6.1,.2),f='oh',tail=False),on(w_,(-.88,1.72),200,look=(-2.65,6.1,.2),f='wide',tail=False),lambda s:s.lamp((-1.4,4.2,2.2),(-1.15,1.9,1.5),60,1.),cans=None),(-1.9,5.2,1.40),(-1.16,2.1,1.54),66,roll=3)],[]),(.70,.74,[p('26b',yard(heap(1.,1),mk(H.toyball,(KD[0]+.75,KD[1]+.25,.13)),cans=None),(KD[0]+.10,KD[1]-2.1,.85),(KD[0]+.10,KD[1],.34),38,roll=-4),p('26c',kit(on(h_,(-.62,1.05),20,look=(1.0,.6,1.55),f='half')),cam=cu('h',-14,0,.95,42,up=.05,roll=-3))],[(.52,.48)]),(1,1,[p('26d',kit(mk(H.pan,burnt=1)),(.38,-.95,1.42),(.05,-.04,1.02),38,roll=4)],[]))
 # ------------------------------------------------------------------ dinner
 def dine(h={},w={},c={},food=1,x=(),only='hwc',ck=(6,15)):
     def g(s):
@@ -166,23 +166,24 @@ def dine(h={},w={},c={},food=1,x=(),only='hwc',ck=(6,15)):
             kind,(a,y)=K[k]; d={**dict(look=(T[0],T[1],1.3),R=FORK,L=TABLE,face='calm'),**Q[k]}; d['face']=E(d['face']); fk=d.pop('fork',5); a_=s.sit(k,kind,Tr((*a,0))@Rz(y),0,.02,.56,feet=((.10,-.32,0),(.10,-.32,0)),**d)
             if fk: H.fork(held(s,k,'Right',(0,-.02,.0),0,52),1.35,fk,seed=ord(k))
         if food:
-            for i,(a,y) in enumerate(CHAIRS): d=V((T[0]-a[0],T[1]-a[1],0)).normalized(); q=V((*T,0))-d*.42; H.plate((q.x,q.y,H.TZ+.002),seed=3+i,h=.11)
-        if 'c' in only: H.ketchup(Tr((T[0]+.03,T[1]+.02,H.TZ)),1.)
-        [H.glass((T[0]+a,T[1]+b,H.TZ)) for a,b in((-.28,.22),(.28,.22),(.22,-.26))]; [f(s) for f in x]
+            for i,(a,y) in enumerate(CHAIRS): d=V((T[0]-a[0],T[1]-a[1],0)).normalized(); q=V((*T,0))-d*.47; H.plate((q.x,q.y,H.TZ+.002),seed=3+i,h=.055,k=.80)
+        if food: H.plate((T[0],T[1]-.02,H.TZ+.002),k=1.85,h=.075,seed=8,n=420)      # one big plate in the middle, and everybody's own little portion of it
+        if 'c' in only: H.ketchup(Tr((T[0]+.33,T[1]+.27,H.TZ)),1.)
+        [H.glass((T[0]+a,T[1]+b,H.TZ)) for a,b in((-.36,.30),(.44,-.28),(-.40,-.28))]; [f(s) for f in x]
     return room(g,hatpeg,table=1,**{**R3,'clock':ck})
 ASIDE=A_((.27,.32,.02),(-.2,.6,.8),(-.3,.2,.9),50)
 UPF=A_((.06,.34,.18),(-.6,.5,.7),(-.3,.2,.9),50)
 OUTL=(1.7,-4.5,1.25)
 KET=lambda s:H.ketchup(held(s,'c','Right',(0,0,-.10)),1.35)
-page('27',(.36,.32,[p('27a',dine(h=dict(face='wide',look=OUTL,R=TABLE,fork=0),w=dict(face='wide',look=OUTL,R=TABLE,fork=0),only='hw',ck=(6,0),x=(lambda s:H.pane(.72,3.18,.86,1.62,-1.75),)),(1.95,-3.55,1.22),(1.95,-.55,1.20),36,roll=0)],[]),(.70,.74,[p('27b',front(on(c_,(0,3.0),18,look=(.6,-1,1.6),f='smile',R=A_((.12,.36,-.02),(-.2,.9,.3),(-1,0,0),52)),KET),(.62,1.55,1.42),(.10,3.0,1.46),34,roll=-4)],[]),(1,1,[p('27c',room(on(c_,(.62,1.72),-28,look=(-.4,.7,1.6),f='talk',R=A_((.12,.36,.02),(-.2,.9,.3),(-1,0,0),52)),on(w_,(-.42,.95),140,look=(.6,1.7,1.6)),KET,hatpeg,door=78,**{**R3,'clock':(6,0)}),(-.65,-1.9,1.50),(.15,1.4,1.38),33,roll=3)],[]))
-full('28',p('28a',dine(),(2.95,-3.15,1.68),(1.66,-.30,.98),36,roll=-3))
+two('27',p('27a',dine(h=dict(face='wide',look=OUTL,R=TABLE,fork=0),w=dict(face='wide',look=OUTL,R=TABLE,fork=0),only='hw',ck=(6,0),x=(lambda s:H.pane(.86,3.04,.72,1.72,-1.70),)),(1.95,-3.45,1.26),(1.95,-.55,1.20),38,roll=0),p('27b',front(on(c_,(0,3.0),14,look=(.9,-1,1.5),f='smile',R=A_((.10,.36,.06),(-.2,.9,.3),(-1,0,0),52)),KET),cam=cu('c',24,0,1.05,40,up=-.06,side=.02,roll=-3)),y=.46)
+two('28',p('28a',room(on(c_,(.62,1.72),-28,look=(-.4,.7,1.6),f='talk',R=A_((.12,.36,.02),(-.2,.9,.3),(-1,0,0),52)),on(w_,(-.42,.95),140,look=(.6,1.7,1.6)),KET,hatpeg,door=78,**{**R3,'clock':(6,0)}),(-.65,-1.9,1.50),(.15,1.4,1.38),33,roll=3),p('28b',room(on(c_,TOP,22,z=ZT,look=(-.9,-.8,.6),f='smile',R=A_((.12,.36,-.06),(-.2,.9,.3),(-1,0,0),52)),on(h_,(.35,1.05),-30,look=(-1.0,.0,.6),f='wide',R=SIDE,L=SIDE),on(w_,(.95,1.35),-34,look=(-1.0,.1,1.6),f='smile'),KET,hatpeg,**{**R3,'clock':(6,0)}),(-.45,-3.25,1.45),(-.52,.6,1.35),29,roll=-3),y=.44)
+full('29',p('29a',dine(),(2.95,-3.15,1.68),(1.66,-.30,.98),36,roll=-3))
 def tiefork(s,k=1.5):
     M=held(s,'w','Right',(0,-.02,0),0,20); q=M@V((0,0,.11*1.35)); H.tie(Tr(q+V((0,0,.0)))@Rz(s.A['w'].d['yaw']+TF[0]),k); s.PT['tie']=tuple(q-V((0,0,.13)))
 TF=[40]
 SHOWF=A_((.04,.42,.12),(-.5,.6,.6),(-.3,.2,.9),50)
 def wtie(s): H.fork(held(s,'w','Right',(0,-.02,0),0,20),1.35,0); tiefork(s)
-three('29',p('29a',dine(c=dict(face='chew',R=UPF)),cam=cu('c',10,0,1.12,40,up=-.04,roll=-3)),p('29b',dine(h=dict(face='talk',look=(1.95,.3,1.4))),cam=cu('h',14,0,.85,42,up=.04,roll=4)),p('29c',dine(w=dict(face='wide',R=SHOWF,fork=0,look=(2.2,-.6,1.3)),x=(wtie,)),(1.55,-1.75,1.45),(2.55,-.55,1.18),38,roll=-3),y=(.34,.62))
-page('30',(.50,.46,[p('30a',dine(w=dict(face='talk',R=SHOWF,fork=0,look=(2.0,.2,1.4)),x=(wtie,)),cam=cu('w',-22,0,1.0,38,up=-.04,roll=3))],[]),(1,1,[p('30b',dine(h=dict(face='wide',look=(1.95,-1.2,1.35))),cam=cu('h',-24,2,1.02,42,up=.02,roll=-3)),p('30c',dine(c=dict(face='wide',R=UPF,look=(2.3,-3,1.3))),cam=cu('c',26,2,1.05,42,up=.0,roll=3))],[(.52,.48)]))
+page('30',(.29,.25,[p('30a',dine(h=dict(face='talk',look=(1.95,.3,1.4))),cam=cu('h',14,0,.85,42,up=.04,roll=4))],[]),(.62,.65,[p('30b',dine(w=dict(face='talk',R=SHOWF,fork=0,look=(2.0,.2,1.4)),x=(wtie,)),cam=cu('w',-24,0,1.12,38,up=-.08,side=.13,roll=-3))],[]),(1,1,[p('30c',dine(h=dict(face='wide',look=(1.95,-1.2,1.22),R=TABLE,fork=0)),cam=cu('h',-24,4,.95,42,up=.05,roll=-3)),p('30d',dine(c=dict(face='wide',R=UPF,look=(2.3,-3,1.3))),cam=cu('c',26,2,.92,42,up=.03,roll=3))],[(.52,.48)]))
 full('31',p('31a',dine(c=dict(face='talk',look=(1.95,-3.4,1.45),R=ASIDE,fork=7),h=dict(face='chew',look=(1.6,-1.5,.75)),w=dict(face='calm',look=(1.95,.2,1.4),R=FORK)),(1.95,-2.10,1.12),(1.95,.5,1.36),25,roll=3))
 for g in PAGES:
     for id,q in layout(g):

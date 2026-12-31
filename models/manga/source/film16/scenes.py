@@ -6,7 +6,7 @@ from mathutils import Vector as V,Matrix
 import house as H,park as PK
 from house import Tr,Rx,Ry,Rz
 pi=math.pi
-EXPR=dict(calm={},frown=dict(frown=.7),talk=dict(aa=.5),shut=dict(blink=1.),shock=dict(shock=1.,gape=.5),wide=dict(shock=1.),stern=dict(frown=1.),squint=dict(frown=.9,blink=.30),tired=dict(blink=.45),shout=dict(gape=.7,aa=.8,frown=.8),smile=dict(smile=.8),oh=dict(oo=1.,shock=.8),half=dict(blink=.5),chew=dict(mm=1.,blink=.4))
+EXPR=dict(calm={},frown=dict(frown=.7),talk=dict(aa=.5),shut=dict(blink=1.),shock=dict(shock=1.2,aa=.35),wide=dict(shock=1.),stern=dict(frown=1.),squint=dict(frown=.9,blink=.30),tired=dict(blink=.45),shout=dict(gape=.7,aa=.8,frown=.8),smile=dict(smile=.8),oh=dict(oo=1.,shock=.8),half=dict(blink=.5),chew=dict(mm=1.,blink=.4))
 E=lambda n:EXPR[n] if isinstance(n,str) else n
 A_=lambda at,dir=(0,1,.2),palm=(-1,0,0),grip=20,pole=(.7,-.3,-.8),**k:dict(at=at,dir=dir,palm=palm,grip=grip,pole=pole,**k)
 SIDE=A_((.25,.09,-.44),(.05,.3,-1),(-1,.1,0),26); HIP=A_((.24,.02,-.38),(-.8,.4,-.6),(-.5,-.2,1),30,(1,-.3,0)); HOLD=A_((.14,.38,-.06),(-.2,.9,.4),(-1,0,0),62); LOW=A_((.10,.40,-.30),(-.4,.8,-.2),(-.4,-.3,.9),40); UPH=A_((.34,.16,.34),(.1,.2,1),(0,1,.1),4,(1,-.2,-.6)); SHOW=A_((.10,.40,.02),(-.2,.6,.8),(-.6,.2,.6),36)

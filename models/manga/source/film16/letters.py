@@ -34,6 +34,11 @@ def sweat(*Q):
         for x,y,s in Q:
             X,Y=x*w,y*h; P=[(X+s*math.sin(a)*(1-math.cos(a))*.62,Y-s*1.15*math.cos(a)) for a in[2*math.pi*i/28 for i in range(28)]]; C.d.polygon([(p*C.k,q*C.k) for p,q in P],fill=Wh,outline=K,width=max(2,int(6*C.k)))
     return('fn',f)
+def sweaton(who,*Q):
+    """drops on somebody's face: right, down from the mouth, and size"""
+    def f(C,w,h,PT):
+        if who in PT: x,y=PT[who][:2]; sweat(*[((x+a)/w,(y+b)/h,s) for a,b,s in Q])[1](C,w,h,PT)
+    return('fn',f)
 def steam(*Q):
     """curls of steam: x, y, height, all as parts of the panel"""
     def f(C,w,h,PT):
@@ -70,12 +75,12 @@ L={
 '5c':[cap((.05,.05),'I KEPT MY GUN.',size=66),cap((.30,.85),'YOU JUST NEVER KNOW WITH A HOUSE.',size=58)],
 '6a':[('fn',lambda C,w,h,PT:(C.sfx((1069,330),'SHRIMP DETECTIVE',230,rot=-3,seed=4,jit=.06),C.sfx((1069,600),'CLEANS HOUSE.',300,rot=-3,seed=5,jit=.06)))],
 '7a':[SAY((.27,.19),"I HAVE TO GO TO WORK.\nI'LL BE BACK AT FIVE.",'w',56)],
-'7b':[SAY((.50,.14),"HAVE A GREAT DAY.\nI'LL MAKE SURE TO KEEP THE\nHOUSE CLEAN WHILE YOU'RE GONE.",'h',42)],
+'7b':[SAY((.71,.24),"HAVE A GREAT DAY, SALANDRA.\nI'LL MAKE SURE TO KEEP THE\nHOUSE CLEAN WHILE YOU'RE GONE.",'h',50)],
 '7c':[SAY((.50,.13),"JUST DON'T\nSHOOT ANYTHING.",'w',48)],
-'7d':[SAY((.76,.20),"I'M A SHRIMP\nHUSBAND NOW.",(1.05,.75),66,tail=.35)],
+'7d':[SAY((.70,.13),"I'M A SHRIMP\nHUSBAND NOW.",(1.05,.60),46,tail=.35)],
 '8a':[cap((.05,.05),'IT WAS QUIET.',size=62),jp((.90,.42),'パタパタ',110,jit=.03)],
 '8b':[fx((.24,.20),'BUMP.',170,rot=-6,fill=Wh)],
-'8c':[SAY((.24,.20),'TOO QUIET.','h',66)],
+'8c':[SAY((.72,.18),'TOO QUIET.','h',66)],
 '9a':[TICK((.50,.62),560,860,26),fx((.50,.20),'CRASH!',250,rot=-5)],
 '9b':[jp((.90,.46),'!?',170,vert=False)],
 '9c':[('fn',path(7)[1]),star(130),fx((.70,.15),'BANG!',330,rot=-6)],
@@ -88,7 +93,7 @@ L={
 '12b':[cap((.04,.05),'WHO WAS HE?',size=58),cap((.52,.84),'WHAT DID HE WANT?',size=58),jp((.90,.36),'ジーッ',130,jit=.02)],
 '12c':[SAY((.26,.18),'BACK OFF.','h',72)],
 '13a':[RUSH((.50,.52),760,2300,120,K,wd=12),fx((.20,.20),'VRRRR!',190,rot=-7,fill=Wh)],
-'13b':[YELL((.76,.70),'BANG!','h',120)],
+'13b':[YELL((.78,.62),'BANG!','h',96),sweaton('h',(-120,-250,50),(110,-250,46))],
 '13c':[SAY((.68,.15),'TIME TO GET\nTHE BROOM.','h',64)],
 '14a':[cap((.05,.05),'AND THEN I SAW HIM.',size=64)],
 '14b':[SAY((.76,.20),'NOBODY MOVE.','h',66)],
@@ -110,30 +115,30 @@ L={
 '20b':[],
 '20c':[jp((.90,.44),'ジュー',130,jit=.02)],
 '21a':[SAY((.66,.12),"THAT'S FISH-HEADED\nBUSINESSMAN'S KID.",'h',54)],
-'21b':[jp((.90,.36),'……',120,jit=0)],
+'21b':[jp((.90,.36),'シーン',130,jit=0)],
 '22a':[cap((.05,.05),'59 MINUTES LATER.',size=66)],
 '22b':[SAY((.42,.16),"HE'S LOITERING.",'h',52)],
 '22c':[SAY((.40,.16),"HE'S SEVEN.",'w',56)],
 '22d':[jp((.90,.44),'テクテク',100,jit=.03)],
-'23a':[SAY((.76,.80),'OH, STILL GOOD.','h',58),fx((.22,.20),'CRASH!',190,rot=-7)],
+'23a':[SAY((.80,.52),'OH, STILL\nGOOD.','h',58),fx((.22,.20),'CRASH!',190,rot=-7)],
 '23b':[('fn',trail),RUSH((.36,.56),560,2300,120,K,wd=12),fx((.62,.15),'KRUNCH!',290,rot=-6)],
 '23c':[jp((.90,.48),'!?',200,vert=False)],
-'24a':[('bubble',(.50,.12),"THAT'S DESTRUCTION\nOF PRIVATE PROPERTY!",dict(tip='h',size=92,tail=.4,kind='shout'))],
+'24a':[('bubble',(.50,.105),"THAT'S DESTRUCTION\nOF PRIVATE PROPERTY!",dict(tip='h',size=88,tail=.4,kind='shout'))],
 '25a':[('fn',trail),SAY((.25,.17),'CRIMES\nARE FUN.','k',72),fx((.80,.85),'BANG!',210,rot=-6)],
 '25b':[RUSH((.52,.55),620,2300,110,Wh,wd=13),SAY((.24,.16),'SPAGHETTI\nAGAIN.','k',60),SHLORP((.55,.90),size=240)],
-'26a':[SAY((.80,.14),'OH NO.','h',80),SAY((.22,.17),'NOW WE HAVE\nTWO PROBLEMS.','w',58),steam((.40,.72,.16),(.55,.70,.18))],
-'26b':[SAY((.24,.22),'WHAT DO\nYOU MEAN?','h',64)],
-'26c':[smoke(.52,.36,60,6),jp((.90,.46),'プスプス',110,jit=.03),SAY((.20,.24),'UH OH.',(-.05,.75),84,tail=.4)],
-'27a':[cap((.05,.05),"SIX O'CLOCK.",size=60),SAY((.62,.13),"I THINK HE'S HERE.",'w',56)],
+'26a':[SAY((.86,.17),'OH NO.','h',84)],
+'26b':[SAY((.44,.17),'NOW WE HAVE\nTWO PROBLEMS.',(1.02,-.1),50,tail=.2),steam((.40,.52,.16),(.60,.50,.18))],
+'26c':[SAY((.46,.15),'WHAT DO YOU\nMEAN, SALANDRA?','h',48)],
+'27a':[cap((.05,.05),"SIX O'CLOCK.",size=60),SAY((.60,.12),"I THINK HE'S HERE.",'w',60)],
 '27b':[],
-'27c':[SAY((.22,.14),'COME IN, CHIEF.','w',56),SAY((.80,.16),'SOMETHING\nSMELLS GREAT.','c',58)],
-'28a':[SAY((.62,.125),'MAN, THIS IS\nREALLY GOOD.','c',90),jp((.09,.62),'キラキラ',130)],
-'29a':[SAY((.25,.17),"WHAT'S IN IT?",'c',66)],
-'29b':[SAY((.79,.82),"OH, IT'S LOCAL.",'h',62)],
-'29c':[jp((.09,.36),'ニュル',130)],
-'30a':[SAY((.36,.13),"WAIT, ISN'T THIS\nFISH-HEADED BUSINESSMAN'S\nKID'S TIE?",'w',56)],
-'30b':[jp((.90,.80),'ギクッ',100)],
-'30c':[],
+'28a':[SAY((.22,.14),'COME IN, CHIEF.','w',56),SAY((.80,.16),'SOMETHING\nSMELLS GREAT.','c',58)],
+'26d':[smoke(.52,.36,60,6),jp((.90,.46),'プスプス',110,jit=.03),SAY((.20,.24),'UH OH.',(-.05,.75),84,tail=.4)],
+'28b':[SAY((.70,.14),'I LOVE THE RUG.\nSO FLUFFY.','c',66)],
+'29a':[SAY((.60,.125),"MAN, THIS IS REALLY GOOD.\nWHAT'S IN IT?",'c',80),jp((.74,.47),'キラキラ',84)],
+'30a':[SAY((.79,.24),"OH, IT'S LOCAL.",'h',62)],
+'30b':[SAY((.27,.20),"WAIT, ISN'T THIS\nFISH-HEADED BUSINESSMAN'S\nKID'S TIE?",'w',52)],
+'30c':[sweaton('h',(-110,-130,52),(60,-190,48),(110,-30,50),(-40,40,40))],
+'30d':[sweaton('c',(-60,-60,52),(60,-110,48),(85,60,54),(-10,140,42)),jp((.90,.80),'ギクッ',90)],
 '31a':[SAY((.50,.115),"WE DON'T TALK ABOUT IT.",'c',96,tail=.4)]}
 def cover(C):
     C.sfx(at(1000,330),'CLEANING HOUSE',318,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,600),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2620),'CHAPTER 16',size=74,dark=True)

@@ -205,7 +205,7 @@ def ink(pid,save=True):
     if BOOK=='8': I&=~(cv2.dilate(M('LabelInk','LabelRed','SackInk','BagInk','book').astype(np.uint8),np.ones((max(9,int(17*SC)),)*2))>0)&~(M('LabelWhite')&(cv2.dilate(M('LabelGreen').astype(np.uint8),np.ones((5,5)))>0))
     if BOOK=='11': I&=~(M('Pk')&~M('PkGround')&(dep>p.get('thin',11)))      # far rides are white and red on the night; an outline would eat them
     if BOOK=='11': I&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((max(5,int(9*SC)),)*2))>0)
-    if BOOK=='16': I&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((max(5,int(9*SC)),)*2))>0)
+    if BOOK=='16': I&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((max(13,int(24*SC)),)*2))>0)
     if BOOK=='13':
         I&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((max(5,int(9*SC)),)*2))>0); fw=M('FlW')|M('FlR'); I&=~(cv2.erode(fw.astype(np.uint8),np.ones((3,3)))>0); I|=line(M('FlW')&(idm>0),1.4*lw,.13)
     if BOOK in('17','18'): I&=~(cv2.dilate(M('PkInk','PkInkR','TagInk','LtW').astype(np.uint8),np.ones((max(7,int(29*SC)|1),)*2))>0); I&=~M('LtWire')&~(M('Bill')&~(ido>0))
