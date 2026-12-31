@@ -69,7 +69,7 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 | 41 | SHRIMP: Oh my gosh. It was the wind. / SHRIMP: It moved the cart and let another man take the fall. And that... / Salandra gives him his hat. SALANDRA: ...is a crime. |
 | 42 | She holds out his gun, handle first. SALANDRA: You know what to do. / He aims at the sky. SHRIMP: Freeze! / The wind blows harder. SHRIMP: It's getting away. |
 | 43 | Full page. BANG! |
-| 44 | SALANDRA: More. / BANG! BANG! BANG! / SALANDRA: Keep shooting. / BANG! BANG! BANG! BANG! BANG! |
+| 44 | SALANDRA: More. / BANG! BANG! / SALANDRA: Keep shooting. / BANG! BANG! BANG! BANG! |
 | 45 | A bullet hits the wind. PLIP. / It turns into spaghetti. SHLORP! |
 | 46 | Full page. It comes down on the whole market and keeps its shape, sign and all. FLUMP! SALANDRA: You did it. You defeated the wind. |
 | 47 | Full page. They walk home hand in hand, in a heart. |
