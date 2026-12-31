@@ -93,7 +93,7 @@ L={
 '12b':[cap((.04,.05),'WHO WAS HE?',size=58),cap((.52,.84),'WHAT DID HE WANT?',size=58),jp((.90,.36),'ジーッ',130,jit=.02)],
 '12c':[SAY((.26,.18),'BACK OFF.','h',72)],
 '13a':[RUSH((.50,.52),760,2300,120,K,wd=12),fx((.20,.20),'VRRRR!',190,rot=-7,fill=Wh)],
-'13b':[YELL((.78,.62),'BANG!','h',96),sweaton('h',(-120,-250,50),(110,-250,46))],
+'13b':[YELL((.78,.62),'BANG!','h',96),sweaton('h',(20,-430,54),(150,-410,46),(100,-100,44))],
 '13c':[SAY((.68,.15),'TIME TO GET\nTHE BROOM.','h',64)],
 '14a':[cap((.05,.05),'AND THEN I SAW HIM.',size=64)],
 '14b':[SAY((.76,.20),'NOBODY MOVE.','h',66)],
@@ -123,7 +123,7 @@ L={
 '23a':[SAY((.80,.52),'OH, STILL\nGOOD.','h',58),fx((.22,.20),'CRASH!',190,rot=-7)],
 '23b':[('fn',trail),RUSH((.36,.56),560,2300,120,K,wd=12),fx((.62,.15),'KRUNCH!',290,rot=-6)],
 '23c':[jp((.90,.48),'!?',200,vert=False)],
-'24a':[('bubble',(.50,.105),"THAT'S DESTRUCTION\nOF PRIVATE PROPERTY!",dict(tip='h',size=88,tail=.4,kind='shout'))],
+'24a':[('bubble',(.50,.105),"THAT'S DESTRUCTION\nOF PRIVATE PROPERTY!",dict(tip='h',size=78,tail=.4,kind='shout'))],
 '25a':[('fn',trail),SAY((.25,.17),'CRIMES\nARE FUN.','k',72),fx((.80,.85),'BANG!',210,rot=-6)],
 '25b':[RUSH((.52,.55),620,2300,110,Wh,wd=13),SAY((.24,.16),'SPAGHETTI\nAGAIN.','k',60),SHLORP((.55,.90),size=240)],
 '26a':[SAY((.86,.17),'OH NO.','h',84)],
@@ -134,12 +134,12 @@ L={
 '28a':[SAY((.22,.14),'COME IN, CHIEF.','w',56),SAY((.80,.16),'SOMETHING\nSMELLS GREAT.','c',58)],
 '26d':[smoke(.52,.36,60,6),jp((.90,.46),'プスプス',110,jit=.03),SAY((.20,.24),'UH OH.',(-.05,.75),84,tail=.4)],
 '28b':[SAY((.70,.14),'I LOVE THE RUG.\nSO FLUFFY.','c',66)],
-'29a':[SAY((.60,.125),"MAN, THIS IS REALLY GOOD.\nWHAT'S IN IT?",'c',80),jp((.74,.47),'キラキラ',84)],
+'29a':[SAY((.60,.125),"MAN, THIS IS REALLY GOOD.\nWHAT'S IN IT?",'c',80),jp((.765,.315),'キラキラ',84)],
 '30a':[SAY((.79,.24),"OH, IT'S LOCAL.",'h',62)],
-'30b':[SAY((.27,.20),"WAIT, ISN'T THIS\nFISH-HEADED BUSINESSMAN'S\nKID'S TIE?",'w',52)],
-'30c':[sweaton('h',(-110,-130,52),(60,-190,48),(110,-30,50),(-40,40,40))],
-'30d':[sweaton('c',(-60,-60,52),(60,-110,48),(85,60,54),(-10,140,42)),jp((.90,.80),'ギクッ',90)],
+'30b':[SAY((.215,.33),"WAIT, ISN'T THIS\nFISH-HEADED\nBUSINESSMAN'S\nKID'S TIE?",'w',52)],
+'30c':[sweaton('h',(-25,-130,46),(55,-150,44),(95,-20,46),(-30,40,38))],
+'30d':[sweaton('c',(75,-80,46),(130,-15,48),(95,95,48),(145,175,42)),jp((.90,.80),'ギクッ',90)],
 '31a':[SAY((.50,.115),"WE DON'T TALK ABOUT IT.",'c',96,tail=.4)]}
 def cover(C):
-    C.sfx(at(1000,330),'CLEANING HOUSE',318,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,600),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2620),'CHAPTER 16',size=74,dark=True)
+    C.sfx(at(1000,330),'CLEANING HOUSE',300,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,600),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2620),'CHAPTER 16',size=74,dark=True)
 FX={'00':[cover]}

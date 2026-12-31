@@ -28,4 +28,4 @@ Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 - Home is chapter 16's room: copy `house.py` from `../film16/` into the build. The tones of its paper and floor are `HOUSE` in `scenes.py`.
 - He wears no hat, and a red apron over his coat. The hat hangs on the hook at home.
 - The last cart sticks out by .15 m, half a foot (`OUT` in `scenes.py`), and stays that way to the last page.
-- `trim.FIRST['17']` is 147, after chapter 16's 34 pages. It moves with the chapters before it and must stay odd.
+- `trim.FIRST['17']` is 145, after chapter 16's 32 pages. It moves with the chapters before it and must stay odd.

@@ -1,4 +1,4 @@
-"""scenes.py : what stands where in HOUSE SPECIAL. h Shrimp Detective in his apron, w Salandra, c Chief Eel, k Mr. Finley's son.
+"""scenes.py : what stands where in CLEANING HOUSE. h Shrimp Detective in his apron, w Salandra, c Chief Eel, k Mr. Finley's son.
 In the house he is on the left and what he shoots is on the right. In the yard he is at the window on the right and the boy is on the left, in the kitchen too, so the bullet always flies to the left there."""
 import bpy,math,random
 import numpy as np

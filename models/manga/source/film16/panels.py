@@ -1,4 +1,4 @@
-"""HOUSE SPECIAL, chapter 16: pages, panels and cameras. A panel is a scene from scenes.py with its own camera: at, look, lens, or cu() round somebody's face.
+"""CLEANING HOUSE, chapter 16: pages, panels and cameras. A panel is a scene from scenes.py with its own camera: at, look, lens, or cu() round somebody's face.
 Staged by PANEL-GUIDE.md. In the house he is on the left and what he shoots is on the right. From the kitchen and in the yard the window side is on the right and the boy on the left."""
 import math
 from trim import PW,PH,SAFE as MG,FOOT,GT
@@ -102,7 +102,7 @@ def strands(s,n=15):
     for i in range(5): e=rg.normal(0,.03,3); A.append(np.linspace(np.array(g)+[0,0,.02],np.array(g)+[e[0],e[1],-.24-.05*i],44)+np.sin(np.linspace(0,7,44))[:,None]*.012)
     melt.tubes(A,.0105)
 VHEAP=FH(VC,.44,.32,460,.0095)
-three('13',p('13a',room(vac(0,(-.95,-.38),-72),**RV),(-1.72,-.78,.40),(-.95,-.36,.27),25,roll=11),p('13b',room(on(h_,(-2.35,-.10),70,look=(-1.2,-.6,.5),f=dict(shock=1.3,aa=.5,frown=-.3)),**RV),cam=cu('h',6,-2,.80,40,up=.05,side=.17,roll=-6)),p('13c',room(on(h_,(-2.35,-.10),68,look=(-.6,-.25,.1),f='half',R=A_((.10,.42,-.10),(-.3,.9,.3),(-1,0,0),62)),VHEAP,strands,**RV),(-1.30,-2.95,1.30),(-1.45,-.1,.92),29,roll=4),y=(.32,.62))
+three('13',p('13a',room(vac(0,(-.95,-.38),-72),**RV),(-1.72,-.78,.40),(-.95,-.36,.27),25,roll=11),p('13b',room(on(h_,(-2.35,-.10),70,look=(-1.2,-.6,.5),f=dict(shock=1.5,aa=.35)),**RV),cam=cu('h',6,-2,.80,40,up=.05,side=.17,roll=-6)),p('13c',room(on(h_,(-2.35,-.10),68,look=(-.6,-.25,.1),f='half',R=A_((.10,.42,-.10),(-.3,.9,.3),(-1,0,0),62)),VHEAP,strands,**RV),(-1.30,-2.95,1.30),(-1.45,-.1,.92),29,roll=4),y=(.32,.62))
 # ------------------------------------------------------------------ a man in a hat, and a fly
 SH=dict(at=(-.62,.95),yaw=78); ST=(1.55,1.62,1.36); R2=dict(rug=dict(bump=.13,ends=3),vase=0); FX_=(1.47,1.40)
 def flyon(k=1.5,x=FX_[0],z=FX_[1]):
@@ -183,7 +183,7 @@ def tiefork(s,k=1.5):
 TF=[40]
 SHOWF=A_((.04,.42,.12),(-.5,.6,.6),(-.3,.2,.9),50)
 def wtie(s): H.fork(held(s,'w','Right',(0,-.02,0),0,20),1.35,0); tiefork(s)
-page('30',(.29,.25,[p('30a',dine(h=dict(face='talk',look=(1.95,.3,1.4))),cam=cu('h',14,0,.85,42,up=.04,roll=4))],[]),(.62,.65,[p('30b',dine(w=dict(face='talk',R=SHOWF,fork=0,look=(2.0,.2,1.4)),x=(wtie,)),cam=cu('w',-24,0,1.12,38,up=-.08,side=.13,roll=-3))],[]),(1,1,[p('30c',dine(h=dict(face='wide',look=(1.95,-1.2,1.22),R=TABLE,fork=0)),cam=cu('h',-24,4,.95,42,up=.05,roll=-3)),p('30d',dine(c=dict(face='wide',R=UPF,look=(2.3,-3,1.3))),cam=cu('c',26,2,.92,42,up=.03,roll=3))],[(.52,.48)]))
+page('30',(.29,.25,[p('30a',dine(h=dict(face='talk',look=(1.95,.3,1.4))),cam=cu('h',14,0,.85,42,up=.04,roll=4))],[]),(.62,.65,[p('30b',dine(w=dict(face='talk',R=SHOWF,fork=0,look=(2.0,.2,1.4)),x=(wtie,)),cam=cu('w',-24,0,1.12,42,up=-.06,side=-.02,roll=-3))],[]),(1,1,[p('30c',dine(h=dict(face='wide',look=(1.95,-1.2,1.22),R=TABLE,fork=0)),cam=cu('h',-24,4,.95,42,up=.05,roll=-3)),p('30d',dine(c=dict(face='wide',R=UPF,look=(2.3,-3,1.3))),cam=cu('c',26,2,.92,42,up=.03,roll=3))],[(.52,.48)]))
 full('31',p('31a',dine(c=dict(face='talk',look=(1.95,-3.4,1.45),R=ASIDE,fork=7),h=dict(face='chew',look=(1.6,-1.5,.75)),w=dict(face='calm',look=(1.95,.2,1.4),R=FORK)),(1.95,-2.10,1.12),(1.95,.5,1.36),25,roll=3))
 for g in PAGES:
     for id,q in layout(g):
