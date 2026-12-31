@@ -45,6 +45,7 @@ class Set:
         if who=='shrimphat': return S.shrimp()
         if who=='salandra': return O.salandra()
         if who=='daniel': return LO.daniel()
+        if who=='beans': import beanlady as BL; return BL.beanlady()
         if who in('todd','nana'): import nana as N; return getattr(N,who)()
         import uniform as U; return dict(guard=U.mallcop)[who]()
     def stand(s,k,who,at,yaw,look=None,R=None,L=None,lean=(0,0),face={},t0=None,z=0,clip='77_02',w=1.,tail=True,fling=None):

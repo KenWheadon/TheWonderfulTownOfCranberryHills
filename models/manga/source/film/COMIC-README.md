@@ -161,7 +161,7 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - **Black clothes in a black tunnel** need `rim=(...)` in the panel: a white edge round those people.
 
 ## Chapter 17, Shelf Life
-`film17/` stands on Root Cause's film, with Daniel and the unicorn from Mane Street, Todd, Nana and the mall cop from Business Meh, and the props of chapters 11 and 13. 36 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film17/HANDOFF.md) has the steps. Its ink rules are the `BOOK in('17','18')` lines in `ink.py`; chapter 18 shares them and `lot.py`.
+`film17/` stands on Root Cause's film, with Daniel and the unicorn from Mane Street, Todd, Nana and the mall cop from Business Meh, and the props of chapters 11 and 13. 40 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film17/HANDOFF.md) has the steps. Its ink rules are the `BOOK in('17','18')` lines in `ink.py`; chapter 18 shares them and `lot.py`.
 
 - **A shopping cart needs few, thick wires** (`lot.kit()`). The film's cart prints as a black box.
 - **Everybody's skin, hair and suit has its own material name** (`named()` in `film17/film.py`: `Skin_daniel`, `ToddSuit`), so `face={'Skin_daniel':.34}` draws one face and a suit gets one tone.

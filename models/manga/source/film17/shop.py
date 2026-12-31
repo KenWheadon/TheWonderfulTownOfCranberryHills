@@ -1,4 +1,4 @@
-"""shop.py : inside Mane Street Market, for ink: shelves full of goods, big price tags, and the four things Shrimp Detective shoots. Metres.
+"""shop.py : inside Extreme Big Market, for ink: shelves full of goods, big price tags, and the four things Shrimp Detective shoots. Metres.
 The shelves run along X and face us (-Y). Their front edge is at y=SY. Row 2 (z=ROW[2]) is at eye level and is where the talking goods stand."""
 import bpy,math,random,numpy as np
 from mathutils import Vector as V,Matrix
@@ -102,4 +102,25 @@ def pop(at,away=(.8,-.6,.2),n=46,L=(.15,.55),seed=3,rad=.0100):
 def grocerylist(M,w=.20):
     g=root('listr',M@Matrix.Scale(w/.20,4)); cube((0,0,0),(.20,.003,.28),'PkPaper','list',g,bevel=0)
     for i,t in enumerate(('MILK','EGGS','KETCHUP')): words(t,(-.078,-.0025,.095-.045*i),.030,'PkInk',parent=g,align='LEFT',depth=.0003)
-    words('NOT',(-.078,-.0025,-.052),.034,'PkInkR',parent=g,align='LEFT',depth=.0003); words('SPAGHETTI',(-.078,-.0025,-.092),.028,'PkInkR',parent=g,align='LEFT',depth=.0003); return g
+    words('NO',(-.078,-.0025,-.052),.034,'PkInkR',parent=g,align='LEFT',depth=.0003); words('SPAGHETTI',(-.078,-.0025,-.092),.028,'PkInkR',parent=g,align='LEFT',depth=.0003); return g
+
+# ------------------------------------------------------------------ Ken's notes of December 31, 2026
+def value13(at,k=1.2,extra=1,rest=1):
+    """the value pack: an open carton of a dozen, and one more egg in a cup of its own at the end"""
+    g=eggs(at,12,k,open_=1) if rest else None; x=at[0]+.215*k; q=root('eggs13_r',Tr((x,at[1],at[2]))@Matrix.Scale(k,4)); PK.shell([(.034,.034,0,0),(.040,.040,.040,0)],'Egg','eggs13cup',q,32,2.,.004)
+    if extra: ball((0,0,.055),(.056,.056,.076),'ShW','eggs13egg',q)
+    return (x,at[1],at[2]+.055*k)
+def paysign(at=(0,0),z=0,k=1.):
+    """what Todd points at"""
+    g=root('listpay',Tr((*at,z))@Matrix.Scale(k,4)); rods([((0,.03,0),(0,.03,1.25),.022)],'PkS','listpole',12,g); cube((0,0,.01),(.46,.34,.02),'PkK','listfoot',g,bevel=.004); cube((0,.0,1.58),(1.36,.04,.86),'PkK','listb',g,bevel=.01); cube((0,-.006,1.58),(1.30,.04,.80),'PkPaper','listf',g,bevel=.004)
+    for t,z_,s,c in(('ALL SHOT MERCHANDISE',1.84,.098,'PkInk'),('MUST BE PAID FOR',1.665,.128,'PkInkR'),('(EVEN IF IT WAS',1.46,.088,'PkInk'),('A CRIME)',1.33,.088,'PkInk')): words(t,(0,-.029,z_),s,c,parent=g,depth=.0004)
+    return g
+def bul(*a):
+    """one of his, in red: there are so many of them here that white ones look like pebbles"""
+    o=T.bullet(*a); o.data.materials.clear(); o.data.materials.append(m('LtRed')); return o
+def bullets(at,n=60,R=.5,k=.12,seed=2,up=0.):
+    """his red bullets, a lot of them. up: how high they are strewn"""
+    r=random.Random(seed)
+    for i in range(n):
+        a=r.uniform(0,6.283); q=R*math.sqrt(r.random()); z=r.uniform(.03,up) if up else .02+.35*max(0,1-q/R)*r.random()
+        bul((at[0]+q*math.cos(a),at[1]+q*math.sin(a),at[2]+z),tuple(V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-.8,.8) if up else r.uniform(-.2,.2))).normalized()),k,0)

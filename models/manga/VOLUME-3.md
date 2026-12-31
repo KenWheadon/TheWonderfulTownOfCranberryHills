@@ -51,7 +51,7 @@ The second of the three, after the house husband and before the last one; the nu
 > And then, and finally, he's escorted out because he's turning everything into spaghetti. And on his way out, he sees somebody not return their cart. Like, the guy almost does. Like, he literally, like, it's the buddy from the very first episode of Cranberry Hills who, like, returns his cart. And he does, except then the wind gusts by and the cart pops back out of the cart corral by, like, half a foot. And a shrimp detective from across the parking lot, like, eagle eyes, like, that man didn't return his cart, and just shoots him. And then it ends with the unicorn crying.
 
 - **Cast:** Shrimp Detective, Salandra, Todd, Nana Suplex, the mall cop, Daniel and the unicorn from Mane Street. All of them exist already.
-- **State:** the [script and rough pages](shelf-life-chapter-17-rough.pdf) are waiting for notes. Working title: Shelf Life. Code: [`source/film17`](source/film17/HANDOFF.md).
+- **State:** the [script and rough pages](shelf-life-chapter-17-rough.pdf) are drawn again to Ken's notes of December 31, 2026. Title: Shelf Life. The shop is Extreme Big Market, and the Bean Can Woman is in it. Code: [`source/film17`](source/film17/HANDOFF.md).
 
 ## The last chapter (18): Salandra wants the detective back
 

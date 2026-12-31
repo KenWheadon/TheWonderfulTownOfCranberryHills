@@ -37,11 +37,17 @@ class Pg:
         if kind in('shout','phone'):
             m=15 if kind=='shout' else 19; a*=1.10; b*=1.16
             for i in range(m*2): an=math.pi*i/m+r.uniform(-.05,.05); e=(1.0 if i%2 else r.uniform(1.20,1.42) if kind=='shout' else r.uniform(1.10,1.2)); q.append((cx+a*e*math.cos(an),cy+b*e*math.sin(an)))
+        elif kind=='thought':      # a cloud, and small clouds towards whoever thinks it
+            for i in range(220): an=2*math.pi*i/220; c,q_=math.cos(an),math.sin(an); e=2/2.5; u=1.0+.13*abs(math.sin(an*6)); q.append((cx+a*u*abs(c)**e*math.copysign(1,c),cy+b*u*abs(q_)**e*math.copysign(1,q_)))
         else:
             for i in range(90): an=2*math.pi*i/90; c,q_=math.cos(an),math.sin(an); e=2/2.5; q.append((cx+a*abs(c)**e*math.copysign(1,c),cy+b*abs(q_)**e*math.copysign(1,q_)))
         if s.rec and BOOK in('9','10','11','12','13','14','15','16','17','18'):      # the whole balloon stays in the safe area, not only its words
             X,Y=[p[0] for p in q],[p[1] for p in q]; e=size*.07; ox=max(0,trim.SAFE+e-min(X))-max(0,max(X)-(PW-trim.SAFE-e)); oy=max(0,trim.SAFE+e-min(Y))-max(0,max(Y)-(PH-trim.SAFE-e)); cx+=ox; cy+=oy; q=[(x+ox,y+oy) for x,y in q]; w0=s.rec[-1]; w0['box']=[round(w0['box'][i]+(oy if i%2 else ox)) for i in range(4)]; w0['balloon']=[round(min(X)+ox),round(min(Y)+oy),round(max(X)+ox),round(max(Y)+oy)]
         T=None
+        if tip and kind=='thought':
+            dx,dy=tip[0]-cx,tip[1]-cy; an=math.atan2(dy,dx); D_=math.hypot(dx,dy); ed=1.13/math.hypot(math.cos(an)/a,math.sin(an)/b); lw=size*.13
+            for i in range(3): r_=size*(.42-.12*i); e=ed+size*.45+(max(size*1.6,(D_-ed)*tail)-size*.2)*i/2; x,y=cx+math.cos(an)*e,cy+math.sin(an)*e; s.d.ellipse([(x-r_-lw/2)*S,(y-r_*.8-lw/2)*S,(x+r_+lw/2)*S,(y+r_*.8+lw/2)*S],fill=E); s.d.ellipse([(x-r_+lw/2)*S,(y-r_*.8+lw/2)*S,(x+r_-lw/2)*S,(y+r_*.8-lw/2)*S],fill=F)
+            tip=None
         if tip:
             dx,dy=tip[0]-cx,tip[1]-cy; an=math.atan2(dy,dx); ed=1/math.hypot(math.cos(an)/a,math.sin(an)/b); D_=math.hypot(dx,dy); e=ed+max(size*.7,(D_-ed)*tail); wd=min(size*.52,a*.4)
             nx,ny=-math.sin(an),math.cos(an); tx,ty=cx+math.cos(an)*e,cy+math.sin(an)*e; c0=(cx+math.cos(an)*ed*.72,cy+math.sin(an)*ed*.72); bend=size*.35
