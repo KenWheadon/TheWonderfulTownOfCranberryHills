@@ -1488,7 +1488,7 @@ A dark void in half-moon glasses who goes around telling people that what they a
 
 ### Yakuza Frogs
 
-Four frogs in suits: boss, dealer, big one, small one. Their card game is cutting the deck in half with a sword and taking your wallet; that was the game. They smuggle perfectly legal goods — bread, bananas, a lamp cousin, a garden gnome, warm milk — at catastrophic markups, netting two dollars against nine thousand spent, while the dealer's tongue quietly collects every wallet in the city. Stealing wallets is illegal and they are appalled. Name confirmed by script; previously listed as Frog Yakuza.
+Four frogs in suits: the Boss, Lime (the dealer, always in a visor), Rock Salt (the big one, who says "Rivet") and Dart (the small one, in a lighter grey suit, with a scar on one eye). Their card game is cutting the deck in half with a sword and taking your wallet; that was the game. They smuggle perfectly legal goods — bread, bananas, a lamp cousin, a garden gnome, warm milk — at catastrophic markups, netting two dollars against nine thousand spent, while the dealer's tongue quietly collects every wallet in the city. Stealing wallets is illegal and they are appalled. Name confirmed by script; previously listed as Frog Yakuza.
 
 - Catchphrase: That was the game.
 - Visual: Frogs in suits; dealer has a very long tongue.

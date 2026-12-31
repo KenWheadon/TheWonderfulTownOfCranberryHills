@@ -13,7 +13,7 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 3 | Contents | fills itself from `plan.py` |
 | 4 | Splash: the town in front of his house | rough picture, `print-art/welcome.png` |
 | 5-40 | Ch 13 Smoking Gun, 36 pages | rough, redrawn to Ken's notes of December 31, 2026 |
-| 41-82 | Ch 14 Shell Game, 42 pages | rough |
+| 41-74 | Ch 14 Shell Game, 34 pages | rough, second version to Ken's notes |
 | 83-120 | Ch 15 Tunnel Vision, 38 pages | rough |
 | 121-150 | Ch 16 House Special, 30 pages | rough |
 | 151-186 | Ch 17 Shelf Life, 36 pages | rough |
