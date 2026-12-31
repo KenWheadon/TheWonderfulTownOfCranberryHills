@@ -223,7 +223,7 @@ Page references are the printed page numbers in the updated rough book (234 page
 - Page 10: drop the top close-up panel of Shrimp looking; keep the far shot, "There are lots of spots." The "This one's the closest" panel must show the actual business Finley is talking about, so it makes sense.
 - "Does the **fire** hurt?" (Not "Does it hurt?") "It's quite cozy." (Keep.)
 - The vroom-away / Shrimp standing there / vrooms-back beat: perfect moment to show specks in the distance in the background — the crab family, not yet readable.
-- "Did somebody set you on fire?" Finley: "I kind of did." Shrimp: "Well, that's kind of arson. And then you're a criminal." Finley: "And you're in my spot." (Page 14 middle panel: Finley's face needs better framing — middle to the right where there is more space, not low in the panel.)
+- "Did somebody set you on fire?" Finley: "I kind of did." Shrimp: "Well, that's kind of arson." (Ken took out "And then you're a criminal." later on December 31.) Finley: "And you're in my spot." (Page 14 middle panel: Finley's face needs better framing — middle to the right where there is more space, not low in the panel.)
 - Standoff: instead of "You're under arrest for setting yourself on fire," a close-up of the gun: "You might have heard what I do to criminals." Then Finley vrooming by: "Sounds like another loop around to me." No need for the face close-up.
 - Shrimp checking/reloading his gun: "These are my last ones." (Sets up the payoff at the end.)
 - Finley skirting around the corner, coming into line for the shot: crabs now clearly visible in the background by the shop — still small, but you can see what they are.
