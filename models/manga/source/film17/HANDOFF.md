@@ -34,4 +34,4 @@ Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 - `kind='thought'` in a bubble (page.py) is a thought balloon.
 - New sound effects in this version: FLOP, CLICK, CLINK, BOOP. The noises pages of the book explain only the Japanese ones, and BYUU is still here (page 31).
 - The last cart sticks out by .15 m, half a foot (`OUT` in `scenes.py`), and stays that way to the last page.
-- `trim.FIRST['17']` is 141, after chapter 16's 32 pages. It moves with the chapters before it and must stay odd.
+- `trim.FIRST['17']` is 139, after chapter 16's 32 pages. It moves with the chapters before it and must stay odd.
