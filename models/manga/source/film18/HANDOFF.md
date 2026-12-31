@@ -27,4 +27,4 @@ Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 - "He" for the wind, "it" for the cart.
 - Chief Eel's suit is called `ChiefSuit`, or it shares a material with Shrimp Detective's coat and turns that black.
 - A line break in an `fx()` stops the lettering. Use two.
-- `trim.FIRST['18']` is 183, after chapter 17's 36 pages. It moves with the chapters before it and must stay odd.
+- `trim.FIRST['18']` is 181, after chapter 17's 36 pages. It moves with the chapters before it and must stay odd.

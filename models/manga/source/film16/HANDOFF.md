@@ -1,8 +1,8 @@
-# HOUSE SPECIAL: hand-off
+# CLEANING HOUSE: hand-off
 
-The house husband chapter of Volume 3's closing arc. It is drawn as chapter 16; the number is not settled.
+The house husband chapter of Volume 3's closing arc. Chapter 16; it was called House Special before.
 
-**Rough pages, waiting for Ken's notes. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, drawn again to Ken's notes. The 300 dpi render is on hold: do not start it until Ken asks for it.**
 
 ## Ken's story, in his own words
 
@@ -10,14 +10,18 @@ The house husband chapter of Volume 3's closing arc. It is drawn as chapter 16; 
 
 ## Done
 
-- [SCRIPT.md](SCRIPT.md): 34 pages with the cover, what is planted, and which lines are not Ken's.
+- [SCRIPT.md](SCRIPT.md): 32 pages with the cover, what is planted, and which lines are not Ken's.
 - `house.py`: his living room, kitchen, yard and front path, and everything in them (rug with a lump, vase, vacuum cleaner, coat stand, dinner table, plates of spaghetti, ketchup, red apron). Later chapters use it too.
 - `avatars/bake_kid.py`: Mr. Finley's son from Wanted as plain meshes, in five poses.
 - `scenes.py` (what stands where), `panels.py` (pages and cameras), `letters.py` (every word and sound), `film.py`, `review.py` (the light PDF), and the ink rules for `16` in `../film/ink.py`.
 
-## The new opening (December 31, 2026)
+## Drawn again (December 31, 2026)
 
-Pages 1 to 4 are new, from [Ken's notes](../../book-3/REVIEW-NOTES.md); every page after them moved four on, and so did its panel ids. The pictures of pages 5 to 33 were not drawn again. `bare` is Shrimp Detective in his good coat without hat and apron, `hatin()` puts the hat in his hand, `mirror()` and `reflect()` are the standing mirror, `house.cap()` and `house.drops()` the inspector's cap and the eye drops.
+Every note for this chapter in [Ken's notes](../../book-3/REVIEW-NOTES.md) is done, the amendments too; [SCRIPT.md](SCRIPT.md) says what is on each page. What came new with them:
+
+- `house.py`: `cookie()`, `jar(gun)`, `shards()`, `fly()`, `card()` (the recipe), `dent()` (the trash can), `pane()`, `cap()`, `drops()`, and `plate(..., n=)` for a small or a big portion.
+- `scenes.py`: `bare` is Shrimp Detective in his good coat without hat and apron, `hatin()` puts the hat in his hand, `mirror()` and `reflect()` are the standing mirror, `room(jar=1)` has the cookie jar on the cabinet.
+- `letters.py`: `sweaton()` puts sweat drops on a face. Keep them on it, not beside it (Ken).
 
 ## How it is built
 

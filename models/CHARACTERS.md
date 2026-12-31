@@ -84,7 +84,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Golden scissors, empty boots, pile of trench coats, fashion ticket, pink radio | `fashion.py` | manga chapter 10 |
 | The frogs' black revolver, red bullets, box of shop bullets, gun permit, giant fork, naan, calendar, loose police cap, his hat without him | `loot.py` | manga chapter 14, `manga/source/film14` |
 | Ticket inspector (cap, dark uniform with TICKETS on it) | `subway.inspector()` | manga chapter 15, `manga/source/film15` |
-| Shrimp Detective's living room, kitchen, yard and front path; his red apron, feather duster, vacuum cleaner, coat stand, rug, dinner table | `house.py` | manga chapter 16, `manga/source/film16` |
+| Shrimp Detective's living room, kitchen, yard and front path; his red apron, feather duster, vacuum cleaner, coat stand, rug, dinner table, cookie jar, recipe card, fly, dented trash can, pieces of the vase, mirror | `house.py` | manga chapter 16, `manga/source/film16` |
 | Mr. Finley's son as plain meshes, in five poses | `house.kid()`, made by `avatars/bake_kid.py` | manga chapter 16, `manga/source/film16` |
 | Mane Street Market, its parking lot, carts and cart return; Daniel, the unicorn and Shrimp Detective in a red apron for the manga | `lot.daniel()`, `lot.unicorn()`, `lot.apron()` and the rest of `lot.py` | manga chapter 17, `manga/source/film17` |
 | Cookie jar with a gun in it, crayon hundred, fridge, hat peg, rope, handcuffs, ironing board, iron, crime scene tape, and the wind as spaghetti | `arrest.py`; the house with a street window that empties, `home18.room(gone=0..4)` | manga chapter 18, `manga/source/film18` |

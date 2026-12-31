@@ -130,6 +130,51 @@ def drops(M,k=1.):
     ball((0,-.078,.085),(.115,.012,.066),'PkK','deye'); ball((0,-.084,.085),(.095,.012,.048),'PkPaper','deye'); ball((0,-.090,.085),(.040,.012,.040),'PkK','deye')
     N=set(bpy.data.objects)-n; bpy.context.view_layer.update()
     for o in N: o.matrix_world=M@Matrix.Scale(k,4)@o.matrix_world
+def cookie(M,r=.05,seed=1,parent=None):
+    g=root('cookie',M); g.parent=parent; q=random.Random(seed); base.lathe([(0,0),(r*.96,0),(r,.007),(r*.92,.014),(0,.019)],m('HsMeat'),30,'ckie',g,False)
+    for i in range(7): a,k=q.uniform(0,6.28),q.uniform(0,.75)*r; ball((k*math.cos(a),k*math.sin(a),.018),(r*.28,r*.28,r*.16),'PkK','ckchip',g,10)
+def jar(M,gun=0,k=1.):
+    """the cookie jar of chapter 18, open. gun: his revolver stands in it, grip up"""
+    g=root('jar',M@Matrix.Scale(k,4)); base.lathe([(0,.0),(.105,.0),(.125,.02),(.135,.10),(.135,.20),(.118,.245),(.118,.262),(.110,.262),(.110,.240),(.125,.19),(.122,.03),(0,.02)],m('HsChina'),48,'jarpot',g,False); base.lathe([(.137,.205),(.140,.205),(.140,.216),(.137,.216)],m('PkR'),48,'jarband',g,False); words('COOKIES',(0,-.142,.115),.062,parent=g); q=random.Random(4)
+    for i in range(9): a=2*pi*i/9; cookie(Tr((.066*math.cos(a),.066*math.sin(a),.205+.004*(i%3)))@Rz(math.degrees(a))@Ry(q.uniform(-28,-8)),.05,i,g)
+    if gun: import shrimp as S; r=S.revolver(); r.name='jargun'; r.parent=g; r.matrix_local=Tr((.03,-.01,.425))@Rz(-66)@Rx(86)
+def shards(at,k=1.,n=11,seed=5,spread=.42,z=0.):
+    """what is left of the vase on the floor: curved pieces, a neck, the flowers. Returns its parts"""
+    o0=set(bpy.data.objects); q=random.Random(seed); prof=[(.062,.0),(.095,.09),(.105,.16),(.085,.23),(.045,.285)]
+    for i in range(n):
+        a0=q.uniform(0,6.28); w=q.uniform(.7,1.25); j=q.randrange(3); P=[]; e=7
+        for r,h in prof[j:j+3]:
+            for u in range(e): a=a0+w*(u/(e-1)-.5)*(1+.25*math.sin(u*2.6+h*30)); P.append((r*math.cos(a)-.09*math.cos(a0),r*math.sin(a)-.09*math.sin(a0),h-prof[j+1][1]))
+        F=[(s*e+u,s*e+u+1,(s+1)*e+u+1,(s+1)*e+u) for s in range(2) for u in range(e-1)]; o=base.mesh('shard',P,F,m('PkR' if i%4==1 else 'HsVase'),True); so=o.modifiers.new('t','SOLIDIFY'); so.thickness=.010; A=2*pi*i/n+q.uniform(-.3,.3); d=spread*q.uniform(.35,1.); o.matrix_world=Tr((at[0]+d*math.cos(A),at[1]+d*.55*math.sin(A),z+.035*k))@Rz(q.uniform(0,360))@Rx(q.uniform(50,120))@Matrix.Scale(k,4)
+    for i,(x,y,t) in enumerate(((-.20,-.12,70),(.12,-.16,-75),(.05,.10,82),(.30,.02,-68))):
+        M=Tr((at[0]+x*k,at[1]+y*k,z+.05))@Rz(40*i)@Ry(t); b=M@V((0,0,.26)); rods([(M@V((0,0,-.05)),b,.007)],'HsLeaf','stem',6); ball(b,.06,'HsCab','bloom')
+        for j in range(7): c=2*pi*j/7; ball(b+V((math.cos(c)*.055,-.02,.02+math.sin(c)*.045)),.058,'HsTrim','petal',seg=14)
+    bpy.context.view_layer.update(); return [o for o in bpy.data.objects if o not in o0]
+def fly(M,k=1.):
+    """a fly, its head to +Z, its feet to +Y"""
+    g=root('fly',M@Matrix.Scale(k,4)); ball((0,0,-.035),(.040,.036,.062),'PkK','flyb',g); ball((0,-.003,.010),(.036,.034,.036),'PkK','flyb',g); ball((0,-.004,.034),(.026,.024,.022),'PkK','flyb',g)
+    for s in(-1,1):
+        ball((s*.013,-.010,.040),(.019,.017,.020),'PkR','flye',g); a=base.mesh('flyw',[(s*x,-.022-.004*i,z) for i,(x,z) in enumerate(((.004,.008),(.030,-.004),(.050,-.040),(.046,-.072),(.028,-.082),(.012,-.050)))],[tuple(range(6))],m('PkPaper'),False); a.parent=g
+        rods([((s*.012,.0,z),(s*.040,.004,z+d),.0026) for z,d in((.018,.020),(.005,.0),(-.012,-.022))]+[((s*.040,.004,z),(s*.052,.022,z+d),.0026) for z,d in((.038,.012),(.005,-.004),(-.034,-.016))],'PkK','flyl',6,g)
+def card(M,lines,w=.62,h=.44):
+    """a recipe card. lines: (words, size, red)"""
+    g=root('card',M); cube((0,0,h/2),(w,.012,h),'PkPaper','card',g,bevel=.004); cube((0,-.008,h-.118),(w-.05,.004,.006),'PkR','cardl',g,bevel=0); z=h-.064
+    for i,(t,q,r) in enumerate(lines): words(t,(0,-.0095,z),q,'PkInkR' if r else 'PkInk',parent=g); z-=q*1.35+(.052 if i==0 else 0)
+def dent(at,hit,yaw=0,tilt=14,r=.17):
+    """a trash can with a ball in its side"""
+    n=set(bpy.data.objects); can(at,0,0,0); N=[o for o in bpy.data.objects if o not in n]; H_=V(hit); c=V((*at,H_.z)); d=(c-H_).normalized(); bpy.context.view_layer.update()
+    for o in N:
+        if o.type!='MESH': continue
+        if o.modifiers: o.modifiers.clear()
+        import bmesh; b=bmesh.new(); b.from_mesh(o.data); bmesh.ops.subdivide_edges(b,edges=b.edges[:],cuts=3,use_grid_fill=True); b.to_mesh(o.data); b.free(); W=o.matrix_world; I=W.inverted()
+        for v in o.data.vertices:
+            p=W@v.co; f=(p-(H_)).length; k=math.exp(-(f/(r*1.35))**2); p=p+d*.20*k; p.z-=.05*k; v.co=I@p
+    A=Tr((*at,0))@Matrix.Rotation(math.radians(tilt),4,V((-d.y,d.x,0)))@Tr((-at[0],-at[1],0)); bpy.context.view_layer.update()
+    for o in N: o.matrix_world=A@o.matrix_world
+    return A
+def pane(x0,x1,z0,z1,y):
+    """a window frame that stands between us and the room"""
+    for q,s in((((x0+x1)/2,y,z0-.05),(x1-x0+.3,.10,.10)),(((x0+x1)/2,y,z1+.05),(x1-x0+.3,.10,.10)),((x0-.05,y,(z0+z1)/2),(.10,.10,z1-z0+.2)),((x1+.05,y,(z0+z1)/2),(.10,.10,z1-z0+.2))): cube(q,s,'HsTrim','winf',bevel=0)
 # ------------------------------------------------------------------ the table
 def chair(at,yaw):
     g=root('chair',Tr((*at,0))@Rz(yaw)); cube((0,0,.45),(.44,.44,.05),'HsCab','seat',g,bevel=.012); L=[((sx*.18,sy*.18,0),(sx*.18,sy*.18,.45),.020) for sx in(-1,1) for sy in(-1,1)]+[((sx*.19,.20,.45),(sx*.20,.25,1.02),.018) for sx in(-1,1)]; rods(L,'HsWood','legsc',8,g); cube((0,.245,.95),(.44,.03,.15),'HsWood','cback',g,bevel=.01); [rods([((x,.21,.47),(x,.245,.92),.011)],'HsWood','cbar',6,g) for x in(-.09,0,.09)]
@@ -143,9 +188,9 @@ def table(at=TAB,r=R_T):
             else: u=(i-3)/(k_-3); q=r+u*(.03+.024*math.sin(a*13)+.010*math.sin(a*7+1)); z=TZ-.004-.46*u
             P.append((at[0]+q*math.cos(a),at[1]+q*math.sin(a),z))
     base.mesh('cloth',P,[(i*n_+j,(i+1)*n_+j,(i+1)*n_+(j+1)%n_,i*n_+(j+1)%n_) for i in range(k_) for j in range(n_)],m('HsCloth')); rods([((*at,0),(*at,TZ-.02),.05)],'HsWood','tleg',12)
-def plate(at,food=1,k=1.,seed=3,h=.10,big=0):
+def plate(at,food=1,k=1.,seed=3,h=.10,big=0,n=150):
     o=base.lathe([(0,.004),(.09,.004),(.105,.012),(.150,.024),(.153,.021),(.105,.004),(.08,0),(0,0)],m('HsChina'),48,'plate'); o.location=at; o.scale=(k,)*3
-    if food: PK.pile((at[0],at[1]),.125*k,h*k,150,.0068*k,3,seed=seed,floor=at[2]+.012)
+    if food: PK.pile((at[0],at[1]),.125*k,h*k,n,.0068*(k if n==150 else 1.25),3 if n==150 else 6,seed=seed,floor=at[2]+.012)
 def fork(M,k=1.,noodles=0,seed=1):
     """tines up +Z, held at the origin. noodles: a twirl round it"""
     n=set(bpy.data.objects); s=m('HsSteel'); L=[base.tube([(0,0,-.09),(0,0,.05)],[.0052,.004],s,8,'fork'),base.tube([(0,0,.05),(0,-.002,.065)],[.004,.009],s,8,'fork')]

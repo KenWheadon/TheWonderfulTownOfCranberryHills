@@ -1,4 +1,4 @@
-"""scenes.py : what stands where in HOUSE SPECIAL. h Shrimp Detective in his apron, w Salandra, c Chief Eel, k Mr. Finley's son.
+"""scenes.py : what stands where in CLEANING HOUSE. h Shrimp Detective in his apron, w Salandra, c Chief Eel, k Mr. Finley's son.
 In the house he is on the left and what he shoots is on the right. In the yard he is at the window on the right and the boy is on the left, in the kitchen too, so the bullet always flies to the left there."""
 import bpy,math,random
 import numpy as np
@@ -6,7 +6,7 @@ from mathutils import Vector as V,Matrix
 import house as H,park as PK
 from house import Tr,Rx,Ry,Rz
 pi=math.pi
-EXPR=dict(calm={},frown=dict(frown=.7),talk=dict(aa=.5),shut=dict(blink=1.),shock=dict(shock=1.,gape=.5),wide=dict(shock=1.),stern=dict(frown=1.),squint=dict(frown=.9,blink=.30),tired=dict(blink=.45),shout=dict(gape=.7,aa=.8,frown=.8),smile=dict(smile=.8),oh=dict(oo=1.,shock=.8),half=dict(blink=.5),chew=dict(mm=1.,blink=.4))
+EXPR=dict(calm={},frown=dict(frown=.7),talk=dict(aa=.5),shut=dict(blink=1.),shock=dict(shock=1.2,aa=.35),wide=dict(shock=1.),stern=dict(frown=1.),squint=dict(frown=.9,blink=.30),tired=dict(blink=.45),shout=dict(gape=.7,aa=.8,frown=.8),smile=dict(smile=.8),oh=dict(oo=1.,shock=.8),half=dict(blink=.5),chew=dict(mm=1.,blink=.4))
 E=lambda n:EXPR[n] if isinstance(n,str) else n
 A_=lambda at,dir=(0,1,.2),palm=(-1,0,0),grip=20,pole=(.7,-.3,-.8),**k:dict(at=at,dir=dir,palm=palm,grip=grip,pole=pole,**k)
 SIDE=A_((.25,.09,-.44),(.05,.3,-1),(-1,.1,0),26); HIP=A_((.24,.02,-.38),(-.8,.4,-.6),(-.5,-.2,1),30,(1,-.3,0)); HOLD=A_((.14,.38,-.06),(-.2,.9,.4),(-1,0,0),62); LOW=A_((.10,.40,-.30),(-.4,.8,-.2),(-.4,-.3,.9),40); UPH=A_((.34,.16,.34),(.1,.2,1),(0,1,.1),4,(1,-.2,-.6)); SHOW=A_((.10,.40,.02),(-.2,.6,.8),(-.6,.2,.6),36)
@@ -24,12 +24,13 @@ def held(s,k,side='Right',off=(0,0,0),turn=0,tilt=0):
 BLANK=None
 def light(s,k=1.):
     s.lamp((-1.5,-3.2,2.6),(-.5,1,.8),70*k,2.); s.lamp((2.5,-2.5,2.6),(1,1,.8),45*k,2.)
-def room(*G,bump=0,rug={},cab=1,vase=1,st=1,clock=(10,0),pic=1,table=0,sides='blr',ceil=1,door=0.,ends=0):
+def room(*G,bump=0,rug={},cab=1,vase=1,st=1,clock=(10,0),pic=1,table=0,jar=1,sides='blr',ceil=1,door=0.,ends=0):
     def fn(s):
         H.shellroom(sides,ceil,door); light(s)
         if rug is not None: H.rug(**{**dict(bump=bump,ends=ends),**rug})
         if cab: H.cabinet()
         if vase: H.vase()
+        if cab and jar: H.jar(Tr((-2.08,1.88,H.CZ)),gun=jar==2)
         if clock: H.clock(h=clock[0],mi=clock[1])
         if pic: H.picture(-3.05,1.85,.52,.66); H.picture(2.75,1.85,.70,.54)
         if st: H.stand(s=s)

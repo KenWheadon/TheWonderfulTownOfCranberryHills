@@ -1,4 +1,4 @@
-"""film.py : the scenes of chapter 16, HOUSE SPECIAL. There is no film behind this chapter: a panel names a scene, a function that gets a Set and puts people, rides and the light in it. comic.py calls build() and then draws the picture.
+"""film.py : the scenes of chapter 16, CLEANING HOUSE. There is no film behind this chapter: a panel names a scene, a function that gets a Set and puts people, rides and the light in it. comic.py calls build() and then draws the picture.
 Everybody is still: one moment for each panel, no animation. Metres, Z up, people face -Y, yaw 90 turns them to +X (to the right of the picture)."""
 import bpy,addon_utils,math,random,os,sys
 import numpy as np

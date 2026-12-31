@@ -8,7 +8,7 @@ import rough
 HERE = os.path.dirname(os.path.abspath(__file__)); BOOK = os.path.dirname(HERE); M = os.path.dirname(BOOK)
 CHAPTERS = [dict(n=n, dir=d, title=t, src=str(n), rough=f'{d}-chapter-{n}-rough.pdf') for n, d, t in [
     (13, 'smoking-gun', 'Smoking Gun'), (14, 'shell-game', 'Shell Game'), (15, 'tunnel-vision', 'Tunnel Vision'),
-    (16, 'house-special', 'House Special'), (17, 'shelf-life', 'Shelf Life'), (18, 'house-arrest', 'House Arrest')]]
+    (16, 'cleaning-house', 'Cleaning House'), (17, 'shelf-life', 'Shelf Life'), (18, 'house-arrest', 'House Arrest')]]
 FRONT = ['title', 'copyright', 'contents', 'splash']
 BACK = ['tally', 'res1', 'res2', 'case1', 'case2', 'author', 'thanks', 'sfx1', 'sfx2']      # then a blank page: the very last page of a book is blank
 SPREADS = [('res1', 'res2'), ('case1', 'case2'), ('sfx1', 'sfx2')]
