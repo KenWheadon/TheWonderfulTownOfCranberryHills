@@ -16,13 +16,14 @@ def lot():
         x=i*SLOT+1.2
         for a,b in((-2.6,2.9),(-15.5,-10)): flat(x-.06,a,x+.06,b,.006,'PkPaper','line')
     for i in range(9): flat(-1.9+i*.45,4.2,-1.66+i*.45,10.1,.006,'PkPaper','line')
-def front(doors=0.,name='EXTREME BIG'):
+def front(doors=0.,name='EXTREME BIG MARKET'):
     """doors: 0 shut .. 1 open"""
     W=17; H=6.2; Y=FY
     for a,b in((-W,-1.8),(1.8,W)): cube(((a+b)/2,Y+.25,H/2),(b-a,.4,H),'TnWall','wall',bevel=0)
     cube((0,Y+.25,(H+2.8)/2),(3.6,.4,H-2.8),'TnWall','wall',bevel=0); cube((0,Y+.2,H+.12),(2*W+.3,.7,.28),'TnTrim','cap',bevel=.02)
-    cube((0,Y-.12,6.05),(11.4,.34,3.3),'PkK','board',bevel=.04); words(name,(0,Y-.31,6.72),1.55,'LtW'); words('MARKET',(0,Y-.31,5.28),1.25,'LtW')
-    cube((0,Y-.30,3.62),(7.6,.30,1.14),'LtRed','opensign',bevel=.04); words('OPEN 24 HOURS A DAY',(0,Y-.47,3.62),.60,'LtW')
+    a,b=name.split(' ',1) if ' ' in name else (name,'')      # EXTREME is the biggest word in town, and the hours stand on top of it all
+    cube((0,Y-.12,6.05),(12.6,.34,4.7),'PkK','board',bevel=.04); words(a,(0,Y-.31,7.05),2.62,'LtW'); words(b,(0,Y-.31,4.72),1.62,'LtW')
+    cube((0,Y-.14,9.62),(14.6,.36,2.2),'LtRed','opensign',bevel=.04); words('OPEN 24 HOURS A DAY',(0,Y-.34,9.62),1.30,'LtW')
     for sx in(-1,1):
         for k in range(16):
             a,b=sorted((sx*(4.1+k*.42),sx*(4.1+(k+1)*.42))); base.mesh('awn',[(a,Y,3.6),(b,Y,3.6),(b,Y-1.4,2.95),(a,Y-1.4,2.95),(a,Y-1.4,2.70),(b,Y-1.4,2.70)],[(0,1,2,3),(3,2,5,4)],m('LtRed' if k%2 else 'PkPaper'),False)
