@@ -115,8 +115,8 @@ LEAN=dict(at=(.74,-HW+.22),z=-.24,yaw=0,look=(.6,-9,1.1),lean=(24,0),tail=False,
 FK=lambda pose='drive',x=0,**k:fin(pose,(x,.3),90,0,wind=(-1.5,0,.0),**k)
 BLK={n:1. for n in('finmale','kred','kfr','ssteel','s_plate','sdst','SbWall','PkPaper')}
 three('27',p('27a',inside(SPW,dict(at=(-.80,HW-.42),yaw=176,look=(-.7,6,1.2),lean=(26,0),tail=False,R=wh((-.42,HW-.02,.98),(0,.6,-.3),(0,0,-1),30),L=wh((-1.16,HW-.02,.98),(0,.6,-.3),(0,0,-1),30)),(seen,)),(-1.65,-.75,.72),(-.55,1.3,1.36),26,roll=6),p('27b',beside(None,(FK(),)),(-.5,-5.4,1.1),(.1,.3,1.0),38,roll=-3,flat=BLK),p('27c',tun(dict(poles=()),dict(LEAN,f='shout',look=(3.,-5,1.0),L=dict(wh((1.30,-HW-.40,1.30),(.8,-.8,.1),(0,0,-1),62),point=1)),(nearhole,)),(.40,-3.0,1.42),(.78,-1.45,1.38),33,roll=4),y=(.34,.67))
-full('28',p('28a',beside([('GO-KART',1.),('LANE',1.),('ONLY',1.)],(FK('drive',-.2),),at=(.15,5.2,4.55),w=6.6,h=5.2,size=1.5),(-.35,-5.6,1.05),(.0,2.0,2.62),42,roll=-3))
-two('29',p('29a',tun(dict(poles=()),dict(LEAN,f='squint',look=(3.4,-7,.8))),cam=cu('s',14,0,.80,40,up=.05,roll=-17)),p('29b',beside([('NO CRIMES POSSIBLE',1.12),('IN THE',.62),('GO-KART LANE',1.12)],(FK('glancer',-1.),),at=(.1,5.2,3.55),w=8.8,h=3.5,size=.84),(-.2,-5.6,1.25),(.1,2.0,2.02),36,roll=2),y=.36)
+full('28',p('28a',beside([('GO-KART',1.),('LANE',1.),('ONLY',1.)],(FK('drive',-.2),),at=(.15,5.2,4.55),w=6.6,h=5.2,size=1.5),(-.35,-5.6,1.05),(.0,2.0,2.62),42,roll=-3,rim=('f',)))
+two('29',p('29a',tun(dict(poles=()),dict(LEAN,f='squint',look=(3.4,-7,.8))),cam=cu('s',14,0,.80,40,up=.05,roll=-17)),p('29b',beside([('NO CRIMES POSSIBLE',1.12),('IN THE',.62),('GO-KART LANE',1.12)],(FK('glancer',-1.),),at=(.1,5.2,3.55),w=8.8,h=3.5,size=.84),(-.2,-5.6,1.25),(.1,2.0,2.02),36,roll=2,rim=('f',)),y=.36)
 IN2=dict(poles=(),ads=0,hole=4); spw=lambda S:(W.quad([(-40,1.62,-1),(40,1.62,-1),(40,1.62,6),(-40,1.62,6)],'SbDark','nightk'),W.curtain(WL,-1.05,wind=-.4,n=30),W.curtain(-.36,WR,wind=-.25,n=26,seed=4))
 SI=dict(at=(-.85,.25),yaw=75,look=(.55,.2,1.62),tail=False); II=lambda f='talk',**k:walk('i','inspector',(.45,.15),-78,(-.85,.25,1.42),f,**{**dict(R=REST,L=REST),**k})
 ASK=H((.10,.44,-.02),(.0,1,.1),(0,0,1),8)

@@ -28,7 +28,7 @@ It stands on three films:
 - In a stand-off he is on the left and the frogs are on the right. In the frogs' dreams the frog is on the left.
 - Dreams and the memory of The Cut are on black paper, everything else on white.
 - The bullets are red. The frogs' gun is black with a white grip and his is nickel, so that nobody mixes them up.
-- `trim.FIRST['14']` is 41 for now: chapter 13 has 36 pages and starts at 5. Change it when chapter 13 is settled. It must stay odd.
+- `trim.FIRST['14']` is 37 for now: chapter 13 has 32 pages and starts at 5. Change it when chapter 13 is settled. It must stay odd.
 - **The frogs:** Lime is the dealer and always wears a green visor. Dart is the small one, with a lighter grey suit and a scar on one eye. Rock Salt is the big one and says "Rivet", never "Ribbit": Ken wants it that way. The Boss is the Boss. `frogid.mark(h, kind)`, straight after `frogs.frog(kind)`, puts the visor and the scar on; the ink rules are under book 14 in `../film/ink.py`.
 - **Shrimp Detective only ever shoots bullets.** The frogs' bullets, the ones they stole and the ones from the shop, only go plink on him.
 - Rock Salt's dream grows: `beat(0..5)`, up to the giant fork in `feast`.

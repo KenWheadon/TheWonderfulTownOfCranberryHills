@@ -74,7 +74,7 @@ def copyright_():
     d.rectangle((m, 540, X1, 1290), outline=K, width=5)
     cell(X0, 540, m, 740, 'VEHICLE', 'Shrimp Detective. Volume 3. First edition.'); cell(X0, 740, m, 930, 'DRIVER', '© 2026 Ken Wheadon. All rights reserved.')
     cell(X0, 930, m, 1290, 'WHO OWNS THE NAMES', 'The Wonderful Town of Cranberry Hills, Shrimp Detective, and all characters, names and designs in this book are trademarks of Ken Wheadon.')
-    ph = Image.new('RGB', (610, 660), WH); e = ImageDraw.Draw(ph); ph.paste(crop('13/02', .52, .49, .74, (540, 500)), (35, 35)); e.rectangle((35, 35, 575, 535), outline=K, width=6); e.rectangle((0, 0, 609, 659), outline=K, width=8); e.text((305, 598), 'EXHIBIT C: PARKED', font=BANG(58), fill=K, anchor='mm')
+    ph = Image.new('RGB', (610, 660), WH); e = ImageDraw.Draw(ph); ph.paste(crop('13/02', .57, .45, .52, (540, 500)), (35, 35)); e.rectangle((35, 35, 575, 535), outline=K, width=6); e.rectangle((0, 0, 609, 659), outline=K, width=8); e.text((305, 598), 'EXHIBIT C: PARKED', font=BANG(58), fill=K, anchor='mm')
     put(im, ph.convert('RGBA').rotate(3, resample=Image.BICUBIC, expand=True), 1606, 915); y = 1290; d.rectangle((X0, y, X1, y + 130), outline=K, width=5); d.text((X0 + 26, y + 65), 'PARKED', font=BANG(48), fill=R, anchor='lm')
     for i, (t, on) in enumerate([('badly', 0), ('on fire', 0), ('twice', 0), ('in your hands', 1)]):
         x = 480 + i * 345; d.rectangle((x, y + 42, x + 46, y + 88), outline=K, width=6); d.text((x + 66, y + 65), t, font=CB(44), fill=K, anchor='lm')
@@ -108,7 +108,7 @@ def splash():
 
 # ---------------------------------------------------------------- case reports
 CASES = {
- 13: dict(art=('13/24', .45, .742, .335), crime='Arson. The victim did it to himself.', suspects='One man, on fire. He wanted the closest spot.', result='Four crabs and an eel. The man is at work.', note='He drove inside?', stamp='PARKED'),
+ 13: dict(art=('13/21', .60, .71, .33), crime='Arson. The victim did it to himself.', suspects='One man, on fire. He wanted the closest spot.', result='Four crabs and an eel. The man is at work.', note='He drove inside?', stamp='PARKED'),
  14: dict(art=('14/33', .5, .46, .56), crime='Six stolen bullets. One expired permit.', suspects='Four frogs. They looked everywhere else.', result='Four frogs, spaghetti once again. It was the gun.', note='He bought a gun at a yard sale?', stamp='WEDNESDAY'),
  15: dict(art=('15/20', .27, .50, .56), crime="All of them, right behind him.", suspects='A man in the window. Trench coat. Shifty eyes.', result='He shot the window. And two witnesses.', note='He never paid the coin.', stamp='TOO DARK'),
  16: dict(art=('16/31', .50, .66, .44), crime='Destruction of private property, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='Dinner at six.', note='I had seconds.', stamp='LOCAL'),
@@ -136,7 +136,7 @@ def case2(): cases('case2', [16, 17, 18])
 # ---------------------------------------------------------------- tally, counted from the pages
 @page
 def tally():
-    """Turned into spaghetti by him, by the chapter's own page: 13: two cigarettes 13 and 17, four crabs 22, Dry Eye Eel 31. 14: the frogs 27, 28, 29, 31 (dreams do not count).
+    """Turned into spaghetti by him, by the chapter's own page: 13: two cigarettes 11 and 14, four crabs 19, Dry Eye Eel 27. 14: the frogs 27, 28, 29, 31 (dreams do not count).
     15: the train window 24, the ticket inspector 32, the Blind Cyclops 37 (heard, not seen). 16: the vase 9, the vacuum cleaner 13, the coat stand 15, the boy 25 (the three heaps on page 3 are memories). 17: ketchup 9, an egg 14, beans 19 to 21, spaghetti 23, the man with the cart 34. 18: the wind 45 (the beans on page 2 are chapter 17's).
     His shots: 13 seven, 14 four (bullets from a shop), 15 seven (the manhole 3, his reflection four times 24, the inspector 32, the last one 37), 16 four, 17 eleven (seven of them at the beans, 19 and 20), 18 nine (43 and 44; page 2 is a memory) = 42. He only ever fires bullets."""
     rows = [('CIGARETTES', 2), ('CRABS, ONE FAMILY OF', 4), ('EELS WITH DRY EYES', 1), ('YAKUZA FROGS, ONCE AGAIN', 4), ('SUBWAY WINDOWS', 1), ('TICKET INSPECTORS', 1), ('MEN WHO SHARED THEIR LUNCH', 1), ('THINGS IN HIS OWN HOUSE', 3), ('BOYS, AGE SEVEN', 1), ('GROCERIES, BY THE SHOT', 4), ('MEN WHO RETURNED THE CART', 1), ('THE WIND', 1)]; tot = sum(v for _, v in rows)
@@ -152,9 +152,9 @@ def tally():
 
 # ---------------------------------------------------------------- residents
 RES = [
- [('MR. FINLEY', 'Smoking Gun, Tunnel Vision', 'Is on fire. Says it is quite cozy. The whole street was free. He wanted the closest spot.', 'STILL LATE', ('13/04', .56, .74, .46)),
-  ('THE TRACKSUIT CRABS', 'Smoking Gun', 'A family of four. There was no food. Then there was.', 'LUNCH', ('13/24', .29, .29, .34)),
-  ('DRY EYE EEL', 'Smoking Gun', 'Only went to get his eye drops. They looked like a gun.', 'STILL DRY', ('13/29', .38, .22, .42)),
+ [('MR. FINLEY', 'Smoking Gun, Tunnel Vision', 'Is on fire. Says it is quite cozy. The whole street was free. He wanted the closest spot.', 'STILL LATE', ('13/03', .53, .82, .46)),
+  ('THE TRACKSUIT CRABS', 'Smoking Gun', 'A family of four. There was no food. Then there was.', 'LUNCH', ('13/21', .34, .33, .44)),
+  ('DRY EYE EEL', 'Smoking Gun', 'Only went to get his eye drops. They looked like a gun.', 'STILL DRY', ('13/26', .37, .23, .42)),
   ('CHIEF EEL', 'Cleaning House, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/27', .56, .62, .46)),
   ('THE YAKUZA FROGS', 'Shell Game, Tunnel Vision', 'Had a dream each, six bullets, and a permit. The permit was good until Tuesday.', "IT'S WEDNESDAY", ('14/07', .50, .53, .92)),
   ('NANA SUPLEX', 'Shell Game, Shelf Life', 'Got a naan from a frog. Buys spaghetti. Only when it is on sale.', 'VERY LIKED', ('14/13', .47, .785, .42))],
@@ -184,7 +184,7 @@ def thanks():
     para(im, 'The people in this book have been in trouble before, in short animated films. Scan the code and watch them do it.', 330, 850, 1478, CB(74), lead=1.32, align='center')
     q = qrcode.QRCode(border=2, box_size=20, error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data('https://youtube.com/playlist?list=PLNmQumVO6xuE'); q.make(fit=True); qi = q.make_image(fill_color='black', back_color='white').convert('RGB').resize((640, 640), Image.NEAREST)
     box(im, (709, 1360, 1429, 2080), w=12); im.paste(qi, (749, 1400)); d.text((W / 2, 2140), 'THE FILMS: YOUTUBE PLAYLIST', font=BANG(70), fill=K, anchor='mm', stroke_width=10, stroke_fill=WH)
-    for i, (a, t) in enumerate([(('13/32', .63, .27, .46), 'EEL'), (('14/33', .73, .53, .30), 'FROG'), (('16/25', .50, .715, .60), 'LOCAL')]):
+    for i, (a, t) in enumerate([(('13/28', .64, .27, .46), 'EEL'), (('14/33', .73, .53, .30), 'FROG'), (('16/25', .50, .715, .60), 'LOCAL')]):
         x = S0 + 40 + i * 610; pic(im, crop(*a, (540, 500)), (x, 2220)); box(im, (x, 2720, x + 540, 2830), w=10); d.text((x + 270, 2777), 'LEFTOVERS: ' + t, font=fit('LEFTOVERS: ' + t, BANG, 500, 62), fill=R, anchor='mm')
     save(im, 'thanks')
 

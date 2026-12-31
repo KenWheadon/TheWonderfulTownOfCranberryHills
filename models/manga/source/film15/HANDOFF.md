@@ -10,7 +10,7 @@ The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was
 - `scenes.py`: what stands where, with the crimes that go past the window. `panels.py`: pages, panels, cameras. `letters.py`: every word, sound and pair of eyes. `review.py`: the light PDF.
 - `film.py` is chapter 13's. It also knows the frogs of chapter 14, whose chin it cuts, and gives them Lime's visor and Dart's scar with `../film14/frogid.py`. Copy that file into the workspace too.
 - The street of pages 1 to 3 is chapter 13's `town.py`, with an open manhole in it.
-- Ink rules: the `BOOK=='15'` lines in `../film/ink.py`. Red is Shrimp Detective, crime (the sack, the stolen wallet, the cash machine), pastrami, the frames of the go-kart signs, and Mr. Finley's fire. His suit is striped and his kart is grey, as in chapter 13.
+- Ink rules: the `BOOK=='15'` lines in `../film/ink.py`. Red is Shrimp Detective, crime (the sack, the stolen wallet, the cash machine), pastrami, the frames of the go-kart signs, and Mr. Finley's fire. He wears his dark business suit and his kart is grey, as in chapter 13.
 
 ## Build it
 
