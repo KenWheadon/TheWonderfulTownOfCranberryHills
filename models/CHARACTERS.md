@@ -19,7 +19,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Dennis the moth lawyer | `moth.dennis()`, wings `moth.Wings` | second-opinion; eating the evidence in dennis-attorney-at-law |
 | Judge Berber, the Prosecutor | `gown.judge()`, `gown.prosecutor()` | second-opinion |
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
-| Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh; the boss in mess-him-up, with better eyelids. Names and marks since manga chapter 14: Lime is the dealer (`deal`), always in a visor; Rock Salt is the big one (`big`) and says "Rivet", never "Ribbit"; Dart is the small one (`small`), lighter grey suit, scar on one eye; the Boss. `frogid.mark(h, kind)` in `manga/source/film14` puts the visor and scar on |
+| Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh; the boss in mess-him-up, with better eyelids. Names and marks since manga chapter 14: Lime is the dealer (`deal`), always in a visor; Rock Salt is the big one (`big`) and says "Rivet", never "Ribbit"; Dart is the small one (`small`), lighter grey suit, one blind white eye without a pupil and a plain scar below it; the Boss. `frogid.mark(h, kind)` in `manga/source/film14` puts the visor and scar on |
 | The Snail | `snail.Snail`, what he steals `loot.py`; on the ground with a shop on his back `place.snail()` | business-is-good; robbing a shop in please-hold, with somebody's wallet in mess-him-up |
 | The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good, not-beans, off-the-table |
 | Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh, arms-length (Todd) |

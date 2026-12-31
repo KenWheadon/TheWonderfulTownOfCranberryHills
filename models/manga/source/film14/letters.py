@@ -107,7 +107,7 @@ L={
 '24f':[SAY((.74,.84),"I DON'T REALLY\nLIKE SPAGHETTI.",'h',62)],
 '25a':[],
 '25b':[],
-'25c':[jp((.09,.40),'チャッ',130),fx((.82,.82),'CLACK!',180,rot=-5,fill=Wh)],
+'25c':[jp((.10,.70),'チャッ',110),fx((.82,.82),'CLACK!',180,rot=-5,fill=Wh)],
 '25d':[YELL((.50,.13),"OH MY GOD, HE'S LOADING BULLETS!",'d',50)],
 '26a':[SAY((.25,.15),'YEAH.','h',60),SAY((.77,.53),'I JUST BOUGHT THEM\nON THE WAY HERE.','h',54)],
 '26b':[SAY((.26,.18),"BUT THOSE\nAREN'T MAGIC.",'d',60)],
