@@ -8,10 +8,10 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 
 | Page | What | State |
 |---|---|---|
-| 1 | Title: Shrimp Detective dives down the shaft at the reader and the town comes after him. "Nobody's ever asked." is a draft subtitle | rough picture, `print-art/dive.png` |
+| 1 | Title: Shrimp Detective in his apron takes aim with a feather duster, and his hat flies off. "House husband." is a draft subtitle | rough picture, `print-art/husband.png` |
 | 2 | Copyright and credits, as a parking ticket | draft; the dedication is open, for Ken's words; check the year before print |
 | 3 | Contents | fills itself from `plan.py` |
-| 4 | Splash: the town in front of the subway | rough picture, `print-art/welcome.png` |
+| 4 | Splash: the town in front of his house | rough picture, `print-art/welcome.png` |
 | 5-40 | Ch 13 Smoking Gun, 36 pages | rough, redrawn to Ken's notes of December 31, 2026 |
 | 41-82 | Ch 14 Shell Game, 42 pages | rough |
 | 83-120 | Ch 15 Tunnel Vision, 38 pages | rough |
@@ -19,10 +19,10 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 155-190 | Ch 17 Shelf Life, 36 pages | rough |
 | 191-234 | Ch 18 House Arrest, 44 pages | rough |
 | 235 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
-| 236-237 | Residents: nobody ever asked about these people | draft |
+| 236-237 | Residents: the neighbors | draft |
 | 238-239 | Case reports 13 to 18 | draft |
 | 240 | About the author | Volume 1's page |
-| 241 | Thank you: you found the bottom | draft |
+| 241 | Thank you: dinner's ready | draft |
 | 242-243 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
 | 244 | Blank, as in Volume 2 | |
 
@@ -31,7 +31,7 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 ## Open
 
 - **House Special has its new opening** (pages 122 to 125): why he hangs up his hat.
-- **Smoking Gun is revised.** Mr. Finley's striped suit, grey kart and new fire are in chapters 13, 15 and 18 and in both pictures of pages 1 and 4. The other notes in [REVIEW-NOTES.md](REVIEW-NOTES.md) are open, also those about the subtitle and the pages with the descent on them.
+- **Smoking Gun is revised.** Mr. Finley's striped suit, grey kart and new fire are in chapters 13, 15 and 18 and in both pictures of pages 1 and 4. The descent is off the title, the splash and the back pages; the book is about a house husband now.
 - Manhole Man left the residents page with chapter 13; Chief Eel has his place, a draft.
 
 - **No bonus comic.** Volume 1 has Fresh Pasta and Volume 2 has Farty Boys; nothing is chosen for this one. It goes after the tally.
@@ -50,9 +50,9 @@ The chapters come out of their rough PDFs (`build/rough.py`). Finished pages in 
 
 ## The two pictures of pages 1 and 4
 
-`build/book_panels.py` stages them with chapter 15's code. In that chapter's workspace (`~/w/film15`, made as [../README.md](../README.md) says) you also need `opinion.py` and `eel.py` from Second Opinion, and Mr. Finley baked in `~/w/av13`. Copy `book_panels.py` there and run it at the end of `panels.py`, just before `PANELS=`, with `exec(open(...).read())`. Then:
+`build/book_panels.py` stages them with chapter 15's code. In that chapter's workspace (`~/w/film15`, made as [../README.md](../README.md) says) you also need `opinion.py` and `eel.py` from Second Opinion, `house.py` from chapter 16, and Mr. Finley baked in `~/w/av13`. Copy `book_panels.py` there and run it at the end of `panels.py`, just before `PANELS=`, with `exec(open(...).read())`. Then:
 
-    SC=.7 bash film15/render.sh welcome dive        # SC=1 for print, only when Ken asks
+    SC=.7 bash film15/render.sh welcome husband        # SC=1 for print, only when Ken asks
     python build/pull_art.py ~/w/rough15            # or ~/w/art15 after SC=1
     python build/pages.py title splash
 

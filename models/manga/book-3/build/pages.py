@@ -41,7 +41,7 @@ def held(im, r, big, small=''):
     cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2; f1 = fit(big, BANG, r[2] - r[0] - 60, 74); d.text((cx, cy - (26 if small else 0)), big, font=f1, fill=GREY, anchor='mm', stroke_width=8, stroke_fill=WH)
     if small: d.text((cx, cy + 44), small, font=fit(small, CB, r[2] - r[0] - 60, 42), fill=(110, 110, 110), anchor='mm', stroke_width=8, stroke_fill=WH)
 
-# ---------------------------------------------------------------- 1. title: down the shaft at the reader, and the town after him
+# ---------------------------------------------------------------- 1. title: the house husband takes aim with his feather duster
 ART = plan.BOOK + '/print-art/'      # inked pictures made for this book by book_panels.py, with a mask of who is in front: ID.png, ID_who.png (0 nobody, 128 the town, 255 Shrimp Detective)
 def art(id):
     a = Image.open(ART + id + '.png').convert('RGB'); m = Image.open(ART + id + '_who.png').convert('L').resize(a.size); return a, m
@@ -54,13 +54,13 @@ def rays(size, c, n, share, seed, r0, r1, col, bg):
     return im
 @page
 def title_():
-    a, m = art('dive'); c = (W // 2, int(H * .5 + .08 * W))
+    a, m = art('husband'); c = (W // 2, int(H * .5 + .08 * W))
     im = rays((W, H), c, 150, .42, 7, 760, 1250, WH, K); d = ImageDraw.Draw(im)
     for r, col in ((790, WH), (752, K), (735, WH)): d.ellipse((c[0] - r, c[1] - r, c[0] + r, c[1] + r), fill=col)
     mk = Image.new('L', (W, H), 0); ImageDraw.Draw(mk).ellipse((c[0] - 735, c[1] - 735, c[0] + 735, c[1] + 735), fill=255); q = Image.new('RGB', (W, H), WH); sc = dots((W, H), step=20, r=5, col=R); q.paste(sc, (0, 0), sc); im.paste(q, (0, 0), mk)      # daylight, in red dots, so that his white coat stands out
     halo = m.point(lambda v: 255 if v > 60 else 0).filter(ImageFilter.MaxFilter(17)); im.paste(WH, (0, 0), halo); im.paste(a, (0, 0), m.point(lambda v: 255 if v > 60 else 0))
     title(im, 'SHRIMP', W / 2 - 60, 2280, 330, rot=-4); title(im, 'DETECTIVE', W / 2 + 20, 2560, 330, rot=-4)
-    strip(im, "NOBODY'S EVER ASKED.", W / 2, 2760, 84, rot=-4)
+    strip(im, 'HOUSE HUSBAND.', W / 2, 2760, 84, rot=-4)
     box(im, (S0 + 330, 2822, S1 - 330, 2922), w=10); d = ImageDraw.Draw(im); d.text((W / 2, 2874), 'VOLUME 3  ·  BY KEN WHEADON', font=BANG(74), fill=K, anchor='mm'); save(im, 'title')
 
 # ---------------------------------------------------------------- 2. copyright, on a parking ticket
@@ -96,11 +96,11 @@ def contents():
     box(im, (S0 + 20, 2610, S1 - 20, 2830), w=12); d.text((W / 2, 2664), 'OTHER EVIDENCE', font=BANG(66), fill=R, anchor='mm')
     d.text((W / 2, 2730), f"SPAGHETTI TALLY: PAGE {PAGE['tally']}.  RESIDENTS: PAGE {PAGE['res1']}.", font=CB(42), fill=K, anchor='mm'); d.text((W / 2, 2786), f"CASE REPORTS: PAGE {PAGE['case1']}.  STRANGE NOISES: PAGE {PAGE['sfx1']}.", font=CB(42), fill=K, anchor='mm'); save(im, 'contents')
 
-# ---------------------------------------------------------------- 4. splash: the town in front of the subway
+# ---------------------------------------------------------------- 4. splash: the town in front of his house
 @page
 def splash():
     im = ging(); a, m = art('welcome'); sk = m.point(lambda v: 255 if v == 0 else 0); b = rays((W, 2170), (W // 2, 1100), 44, 1., 3, 0, 1, R, WH); a.paste(b, (0, 0), sk); im.paste(a, (0, 0)); d = ImageDraw.Draw(im); d.rectangle((0, 2160, W, 2182), fill=K)
-    title(im, 'WELCOME BACK DOWN TO', W / 2, 2325, 160, rot=-2); title(im, 'CRANBERRY HILLS', W / 2, 2560, 270, rot=-2); box(im, (470, 2765, W - 470, 2885), w=10); d.text((W / 2, 2826), 'PLEASE MIND THE GAP.', font=CB(70), fill=K, anchor='mm'); save(im, 'splash')
+    title(im, 'WELCOME HOME TO', W / 2, 2325, 160, rot=-2); title(im, 'CRANBERRY HILLS', W / 2, 2560, 270, rot=-2); box(im, (470, 2765, W - 470, 2885), w=10); d.text((W / 2, 2826), 'PLEASE WIPE YOUR FEET.', font=CB(70), fill=K, anchor='mm'); save(im, 'splash')
 
 # ---------------------------------------------------------------- case reports
 CASES = {
@@ -142,7 +142,7 @@ def tally():
         for i in range(v): x = x0 + 1290 + i * 62; P = [(x + 9 * math.sin(k * .9 + i) + rg.uniform(-2, 2), y + 18 + k * (h - 36) / 14) for k in range(15)]; d.line(P, fill=K, width=22, joint='curve'); d.line(P, fill=R, width=11, joint='curve')
         y += h
     a = (x0, 2215, x0 + 640, 2840); box(im, a, w=12); cx = (a[0] + a[2]) / 2; d.text((cx, 2300), 'SO FAR', font=BANG(92), fill=K, anchor='mm'); d.text((cx, 2535), str(tot), font=BANG(330), fill=R, anchor='mm'); d.text((cx, 2765), 'DREAMS NOT INCLUDED', font=CB(46), fill=K, anchor='mm')
-    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 22', 'SHOTS THAT WERE BULLETS: 18', 'SHOTS THAT WERE A BUTTON: 1', 'PARKING SPACES LEFT: ALL OF THEM', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'COOKIES STOLEN, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'THE BOTTOM: NOT FOUND']
+    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 22', 'SHOTS THAT WERE BULLETS: 18', 'SHOTS THAT WERE A BUTTON: 1', 'PARKING SPACES LEFT: ALL OF THEM', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'COOKIES STOLEN, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'HATS HUNG UP: 1. FOR A WHILE.']
     for i, t in enumerate(L): d.text(((b[0] + b[2]) / 2, 2264 + i * 66), t, font=CB(46), fill=R if i == len(L) - 1 else K, anchor='mm')
     save(im, 'tally')
 
@@ -168,20 +168,20 @@ def residents(key, head, L):
         if yy > y + h - 64: print('   ! resident text low', n)
     save(im, key)
 @page
-def res1(): residents('res1', 'NOBODY EVER ASKED', RES[0])
+def res1(): residents('res1', 'THE NEIGHBORS', RES[0])
 @page
-def res2(): residents('res2', 'ABOUT THESE PEOPLE', RES[1])
+def res2(): residents('res2', 'MORE NEIGHBORS', RES[1])
 
-# ---------------------------------------------------------------- thank you: the reader got to the bottom
+# ---------------------------------------------------------------- thank you: dinner is ready
 @page
 def thanks():
     import qrcode
-    im = ging(); d = ImageDraw.Draw(im); title(im, 'YOU FOUND THE BOTTOM.', W / 2, 350, 200, rot=-3); box(im, (220, 590, 1918, 1290)); para(im, 'Thank you for reading all the way down.', 300, 650, 1538, BANG(100), fill=R, lead=1.05, align='center')
+    im = ging(); d = ImageDraw.Draw(im); title(im, "DINNER'S READY.", W / 2, 350, 250, rot=-3); box(im, (220, 590, 1918, 1290)); para(im, 'Thank you for staying for dinner.', 300, 650, 1538, BANG(100), fill=R, lead=1.05, align='center')
     para(im, 'The people in this book have been in trouble before, in short animated films. Scan the code and watch them do it.', 330, 850, 1478, CB(74), lead=1.32, align='center')
     q = qrcode.QRCode(border=2, box_size=20, error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data('https://youtube.com/playlist?list=PLNmQumVO6xuE'); q.make(fit=True); qi = q.make_image(fill_color='black', back_color='white').convert('RGB').resize((640, 640), Image.NEAREST)
     box(im, (709, 1360, 1429, 2080), w=12); im.paste(qi, (749, 1400)); d.text((W / 2, 2140), 'THE FILMS: YOUTUBE PLAYLIST', font=BANG(70), fill=K, anchor='mm', stroke_width=10, stroke_fill=WH)
     for i, (a, t) in enumerate([(('13/32', .63, .27, .46), 'EEL'), (('14/41', .83, .58, .34), 'FROG'), (('16/25', .55, .82, .72), 'LOCAL')]):
-        x = S0 + 40 + i * 610; pic(im, crop(*a, (540, 500)), (x, 2220)); box(im, (x, 2720, x + 540, 2830), w=10); d.text((x + 270, 2777), 'BOTTOM OF: ' + t, font=fit('BOTTOM OF: ' + t, BANG, 500, 62), fill=R, anchor='mm')
+        x = S0 + 40 + i * 610; pic(im, crop(*a, (540, 500)), (x, 2220)); box(im, (x, 2720, x + 540, 2830), w=10); d.text((x + 270, 2777), 'LEFTOVERS: ' + t, font=fit('LEFTOVERS: ' + t, BANG, 500, 62), fill=R, anchor='mm')
     save(im, 'thanks')
 
 # ---------------------------------------------------------------- strange noises
@@ -206,7 +206,7 @@ def noises(key, head, L, foot):
 @page
 def sfx1(): noises('sfx1', 'STRANGE NOISES', NOISE[0], 'THE BARS SHOW HOW STRANGE IT IS.')
 @page
-def sfx2(): noises('sfx2', 'NOBODY ASKED ABOUT', NOISE[1], 'NO BARS MEANS IT IS NORMAL HERE.')
+def sfx2(): noises('sfx2', 'NOISES AT HOME', NOISE[1], 'NO BARS MEANS IT IS NORMAL HERE.')
 
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
