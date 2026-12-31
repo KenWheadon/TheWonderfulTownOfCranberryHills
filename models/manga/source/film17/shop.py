@@ -21,7 +21,8 @@ def can(at,mt='ShR',k=1.,word=None,name='can'):
     g=root(name+'_r',Tr(at)@Matrix.Scale(k,4)); rods([((0,0,.004),(0,0,.206),.075)],'PkS',name,28,g); rods([((0,0,.022),(0,0,.188),.0765)],mt,name+'lab',28,g); rods([((0,0,0),(0,0,.008),.078),((0,0,.200),(0,0,.210),.078)],'PkS',name+'rim',28,g)
     if word: words(word,(0,-.080,.105),.046,'LtW',parent=g)
     return g
-def shelves(x0=-6.,x1=6.,seed=1,gaps=(),y=SY,face=-1,sign=None,z0=0):
+def shelves(x0=-6.,x1=6.,seed=1,gaps=(),y=SY,face=-1,sign=None,z0=0,calm=0):
+    if calm: return calmshelves(x0,x1,seed,y,face)
     """gaps: (from x, to x, row) stay empty. face -1: towards us, 1: the shelf across the aisle"""
     r=random.Random(seed); f=face; Y=lambda d:y-f*d; it=[]; B=lambda xa,xb,da,db,za,zb,k:it.append(((xa,min(Y(da),Y(db)),za),(xb,max(Y(da),Y(db)),zb),k))
     for z in ROW: B(x0,x1,0,SD,z-.05,z,'ShBoard')
@@ -53,13 +54,22 @@ def shelves(x0=-6.,x1=6.,seed=1,gaps=(),y=SY,face=-1,sign=None,z0=0):
             if not any(q[2]==i and q[0]-.25<x<q[1]+.25 for q in gaps): cube((x,Y(-.006),z-.025),(.10,.008,.055),'PkPaper','ticket',bevel=0)
             x+=r.uniform(.5,.9)
     if sign: hang(sign,((x0+x1)/2 if len(sign)<3 else sign[2],y+.1,2.95))
+def calmshelves(x0,x1,seed,y,face):
+    """a shelf in the background: wide plain boxes in two light tones, no labels and no tickets, so that nobody looks at it"""
+    r=random.Random(seed); f=face; Y=lambda d:y-f*d; it=[]; B=lambda xa,xb,da,db,za,zb,k:it.append(((xa,min(Y(da),Y(db)),za),(xb,max(Y(da),Y(db)),zb),k))
+    for z in ROW: B(x0,x1,0,SD,z-.05,z,'ShBoard')
+    B(x0,x1,SD,SD+.04,0,TOP+.05,'ShW'); B(x0,x1,.02,SD,0,ROW[0]-.05,'ShW'); boxes(it,'shelf'); it=[]
+    for i,z in enumerate(ROW):
+        h=(ROW[i+1] if i<3 else TOP+.15)-z-.12; x=x0+.05
+        while x<x1-.8: w=r.uniform(.55,.95); B(x,x+w-.03,.03,SD-.05,z,z+h*r.uniform(.72,.92),r.choice(('ShW','ShW','ShL'))); x+=w+(.25 if r.random()<.2 else 0)
+    boxes(it,'stock')
 def hang(t,at,w=1.7):
     """the sign over an aisle: a number and what is in it"""
     cube(at,(w,.06,.62),'PkK','aisle',bevel=.02); words(t[0],(at[0],at[1]-.035,at[2]+.13),.24,'LtW'); words(t[1],(at[0],at[1]-.035,at[2]-.15),.20,'LtW'); rods([((at[0]+s*w*.4,at[1],at[2]+.3),(at[0]+s*w*.4,at[1],at[2]+3),.012) for s in(-1,1)],'PkS','wire')
-def tag(at,name,price,unit,w=.46,k=1.,yaw=0,red=1):
-    """a price tag: what it is, the price, and the small print that he reads"""
+def tag(at,name,price,unit,w=.46,k=1.,yaw=0,red=0,hot=0):
+    """a price tag: what it is, the price, and the small print that he reads. hot: he reads it now, so it is red"""
     g=root('tag',Tr(at)@Rz(yaw)@Matrix.Scale(w/.46*k,4)); cube((0,0,0),(.46,.014,.30),'PkK','tagb',g,bevel=.004); cube((0,-.004,0),(.444,.014,.284),'PkPaper','tagf',g,bevel=.002)
-    words(name,(0,-.0125,.108),min(.052,.60/max(1,len(name))),'PkInk',parent=g,depth=.0004); words(price,(0,-.0125,.018),.135,'PkInkR' if red else 'PkInk',parent=g,depth=.0004); cube((0,-.0115,-.066),(.40,.001,.005),'PkInk','tagl',g,bevel=0); words(unit,(0,-.0125,-.104),min(.050,.62/max(1,len(unit))),'PkInk',parent=g,depth=.0004); return g
+    words(name,(0,-.0125,.108),min(.052,.60/max(1,len(name))),'PkInk',parent=g,depth=.0004); words(price,(0,-.0125,.018),.135,'PkInkR' if red else 'PkInk',parent=g,depth=.0004); cube((0,-.0115,-.066),(.40,.001,.005),'PkInk','tagl',g,bevel=0); words(unit,(0,-.0125,-.104),min(.056,.68/max(1,len(unit))),'PkInkR' if hot else 'PkInk',parent=g,depth=.0004); return g
 # ------------------------------------------------------------------ the suspects
 def ketchup(at,k=1.,name='ketchup'):
     g=root(name+'_r',Tr(at)@Matrix.Scale(k,4)); base.lathe([(0,0),(.072,0),(.080,.012),(.080,.16),(.072,.22),(.044,.28),(.028,.31),(.028,.33),(0,.33)],m('LtRed'),36,name,g,False); base.lathe([(0,.325),(.036,.325),(.036,.355),(.014,.41),(0,.41)],m('ShW'),24,name+'cap',g,False)
@@ -74,15 +84,23 @@ def spagbox(at,k=1.,name='spagbox',big=0):
     h=.36 if not big else .44; w=.15 if not big else .23; g=root(name+'_r',Tr(at)@Matrix.Scale(k,4)); cube((0,0,h/2),(w,.075,h),'LtRed',name,g,bevel=.003); cube((0,-.0385,h*.33),(w*.62,.003,h*.42),'PkPaper',name+'win',g,bevel=0); rods([((x*w*.052,-.0415,h*.14),(x*w*.052,-.0415,h*.52),.0022) for x in range(-5,6)],'ShK',name+'dry',6,g)
     words('SPAGHETTI',(0,-.040,h*.80),w*.155,'LtW',parent=g,depth=.0004); return g
 PX,PY=.55,.35      # where the pyramid of cans stands
-def pyramid(n=6,at=(PX,PY),skip=0):
+def pyramid(n=6,at=(PX,PY),hit=()):
+    """hit: which cans of the front are turning into spaghetti, counted from the bottom left"""
     P=[]
     for l in range(n):
         c=n-l
         for i in range(c):
             for j in range(max(1,min(3,c))): P.append((at[0]+(i-(c-1)/2)*.27,at[1]+(j-(min(3,c)-1)/2)*.27,l*.365+.06))
+    F=sorted([p for p in P if p[1]<=at[1]-.2 or p[2]>2.],key=lambda p:(p[2],p[0])); H=[F[i] for i in hit]; P=[p for p in P if p not in H]
+    for i,p in enumerate(H): can(p,'ShR',.80); pop((p[0],p[1]-.05,p[2]+.20),(.1*(i%3-1),-.7,.7),34,(.16,.50),i,.0095); heap_on((p[0],p[1]-.02,p[2]+.16),i)
     cube((at[0],at[1],.03),(1.8,1.05,.06),'ShBoard','pallet',bevel=.01); [can(p,'ShR' if (i%2) else 'ShW',1.72) for i,p in enumerate(P)]
     for p in P:
         if p[1]<=at[1]-.2 or p[2]>1.4: words('BEANS',(p[0],p[1]-.1345,p[2]+.18),.066,'PkInk' if 0 else 'PkInk')
+def heap_on(at,seed=1):
+    """noodles that hang down over what is left of a can"""
+    import melt; rg=np.random.default_rng(seed); u=np.linspace(0,1,30); A=[]
+    for i in range(26): a=rg.uniform(0,6.28); l=rg.uniform(.10,.42); r=.04+.12*np.minimum(1,u/.35); A.append(np.stack([at[0]+r*np.cos(a+u),at[1]+r*np.sin(a+u),at[2]+.10*np.sin(np.minimum(1,u/.4)*2.6)-l*np.clip((u-.35)/.65,0,1)],1))
+    melt.tubes(A,.0105)
 def bogo(at=(PX,PY,2.72)):
     cube(at,(1.75,.05,.62),'PkK','bogob',bevel=.02); cube((at[0],at[1]-.005,at[2]),(1.67,.05,.54),'PkPaper','bogof',bevel=.01); words('BUY ONE',(at[0],at[1]-.035,at[2]+.12),.22,'PkInk'); words('GET ONE FREE',(at[0],at[1]-.035,at[2]-.13),.20,'PkInkR')
 # ------------------------------------------------------------------ what becomes of them
@@ -105,15 +123,19 @@ def grocerylist(M,w=.20):
     words('NO',(-.078,-.0025,-.052),.034,'PkInkR',parent=g,align='LEFT',depth=.0003); words('SPAGHETTI',(-.078,-.0025,-.092),.028,'PkInkR',parent=g,align='LEFT',depth=.0003); return g
 
 # ------------------------------------------------------------------ Ken's notes of December 31, 2026
-def value13(at,k=1.2,extra=1,rest=1):
-    """the value pack: an open carton of a dozen, and one more egg in a cup of its own at the end"""
-    g=eggs(at,12,k,open_=1) if rest else None; x=at[0]+.215*k; q=root('eggs13_r',Tr((x,at[1],at[2]))@Matrix.Scale(k,4)); PK.shell([(.034,.034,0,0),(.040,.040,.040,0)],'Egg','eggs13cup',q,32,2.,.004)
-    if extra: ball((0,0,.055),(.056,.056,.076),'ShW','eggs13egg',q)
-    return (x,at[1],at[2]+.055*k)
+def value13(at,k=1.2,egg=1):
+    """the value pack: one carton of a shape nobody has seen, with a nose at the end for the thirteenth egg. Returns the place of that egg"""
+    g=root('eggs13_r',Tr(at)@Matrix.Scale(k,4)); w=.166; d=.066; n=.036; x1=w+.092; O=[(-w,-d),(w,-d),(w+.012,-n)]+[(x1-n+n*math.sin(a)+.012,-n*math.cos(a)) for a in(pi*i/10 for i in range(1,10))]+[(w+.012,n),(w,d),(-w,d)]; O=[(x*1.,y) for x,y in O]
+    def tub(name,rings,parent,cap):
+        N=len(O); P=[(x*s,y*s,z) for s,z in rings for x,y in O]; F=[(i*N+j,i*N+(j+1)%N,(i+1)*N+(j+1)%N,(i+1)*N+j) for i in range(len(rings)-1) for j in range(N)]+[tuple(range(N))[::-1] if cap==0 else tuple(range((len(rings)-1)*N,len(rings)*N))]; o=base.mesh(name,P,F,m('Egg'),False,parent); o.modifiers.new('s','SOLIDIFY').thickness=.004; return o
+    tub('eggs13tray',[(.93,0),(1.,.056)],g,0); [ball((-.137+.0545*i,-.031+.062*j,.054),(.047,.047,.064),'ShW','eggs13egg',g) for i in range(6) for j in range(2)]
+    if egg: ball((x1-n+.010,0,.064),(.060,.060,.086),'ShW','eggs13egg',g)
+    o=root('eggs13lidr'); o.parent=g; o.matrix_local=Tr((0,d,.058))@Rx(-100)@Tr((0,-d,0)); tub('eggs13lid',[(1.,0),(.95,.044)],o,1)
+    return tuple(V(at)+V((x1-n+.010,0,.056))*k)
 def paysign(at=(0,0),z=0,k=1.):
-    """what Todd points at"""
-    g=root('listpay',Tr((*at,z))@Matrix.Scale(k,4)); rods([((0,.03,0),(0,.03,1.25),.022)],'PkS','listpole',12,g); cube((0,0,.01),(.46,.34,.02),'PkK','listfoot',g,bevel=.004); cube((0,.0,1.58),(1.36,.04,.86),'PkK','listb',g,bevel=.01); cube((0,-.006,1.58),(1.30,.04,.80),'PkPaper','listf',g,bevel=.004)
-    for t,z_,s,c in(('ALL SHOT MERCHANDISE',1.84,.098,'PkInk'),('MUST BE PAID FOR',1.665,.128,'PkInkR'),('(EVEN IF IT WAS',1.46,.088,'PkInk'),('A CRIME)',1.33,.088,'PkInk')): words(t,(0,-.029,z_),s,c,parent=g,depth=.0004)
+    """what Todd points at. The last line is low enough for an arm to hide it"""
+    g=root('listpay',Tr((*at,z))@Matrix.Scale(k,4)); rods([((0,.03,0),(0,.03,1.25),.022)],'PkS','listpole',12,g); cube((0,0,.01),(.46,.34,.02),'PkK','listfoot',g,bevel=.004); cube((0,.0,1.77),(1.46,.04,1.02),'PkK','listb',g,bevel=.01); cube((0,-.006,1.77),(1.40,.04,.96),'PkPaper','listf',g,bevel=.004)
+    for t,z_,s,c in(('ALL SHOT MERCHANDISE',2.09,.105,'PkInk'),('MUST BE PAID FOR.',1.89,.135,'PkInkR'),('EVEN IF IT WAS A CRIME.',1.372,.080,'PkInk')): words(t,(0,-.029,z_),s,c,parent=g,depth=.0004)
     return g
 def bul(*a):
     """one of his, in red: there are so many of them here that white ones look like pebbles"""
