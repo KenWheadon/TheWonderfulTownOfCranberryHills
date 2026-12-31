@@ -25,8 +25,7 @@ The creator's ideas for the third Shrimp Detective volume, in the creator's own 
 
 > Chapter 3 should be a shrimp detective going through the subway system, and he actually is really scared of subways because he hears that subway tunnels are full of crime, but whenever he goes in the subway, it's too dark. It goes by too fast to see it. Crime could be anywhere, but he's gone blind to it.
 
-- **State:** the [script and rough pages](tunnel-vision-chapter-15-rough.pdf) are waiting for notes. Working title: Tunnel Vision. Code: [`source/film15`](source/film15/HANDOFF.md).
-- **A door for later:** the subway line goes on after the last stop, and nobody has ever stayed on. That is an addition, not the creator's; use it or drop it.
+- **State:** the [script and rough pages](tunnel-vision-chapter-15-rough.pdf) are drawn again to [Ken's beat sheet](book-3/REVIEW-NOTES.md) of December 31, 2026, which replaces the story above. Working title: Tunnel Vision. Code: [`source/film15`](source/film15/HANDOFF.md).
 
 ## The last three chapters: hang up his hat?
 
