@@ -112,7 +112,7 @@ CASES = {
  14: dict(art=('14/33', .5, .46, .56), crime='Six stolen bullets. One expired permit.', suspects='Four frogs. They looked everywhere else.', result='Four frogs, spaghetti once again. It was the gun.', note='He bought a gun at a yard sale?', stamp='WEDNESDAY'),
  15: dict(art=('15/20', .27, .50, .56), crime="All of them, right behind him.", suspects='A man in the window. Trench coat. Shifty eyes.', result='He shot the window. And two witnesses.', note='He never paid the coin.', stamp='TOO DARK'),
  16: dict(art=('16/31', .50, .66, .44), crime='Destruction of private property, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='Dinner at six.', note='I had seconds.', stamp='LOCAL'),
- 17: dict(art=('17/28', .5, .74, .66), crime='Half a foot.', suspects='Ketchup. Eggs. Beans. The one good man in this town.', result='More spaghetti than anybody needed.', note='He brought it back.', stamp='ON SALE'),
+ 17: dict(art=('17/32', .5, .66, .74), crime='Half a foot.', suspects='Ketchup. Eggs. Beans. The one good man in this town.', result='More spaghetti than anybody needed.', note='He brought it back.', stamp='ON SALE'),
  18: dict(art=('18/14', .27, .55, .52), crime='One cookie. One hundred dolars. One chief.', suspects='The wind. And his wife.', result='The wind is spaghetti. His wife is under arrest.', note='I saw everything. I was tied up.', stamp='MARRIED')}
 def cases(key, ns):
     im = ging(); d = ImageDraw.Draw(im); title(im, 'CASE REPORTS', W / 2, 345, 260, rot=-2); x0, x1 = S0 + 25, S1 - 25; h = 735; aw = 480
@@ -137,8 +137,8 @@ def case2(): cases('case2', [16, 17, 18])
 @page
 def tally():
     """Turned into spaghetti by him, by the chapter's own page: 13: two cigarettes 13 and 17, four crabs 22, Dry Eye Eel 31. 14: the frogs 27, 28, 29, 31 (dreams do not count).
-    15: the train window 24, the ticket inspector 32, the Blind Cyclops 37 (heard, not seen). 16: the vase 9, the vacuum cleaner 13, the coat stand 15, the boy 25 (the three heaps on page 3 are memories). 17: ketchup 9, eggs 13, beans 17, spaghetti 19, the man with the cart 31. 18: the wind 36.
-    His shots: 13 seven, 14 four (bullets from a shop), 15 seven (the manhole 3, his reflection four times 24, the inspector 32, the last one 37), 16 four, 17 five, 18 one = 28. He only ever fires bullets."""
+    15: the train window 24, the ticket inspector 32, the Blind Cyclops 37 (heard, not seen). 16: the vase 9, the vacuum cleaner 13, the coat stand 15, the boy 25 (the three heaps on page 3 are memories). 17: ketchup 9, an egg 14, beans 19 to 21, spaghetti 23, the man with the cart 34. 18: the wind 36.
+    His shots: 13 seven, 14 four (bullets from a shop), 15 seven (the manhole 3, his reflection four times 24, the inspector 32, the last one 37), 16 four, 17 eleven (seven of them at the beans, 19 and 20), 18 one = 34. He only ever fires bullets."""
     rows = [('CIGARETTES', 2), ('CRABS, ONE FAMILY OF', 4), ('EELS WITH DRY EYES', 1), ('YAKUZA FROGS, ONCE AGAIN', 4), ('SUBWAY WINDOWS', 1), ('TICKET INSPECTORS', 1), ('MEN WHO SHARED THEIR LUNCH', 1), ('THINGS IN HIS OWN HOUSE', 3), ('BOYS, AGE SEVEN', 1), ('GROCERIES, BY THE SHOT', 4), ('MEN WHO RETURNED THE CART', 1), ('THE WIND', 1)]; tot = sum(v for _, v in rows)
     im = ging(); d = ImageDraw.Draw(im); title(im, 'SPAGHETTI TALLY', W / 2, 345, 250, rot=-2); x0, x1 = S0 + 25, S1 - 25; box(im, (x0, 545, x1, 2180), w=12); d.text((x0 + 50, 578), 'TURNED INTO SPAGHETTI BY SHRIMP, THIS TIME', font=CI(46), fill=K); y = 660; h = 125
     for t, v in rows:
@@ -146,7 +146,7 @@ def tally():
         for i in range(v): x = x0 + 1290 + i * 62; P = [(x + 9 * math.sin(k * .9 + i) + rg.uniform(-2, 2), y + 18 + k * (h - 36) / 14) for k in range(15)]; d.line(P, fill=K, width=22, joint='curve'); d.line(P, fill=R, width=11, joint='curve')
         y += h
     a = (x0, 2215, x0 + 640, 2840); box(im, a, w=12); cx = (a[0] + a[2]) / 2; d.text((cx, 2300), 'SO FAR', font=BANG(92), fill=K, anchor='mm'); d.text((cx, 2535), str(tot), font=BANG(330), fill=R, anchor='mm'); d.text((cx, 2765), 'DREAMS NOT INCLUDED', font=CB(46), fill=K, anchor='mm')
-    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 28', 'SHOTS THAT WERE BULLETS: 28', 'BULLETS HE PAID FOR: 4', 'PARKING SPACES LEFT: ALL OF THEM', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'COOKIES STOLEN, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'HATS HUNG UP: 1. FOR A WHILE.']
+    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 34', 'SHOTS THAT WERE BULLETS: 34', 'BULLETS HE PAID FOR: 4', 'PARKING SPACES LEFT: ALL OF THEM', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'COOKIES STOLEN, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'HATS HUNG UP: 1. FOR A WHILE.']
     for i, t in enumerate(L): d.text(((b[0] + b[2]) / 2, 2264 + i * 66), t, font=CB(46), fill=R if i == len(L) - 1 else K, anchor='mm')
     save(im, 'tally')
 
@@ -162,7 +162,7 @@ RES = [
   ('THE SNAIL', 'Tunnel Vision', 'The fastest thing on the train. The cash machine is not his.', 'GO. GO. GO.', ('15/20', .80, .555, .30)),
   ('THE TICKET INSPECTOR', 'Tunnel Vision', 'Can read a sign. Pointed out that this was not the go-kart lane.', 'INTERRUPTED', ('15/31', .50, .51, .34)),
   ("MR. FINLEY'S SON", 'Cleaning House', 'Seven. Owned a ball and a red tie.', "WE DON'T TALK ABOUT IT", ('16/21', .51, .725, .34)),
-  ('THE MAN WITH THE CART', 'Shelf Life, House Arrest', 'Returned it. Was shot for it. Got better, and returned it again.', 'HE DID RETURN IT', ('17/26', .55, .50, .42)),
+  ('THE MAN WITH THE CART', 'Shelf Life, House Arrest', 'Returned it. Was shot for it. Got better, and returned it again.', 'HE DID RETURN IT', ('17/30', .55, .50, .42)),
   ('SALANDRA', 'Cleaning House, Shelf Life, House Arrest', 'Stole a cookie, made a bill and kidnapped a chief, all for love.', 'UNDER ARREST', ('18/14', .28, .44, .46))]]
 def residents(key, head, L):
     im = ging(); d = ImageDraw.Draw(im); title(im, head, W / 2, 340, 230, rot=-2); x0, x1 = S0 + 40, S1 - 40; h = 362; aw = 352
