@@ -1,4 +1,4 @@
-"""voices.py KOKORO_FOLDER [names] : the spoken lines of Time Out. Doreen (d) and Mr. Noon (n) in the voices they already have  and Vice Principal Void (v): an English lady and an English gentleman at once, with something under the floor that says the same."""
+"""voices.py KOKORO_FOLDER [names] : the spoken lines of Time Out. Doreen (d) and Mr. Noon (n) in the voices they already have, and Vice Principal Void (v): an English lady and an English gentleman at once, with something under the floor that says the same."""
 import sys,os,json,re,subprocess,warnings,numpy as np; warnings.filterwarnings('ignore')
 from singer import SR,mp3,words
 from scipy.signal import butter,sosfilt
@@ -6,12 +6,10 @@ D='af_sarah+af_kore'; N='am_fenrir+am_onyx'; VO_='bf_emma+bm_lewis'
 LINES=dict(
  d_last=(['Last slice.'],D,.86,-1), n_that=(["Ma'am.",.18,"I'd like that one."],N,.86,-1),
  v_point=(['We do not point.'],VO_,.86,-2), v_three=(['Three seconds.'],VO_,.86,-2), v_welcome=(['Welcome back.'],VO_,.86,-2),
- n_chair=(['I named the chair.'],N,.72,-2), d_what=(["What'd you name it, hon?"],D,.90,-1), n_name=(['Chair.'],N,.70,-2), d_fine=(["He'll be fine in a few minutes."],D,.92,-1),
- v_lean=(['We do not lean.'],VO_,.94,-2),
- v_crumbs=(['No crumbs.'],VO_,.86,-2), v_loud=(['Too loud.'],VO_,.86,-2), v_stare=(['No staring.'],VO_,.86,-2), v_elbows=(['No elbows.'],VO_,.86,-2),
- v_work=(['Did it work?'],VO_,.86,-1.5), d_dbl=(["I work doubles, hon."],D,.86,-1), v_pie=(['One pie, please.'],VO_,.86,-2),
- n_next=(['Excuse me.',.15,'I was next.'],N,.84,-1), v_cut=(['I cut in line.'],VO_,.86,-2), v_wrong=(['That is wrong.'],VO_,.86,-2), v_three2=(['Three seconds.'],VO_,.86,-2),
- d_how=(['How was it?'],D,.88,-1), v_short=(['Too short.'],VO_,.86,-2))
+ d_pie=(["You want any pie, hon?"],D,.90,-1), n_notime=(['No.',.42,"There's no time left for pie."],N,.82,-2),
+ v_crunch=(['We do not crunch.'],VO_,.86,-2), v_stare2=(['We do not stare.'],VO_,.86,-2),
+ v_pie=(['One pie, please.'],VO_,.86,-2), d_line=(["There's a line, hon."],D,.88,-1), v_goat=(['I cut in front of a goat.'],VO_,.84,-2),
+ v_wrong=(['That is wrong.'],VO_,.86,-2), v_three2=(['Three seconds.'],VO_,.86,-2), d_how=(['How was it?'],D,.88,-1), v_long=(['Not long enough.'],VO_,.84,-2))
 H=os.path.dirname(os.path.abspath(__file__))
 def clean(s): return re.sub("[^a-z ]",'',s.lower()).strip()
 def style(K,v):

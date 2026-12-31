@@ -1,16 +1,16 @@
 # Time Out, the script
 
-A Cranberry Hills short, 1:36. 40 shots.
+A Cranberry Hills short, 1:34. 39 shots.
 
 **1. Last slice** (insert, 1.9 s)
 
-Doreen's Diner. There is one slice of pie. The card says so, and so does Doreen. "Last slice." At the far end of the counter stands a goat in a tie.
+Doreen's Diner. There is one slice of pie. The card says so, and so does Doreen. "Last slice."
 
 Doreen: "Last slice."
 
-**2. Please wait your turn** (wide, 2.0 s)
+**2. Please wait your turn** (wide, 2.4 s)
 
-Everybody would like it, so there is a line. Mr. Noon, the mime, a woman with chips, a man in a shirt, and the blind Cyclops. PLEASE WAIT YOUR TURN.
+Everybody would like it, so there is a line. Mr. Noon, a woman who eats chips very loudly, the blind Cyclops, and a goat in a tie. PLEASE WAIT YOUR TURN.
 
 **3. I'd like that one** (medium, 2.5 s)
 
@@ -52,159 +52,145 @@ He counts. 200 YEARS LATER, he is still counting. The clock is not.
 
 **11. Still the first second** (full shot, 2.8 s)
 
-STILL THE FIRST SECOND. He has run out of wall. He has a beard to the floor, and he has met somebody.
+STILL THE FIRST SECOND. He has run out of wall. He has a beard to the floor, and he has made friends with the chair.
 
 **12. Two, three** (insert, 1.3 s)
 
 Two. Three. Ding.
 
-**13. Welcome back** (medium, 2.6 s)
+**13. Welcome back** (medium, 2.5 s)
 
 He comes up like a lift. It is him, but somebody has turned him off. "Welcome back."
 
 Vice Principal Void: "Welcome back."
 
-**14. I named the chair** (close-up, 2.2 s)
+**14. Any pie?** (close-up, 1.8 s)
 
-He looks at something a long way behind the kitchen. "I named the chair."
+Doreen saw nothing unusual. "You want any pie, hon?"
 
-Mr. Noon: "I named the chair."
+Doreen: "You want any pie, hon?"
 
-**15. What'd you name it?** (close-up, 1.5 s)
+**15. No time left** (extreme close-up, 4.0 s)
 
-Doreen has time. "What'd you name it, hon?"
+He is a clock. He has just seen all of it go by. "No. There's no time left for pie."
 
-Doreen: "What'd you name it, hon?"
+Mr. Noon: "No. There's no time left for pie."
 
-**16. Chair** (extreme close-up, 2.3 s)
+**16. One less** (medium, 2.8 s)
 
-He thinks back over all of it. "...Chair."
+And he just leaves. Vice Principal Void looks at the pie. Then it was not looking at the pie.
 
-Mr. Noon: "Chair."
+**17. Next** (close-up, 1.7 s)
 
-**17. He'll be fine** (medium, 2.0 s)
+The next one steps up. CRUNCH. It is the loudest chip in town.
 
-"He'll be fine in a few minutes." The mime is next. He leans on a wall that is not there and tries to look like nobody.
+**18. We do not crunch** (two-shot, 2.1 s)
 
-Doreen: "He'll be fine in a few minutes."
+"We do not crunch." It says so to her. It stands closer to the pie than it did.
 
-**18. We do not lean** (two-shot, 1.9 s)
+Vice Principal Void: "We do not crunch."
 
-"We do not lean." On what, nobody asks.
+**19. Alone with it** (medium, 3.9 s)
 
-Vice Principal Void: "We do not lean."
+Down she goes. Three seconds is not long. It is long enough to smell a pie. Sniiiiff. Ding. It was standing up straight the whole time.
 
-**19. Everybody waits** (full shot, 4.7 s)
+**20. Soggy** (close-up, 2.6 s)
 
-Down he goes, still leaning. Three seconds is not long, if you are somebody else. She has three chips. Ding.
+She comes back grey. She has one more chip. It hangs there. It drips.
 
-**20. He goes on leaning** (medium, 3.2 s)
+**21. No crunch** (extreme close-up, 2.1 s)
 
-He comes back grey and leans on his wall. It is not there any more. He falls over in total silence. Then he goes on leaning, on the floor.
+She eats it anyway. It goes in like a wet sock. There is no crunch.
 
-**21. No crumbs** (close-up, 2.0 s)
+**22. Two less** (medium, 2.1 s)
 
-It is quicker now. Crunch. "No crumbs."
+She takes her bag home. Vice Principal Void has moved again.
 
-Vice Principal Void: "No crumbs."
+**23. We do not stare** (close-up, 2.9 s)
 
-**22. Too loud** (close-up, 1.7 s)
+The blind Cyclops. "We do not stare." He would like to explain, politely, and gets as far as one slice of pastrami.
 
-He has not said anything. It means the shirt. "Too loud."
+*Subtitle:* [Oh, but I can't actually...]
 
-Vice Principal Void: "Too loud."
+Vice Principal Void: "We do not stare."
 
-**23. No staring** (close-up, 2.2 s)
+**24. Nobody is looking** (medium, 3.4 s)
 
-The blind Cyclops. "No staring." He would like to explain, and gets as far as one slice of pastrami.
+One. The longest finger in town hooks itself round the pie stand. Two. The pie comes a little closer. Three. Ding. The pie is back where it was.
 
-Vice Principal Void: "No staring."
+**25. I will be leaving now** (medium, 3.0 s)
 
-**24. Ding, ding, ding** (three-shot, 2.5 s)
+He comes back, very grey, and coughs. He says he will be leaving now. It has been centuries. The pastrami has gone moldy, and the nutmeg comes out in lumps.
 
-Three seconds later, on the dot. Ding. Ding. Ding.
+*Subtitle:* [Oh. I'll be leaving now.]
 
-**25. Nothing** (close-up, 2.2 s)
+**26. Not on the pie** (insert, 2.2 s)
 
-She eats another chip. It does not make a sound. Behind her, the Cyclops says one last thing.
+Splat. It lands on the counter, with fur on it. One lump of nutmeg rolls towards the pie. A dark hand is there first.
 
-**26. Single file** (wide, 2.5 s)
+**27. And then there is nobody** (wide, 2.8 s)
 
-A quiet line, at last. Vice Principal Void goes past them, to the counter. The goat is a little closer than he was.
+The Cyclops ducks out. Everybody else is gone. Vice Principal Void steps up to the counter. PLEASE WAIT YOUR TURN.
 
-**27. No elbows** (over the shoulder, 1.8 s)
+**28. One pie, please** (medium, 2.3 s)
 
-Doreen has both elbows on the counter, more or less, and a coffee to pour. "No elbows."
-
-Vice Principal Void: "No elbows."
-
-**28. The coffee stays** (medium, 4.6 s)
-
-Down she goes. The coffee pot stays where it is, and pours. One. Two. Three. Ding. She takes it back. The cup is exactly full.
-
-**29. Did it work?** (close-up, 2.0 s)
-
-It looks at her over its glasses. Then through them. "Did it work?"
-
-Vice Principal Void: "Did it work?"
-
-**30. I work doubles** (close-up, 1.8 s)
-
-She has been to worse. "I work doubles, hon."
-
-Doreen: "I work doubles, hon."
-
-**31. One pie, please** (medium, 1.9 s)
-
-It moves on. It folds its hands, and it says please. "One pie, please."
+It has a napkin. It has its own fork. It has had them the whole time. "One pie, please."
 
 Vice Principal Void: "One pie, please."
 
-**32. It wears off** (medium, 3.7 s)
+**29. There's a line, hon** (close-up, 2.0 s)
 
-Behind it, a few minutes are over. Pop. "Excuse me. I was next."
+Doreen looks past it. Then she looks lower. "There's a line, hon."
 
-Mr. Noon: "Excuse me. I was next."
+Doreen: "There's a line, hon."
 
-**33. Who was next** (over the shoulder, 2.0 s)
+**30. Behind it** (low, 2.6 s)
 
-Slowly, it turns round. There is a line. It is not in it.
+It looks behind it. There is nobody there. It looks lower.
 
-**34. I cut in line** (extreme close-up, 2.6 s)
+**31. A goat** (medium, 1.8 s)
 
-Its eyes go very wide, and very small in the middle. "I cut in line."
+He is wearing a tie. He has been waiting very nicely.
 
-Vice Principal Void: "I cut in line."
+**32. I cut in front of a goat** (extreme close-up, 3.0 s)
 
-**35. The rules are the rules** (medium, 4.1 s)
+Its eyes go very wide, and very small in the middle. "I cut in front of a goat."
 
-The finger comes up. It takes a while to turn it round. "That is wrong." "Three seconds."
+Vice Principal Void: "I cut in front of a goat."
+
+**33. The rules are the rules** (medium, 4.1 s)
+
+The rules are the rules. The finger comes up. It takes a while to turn it round. "That is wrong." "Three seconds."
 
 Vice Principal Void: "That is wrong."
 
 Vice Principal Void: "Three seconds."
 
-**36. Three seconds, for the goat** (full shot, 4.0 s)
+**34. Down it goes** (full shot, 1.4 s)
 
-Down it goes. The glasses follow. One. Two. The goat eats everything. Three.
+Down it goes. The glasses follow. The goat watches.
 
-**37. The back of the line** (medium, 2.4 s)
+**35. Three seconds, for the goat** (full shot, 2.5 s)
 
-Ding. It comes up at the end of the line, where it should have been. It has been away. For it, that was home.
+One. The goat was next. Two. The goat eats everything. Three.
 
-**38. How was it?** (two-shot, 1.4 s)
+**36. It waits its turn** (medium, 2.4 s)
+
+Ding. It comes up where it should have been: at the back of the line. It has been away. For it, that was home.
+
+**37. How was it?** (two-shot, 1.4 s)
 
 "How was it?" Beside her there is an empty plate, and a goat with nothing to say.
 
 Doreen: "How was it?"
 
-**39. Too short** (close-up, 3.4 s)
+**38. Not long enough** (close-up, 3.5 s)
 
-It thinks about that, for as long as the drink lasts. "Too short."
+It thinks about that, for as long as the drink lasts. "Not long enough."
 
-Vice Principal Void: "Too short."
+Vice Principal Void: "Not long enough."
 
-**40. Time Out** (card, 3.0 s)
+**39. Time Out** (card, 3.0 s)
 
 The title, in the only corner there is. Somebody has left a hat on the chair.
 

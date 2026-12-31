@@ -5,7 +5,7 @@ open(O+'/README.md','w').write(f'''# {C.TITLE}
 
 {A.STORY}
 
-Not on the playlist yet. This is the first finished cut. Watch it here: [{S}.mp4]({S}.mp4), {F}, 960x540.
+Not on the playlist yet. This is the second cut. Watch it here: [{S}.mp4]({S}.mp4), {F}, 960x540.
 
 ## Set it up
 
@@ -15,7 +15,7 @@ cd workspace/{S}/film
 python film.py board --shot S01
 ```
 
-- Code: [`film/`](film/). The shot list is [`shots.py`](film/shots.py), the diner, the shadow dimension and who is in them [`place.py`](film/place.py), Vice Principal Void, the hole in the floor and what it does to people [`void.py`](film/void.py), small things that happen once [`extras.py`](film/extras.py)
+- Code: [`film/`](film/). The shot list is [`shots.py`](film/shots.py), the diner, the shadow dimension and who is in them [`place.py`](film/place.py), Vice Principal Void, the hole in the floor and what it does to people [`void.py`](film/void.py), small things that happen once, like a soggy chip or a napkin [`extras.py`](film/extras.py)
 - Script: [SCRIPT.md](SCRIPT.md)
 - Storyboard: [storyboard.jpg](storyboard.jpg)
 - Voice recordings: [`vo/`](vo/), one file per line, made by [`voices.py`](film/voices.py). [`hearlines.py`](film/hearlines.py) has two speech recognisers listen to them, alone or in the finished sound
@@ -49,4 +49,4 @@ open(O+'/SCRIPT.md','w').write(f'''# {C.TITLE}, the script
 
 A Cranberry Hills short, {F}. {len(SHOTS)} shots.
 
-'''+''.join(f"**{i+1}. {s['name']}** ({s['size'].lower()}, {s['s']:.1f} s)\n\n{s['what']}\n\n"+''.join(f"{WHO[n[0]]}: \"{say(n)}\"\n\n" for n,_ in s.get('vo',[])) for i,s in enumerate(SHOTS)))
+'''+''.join(f"**{i+1}. {s['name']}** ({s['size'].lower()}, {s['s']:.1f} s)\n\n{s['what']}\n\n"+''.join(f"*Subtitle:* [{x[0]}]\n\n" for x in s.get('sub',[]))+''.join(f"{WHO[n[0]]}: \"{say(n)}\"\n\n" for n,_ in s.get('vo',[])) for i,s in enumerate(SHOTS)))

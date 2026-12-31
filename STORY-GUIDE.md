@@ -44,7 +44,7 @@ Each one is completely sure of one odd thing and lives by it. The Snail is whate
 
 **Do** keep it steady from the first shot to the last. **Don't** lend it to somebody else, or mistake it for a rule of the town.
 
-**Never break a character from who they normally are (Creator).** Once the town knows somebody, they stay that person in every film, and no joke is worth making them act against it. The mime never speaks: not a word, not once, not even as the punchline. A draft had him come back from a dark dimension and say one line, because he never does, and that was the wrong joke. Now he comes back, leans on his wall, finds that it is not there, and falls over without a sound.
+**Never break a character from who they normally are (Creator).** Once the town knows somebody, they stay that person in every film, and no joke is worth making them act against it. The mime never speaks: not a word, not once, not even as the punchline. A draft of [Time Out](models/films/time-out/) had him come back from a dark dimension and say one line, because he never does, and that was the wrong joke. The scene had no other joke in it that was his, so he is not in the film any more. If a scene only works when somebody stops being themselves, take them out of it.
 
 **Do** read a citizen's [wiki](wiki/README.md) entry before you write for them, and get the laugh from what they always do. Strange things can still happen to them. **Don't** build a joke on "for once, he does the opposite".
 

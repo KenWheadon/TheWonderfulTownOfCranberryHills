@@ -29,14 +29,16 @@ def ticks(*T,s0=57.):
     return f
 def pie(R,gone=None,at=None,card=True,stand=True):
     """on a cake stand, with a card. gone: 0..1 at board time, or the second at which it is simply not there any more"""
-    e=empty('pie',at or PIE); w=mat('StandW',(.86,.85,.82),.12,Coat_Weight=1.)
+    e=empty('pie',ev(at,0.) if at else PIE); w=mat('StandW',(.86,.85,.82),.12,Coat_Weight=1.)
     if stand: lathe([(0,0),(.095,0),(.098,.006),(.030,.026),(.020,.110),(.022,.200),(.032,.245),(.165,.258),(.170,.268),(.160,.270),(0,.266)],w,48,'st',e,False)
     p=empty('slice'); p.parent=e; p.location=(0,0,.270 if stand else .01); p.rotation_euler=(0,0,math.radians(-62)); p.scale=(1.55,)*3; NN.pie(p,0.); cr=mat('Cream3',(.92,.90,.84),.5)
     for i,(r,z) in enumerate(((.036,.062),(.027,.078),(.016,.092))): o=prim('sph',V((.005,0,z)),(r*2,r*2,r*1.2),cr,seg=18); o.parent=p
     o=prim('sph',V((.005,0,.106)),(.022,.022,.022),mat('Cherry',(.55,.010,.014),.15,Coat_Weight=1.),seg=16); o.parent=p
     if gone is not None:
         for f in R.fr: R.hide(p,R.T(f)<gone,f)
-    if card: tent(e,(.0,.245,.0),180); tent(e,(.05,-.235,0),0,.7)
+    if callable(at):      # somebody is pulling it
+        for f in R.fr: e.location=V(at(R.T(f))); e.keyframe_insert('location',frame=f)
+    if card: c=empty('cards',PIE); tent(c,(.0,.245,.0),180); tent(c,(.05,-.235,0),0,.7)
     R.pie=p; return e
 def tent(e,at,rot,s=1.):
     c=empty('tent',at,rot); c.parent=e; c.scale=(s,)*3; w=mat('CardW',(.92,.90,.82),.6); r=mat('CardR',(.62,.015,.02),.5); o=mesh('tc',[(-.105,-.05,0),(.105,-.05,0),(.105,0,.125),(-.105,0,.125),(-.105,.05,0),(.105,.05,0)],[(0,1,2,3),(3,2,5,4)],w,False,c); o.modifiers.new('s','SOLIDIFY').thickness=.002; a=math.degrees(math.atan2(.125,.05))
@@ -50,6 +52,9 @@ def turn_sign(at=(.62,1.55,2.62),yaw=24):
 def goat(R,x=-1.75,yaw=78,**k):
     """he starts at the far end of the counter, and every time we look he is a little closer"""
     return AC.goat(R,**{**dict(at=lambda t:(ev(x,t),.02),z=1.05,yaw=yaw),**k})
+def goatline(R,at,yaw=-14,**k):
+    """he stands in the line like everybody else. He is not tall, so it is easy to miss him"""
+    return AC.goat(R,**{**dict(at=at,z=0.,yaw=yaw),**k})
 def coffee(R,at=(.62,-.12,1.05)):
     lathe([(0,0),(.034,0),(.040,.006),(.041,.09),(.037,.09),(.036,.012),(0,.010)],mat('MugW',(.86,.85,.82),.15,Coat_Weight=1.),28,'mg',empty('m',at),False); o=lathe([(0,.074),(.036,.074)],mat('Coff',(.05,.018,.008),.05,Coat_Weight=1.),28,'cf',empty('m',at),False); return o
 def pot():
@@ -64,7 +69,7 @@ def lights(view):
     sc=bpy.context.scene; w=bpy.data.worlds.new('W'); sc.world=w; w.use_nodes=True; b=w.node_tree.nodes['Background']; b.inputs[0].default_value=(1.,.93,.84,1); b.inputs[1].default_value=.42; A=G.area
     if view!='W': A((-1.4,2.8,3.2),(0,0,1.1),1.8,120,(1.,.95,.88)); A((2.2,1.4,3.1),(.2,-.6,1.1),1.4,55,(1.,.88,.70)); A((0,-1.0,3.2),(0,-2.1,1.6),2.0,60,(1.,.84,.64))
     if view!='K': A((1.2,1.2,3.3),(1.0,2.2,1.),2.2,130,(1.,.95,.88)); A((-1.8,-1.2,3.1),(.4,1.4,1.3),1.6,75,(1.,.88,.72)); A((2.6,-1.0,2.9),(.8,1.8,1.3),1.4,45,(.85,.93,1.)); A((1.0,2.6,3.2),(1.,4.4,1.2),2.4,70,(1.,.93,.82))
-def build(R,view='W',sec=57.,pie_=True,gone=None,stools=True,sign=True,mug=False,**k):
+def build(R,view='W',sec=57.,pie_=True,gone=None,stools=True,sign=True,mug=False,pie_at=None,**k):
     """view: K towards the kitchen, W towards the window, A both, S the shadow dimension"""
     if view=='S': return shadow(R,sec=sec,**k)
     M=D.pal(); D.put=RM.cake; D.menu=lambda *a:None; D.floor(); D.counter(M); wl=D.kitchen(M) if view!='W' else []; fr=PK.front(M) if view!='K' else []
@@ -80,7 +85,7 @@ def build(R,view='W',sec=57.,pie_=True,gone=None,stools=True,sign=True,mug=False
     for o in wl+e+fr: o.visible_diffuse=False; o.visible_shadow=False
     if view!='W': clock(CLOCK,180,R,sec)
     if sign: turn_sign()
-    if pie_: pie(R,gone)
+    if pie_: pie(R,gone,pie_at)
     if mug: coffee(R)
     D.condiments(M,(1.75,-.06)); lights(view)
 # ---------------------------------------------------------------- the shadow dimension

@@ -865,6 +865,18 @@ extras.py : small things that happen in Time Out: a hat that hangs in the air, c
 - `drink(R)`: a coconut, a straw, a small umbrella
 - `strawhat(at)`
 - `cream(R)`: who, me?
+- `soggy(R, w, T, drips=(), k=0.45, mouth=None)`: a chip that has been away for centuries: it hangs from her fingers like a wet leaf. In at each T, out of sight afterwards
+- `moldmat()`
+- `moldy(seed, R=None)`: a slice from a very old sandwich, with fur
+- `link_(o)`
+- `nutlump(i)`: not a pinch of nutmeg. A piece of nutmeg
+- `oldwords(R, t0, to, n=3, nuts=5, who='y', s=1.6, dur=0.55, floor=None)`: what he says when he has been away for three seconds
+- `onthecounter(R, L, z=1.05)`: L: [(kind, seed, x, y, turned, second it lands)]
+- `bib(R, t0=None)`: a napkin in its collar. It has thought about this
+- `fork(R, i=1, s=1.0)`
+- `crumbs(R, w, t0, n=16)`
+- `EAT2(t0, t1, stay=False)`: to the mouth at t0, away again after t1
+- `mouthchip(R, w, t0, t1, s=1.55)`: a chip where chips go. t0: it arrives, t1: CRUNCH
 
 ## fight
 

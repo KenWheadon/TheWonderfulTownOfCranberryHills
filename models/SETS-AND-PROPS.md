@@ -112,6 +112,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Flip clock that also runs backwards | `noon.Flip` | lunch-ends-at-two |
 | Anybody turned grey and hollow for a few minutes, wearing off when you like | `void.hollow()` | time-out |
 | A round hole in the floor that people fall into and come up out of, like a lift | `void.hole()`, `void.fall()`, `void.lift()` | time-out |
+| Food that has been away for centuries: a chip as limp as a wet leaf that drips, moldy pastrami with fur, nutmeg in lumps | `extras.soggy()`, `extras.moldy()`, `extras.nutlump()` | time-out |
 | Disco light spots, candle, book, matchbooks, lighter, blowtorch, telephone | `sets2.py` | mood-lighting |
 | Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |
 | Rugs yanked out from under somebody at full speed, a pile on the back seat, a pig sandwich | `town.yanked`, `town.slab`, `Load` in `film.py` | lunch-run |
@@ -160,7 +161,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | 1980s power ballad: electric piano, pads, guitars, a gated snare, from an amplifier and then from everywhere, made in code | say-it-out-loud |
 | Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
 | A slow double bass strut with finger snaps and a clarinet, for somebody who has just walked out of jail, and steel bars that groan, made in code | i-dont-know |
-| A slow waltz on a diner radio, one bar of lift music and a ding, a low organ for the shadow dimension, a steel drum after a holiday, made in code | time-out |
+| A slow waltz on a diner radio, one bar of lift music and a ding, a low organ for the shadow dimension, a very small music box for a secret love of pie, a steel drum after a holiday, made in code | time-out |
 | Supermarket ceiling music, and the Zebra's own slap bass groove played over it, made in code | not-beans |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |
