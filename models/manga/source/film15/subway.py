@@ -14,12 +14,13 @@ def board(lines,at,w,h,size,yaw=0,bg='PkPaper',ink='PkInk',frame=1,name='bd',gap
     g=root(name,Tr(at)@Rz(yaw)@Rx(tilt))
     if frame: cube((0,.02,0),(w+.07,.04,h+.07),'PkK',name+'f',g,bevel=.005)
     cube((0,0,0),(w,.05,h),bg,name+'p',g,bevel=.004); L=[(l,1.) if isinstance(l,str) else l for l in lines]; H=sum(k for _,k in L)*size*gap; z=H/2
-    for l,k in L: words(l,(0,-.032,z-k*size*gap/2),size*k,ink,parent=g); z-=k*size*gap
+    for l,k in L:
+        if l[0]=='~': squig((0,-.032,z-k*size*gap/2),w*.74*len(l)/4,size*k*.55,ink,g); z-=k*size*gap; continue
+        words(l,(0,-.032,z-k*size*gap/2),size*k,ink,parent=g); z-=k*size*gap
     return g
-RULES=['HOLD THE HANDRAIL','STAND TO THE RIGHT',('GO-KARTS WELCOME',1.25)]
-WALK=[('WALK.',2.),"It's a subway."]
-SMOKE=['NO SMOKING',('ANYWHERE. EVER.',.75)]
-FISH=[('FRESH FISH',1.2),('grilled daily',.9)]
+RULES=['~~~~','~~~','~~~~']; WALK=['~~',('~~~~',.8)]; SMOKE=['~~~~',('~~~',.75)]; FISH=[('~~~',1.2),('~~~~',.8)]      # no words on a sign that the reader is not meant to read (Ken)
+def squig(at,w,h,mt='PkInk',parent=None):
+    x,y,z=at; n=max(8,int(w/h*7)); P=[(x-w/2+w*i/n,y,z+h*.42*math.sin(i*2.1)*(.55+.45*math.sin(i*.83))) for i in range(n+1)]; return rods([(P[i],P[i+1],h*.085) for i in range(n)],mt,'squig',5,parent)
 def tiles(x0,x1,y,z0,z1,band=(1.0,1.25),step=.62,k=.012,name='tile'):
     """a tiled wall that faces -Y, with a dark band. The lines between the tiles are thin boxes"""
     box(x0,x1,y,y+.1,z0,z1,'SbTile',name); box(x0,x1,y-.012,y,z0+band[0],z0+band[1],'SbBand',name+'band'); G=[]; z=z0; r=0
@@ -51,14 +52,14 @@ GX=0.
 def gate(x=0.,y=0.,bar=1):
     """one lane of the turnstiles: two cabinets along X and an arm between them. People walk to +X"""
     for sy in(-1,1): box(x-.55,x+.55,y+sy*.52-.13,y+sy*.52+.13,0,1.0,'SbCar','cab',.03); box(x-.57,x+.57,y+sy*.52-.15,y+sy*.52+.15,1.0,1.05,'PkK','cabt',.01); box(x-.42,x-.30,y+sy*.52-.05,y+sy*.52+.05,1.05,1.056,'PkPaper','slot')
-    if bar: rods([((x,y-.39,.92),(x,y+.36,.92),.030),((x,y-.39,.92),(x+.28,y+.12,.55),.025),((x,y-.39,.92),(x-.28,y+.12,.55),.025)],'SbRail','arm',12); ball((x,y-.39,.90),.15,'PkK','hubb')
+    if bar: rods([((x,y-.39,.92),(x,y+.36,.92),.042),((x,y-.39,.92),(x+.28,y+.12,.55),.036),((x,y-.39,.92),(x-.28,y+.12,.55),.036)],'PkK','arm',12); ball((x,y-.39,.90),.15,'PkK','hubb')
 LX=-5.0      # the ladder down from the street
-def gates(sign=1,clerk=None):
-    """the hall under the manhole: a ladder at the left, the pay booth, one lane to go through, and two signs as large as a door"""
+def gates(signs=(None,None)):
+    """the hall under the manhole: a ladder at the left, the pay booth, one lane to go through, and two signs as large as a door. signs: the words of each, or None for squiggles"""
     quad([(-30,-12,0),(30,-12,0),(30,3.2,0),(-30,3.2,0)],'SbFloor','ground'); tiles(-14,14,3.2,0,4.4); box(-30,30,-12,3.4,4.4,4.5,'SbCeil','ceil')
     gate(0,0); gate(0,1.04,1); box(-.55,.55,1.96,3.2,0,1.0,'SbCar','cab',.03)
-    if sign: board([('PAY HERE. ONE COIN.',1.12),'NOT PAYING IS A CRIME.'],(.15,3.08,3.45),4.9,1.42,.46,name='pay'); board([('GO-KARTS',1.25),('WELCOME',1.25)],(5.25,3.08,2.75),3.5,1.9,.60,name='karts')
-    box(-2.95,-1.25,1.75,3.1,0,1.02,'SbCar','booth',.02); box(-3.0,-1.2,1.70,3.1,2.05,2.32,'PkK','booth',.02); [box(x-.05,x+.05,1.75,1.85,1.02,2.05,'SbCar','booth',0) for x in(-2.90,-1.30)]; box(-3.0,-1.2,1.62,1.9,1.0,1.06,'PkK','booth',.01); words('COINS',(-2.1,1.69,2.12),.20,'PkPaper')
+    [board(t or ['~~~~','~~~'],(x,3.08,2.95),w,1.5,.48,name='pay') for t,x,w in zip(signs,(.15,4.35),(3.9,3.7))]
+    box(-2.95,-1.25,1.75,3.1,0,1.02,'SbCar','booth',.02); box(-3.0,-1.2,1.70,3.1,2.05,2.32,'PkK','booth',.02); [box(x-.05,x+.05,1.75,1.85,1.02,2.05,'SbCar','booth',0) for x in(-2.90,-1.30)]; box(-3.0,-1.2,1.62,1.9,1.0,1.06,'PkK','booth',.01); squig((-2.1,1.69,2.18),1.1,.16,'PkPaper')
     n=40; base.mesh('manh',[(LX+.62*math.cos(2*pi*i/n),1.9+.62*math.sin(2*pi*i/n),4.39) for i in range(n)],[tuple(range(n))],m('SbDark'),False)
     rods([((LX+q*.27,2.45,0),(LX+q*.27,2.45,4.5),.035) for q in(-1,1)]+[((LX-.27,2.45,.3+.31*i),(LX+.27,2.45,.3+.31*i),.022) for i in range(14)],'SbSeat','ladder',10)
 # ------------------------------------------------------------------ the platform
@@ -128,7 +129,7 @@ def car(x0=-9,x1=9,near=0,far=1,poles=(-3.4,-1.0,1.0,3.4),seats=1,glass='black',
     if rail: rods([((x0,y,1.98),(x1,y,1.98),.016) for y in((.72,) if near==0 else (-.72,.72))],'SbRail','hrail',10)
     if ads and far:
         for i,x in enumerate((-7.7,-5.5,-3.3,-1.1,1.1,3.3,5.5,7.7)):
-            if x0<x<x1: board([('NO SMOKING',1.) if i%2 else ("WALK. IT'S A SUBWAY.",.72)],(x,HW-.03,2.09),1.5,.30,.17,name='cad',frame=0)
+            if x0<x<x1: board(['~~~' if i%2 else '~~~~'],(x,HW-.03,2.09),1.5,.30,.17,name='cad',frame=0)
 BZ=HW-.27
 def seat(x): return dict(M=Tr((x,BZ+.02,0)))
 # ------------------------------------------------------------------ the tunnel on our side of the train
@@ -272,3 +273,14 @@ def cap(at,tilt=(0,0,0),k=1.):
     from base import lathe
     L=[lathe([(.0,.085),(.09,.083),(.128,.070),(.132,.058),(.108,.034),(.100,.030)],m('PkK'),40,'badgecap',None,False),lathe([(.100,.030),(.099,0),(.094,0)],m('PkS'),40,'badgecap',None,False),cube((0,-.115,-.004),(.15,.075,.006),'PkK','badgecap',None,(20,0,0),.002),cube((0,-.118,.050),(.045,.010,.038),'PkPaper','badgecap',None,(-14,0,0),.002)]; M=Tr(at)@Rz(tilt[2])@Rx(tilt[0])@Ry(tilt[1])@Matrix.Scale(k,4); bpy.context.view_layer.update()
     for o in L: o.matrix_world=M@o.matrix_world
+
+def halfdeck(at,gap=.10,k=2.4):
+    """a deck of cards that has just been cut in half"""
+    import den as D; D.art()
+    for s_ in(-1,1): o=D.half(s_); o.name='bagdeck'; o.matrix_world=Tr((at[0]+s_*gap/2,at[1],at[2]))@Rz(-90-s_*7)@Matrix.Scale(k,4)
+def katana(G,to,k=1.5):
+    """the frogs' sword: held at G, its blade through the place to"""
+    import den as D
+    z=(V(to)-V(G)).normalized(); x=z.cross(V((0,0,1))).normalized(); y=z.cross(x); o=D.katana(); o.name='bagkatana'; M=Matrix((x,y,z)).transposed().to_4x4(); o.matrix_world=Tr(G)@M@Matrix.Scale(k,4); return o
+def table(at,w=1.0,top=1.0):
+    x,y=at; box(x-w/2,x+w/2,y-.24,y+.24,top-.07,top,'PkK','ctable',.01); [box(x+a*(w/2-.07)-.03,x+a*(w/2-.07)+.03,y+b*.18-.03,y+b*.18+.03,0,top-.06,'PkS','ctable',0) for a in(-1,1) for b in(-1,1)]
