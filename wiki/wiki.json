@@ -151,7 +151,8 @@
         36,
         37,
         38,
-        43
+        43,
+        78
       ],
       "id": 6,
       "name": "Dry Eye Eel",
@@ -227,7 +228,8 @@
       "bio": "A man in a gold suit, disco glasses, and pointed teeth, made of ham. Runs down the street losing parts of himself — arm, leg, most of the rest — to lamp posts, manholes, safes, and cars, remaining pleased throughout. Business is good. (Script: Business Is Good.)",
       "catchphrase": "BUSINESS IS GOOD!",
       "episodeIds": [
-        42
+        42,
+        79
       ],
       "id": 51,
       "name": "Gold Suit Man",
@@ -372,7 +374,8 @@
         34,
         39,
         41,
-        53
+        53,
+        81
       ],
       "id": 29,
       "name": "Nana",
@@ -460,7 +463,8 @@
         70,
         72,
         73,
-        74
+        74,
+        82
       ],
       "id": 3,
       "name": "Shrimp",
@@ -499,7 +503,8 @@
         19,
         57,
         66,
-        68
+        68,
+        81
       ],
       "id": 1,
       "name": "Sushi Man",
@@ -557,7 +562,8 @@
       "bio": "Works returns at Mega Mart. Unblinking in the face of a haunted blender, a wrestling Nana, and being pureed into mostly smoothie. Counts the pin himself. 'Have a nice day.' (Script: Return Window.)",
       "catchphrase": "Have a nice day.",
       "episodeIds": [
-        14
+        14,
+        77
       ],
       "id": 46,
       "name": "Todd",
@@ -572,7 +578,8 @@
       "catchphrase": "",
       "episodeIds": [
         1,
-        19
+        19,
+        80
       ],
       "id": 39,
       "name": "Unicorn",
@@ -603,7 +610,9 @@
       "bio": "The best dressed zebra on the street. Perpetually certain somebody is in his house; repeatedly rushes home to check the cupboard, the coffee, and under the sofa, finds only himself looking good, and is reassured by the snail burglar holding his lamp that nobody is in his house. It is his house. Name confirmed by script; previously listed as Zebra Pimp Gangster.",
       "catchphrase": "WHO'S IN MY HOUSE?!",
       "episodeIds": [
-        33
+        33,
+        79,
+        80
       ],
       "id": 23,
       "name": "Zebra",
@@ -620,7 +629,9 @@
         6,
         37,
         36,
-        38
+        38,
+        78,
+        80
       ],
       "id": 26,
       "name": "Bean Can Woman",
@@ -634,7 +645,9 @@
       "bio": "A giant hairless cat in a pinstripe suit with a corner office. Food a foot away is too far; he has arms but doesn't want to. He cries until the slime carries the food to him: a tuna sandwich, a diner's whole fish (after a crust lands in the man's coffee), a free meal from the whole diner, which is called negotiating, and the boardroom ham. Meh (ep. 46, script: Business Meh).",
       "catchphrase": "Business.",
       "episodeIds": [
-        46
+        46,
+        77,
+        79
       ],
       "id": 55,
       "name": "Business Meh",
@@ -843,7 +856,8 @@
         38,
         47,
         36,
-        76
+        76,
+        78
       ],
       "id": 18,
       "name": "Spaghetti Hands",
@@ -902,7 +916,8 @@
         7,
         34,
         60,
-        64
+        64,
+        82
       ],
       "id": 40,
       "name": "The Police",
@@ -1072,7 +1087,8 @@
       "bio": "Greets Business Meh every morning and sails past in her spinning chair when the slime takes the boardroom (ep. 46).",
       "catchphrase": "It's in my MOUTH!",
       "episodeIds": [
-        46
+        46,
+        79
       ],
       "id": 66,
       "name": "Business Meh's Assistant",
@@ -1107,7 +1123,8 @@
         11,
         62,
         65,
-        76
+        76,
+        81
       ],
       "id": 68,
       "name": "Gym Guy",
@@ -1462,6 +1479,34 @@
       "status": "unconfirmed",
       "visualNotes": "A tall hole full of stars: bun with a pencil in it, half-moon glasses, white collar, one very long finger.",
       "voiceNotes": "Two calm English voices at once, with a lower one underneath."
+    },
+    {
+      "bio": "Checkout 1 at Mane Street Market. She has seen this before. Scans a padlock, then scans the Zebra: beans. There is a sign, and she points at it — the scanner is always right. Reduced to 49 cents, he is still beans. (Film: Not Beans.)",
+      "catchphrase": "The scanner is always right.",
+      "episodeIds": [
+        80
+      ],
+      "id": 93,
+      "name": "Barb",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "Checkout clerk in a green uniform, at the till with a scanner microphone.",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "A chinchilla whose fur is so dense that Shrimp Detective's spaghetti shots do nothing; she eats the spaghetti. She knows the way to the police station, goes again, and walks out of the cell whenever nobody is looking — through bars tied in a bow, into a birdcage arrangement for the detective. How'd she do that? She doesn't know. She has a donut, and a small red bag. (Film: I Don't Know.)",
+      "catchphrase": "I don't know.",
+      "episodeIds": [
+        82
+      ],
+      "id": 94,
+      "name": "Juggernaut",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "A very large, very fluffy grey chinchilla with a small red bag.",
+      "voiceNotes": ""
     }
   ],
   "continuity": [
@@ -1781,6 +1826,22 @@
       "status": "fixed",
       "topic": "Nineteen episodes without film notes",
       "wiki": "All linked to their films, and corrected where the captions had it wrong: ep. 10 is Mr. Finley, ep. 29 is Tracksuit Crab's family, the bottom llama is the legs in ep. 31, and ep. 40 has rocks, not rugs."
+    },
+    {
+      "id": "pull-77-82",
+      "sources": [
+        [
+          "YouTube playlist, pull 2026-12-31",
+          "82 episodes; eps. 77-82 Arms length, Blind spot, Off the table, Not beans, In-flight meal, I don't know"
+        ],
+        [
+          "Film scripts in models/films",
+          "arms-length, blind-spot, off-the-table, not-beans, in-flight-meal, i-dont-know"
+        ]
+      ],
+      "status": "fixed",
+      "topic": "Episodes 77 to 82 published",
+      "wiki": "Episodes added with captions and thumbnails; Barb and Juggernaut added as citizens; the five formerly unpublished films removed from that list. In-flight meal was not on it."
     }
   ],
   "episodes": [
@@ -3153,6 +3214,107 @@
       "title": "Mess him up",
       "url": "https://www.youtube.com/watch?v=-avso8EELsU&list=PLNmQumVO6xuE",
       "videoId": "-avso8EELsU"
+    },
+    {
+      "characterIds": [
+        55,
+        46
+      ],
+      "film": "arms-length",
+      "id": 77,
+      "number": 77,
+      "storyBits": "Business Meh returns a grabber because you have to hold it. Todd comes with it; floor model, no returns.",
+      "summary": "Business Meh returns THE REACHER, a grabber for reaching things, because you have to hold it. The returns counter is six feet past the yellow line and Todd can't come around it, so Meh cries until the counter floats to him. The receipt is in his own breast pocket, also too far; Todd fetches it with the grabber, which proves it works. Meh wants that one. It is the same one, but this one comes with a Todd. Floor model. No returns. (Film: Arm's Length.)",
+      "threadIds": [],
+      "title": "Arms length",
+      "url": "https://www.youtube.com/watch?v=YwpXwYV3jp0&list=PLNmQumVO6xuE",
+      "videoId": "YwpXwYV3jp0"
+    },
+    {
+      "characterIds": [
+        6,
+        26,
+        18
+      ],
+      "film": "blind-spot",
+      "id": 78,
+      "number": 78,
+      "storyBits": "Dry Eye Eel's missing gummy bear is on his back. The eye drops work; his eyes drop.",
+      "summary": "Dry Eye Eel can't find a gummy bear anywhere; one the size of a toddler is stuck to his back. He walks into an eye doctor's by accident — Bean Can Woman at the front desk, Spaghetti Hands the doctor, reading the chart as gummy bears all the way down. The eye drops work, his eyes drop, and one rolls behind him and sees a man in his tracksuit who has a gummy bear. He runs out after himself. (Film: Blind Spot.)",
+      "threadIds": [],
+      "title": "Blind spot",
+      "url": "https://www.youtube.com/watch?v=NoCPb3ABk_I&list=PLNmQumVO6xuE",
+      "videoId": "NoCPb3ABk_I"
+    },
+    {
+      "characterIds": [
+        55,
+        66,
+        23,
+        51
+      ],
+      "film": "off-the-table",
+      "id": 79,
+      "number": 79,
+      "storyBits": "The Zebra pays a house for his own lamp. Crying looks like bargaining; Business Meh would have taken the $20.",
+      "summary": "Business Meh is selling a lamp. It is the Zebra's lamp, so the Zebra sends in a negotiator: Gold Suit Man. Every offer stops one foot short of Meh's paws, he cries, and the slime washes it off the table — first $20, then money, then the Zebra's own house. The flood brings all of it back into his hands. The Zebra goes home with his lamp to a bare rectangle. And that is called negotiating. (Film: Off the Table.)",
+      "threadIds": [],
+      "title": "Off the table",
+      "url": "https://www.youtube.com/watch?v=Lp_g8pcNQBo&list=PLNmQumVO6xuE",
+      "videoId": "Lp_g8pcNQBo"
+    },
+    {
+      "characterIds": [
+        23,
+        93,
+        26,
+        39
+      ],
+      "film": "not-beans",
+      "id": 80,
+      "number": 80,
+      "storyBits": "The scanner is always right. The Zebra is beans, $1.99, reduced to 49 cents.",
+      "summary": "The Zebra needs a padlock, because nobody gets in his home. At Mane Street Market, Barb scans the padlock, then scans him: the stripes on his neck read as beans, and there is a sign — the scanner is always right. Security puts him on the bean shelf, Bean Can Woman looks along it and sees no beans, and he is reduced to 49 cents. Then a customer with a horn picks him. On the belt, he finally says it: I'm beans. (Film: Not Beans.)",
+      "threadIds": [],
+      "title": "Not beans",
+      "url": "https://www.youtube.com/watch?v=tvcLHojsFfw&list=PLNmQumVO6xuE",
+      "videoId": "tvcLHojsFfw"
+    },
+    {
+      "characterIds": [
+        1,
+        68,
+        29
+      ],
+      "film": "in-flight-meal",
+      "id": 81,
+      "number": 81,
+      "storyBits": "Sushi Man flies to work by flapping his arms. Unfortunately, we just have fish.",
+      "summary": "Sushi Man flies to work by flapping his regular human arms, meets an airliner head-on, and politely says after you. Both of them go. In the fall, service continues — chicken, or fish? Unfortunately, we just have fish — and his sushi turns the passengers into birds, including a hen who ordered chicken and an ostrich who just runs. They grab on, both his arms are taken, so he eats a family-size roll himself and flies away a whale, with three birds on his back. (Film: In-Flight Meal.)",
+      "threadIds": [
+        1
+      ],
+      "title": "In-flight meal",
+      "url": "https://www.youtube.com/watch?v=0BJ8b2wBmeM&list=PLNmQumVO6xuE",
+      "videoId": "0BJ8b2wBmeM"
+    },
+    {
+      "characterIds": [
+        3,
+        94,
+        40
+      ],
+      "film": "i-dont-know",
+      "id": 82,
+      "number": 82,
+      "storyBits": "Juggernaut's fur is resisting arrest. How'd she do that? She doesn't know.",
+      "summary": "Juggernaut, a chinchilla of very dense fur, is standing in Shrimp Detective's sun. That's theft. Six spaghetti shots do nothing — her fur is resisting arrest; it does that — so she goes to jail, and walks out again whenever nobody is looking, through bars tied in a bow. How'd she do that? She doesn't know. Shrimp guards her himself, does not blink, shoots a loitering plant, and ends up in a birdcage. She has a donut. (Film: I Don't Know.)",
+      "threadIds": [
+        11
+      ],
+      "title": "I don't know",
+      "url": "https://www.youtube.com/watch?v=0rBOKU-wmJ8&list=PLNmQumVO6xuE",
+      "videoId": "0rBOKU-wmJ8"
     }
   ],
   "threads": [
@@ -3210,7 +3372,8 @@
         72,
         73,
         74,
-        76
+        76,
+        82
       ],
       "id": 11,
       "status": "confirmed",
@@ -3225,7 +3388,8 @@
         18,
         19,
         57,
-        66
+        66,
+        81
       ],
       "id": 1,
       "status": "confirmed",
@@ -3328,34 +3492,9 @@
       "title": "An Arm and a Leg"
     },
     {
-      "film": "arms-length",
-      "note": "Business Meh, who cries when anything is an arm away, returns a grabber to Mega Mart because you have to hold it. The counter is six feet from the line, and Todd can't come around it, so Meh cries until the counter floats to him. The receipt is in his own pocket. That is also too far. Not on the playlist yet.",
-      "title": "Arm's Length"
-    },
-    {
-      "film": "blind-spot",
-      "note": "Dry Eye Eel can't find a gummy bear anywhere. There is one the size of a toddler stuck to his back, and it has been there since ep. 27. He walks into an eye doctor's by accident: Bean Can Woman is at the front desk, and Spaghetti Hands is the doctor. The eye drops work, his eyes drop, and one of them rolls behind him and sees a man with a gummy bear. He runs out after himself. The eye is still on the floor. Not on the playlist yet.",
-      "title": "Blind Spot"
-    },
-    {
       "film": "housewarming",
       "note": "The Fire Chief comes home after thirty years of fires and just wants to sit down, but his living room is empty. He orders furniture, and the delivery man brings exactly what he ordered. The throw pillow is thrown. The nightstand is the hot dog vendor: it's night, and he's standing. The love seat is Pig Man, who loves his seat. All it needs now is a fireplace, which the Chief makes himself. He has never ordered furniture in his life. Not on the playlist yet.",
       "title": "Housewarming"
-    },
-    {
-      "film": "off-the-table",
-      "note": "Business Meh has a lamp for sale. It is the Zebra's, the one he couldn't find in ep. 33, and the Zebra sends in a negotiator: Gold Suit Man. Every offer stops one foot short of Business Meh's paws, so he cries, and it washes the offer off the table. First $20, then a case of money, then the Zebra's own house. The flood brings all of it back, right into his hands. The Zebra goes home with his lamp to a bare rectangle. Not on the playlist yet.",
-      "title": "Off the Table"
-    },
-    {
-      "film": "i-dont-know",
-      "note": "Juggernaut is a chinchilla whose fur is so dense that Shrimp Detective's spaghetti shots do nothing. So she goes to jail, and walks out again whenever nobody is looking. How'd she do that? She doesn't know. She knows. Shrimp Detective guards her himself and ends up in a birdcage. Not on the playlist yet.",
-      "title": "I Don't Know"
-    },
-    {
-      "film": "not-beans",
-      "note": "The Zebra needs a padlock, because somebody could be in his home. The scanner at Mane Street Market reads the stripes on his neck as beans, and there is a sign: the scanner is always right. He goes on the shelf, under a rug the Bean Can Woman puts over him, and then down to forty nine cents. Everybody buys beans except him. Then a customer with a horn picks him, and on the belt he finally says it: I'm beans. Not on the playlist yet.",
-      "title": "Not Beans"
     }
   ]
 }
