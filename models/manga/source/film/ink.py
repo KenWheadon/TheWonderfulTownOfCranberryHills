@@ -171,7 +171,7 @@ def ink(pid,save=True):
         wp=M('warrant'); cov=np.where(wp,np.where(A<.30,1.,0.),cov)
     if BOOK=='14':      # the frogs' things and their dreams: flat tones, so that people stand out
         Al=cv2.GaussianBlur(A,(0,0),max(.6,2.5*SC)); sk=M('Skin','skin'); sh=V<q[0]*.9
-        fr=M('Frog_','Drum_'); cov=np.where(fr,np.where(cov>.9,.46,np.where(cov>.4,.30,cov*.7)),cov); cov=np.where(M('FrogGun'),1.,cov); cov=np.where(M('Nickel'),np.where(V<q[0]*.5,.34,0.),cov); cov=np.where(M('Napkin','FrogGrip','SteelFork','Crumb','permit','CapInk','ChipWhite'),0.,cov); cov=np.where(M('Crust'),np.where(sh,.46,.18),cov); cov=np.where(M('CapLoose'),np.where(sh,1.,.72),cov); cov=np.where(M('CapBandL'),1.,cov); cov=np.where(M('CaseAl'),np.where(sh,.18,0.),cov); cov=np.where(M('Foam'),.8,cov)
+        fr=M('Frog_','Drum_'); cov=np.where(fr,np.where(cov>.9,.46,np.where(cov>.4,.30,cov*.7)),cov); cov=np.where(M('FrogGun'),1.,cov); cov=np.where(M('Nickel'),np.where(V<q[0]*.5,.34,0.),cov); cov=np.where(M('Napkin','FrogGrip','SteelFork','Crumb','permit','CapInk','ChipWhite','NaanDough','ShopBrass','ShopLead'),0.,cov); cov=np.where(M('NaanChar'),.62,cov); cov=np.where(M('outfit_toigo_male_SuitDart'),np.where(sh,.34,.13),cov); cov=np.where(M('VisorBand'),0.,cov); cov=np.where(M('VisorBrim'),.34,cov); cov=np.where(M('ScarInk'),1.,cov); cov=np.where(M('Crust'),np.where(sh,.46,.18),cov); cov=np.where(M('CapLoose'),np.where(sh,1.,.72),cov); cov=np.where(M('CapBandL'),1.,cov); cov=np.where(M('CaseAl'),np.where(sh,.18,0.),cov); cov=np.where(M('Foam'),.8,cov)
         cov=np.where(M('hair','eyebrows'),np.where(Al<.10,1.,np.where(Al<.3,.46,.0)),cov); cov=np.where(sk&(Al<.19),np.maximum(cov,.30),cov); cov=np.where(M('Hill','Dry','Far'),np.minimum(cov,.18),cov); cov=np.where(M('Asphalt','Walk','Con'),np.minimum(cov,.18),cov); cov=np.where(M('Brick'),np.minimum(cov,.30),cov)
     if BOOK=='fp':      # daylight: walls with a little tone, a black suit with a white shirt, dark hair
         Al=cv2.GaussianBlur(A,(0,0),max(.6,2.5*SC)); sk=M('Skin','skin'); at_=lambda *Q:np.select([V<q[i] for i in range(len(Q)-1)],Q[:-1],Q[-1])
@@ -329,6 +329,7 @@ def ink(pid,save=True):
     if BOOK=='14' and M('permit').any(): pm=M('permit'); q_=lambda a:cv2.GaussianBlur(a.astype(np.float32),(0,0),.8); rr=pm&(q_(alb[...,0]-alb[...,2])>.22)&(q_(alb[...,2])<.4); K=np.where(pm,(q_(A)<.30)&~rr,K); red=np.where(pm,rr,red)      # printed paper, as it is
     if BOOK=='14': rd=M('RedBrass','RedLead','ChipRed'); red=np.where(rd,np.where(hi|((Gz>.9)&rd),0,1),red); K=np.where(rd,np.where(I|((V<q[0]*.12)),1,0),K)      # his bullets, wherever they are
     cl=cl|(M('Card')&~M('CardEdge')&(BOOK in('2','14')))
+    if BOOK=='14' and M('ScarInk').any(): sc=M('ScarInk'); e_=max(5,int(22*SC)|1); rg_=(cv2.dilate(sc.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(e_,e_)))>0)&~sc&M('Frog_'); K=np.where(sc,1,np.where(rg_,0,K))      # Dart's scar: a black cut with a white edge
     if cl.any(): ra=cv2.GaussianBlur((alb[...,0]-alb[...,1]).astype(np.float32),(0,0),2); red=np.where(cl,np.where(ra>.27,1,np.where(ra>.12,screen(H,W,np.full((H,W),.42,np.float32),p.get('pitch',9)*2,75),0)),red); K=np.where(cl,np.where(M('Cloth'),V<.12,(A<.12)&(ra<.12)|I),K)
     if BL:      # Melikoi is the only blue thing in the book
         bl=lambda q,s:cv2.GaussianBlur(q.astype(np.float32),(0,0),max(.6,s*SC)); blue=M('ShrimpShellB','CardBlue','BeamCore'); red=np.where(M('CardBlue','BeamCore'),1,red); K=np.where(M('BeamCore'),0,K)
@@ -356,7 +357,7 @@ def ink(pid,save=True):
     elif p.get('solid'): m=((oi>0)*255).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA))
     elif p.get('bang'): m=(M('ShrimpShell','Frog','Drum','Collar','Shades','Tongue','Steel','Card','Trench','outfit','Felt','HatBand','BeadEye','Pasta','Sauce','Skin','shoes','Nickel','Grip','GunDark','Bore','Belt')*255).astype(np.uint8); cv2.imwrite(D+pid+'_a.png',cv2.resize(cv2.dilate(m,np.ones((9,9))),(w,h),interpolation=cv2.INTER_AREA))
     if save: cv2.imwrite(D+pid+'.png',im[...,::-1],[cv2.IMWRITE_PNG_COMPRESSION,1])
-    if save and p.get('flip') and BOOK=='12':      # the picture turned round, so that he stays on his side; comic.py has turned the places for the lettering
+    if save and p.get('flip') and BOOK in('12','14'):      # the picture turned round, so that he stays on his side; comic.py has turned the places for the lettering
         for q_ in(D+pid+'.png',D+pid+'_a.png'):
             if os.path.exists(q_): cv2.imwrite(q_,cv2.imread(q_,-1)[:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,1])
     return im

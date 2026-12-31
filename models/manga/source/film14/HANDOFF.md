@@ -2,7 +2,7 @@
 
 The second chapter of Volume 3.
 
-**Rough pages, waiting for Ken's notes. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, second version: redrawn to Ken's notes of December 31, 2026 ([REVIEW-NOTES.md](../../book-3/REVIEW-NOTES.md)). The 300 dpi render is on hold: do not start it until Ken asks for it.**
 
 ## Ken's story, in his own words
 
@@ -10,8 +10,8 @@ The second chapter of Volume 3.
 
 ## Done
 
-- [SCRIPT.md](SCRIPT.md): 42 pages with the cover, page by page, what is planted, and which lines are not Ken's.
-- `loot.py` (the red bullets, the frogs' black revolver, the permit, the button, the chip, forks, napkins, loose caps and hats), `scenes.py` (what stands where), `panels.py` (pages, panels, cameras), `letters.py` (every word and sound), `film.py`, `review.py` (the light PDF), and the ink rules for `14` in `../film/ink.py`.
+- [SCRIPT.md](SCRIPT.md): 34 pages with the cover, page by page, what is planted, and which lines are not Ken's.
+- `loot.py` (the red bullets, the frogs' black revolver, the permit, a box of shop bullets, the giant fork, naan, the calendar, forks, napkins, loose caps and hats), `scenes.py` (what stands where), `frogid.py` (what tells the frogs apart), `panels.py` (pages, panels, cameras), `letters.py` (every word and sound), `film.py`, `review.py` (the light PDF), and the ink rules for `14` in `../film/ink.py`.
 - Rough pages of the whole chapter, checked against the list in PANEL-GUIDE.md.
 
 ## How it is built
@@ -29,4 +29,8 @@ It stands on three films:
 - Dreams and the memory of The Cut are on black paper, everything else on white.
 - The bullets are red. The frogs' gun is black with a white grip and his is nickel, so that nobody mixes them up.
 - `trim.FIRST['14']` is 41 for now: chapter 13 has 36 pages and starts at 5. Change it when chapter 13 is settled. It must stay odd.
-- The big one's dream grows: `beat(0..2)` draws one policeman, one heap and a hill on plain black, and page 14 is the mountain. `onebutton` is the button on its own, `gunshow('crust')` the gun with the bread on plain red.
+- **The frogs:** Lime is the dealer and always wears a green visor. Dart is the small one, with a lighter grey suit and a scar on one eye. Rock Salt is the big one and says "Rivet", never "Ribbit": Ken wants it that way. The Boss is the Boss. `frogid.mark(h, kind)`, straight after `frogs.frog(kind)`, puts the visor and the scar on; the ink rules are under book 14 in `../film/ink.py`.
+- **Shrimp Detective only ever shoots bullets.** The frogs' bullets, the ones they stole and the ones from the shop, only go plink on him.
+- Rock Salt's dream grows: `beat(0..5)`, up to the giant fork in `feast`.
+- `flip=1` on a panel mirrors the drawing before it is lettered. The office panels use it, so that the desk stays on one side.
+- A panel's id starts with its page number (`17a` is on page 17), because the sound guide of the book reads its page numbers from there.
