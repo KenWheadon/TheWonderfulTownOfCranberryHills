@@ -128,7 +128,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | A hole in a wall in the shape of a frog; a dry cleaner's rail with coats in plastic bags, one of them with a frog in it | `fight.hole()`, `fight.cleaned()` | mess-him-up |
 | A floor of clouds that somebody flies through | `fight.clouds()` | mess-him-up |
 | A telephone at somebody's ear or in a hand like a microphone, with a cord that stretches across a room | `place.phone()`, `place.cord_between()` | please-hold |
-| A birdcage for a person; donuts with bites out of them, and their box; a plant that turns into spaghetti; security camera pictures with the time on them | `place.cage()`, `place.snack()`, `place.donutbox()`, `plantgone` in `shots.py`, `tape.tape()` | i-dont-know |
+| A birdcage for a person; donuts with bites out of them, and their box; a plant that turns into spaghetti | `place.cage()`, `place.snack()`, `place.donutbox()`, `plantgone` in `shots.py` | i-dont-know |
 | Can of beans with zebra stripes, padlock that closes, with a price tag, can opener, paper bag big enough for a Zebra, rug with somebody under it, scanner gun, price gun | `market.can`, `market.padlock`, `market.padtag`, `market.opener`, `market.paperbag`, `market.ghost`, `cast3.scangun`, `cast3.pricegun` | not-beans |
 | X-ray body with a cracking spine | `gear.py`, `film.py` | portable |
 | Card trick running in the background | `scam.Scam` | duty-free |

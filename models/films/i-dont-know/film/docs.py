@@ -4,7 +4,7 @@ open(O+'/README.md','w').write(f'''# {C.TITLE}
 
 {A.STORY}
 
-Not on the playlist yet. This is the first finished cut. Watch it here: [{S}.mp4]({S}.mp4), {F}, 960x540.
+Not on the playlist yet. This is the second cut. Watch it here: [{S}.mp4]({S}.mp4), {F}, 960x540.
 
 ## Set it up
 

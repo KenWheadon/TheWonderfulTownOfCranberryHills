@@ -1264,7 +1264,7 @@ What Root Cause adds to Noise Complaint: burglars, the bullet tree's face, the f
 
 [`films/i-dont-know/film/join.py`](films/i-dont-know/film/join.py) (in 6 films)
 
-join.py OUT.mp4 : checks that every picture is there, makes the tape look like tape, writes the credits on the last card, and makes the film with its sound (out/mix.wav). SRC=out/draft, BR=2600 (kbit/s), ANY=1 for a rough cut that holds the last picture there is
+join.py OUT.mp4 : checks that every picture is there, writes the credits on the last card, and makes the film with its sound (out/mix.wav). SRC=out/draft, BR=2600 (kbit/s), ANY=1 for a rough cut that holds the last picture there is
 
 - `over(p, q, dr)`
 
@@ -3154,14 +3154,6 @@ takes.py: records the final takes, polishes them, and makes the cuckoo. Writes v
 
 - `save(n, a)`
 - `pipe(notes, air=0.05, seed=5)`: a cuckoo clock: two little organ pipes and a puff of air. No voice, so no words. notes = (start, length, Hz, loudness)
-
-## tape
-
-[`films/i-dont-know/film/tape.py`](films/i-dont-know/film/tape.py) (in 1 films)
-
-tape.py : what a shot with mono='03:12:07' looks like: the station's own camera, in black and white, with the time on it
-
-- `tape(im, s, t)`
 
 ## tmg
 

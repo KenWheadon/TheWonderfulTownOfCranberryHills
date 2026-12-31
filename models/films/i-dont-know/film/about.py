@@ -6,4 +6,4 @@ VOICES='''| Juggernaut | `j_*` | Kokoro, `af_river` .6 and `af_heart` .4, slow, 
 | The second officer | `c_*` | Kokoro, half `af_sky`, half `bf_lily` |
 | The third officer | `t_*` | Kokoro, half `am_liam`, half `am_michael` |
 | The big officer | `b_*` | Kokoro, half `am_onyx`, half `bm_lewis` |
-| The burglar | `r_*` | Kokoro `am_puck` |'''
+| The burglar | | None. He is busy with a lock |'''

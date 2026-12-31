@@ -1,6 +1,6 @@
 # I Don't Know, the script
 
-A Cranberry Hills short, 2:07. 39 shots.
+A Cranberry Hills short, 1:34. 29 shots.
 
 ## Shot by shot
 
@@ -116,47 +116,7 @@ He turns back. There are the bars. There is Juggernaut.
 
 From further away it is a birdcage, and he is in it. "How'd you do that?!" "I don't know." She has a donut.
 
-**29. We have it on tape** (from the television, 2.1 s)
-
-"We have it on tape."
-
-**30. Exhibit A** (the tape, 3.0 s)
-
-The tape. Four police officers look at each other. Behind them, Juggernaut opens the bars like a pair of curtains.
-
-**31. Exhibit B** (the tape, 3.4 s)
-
-She ties them in a bow. She stands back and straightens it. Then she looks up, at the camera.
-
-**32. Everybody looks** (from the television, 3.6 s)
-
-Nobody says anything. Slowly, everybody turns to look at her. "How'd you do that?"
-
-**33. She has a closer look** (close-up, 5.6 s)
-
-She leans in. She watches herself do it. She thinks about it for a long time. "I don't know."
-
-**34. Even she doesn't know** (group, 2.6 s)
-
-"Even she doesn't know." They have to accept that.
-
-**35. He did it** (medium, 2.4 s)
-
-Click. After all this time. "I did it!"
-
-**36. How it is done** (group, 2.9 s)
-
-"How'd you do that?" He is so proud. "With a hairpin!"
-
-**37. Clang again** (medium, 1.8 s)
-
-CLANG. There is still no front on the cell.
-
-**38. Next time** (two-shot, 5.0 s)
-
-Juggernaut finishes the last donut. She does not look at him. "Next time... you don't know."
-
-**39. I Don't Know** (card, 3.4 s)
+**29. I Don't Know** (card, 3.4 s)
 
 The title.
 

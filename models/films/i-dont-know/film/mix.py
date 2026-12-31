@@ -56,13 +56,6 @@ a=S1('How long?'); trem(a+.1,3.7,(47,50,53),.05); [drip(a+t,.10,.1) for t in(.85
 a=S1('All day'); shot(a+.55); wet(a+.65,.35,.6); steel(a+1.0,.55,.40,.5); clang(a+1.65,.16,.5); [squeak(a+1.95+.13*i,.10,.5,800+90*i) for i in range(4)]; steel(a+2.4,.35,.25,.5,1.3)
 a=S1('The bars'); cloth(a+.05,.3,.1); button(a+.45,.7)
 a=S1('A birdcage'); strut(a,8,.95); squeak(a+.4,.06,.6,650); squeak(a+1.5,.05,.6,600)
-air(S1('We have it on tape'),S1('He did it')-S1('We have it on tape'),5000,9000,.010,.1); click(S1('We have it on tape')+1.9,.6)
-a=S1('Exhibit A'); d=6.4; hum=X(d); put(fx,fade(.6*np.sin(2*np.pi*60*hum)+.3*np.sin(2*np.pi*180*hum)+.25*nz(noise(d,2000,8000)),.02,.02),a,.035); steel(a+1.2,1.2,.22,.1,1.1); a=S1('Exhibit B'); x=X(.17); put(fx,fade(nz(noise(.17,500,9000)),.002,.02),a,.16); [steel(a+.1+.45*i,.35,.13,.1,1.3+.1*i) for i in range(3)]
-a=S1('Everybody looks'); click(a+.1,.5); [cloth(a+.9+.22*i,.2,.10,.5-.3*i) for i in range(4)]
-a=S1('She has a closer look'); cloth(a+.6,.8,.10); clock_('She has a closer look')
-a=S1("Even she doesn't know"); [cloth(a+.7+.1*i,.2,.05) for i in range(3)]
-a=S1('He did it'); pick(a,.6,.16,0); click(a+.70,1.2,0); steel(a+.8,.32,.10,.1,1.5); ding(a+.72,.10,1568); [put(mu,vibe(m,.5),a+.78+.09*i,.12) for i,m in enumerate((60,64,67,72))]
-a=S1('Clang again'); clang(a+.25,.50,0)
-a=S1('Next time'); chew(a+.55,3,.13); clock_('Next time')
-a=S1("I Don't Know"); strut(a-.25,6,1.05); steel(a+2.15,.9,.35,.7)
+a=S1("I Don't Know"); strut(S1('A birdcage')+8*B,6,1.05)      # her walk goes on into the title without missing a step
+steel(a+2.15,.9,.35,.7)
 master(sys.argv[1],np.zeros((N,2)),np.zeros((N,2)),quiet=())

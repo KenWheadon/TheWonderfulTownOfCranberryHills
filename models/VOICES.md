@@ -187,7 +187,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | The big officer | `am_onyx+bm_lewis` | see `voices.py` | | please-hold, i-dont-know |
 | The noisy man | `am_puck+am_fenrir` | .85 | 1, lift 4.5 | root-cause |
 | The bullet tree | `bf_isabella+bf_emma` | .92 | -3 | root-cause |
-| Burglar | `am_puck` | 1.05 | 1.5 | root-cause, one note in please-hold, i-dont-know |
+| Burglar | `am_puck` | 1.05 | 1.5 | root-cause, one note in please-hold |
 | Second burglar | `am_adam` | 1.02 | -1 | market-price |
 | The man in the coat | `am_echo` | .92 | -1.5 | market-price |
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud, time-out |

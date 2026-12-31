@@ -2,7 +2,7 @@
 
 Juggernaut is a chinchilla. Shrimp Detective shoots her for standing in his sun, but her fur is so dense that the spaghetti never gets anywhere near her. So she goes to jail, and walks out again whenever nobody is looking. How did she do that? She doesn't know. She knows.
 
-Not on the playlist yet. This is the first finished cut. Watch it here: [i-dont-know.mp4](i-dont-know.mp4), 2:07, 960x540.
+Not on the playlist yet. This is the second cut. Watch it here: [i-dont-know.mp4](i-dont-know.mp4), 1:34, 960x540.
 
 ## Set it up
 
@@ -31,7 +31,7 @@ python film.py board --shot S01
 | The second officer | `c_*` | Kokoro, half `af_sky`, half `bf_lily` |
 | The third officer | `t_*` | Kokoro, half `am_liam`, half `am_michael` |
 | The big officer | `b_*` | Kokoro, half `am_onyx`, half `bm_lewis` |
-| The burglar | `r_*` | Kokoro `am_puck` |
+| The burglar | | None. He is busy with a lock |
 
 ## Credits
 
@@ -44,7 +44,7 @@ Everything else is in [CREDITS.md](../../CREDITS.md).
 
 ## Shots
 
-39 shots.
+29 shots.
 
 | Shot | Name | Seconds | What happens |
 |---|---|---|---|
@@ -76,14 +76,4 @@ Everything else is in [CREDITS.md](../../CREDITS.md).
 | S26 | The bars | 1.5 | He turns back. There are the bars. There is Juggernaut. |
 | S27 | Still there | 2.3 | "Good. Still there." |
 | S28 | A birdcage | 4.5 | From further away it is a birdcage, and he is in it. "How'd you do that?!" "I don't know." She has a donut. |
-| S29 | We have it on tape | 2.1 | "We have it on tape." |
-| S30 | Exhibit A | 3.0 | The tape. Four police officers look at each other. Behind them, Juggernaut opens the bars like a pair of curtains. |
-| S31 | Exhibit B | 3.4 | She ties them in a bow. She stands back and straightens it. Then she looks up, at the camera. |
-| S32 | Everybody looks | 3.6 | Nobody says anything. Slowly, everybody turns to look at her. "How'd you do that?" |
-| S33 | She has a closer look | 5.6 | She leans in. She watches herself do it. She thinks about it for a long time. "I don't know." |
-| S34 | Even she doesn't know | 2.6 | "Even she doesn't know." They have to accept that. |
-| S35 | He did it | 2.4 | Click. After all this time. "I did it!" |
-| S36 | How it is done | 2.9 | "How'd you do that?" He is so proud. "With a hairpin!" |
-| S37 | Clang again | 1.8 | CLANG. There is still no front on the cell. |
-| S38 | Next time | 5.0 | Juggernaut finishes the last donut. She does not look at him. "Next time... you don't know." |
-| S39 | I Don't Know | 3.4 | The title. |
+| S29 | I Don't Know | 3.4 | The title. |
