@@ -2,7 +2,7 @@
 
 The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Everything is rough: no page is at 300 dpi, and the chapters still wait for Ken's notes.** Rebuilt the same day with the second review of all six chapters. Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
 
-## Page plan: 244 pages
+## Page plan: 236 pages
 
 `python build/plan.py` prints it. The chapters are the six that [../VOLUME-3.md](../VOLUME-3.md) names, in its order.
 
@@ -14,17 +14,17 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 4 | Splash: the town in front of his house | rough picture, `print-art/welcome.png` |
 | 5-40 | Ch 13 Smoking Gun, 36 pages | rough, redrawn to Ken's notes of December 31, 2026 |
 | 41-74 | Ch 14 Shell Game, 34 pages | rough, second version to Ken's notes |
-| 83-120 | Ch 15 Tunnel Vision, 38 pages | rough |
-| 121-154 | Ch 16 House Special, 34 pages | rough, new opening to Ken's notes of December 31, 2026 |
-| 155-190 | Ch 17 Shelf Life, 36 pages | rough |
-| 191-234 | Ch 18 House Arrest, 44 pages | rough |
-| 235 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
-| 236-237 | Residents: the neighbors | draft |
-| 238-239 | Case reports 13 to 18 | draft |
-| 240 | About the author | Volume 1's page |
-| 241 | Thank you: dinner's ready | draft |
-| 242-243 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
-| 244 | Blank, as in Volume 2 | |
+| 75-112 | Ch 15 Tunnel Vision, 38 pages | rough |
+| 113-146 | Ch 16 House Special, 34 pages | rough, new opening to Ken's notes of December 31, 2026 |
+| 147-182 | Ch 17 Shelf Life, 36 pages | rough |
+| 183-226 | Ch 18 House Arrest, 44 pages | rough |
+| 227 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
+| 228-229 | Residents: the neighbors | draft |
+| 230-231 | Case reports 13 to 18 | draft |
+| 232 | About the author | Volume 1's page |
+| 233 | Thank you: dinner's ready | draft |
+| 234-235 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
+| 236 | Blank, as in Volume 2 | |
 
 All the jokes on these pages are drafts. No chapter has an end note to take out.
 
