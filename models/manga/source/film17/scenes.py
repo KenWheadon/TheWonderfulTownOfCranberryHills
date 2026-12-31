@@ -80,14 +80,14 @@ Z2=SH.ROW[2]; GY=1.27; TY=1.115
 A_,B_=(.10,GY,Z2),(.72,GY,Z2)      # the two suspects of a pair, on the shelf at eye level: the first one he saw, and the other
 PAIR=dict(
  ketchup=(('KETCHUP 500 ML','$4.00','0.8¢ PER ML'),('KETCHUP 1 L','$5.00','0.5¢ PER ML')),
- eggs=(('EGGS, 12','$3.00','25¢ EACH'),('VALUE PACK, 18','$5.40','30¢ EACH')),
+ eggs=(('EGGS, 12','$3.00','25¢ EACH'),('VALUE PACK, 13','$5.00','38.5¢ EACH')),
  spag=(('SPAGHETTI 500 G','$1.00','0.2¢ PER G'),('SPAGHETTI 1 KG','$2.01','0.201¢ PER G')))
 SIGN=dict(ketchup=('3','KETCHUP'),eggs=('6','EGGS'),spag=('9','SPAGHETTI'),cans=('7','BEANS'))
 def goods(what,shot='',openegg=0):
     """shot: '' both are there, 'a' or 'b' is spaghetti"""
     a,b=PAIR[what]
     if what=='ketchup': F=(lambda q:SH.ketchup(q,.66),lambda q:SH.ketchup(q,.98))
-    if what=='eggs': F=(lambda q:SH.eggs(q,12,.95),lambda q:SH.eggs(q,18,1.0,open_=openegg))
+    if what=='eggs': F=(lambda q:SH.eggs(q,12,.95),lambda q:SH.value13((q[0]-.10,q[1]-.06,q[2]),extra='x' not in shot))
     if what=='spag': F=(lambda q:SH.spagbox(q,.95),lambda q:SH.spagbox(q,1.,big=1))
     for i,(q,t) in enumerate(((A_,a),(B_,b))):
         if 'ab'[i] in shot: SH.onshelf(q[0],Z2,w=.20 if i else .16,h=.17 if i else .13,n=90,seed=3+i,floorpile=.34)
@@ -110,10 +110,49 @@ def beans(h={},t=None,whole=1,extra=None,g=None):
     @env(**SHOP)
     def f(s):
         SH.floor(); SH.shelves(-7,7,4,y=2.6)
-        if whole: SH.pyramid(8); SH.bogo((SH.PX,SH.PY,3.50))
+        if whole==2: SH.heap((.55,.45),1.1,1.0,900,9,7,.0125); SH.pyramid(4,(SH.PX,SH.PY+.35)); r=random.Random(6); [SH.can((r.uniform(-.7,1.8),r.uniform(-.9,.2),r.uniform(.5,2.5)),'ShR' if i%2 else 'ShW',1.6).__setattr__('rotation_euler',(r.uniform(-1.4,1.4),r.uniform(-1.4,1.4),0)) for i in range(11)]; PK.splash((.4,.0,1.1),80,(.4,1.3),(.1,1.),4,.0135)
+        elif whole: SH.pyramid(8); SH.bogo((SH.PX,SH.PY,3.50))
         if h is not None: him(s,**{**dict(at=(-1.35,-.25),yaw=70,look=(.4,.3,1.6)),**h})
         if t is not None: one(s,'t','todd',**{**dict(at=(2.15,-.25),yaw=-70,look=(-1.35,-.2,1.6)),**t})
         if extra: extra(s)
+    return f
+def cartby(at=(-.2,-.55),turn=-90,load=.3): return lambda s:LO.cart(at,turn,load=load)
+def noodlesin(k='h',load=.3,n=60):
+    """he drops an armful of spaghetti into the cart in front of him"""
+    def f(s):
+        import melt; a=s.A[k]; q=[a.grip(S,0).translation for S in('Right','Left')]; c=(q[0]+q[1])/2; rg=np.random.default_rng(4); A=[]; u=np.linspace(0,1,36)
+        for i in range(n):
+            p=np.array(q[0].lerp(q[1],rg.uniform(-.1,1.1)))+rg.normal(0,.03,3); l=rg.uniform(.15,.45); w=rg.uniform(-.14,.14); A.append(np.stack([p[0]+w*np.sin(u*3.1)+.03*np.sin(u*9+i),p[1]+.09*np.cos(u*3.1+i),p[2]+.07*np.sin(u*3.1)-l*u**1.4],1))
+        melt.tubes(A,.0115)
+    return f
+LIFT=H((.12,.42,-.02),(-.2,.9,.1),(0,0,1),24)
+@env(**SHOP)
+def signscene2(s):
+    """Todd, and the sign that settles it"""
+    SH.floor(); SH.shelves(-7,7,4,y=1.6); SH.paysign((.22,.30),k=1.10); one(s,'t','todd',(-.86,.10),35,look=(.1,-2.6,1.5),face='bored',R=H((.30,.42,.16),(-1,.45,.05),(0,0,1),62,point=1),L=H((-.12,.46,.12),(-1,.25,.05),(0,1,0),62,point=1))
+@env(**SHOP)
+def beanwoman(s):
+    import beanlady as BL
+    SH.floor(); SH.shelves(-7,7,4,y=2.6); BL.bigcan((0,0),-8); one(s,'b','beans',(0,0),-14,look=(-2.4,-1.2,1.6),face='talk',R=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4),L=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4)); PY_=SH.PY; SH.pyramid(8,(1.95,1.2))
+def eggsin(s):
+    """the dozen that is left goes into the cart as well"""
+    SH.eggs((-1.02,-.44,1.13),12,.95)
+def radio(s):
+    G=s.A['g'].grip('Right',0).translation; g=PK.root('radio',Tr(G+V((0,-.02,.05)))@Rz(-30)); cube((0,0,0),(.065,.04,.15),'PkK','radiob',g,bevel=.008); rods([((.02,0,.07),(.02,0,.19),.007)],'PkK','radioa',8,g)
+def volley(to,n=9,k=.17):
+    """one bullet behind the other, all the way from the gun to the beans"""
+    def f(s):
+        g=V(s.PT['gun']); q=V(to); r=random.Random(5)
+        for i in range(n): p=g.lerp(q,.12+.85*i/(n-1)); T.bullet((p.x,p.y+r.uniform(-.05,.05),p.z+r.uniform(-.07,.07)),tuple((q-g).normalized()),k,0)
+        s.PT['hit']=tuple(q)
+    return f
+def reload(side=1,n=46,look=None,big=1):
+    """the drum is open and there are far too many bullets"""
+    @env(**SHOP)
+    def f(s):
+        SH.floor(); SH.shelves(-7,7,4,y=2.6); him(s,at=(0,0),yaw=20*side,look=look or (.1,-.8,1.1),face='slit',R=H((.10,.40,.02),(-.2,.8,.6),(-1,0,0),62),L=H((.06,.40,.30),(-.4,.5,-.6),(0,0,-1),30)); s.shoot('h'); g=V(s.PT['gun']); L_=s.A['h'].grip('Left',0).translation; r=random.Random(3*side+7)
+        for i in range(n): t=r.random(); p=L_.lerp(V((L_.x,L_.y,.1)),t); T.bullet((p.x+r.gauss(0,.05+.30*t),p.y+r.gauss(0,.04+.16*t),p.z+r.uniform(-.04,.04)),tuple(V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-1,1))).normalized()),.105*big,0)
+        SH.bullets((L_.x,L_.y-.1,0),150,.75,.105*big)
     return f
 def wave(s):
     """the pyramid as spaghetti: a hill, and noodles that come at us"""
@@ -132,22 +171,24 @@ def escort(hf='calm',gf='stern',extra=None,h={},g={}):
         one(s,'g','guard',**{**dict(at=(-.05,-.52),yaw=-78,look=(-.62,.1,1.6),face=gf,clip='37_01',t0=2.15,R=H((.10,.52,.10),(-.1,1,.0),(0,0,-1),30)),**g})
         if extra: extra(s)
     return f
-def till(t={},n={},load=1.):
+def till(t={},n={},load=1.,half=1):
     """the checkout: Todd behind it, Nana and her cart in front"""
     @env(**SHOP)
     def f(s):
-        SH.floor(); SH.shelves(-7,7,8,y=3.6); cube((1.15,.30,.45),(1.0,1.9,.90),'ShL','counter',bevel=.02); cube((1.15,.30,.92),(1.06,1.96,.05),'ShK','belt_',bevel=.01); cube((1.30,-.35,1.10),(.40,.36,.30),'ShG','till',bevel=.03); cube((1.16,-.35,1.38),(.05,.34,.22),'PkPaper','tscreen',bevel=.01); SH.hang(('1','CHECKOUT'),(1.2,.9,2.75))
+        SH.floor(); SH.shelves(-7,7,8,y=3.6); cube((1.15,.30,.45),(1.0,1.9,.90),'ShL','counter',bevel=.02); cube((1.15,.30,.92),(1.06,1.96,.05),'ShK','belt_',bevel=.01); cube((1.30,-.35,1.10),(.40,.36,.30),'ShG','till',bevel=.03); cube((1.16,-.35,1.38),(.05,.34,.22),'PkPaper','tscreen',bevel=.01); SH.hang(('1','CHECKOUT'),(1.2,.9,2.75)); SH.tag((-.28,-.56,.70),'SPAGHETTI, ALL OF IT',"-50%","JUST GO",w=.52,yaw=-6) if half else None
         one(s,'t','todd',**{**dict(at=(2.05,.0),yaw=-80,look=(-.3,.2,1.0)),**t}); push(s,'n','nana',**{**dict(at=(-1.05,-.05),yaw=80,look=(2.,.0,1.55),hz=1.02,far=.34,load=load),**n})
     return f
 # ------------------------------------------------------------------ the parking lot
 CX=LO.CX; FIRST=1.23; HOLD_=dict(n=14,first=FIRST); YL=FIRST-13*.27      # YL: the handle of the last cart, just inside the mouth
-OUT=.15; DP=(CX,-4.1); HP=(-.2,11.7)      # half a foot; where Daniel stands; where Shrimp Detective stands
-def out(h=None,d=None,g=None,t=None,o=None,n=14,doors=0,dcart=None,cars=1,front=1,extra=None,row2=1):
+OUT=.15; DP=(CX-.35,-6.0); DCAR=(CX-1.3,-10.2); LINE=LO.Y0-.028      # Daniel is on his way back to his car when it happens; the line on the ground is where the cart return ends
+HP=(-.2,11.7)      # half a foot; where Daniel stands; where Shrimp Detective stands
+def out(h=None,d=None,g=None,t=None,o=None,n=14,doors=0,dcart=None,cars=1,front=1,extra=None,row2=1,mycar=0):
     """o: how far the last cart sticks out; n: carts in the corral"""
     @env(**DAY)
     def f(s):
-        LO.lot(); LO.front(doors) if front else None; LO.corral(o or 0,n=n,first=FIRST)
+        LO.lot(); LO.front(doors) if front else None; LO.corral(o or 0,n=n,first=FIRST); LO.flat(CX-.95,LINE-.013,CX+.95,LINE+.013,.007,'LtRed','inline')
         if cars: LO.parked(row2=row2)
+        if mycar: LO.car(DCAR,180,0)
         if h is not None: him(s,**{**dict(at=HP,yaw=25,look=(CX,-4,1.4)),**h})
         if d is not None:
             q={**dict(at=DP,yaw=180,look=(CX,6,1.5)),**d}
