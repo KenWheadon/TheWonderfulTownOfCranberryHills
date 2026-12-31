@@ -184,7 +184,7 @@ def thanks():
     para(im, 'The people in this book have been in trouble before, in short animated films. Scan the code and watch them do it.', 330, 850, 1478, CB(74), lead=1.32, align='center')
     q = qrcode.QRCode(border=2, box_size=20, error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data('https://youtube.com/playlist?list=PLNmQumVO6xuE'); q.make(fit=True); qi = q.make_image(fill_color='black', back_color='white').convert('RGB').resize((640, 640), Image.NEAREST)
     box(im, (709, 1360, 1429, 2080), w=12); im.paste(qi, (749, 1400)); d.text((W / 2, 2140), 'THE FILMS: YOUTUBE PLAYLIST', font=BANG(70), fill=K, anchor='mm', stroke_width=10, stroke_fill=WH)
-    for i, (a, t) in enumerate([(('13/28', .64, .27, .46), 'EEL'), (('14/33', .73, .53, .30), 'FROG'), (('16/25', .50, .715, .60), 'LOCAL')]):
+    for i, (a, t) in enumerate([(('13/28', .64, .27, .46), 'EEL'), (('14/33', .80, .545, .27), 'FROG'), (('16/25', .50, .715, .60), 'LOCAL')]):
         x = S0 + 40 + i * 610; pic(im, crop(*a, (540, 500)), (x, 2220)); box(im, (x, 2720, x + 540, 2830), w=10); d.text((x + 270, 2777), 'LEFTOVERS: ' + t, font=fit('LEFTOVERS: ' + t, BANG, 500, 62), fill=R, anchor='mm')
     save(im, 'thanks')
 

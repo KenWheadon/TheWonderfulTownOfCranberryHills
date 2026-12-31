@@ -2,7 +2,7 @@
 
 The second chapter of Volume 3.
 
-**Rough pages, second version: redrawn to Ken's notes of December 31, 2026 ([REVIEW-NOTES.md](../../book-3/REVIEW-NOTES.md)). The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, third version: redrawn to both rounds of Ken's notes of December 31, 2026 ([REVIEW-NOTES.md](../../book-3/REVIEW-NOTES.md)). The 300 dpi render is on hold: do not start it until Ken asks for it.**
 
 ## Ken's story, in his own words
 
@@ -29,8 +29,10 @@ It stands on three films:
 - Dreams and the memory of The Cut are on black paper, everything else on white.
 - The bullets are red. The frogs' gun is black with a white grip and his is nickel, so that nobody mixes them up.
 - `trim.FIRST['14']` is 37 for now: chapter 13 has 32 pages and starts at 5. Change it when chapter 13 is settled. It must stay odd.
-- **The frogs:** Lime is the dealer and always wears a green visor. Dart is the small one, with a lighter grey suit and a scar on one eye. Rock Salt is the big one and says "Rivet", never "Ribbit": Ken wants it that way. The Boss is the Boss. `frogid.mark(h, kind)`, straight after `frogs.frog(kind)`, puts the visor and the scar on; the ink rules are under book 14 in `../film/ink.py`.
+- **The frogs:** Lime is the dealer and always wears a visor, a black band with a white bill. Dart is the small one, with a lighter grey suit, one blind white eye without a pupil, and a plain scar straight down below it, no stitches. Rock Salt is the big one and says "Rivet", never "Ribbit": Ken wants it that way. The Boss is the Boss. `frogid.mark(h, kind)`, straight after `frogs.frog(kind)`, puts the visor, the blind eye and the scar on; the ink rules are under book 14 in `../film/ink.py`.
 - **Shrimp Detective only ever shoots bullets.** The frogs' bullets, the ones they stole and the ones from the shop, only go plink on him.
-- Rock Salt's dream grows: `beat(0..5)`, up to the giant fork in `feast`.
+- Rock Salt's dream grows: four panels of `beat`, up to the giant fork in `feast`.
+- The Boss's big spaghetti page (31) is the scene `grand`, made with `loot.glory`.
+- On a panel with `ground`, only the people, the gun and what `fgx` names are cut out. Name a new prop there, or it disappears from the lettered page although the drawing shows it.
 - `flip=1` on a panel mirrors the drawing before it is lettered. The office panels use it, so that the desk stays on one side.
 - A panel's id starts with its page number (`17a` is on page 17), because the sound guide of the book reads its page numbers from there.
