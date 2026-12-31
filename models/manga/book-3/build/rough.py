@@ -27,7 +27,7 @@ def make(pdf, out):
     """a chapter always starts on a right-hand page, so its even pages are right"""
     fix = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../rough-fix', os.path.basename(out)); F = [os.path.join(fix, f) for f in sorted(os.listdir(fix))] if os.path.isdir(fix) else []
     if os.path.isdir(out) and os.path.getmtime(out) > max(os.path.getmtime(f) for f in [pdf, *F]): return out
-    os.makedirs(out, exist_ok=True)
+    shutil.rmtree(out, ignore_errors=True); os.makedirs(out)      # a chapter that got shorter must not keep its old last pages
     for i, im in enumerate(pages(pdf)): lay(im, i % 2 == 0).save(f'{out}/{i:02d}.png', compress_level=1)
     for f in F: shutil.copyfile(f, f'{out}/{os.path.basename(f)}')
     os.utime(out); print('rough pages', os.path.basename(out)); return out
