@@ -242,3 +242,27 @@ Page references are the printed page numbers in the updated rough book (234 page
 - Dry Eye Eel thinking panel and the two of them looking at each other: keep. He is clearly reaching inside his jacket/tracksuit pocket, but do **not** show him pulling anything out yet. Then Shrimp: "Oh my god, is that a gun?!" (He has not gotten anything out; it could be a gun.)
 - Shrimp shoots him; he explodes into spaghetti. The pile has his two eyes in it, and the eyedrops next to it — the eyedrops from the episode, clearly labelled EYE DROPS. "Oh, they were just eyedrops." Shrimp picks them up and uses them. "Justice has never been clearer." (Keep.)
 - Ending: he checks his gun. "Uh oh, out of bullets." He looks at the pile of spaghetti in front of him, then the pile on the street: "Well, enough justice has been served today anyway."
+
+## Case 14: Shell Game — round 2
+
+- "Gentlemen" panel: tighter on the frogs, less padding on the sides. "We have a shrimp problem" unchanged.
+- **Dart identifier change:** one eye is blind — white, no pupil — much easier to read than a scar. Plus a plain scar straight down below the blind eye, no stitch marks (the current scar could be confused for Japanese writing). The blind eye is new as of this chapter — it happened between Shell Game and the back matter, and Shell Game is its first appearance; its origin can be explored later. Propagate to the Tunnel Vision cameo, neighbors pages, and contents/line-up.
+- **Lime's visor:** redesign so it reads — currently a flat disc on top of his head that does not sit well. Propagate everywhere Lime appears.
+- "I was spaghetti for a week. I smelled like basil." "You still do." "Rivet."
+- "We have to take him out." "To dinner?" (Drop "No, Dart" — "to dinner?" is enough.)
+- "Or we could make him useless." Boss: "I'm listening." "His ammo. We take it." They assume of course it is the bullets (drop "So it's the bullets that do it, Lime?"). "That's a great idea, Lime. Then we can turn people into spaghetti." "Whoever has the bullets has all the power." (Not "can turn people into spaghetti" — we already know that.) "Oh my gosh."
+- Dart's dream: "Anything to declare?" "Yes." BANG. "We already have the bread for dipping."
+- Lime's dream: "This is a gun." "Okay." BANG. "That was the game. What a quick game." (Drop the deck of cards.)
+- Rock Salt's dream, five panels instead of six: he shoots a cop, who turns into a pile of spaghetti; two more cops around that pile, BANG BANG; around the now-three-cop pile, a police car, BANG; then he is by a giant pile of spaghetti: "Rivet." No extra reveal panel for the two officers turning — the reader knows, that is what they are dreaming about.
+- "That was the whole police department." "Oh my gosh, that's messed up." Zoom up on Rock Salt's face; in the zoom he is sweating: "Rivet..." The boss-has-a-dream slice stays as it is. "What's in the box, young man?" "Bread." "Oh, thanks." "Boss?" (Remove "What?") "I really like Nan."
+- "Boss, won't we need a gun to shoot the bullets?" "Oh, we got a gun. And a permit." (Not "We have a permit.") "Awesome."
+- That night: restructure — top row Shrimp sleeping, next row the Yakuza frogs sneaking in (not Shrimp sleeping again); next page the slurp, with the secondary panel showing all six bullets on the frog's tongue, then the frogs leaving. Bullets on the desk shrink about 20%. (The flipped-arm panel on page 57 is being removed in this restructure, so that fix is moot unless the panel survives.)
+- "Okay, we have his spaghetti bullets." (Not "magic bullets.") "Whose dream are we going to dream first, Boss?" (Not "Now... now what?")
+- "Nobody move." Shrimp: "One of you stole my bullets." "Well, we definitely didn't steal them." "Yeah, just took them." "Taking without permission — that's a crime."
+- Page 62: close-up of Shrimp with his gun, not the frogs far away — it must be very clear he has a gun. Dart: "Calling your bluff, Shrimp. That gun's empty." The Boss pulls out his gun: "But ours isn't." The BANG hit stays; the explosion graphic can be smaller so more of the bullet is visible. The PLINK bullet a little higher and zoomed in, so the plink reads better.
+- Shooting sequence: BANG BANG BANG, three more bullets very clearly plinking off, angle from behind the frogs shooting at Shrimp. The Boss passes the gun to Rock Salt, who goes BANG BANG and hits Shrimp right between the eyes; both bullets bounce off. Click click click. All four frogs really scared — a row of their four faces in four panels. Boss: "Why isn't he spaghetti?" Shrimp: "I don't really like spaghetti."
+- Brand-new bullets and loading: keep. The CLACK gun looks weird — the revolver cylinder is not visible; fix it. "Oh my god, he's loading bullets!" is perfect. Zoom in on the characters better.
+- Frogs getting shot: zoom in on the one frog being shot, with a little of the other frogs visible, instead of showing all of them wide.
+- Yard-sale sign: "HALF OFF SPAGHETTI GUN" — no need to say yard sale, the dialogue already says it.
+- Final BANG page: the Boss frog's spaghettification bigger and really spectacular — spend design time on this page, a beautiful spaghettification of a frog.
+- Ending: Shrimp picks the bullets up off the ground: "I guess they really were just borrowing them." He sees the gun permit, valid until Tuesday; the calendar with Wednesday circled: "Ha. I knew they were guilty. From the moment I shot them." End. (Replaces "I knew I smelled a crime.")
