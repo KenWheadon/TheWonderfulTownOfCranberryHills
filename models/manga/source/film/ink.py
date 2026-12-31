@@ -151,6 +151,7 @@ def ink(pid,save=True):
     if BOOK=='15':
         for k_,v_ in p.get('flat',{}).items(): cov=np.where(M(k_),v_,cov)
     if p.get('town'):      # the pictures of a volume, where the whole town meets: his coat is white and his trousers black, as in most chapters; the Chief's suit is black
+        for n,v in dict(HsPapA=0.,HsPapB=.24,HsWood=1.,HsTrim=0.,HsCab=.46,HsGrass=.13,HsPath=0.,HsLeaf=.34,HsSteel=np.where(V<q[0]*.9,.30,.08),HsRugB=0.,HsRugC=.34,HsVase=0.,HsChina=0.).items(): cov=np.where(M(n),v,cov)      # his house and what is in it
         su=M('ShCoat','Trench'); cov=np.where(su,np.where(cv2.GaussianBlur(A,(0,0),max(.6,2.*SC))<.075,np.where(V>q[1],.80,1.),np.where(V<q[0]*.55,.18,0.)),cov); cov=np.where(M('Moray'),np.minimum(cov,.34),cov)
     if BOOK=='16':      # a home by day: striped paper, a dark door and wainscot, pale people in front of it. The rug, the stove and the yard are flat
         sh=V<q[0]*.9; Al=cv2.GaussianBlur(A,(0,0),max(.6,2.*SC))

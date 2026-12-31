@@ -10,10 +10,14 @@ The house husband chapter of Volume 3's closing arc. It is drawn as chapter 16; 
 
 ## Done
 
-- [SCRIPT.md](SCRIPT.md): 30 pages with the cover, what is planted, and which lines are not Ken's.
+- [SCRIPT.md](SCRIPT.md): 34 pages with the cover, what is planted, and which lines are not Ken's.
 - `house.py`: his living room, kitchen, yard and front path, and everything in them (rug with a lump, vase, vacuum cleaner, coat stand, dinner table, plates of spaghetti, ketchup, red apron). Later chapters use it too.
 - `avatars/bake_kid.py`: Mr. Finley's son from Wanted as plain meshes, in five poses.
 - `scenes.py` (what stands where), `panels.py` (pages and cameras), `letters.py` (every word and sound), `film.py`, `review.py` (the light PDF), and the ink rules for `16` in `../film/ink.py`.
+
+## The new opening (December 31, 2026)
+
+Pages 1 to 4 are new, from [Ken's notes](../../book-3/REVIEW-NOTES.md); every page after them moved four on, and so did its panel ids. The pictures of pages 5 to 33 were not drawn again. `bare` is Shrimp Detective in his good coat without hat and apron, `hatin()` puts the hat in his hand, `mirror()` and `reflect()` are the standing mirror, `house.cap()` and `house.drops()` the inspector's cap and the eye drops.
 
 ## How it is built
 
@@ -24,6 +28,6 @@ The house husband chapter of Volume 3's closing arc. It is drawn as chapter 16; 
 ## Rules of this chapter
 
 - In the house he is on the left and what he shoots is on the right. In the kitchen and the yard he is on the right and the boy on the left.
-- No hat, and a plain red apron over the trench coat, from the first page to the last.
+- From page 5 to the last: no hat, and a plain red apron over the trench coat. On pages 1 to 4 he has no apron yet and his hat in his hand.
 - `trim.FIRST['16']` is 121 for now. Change it when the chapters before it are settled. It must stay odd.
 - His head and Salandra's are solid red with white lights, also in close-ups. That is `rhi` in `ink.py`, for chapters 16, 17 and 18.
