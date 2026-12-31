@@ -1,4 +1,4 @@
-"""loot.py : the things in SHELL GAME: the red bullets, the frogs' own gun, their permit, the button, the chip, forks and napkins, the bread."""
+"""loot.py : the things in SHELL GAME: the red bullets, the frogs' own gun, their permit, the button, the chip, forks and napkins, the bread, the naan, the shop's box of bullets, the wall calendar."""
 import bpy,math,random,numpy as np
 from mathutils import Vector as V,Matrix
 from people import mat,prim,link
@@ -6,9 +6,9 @@ import base,props as K
 from base import lathe,tube
 pi=math.pi; Tr=Matrix.Translation; R_=lambda a,x:Matrix.Rotation(math.radians(a),4,x)
 def join(L,n): bpy.context.view_layer.update(); return K.join(L,n)
-def bullet(k=1.,at=(0,0,0),M=None):
-    """stands on z=0, nose up, 6 cm at k=1: large, so that it reads. Red, the only red thing the frogs own"""
-    br=mat('RedBrass',(.60,.03,.02),.3); ld=mat('RedLead',(.80,.10,.06),.35)
+def bullet(k=1.,at=(0,0,0),M=None,shop=0):
+    """stands on z=0, nose up, 6 cm at k=1: large, so that it reads. Red ones are the "magic" six, white ones (shop=1) came from a shop this morning"""
+    br=mat('ShopBrass',(.86,.84,.78),.4) if shop else mat('RedBrass',(.60,.03,.02),.3); ld=mat('ShopLead',(.80,.78,.74),.45) if shop else mat('RedLead',(.80,.10,.06),.35)
     o=join([lathe([(0,0),(.0125,0),(.0125,.003),(.0108,.0045),(.0108,.006),(.0120,.0075),(.0120,.036),(0,.036)],br,40),lathe([(.0112,.036),(.0110,.042),(.0092,.051),(.0055,.057),(0,.0595)],ld,40,cap=False)],'bagbullet'); o.matrix_world=(M or Tr(at))@Matrix.Scale(k,4); return o
 def blackgun():
     """their revolver: the same maker, but black, and with a short barrel"""
@@ -67,3 +67,49 @@ def hat(at,tilt=(0,0,0),k=1.):
 def shades(at,tilt=(0,0,0),k=1.):
     blk=mat('Shades',(.004,.004,.005),.06,Coat_Weight=1.); L=[prim('cyl',V((x*.095,0,0)),(.095,.078,.007),blk,(pi/2,0,x*.25),.002,32) for x in(-1,1)]+[prim('box',V((0,0,.012)),(.12,.008,.010),blk,bevel=.002)]+[prim('box',V((x*.145,.075,.0)),(.006,.15,.009),blk,(0,0,x*.05),.001) for x in(-1,1)]
     o=join(L,'badgeshades'); o.matrix_world=Tr(at)@R_(tilt[2],'Z')@R_(tilt[0],'X')@R_(tilt[1],'Y')@Matrix.Scale(k,4); return o
+
+def bigfork(M,L=2.2):
+    """a fork as tall as the frog who holds it, or nobody sees that it is one: tines up +Z, held at the origin"""
+    s=mat('SteelFork',(.8,.8,.8),.3,.6); a=L*.42; L_=[tube([(0,0,-a),(0,0,a*.30)],[.040,.026],s,12),tube([(0,0,a*.30),(0,0,a*.42),(0,0,a*.60)],[.026,.05,.12],s,12)]; L_[1].scale=(1.5,.35,1)
+    L_.append(prim('box',V((0,0,a*.66)),(.44,.045,.10),s,bevel=.02))
+    for i in range(4): x=-.18+.12*i; L_.append(tube([(x,0,a*.66),(x,-.01,a*1.0),(x*1.04,0,a*1.36)],[.030,.027,.010],s,10))
+    o=join(L_,'forkbig'); o.matrix_world=M; return o
+def naan(M,k=1.):
+    """a naan: flat, a teardrop, blistered brown. It stands in the XZ plane, 34 cm high at k=1"""
+    c=mat('NaanDough',(.93,.86,.70),.85); b=mat('NaanChar',(.20,.08,.03),.9); r=random.Random(5); n=56; P=[(0,-.012,0)];F=[]; ed=[]
+    for i in range(n): a=2*pi*i/n; w=.125*(1+.05*math.sin(a*5+1)+.03*math.sin(a*9)); x=w*math.cos(a)*(1-.42*max(0,math.sin(a))**1.3); z=.17*math.sin(a)*(1+.10*max(0,math.sin(a))); ed.append((x,z))
+    for q,y in((.55,-.017),(.86,-.013),(1.,0),(.86,.013),(0,.012)): P+=[(x*q,y,z*q) for x,z in ed]
+    F=[(0,1+(i+1)%n,1+i) for i in range(n)]+[(1+k_*n+i,1+k_*n+(i+1)%n,1+(k_+1)*n+(i+1)%n,1+(k_+1)*n+i) for k_ in range(4) for i in range(n)]; me=bpy.data.meshes.new('naan'); me.from_pydata(P,[],F); me.shade_smooth(); me.materials.append(c); L=[link(bpy.data.objects.new('naan',me))]
+    for x,z,s in((-.045,.06,.020),(.03,.095,.014),(.05,.02,.024),(-.02,-.02,.015),(-.07,-.05,.019),(.02,-.085,.022),(.075,-.05,.013),(-.03,-.125,.014),(.0,.135,.010),(-.085,.01,.011)): L.append(prim('cyl',V((x,-.0175,z)),(s*2,s*1.5,.004),b,(pi/2,0,r.uniform(-1,1)),.001,20))
+    o=join(L,'bagnaan'); o.matrix_world=M@Matrix.Scale(k,4); return o
+def sheet(name,W,H,dr,M,w,ob):
+    import noise as NO; o=NO.sheetobj(NO.page(name,W,H,dr),w,w*H/W); o.name=ob; o.matrix_world=M; return o
+def ammobox(M,k=1.,noses=1):
+    """a new box of bullets, the shop's price still on it. Its front is -Y, 16 cm wide at k=1, the lid is off and the noses look out"""
+    def dr(im,d,f):
+        q=(28,28,34); r=(176,22,22); t=lambda x,y,s,z,c=q,wt='ExtraBold':d.text((x,y),s,font=f(z,wt),fill=c,anchor='mm')
+        d.rectangle((24,24,1176,776),outline=q,width=20); d.rectangle((24,24,1176,150),fill=r); t(600,90,'BRAND NEW',92,(240,234,216)); t(600,300,'BULLETS',236); t(600,480,'REGULAR',120,q,'Bold'); t(330,650,'50 COUNT',84,q,'Bold')
+        d.rounded_rectangle((640,560,1130,740),26,outline=q,width=12,fill=(240,234,216)); t(885,652,'$4.99',150,r)
+    c=mat('Napkin',(.90,.89,.86),.9); L=[prim('box',V((0,.045,.0)),(.158,.084,.104),c,bevel=.002)]
+    o=join(L,'badgeammo'); o.matrix_world=M@Matrix.Scale(k,4); sheet('permitammo',1200,800,dr,M@Matrix.Scale(k,4)@Tr((0,.001,0)),.16,'badgeammolabel')
+    if noses:
+        for i in range(5):
+            for j in range(3): bullet(.62*k,M=M@Matrix.Scale(k,4)@Tr((-.060+.030*i,.018+.027*j,.030))@Matrix.Scale(1/k,4),shop=1)
+    return o
+def calendar(M,w=.5):
+    """this week, on the wall. Everything that is over is crossed out, and today has a ring round it"""
+    def dr(im,d,f):
+        q=(28,28,34); r=(176,22,22); d.rectangle((20,20,1180,1480),outline=q,width=18); d.rectangle((20,20,1180,260),fill=q); d.text((600,142),'THIS WEEK',font=f(170,'ExtraBold'),fill=(240,234,216),anchor='mm'); y0=280; h=236
+        for i,n in enumerate(('MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY')):
+            y=y0+h*i; m=y+h/2
+            if i: d.line((60,y,1140,y),fill=q,width=8)
+            d.text((600,m),n,font=f(128,'ExtraBold'),fill=q,anchor='mm')
+            if i<2: d.line((190,m+58,1010,m-58),fill=q,width=22); d.line((190,m-58,1010,m+58),fill=q,width=22)
+        m=y0+h*2.5
+        for j in range(3): d.ellipse((92-6*j,m-128+5*j,1108+7*j,m+128-4*j),outline=r,width=17)
+    return sheet('permitcal',1200,1500,dr,M,w,'badgecalendar')
+def sticker(M,w=.3):
+    """the price it had at the yard sale"""
+    def dr(im,d,f):
+        r=(176,22,22); q=(28,28,34); d.rectangle((14,14,1186,686),outline=q,width=24); d.text((600,150),'YARD SALE',font=f(170,'ExtraBold'),fill=q,anchor='mm'); d.text((600,430),'HALF OFF',font=f(205,'ExtraBold'),fill=r,anchor='mm')
+    return sheet('permitsticker',1200,700,dr,M,w,'badgesticker')

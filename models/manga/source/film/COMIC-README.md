@@ -148,7 +148,7 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - **A street seen the wrong way round:** `turned()` in `shots.py` mirrors who stands where and the cameras, and leaves the houses and all lettering alone.
 
 ## Chapter 14, Shell Game
-`film14/` stands on The Cut's film, with the border, Nana and the street from Duty Free and his office from Noise Complaint. 42 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film14/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='14'` lines in `ink.py`; it shares chapter 2's.
+`film14/` stands on The Cut's film, with the border, Nana and the street from Duty Free and his office from Noise Complaint. 34 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film14/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='14'` lines in `ink.py`; it shares chapter 2's.
 
 - **Under a frog's chin is the mouth of the person he is built on.** In bright light it shows. `Set.make()` in `film14/film.py` cuts it away, use that for any new frog scene.
 - Frog eyes are inked as white with a black pupil lying down, so close-ups can act.

@@ -19,7 +19,7 @@ The creator's ideas for the third Shrimp Detective volume, in the creator's own 
 
 - **Cast:** Shrimp Detective and the Yakuza frogs. The frogs exist already: look them up in [CHARACTERS.md](../CHARACTERS.md) before you draw them.
 - **New rule of the world:** the spaghetti comes from his gun, not from his bullets. Keep to it in every later chapter.
-- **State:** the [script and rough pages](shell-game-chapter-14-rough.pdf) are waiting for notes. Working title: Shell Game. Code: [`source/film14`](source/film14/HANDOFF.md).
+- **State:** the [script and rough pages](shell-game-chapter-14-rough.pdf) are redrawn to Ken's notes of December 31, 2026. Working title: Shell Game. Code: [`source/film14`](source/film14/HANDOFF.md).
 
 ## Chapter 3: the subway
 

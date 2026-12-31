@@ -26,5 +26,5 @@ The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was
 - The long seat is `seat2`. What a passenger has stolen on page 22 is missing from page 23 on, and is carried out on page 30: keep them the same.
 - `KEY` in `panels.py` is a lamp for close-ups at the end of the platform, where he is otherwise in the dark.
 - Page 21 is a black page without a picture. Everything on it is in `dark()` in `letters.py`.
-- Page numbers start at 83 (`FIRST['15']` in `trim.py`) until Volume 3 has a page plan.
+- Page numbers start at 75 (`FIRST['15']` in `trim.py`) until Volume 3 has a page plan.
 - His coat is white and his hat grey, as in every other chapter. Both are rules for `BOOK=='15'` in `ink.py`.

@@ -162,3 +162,9 @@ This chapter was the roughest of the six. Rewrite to the beat sheet below. It al
 - All three eating: "Man, this is really good. What's in it?" Shrimp: "Oh, it's local." His wife pulls the **tie** from her serving: "Wait, isn't this fish-headed businessman's kid's tie?"
 - Close-up of Shrimp sweating: show his **full face** (currently cut weird, half a face); sweat drops **on** him, not floating around him. The Moray eel boss is also sweating; the two of them **side by side**, not stacked.
 - Final full panel, all three: "We don't talk about it." End of chapter.
+
+### Cleaning House amendments (Ken, December 31, 2026)
+
+- The dinner is **one shared plate of spaghetti in the middle of the table**; they each have their own little portion of it. Salandra pulls the tie from her portion.
+- **Rug payoff:** the chief steps on the rug: "I love the rug. So fluffy."
+- Shrimp's wife is named **Salandra** — refer to her as Salandra a couple of times in the book.
