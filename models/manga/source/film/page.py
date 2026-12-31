@@ -32,7 +32,7 @@ class Pg:
         for c,a,b,n in((x,box[0],box[2],PW),(y,box[1],box[3],PH)): lo,hi=trim.SAFE-a,n-trim.SAFE-b; o.append(c if lo>hi else min(max(c,lo),hi))
         s.rec.append(dict(kind=kind,text=t,box=[round(v) for v in(o[0]+box[0],o[1]+box[1],o[0]+box[2],o[1]+box[3])],size=round(size,1),moved=[round(o[0]-x),round(o[1]-y)])); return tuple(o)
     def size(s,t,fn,size,gap=1.02): f=font(fn,size*S); ls=t.split('\n'); return max(f.getlength(l) for l in ls)/S,size*gap*len(ls)
-    def bubble(s,at,t,tip=None,size=44,kind='say',tail=.62,seed=1,**k):
+    def bubble(s,at,t,tip=None,size=44,kind='say',tail=.62,seed=1,also=None,**k):
         size*=1.14; fn='talk'; w,h=s.size(t,fn,size); n=t.count('\n')+1; a=w/2*1.18+size*.62; b=h/2*1.22+size*.62; inv=kind=='mirror'; F,E=(INK,PAPER) if inv else (PAPER,INK); r=random.Random(seed); g=(1.10*1.42 if kind=='shout' else 1.10*1.2 if kind=='phone' else 1.)*1.0; ga=a*g+size*.07; gb=b*g*(1.16/1.10 if kind in('shout','phone') else 1)+size*.07; cx,cy=s.keep('bubble',t,at,(-ga,-gb,ga,gb),size); q=[]      # the whole balloon, outline included, stays inside the safe area (Ken, Dec 29), not only its words
         if kind in('shout','phone'):
             m=15 if kind=='shout' else 19; a*=1.10; b*=1.16
@@ -48,17 +48,19 @@ class Pg:
             dx,dy=tip[0]-cx,tip[1]-cy; an=math.atan2(dy,dx); D_=math.hypot(dx,dy); ed=1.13/math.hypot(math.cos(an)/a,math.sin(an)/b); lw=size*.13
             for i in range(3): r_=size*(.42-.12*i); e=ed+size*.45+(max(size*1.6,(D_-ed)*tail)-size*.2)*i/2; x,y=cx+math.cos(an)*e,cy+math.sin(an)*e; s.d.ellipse([(x-r_-lw/2)*S,(y-r_*.8-lw/2)*S,(x+r_+lw/2)*S,(y+r_*.8+lw/2)*S],fill=E); s.d.ellipse([(x-r_+lw/2)*S,(y-r_*.8+lw/2)*S,(x+r_-lw/2)*S,(y+r_*.8-lw/2)*S],fill=F)
             tip=None
-        if tip:
+        TT=[]
+        for tip in [q_ for q_ in(tip,also) if q_]:      # also: a second tail, for two people who say it together
             dx,dy=tip[0]-cx,tip[1]-cy; an=math.atan2(dy,dx); ed=1/math.hypot(math.cos(an)/a,math.sin(an)/b); D_=math.hypot(dx,dy); e=ed+max(size*.7,(D_-ed)*tail); wd=min(size*.52,a*.4)
             nx,ny=-math.sin(an),math.cos(an); tx,ty=cx+math.cos(an)*e,cy+math.sin(an)*e; c0=(cx+math.cos(an)*ed*.72,cy+math.sin(an)*ed*.72); bend=size*.35
             if kind=='phone':
                 mx,my=cx+math.cos(an)*(ed+(e-ed)*.45),cy+math.sin(an)*(ed+(e-ed)*.45); T=[(c0[0]+nx*wd,c0[1]+ny*wd),(mx+nx*wd*1.1,my+ny*wd*1.1),(mx+nx*wd*.1,my+ny*wd*.1),(tx,ty),(mx-nx*wd*.9,my-ny*wd*.9),(mx-nx*wd*.1,my-ny*wd*.1),(c0[0]-nx*wd,c0[1]-ny*wd)]
             else:
                 f=lambda sd:[((1-u)**2*(c0[0]+sd*nx*wd)+2*u*(1-u)*((c0[0]+tx)/2+nx*bend+sd*nx*wd*.55)+u*u*tx,(1-u)**2*(c0[1]+sd*ny*wd)+2*u*(1-u)*((c0[1]+ty)/2+ny*bend+sd*ny*wd*.55)+u*u*ty) for u in [i/12 for i in range(13)]]; T=f(1)+f(-1)[::-1]
+            TT.append(T)
         up=lambda Q:[(x*S,y*S) for x,y in Q]; lw=size*.13*S
-        if T: poly(s.d,up(T),F,E,lw)
+        for T in TT: poly(s.d,up(T),F,E,lw)
         poly(s.d,up(q),F,E,lw)
-        if T: s.d.polygon(up(T),fill=F)
+        for T in TT: s.d.polygon(up(T),fill=F)
         s.text((cx,cy),t,fn,size,E,mirror=kind=='mirror')
     def caption(s,at,t,size=42,dark=False):
         """at = its top left corner"""
@@ -191,10 +193,10 @@ def run(C,items,w,h,PT,when,x0=0,y0=0):
     for it in items:
         k,at,*a=it; kw=a.pop() if a and isinstance(a[-1],dict) else {}; kw=dict(kw); over=kw.pop('over',k in('bubble','caption','sfx','song'))
         if over!=(when=='over'): continue
-        for z in('tip','rim'):
+        for z in('tip','rim','also'):
             if z in kw:
                 nm=isinstance(kw[z],str); kw[z]=X(kw[z])
-                if z=='tip' and k=='bubble' and nm and D2: kw[z]=(min(max(kw[z][0],x0+.12*w),x0+.88*w),min(max(kw[z][1],y0+.15*h),y0+.85*h))      # a mouth outside the picture: point as far as its edge
+                if z in('tip','also') and k=='bubble' and nm and D2: kw[z]=(min(max(kw[z][0],x0+.12*w),x0+.88*w),min(max(kw[z][1],y0+.15*h),y0+.85*h))      # a mouth outside the picture: point as far as its edge
         if k=='rain': C.rain((0,0,w,h),at,**kw)
         elif k=='fn': at(C,w,h,PT)
         else: getattr(C,k)(X(at),*a,**kw)

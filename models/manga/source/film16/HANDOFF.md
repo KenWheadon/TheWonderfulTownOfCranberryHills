@@ -12,7 +12,7 @@ The house husband chapter of Volume 3's closing arc. Chapter 16; it was called H
 
 - [SCRIPT.md](SCRIPT.md): 32 pages with the cover, what is planted, and which lines are not Ken's.
 - `house.py`: his living room, kitchen, yard and front path, and everything in them (rug with a lump, vase, vacuum cleaner, coat stand, dinner table, plates of spaghetti, ketchup, red apron). Later chapters use it too.
-- `avatars/bake_kid.py`: Mr. Finley's son from Wanted as plain meshes, in five poses.
+- `avatars/bake_kid.py`: Mr. Finley's son from Wanted as plain meshes, in eight poses.
 - `scenes.py` (what stands where), `panels.py` (pages and cameras), `letters.py` (every word and sound), `film.py`, `review.py` (the light PDF), and the ink rules for `16` in `../film/ink.py`.
 
 ## Drawn again (December 31, 2026)
@@ -22,6 +22,10 @@ Every note for this chapter in [Ken's notes](../../book-3/REVIEW-NOTES.md) is do
 - `house.py`: `cookie()`, `jar(gun)`, `shards()`, `fly()`, `card()` (the recipe), `dent()` (the trash can), `pane()`, `cap()`, `drops()`, and `plate(..., n=)` for a small or a big portion.
 - `scenes.py`: `bare` is Shrimp Detective in his good coat without hat and apron, `hatin()` puts the hat in his hand, `mirror()` and `reflect()` are the standing mirror, `room(jar=1)` has the cookie jar on the cabinet.
 - `letters.py`: `sweaton()` puts sweat drops on a face. Keep them on it, not beside it (Ken).
+
+## Round 2 (December 31, 2026)
+
+All of Ken's round 2 notes are in. New with them: the boy's poses `climb`, `lower` and `walk` in `avatars/bake_kid.py` (bake again if `~/w/av16` is older), and `also=` on a balloon in `../film/page.py`: a second tail, for two people who say the same thing. The Chief on the rug walks with the clip `37_01`, which has to be in `~/w/cmu/data/037/`.
 
 ## How it is built
 

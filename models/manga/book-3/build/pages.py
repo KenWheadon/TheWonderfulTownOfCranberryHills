@@ -137,7 +137,7 @@ def case2(): cases('case2', [16, 17, 18])
 @page
 def tally():
     """Turned into spaghetti by him, by the chapter's own page: 13: two cigarettes 11 and 14, four crabs 19, Dry Eye Eel 27. 14: the frogs 27, 28, 29, 31 (dreams do not count).
-    15: the train window 22, the ticket inspector 30, the Blind Cyclops 35 (heard, not seen). 16: the vase 9, the vacuum cleaner 13, the coat stand 15, the boy 25 (the three heaps on page 3 are memories). 17: ketchup 9, an egg 14, beans 19 to 21, spaghetti 23, the man with the cart 34. 18: the wind 45 (the beans on page 2 are chapter 17's).
+    15: the train window 22, the ticket inspector 30, the Blind Cyclops 35 (heard, not seen). 16: the vase 9, the vacuum cleaner 13, the coat stand 15, the boy 24 (the three heaps on page 3 are memories). 17: ketchup 9, an egg 14, beans 19 to 21, spaghetti 23, the man with the cart 34. 18: the wind 45 (the beans on page 2 are chapter 17's).
     His shots: 13 seven, 14 four (bullets from a shop), 15 seven (the manhole 2, his reflection four times 22, the inspector 30, the last one 35), 16 four, 17 eleven (seven of them at the beans, 19 and 20), 18 nine (43 and 44; page 2 is a memory) = 42. He only ever fires bullets."""
     rows = [('CIGARETTES', 2), ('CRABS, ONE FAMILY OF', 4), ('EELS WITH DRY EYES', 1), ('YAKUZA FROGS, ONCE AGAIN', 4), ('SUBWAY WINDOWS', 1), ('TICKET INSPECTORS', 1), ('MEN WHO SHARED THEIR LUNCH', 1), ('THINGS IN HIS OWN HOUSE', 3), ('BOYS, AGE SEVEN', 1), ('GROCERIES, BY THE SHOT', 4), ('MEN WHO RETURNED THE CART', 1), ('THE WIND', 1)]; tot = sum(v for _, v in rows)
     im = ging(); d = ImageDraw.Draw(im); title(im, 'SPAGHETTI TALLY', W / 2, 345, 250, rot=-2); x0, x1 = S0 + 25, S1 - 25; box(im, (x0, 545, x1, 2180), w=12); d.text((x0 + 50, 578), 'TURNED INTO SPAGHETTI BY SHRIMP, THIS TIME', font=CI(46), fill=K); y = 660; h = 125
@@ -155,13 +155,13 @@ RES = [
  [('MR. FINLEY', 'Smoking Gun, Tunnel Vision', 'Is on fire. Says it is quite cozy. The whole street was free. He wanted the closest spot.', 'STILL LATE', ('13/03', .53, .82, .46)),
   ('THE TRACKSUIT CRABS', 'Smoking Gun', 'A family of four. There was no food. Then there was.', 'LUNCH', ('13/21', .34, .33, .44)),
   ('DRY EYE EEL', 'Smoking Gun', 'Only went to get his eye drops. They looked like a gun.', 'STILL DRY', ('13/26', .37, .23, .42)),
-  ('CHIEF EEL', 'Cleaning House, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/27', .56, .62, .46)),
+  ('CHIEF EEL', 'Cleaning House, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/26', .54, .74, .36)),
   ('THE YAKUZA FROGS', 'Shell Game, Tunnel Vision', 'Had a dream each, six bullets, and a permit. The permit was good until Tuesday.', "IT'S WEDNESDAY", ('14/07', .50, .53, .92)),
   ('NANA SUPLEX', 'Shell Game, Shelf Life', 'Got a naan from a frog. Buys spaghetti. Only when it is on sale.', 'VERY LIKED', ('14/13', .47, .785, .42))],
  [('THE BLIND CYCLOPS', 'Tunnel Vision', 'Speaks pastrami, and shares it. Had no distribution license.', 'UNLICENSED', ('15/33', .625, .42, .40)),
   ('THE SNAIL', 'Tunnel Vision', 'The fastest thing on the train. The cash machine is not his.', 'GO. GO. GO.', ('15/18', .81, .555, .32)),
   ('THE TICKET INSPECTOR', 'Tunnel Vision', 'Can read a sign. Pointed out that this was not the go-kart lane.', 'INTERRUPTED', ('15/29', .51, .51, .34)),
-  ("MR. FINLEY'S SON", 'Cleaning House', 'Seven. Owned a ball and a red tie.', "WE DON'T TALK ABOUT IT", ('16/21', .51, .725, .34)),
+  ("MR. FINLEY'S SON", 'Cleaning House', 'Seven. Owned a ball and a red tie.', "WE DON'T TALK ABOUT IT", ('16/20', .30, .405, .32)),
   ('THE MAN WITH THE CART', 'Shelf Life', 'Returned it. Was shot for it. It was the wind.', 'HE DID RETURN IT', ('17/30', .55, .50, .42)),
   ('SALANDRA', 'Cleaning House, Shelf Life, House Arrest', 'Married a husband. Kidnapped a chief to get her detective back.', 'KEEP SHOOTING', ('18/22', .20, .40, .36))]]
 def residents(key, head, L):
@@ -184,7 +184,7 @@ def thanks():
     para(im, 'The people in this book have been in trouble before, in short animated films. Scan the code and watch them do it.', 330, 850, 1478, CB(74), lead=1.32, align='center')
     q = qrcode.QRCode(border=2, box_size=20, error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data('https://youtube.com/playlist?list=PLNmQumVO6xuE'); q.make(fit=True); qi = q.make_image(fill_color='black', back_color='white').convert('RGB').resize((640, 640), Image.NEAREST)
     box(im, (709, 1360, 1429, 2080), w=12); im.paste(qi, (749, 1400)); d.text((W / 2, 2140), 'THE FILMS: YOUTUBE PLAYLIST', font=BANG(70), fill=K, anchor='mm', stroke_width=10, stroke_fill=WH)
-    for i, (a, t) in enumerate([(('13/28', .64, .27, .46), 'EEL'), (('14/33', .80, .545, .27), 'FROG'), (('16/25', .50, .715, .60), 'LOCAL')]):
+    for i, (a, t) in enumerate([(('13/28', .64, .27, .46), 'EEL'), (('14/33', .80, .545, .27), 'FROG'), (('16/24', .69, .70, .46), 'LOCAL')]):
         x = S0 + 40 + i * 610; pic(im, crop(*a, (540, 500)), (x, 2220)); box(im, (x, 2720, x + 540, 2830), w=10); d.text((x + 270, 2777), 'LEFTOVERS: ' + t, font=fit('LEFTOVERS: ' + t, BANG, 500, 62), fill=R, anchor='mm')
     save(im, 'thanks')
 
