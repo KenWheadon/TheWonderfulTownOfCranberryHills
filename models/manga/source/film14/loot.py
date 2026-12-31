@@ -111,5 +111,5 @@ def calendar(M,w=.5):
 def sticker(M,w=.3):
     """the price it had at the yard sale"""
     def dr(im,d,f):
-        r=(176,22,22); q=(28,28,34); d.rectangle((14,14,1186,686),outline=q,width=24); d.text((600,150),'YARD SALE',font=f(170,'ExtraBold'),fill=q,anchor='mm'); d.text((600,430),'HALF OFF',font=f(248,'ExtraBold'),fill=r,anchor='mm')
+        r=(176,22,22); q=(28,28,34); d.rectangle((14,14,1186,686),outline=q,width=24); d.text((600,150),'YARD SALE',font=f(170,'ExtraBold'),fill=q,anchor='mm'); d.text((600,430),'HALF OFF',font=f(205,'ExtraBold'),fill=r,anchor='mm')
     return sheet('permitsticker',1200,700,dr,M,w,'badgesticker')
