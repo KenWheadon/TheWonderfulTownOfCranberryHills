@@ -24,12 +24,13 @@ def held(s,k,side='Right',off=(0,0,0),turn=0,tilt=0):
 BLANK=None
 def light(s,k=1.):
     s.lamp((-1.5,-3.2,2.6),(-.5,1,.8),70*k,2.); s.lamp((2.5,-2.5,2.6),(1,1,.8),45*k,2.)
-def room(*G,bump=0,rug={},cab=1,vase=1,st=1,clock=(10,0),pic=1,table=0,sides='blr',ceil=1,door=0.,ends=0):
+def room(*G,bump=0,rug={},cab=1,vase=1,st=1,clock=(10,0),pic=1,table=0,jar=1,sides='blr',ceil=1,door=0.,ends=0):
     def fn(s):
         H.shellroom(sides,ceil,door); light(s)
         if rug is not None: H.rug(**{**dict(bump=bump,ends=ends),**rug})
         if cab: H.cabinet()
         if vase: H.vase()
+        if cab and jar: H.jar(Tr((-2.08,1.88,H.CZ)),gun=jar==2)
         if clock: H.clock(h=clock[0],mi=clock[1])
         if pic: H.picture(-3.05,1.85,.52,.66); H.picture(2.75,1.85,.70,.54)
         if st: H.stand(s=s)
