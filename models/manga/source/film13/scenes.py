@@ -1,5 +1,5 @@
-"""scenes.py : what stands where in SMOKING GUN. sc() puts a street, Mr. Finley (f), Shrimp Detective (s) and anything else together.
-Shrimp Detective is on the left. Mr. Finley comes from the right. Whoever is hit by accident is on the right too, so every bullet flies from left to right."""
+"""scenes.py : what stands where in SMOKING GUN. sc() puts a street, Mr. Finley (f), Shrimp Detective (s) and anything else together; room() is the office.
+Shrimp Detective is on the left. Mr. Finley always drives the same way round the block: past him to the left, and back from the right. Whoever is hit is on the right, so every bullet flies from left to right."""
 import bpy,math,random,json
 import numpy as np
 from mathutils import Vector as V,Matrix
@@ -14,13 +14,13 @@ BADGE=dict(at=(.05,.34,.16),dir=(-.3,.5,.8),palm=(0,-1,0),grip=20)
 CHIN=dict(at=(.02,.26,.30),dir=(-.5,.1,.9),palm=(0,-1,.1),grip=50)
 RUNR=dict(at=(.20,.30,.05),dir=(-.2,.6,.8),palm=(-1,0,0),grip=62); RUNL=dict(at=(.26,-.20,-.22),dir=(0,.8,-.4),palm=(-1,0,0),grip=62)
 FINZ=.96
-def fin(s,pose='drive',at=(1.6,1.9),yaw=-90,z=0,wind=(0,0,0),cig=1,size=.25,fire=1,tilt=(0,0),M=None,k=1.,noodle=0,n=9,seed=1,kart=1):
+def fin(s,pose='drive',at=(1.6,1.9),yaw=-90,z=0,wind=(0,0,0),cig=1,size=.30,fire=1,tilt=(0,0),M=None,k=1.,noodle=0,n=9,seed=1,kart=1):
     M=M if M is not None else Tr((*at,z))@Rz(yaw)@Rx(tilt[0])@Ry(tilt[1])@Matrix.Scale(k,4); a=T.guest('fin',pose,M); s.A['f']=a
-    a.d['yaw']=yaw+dict(glance=55,glancer=-55,left=24,right=-24).get(pose,0)*.8
+    a.d['yaw']=yaw+dict(glance=55,glancer=-55,left=24,right=-24,back=105,backt=105,backr=-105).get(pose,0)*.8
     if kart: a.kart=T.load('fin','kart_'+pose,M)
     a.lip=T.w_(a,'lip'); a.ld=M.to_3x3()@V(a.meta['lipd']); hd=T.w_(a,'head'); s.PT['head']=tuple(hd); s.PT['lip']=tuple(a.lip)
     if cig: s.PT['cig']=tuple(T.cig(a.lip,a.ld,k=1.7*k))
-    if fire: s.fires.append((hd+V((0,0,.03)),size*k,wind,n,seed))
+    if fire: s.fires.append((hd+V((0,0,.02)),size*k,wind,n,seed))
     return a
 def tracks(P,name='track'):
     """tyre marks along a line of points"""
@@ -47,7 +47,11 @@ def sc(st={},f=None,s=None,x=None):
     return fn
 SPOT=dict(x0=-3.3,x1=.15)
 spot=lambda S:(T.space(**SPOT),T.meter((-3.3,T.ROAD[1]+.35)))
-MEET=dict(at=(6,0),signs=((-5.6,'NO','PARKING'),(4.6,'NO','PARKING'),(9.5,'NO PARKING','HERE EITHER')),shift=1.5)
+def spots(S,n=5):
+    """his spot, and n more to the left of it. Every one of them is empty"""
+    for i in range(n+1): T.space(-3.3-3.35*i,.15-3.35*i); T.meter((-3.3-3.35*i,T.ROAD[1]+.35))
+WORK=(9.2,16.0); DOOR=(WORK[0]+WORK[1])/2
+MEET=dict(hole_=0,signs=(),shift=1.5,gaps=((-27.5,-20.5),(16.4,23.4)),work=WORK)      # one block: a side street at each end, the parking spaces on the left, his office on the right
 def bul(at,d=(1,0,0),k=.09,hot=0): return lambda S:(T.bullet(at,d,k,hot),S.PT.update(b0=tuple(at),b1=tuple(V(at)-V(d).normalized()*1.6),br=(at[0],at[1],at[2]+.22*k)))
 def extra(fn,*a,**k): return lambda S:fn(*a,**k)
 def mark(**k): return lambda S:S.PT.update(k)
@@ -63,71 +67,108 @@ def noodlecig(S,q=.5,L=.20,curl=1.,n=3):
         A.append(np.array(P))
     melt.tubes(A,.0050); S.PT['noodle']=tuple(o)
 def slurp(S,L=.05): noodlecig(S,0,L,.8,2)
-# ------------------------------------------------------------------ the crab family, in a line along the pavement
-CX=(3.1,5.05,6.75,8.05); CY=4.15
-CRABST=dict(at=(-1.5,0),shift=-6.6,signs=((1.2,'NO','PARKING'),(9.2,'NO','PARKING')))
-def family(S,mouths=(.0,0,0,0),shock=(),looks=None,who=('dad','mum','teen','kid'),skip=(),yaws=(35,-20,-25,-35)):
+def slurping(S,n=9,L=.55,wild=1.,seed=3,up=0.):
+    """noodles on their way into his mouth: they start together between his lips, fly out in front of him and whip about at the end"""
+    import melt; a=S.A['f']; d=a.ld.normalized(); up_=V((0,0,1)); sd=d.cross(up_).normalized(); B=V(a.lip)-d*.03; r=random.Random(seed); A=[]
+    for i in range(n):
+        th=2*pi*i/n; l=L*r.uniform(.62,1.1); s1,s2,ph=r.uniform(-1,1),r.uniform(-.7,1),r.uniform(0,6.28); P=[]
+        for j in range(60):
+            u=j/59; w=u**1.5*wild; P.append(np.array(B+(sd*math.cos(th)+up_*math.sin(th))*.013*(1-.4*u)+d*l*(u-.18*u*u)+sd*(s1*.20*w+.055*w*math.sin(ph+u*10))+up_*((s2*.16+up)*w-.34*l*u*u+.055*w*math.cos(ph+u*9))))
+        A.append(np.array(P))
+    melt.tubes(A,.0075); S.PT['noodle']=tuple(B); S.PT['nend']=tuple(V(A[0][-1]))
+# ------------------------------------------------------------------ the crab family. They come along the pavement from the right, and stop
+CX=(3.1,5.05,6.75,8.05); CY=4.15; WHO=('dad','mum','teen','kid')
+CRABST=dict(MEET)
+def walkers(x0=10.,step=1.75,phase=0.):
+    """the four of them on their way, dad in front"""
+    def g(S):
+        for i,k in enumerate(WHO): S.A[k]=T.crab(k,(x0+(0,1.85,3.45,4.65)[i],CY-.1),-62,mouth=0,lid=.45,dist=phase+.35*i+.2,wdir=(-.45,-.9),look=(x0-8,CY-1.5,1.2))
+    return g
+def family(S,mouths=(.0,0,0,0),shock=(),looks=None,who=WHO,skip=(),yaws=(35,-20,-25,-35)):
     for i,k in enumerate(who):
         if k in skip: continue
         lk=(looks or {}).get(k,(CX[0],CY-1.2,1.5) if i else (CX[2],CY-1.8,.9)); sh=k in shock
         S.A[k]=T.crab(k,(CX[i],CY),yaws[i],mouth=1. if sh else mouths[i],lid=0. if sh else .45,look=lk,brow=-1 if sh else 0,**(dict(l=dict(q=(.62,-.25,1.15),d=(.3,-.2,1),open=1),r=dict(q=(-.62,-.25,1.15),d=(-.3,-.2,1),open=1)) if sh else {}))
-def crabpile(S,i,k=1.,eyes=1):
-    who=('dad','mum','teen','kid')[i]; s_=T.FAM[who]['s']; r=.36*s_*k; h=.30*s_*k; PK.pile((CX[i],CY),r,h,int(300+160*s_),.0115*max(.75,s_/1.4),3 if i<3 else 1,seed=3+i,floor=.14)
-    if eyes: T.eyes_on([(CX[i]+x*.12*s_,CY-.10*s_,.14+h+.13*s_) for x in(-1,1)],.058*s_,gaze=(0,-1,.05) if i else (.25,-1,0),stalk=.16*s_,lid=.12)
-    S.A['p%d'%i]=T.Doll([],(CX[i],CY-.2,.14+h*.7))
+def crabpile(S,i,k=1.,l=None,r=None,look=None,lid=.45,yaw=None):
+    """a heap of spaghetti that has kept its eye stalks and its little pincers: the crab's own ones, on the noodles"""
+    who=WHO[i]; s_=T.FAM[who]['s']; R_=.38*s_*k; h=.30*s_*k; PK.pile((CX[i],CY),R_,h,int(300+160*s_),.0115*max(.75,s_/1.4),3 if i<3 else 1,seed=3+i,floor=.14)
+    z=.14+h-.78*s_; zq=lambda w:(w-z)/s_; lo=.14+h*.62; a=T.crab(who,(CX[i],CY),(8,-6,-10,-14)[i] if yaw is None else yaw,z=z,mouth=0,lid=lid,look=look or (CX[i]-.6,CY-3.,.9),l=l or dict(q=(.40,-.34,zq(lo+.10*s_)),d=(.55,-.45,.75),open=.55),r=r or dict(q=(-.42,-.34,zq(lo+.06*s_)),d=(-.60,-.45,.65),open=.55))
+    import bmesh
+    for n,p in a.crab.P.items():
+        o=p['o']
+        if n in('eyes','iris','pupil'): continue
+        if n!='chitin': o.hide_render=True; continue
+        b=bmesh.new(); b.from_mesh(o.data); b.verts.ensure_lookup_table(); c0=8*126; c1=c0+2*a.crab.cn+2*144; c2=c1+4*96+2*60; bmesh.ops.delete(b,geom=[v for v in b.verts if v.index<c0 or c1<=v.index<c2],context='VERTS'); b.to_mesh(o.data); b.free()
+    a._m=V((CX[i],CY-.25,.14+h*.75)); S.A['p%d'%i]=a; S.PT['e%d'%i]=tuple(a.crab.eye_w[0]); return a
+def piles(S,**k): return [crabpile(S,i,**k) for i in range(4)]
+def eating(S):
+    """dad helps himself to the heap next to him"""
+    import melt; s_=T.FAM['dad']['s']; z=.14+.30*s_-.78*s_; tip=V((CX[1]-.42,CY-.42,.74)); a=crabpile(S,0,l=dict(p=tuple(tip),d=(.8,-.15,-.35),open=.35),look=(CX[1],CY-.3,.4),lid=.3,yaw=18); [crabpile(S,i) for i in(1,2,3)]
+    A=[]; r=random.Random(4); M_=V((CX[0]+.10,CY-.52,.50)); g=V(a.crab.grip('l'))
+    for i in range(11):
+        o=V((r.uniform(-.05,.05),r.uniform(-.05,.05),r.uniform(-.04,.04))); e=V((CX[1]-.30+r.uniform(-.1,.12),CY-.36+r.uniform(-.08,.08),.36)); mid=g+o; P=[]
+        for j in range(30): u=j/29; P.append(np.array(e*(1-u)**2+2*u*(1-u)*(mid+V((-.05,0,.22)))+u*u*(mid+V((-.05,0,.0)))))
+        for j in range(1,36): u=j/35; q=mid+V((-.05,0,0)); c=(q+M_)/2-V((0,.10,.16+.02*i)); P.append(np.array(q*(1-u)**2+2*u*(1-u)*c+u*u*(M_+o*.7)))
+        A.append(np.array(P))
+    melt.tubes(A,.013); S.PT['bite']=tuple(M_)
+def halves(S,f): S.half=getattr(S,'half',None) or []; S.half.append(f)
 def crabhalf(who='dad',cut=.95,away=(1,.1,.2)):
     def g(S):
-        import melt; bpy.context.view_layer.update(); a=S.A[who]; at=a.d['at']; s_=a.s; S.PT['hit']=(at[0]-.5*s_,at[1]-.15,cut); O=list(a.p.parts.values())
-        S.half=lambda R:melt.melt(R,O,melt.below(cut),(at[0]-.40*s_,at[1]-.15,cut),away,n=460,fly=110,fl=(.4,1.2),floor=.14,rad=.0145)
+        import melt; bpy.context.view_layer.update(); a=S.A[who]; at=a.d['at']; s_=a.s; S.PT['hit_'+who]=S.PT['hit']=(at[0]-.5*s_,at[1]-.15,cut); O=list(a.p.parts.values())
+        halves(S,lambda R:melt.melt(R,O,melt.below(cut),(at[0]-.40*s_,at[1]-.15,cut),away,n=460,fly=110,fl=(.4,1.2),floor=.14,rad=.0145))
     return g
-# ------------------------------------------------------------------ Dry Eye Eel at the corner
-EX=(3.4,4.15)
-EELST=dict(at=(-1.5,0),shift=2.0,signs=((6.4,'NO','PARKING'),(0.9,'NO','PARKING')))
-def eel(pose='stand',yaw=-25,at=EX,drops=1,dropk=1.,fall=0):
+# ------------------------------------------------------------------ the office. Its floor is z=0; the street door is in the left wall
+def room(S,marks=1,desk=1):
+    c=T.cube; W0,W1,B,H=-4.6,6.4,3.6,3.1
+    T.sheet(W0,-7,W1,B,0,'TnWalk','ground'); c(((W0+W1)/2,B+.1,H/2),(W1-W0,.2,H),'TnWall','wall',bevel=0); c(((W0+W1)/2,B-.02,.09),(W1-W0,.06,.18),'PkG','skirt',bevel=0); c(((W0+W1)/2,-1.5,H+.05),(W1-W0,11,.1),'TnTrim','ceil',bevel=0)
+    for y0,y1 in((-7,-1.35),(1.35,B)): c((W0-.1,(y0+y1)/2,H/2),(.2,y1-y0,H),'TnWall','wall',bevel=0)
+    c((W0-.1,0,H-.25),(.2,2.7,.5),'TnWall','wall',bevel=0); [c((W0,s*1.39,1.3),(.26,.10,2.6),'PkG','jamb',bevel=0) for s in(-1,1)]; c((W1+.1,-1.7,H/2),(.2,10.6,H),'TnWall','wall',bevel=0)
+    for x in(-2.9,.55,4.6): c((x,B-.03,1.75),(1.5,.08,1.3),'TnTrim','winf',bevel=.01); c((x,B-.08,1.75),(1.34,.08,1.14),'PkPaper','win',bevel=0); [c((x,B-.13,1.25+.115*i),(1.36,.05,.045),'PkS','blind',bevel=0) for i in range(10)]
+    if desk:
+        def dk(x,y,k=1):
+            c((x,y,.74),(1.6,.78,.06),'PkS','desk',bevel=.01); [c((x+s*.72,y,.36),(.08,.70,.72),'PkG','leg',bevel=0) for s in(-1,1)]; c((x+.25,y+.12,1.10),(.58,.06,.40),'PkK','mon',bevel=.02); c((x+.25,y+.12,.83),(.08,.06,.16),'PkK','mon',bevel=0); c((x+.25,y-.18,.785),(.46,.16,.03),'PkG','keys',bevel=.01); c((x-.45,y-.05,.80),(.30,.36,.07),'PkPaper','paper',bevel=0)
+        dk(-1.1,2.75); dk(2.35,2.75); dk(5.2,2.75)
+        c((3.95,3.25,.55),(.36,.36,1.1),'PkW','cooler',bevel=.03); T.ball((3.95,3.25,1.32),(.34,.34,.48),'PkS','bottle')
+    for o in bpy.data.objects:      # the sun shines in as if there were no walls
+        if o.name.startswith(('wall','ceil')): o.visible_shadow=False
+    if marks: tracks(smooth_([(-7.5,.0),(-4.8,.0),(-3.,-.05),(-1.,-.30),(1.2,-.35),(3.4,-.10),(6.3,.0)])); licks(S,[(-2.4,-.75,.08),(.15,.35,.08),(2.9,.55,.08)],.10)
+def smooth_(P):
+    import panels; return panels.smooth(P)
+EX=(1.55,1.35)
+def eel(pose='stand',yaw=-72,at=None,drops=1,dropk=1.,fall=0,z=0.):
     def g(S):
-        a=T.guest('eel',pose,Tr((*at,.14))@Rz(yaw)); S.A['e']=a; ey=T.w_(a,'eyes') if 0 else [a.M@V(q) for q in a.meta['eyes']]; S.PT['eye']=tuple(ey[1])
-        if pose=='drops' and drops:
-            g_=T.w_(a,'gripr')+a.M.to_3x3()@V((-.03,-.01,.055)); tip=ey[1]+a.M.to_3x3()@V((.0,-.022,.052)); d=(tip-g_).normalized(); T.dropper(tip,d,max(.6,(tip-g_).length/.155)); T.drop(tip+V((0,0,-.020-fall)),.013*dropk)
+        p_=at or EX; a=T.guest('eel',pose,Tr((*p_,z))@Rz(yaw)); S.A['e']=a; ey=[a.M@V(q) for q in a.meta['eyes']]; S.PT['eye']=tuple(ey[1]); R3=a.M.to_3x3(); g_=T.w_(a,'gripr'); S.PT['hand']=tuple(g_)
+        if pose=='draw': d=(R3@V((-.10,-1,.10))).normalized(); T.dropper(g_+d*.115+V((0,0,.012)),d,1.25)      # held like a gun: the black rubber top in his fist, the glass at us
     return g
-def eelhalf(cut=1.15):
+def eelhalf(cut=1.20):
     def g(S):
-        import melt; bpy.context.view_layer.update(); a=S.A['e']; S.PT['hit']=(EX[0]-.20,EX[1]-.12,cut); O=list(a.p.parts.values())
-        S.half=lambda R:melt.melt(R,O,melt.below(cut),(EX[0]-.15,EX[1]-.12,cut),(1,-.1,.2),n=460,fly=100,fl=(.35,1.1),floor=.14)
+        import melt; bpy.context.view_layer.update(); a=S.A['e']; S.PT['hit']=(EX[0]-.18,EX[1]-.10,cut); O=list(a.p.parts.values())
+        halves(S,lambda R:melt.melt(R,O,melt.below(cut),(EX[0]-.15,EX[1]-.12,cut),(1,-.1,.2),n=460,fly=100,fl=(.35,1.1),floor=0.))
     return g
-def eelpile(S,dr=None):
-    PK.pile(EX,.62,.42,620,.0125,5,seed=8,floor=.14); T.eyes_on([(EX[0]+x*.13,EX[1]-.16,.14+.42+.16) for x in(-1,1)],.105,gaze=(0,-1,.12),lid=.10)
-    S.A['e']=T.Doll([],(EX[0],EX[1]-.4,.45)); S.PT['eye']=(EX[0]-.13,EX[1]-.2,.72)
-    if dr is not None: T.drop((EX[0]+.42,EX[1]-.30,.62+dr),.030)
-# ------------------------------------------------------------------ Manhole Man. His own metres, times 1.5, from the manhole at (0,0)
-MH=(0,0)
-def man(up=.9,facing=(-.35,-1,0),look=(-3,-3,1.6),face={},lean=(0,0),hands=None,lid=1,at=MH,head=(0,0,0)):
-    """up: how far his waist is above the road"""
+def eelpile(S,drop=1,at=None):
+    x,y=at or EX; PK.pile((x,y),.62,.42,620,.0125,5,seed=8,floor=0.); T.eyes_on([(x+u*.13,y-.16,.42+.16) for u in(-1,1)],.105,gaze=(-.35,-1,.12),lid=.10); S.A['e']=T.Doll([],(x,y-.4,.32)); S.PT['eye']=(x-.13,y-.2,.58)
+    if drop: T.dropper((x-1.0,y-.52,.045),(-.93,-.30,0.),3.0)
+# ------------------------------------------------------------------ Shrimp Detective's hands: the open gun, the eye drops
+OWN=('hand',)
+def opengun(n,own=1):
+    """the revolver in his right hand with its cylinder out to the side. n: how many of the six chambers have a bullet in them. The camera looks over the grip"""
     def g(S):
-        x,y=lean; C=[(0,.0,-6),(0,0,-4),(0,0,-2.2),(0,0,-1.),(x*.15,y*.15,-.3+up*.3),(x*.6,y*.6,up*.7),(x,y,up)]
-        S.A['m']=T.snake(S,C,facing,look,face=face,lid=lid,at=at,hands=hands); S.PT['top']=tuple(S.A['m'].top)
+        import shrimp as S_; a=S.A['s']; M=S_.gun_matrix(a,0); o,c=S_.revolver(open_=True); o.name='revolver'; c.name='revolver_cyl'; o.matrix_world=M; C=M@Tr((-.052,-.070,.060)); c.matrix_world=C; S.gunM=M; S.cyl=C; S.PT['cyl']=tuple(C.translation)
+        P=root_('revolver_rounds',C)
+        if own:
+            for q_,ob in a.p.parts.items():
+                if not q_.startswith(OWN): ob.hide_render=True      # we look with his eyes: his own head is not in the picture
+        for i in range(6):
+            q=pi/3*i+pi/6; at=(.0145*math.cos(q),.0268,.0145*math.sin(q)); full=(i<n); r=T.rods([(V(at)-V((0,.003,0)),V(at)+V((0,.0012 if full else .0006,0)),.0058)],'PkBul' if full else 'PkK','revolver_r',24,P)
+            if full: T.rods([(V(at),V(at)+V((0,.0020,0)),.0021)],'PkK','revolver_r',16,P)
     return g
-OPEN=(((.46,-.12,.98) if 0 else (.44,-.30,1.10),(.6,-.4,.5),(0,-.4,1),8),((-.44,-.30,1.10),(-.6,-.4,.5),(0,-.4,1),8))
-def grate(M,k=1.0): return lambda S:(T.cover(M,k),S.PT.update(g0=tuple(M.translation),gr=tuple(M@V((.5*k,0,0)))))
-def going(S,part=.0):
-    """he has left the hole and goes after his hat, and goes, and goes"""
-    P=[(0,0,-1.2),(0.02,0,-.35),(.15,-.02,.10),(.55,-.10,.17),(1.1,.10,.17),(1.8,.42,.17),(2.6,.35,.17),(3.3,-.05,.17),(3.95,-.30,.20),(4.35,-.28,.46),(4.5,-.20,.85)]
-    S.A['m']=T.snake(S,P,(1,-.1,0),(9,-.3,.4),lid=0,at=MH,hands=(((.30,-.55,1.25),(.1,-1,.1),(0,0,-1),6),((-.25,-.60,1.32),(0,-1,.2),(0,0,-1),6)),face=dict(frown=.8,aa=.4))
-def tailout(S):
-    P=[(.02,0,.42),(.18,0,.52),(.50,-.03,.42),(.95,-.06,.20),(1.6,.1,.17),(2.4,.3,.17),(3.4,.2,.17),(4.6,-.1,.17),(5.8,-.2,.17),(6.6,-.2,.30),(7.0,-.2,.75)]
-    S.A['m']=T.snake(S,P,(1,-.1,0),(14,-.3,.4),lid=0,at=MH,shoe_=100)
-HOLE=dict(at=(0,0),lid=0,shift=-2.4,signs=((-4.6,'NO','PARKING'),(3.2,'NO','PARKING')))
-HOLEL=dict(HOLE,lid=1)
-def plunge(S,z=.62,t=78):
-    M=Tr((0,-.0,z))@Rz(-90)@Rx(t)@Matrix.Scale(.93,4)@Tr((0,.30,-.35)); fin(S,'fall',M=M,wind=(.25,0,.6),cig=0,size=.33,n=11)
-# ------------------------------------------------------------------ the end: from the bottom, looking up
-def frombelow(S):
-    """the round of daylight over the manhole, and two heads over its edge"""
-    S.fires=[]; T.street(at=(0,0),lid=0,signs=(),dash=0,houses=0); bpy.data.objects['holewall'].hide_render=True
-    shr(S,at=(-.86,.10),yaw=88,look=(0,0,-3),f='calm',lean=(34,0),L=dict(at=(.16,.26,-.40),dir=(0,.3,-1),palm=(0,-1,0),grip=20),R=dict(at=(.16,.26,-.40),dir=(0,.3,-1),palm=(0,-1,0),grip=20)); standing((0,0,-3),{},(-.52,-.06))(S)
-
-def standing(look,face={},lean=(0,0)):
-    """he is out of the hole: his body lies on the road and he stands up at the end of it"""
-    def g(S):
-        x,y=lean; P=[(3.4,.9,.17),(2.7,.75,.17),(2.0,.95,.17),(1.35,.75,.17),(.95,.42,.17),(.78,.18,.24),(.76,.10,.50),(.76+x*.6,.08+y*.6,.72),(.76+x,.06+y,.98)]
-        S.A['m']=T.snake(S,[(a/1.5*1.5,b,c_/1.5*1.) for a,b,c_ in P],(-.8,-.7,0),look,k=1.35,face=face,lid=1,at=(.25,.15))
-    return g
+def root_(n,M): return T.root(n,M)
+def eyeat(S,s=1):
+    """where his eye is: s 1 or -1"""
+    bpy.context.view_layer.update(); a=S.A['s']; o=a.p.parts['eye%d'%s]; e=o.evaluated_get(bpy.context.evaluated_depsgraph_get()); return sum((e.matrix_world@v.co for v in e.data.vertices),V((0,0,0)))/len(e.data.vertices)
+def dropin(S,k=1.0):
+    """the eye drops, from his right hand down to his own eye"""
+    g=S.A['s'].grip('Right',0).translation; e=eyeat(S,1); tip=e+V((-.02,-.01,.115)); d=(tip-g).normalized(); T.dropper(tip,d,max(.8,(tip-g).length/.155)); T.drop(e+V((0,0,.062)),.013*k); S.PT['eye']=tuple(e); S.PT['eye2']=tuple(eyeat(S,-1))
+def holdrop(S):
+    g=S.A['s'].grip('Right',0).translation; d=V((.25,-.10,.9)).normalized(); T.dropper(g+d*.30,d,1.6); T.drop(g+d*.335,.012)
+def eyes(S): S.PT.update(eye=tuple(eyeat(S,-1)),eye2=tuple(eyeat(S,1)))

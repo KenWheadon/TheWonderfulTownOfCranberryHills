@@ -10,8 +10,8 @@ The creator's ideas for the third Shrimp Detective volume, in the creator's own 
 
 > An idea for the first chapter of Volume 3 would be shrimp detective meeting fish-headed businessman on fire and trying to arrest him for the fact that he's on fire, but whenever he shoots a fish-headed businessman, the bullet either like gets burnt up by the fire before it can hurt him, it hits a cigarette, which turns the cigarette to spaghetti but not him, or he's just too fast. Fish-head businessman on fire is just too fast in his go-kart and just like zooms around the bullets. So it's like a cat and mouse chase. He ends up by accident shooting the crab in a tracksuit and his entire family. He ends up shooting dry-eyed eel, and he also ends up shooting the sewer grate off of the sewer grate snake guy.
 
-- **Cast:** Shrimp Detective, Mr. Finley, the Tracksuit Crab and his family, Dry Eye Eel, Manhole Man. All of them exist already.
-- **State:** the [script and rough pages](smoking-gun-chapter-13-rough.pdf) are waiting for notes. Working title: Smoking Gun. Code: [`source/film13`](source/film13/HANDOFF.md).
+- **Cast:** Shrimp Detective, Mr. Finley, the Tracksuit Crab and his family, Dry Eye Eel. All of them exist already. Manhole Man left the chapter with Ken's notes of December 31.
+- **State:** redrawn to [Ken's notes of December 31](book-3/REVIEW-NOTES.md), which replace the story above where they differ: the [script and rough pages](smoking-gun-chapter-13-rough.pdf). Working title: Smoking Gun. Code: [`source/film13`](source/film13/HANDOFF.md).
 
 ## Chapter 2: the Yakuza frogs want his bullets
 

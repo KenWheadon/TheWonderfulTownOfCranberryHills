@@ -12,7 +12,7 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 2 | Copyright and credits, as a parking ticket | draft; the dedication is open, for Ken's words; check the year before print |
 | 3 | Contents | fills itself from `plan.py` |
 | 4 | Splash: the town in front of the subway | rough picture, `print-art/welcome.png` |
-| 5-40 | Ch 13 Smoking Gun, 36 pages | rough |
+| 5-40 | Ch 13 Smoking Gun, 36 pages | rough, redrawn to Ken's notes of December 31, 2026 |
 | 41-82 | Ch 14 Shell Game, 42 pages | rough |
 | 83-120 | Ch 15 Tunnel Vision, 38 pages | rough |
 | 121-150 | Ch 16 House Special, 30 pages | rough |
@@ -29,6 +29,9 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 All the jokes on these pages are drafts. No chapter has an end note to take out.
 
 ## Open
+
+- **Smoking Gun is revised.** Mr. Finley's striped suit, grey kart and new fire are in chapters 13, 15 and 18 and in both pictures of pages 1 and 4. The other notes in [REVIEW-NOTES.md](REVIEW-NOTES.md) are open, also those about the subtitle and the pages with the descent on them.
+- Manhole Man left the residents page with chapter 13; Chief Eel has his place, a draft.
 
 - **No bonus comic.** Volume 1 has Fresh Pasta and Volume 2 has Farty Boys; nothing is chosen for this one. It goes after the tally.
 - No ads, line-up or teaser, and no cover wrap.

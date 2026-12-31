@@ -20,7 +20,7 @@ def seq(*F):
     return fn
 def marks(bpy,R): R.PT.update({k:v for k,v in R.S.PT.items() if k!='gun'})
 def fire(bpy,R):
-    import subway as T; bpy.context.view_layer.update(); [T.flames(R,at,size,wind,seed,n) for at,size,wind,n,seed in getattr(R.S,'fires',())]
+    import subway as T; bpy.context.view_layer.update(); [T.flames(R,at,size,wind,seed,n=n) for at,size,wind,n,seed in getattr(R.S,'fires',())]
 def p(id,scene,at=(0,-4,1.5),look=(0,0,1.5),lens=35,fn=None,cam=None,tilt=0,loc=1,**k):
     P[id]=dict(s='X',t=0.,set={**dict(scene=scene,cam=dict(at=at,look=look,lens=lens,tilt=tilt,loc=loc)),**k.pop('set',{})},fn=seq(*[f for f in(cam,marks,fire,fn) if f]),**k); return id
 PAGES=[]
