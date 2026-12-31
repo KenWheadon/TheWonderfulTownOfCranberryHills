@@ -104,7 +104,7 @@ def splash():
 
 # ---------------------------------------------------------------- case reports
 CASES = {
- 13: dict(art=('13/24', .45, .785, .335), crime='Arson. The victim did it to himself.', suspects='One man, on fire. He wanted the closest spot.', result='Four crabs and an eel. The man is at work.', note='He drove inside?', stamp='PARKED'),
+ 13: dict(art=('13/24', .45, .742, .335), crime='Arson. The victim did it to himself.', suspects='One man, on fire. He wanted the closest spot.', result='Four crabs and an eel. The man is at work.', note='He drove inside?', stamp='PARKED'),
  14: dict(art=('14/33', .5, .46, .56), crime='Six stolen bullets. One expired permit.', suspects='Four frogs. They looked everywhere else.', result='Four frogs, spaghetti once again. It was the gun.', note='He bought a gun at a yard sale?', stamp='WEDNESDAY'),
  15: dict(art=('15/20', .27, .50, .56), crime="All of them, right behind him.", suspects='A man in the window. Trench coat. Shifty eyes.', result='He shot the window. And two witnesses.', note='He never paid the coin.', stamp='TOO DARK'),
  16: dict(art=('16/31', .50, .66, .44), crime='Destruction of private property, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='Dinner at six.', note='I had seconds.', stamp='LOCAL'),
