@@ -249,5 +249,5 @@ L={
 '18d':[jp((.10,.40),'ドサッ',130)],
 }
 from trim import at as AT
-def cover(C): C.sfx(AT(1000,330),'HOUSE ARREST',360,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(AT(1000,585),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(AT(90,2620),'CHAPTER 18',size=74,dark=True)
+def cover(C): C.sfx(AT(1000,330),'HOUSE ARREST',332,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(AT(1000,585),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(AT(90,2620),'CHAPTER 18',size=74,dark=True)
 FX={'00':[cover]}
