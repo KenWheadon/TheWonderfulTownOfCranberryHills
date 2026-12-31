@@ -90,7 +90,8 @@ def goods(what,shot='',openegg=0):
     if what=='eggs': F=(lambda q:SH.eggs(q,12,.95),lambda q:SH.value13((q[0]-.10,q[1]-.06,q[2]),extra='x' not in shot))
     if what=='spag': F=(lambda q:SH.spagbox(q,.95),lambda q:SH.spagbox(q,1.,big=1))
     for i,(q,t) in enumerate(((A_,a),(B_,b))):
-        if 'ab'[i] in shot: SH.onshelf(q[0],Z2,w=.20 if i else .16,h=.17 if i else .13,n=90,seed=3+i,floorpile=.34)
+        if 'AB'[i] in shot: pass      # already in his cart
+        elif 'ab'[i] in shot: SH.onshelf(q[0],Z2,w=.20 if i else .16,h=.17 if i else .13,n=90,seed=3+i,floorpile=.34)
         else: F[i](q)
         SH.tag((q[0],TY,Z2-.155),*t,w=.42)
 def aisle(what='ketchup',shot='',h={},t=None,n=None,g=None,extra=None,seed=2,both=1,openegg=0,sign=1):
@@ -105,13 +106,13 @@ def aisle(what='ketchup',shot='',h={},t=None,n=None,g=None,extra=None,seed=2,bot
         if g is not None: one(s,'g','guard',**g)
         if extra: extra(s)
     return f
-def beans(h={},t=None,whole=1,extra=None,g=None):
+def beans(h={},t=None,whole=1,extra=None,g=None,sign=1):
     """the pyramid of cans. It stands at the right"""
     @env(**SHOP)
     def f(s):
         SH.floor(); SH.shelves(-7,7,4,y=2.6)
         if whole==2: SH.heap((.55,.45),1.1,1.0,900,9,7,.0125); SH.pyramid(4,(SH.PX,SH.PY+.35)); r=random.Random(6); [SH.can((r.uniform(-.7,1.8),r.uniform(-.9,.2),r.uniform(.5,2.5)),'ShR' if i%2 else 'ShW',1.6).__setattr__('rotation_euler',(r.uniform(-1.4,1.4),r.uniform(-1.4,1.4),0)) for i in range(11)]; PK.splash((.4,.0,1.1),80,(.4,1.3),(.1,1.),4,.0135)
-        elif whole: SH.pyramid(8); SH.bogo((SH.PX,SH.PY,3.50))
+        elif whole: SH.pyramid(8); SH.bogo((SH.PX,SH.PY,3.50)) if sign else None
         if h is not None: him(s,**{**dict(at=(-1.35,-.25),yaw=70,look=(.4,.3,1.6)),**h})
         if t is not None: one(s,'t','todd',**{**dict(at=(2.15,-.25),yaw=-70,look=(-1.35,-.2,1.6)),**t})
         if extra: extra(s)
@@ -122,28 +123,28 @@ def noodlesin(k='h',load=.3,n=60):
     def f(s):
         import melt; a=s.A[k]; q=[a.grip(S,0).translation for S in('Right','Left')]; c=(q[0]+q[1])/2; rg=np.random.default_rng(4); A=[]; u=np.linspace(0,1,36)
         for i in range(n):
-            p=np.array(q[0].lerp(q[1],rg.uniform(-.1,1.1)))+rg.normal(0,.03,3); l=rg.uniform(.15,.45); w=rg.uniform(-.14,.14); A.append(np.stack([p[0]+w*np.sin(u*3.1)+.03*np.sin(u*9+i),p[1]+.09*np.cos(u*3.1+i),p[2]+.07*np.sin(u*3.1)-l*u**1.4],1))
+            p=np.array(q[0].lerp(q[1],rg.uniform(-.1,1.1)))+rg.normal(0,.03,3)+[.10,0,0]; l=rg.uniform(.15,.45); w=rg.uniform(-.14,.14); A.append(np.stack([p[0]+w*np.sin(u*3.1)+.03*np.sin(u*9+i),p[1]+.09*np.cos(u*3.1+i),p[2]+.07*np.sin(u*3.1)-l*u**1.4],1))
         melt.tubes(A,.0115)
     return f
 LIFT=H((.12,.42,-.02),(-.2,.9,.1),(0,0,1),24)
 @env(**SHOP)
 def signscene2(s):
     """Todd, and the sign that settles it"""
-    SH.floor(); SH.shelves(-7,7,4,y=1.6); SH.paysign((.22,.30),k=1.10); one(s,'t','todd',(-.86,.10),35,look=(.1,-2.6,1.5),face='bored',R=H((.30,.42,.16),(-1,.45,.05),(0,0,1),62,point=1),L=H((-.12,.46,.12),(-1,.25,.05),(0,1,0),62,point=1))
+    SH.floor(); SH.shelves(-7,7,4,y=1.6); SH.paysign((.22,.30),k=1.10); one(s,'t','todd',(-.84,.12),12,look=(-.1,-2.6,1.5),face='bored',L=H((.40,.20,.06),(1,.15,.20),(0,1,0),62,(.2,-.4,-1),point=1))
 @env(**SHOP)
 def beanwoman(s):
     import beanlady as BL
-    SH.floor(); SH.shelves(-7,7,4,y=2.6); BL.bigcan((0,0),-8); one(s,'b','beans',(0,0),-14,look=(-2.4,-1.2,1.6),face='talk',R=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4),L=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4)); PY_=SH.PY; SH.pyramid(8,(1.95,1.2))
+    SH.floor(); SH.shelves(-7,7,4,y=2.6); BL.bigcan((0,0),-8); one(s,'b','beans',(0,0),-14,look=(-1.1,-3,1.45),face='talk',R=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4),L=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4)); PY_=SH.PY; SH.pyramid(8,(1.95,1.2))
 def eggsin(s):
     """the dozen that is left goes into the cart as well"""
-    SH.eggs((-1.02,-.44,1.13),12,.95)
+    g=SH.eggs((0,0,0),12,.95); g.matrix_world=Tr((.10,.02,1.14))@Rx(24)@Matrix.Scale(.95,4)
 def radio(s):
     G=s.A['g'].grip('Right',0).translation; g=PK.root('radio',Tr(G+V((0,-.02,.05)))@Rz(-30)); cube((0,0,0),(.065,.04,.15),'PkK','radiob',g,bevel=.008); rods([((.02,0,.07),(.02,0,.19),.007)],'PkK','radioa',8,g)
 def volley(to,n=9,k=.17):
     """one bullet behind the other, all the way from the gun to the beans"""
     def f(s):
         g=V(s.PT['gun']); q=V(to); r=random.Random(5)
-        for i in range(n): p=g.lerp(q,.12+.85*i/(n-1)); T.bullet((p.x,p.y+r.uniform(-.05,.05),p.z+r.uniform(-.07,.07)),tuple((q-g).normalized()),k,0)
+        for i in range(n): p=g.lerp(q,.12+.85*i/(n-1)); SH.bul((p.x,p.y+r.uniform(-.05,.05),p.z+r.uniform(-.07,.07)),tuple((q-g).normalized()),k,0)
         s.PT['hit']=tuple(q)
     return f
 def reload(side=1,n=46,look=None,big=1):
@@ -151,7 +152,7 @@ def reload(side=1,n=46,look=None,big=1):
     @env(**SHOP)
     def f(s):
         SH.floor(); SH.shelves(-7,7,4,y=2.6); him(s,at=(0,0),yaw=20*side,look=look or (.1,-.8,1.1),face='slit',R=H((.10,.40,.02),(-.2,.8,.6),(-1,0,0),62),L=H((.06,.40,.30),(-.4,.5,-.6),(0,0,-1),30)); s.shoot('h'); g=V(s.PT['gun']); L_=s.A['h'].grip('Left',0).translation; r=random.Random(3*side+7)
-        for i in range(n): t=r.random(); p=L_.lerp(V((L_.x,L_.y,.1)),t); T.bullet((p.x+r.gauss(0,.05+.30*t),p.y+r.gauss(0,.04+.16*t),p.z+r.uniform(-.04,.04)),tuple(V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-1,1))).normalized()),.105*big,0)
+        for i in range(n): t=r.random(); p=L_.lerp(V((L_.x,L_.y,.1)),t); SH.bul((p.x+r.gauss(0,.05+.30*t),p.y+r.gauss(0,.04+.16*t),p.z+r.uniform(-.04,.04)),tuple(V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-1,1))).normalized()),.105*big,0)
         SH.bullets((L_.x,L_.y-.1,0),150,.75,.105*big)
     return f
 def wave(s):
@@ -175,7 +176,7 @@ def till(t={},n={},load=1.,half=1):
     """the checkout: Todd behind it, Nana and her cart in front"""
     @env(**SHOP)
     def f(s):
-        SH.floor(); SH.shelves(-7,7,8,y=3.6); cube((1.15,.30,.45),(1.0,1.9,.90),'ShL','counter',bevel=.02); cube((1.15,.30,.92),(1.06,1.96,.05),'ShK','belt_',bevel=.01); cube((1.30,-.35,1.10),(.40,.36,.30),'ShG','till',bevel=.03); cube((1.16,-.35,1.38),(.05,.34,.22),'PkPaper','tscreen',bevel=.01); SH.hang(('1','CHECKOUT'),(1.2,.9,2.75)); SH.tag((-.28,-.56,.70),'SPAGHETTI, ALL OF IT',"-50%","JUST GO",w=.52,yaw=-6) if half else None
+        SH.floor(); SH.shelves(-7,7,8,y=3.6); cube((1.15,.30,.45),(1.0,1.9,.90),'ShL','counter',bevel=.02); cube((1.15,.30,.92),(1.06,1.96,.05),'ShK','belt_',bevel=.01); cube((1.30,-.35,1.10),(.40,.36,.30),'ShG','till',bevel=.03); cube((1.16,-.35,1.38),(.05,.34,.22),'PkPaper','tscreen',bevel=.01); SH.tag((-.28,-.56,.70),'SPAGHETTI, ALL OF IT',"-50%","JUST GO",w=.52,yaw=-6) if half else None
         one(s,'t','todd',**{**dict(at=(2.05,.0),yaw=-80,look=(-.3,.2,1.0)),**t}); push(s,'n','nana',**{**dict(at=(-1.05,-.05),yaw=80,look=(2.,.0,1.55),hz=1.02,far=.34,load=load),**n})
     return f
 # ------------------------------------------------------------------ the parking lot

@@ -15,7 +15,7 @@ def beanlady():
     return h
 def bigcan(at,yaw=0,seed=1):
     import random
-    g=root('can_r',Tr((*at,0))@PK.Rz(yaw)); r=RC; base.lathe([(0,.01),(r,.0),(r+.012,.015),(r,.035),(r,HC-.03),(r+.012,HC-.012),(r,HC),(r-.02,HC),(r-.02,HC-.05),(0,HC-.05)],m('PkS'),60,'can_big',g,False); base.lathe([(r+.002,.10),(r+.004,.105),(r+.004,HC-.105),(r+.002,HC-.10)],m('ShR'),60,'can_lab',g,False); words('BEANS',(0,-r-.012,HC*.50),.17,'LtW',parent=g)
+    g=root('can_r',Tr((*at,0))@PK.Rz(yaw)); r=RC; base.lathe([(0,.01),(r,.0),(r+.012,.015),(r,.035),(r,HC-.03),(r+.012,HC-.012),(r,HC),(r-.02,HC),(r-.02,HC-.05),(0,HC-.05)],m('PkS'),60,'can_big',g,False); base.lathe([(r+.002,.10),(r+.004,.105),(r+.004,HC-.105),(r+.002,HC-.10)],m('ShR'),60,'can_lab',g,False); words('BEANS',(0,-r-.012,HC*.66),.17,'LtW',parent=g)
     q=random.Random(seed)
     for i in range(70): a=q.uniform(0,6.283); d=q.uniform(.15,r-.04); ball((d*math.cos(a),d*math.sin(a),HC-.035+q.uniform(0,.03)),(.050,.034,.034),'ShR','can_bean',g,10)
     return g

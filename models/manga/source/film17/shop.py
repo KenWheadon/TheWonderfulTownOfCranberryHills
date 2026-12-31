@@ -115,9 +115,12 @@ def paysign(at=(0,0),z=0,k=1.):
     g=root('listpay',Tr((*at,z))@Matrix.Scale(k,4)); rods([((0,.03,0),(0,.03,1.25),.022)],'PkS','listpole',12,g); cube((0,0,.01),(.46,.34,.02),'PkK','listfoot',g,bevel=.004); cube((0,.0,1.58),(1.36,.04,.86),'PkK','listb',g,bevel=.01); cube((0,-.006,1.58),(1.30,.04,.80),'PkPaper','listf',g,bevel=.004)
     for t,z_,s,c in(('ALL SHOT MERCHANDISE',1.84,.098,'PkInk'),('MUST BE PAID FOR',1.665,.128,'PkInkR'),('(EVEN IF IT WAS',1.46,.088,'PkInk'),('A CRIME)',1.33,.088,'PkInk')): words(t,(0,-.029,z_),s,c,parent=g,depth=.0004)
     return g
+def bul(*a):
+    """one of his, in red: there are so many of them here that white ones look like pebbles"""
+    o=T.bullet(*a); o.data.materials.clear(); o.data.materials.append(m('LtRed')); return o
 def bullets(at,n=60,R=.5,k=.12,seed=2,up=0.):
     """his red bullets, a lot of them. up: how high they are strewn"""
     r=random.Random(seed)
     for i in range(n):
         a=r.uniform(0,6.283); q=R*math.sqrt(r.random()); z=r.uniform(.03,up) if up else .02+.35*max(0,1-q/R)*r.random()
-        T.bullet((at[0]+q*math.cos(a),at[1]+q*math.sin(a),at[2]+z),tuple(V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-.8,.8) if up else r.uniform(-.2,.2))).normalized()),k,0)
+        bul((at[0]+q*math.cos(a),at[1]+q*math.sin(a),at[2]+z),tuple(V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-.8,.8) if up else r.uniform(-.2,.2))).normalized()),k,0)
