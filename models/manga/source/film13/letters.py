@@ -34,7 +34,7 @@ L={
 '7a':[fx((.42,.86),'SKRRRT!',280,rot=-6,fill=Wh)],
 '7b':[SAY((.72,.20),'DID SOMEBODY\nSET YOU ON FIRE?','s',58)],
 '7c':[SAY((.24,.24),'I KIND\nOF DID.','f',72)],
-'8a':[SAY((.70,.17),"WELL, THAT'S KIND OF ARSON.\nAND THEN YOU'RE A CRIMINAL.",'s',54)],
+'8a':[SAY((.70,.19),"WELL, THAT'S KIND OF ARSON.",'s',54)],
 '8b':[SAY((.24,.22),"AND YOU'RE\nIN MY SPOT.",'f',68)],
 '9a':[SAY((.54,.13),'YOU MIGHT HAVE HEARD WHAT I DO TO CRIMINALS.','s',54)],
 '9b':[SAY((.64,.13),'SOUNDS LIKE ANOTHER LOOP AROUND TO ME.','f',56),fx((.52,.87),'VROOOOM!',300,rot=-5)],

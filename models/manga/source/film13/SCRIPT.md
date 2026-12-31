@@ -29,7 +29,7 @@ Shrimp Detective; Mr. Finley in his go-kart, in his own dark suit and striped ti
 | 05 | "TIME FOR ANOTHER LOOP AROUND." / He drives past. "DOES THE FIRE HURT?" / He looks back. "IT'S QUITE COZY." |
 | 06 | VROOOOM! Round the corner / Shrimp Detective stands there. Specks, far down the pavement / VRRRRRR! Back round the other corner |
 | 07 | SKRRRT! He stops in front of him / "DID SOMEBODY SET YOU ON FIRE?" / "I KIND OF DID." |
-| 08 | "WELL, THAT'S KIND OF ARSON. AND THEN YOU'RE A CRIMINAL." / "AND YOU'RE IN MY SPOT." |
+| 08 | "WELL, THAT'S KIND OF ARSON." / "AND YOU'RE IN MY SPOT." |
 | 09 | The gun, close. "YOU MIGHT HAVE HEARD WHAT I DO TO CRIMINALS." / VROOOOM! "SOUNDS LIKE ANOTHER LOOP AROUND TO ME." |
 | 10 | He watches him round the corner / He looks into his gun. "THESE ARE MY LAST ONES." / VRRRRRR! Past the office, where the crab family is walking now |
 | 11 | BANG! The line goes through Mr. Finley's head / A black bullet, just in front of a white cigarette / SHLORP! Half of the cigarette is spaghetti and flies straight up |
