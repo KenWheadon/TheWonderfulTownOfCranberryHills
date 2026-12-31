@@ -27,7 +27,7 @@ def cover(M,k=1.,name='grate'):
             if math.hypot(i*d,j*d)<R-.095: cube((i*d,j*d,.036),(.058,.058,.022),'PkK',name+'_b',g,bevel=.004)
     for a in(0,pi): cube((.40*math.cos(a),.40*math.sin(a),.036),(.05,.09,.022),'PkK',name+'_b',g,bevel=.004)
     return g
-def house(x0,x1,h,kind,name,seed=0,shop=None,door=1):
+def house(x0,x1,h,kind,name,seed=0,shop=None,door=1,board=0):
     """a flat front: rows of windows over a shop"""
     r=random.Random(seed); w=x1-x0; y=FACE; mt=('TnWall','TnTrim','PkG')[kind]; cube(((x0+x1)/2,y+2,h/2),(w,4,h),mt,name,bevel=.0); cube(((x0+x1)/2,y-.10,h+.10),(w+.10,.5,.32),'TnTrim',name+'cap',bevel=.02); n=max(2,round(w/1.7))
     z=4.0
@@ -37,7 +37,8 @@ def house(x0,x1,h,kind,name,seed=0,shop=None,door=1):
         z+=2.35
     cube(((x0+x1)/2,y-.05,1.55),(w-.5,.14,2.3),'TnGlass',name+'glass',bevel=0); cube(((x0+x1)/2,y-.09,.22),(w-.4,.16,.44),'TnTrim',name+'sill',bevel=.01)
     for i in range(1,n): cube((x0+w*i/n,y-.11,1.55),(.09,.10,2.3),'TnTrim',name+'mull',bevel=0)
-    if shop: cube(((x0+x1)/2,y-.16,3.18),(w-.3,.22,.72),'PkPaper',name+'board',bevel=.02); words(shop,((x0+x1)/2,y-.285,3.18),min(.52,1.45*(w-.6)/max(1,len(shop))),'PkInk')
+    if shop or board: cube(((x0+x1)/2,y-.16,3.18),(w-.3,.22,.72),'PkPaper',name+'board',bevel=.02)
+    if shop: words(shop,((x0+x1)/2,y-.285,3.18),min(.52,1.45*(w-.6)/max(1,len(shop))),'PkInk')
 SHOPS=('RUG EXCHANGE','GUMMIES: SOLD OUT','BUREAU OF FORMS','BANK','BURGERS $0.00','WIGS','LARGE SHOES','TOOTHPASTE & GEESE')
 def office(x0,x1,h=10.5,dx=.0,name='BASS, PIKE & ROE',sz=4.02):
     """where Mr. Finley works: a flat house with the firm's name on it, as in the films The Other Side and Dry Eye Eel (sz: how high the sign is, 0 for none), and a double door that stands open"""
@@ -50,8 +51,8 @@ def office(x0,x1,h=10.5,dx=.0,name='BASS, PIKE & ROE',sz=4.02):
     sheet(c-d-.3,ROAD[1]+.3,c+d+.3,y-.6,.146,'PkS','mat')
     for z in(5.6,8.0):
         for i in range(3): x=x0+w*(i+.5)/3; cube((x,y-.02,z+.75),(1.2,.12,1.5),'TnTrim','owf',bevel=.01); cube((x,y-.07,z+.75),(1.02,.08,1.32),'TnWin','ow',bevel=0); cube((x,y-.12,z+.75),(.05,.04,1.32),'TnTrim','owb',bevel=0)
-def street(at=(0,0),lid=1,shift=0,hole_=1,signs=((-6.5,'NO','PARKING'),(6.8,'NO','PARKING')),dash=1,houses=1,near=0,gaps=(),work=None):
-    """gaps: side streets between the houses, (x0,x1) each. work: where the office stands"""
+def street(at=(0,0),lid=1,shift=0,hole_=1,signs=((-6.5,'NO','PARKING'),(6.8,'NO','PARKING')),dash=1,houses=1,near=0,gaps=(),work=None,blank=()):
+    """gaps: side streets between the houses, (x0,x1) each. work: where the office stands. blank: shops whose board stays empty, because the edge of the page would cut the words"""
     road(at if hole_ else None); S=70
     cube((0,(ROAD[1]+FACE)/2+.02,.06),(2*S,FACE-ROAD[1],.16),'TnWalk','walk',bevel=0); cube((0,ROAD[0]-1.6,.06),(2*S,3.2,.16),'TnWalk','walk2',bevel=0); sheet(-S,-S,S,ROAD[0]-3.1,-.02,'TnWalk','walk3')
     for y in(ROAD[1]-.02,ROAD[0]+.02): cube((0,y,.07),(2*S,.14,.17),'TnTrim','kerb',bevel=0)
@@ -63,7 +64,7 @@ def street(at=(0,0),lid=1,shift=0,hole_=1,signs=((-6.5,'NO','PARKING'),(6.8,'NO'
         for i,(w,h) in enumerate(zip(W,H)): 
             q=[(x,x+w-.04)]
             for a,b in(*gaps,*((work[:2],) if work else ())): q=[(u,v) for l,r in q for u,v in((l,min(r,a)),(max(l,b),r)) if v-u>1.6]
-            [house(l,r,h,i%2,f'h{i}_',i,SHOPS[i%len(SHOPS)]) for l,r in q]; x+=w
+            [house(l,r,h,i%2,f'h{i}_',i,(lambda s:'' if s in blank else s)(SHOPS[i%len(SHOPS)]),board=1) for l,r in q]; x+=w
         for a,b in gaps: sheet(a+.5,ROAD[1]-.12,b-.5,S,.160,'TnRoad','side'); [cube((x_,(FACE+40)/2,.10),(.14,40-FACE+8,.17),'TnTrim','kerb',bevel=0) for x_ in(a+.5,b-.5)]
         if work: office(*work)
     for q in signs: sign((q[0],ROAD[1]+.45),q[1:])

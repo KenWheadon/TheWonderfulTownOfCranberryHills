@@ -93,7 +93,7 @@ def copyright_():
 @page
 def contents():
     im = ging(); d = ImageDraw.Draw(im); title(im, 'EVEN MORE CASE FILES', W / 2, 340, 215, rot=-2); gx, gy = 36, 40; cw = (S1 - S0 - 40 - 2 * gx) // 3; ch = 985; x0, y0 = S0 + 20, 560
-    A = {13: (.5, .56, .74), 14: (.5, .59, .74), 15: (.36, .55, .66), 16: (.52, .58, .72), 17: (.60, .53, .66), 18: (.5, .58, .76)}
+    A = {13: (.5, .56, .74), 14: (.5, .555, .74), 15: (.36, .55, .66), 16: (.52, .58, .72), 17: (.405, .546, .78), 18: (.5, .55, .76)}
     for i, c in enumerate(CHAPTERS):
         x, y = x0 + (i % 3) * (cw + gx), y0 + (i // 3) * (ch + gy); box(im, (x, y, x + cw, y + ch), w=12); im.paste(crop(f"{c['n']}/00", *A[c['n']], (cw - 12, 700)), (x + 6, y + 6)); d.line((x, y + 706, x + cw, y + 706), fill=K, width=10)
         t = c['title'].upper(); d.text((x + cw / 2, y + 760), f"CASE {c['n']}", font=CB(40), fill=K, anchor='mm'); d.text((x + cw / 2, y + 836), t, font=fit(t, BANG, cw - 76, 98), fill=R, anchor='mm'); d.text((x + cw / 2, y + 922), f"PAGE {c['start']}", font=CB(50), fill=K, anchor='mm')
@@ -111,8 +111,8 @@ CASES = {
  13: dict(art=('13/21', .60, .71, .33), crime='Arson. The victim did it to himself.', suspects='One man, on fire. He wanted the closest spot.', result='Four crabs and an eel. The man is at work.', note='He drove inside?', stamp='PARKED'),
  14: dict(art=('14/33', .5, .46, .56), crime='Six stolen bullets. One expired permit.', suspects='Four frogs. They looked everywhere else.', result='Four frogs, spaghetti once again. It was the gun.', note='He bought a gun at a yard sale?', stamp='WEDNESDAY'),
  15: dict(art=('15/18', .43, .45, .56), crime="All of them, right behind him.", suspects='A man in the window. Trench coat. Shifty eyes.', result='He shot the window. And two witnesses.', note='He never paid the coin.', stamp='TOO DARK'),
- 16: dict(art=('16/31', .50, .66, .44), crime='Destruction of private property, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='Dinner at six.', note='I had seconds.', stamp='LOCAL'),
- 17: dict(art=('17/33', .5, .66, .74), crime='Half a foot.', suspects='Ketchup. Eggs. Beans. The one good man in this town.', result='More spaghetti than anybody needed.', note='He brought it back.', stamp='ON SALE'),
+ 16: dict(art=('16/31', .50, .66, .44), crime='Destruction of private property, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='One burnt roast. One very good dinner.', note='I had seconds.', stamp='LOCAL'),
+ 17: dict(art=('17/33', .5, .66, .74), crime='Half a foot.', suspects='Ketchup. One egg. Beans. Spaghetti. The one good man in this town.', result='More spaghetti than anybody needed.', note='He brought it back.', stamp='ON SALE'),
  18: dict(art=('18/47', .5, .52, .56), crime='Moving a cart. Letting another man take the fall.', suspects='It left no footprints. Somebody was breathing.', result='The wind is spaghetti. So is the supermarket.', note='These ropes are comfy.', stamp='IN LOVE')}
 def cases(key, ns):
     im = ging(); d = ImageDraw.Draw(im); title(im, 'CASE REPORTS', W / 2, 345, 260, rot=-2); x0, x1 = S0 + 25, S1 - 25; h = 735; aw = 480
@@ -137,30 +137,30 @@ def case2(): cases('case2', [16, 17, 18])
 @page
 def tally():
     """Turned into spaghetti by him, by the chapter's own page: 13: two cigarettes 11 and 14, four crabs 19, Dry Eye Eel 27. 14: the frogs 27, 28, 29, 31 (dreams do not count).
-    15: the train window 22, the ticket inspector 30, the Blind Cyclops 35 (heard, not seen). 16: the vase 9, the vacuum cleaner 13, the coat stand 15, the boy 24 (the three heaps on page 3 are memories). 17: ketchup 9, an egg 15, beans 20 and 21, spaghetti 24, the man with the cart 35. 18: the wind 45 (the beans on page 2 are chapter 17's).
-    His shots: 13 seven, 14 four (bullets from a shop), 15 seven (the manhole 2, his reflection four times 22, the inspector 30, the last one 35), 16 four, 17 eighteen (fourteen of them at the beans, 20 and 21), 18 seven (43 and 44; page 2 is a memory) = 47. He only ever fires bullets."""
-    rows = [('CIGARETTES', 2), ('CRABS, ONE FAMILY OF', 4), ('EELS WITH DRY EYES', 1), ('YAKUZA FROGS, ONCE AGAIN', 4), ('SUBWAY WINDOWS', 1), ('TICKET INSPECTORS', 1), ('MEN WHO SHARED THEIR LUNCH', 1), ('THINGS IN HIS OWN HOUSE', 3), ('BOYS, AGE SEVEN', 1), ('GROCERIES, BY THE SHOT', 4), ('MEN WHO RETURNED THE CART', 1), ('THE WIND', 1)]; tot = sum(v for _, v in rows)
+    15: the train window 22, the ticket inspector 30, the Blind Cyclops 35 (heard, not seen). 16: the vase 9, the vacuum cleaner 13, the coat stand 15, the boy 24 (the three heaps on page 3 are memories). 17, four kinds of groceries: ketchup 9, an egg 15, beans 20 and 21, spaghetti 24, the man with the cart 35. 18: the wind 45 (the beans on page 2 are chapter 17's).
+    His shots: 13 seven, 14 four (from a box of 50 that he bought, page 25), 15 seven (page 2 at the manhole, his reflection four times 22, the inspector 30, the last one 35), 16 four, 17 eighteen (fourteen of them at the beans, 20 and 21), 18 seven (43 and 44; page 2 is a memory) = 47. He only ever fires bullets."""
+    rows = [('CIGARETTES', 2), ('CRABS, ONE FAMILY OF', 4), ('EELS WITH DRY EYES', 1), ('YAKUZA FROGS, ONCE AGAIN', 4), ('SUBWAY WINDOWS', 1), ('TICKET INSPECTORS', 1), ('MEN WHO SHARED THEIR LUNCH', 1), ('THINGS IN HIS OWN HOUSE', 3), ('BOYS, AGE SEVEN', 1), ('KINDS OF GROCERIES', 4), ('MEN WHO RETURNED THE CART', 1), ('THE WIND', 1)]; tot = sum(v for _, v in rows)
     im = ging(); d = ImageDraw.Draw(im); title(im, 'SPAGHETTI TALLY', W / 2, 345, 250, rot=-2); x0, x1 = S0 + 25, S1 - 25; box(im, (x0, 545, x1, 2180), w=12); d.text((x0 + 50, 578), 'TURNED INTO SPAGHETTI BY SHRIMP, THIS TIME', font=CI(46), fill=K); y = 660; h = 125
     for t, v in rows:
         d.line((x0 + 40, y, x1 - 40, y), fill=(190, 190, 190), width=3); d.text((x0 + 50, y + h / 2), t, font=CB(62), fill=K, anchor='lm'); d.text((x1 - 90, y + h / 2), str(v), font=BANG(104), fill=R, anchor='mm'); rg = np.random.default_rng(v + len(t))
         for i in range(v): x = x0 + 1290 + i * 62; P = [(x + 9 * math.sin(k * .9 + i) + rg.uniform(-2, 2), y + 18 + k * (h - 36) / 14) for k in range(15)]; d.line(P, fill=K, width=22, joint='curve'); d.line(P, fill=R, width=11, joint='curve')
         y += h
     a = (x0, 2215, x0 + 640, 2840); box(im, a, w=12); cx = (a[0] + a[2]) / 2; d.text((cx, 2300), 'SO FAR', font=BANG(92), fill=K, anchor='mm'); d.text((cx, 2535), str(tot), font=BANG(330), fill=R, anchor='mm'); d.text((cx, 2765), 'DREAMS NOT INCLUDED', font=CB(46), fill=K, anchor='mm')
-    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 47', 'SHOTS THAT WERE BULLETS: 47', 'BULLETS HE PAID FOR: 4', 'PARKING SPACES LEFT: ALL OF THEM', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'CHIEFS KIDNAPPED, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'HATS HUNG UP: 1. FOR A WHILE.']
+    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 47', 'SHOTS THAT WERE BULLETS: 47', 'BULLETS HE PAID FOR: 50. ON THE WAY.', 'PARKING SPACES LEFT: ALL OF THEM', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'CHIEFS KIDNAPPED, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'HATS HUNG UP: 1. FOR A WHILE.']
     for i, t in enumerate(L): d.text(((b[0] + b[2]) / 2, 2264 + i * 66), t, font=CB(46), fill=R if i == len(L) - 1 else K, anchor='mm')
     save(im, 'tally')
 
 # ---------------------------------------------------------------- residents
 RES = [
- [('MR. FINLEY', 'Smoking Gun, Tunnel Vision', 'Is on fire. Says it is quite cozy. The whole street was free. He wanted the closest spot.', 'STILL LATE', ('13/03', .53, .82, .46)),
+ [('MR. FINLEY', 'Smoking Gun, Tunnel Vision', 'Is on fire. Says it is quite cozy. The whole street was free. He wanted the closest spot.', 'STILL LATE', ('13/12', .62, .53, .56)),
   ('THE TRACKSUIT CRABS', 'Smoking Gun', 'A family of four. There was no food. Then there was.', 'LUNCH', ('13/21', .34, .33, .44)),
-  ('DRY EYE EEL', 'Smoking Gun', 'Only went to get his eye drops. They looked like a gun.', 'STILL DRY', ('13/26', .37, .23, .42)),
+  ('DRY EYE EEL', 'Smoking Gun', 'Reached into his jacket for his eye drops. It could have been a gun.', 'STILL DRY', ('13/26', .37, .23, .42)),
   ('CHIEF EEL', 'Cleaning House, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/26', .54, .74, .36)),
   ('THE YAKUZA FROGS', 'Shell Game, Tunnel Vision', 'Had a dream each, six bullets, and a permit. The permit was good until Tuesday.', "IT'S WEDNESDAY", ('14/07', .50, .53, .92)),
-  ('NANA SUPLEX', 'Shell Game, Shelf Life', 'Got a naan from a frog. Buys spaghetti. Only when it is on sale.', 'VERY LIKED', ('14/13', .47, .785, .42))],
+  ('NANA SUPLEX', 'Shell Game, Shelf Life', 'Got a naan from a frog. Buys spaghetti. Only when it is on sale.', 'VERY LIKED', ('14/13', .45, .80, .38))],
  [('THE BLIND CYCLOPS', 'Tunnel Vision', 'Speaks pastrami, and shares it. Had no distribution license.', 'UNLICENSED', ('15/33', .625, .42, .40)),
   ('THE SNAIL', 'Tunnel Vision', 'The fastest thing on the train. The cash machine is not his.', 'GO. GO. GO.', ('15/18', .81, .555, .32)),
-  ('THE TICKET INSPECTOR', 'Tunnel Vision', 'Can read a sign. Pointed out that this was not the go-kart lane.', 'INTERRUPTED', ('15/29', .51, .51, .34)),
+  ('THE TICKET INSPECTOR', 'Tunnel Vision', 'Can read a sign. Pointed out that this was not the go-kart lane.', 'INTERRUPTED', ('15/29', .56, .485, .30)),
   ("MR. FINLEY'S SON", 'Cleaning House', 'Seven. Owned a ball and a red tie.', "WE DON'T TALK ABOUT IT", ('16/20', .30, .405, .32)),
   ('THE MAN WITH THE CART', 'Shelf Life', 'Returned it. Was shot for it. It was the wind.', 'HE DID RETURN IT', ('17/31', .55, .50, .42)),
   ('SALANDRA', 'Cleaning House, Shelf Life, House Arrest', 'Married a husband. Kidnapped a chief to get her detective back.', 'KEEP SHOOTING', ('18/22', .20, .40, .36))]]
@@ -191,9 +191,9 @@ def thanks():
 # ---------------------------------------------------------------- strange noises
 NOISE = [
  [('ブロロロ', 'BURORORO', 'A go-kart that cannot find a space.', 2), ('シーン', 'SHIIN', 'Nothing. The sound of an empty street.', 1), ('スッ', 'SU', 'A bullet, just passing through a cigarette.', 4), ('ギロッ', 'GIRO', 'One look at four hungry crabs.', 3), ('ゴソゴソ', 'GOSO GOSO', 'An eel, looking for something in his jacket.', 5),
-  ('ニュル', 'NYURU', 'A tongue, going to work.', 4), ('ソロソロ', 'SORO SORO', 'Four frogs, on tiptoe.', 3), ('カン カン', 'KAN KAN', 'A ladder, going down to who knows where.', 2), ('ベチャ', 'BECHA', 'Pastrami, landing on a coat.', 4), ('シャキン', 'SHAKIN', 'A sword, cutting a deck of cards.', 3), ('ズルズル', 'ZURU ZURU', 'A ticket inspector, coming apart.', 4), ('ハァ', 'HAA', 'He got away again.', 0)],
- [('グー', 'GUU', 'Solving a case with his eyes shut.', 1), ('ジーッ', 'JIII', 'A vacuum cleaner, looking at you.', 5), ('ジュー', 'JUU', 'Dinner.', 0), ('プスプス', 'PUSU PUSU', 'The same dinner, later.', 2), ('プーン', 'PUUN', 'A fly, landing on the wrong man.', 4), ('キラキラ', 'KIRA KIRA', 'It is local.', 5),
-  ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('ビュウ', 'BYUU', 'Nothing. Just the wind.', 5), ('ギュッ', 'GYU', 'A hand, finding a gun among the cookies.', 3), ('ドサッ', 'DOSA', 'Two robbers, arriving for dinner.', 0), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
+  ('ニュル', 'NYURU', 'A tongue, going to work.', 4), ('ソロソロ', 'SORO SORO', 'Four frogs, on tiptoe.', 3), ('ゴゴゴ', 'GO GO GO', 'A man with an empty gun, looking very sure.', 3), ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('カン カン', 'KAN KAN', 'A ladder, going down to who knows where.', 2), ('ベチャ', 'BECHA', 'Pastrami, landing on a coat.', 4), ('シャキン', 'SHAKIN', 'A sword, cutting a deck of cards.', 3), ('ズルズル', 'ZURU ZURU', 'A ticket inspector, coming apart.', 4), ('ハァ', 'HAA', 'He got away again.', 0)],
+ [('グー', 'GUU', 'Solving a case with his eyes shut.', 1), ('パタパタ', 'PATA PATA', 'A feather duster. So far, so good.', 1), ('ジッ', 'JI', 'Looking at the spaghetti.', 2), ('チラッ', 'CHIRA', 'Looking at the rug.', 3), ('ガシッ', 'GASHI', 'Grabbing the broom.', 2), ('ジーッ', 'JIII', 'A vacuum cleaner, looking at you.', 5), ('プーン', 'PUUN', 'A fly, landing on the wrong man.', 4), ('ホカホカ', 'HOKA HOKA', 'Fresh, hot spaghetti. It was a coat.', 4), ('ジュー', 'JUU', 'Dinner.', 0), ('テクテク', 'TEKU TEKU', 'A boy of seven, loitering.', 1), ('プスプス', 'PUSU PUSU', 'The same dinner, later.', 2), ('キラキラ', 'KIRA KIRA', 'It is local.', 5), ('ダラダラ', 'DARA DARA', 'Sweat. He knows what was for dinner.', 3), ('ギクッ', 'GIKU', 'So does the Chief.', 4),
+  ('ビュウ', 'BYUU', 'Nothing. Just the wind.', 5), ('ドサッ', 'DOSA', 'Two robbers, arriving for dinner.', 0), ('ギュッ', 'GYU', 'A hand, finding a gun among the cookies.', 3), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
 def noise_pages():
     o = {}
     for c in CHAPTERS:
@@ -201,11 +201,13 @@ def noise_pages():
             for j in re.findall(r"jp\(\([^)]*\),\s*'([^']+)'", m[2]): o.setdefault(j, c['start'] + int(m[1]))
     return o
 def noises(key, head, L, foot):
-    im = ging(); d = ImageDraw.Draw(im); title(im, head, W / 2, 340, 250, rot=-2); x0, x1 = S0 + 45, S1 - 45; h = 212 if len(L) < 11 else 174; bw = 535; at = noise_pages()
+    im = ging(); d = ImageDraw.Draw(im); title(im, head, W / 2, 340, 250, rot=-2); x0, x1 = S0 + 45, S1 - 45; h = min(174, (2806 - 532) // len(L) - 14); k_ = h / 174; bw = 535; at = noise_pages()
+    miss = [j for j in at if j not in {x[0] for q in NOISE for x in q} | {'！', '!?', '・・・', 'ブロロ'}]
+    if miss: print('   ! sounds that are not in the guide:', miss)
     for i, (j, ro, tx, v) in enumerate(L):
-        y = 532 + i * (h + 16); box(im, (x0, y, x1, y + h), w=8); d.rectangle((x0, y, x0 + bw, y + h), fill=K); d.text((x0 + bw / 2, y + h / 2), j, font=fit(j, DELA, bw - 60, min(104, h - 60)), fill=WH, anchor='mm'); X = x0 + bw + 34
-        d.text((X, y + 20), ro, font=BANG(68), fill=R); d.text((x1 - 30, y + 44), f'PAGE {at[j]}', font=CI(38), fill=K, anchor='rm'); d.text((X, y + h * .557), tx, font=fit(tx, CB, x1 - X - 24, 44), fill=K); w = 40; xs = x1 - 210 - 5 * (w + 8)
-        for k in range(5): hh = 16 + k * 10; d.rectangle((xs + k * (w + 8), y + 78 - hh, xs + k * (w + 8) + w, y + 78), fill=R if k < v else WH, outline=K, width=4)
+        y = 532 + i * (h + 14); box(im, (x0, y, x1, y + h), w=8); d.rectangle((x0, y, x0 + bw, y + h), fill=K); d.text((x0 + bw / 2, y + h / 2), j, font=fit(j, DELA, bw - 60, min(104, h - 60)), fill=WH, anchor='mm'); X = x0 + bw + 34
+        d.text((X, y + 20 * k_), ro, font=BANG(int(22 + 46 * k_)), fill=R); d.text((x1 - 30, y + 44), f'PAGE {at[j]}', font=CI(38), fill=K, anchor='rm'); d.text((X, y + h * .557), tx, font=fit(tx, CB, x1 - X - 24, 42), fill=K); w = 40; xs = x1 - 210 - 5 * (w + 8)
+        for k in range(5): hh = 14 + k * 9; d.rectangle((xs + k * (w + 8), y + 66 - hh, xs + k * (w + 8) + w, y + 66), fill=R if k < v else WH, outline=K, width=4)
     d.text((W / 2, 2848), foot, font=CB(44), fill=K, anchor='mm', stroke_width=12, stroke_fill=WH); save(im, key)
 @page
 def sfx1(): noises('sfx1', 'STRANGE NOISES', NOISE[0], 'THE BARS SHOW HOW STRANGE IT IS.')

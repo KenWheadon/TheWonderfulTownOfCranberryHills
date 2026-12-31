@@ -65,7 +65,7 @@ two('01',p('1a',home(h=dict(face='calm'),w=dict(at=(1.12,.80),yaw=-50,face='talk
 three('02',p('2a',home(w=dict(face='talk',R=H((.14,.38,.16),(-.1,.5,1),(-1,0,0),50,point=1))),cam=cu('w',20,-2,.95,40,up=.02,roll=-4)),p('2b',home(h=dict(face='talk')),cam=cu('h',22,-2,.95,42,up=.03,roll=4)),p('2c',home(h=dict(face='calm'),w=dict(face='talk')),(2.02,.02,1.78),(.42,.84,1.62),30,roll=-3),y=(.34,.67))
 # ------------------------------------------------------------------ the market, seen across its parking lot, with the cart return on the way
 TD=dict(at=(CX-1.0,-3.35),yaw=-60,look=(CX-1.9,-4.4,1.6)); HD=dict(at=(CX-2.45,-3.6),yaw=80,look=(CX-1.,-3.3,1.6))
-full('03',p('3a',out(h=dict(at=(2.2,-9.6),yaw=172,look=(1,14,4.5),tail=False),t=dict(TD,face='bored'),n=6,front=1,row2=0),(4.4,-24,1.5),(.0,14,3.6),86,roll=-3))
+full('03',p('3a',out(h=dict(at=(2.2,-9.6),yaw=172,look=(1,14,4.5),tail=False),t=dict(TD,face='bored'),n=6,front=1,row2=0),(4.4,-24,1.5),(.55,14,3.6),86,roll=-3))
 three('04',p('4a',out(h=HD,t=dict(TD,face='bored',R=H((.22,.34,.0),(.1,1,.2),(0,0,-1),20))),(CX-1.9,-7.8,1.45),(CX-1.2,-2.4,1.62),36,roll=-3),p('4b',out(t=dict(TD,face='boredtalk',look=(CX-1.8,-5.6,1.6))),cam=cu('t',36,-3,.95,38,up=.03,roll=4)),p('4c',out(h=HD,t=dict(TD,face='bored')),(CX-1.9,-5.9,1.55),(CX-1.7,-2.9,1.55),38,roll=-3),y=(.44,.70))
 @env(**SHOP)
 def rolling(s):
@@ -111,7 +111,7 @@ LST=H((.16,.36,-.07),(-.2,.6,.9),(-.8,.2,0),30)
 two('28',p('28a',out(h=dict(at=(0,11.6),yaw=0,look=(.0,10.6,1.0),face='sad',R=LST),extra=listin('h')),(-.5,7.0,.95),(-.05,14,1.75),40,roll=-3),p('28b',out(h=dict(at=(0,11.6),yaw=8,look=(.1,10.,1.1),face='sad',R=LST),extra=listin('h')),cam=cu('h',-14,2,.95,42,up=.0,roll=4)),y=.58)
 D0=dict(at=(2.6,-7.6),yaw=150,look=(CX,-3,1.4)); DC=dict(far=.46)
 three('29',p('29a',out(h=dict(look=(2.6,-7.,1.4),face='calm',yaw=15),d=D0,dcart=DC,n=13,row2=0),(-1.9,13.0,1.9),(3.75,-5.5,1.05),66,roll=-3),p('29b',out(d=dict(D0,look=(CX,-3,1.6),face='think'),dcart=DC,n=13),cam=cu('d',-24,-2,.95,40,up=.03,roll=4)),p('29c',out(d=dict(D0,look=(1.0,-9.6,1.2),face='think'),dcart=DC,n=13,extra=lambda s:LO.car((.6,-9.6),90,0)),(3.0,-12.2,1.6),(3.0,-4,1.12),34,roll=-3),y=(.40,.66))
-full('30',p('30a',out(d=dict(at=(CX-.4,-7.0),yaw=176,look=(CX,3,1.5),face='smile',clip='37_01',t0=.62),dcart=DC,n=13,row2=0,extra=lambda s:LO.car((CX-.9,-11.2),180,0)),(CX-3.6,-16.5,7.6),(CX-.5,-5.2,0),44,roll=-3))
+full('30',p('30a',out(d=dict(at=(CX-.4,-7.0),yaw=176,look=(CX,3,1.5),face='smile',clip='37_01',t0=.62),dcart=DC,n=13,row2=0,extra=lambda s:LO.car((CX-.9,-11.2),180,0)),(CX-3.6,-16.5,7.6),(CX-.5,-7.6,0),44,roll=-3))
 HC=dict(at=(CX,YL-.50),yaw=180,look=(CX,2,1.3))
 three('31',p('31a',out(d=dict(HC,face='smile',lean=(8,0)),dcart=DC,n=13),(CX-3.4,-3.9,1.35),(CX-.1,-2.0,1.02),32,roll=-4),p('31b',out(d=dict(at=(CX,-3.7),face='proud',**DREAMY)),cam=cu('d',22,-3,.95,42,up=.0,roll=4)),p('31c',out(h=dict(face='smile',yaw=15)),cam=cu('h',-20,-2,.95,42,up=.02,roll=-3)),y=(.40,.70))
 # ------------------------------------------------------------------ the wind, and half a foot

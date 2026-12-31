@@ -59,4 +59,4 @@ The second of the three, after the house husband and before the last one; the nu
 
 - **Cast:** Shrimp Detective, Salandra, Chief Eel, the two burglars, the hot dog vendor, and the cart man and the unicorn from the end of the grocery chapter. Nobody is new.
 - **State:** the [script and rough pages](house-arrest-chapter-18-rough.pdf) are drawn again to Ken's notes of December 31, 2026. Title: House Arrest. Code: [`source/film18`](source/film18/HANDOFF.md).
-- **Additions, not the creator's:** she commits three crimes at home to win him back, the wind moved the cart and becomes spaghetti, Daniel comes back, and he arrests her at the end.
+- **Additions, not the creator's:** the wind moved the cart and becomes spaghetti, and Daniel comes back. All added words are at the top of [its script](source/film18/SCRIPT.md).
