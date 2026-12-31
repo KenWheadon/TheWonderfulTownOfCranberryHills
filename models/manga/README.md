@@ -18,8 +18,8 @@
 | 14 | [Shell Game](shell-game-chapter-14-rough.pdf), script and rough pages, the second chapter of Volume 3. Waiting for notes | no film |
 | 15 | [Tunnel Vision](tunnel-vision-chapter-15-rough.pdf), script and rough pages, the third chapter of Volume 3. Waiting for notes | no film |
 | 16 | [House Special](house-special-chapter-16-rough.pdf), script and rough pages, the house husband chapter of Volume 3's closing arc; the number is not settled. New opening to the notes of December 31, 2026 | no film |
-| 17 | [Shelf Life](shelf-life-chapter-17-rough.pdf), script and rough pages, the grocery shopping chapter of the closing arc; the number is not settled. New opening to the notes of December 31, 2026 | no film |
-| 18 | [House Arrest](house-arrest-chapter-18-rough.pdf), script and rough pages, the last chapter of Volume 3; the number is not settled. New opening to the notes of December 31, 2026 | no film |
+| 17 | [Shelf Life](shelf-life-chapter-17-rough.pdf), script and rough pages, the grocery shopping chapter of the closing arc; the number is not settled. Waiting for notes | no film |
+| 18 | [House Arrest](house-arrest-chapter-18-rough.pdf), script and rough pages, the last chapter of Volume 3; the number is not settled. Waiting for notes | no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 
