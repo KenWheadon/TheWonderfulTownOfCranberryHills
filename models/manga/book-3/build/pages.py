@@ -113,7 +113,7 @@ CASES = {
  15: dict(art=('15/18', .43, .45, .56), crime="All of them, right behind him.", suspects='A man in the window. Trench coat. Shifty eyes.', result='He shot the window. And two witnesses.', note='He never paid the coin.', stamp='TOO DARK'),
  16: dict(art=('16/31', .50, .66, .44), crime='Destruction of private property, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='Dinner at six.', note='I had seconds.', stamp='LOCAL'),
  17: dict(art=('17/33', .5, .66, .74), crime='Half a foot.', suspects='Ketchup. Eggs. Beans. The one good man in this town.', result='More spaghetti than anybody needed.', note='He brought it back.', stamp='ON SALE'),
- 18: dict(art=('18/47', .5, .52, .56), crime='Moving a cart. Letting another man take the fall.', suspects='It left no footprints. Somebody was breathing.', result='The wind is spaghetti. So is the supermarket.', note='Take your time. I like it.', stamp='IN LOVE')}
+ 18: dict(art=('18/47', .5, .52, .56), crime='Moving a cart. Letting another man take the fall.', suspects='It left no footprints. Somebody was breathing.', result='The wind is spaghetti. So is the supermarket.', note='These ropes are comfy.', stamp='IN LOVE')}
 def cases(key, ns):
     im = ging(); d = ImageDraw.Draw(im); title(im, 'CASE REPORTS', W / 2, 345, 260, rot=-2); x0, x1 = S0 + 25, S1 - 25; h = 735; aw = 480
     for i, n in enumerate(ns):
@@ -193,7 +193,7 @@ NOISE = [
  [('ブロロロ', 'BURORORO', 'A go-kart that cannot find a space.', 2), ('シーン', 'SHIIN', 'Nothing. The sound of an empty street.', 1), ('スッ', 'SU', 'A bullet, just passing through a cigarette.', 4), ('ギロッ', 'GIRO', 'One look at four hungry crabs.', 3), ('ゴソゴソ', 'GOSO GOSO', 'An eel, looking for something in his jacket.', 5),
   ('ニュル', 'NYURU', 'A tongue, going to work.', 4), ('ソロソロ', 'SORO SORO', 'Four frogs, on tiptoe.', 3), ('カン カン', 'KAN KAN', 'A ladder, going down to who knows where.', 2), ('ベチャ', 'BECHA', 'Pastrami, landing on a coat.', 4), ('シャキン', 'SHAKIN', 'A sword, cutting a deck of cards.', 3), ('ズルズル', 'ZURU ZURU', 'A ticket inspector, coming apart.', 4), ('ハァ', 'HAA', 'He got away again.', 0)],
  [('グー', 'GUU', 'Solving a case with his eyes shut.', 1), ('ジーッ', 'JIII', 'A vacuum cleaner, looking at you.', 5), ('ジュー', 'JUU', 'Dinner.', 0), ('プスプス', 'PUSU PUSU', 'The same dinner, later.', 2), ('プーン', 'PUUN', 'A fly, landing on the wrong man.', 4), ('キラキラ', 'KIRA KIRA', 'It is local.', 5),
-  ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('ビュウ', 'BYUU', 'Nothing. Just the wind.', 5), ('ビクッ', 'BIKU', 'A detective, startled by a cash register.', 3), ('ドサッ', 'DOSA', 'Two robbers, arriving for dinner.', 0), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
+  ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('ビュウ', 'BYUU', 'Nothing. Just the wind.', 5), ('ガシッ', 'GASHI', 'A hand, finding a gun among the cookies.', 3), ('ドサッ', 'DOSA', 'Two robbers, arriving for dinner.', 0), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
 def noise_pages():
     o = {}
     for c in CHAPTERS:
