@@ -9,7 +9,7 @@ The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was
 - `subway.py`: the entrance, the gate, the platform with the tunnel mouth, the train from inside and outside, the tunnel, the map, the signs, handcuffs, a frog's tongue, a window of spaghetti, flames, and the ticket inspector (`inspector()`, new in this chapter).
 - `scenes.py`: what stands where, with the crimes that go past the window. `panels.py`: pages, panels, cameras. `letters.py`: every word, sound and pair of eyes. `review.py`: the light PDF.
 - `film.py` is chapter 13's. It also knows the frogs of chapter 14, whose chin it cuts.
-- Ink rules: the `BOOK=='15'` lines in `../film/ink.py`. Red is Shrimp Detective, crime (the sack, a frog's tongue, the cash machine), pastrami, and Mr. Finley's fire and kart.
+- Ink rules: the `BOOK=='15'` lines in `../film/ink.py`. Red is Shrimp Detective, crime (the sack, a frog's tongue, the cash machine), pastrami, and Mr. Finley's fire. His suit is striped and his kart is grey, as in chapter 13.
 
 ## Build it
 

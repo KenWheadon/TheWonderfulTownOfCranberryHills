@@ -1,60 +1,58 @@
 # Volume 3, chapter 1 (chapter 13), script: SMOKING GUN
 
-36 pages: the cover and 35. Rough pages, waiting for the creator's notes. No 300 dpi render until they ask for it. Other titles: **No Parking**, **Dead End**.
+36 pages: the cover and 35. Rough pages, redrawn to Ken's notes of December 31, 2026. No 300 dpi render until Ken asks for it. Other titles: **No Parking**, **The Closest One**.
 
 ## Lines that are not in Ken's story
 
-Mr. Finley only wants a parking space, and the whole town says NO PARKING. He lit himself, so he is arrested for arson. Six bullets, counted: the fire, the cigarette, the crabs, the eel, the grate, the hole. The crab family is worried about food until they are food. Dry Eye Eel turns into spaghetti one drop before his eye drops land. Mr. Finley drives into Manhole Man's open hole because it is the only free space in town. The last pages start the question of Volume 3: nobody in this town ever asks why.
+The story and every spoken line are Ken's. These are additions: the captions on the first two pages (from the first version), and one silent panel on page 27, where he puts one last bullet in his gun. The two cigarettes and four crabs use up all six, so he needs it for Dry Eye Eel, and the gun is empty when he looks into it at the end.
 
 ## The idea behind the jokes
 
-- **Everybody wants one small thing.** Mr. Finley a parking space, the crabs some food, the eel one eye drop, Manhole Man his hat. Shrimp Detective wants an arrest. Only Mr. Finley gets his wish.
-- **Blame.** Each time a bystander is hit he says "That's on him."
-- **The plant for the end:** the kart hits the manhole cover on page 13, 19 and 24. "That is the third time today."
-- **The hook for the volume:** "Nobody's ever asked." He looks down the hole, and we look back up at him from the bottom.
-- The bullet does nothing to Mr. Finley in the whole chapter: burnt up, a cigarette, and four times too slow.
+- **The whole street is free.** Mr. Finley wants the closest spot, and Shrimp Detective is standing in it.
+- **Nothing happens to the man who is on fire.** Everybody near him turns into spaghetti.
+- **His logic holds all the way:** arson, child neglect, a gun that is an eye dropper.
 
 ## Cast
 
-Shrimp Detective; Mr. Finley in his go-kart; the Tracksuit Crab, his wife and two children; Dry Eye Eel; Manhole Man. Nobody is new.
+Shrimp Detective; Mr. Finley in his go-kart; the Tracksuit Crab, his wife and two children; Dry Eye Eel. Nobody is new. Manhole Man is no longer in this chapter.
 
 ## Pages
 
 | Page | Panels and words |
 |---|---|
-| 00 | Cover. Shrimp Detective takes aim beside Mr. Finley, who is on fire in his go-kart. SMOKING GUN |
-| 01 | An empty street, a NO PARKING sign every few steps, smoke at the far end. "IT WAS A QUIET MORNING. THEN SOMETHING STARTED BURNING." |
-| 02 | Mr. Finley in his go-kart, his head on fire, a cigarette in his mouth. "IT WAS SOMEBODY." Title |
-| 03 | "SIR. YOU'RE ON FIRE." / "YOU'RE IN MY SPOT." / From above: Shrimp Detective stands in a painted parking space. "IT WAS THE LAST PARKING SPACE IN TOWN." |
-| 04 | "DOES IT HURT?" "IT'S QUITE COZY." / "SOMEBODY SET YOU ON FIRE." / "I DID." / He points. "THAT'S ARSON." |
-| 05 | "ON WHAT?" "ON YOU." / The gun comes out. "YOU'RE UNDER ARREST FOR BEING ON FIRE." / "IS THIS ABOUT THE GO-KART?" / "NO." |
-| 06 | BANG! Bullet one / It flies at the fire |
-| 07 | It melts in the flames. FSSST. / Shrimp Detective stares / "WAS THAT FOR ME?" |
-| 08 | BANG! Bullet two, straight at us / It reaches the cigarette |
-| 09 | SHLORP. The cigarette is spaghetti, Mr. Finley is not / He looks down at it / SLUUURP! |
-| 10 | "SMOOTH." / "THAT WAS EVIDENCE." / He lights a new one on his own head. "I'M LATE." |
-| 11 | "YOU'RE IN MY WAY." / VROOOOM! Once round Shrimp Detective and off |
-| 12 | The chase. "PULL OVER!" "WHERE?!" |
-| 13 | Over the manhole. CLUNK! "OW." / Signs: NO PARKING. REALLY. NO PARKING. / Shrimp Detective is out of breath |
-| 14 | BANG! Bullet three / The kart drives round it. "EXCUSE ME." |
-| 15 | "IT KEPT GOING." / The crab family. "FAMILY. I GOT BAD NEWS." / "THERE'S NO FOOD." |
-| 16 | "WHAT ARE WE GONNA EAT?" / The bullet arrives. SHLORP! Dad first / SHLORP! Then mum |
-| 17 | SHLORP! / SHLOP. Four heaps of spaghetti with eyes. "DAD? THERE'S FOOD." "...MINE." |
-| 18 | "THAT'S ON HIM." / "ANY SPOTS OPEN?" / A long look |
-| 19 | Behind a mailbox: "HE'LL BE BACK." / CLUNK! "OW." / From the bumper of the kart: BANG! Bullet four |
-| 20 | Only flames are left. "HE WAS THERE. THEN HE WASN'T." / Dry Eye Eel: "FINALLY. EYE DROPS." / The drop hangs |
-| 21 | The drop falls, the bullet comes / SPLURP! |
-| 22 | A heap with two dry eyes. The drop lands next to them. PLIP. "STILL DRY." |
-| 23 | "ALSO ON HIM." / "TWO LEFT." / "I'VE BEEN ROUND TWICE!" |
-| 24 | CLUNK! "OW." / The grate lifts. "EXCUSE ME." / Manhole Man: "THAT IS THE THIRD TIME TODAY." |
-| 25 | BANG! Bullet five / CLANG! It hits the grate on his head |
-| 26 | KA-CLONNNG! The grate flies off |
-| 27 | It rolls away. "MY HAT." / He goes after it / "HE KEPT COMING." |
-| 28 | "AND COMING." / POP! The end of him comes out |
-| 29 | An open hole / Mr. Finley: "OH!" / "A SPACE!" |
-| 30 | He parks, nose first. "FINALLY!" |
-| 31 | "HE PARKED." / "NOBODY PARKS IN THERE." "HOW DEEP IS IT?" "I'M SEVEN METERS LONG. I'VE NEVER TOUCHED THE BOTTOM." |
-| 32 | "LET'S FIND OUT." BANG! Bullet six / From straight above: two heads and a black hole. Silence / From inside the hole: they still listen |
-| 33 | "NO SPLAT." "NOPE." / "WHAT'S DOWN THERE?" |
-| 34 | "NOBODY'S EVER ASKED." / The street with the heaps. "A MAN WAS ON FIRE. NOBODY ASKED. FOUR CRABS TURNED INTO LUNCH. NOBODY ASKED." |
-| 35 | From the bottom of the hole: a round of daylight and two heads. "SOMEBODY SHOULD GET TO THE BOTTOM OF THIS." |
+| 00 | Cover. Shrimp Detective takes aim at Mr. Finley, who is on fire in his go-kart. SMOKING GUN |
+| 01 | An empty street, every parking space free, smoke above it. "IT WAS A QUIET MORNING. THEN SOMETHING STARTED BURNING." |
+| 02 | Full page: Mr. Finley in his go-kart, his head on fire, a cigarette in his mouth. "IT WAS SOMEBODY." Title |
+| 03 | Wide: the two of them on the street. Nobody says anything / Closer. The flames are big. Still nothing |
+| 04 | "SIR, YOU'RE ON FIRE." / "YOU'RE IN MY SPOT." |
+| 05 | He looks round / Every space is empty. "THERE ARE LOTS OF SPOTS." / "THIS ONE'S THE CLOSEST." |
+| 06 | "TIME FOR ANOTHER LOOP AROUND." / He drives past. "DOES IT HURT?" / He looks back. "IT'S QUITE COZY." |
+| 07 | VROOOOM! Round the corner / Shrimp Detective stands there / VRRRRRR! Back round the other corner |
+| 08 | SKRRRT! He stops in front of him / "DID SOMEBODY SET YOU ON FIRE?" / "I DID." |
+| 09 | "WELL, THAT'S ARSON." / "AND YOU'RE IN MY SPOT." / The gun. "YOU'RE UNDER ARREST FOR SETTING YOURSELF ON FIRE." |
+| 10 | "OH. ANOTHER LOOP AROUND." / VROOOOM! |
+| 11 | He watches him round the corner / He looks into his gun: six bullets. CLICK. / VRRRRRR! Round the next corner |
+| 12 | BANG! / The bullet goes through the cigarette |
+| 13 | SHLORP! The cigarette is spaghetti / He looks down at it |
+| 14 | SLUUU / UUUURP! The noodles go into his mouth |
+| 15 | "MM, YUM... THOSE NOODLES WERE SMOOTH." / "HEY, YOU CAN'T JUST EAT MY BULLETS!" / "YOU'RE STILL IN MY SPOT." |
+| 16 | FWOOP. He lights another one / BANG! |
+| 17 | SHLORP! / SLUUURP! / The crabs come down the pavement behind him. "I'M GOING TO BE LATE." |
+| 18 | SKRRRRRRT! A donut. The crabs are closer / "NO TIME TO PARK, JUST GOTTA DRIVE INSIDE!" |
+| 19 | Shrimp Detective takes aim at him / The crab family. "FAMILY, I'VE GOT BAD NEWS." / "WE CAN'T AFFORD ANY FOOD." |
+| 20 | The littlest: "WELL, WHAT ARE WE GOING TO EAT?" / Shrimp Detective has heard it |
+| 21 | Full page: BANG! BANG! BANG! BANG! |
+| 22 | SHLORP! Dad / SHLORP! SHLORP! Mum and the big one / SHLOP. The littlest |
+| 23 | Full page: four heaps with eye stalks and pincers. "WE'RE ALL FOOD." |
+| 24 | SLUUUURP! Dad eats the heap next to him / Mr. Finley in the office door. "THAT LOOKS DELICIOUS." |
+| 25 | Full page: the look |
+| 26 | He looks at the family / "CHILD NEGLECT IS A CRIME." |
+| 27 | One last bullet. CLICK. / He goes in / The office. Tyre tracks, small fires, and only Dry Eye Eel |
+| 28 | "YO, DRY EYE EEL, WHERE DID THAT FISH-HEADED BUSINESSMAN ON FIRE GO?" / "YOU KNOW, THE ONE IN THE GO-KART?" |
+| 29 | Dry Eye Eel only looks at him, with crusty eyes / Nobody moves / He reaches into his jacket |
+| 30 | Something dark, pointed at us / "OH MY GOD, IS THAT A GUN?!" |
+| 31 | BANG! / SPLURP! |
+| 32 | A heap, and next to it an eye dropper / "OH. EYE DROPS." |
+| 33 | PLIP. Into his own eye / "JUSTICE HAS NEVER BEEN CLEARER." |
+| 34 | He walks back out / He looks into his gun. Empty |
+| 35 | Full page: the street, the heaps. "WELL, ENOUGH JUSTICE HAS BEEN SERVED TODAY." |

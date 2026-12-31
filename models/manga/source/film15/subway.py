@@ -166,20 +166,30 @@ def load(f,prefix,M):
     return list(b.objects)
 def finley(M,pose='fall'):
     J=json.load(open(AV+'fin.json'))[pose]; O=load('fin','fin_'+pose,M)+load('fin','kart_'+pose,M); d=Doll(O,M@V(J['lip']),0,tuple(M.translation)[:2],M); d.meta=J; return d
-def tongue_(o,d,p,L,w,k,ph,n=16):
+def tongue_(o,d,p,L,w,k,ph=0,n=22):
+    """one lick of fire in the plane: from o along d, p is across. Fat near its foot, a long thin tip that curls to the side k"""
     A=[];B=[]
-    for i in range(n+1): t=i/n; c=o+d*L*t+p*k*L*.16*math.sin(ph+t*4.2)*t; q=w*(math.sin(pi*min(1.,.32+t*.68)))**.9*(1-.25*t); A.append(c+p*q); B.append(c-p*q)
+    for i in range(n+1):
+        t=i/n; c=o+d*L*t+p*k*L*(.20*t**2.2-.10*math.sin(pi*t)); q=w*math.sin(pi*min(1.,.36+t*.64))**1.25; A.append(c+p*q); B.append(c-p*q)
     return A+B[::-1]
-def flames(R,at,size,wind=(0,0,0),seed=1,n=9):
-    """fire round a head, always turned to the camera (chapter 13's)"""
-    cam=R.sc.camera; q=cam.matrix_world.to_quaternion(); X,Y,Z=q@V((1,0,0)),q@V((0,1,0)),q@V((0,0,1)); C=V(at); w=V(wind); d=V((0,0,1))+w; d=(X*d.dot(X)+Y*d.dot(Y)); g=max(.6,d.length); d=d.normalized() if d.length>.05 else Y; p=Z.cross(d).normalized()
-    for mt,k,dep,sd,N in(('FlR',1.,size*.75,seed,n),('FlW',.74,size*.66,seed+7,n-2)):
-        s=random.Random(sd); P=[];F=[]; o0=C-Z*dep
-        for i in range(24): a=2*pi*i/24; P.append(o0+(X*math.cos(a)+Y*math.sin(a))*size*.60*k)
-        F.append(tuple(range(24)))
-        for i in range(N):
-            u=2*(i+.5)/N-1+s.uniform(-.06,.06); L=size*k*g**.5*(2.0-1.05*abs(u)**1.3)*s.uniform(.72,1.12); T=tongue_(o0+p*u*size*.62*k+d*size*k*(-.45+.25*abs(u)),(d+p*u*.22).normalized(),p,L,size*k*.21,1 if i%2 else -1,s.uniform(0,6.28)); j=len(P); P+=T; n_=len(T)//2; F+=[(j+a,j+a+1,j+2*n_-2-a,j+2*n_-1-a) for a in range(n_-1)]
+def flames(R,at,size,wind=(0,0,0),seed=1,front=1,n=9):
+    """fire round a head: one clear shape. Red with a black line round it, a white core behind the head so that the head stands out, a few sparks. It always faces the camera. n<8: a small lick without a core"""
+    cam=R.sc.camera; q=cam.matrix_world.to_quaternion(); X,Y,Z=q@V((1,0,0)),q@V((0,1,0)),q@V((0,0,1)); C=V(at); w=V(wind); r=random.Random(seed); d=V((0,0,1))+w; d=(X*d.dot(X)+Y*d.dot(Y)); g=max(.7,d.length); d=d.normalized() if d.length>.05 else Y; p=Z.cross(d).normalized()
+    if n<8: T_=((0,1.9,.30),(-.42,1.2,.24),(.42,1.35,.24))
+    else: T_=((.02,2.55,.36),(-.44,2.05,.33),(.47,2.15,.33),(-.86,1.35,.27),(.88,1.45,.27))      # where it stands across, how long, how wide
+    def layer(mt,k,dep):
+        P=[];F=[]; o0=C-Z*dep; m_=36
+        for i in range(m_): a=2*pi*i/m_; P.append(o0+(p*math.cos(a)*.98+d*(math.sin(a)*.80-.06))*size*k)
+        F.append(tuple(range(m_)))
+        for i,(u,L,wd) in enumerate(T_):
+            s=1 if u>0 else -1; e=1+.10*math.sin(seed*2.1+i*1.7); o=o0+p*u*size*k*.80-d*size*k*.30*abs(u); T=tongue_(o,(d+p*u*.26).normalized(),p,L*size*k*g**.4*e,wd*size*k*1.28,s*(1 if i else (-1)**seed)); j=len(P); P+=T; n_=len(T)//2; F+=[(j+a,j+a+1,j+2*n_-2-a,j+2*n_-1-a) for a in range(n_-1)]
         base.mesh('fire_'+mt,[tuple(v) for v in P],F,m(mt),False)
+    layer('FlR',1.,size*1.05)
+    if n<8: return
+    layer('FlW',.66,size*.95)
+    P=[];F=[]; o0=C-Z*size*1.05      # sparks
+    for u,h,z in((-.62,2.15,.16),(.30,2.95,.13),(.86,2.0,.12)): T=tongue_(o0+p*u*size+d*h*size*g**.4,d,p,size*z*2.4,size*z,1 if u>0 else -1); j=len(P); P+=T; n_=len(T)//2; F+=[(j+a,j+a+1,j+2*n_-2-a,j+2*n_-1-a) for a in range(n_-1)]
+    base.mesh('fire_spark',[tuple(v) for v in P],F,m('FlR'),False)
 # ------------------------------------------------------------------ things
 def loot_(name,M,k=1.):
     import loot as LO

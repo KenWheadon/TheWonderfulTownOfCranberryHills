@@ -39,7 +39,17 @@ def house(x0,x1,h,kind,name,seed=0,shop=None,door=1):
     for i in range(1,n): cube((x0+w*i/n,y-.11,1.55),(.09,.10,2.3),'TnTrim',name+'mull',bevel=0)
     if shop: cube(((x0+x1)/2,y-.16,3.18),(w-.3,.22,.72),'PkPaper',name+'board',bevel=.02); words(shop,((x0+x1)/2,y-.285,3.18),min(.52,1.45*(w-.6)/max(1,len(shop))),'PkInk')
 SHOPS=('RUG EXCHANGE','GUMMIES: SOLD OUT','BUREAU OF FORMS','BANK','BURGERS $0.00','WIGS','LARGE SHOES','TOOTHPASTE & GEESE')
-def street(at=(0,0),lid=1,shift=0,hole_=1,signs=((-6.5,'NO','PARKING'),(6.8,'NO','PARKING')),dash=1,houses=1,near=0):
+def office(x0,x1,h=10.5,dx=.0):
+    """where Mr. Finley works: a flat house with one word on it and a double door that stands open"""
+    y=FACE; c=(x0+x1)/2+dx; w=x1-x0; d=1.75      # half the width of the door
+    for a,b in((x0,c-d),(c+d,x1)): cube(((a+b)/2,y+2,1.6),(b-a,4,3.2),'TnTrim','off',bevel=0)
+    cube(((x0+x1)/2,y+2,3.2+(h-3.2)/2),(w,4,h-3.2),'TnTrim','off',bevel=0); cube(((x0+x1)/2,y-.10,h+.1),(w+.1,.5,.32),'TnTrim','offcap',bevel=.02); cube((c,y+.9,1.6),(2*d,.1,3.2),'PkHole','offdark',bevel=0)
+    for s in(-1,1): cube((c+s*(d+.07),y-.06,1.62),(.16,.2,3.0),'PkG','offjamb',bevel=0); g=root('leaf',Tr((c+s*(d+.05),y-.15,.14))@Rz(s*74)); cube((-s*.82,0,1.32),(1.64,.07,2.64),'TnTrim','leafframe',g,bevel=0); cube((-s*.82,-.02,1.40),(1.30,.08,2.10),'TnGlass','leafglass',g,bevel=0)
+    cube((c,y-.06,3.18),(2*d+.32,.2,.14),'PkG','offjamb',bevel=0); cube((c,y-.12,4.02),(4.3,.16,1.15),'PkK','offboard',bevel=.02); cube((c,y-.15,4.02),(4.14,.16,.99),'PkPaper','offboard2',bevel=.02); words('OFFICE',(c,y-.25,4.02),1.0,'PkInk'); sheet(c-d-.3,ROAD[1]+.3,c+d+.3,y-.6,.146,'PkS','mat')
+    for z in(5.6,8.0):
+        for i in range(3): x=x0+w*(i+.5)/3; cube((x,y-.02,z+.75),(1.2,.12,1.5),'TnTrim','owf',bevel=.01); cube((x,y-.07,z+.75),(1.02,.08,1.32),'TnWin','ow',bevel=0); cube((x,y-.12,z+.75),(.05,.04,1.32),'TnTrim','owb',bevel=0)
+def street(at=(0,0),lid=1,shift=0,hole_=1,signs=((-6.5,'NO','PARKING'),(6.8,'NO','PARKING')),dash=1,houses=1,near=0,gaps=(),work=None):
+    """gaps: side streets between the houses, (x0,x1) each. work: where the office stands"""
     road(at if hole_ else None); S=70
     cube((0,(ROAD[1]+FACE)/2+.02,.06),(2*S,FACE-ROAD[1],.16),'TnWalk','walk',bevel=0); cube((0,ROAD[0]-1.6,.06),(2*S,3.2,.16),'TnWalk','walk2',bevel=0); sheet(-S,-S,S,ROAD[0]-3.1,-.02,'TnWalk','walk3')
     for y in(ROAD[1]-.02,ROAD[0]+.02): cube((0,y,.07),(2*S,.14,.17),'TnTrim','kerb',bevel=0)
@@ -48,7 +58,12 @@ def street(at=(0,0),lid=1,shift=0,hole_=1,signs=((-6.5,'NO','PARKING'),(6.8,'NO'
     if dash: [sheet(i*3.2-.8+at[0]+1.6,-.07,i*3.2+.8+at[0]+1.6,.07,.004,'PkPaper','dash') for i in range(-9,10) if not(at[1]-.7<0<at[1]+.7 and abs(i*3.2+1.6)<.9)]
     if houses:
         x=-31+shift; W=(5.2,4.4,6.0,4.8,5.6,4.2,5.0,6.2,4.6,5.4,5.0,5.8); H=(9.,11.4,8.8,13.6,9.2,11.2,8.9,11.6,13.8,9.1,11.3,9.)
-        for i,(w,h) in enumerate(zip(W,H)): house(x,x+w-.04,h,i%2,f'h{i}_',i,SHOPS[i%len(SHOPS)]); x+=w
+        for i,(w,h) in enumerate(zip(W,H)): 
+            q=[(x,x+w-.04)]
+            for a,b in(*gaps,*((work,) if work else ())): q=[(u,v) for l,r in q for u,v in((l,min(r,a)),(max(l,b),r)) if v-u>1.6]
+            [house(l,r,h,i%2,f'h{i}_',i,SHOPS[i%len(SHOPS)]) for l,r in q]; x+=w
+        for a,b in gaps: sheet(a+.5,ROAD[1]-.12,b-.5,S,.160,'TnRoad','side'); [cube((x_,(FACE+40)/2,.10),(.14,40-FACE+8,.17),'TnTrim','kerb',bevel=0) for x_ in(a+.5,b-.5)]
+        if work: office(*work)
     for q in signs: sign((q[0],ROAD[1]+.45),q[1:])
 def sign(at,lines,yaw=0,z=1.9,k=1.,name='sg'):
     n=len(lines); w=max(len(l) for l in lines)*.150+.22; h=.32*n+.16; g=root(name,Tr((*at,0))@Rz(yaw)@Matrix.Scale(k,4)); rods([((0,.04,0),(0,.04,z+h),.04)],'PkS',name+'post',10,g); cube((0,0,z+h/2),(w,.05,h),'PkK',name+'b',g,bevel=.02); cube((0,-.02,z+h/2),(w-.07,.05,h-.07),'PkPaper',name+'f',g,bevel=.02)
@@ -85,27 +100,30 @@ def crab(who,at,yaw,z=.14,**k):
     from crab import Crab
     f=FAM[who]; c=Crab(who,**f['args']); c.pose(at[0],at[1],yaw=yaw,s=f['s'],z=z,**k); bpy.context.view_layer.update(); d=Doll(c.objs,c.mouth_world(),yaw,at,Tr((*at,z))@Rz(yaw)); d.crab=c; d.s=f['s']; return d
 # ------------------------------------------------------------------ fire
-def tongue(o,d,p,L,w,k,ph,n=16):
-    """one lick of fire in the plane: from o along d, p is across"""
+def tongue(o,d,p,L,w,k,ph=0,n=22):
+    """one lick of fire in the plane: from o along d, p is across. Fat near its foot, a long thin tip that curls to the side k"""
     A=[];B=[]
     for i in range(n+1):
-        t=i/n; c=o+d*L*t+p*k*L*.16*math.sin(ph+t*4.2)*t; q=w*(math.sin(pi*min(1.,.32+t*.68)))**.9*(1-.25*t); A.append(c+p*q); B.append(c-p*q)
+        t=i/n; c=o+d*L*t+p*k*L*(.20*t**2.2-.10*math.sin(pi*t)); q=w*math.sin(pi*min(1.,.36+t*.64))**1.25; A.append(c+p*q); B.append(c-p*q)
     return A+B[::-1]
 def flames(R,at,size,wind=(0,0,0),seed=1,front=1,n=9):
-    """fire round a head: red behind, white inside it, and small licks in front. It always faces the camera"""
-    cam=R.sc.camera; q=cam.matrix_world.to_quaternion(); X,Y,Z=q@V((1,0,0)),q@V((0,1,0)),q@V((0,0,1)); C=V(at); w=V(wind); r=random.Random(seed); d=V((0,0,1))+w; d=(X*d.dot(X)+Y*d.dot(Y)); g=max(.6,d.length); d=d.normalized() if d.length>.05 else Y; p=Z.cross(d).normalized()
-    def layer(mt,k,dep,s,N,b0=-.45,sp=.62):
-        P=[];F=[]; o0=C-Z*dep
-        for i in range(24): a=2*pi*i/24; P.append(o0+(X*math.cos(a)+Y*math.sin(a))*size*.60*k)
-        F.append(tuple(range(24)))
-        for i in range(N):
-            u=2*(i+.5)/N-1+s.uniform(-.06,.06); L=size*k*g**.5*(2.0-1.05*abs(u)**1.3)*s.uniform(.72,1.12); T=tongue(o0+p*u*size*sp*k+d*size*k*(b0+.25*abs(u)),(d+p*u*.22).normalized(),p,L,size*k*.21,1 if i%2 else -1,s.uniform(0,6.28)); j=len(P); P+=T; n_=len(T)//2; F+=[(j+a,j+a+1,j+2*n_-2-a,j+2*n_-1-a) for a in range(n_-1)]
+    """fire round a head: one clear shape. Red with a black line round it, a white core behind the head so that the head stands out, a few sparks. It always faces the camera. n<8: a small lick without a core"""
+    cam=R.sc.camera; q=cam.matrix_world.to_quaternion(); X,Y,Z=q@V((1,0,0)),q@V((0,1,0)),q@V((0,0,1)); C=V(at); w=V(wind); r=random.Random(seed); d=V((0,0,1))+w; d=(X*d.dot(X)+Y*d.dot(Y)); g=max(.7,d.length); d=d.normalized() if d.length>.05 else Y; p=Z.cross(d).normalized()
+    if n<8: T_=((0,1.9,.30),(-.42,1.2,.24),(.42,1.35,.24))
+    else: T_=((.02,2.55,.36),(-.44,2.05,.33),(.47,2.15,.33),(-.86,1.35,.27),(.88,1.45,.27))      # where it stands across, how long, how wide
+    def layer(mt,k,dep):
+        P=[];F=[]; o0=C-Z*dep; m_=36
+        for i in range(m_): a=2*pi*i/m_; P.append(o0+(p*math.cos(a)*.98+d*(math.sin(a)*.80-.06))*size*k)
+        F.append(tuple(range(m_)))
+        for i,(u,L,wd) in enumerate(T_):
+            s=1 if u>0 else -1; e=1+.10*math.sin(seed*2.1+i*1.7); o=o0+p*u*size*k*.80-d*size*k*.30*abs(u); T=tongue(o,(d+p*u*.26).normalized(),p,L*size*k*g**.4*e,wd*size*k*1.28,s*(1 if i else (-1)**seed)); j=len(P); P+=T; n_=len(T)//2; F+=[(j+a,j+a+1,j+2*n_-2-a,j+2*n_-1-a) for a in range(n_-1)]
         base.mesh('fire_'+mt,[tuple(v) for v in P],F,m(mt),False)
-    layer('FlR',1.,size*.75,random.Random(seed),n); layer('FlW',.74,size*.66,random.Random(seed+7),n-2)
-    if front:
-        P=[];F=[]; o0=C+Z*size*.62
-        for u,L in((-1.02,.62),(-.80,.40),(.82,.44),(1.04,.66)): T=tongue(o0+p*u*size*.52-d*size*.52,(d+p*u*.15).normalized(),p,size*L*g**.3,size*.085,1 if u>0 else -1,r.uniform(0,6)); j=len(P); P+=T; n_=len(T)//2; F+=[(j+a,j+a+1,j+2*n_-2-a,j+2*n_-1-a) for a in range(n_-1)]
-        base.mesh('fire_front',[tuple(v) for v in P],F,m('FlR'),False)
+    layer('FlR',1.,size*1.05)
+    if n<8: return
+    layer('FlW',.66,size*.95)
+    P=[];F=[]; o0=C-Z*size*1.05      # sparks
+    for u,h,z in((-.62,2.15,.16),(.30,2.95,.13),(.86,2.0,.12)): T=tongue(o0+p*u*size+d*h*size*g**.4,d,p,size*z*2.4,size*z,1 if u>0 else -1); j=len(P); P+=T; n_=len(T)//2; F+=[(j+a,j+a+1,j+2*n_-2-a,j+2*n_-1-a) for a in range(n_-1)]
+    base.mesh('fire_spark',[tuple(v) for v in P],F,m('FlR'),False)
 def cig(base_,d,L=.10,lit=1,k=1.7):
     """a cigarette: white, black filter, red tip"""
     B=V(base_); d=V(d).normalized(); r=.0062*k; L*=k; rods([(B-d*.03,B+d*L*.30,r*1.03)],'PkG','cig_f',14); rods([(B+d*L*.30,B+d*L*.92,r)],'PkPaper','cig_p',14); rods([(B+d*L*.92,B+d*L,r*1.02)],'FlR' if lit else 'PkPaper','cig_t',14); return B+d*L

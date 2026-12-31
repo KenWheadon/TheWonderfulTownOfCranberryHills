@@ -17,7 +17,7 @@ His story is the fear, the tunnels that are full of crime, too dark, too fast, a
 - The man with the baguette (page 11): the frogs take it through the window (page 15). "My bread." "Besides that." (page 16)
 - His reflection (page 19): the arrest (pages 34 to 36).
 - What the passengers carry off in the dark (page 22) is missing when the light comes back (page 23), and leaves the train with them (page 30).
-- Mr. Finley drove into Manhole Man's hole in chapter 13. He comes past here (page 26).
+- Mr. Finley comes past here (page 26), still on fire and still late. Until December 31, 2026 he drove into Manhole Man's hole at the end of chapter 13, which is how he got down here. He now drives into his office instead. [Ken's notes for this chapter](../../book-3/REVIEW-NOTES.md) open outside that office, with the kart going down an open manhole, which takes care of it.
 
 ## Cast
 
