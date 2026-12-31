@@ -116,6 +116,20 @@ def stand(at=STAND,yaw=0,s=None,coat=1,hat=1,look=0):
     return [o for o in bpy.data.objects if o not in n and o.type!='EMPTY' and not o.hide_render]
 def fedora(at,tilt=(0,0,0),k=1.):
     import shrimp as S; o=S.fedora((0,0,0)); o.name='badgehat'; o.matrix_world=Tr(at)@Rz(tilt[2])@Rx(tilt[0])@Ry(tilt[1])@Matrix.Scale(k,4); return o
+def cap(M,k=1.):
+    """the ticket inspector's cap"""
+    n=set(bpy.data.objects); base.lathe([(.098,0),(.102,.045),(.150,.085),(.146,.105),(0,.118)],m('PkK'),40,'icap'); base.lathe([(.104,.004),(.108,.040)],m('HsTrim'),40,'icapb',None,False)
+    P=[]; F=[]; q=16
+    for i in range(q+1): a=pi*(1.08+.84*i/q); P+=[(.098*math.cos(a),.098*math.sin(a),.008),(.125*math.cos(a),.098*math.sin(a)-.085*math.sin(pi*i/q),-.020)]
+    F=[(2*i,2*i+1,2*i+3,2*i+2) for i in range(q)]; base.mesh('icapv',P,F,m('PkK'),False); cube((0,-.146,.075),(.075,.012,.040),'PkPaper','icapt',bevel=0)
+    N=set(bpy.data.objects)-n; bpy.context.view_layer.update()
+    for o in N: o.matrix_world=M@Matrix.Scale(k,4)@o.matrix_world
+def drops(M,k=1.):
+    """Dry Eye Eel's eye drops: a white bottle with an eye on it"""
+    n=set(bpy.data.objects); base.lathe([(0,0),(.075,0),(.080,.01),(.080,.15),(.050,.185),(.030,.19),(.030,.21)],m('HsChina'),36,'dbot'); base.lathe([(.040,.20),(.040,.245),(.012,.33),(0,.332)],m('PkR'),30,'dcap')
+    ball((0,-.078,.085),(.115,.012,.066),'PkK','deye'); ball((0,-.084,.085),(.095,.012,.048),'PkPaper','deye'); ball((0,-.090,.085),(.040,.012,.040),'PkK','deye')
+    N=set(bpy.data.objects)-n; bpy.context.view_layer.update()
+    for o in N: o.matrix_world=M@Matrix.Scale(k,4)@o.matrix_world
 # ------------------------------------------------------------------ the table
 def chair(at,yaw):
     g=root('chair',Tr((*at,0))@Rz(yaw)); cube((0,0,.45),(.44,.44,.05),'HsCab','seat',g,bevel=.012); L=[((sx*.18,sy*.18,0),(sx*.18,sy*.18,.45),.020) for sx in(-1,1) for sy in(-1,1)]+[((sx*.19,.20,.45),(sx*.20,.25,1.02),.018) for sx in(-1,1)]; rods(L,'HsWood','legsc',8,g); cube((0,.245,.95),(.44,.03,.15),'HsWood','cback',g,bevel=.01); [rods([((x,.21,.47),(x,.245,.92),.011)],'HsWood','cbar',6,g) for x in(-.09,0,.09)]

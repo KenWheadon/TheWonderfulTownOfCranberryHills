@@ -107,7 +107,7 @@ CASES = {
  13: dict(art=('13/24', .45, .785, .335), crime='Arson. The victim did it to himself.', suspects='One man, on fire. He wanted the closest spot.', result='Four crabs and an eel. The man is at work.', note='He drove inside?', stamp='PARKED'),
  14: dict(art=('14/41', .42, .49, .56), crime='Six stolen bullets. One lost button.', suspects='Four frogs. They looked everywhere else.', result='Four frogs, spaghetti once again. It was the gun.', note='Where did he get that gun?', stamp='WEDNESDAY'),
  15: dict(art=('15/37', .52, .30, .46), crime="Somewhere in there. He couldn't see it.", suspects='A man in the window. Trench coat. Shifty eyes.', result='He caught him, and took himself in.', note="It's one coin.", stamp='UNPAID'),
- 16: dict(art=('16/24', .52, .60, .72), crime='Loitering, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='Dinner at six.', note='I had seconds.', stamp='LOCAL'),
+ 16: dict(art=('16/28', .52, .60, .72), crime='Loitering, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='Dinner at six.', note='I had seconds.', stamp='LOCAL'),
  17: dict(art=('17/28', .5, .74, .66), crime='Half a foot.', suspects='Ketchup. Eggs. Beans. The one good man in this town.', result='More spaghetti than anybody needed.', note='He brought it back.', stamp='ON SALE'),
  18: dict(art=('18/14', .27, .55, .52), crime='One cookie. One hundred dolars. One chief.', suspects='The wind. And his wife.', result='The wind is spaghetti. His wife is under arrest.', note='I saw everything. I was tied up.', stamp='MARRIED')}
 def cases(key, ns):
@@ -133,7 +133,7 @@ def case2(): cases('case2', [16, 17, 18])
 @page
 def tally():
     """Turned into spaghetti by him, by the chapter's own page: 13: two cigarettes 13 and 17, four crabs 22, Dry Eye Eel 31. 14: the frogs 33, 35, 36, 40 (dreams do not count).
-    15: the train window 24. 16: the vase 5, the vacuum cleaner 9, the coat stand 12, the boy 20. 17: ketchup 9, eggs 13, beans 17, spaghetti 19, the man with the cart 31. 18: the wind 36.
+    15: the train window 24. 16: the vase 9, the vacuum cleaner 13, the coat stand 16, the boy 24 (the three heaps on page 3 are memories). 17: ketchup 9, eggs 13, beans 17, spaghetti 19, the man with the cart 31. 18: the wind 36.
     His shots: 13 seven, 14 four (button, chip, bread, permit), 15 one, 16 four, 17 five, 18 one = 22, and four of them were not bullets."""
     rows = [('CIGARETTES', 2), ('CRABS, ONE FAMILY OF', 4), ('EELS WITH DRY EYES', 1), ('YAKUZA FROGS, ONCE AGAIN', 4), ('SUBWAY WINDOWS', 1), ('THINGS IN HIS OWN HOUSE', 3), ('BOYS, AGE SEVEN', 1), ('GROCERIES, BY THE SHOT', 4), ('MEN WHO RETURNED THE CART', 1), ('THE WIND', 1)]; tot = sum(v for _, v in rows)
     im = ging(); d = ImageDraw.Draw(im); title(im, 'SPAGHETTI TALLY', W / 2, 345, 250, rot=-2); x0, x1 = S0 + 25, S1 - 25; box(im, (x0, 545, x1, 2180), w=12); d.text((x0 + 50, 578), 'TURNED INTO SPAGHETTI BY SHRIMP, THIS TIME', font=CI(46), fill=K); y = 660; h = 150
@@ -151,13 +151,13 @@ RES = [
  [('MR. FINLEY', 'Smoking Gun, Tunnel Vision, House Arrest', 'Is on fire. Says it is quite cozy. The whole street was free. He wanted the closest spot.', 'STILL LATE', ('13/04', .56, .74, .46)),
   ('THE TRACKSUIT CRABS', 'Smoking Gun', 'A family of four. There was no food. Then there was.', 'LUNCH', ('13/24', .29, .29, .34)),
   ('DRY EYE EEL', 'Smoking Gun', 'Only went to get his eye drops. They looked like a gun.', 'STILL DRY', ('13/29', .38, .22, .42)),
-  ('CHIEF EEL', 'House Special, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/29', .50, .545, .30)),
+  ('CHIEF EEL', 'House Special, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/33', .50, .545, .30)),
   ('THE YAKUZA FROGS', 'Shell Game, Tunnel Vision', 'Had a dream each, six bullets, and a permit. The permit was good until Tuesday.', "IT'S WEDNESDAY", ('14/07', .50, .53, .92)),
   ('NANA SUPLEX', 'Shell Game, Shelf Life', 'Catches bullets. Buys spaghetti. Only when it is on sale.', 'NOBODY SHOOTS NANA', ('14/18', .56, .19, .42))],
  [('THE BLIND CYCLOPS', 'Tunnel Vision', 'Speaks pastrami. Saw exactly as much of the crime as the detective did.', 'USED TO IT', ('15/27', .47, .72, .55)),
   ('THE SNAIL', 'Tunnel Vision', 'The fastest thing in the tunnel. The cash machine is not his.', 'GO. GO. GO.', ('15/17', .24, .66, .30)),
   ('THE TICKET INSPECTOR', 'Tunnel Vision', 'Knows that the line goes on. Has never asked where to.', 'ONE COIN, PLEASE', ('15/32', .66, .19, .40)),
-  ("MR. FINLEY'S SON", 'House Special', 'Seven. Owned a ball and a red tie.', "WE DON'T TALK ABOUT IT", ('16/17', .50, .26, .32)),
+  ("MR. FINLEY'S SON", 'House Special', 'Seven. Owned a ball and a red tie.', "WE DON'T TALK ABOUT IT", ('16/21', .50, .26, .32)),
   ('THE MAN WITH THE CART', 'Shelf Life, House Arrest', 'Returned it. Was shot for it. Got better, and returned it again.', 'HE DID RETURN IT', ('17/26', .55, .50, .42)),
   ('SALANDRA', 'House Special, Shelf Life, House Arrest', 'Stole a cookie, made a bill and kidnapped a chief, all for love.', 'UNDER ARREST', ('18/14', .28, .44, .46))]]
 def residents(key, head, L):
@@ -180,7 +180,7 @@ def thanks():
     para(im, 'The people in this book have been in trouble before, in short animated films. Scan the code and watch them do it.', 330, 850, 1478, CB(74), lead=1.32, align='center')
     q = qrcode.QRCode(border=2, box_size=20, error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data('https://youtube.com/playlist?list=PLNmQumVO6xuE'); q.make(fit=True); qi = q.make_image(fill_color='black', back_color='white').convert('RGB').resize((640, 640), Image.NEAREST)
     box(im, (709, 1360, 1429, 2080), w=12); im.paste(qi, (749, 1400)); d.text((W / 2, 2140), 'THE FILMS: YOUTUBE PLAYLIST', font=BANG(70), fill=K, anchor='mm', stroke_width=10, stroke_fill=WH)
-    for i, (a, t) in enumerate([(('13/32', .63, .27, .46), 'EEL'), (('14/41', .83, .58, .34), 'FROG'), (('16/21', .55, .82, .72), 'LOCAL')]):
+    for i, (a, t) in enumerate([(('13/32', .63, .27, .46), 'EEL'), (('14/41', .83, .58, .34), 'FROG'), (('16/25', .55, .82, .72), 'LOCAL')]):
         x = S0 + 40 + i * 610; pic(im, crop(*a, (540, 500)), (x, 2220)); box(im, (x, 2720, x + 540, 2830), w=10); d.text((x + 270, 2777), 'BOTTOM OF: ' + t, font=fit('BOTTOM OF: ' + t, BANG, 500, 62), fill=R, anchor='mm')
     save(im, 'thanks')
 

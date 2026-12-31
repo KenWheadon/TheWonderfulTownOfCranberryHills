@@ -32,6 +32,7 @@ class Set:
         return a
     def make(s,who):
         import shrimp as S,opinion as O,eel as E,house as HO
+        if who=='bare': return S.shrimp(hat=False)      # the opening: his good coat, his hat in his hand
         if who=='husband': return HO.apron(S.shrimp(hat=False))
         return S.shrimp() if who=='shrimp' else O.salandra() if who=='salandra' else E.eel()
     def stand(s,k,who,at,yaw,look=None,R=None,L=None,lean=(0,0),face={},t0=None,z=0,clip='77_02',w=1.,tail=True,fling=None):
