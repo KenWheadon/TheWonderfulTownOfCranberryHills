@@ -61,8 +61,8 @@ The dreams are funny. Three flashbacks in a row are funnier shorter — compress
 
 - **Dart's dream:** "Anything to declare?" "Yes." — in the **same panel**. Next row split into two panels: the BANG hitting him, then him turning into spaghetti. Last panel on the page: "We already have the bread."
 - **Lime's dream:** "This is a deck of cards." "Okay." — one panel. "And this is a gun." BANG, turns him into spaghetti. Last panel: "That was the game."
-- **Rock Salt's dream:** escalation — BANG, one cop, a pile of spaghetti; two more cops, two more shots, three piles; three more cops; then he shoots a cop car. End on him in front of the giant pile going "Rivet" with a **comically large fork**. (Small details are lost in graphic-novel format — a normal fork's tines cannot be seen and it does not read. Oversize anything like that so it is clear what it is.)
-- Reaction, same panel: one frog: "Oh my gosh, that's messed up." Another: "That was the whole police department." Rock Salt: "Rivet." (Keep — funny.) Add a little **bead of sweat**: he is a bit embarrassed he told his full dream.
+- **Rock Salt's dream:** escalation — BANG, one cop, a pile of spaghetti; two more cops, two more shots, three piles; three more cops; then he shoots a cop car. End on him in front of the giant pile going "Rivet" (deliberate — not "Ribbit") with a **comically large fork**. (Small details are lost in graphic-novel format — a normal fork's tines cannot be seen and it does not read. Oversize anything like that so it is clear what it is.)
+- Reaction, same panel: one frog: "Oh my gosh, that's messed up." Another: "That was the whole police department." Rock Salt: "Rivet." (Keep — funny. Deliberate spelling: Rivet, not Ribbit.) Add a little **bead of sweat**: he is a bit embarrassed he told his full dream.
 - **The Boss's dream:** "What's in the box, young man?" "Bread." "Oh, thanks." That is it. Frogs: "Boss?" Boss: "What? I really like Nan." It is a double pun — naan bread, and she is his Nan. He is giving her naan bread.
 - **Remove** the "and then him" page. It does not need to be there.
 
@@ -93,3 +93,53 @@ The dreams are funny. Three flashbacks in a row are funnier shorter — compress
 - **Finley's outfit, everywhere:** he currently wears a racing suit (which he only wears when driving in other episodes) / an all-black suit, and neither works. The striped tracksuit and non-red go-kart from the Smoking Gun notes apply **everywhere he appears in this book** — cover, contents, chapter title pages, every panel.
 - **Page count may change.** Ken is fine with chapter lengths and the book's page count moving; it is part of the process. Recheck the contents, spaghetti tally, case reports, and noises glossary page numbers after any chapter changes length.
 - **Sound effects:** whenever a new sound effect is added, note it so it gets checked against and added to the noises glossary pages.
+
+## Case 15: Tunnel Vision (pages 83-120) — Ken's notes, December 31, 2026
+
+This chapter was the roughest of the six. Rewrite to the beat sheet below. It also carries the volume hook that Smoking Gun's rewrite no longer plants — but note the volume-arc decision under Standing notes: the descent setup is cut because it never pays off; the back half of the book is Shrimp hanging up his hat.
+
+### Beat sheet
+
+1. Opening: Shrimp waiting outside the business office where Finley works. He was waiting for a suspect who kept getting away from him, who kept giving him the slip.
+2. The doors burst open. Finley comes out on his go-kart. Shrimp pulls his gun and shoots — but Finley and the kart are already down a sewer hole, because the manhole cover was not there.
+3. Shrimp: "No one's ever asked where this hole goes before. But starting now, I am."
+4. He crawls down and ends up in a subway: pay booth, turnstile. People are walking through; he goes through behind them. Sign on the wall: "Pay here — one coin. Not paying is a crime." Another sign in the background: "Go-karts welcome" — the go-kart should not be a crime here.
+5. Looking around: "Everyone is acting normal. That's how they get you."
+6. He looks down the tunnel at the train: "Any crime in there?" "...No." He is lying. "The trail runs cold."
+7. The train whooshes by. "Mind the gap." Shrimp: "Why, what did it do?" Five passengers — the same number of people, the same people, who were standing outside the train. "Suspicious." He does not know it is a train; that is what makes it funnier.
+8. Core gag structure: Shrimp looks **outside** for crimes ("It's too dark") while the crimes happen **behind him** in the train car.
+   - Two thieves with a bag that says **"LOTS OF CRIMES."**
+   - Cyclops tries to say something; it comes out as pastrami and nutmeg. Shrimp turns around: "Shh." Cyclops tries again (they were doing crime — it comes out pastrami). Shrimp: "Pastrami is good, but keep littering and I'll have to give you a citation."
+   - Back to the window: "Oh my goodness, it's so dark." Behind him, the Yakuza frogs are doing their shell game and stealing wallets. Someone: "Hey, my wallet!" Shrimp turns around, but the frogs are already exiting; he does not see them. "Hey — interrupting me feels like a crime. Feels like it should be a crime." The guy: "Uh..." Shrimp goes back to looking outside.
+   - "I just wish there was some way for me to see all the crime I know is happening in the darkness."
+9. The train passes another station quickly; the reflection in the window flickers. He focuses on it: "Oh my goodness." Narration: "Then I saw him. The trench coat, hat down low, shifty eyes. I knew that face. I'd even shot it before."
+10. "Nobody move." (Keep — good.) "He's good... but not good enough."
+11. **Remove the "who turned off the lights" panel** — it does not make sense. Keep the "I had my eyes shut" gag below.
+12. BANG BANG BANG BANG — he shoots his own reflection.
+13. Instead of "Did anybody see anything": Shrimp looks at the spaghetti hole in the window. "Did anyone see where he went?" Everyone: "No." Shrimp: "Me neither. I had my eyes shut."
+14. Looking out the window, lights. On the track beside the train, barely makeable-out in the darkness: Finley driving his go-kart. Shrimp is about to say something — then he sees a massive highlighted sign in the tunnel: **"GO-KART LANE ONLY."** (Signs must be huge, highlighted, and given their own panels so they read at speed.)
+15. He tilts his head: "He's still going pretty fast." Another sign: **"NO CRIMES POSSIBLE IN THE GO-KART LANE."** Shrimp: "Well, he's got me there."
+16. The ticket inspector appears. Shrimp points at the go-kart lane sign logic. Inspector: "But you're not in the go-kart lane." Shrimp shoots him: "Interrupting me while I'm on the case is a crime." (This cashes in the turnstile sign: he never paid.)
+17. Ending: Shrimp sits down. Cyclops offers him pastrami to cheer him up: "Here, have something to eat to cheer you up." Shrimp looks over, excited: "Do you have a food distribution license?" Then just **BANG**, heard, not seen. You know what happened because it is Shrimp Detective.
+
+## Volume arc decision (Ken, December 31, 2026)
+
+- The remaining three chapters (House Special, Shelf Life, House Arrest) are Shrimp hanging up his hat and trying to be an at-home host/husband. They have nothing to do with a descent. The descent setup was cut from Tunnel Vision because it set up something that never got a payoff.
+- The innocent-shooting pattern (Dry Eye Eel, the inspector, Cyclops) is addressed head-on: he realizes it is a problem, and that is why he hangs up his hat.
+- **Case 16 (House Special) opening motivation** — give the reason he is hanging up his hat:
+  - Wife: "Why? You're a great detective."
+  - Shrimp: "I might be a great detective, but I'm a lousy shot."
+  - Wife: "You shoot everyone."
+  - Shrimp: "And that's the problem. I've been reflecting, and maybe a small percentage of those I shoot aren't guilty."
+  - Wife: "But everyone's guilty of something."
+  - Shrimp: "I know, but still. I have to hang up my hat."
+  - Wife: "Oh — did the boss put you on leave?"
+  - Shrimp: "Oh, he put me on leave."
+- **Subtitle and front/back matter:** "Nobody's Ever Asked" and the descent-themed pages (subway welcome page, "you found the bottom" thank-you page) all need replacing. The book's theme is now Shrimp as a house husband.
+
+## Frog visual identifiers (Ken, December 31, 2026)
+
+- **Lime** always has a visor.
+- **Dart** gets a brighter/lighter top (lighter grey) and a **scar on his eye**.
+- **Rock Salt** reads by size. **The Boss** is the Boss.
+- Rock Salt says **"Rivet"** — deliberate spelling, not "Ribbit." Do not correct it.
