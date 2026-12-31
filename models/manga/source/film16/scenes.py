@@ -48,5 +48,31 @@ def yard(*G,**k):
 def front(*G):
     def fn(s): H.drive(); [g(s) for g in G]
     return fn
+def hatin(k='h',side='Left',off=(0,-.02,.02),tilt=(0,0,0),K=1.05):
+    """his hat in his hand"""
+    def g(s): p=held(s,k,side,off).translation; H.fedora(tuple(p),tilt,K); s.PT['hat']=tuple(p)
+    return g
+def mirror(s,x,y,w=.86,h=1.86,z=.10):
+    """a standing mirror across the room at y, its glass w x h: call reflect() once the camera stands"""
+    s.glass=(x-w/2,x+w/2,z,z+h,y); a,b,c,d=s.glass[:4]
+    for u,v in((a,b),): H.cube(((u+v)/2,y,c-.04),(w+.16,.05,.08),'HsWood','mframe',bevel=.01); H.cube(((u+v)/2,y,d+.04),(w+.16,.05,.08),'HsWood','mframe',bevel=.01)
+    for u in(a-.04,b+.04): H.cube((u,y,(c+d)/2),(.08,.05,h+.16),'HsWood','mframe',bevel=.01); H.cube((u,y,.03),(.09,.46,.06),'HsWood','mfoot',bevel=.01)
+def reflect(bpy,R):
+    """a mirrored copy of him behind the glass, cut to what the camera sees through the frame, on plain white"""
+    import bmesh; s=R.S; a,b,c,d,y=s.glass; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); E_=R.sc.camera.matrix_world.translation.copy(); K=[V(q) for q in((a,y,c),(b,y,c),(b,y,d),(a,y,d))]; mid=V(((a+b)/2,y,(c+d)/2)); N=[]
+    for i in range(4):
+        n=(K[i]-E_).cross(K[(i+1)%4]-E_).normalized(); N.append(n if n.dot(mid-E_)>0 else -n)
+    Q=Tr((0,y,0))@Matrix.Diagonal((1,-1,1,1))@Tr((0,-y,0)); n_=0
+    for o in list(s.A['h'].p.parts.values())+[o for o in bpy.data.objects if o.name.startswith(('badgehat','revolver'))]:
+        if o.hide_render or o.type not in('MESH','CURVE'): continue
+        for m_ in o.modifiers:
+            if m_.type=='SUBSURF': m_.levels=min(2,m_.render_levels)
+        e=o.evaluated_get(dg); me=bpy.data.meshes.new_from_object(e,preserve_all_data_layers=True,depsgraph=dg)
+        if not len(me.polygons): continue
+        me.transform(Q@e.matrix_world); me.flip_normals(); bm=bmesh.new(); bm.from_mesh(me)
+        for n in N: bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=E_,plane_no=n,clear_inner=True)
+        bm.to_mesh(me); bm.free()
+        if len(me.polygons): bpy.context.scene.collection.objects.link(bpy.data.objects.new(o.name+'_refl',me)); n_+=1
+    f=lambda p:E_+(p-E_)*((2.12-E_.y)/(p.y-E_.y)); H.quad([f(p) for p in K],'PkPaper','mglass'); print('reflected',n_,'parts')
 CHAIRS=[((H.TAB[0]-.86,H.TAB[1]),90),((H.TAB[0]+.86,H.TAB[1]),-90),((H.TAB[0],H.TAB[1]+.86),0)]
 def on(fn,*a,**k): return lambda s:fn(s,*a,**k)
