@@ -207,3 +207,38 @@ Major rewrite. The draft's beginning (re-hiding the gun in the cookie jar, "last
 ### Noted for later (Ken)
 
 - The robbers never leave the house; that is fine, we are not going back to the house yet. Possible next chapter: they come home and the house is completely empty. They do not track down the criminals — they hunt the best deals in town for new furniture. The old furniture looked bad anyway. The one thing kept: the really fluffy rug, because it is peak and the criminals would not have taken it.
+
+---
+
+# ROUND 2 — Ken's notes on the updated chapters (December 31, 2026)
+
+Page references are the printed page numbers in the updated rough book (234 pages, chapters 13-16 updated).
+
+## Case 13: Smoking Gun — round 2
+
+- Opening caption: "It was a quiet morning. Then **someone** started burning." (Not "something.")
+- **Finley's outfit: back to his regular businessman outfit.** No special outfit for driving the go-kart; it just makes it weird. Check other places in the repo where he is used to see what he normally wears, and reuse that everywhere. (This supersedes the round-1 striped-tracksuit standing note. The non-red go-kart still stands.)
+- Title page: go-kart positioned higher, zoom in even more on Finley's face.
+- Page 8 restructure: panel 1 is the closer shot of the two standing there (currently the bottom panel), panel 2 "Sir, you're on fire," panel 3 "You're in my spot." This removes a page.
+- Page 10: drop the top close-up panel of Shrimp looking; keep the far shot, "There are lots of spots." The "This one's the closest" panel must show the actual business Finley is talking about, so it makes sense.
+- "Does the **fire** hurt?" (Not "Does it hurt?") "It's quite cozy." (Keep.)
+- The vroom-away / Shrimp standing there / vrooms-back beat: perfect moment to show specks in the distance in the background — the crab family, not yet readable.
+- "Did somebody set you on fire?" Finley: "I kind of did." Shrimp: "Well, that's kind of arson. And then you're a criminal." Finley: "And you're in my spot." (Page 14 middle panel: Finley's face needs better framing — middle to the right where there is more space, not low in the panel.)
+- Standoff: instead of "You're under arrest for setting yourself on fire," a close-up of the gun: "You might have heard what I do to criminals." Then Finley vrooming by: "Sounds like another loop around to me." No need for the face close-up.
+- Shrimp checking/reloading his gun: "These are my last ones." (Sets up the payoff at the end.)
+- Finley skirting around the corner, coming into line for the shot: crabs now clearly visible in the background by the shop — still small, but you can see what they are.
+- The BANG shot: the red line must intersect Finley's head (currently aimed above it). Close-up of the bullet about to collide with the cigarette. The bullet and cigarette read very similarly with the halftone — do something to differentiate them.
+- When the cigarette turns to spaghetti, the kinetic force sends it flying **upwards**, not floppy down: bullet about to hit, next panel half the cigarette is spaghetti flying up.
+- Slurp page (currently page 19): one panel only (the current bottom panel), centered more on his face and the noodles, with the full SLURP sound in it instead of the word divided across panels. Cut the top panel.
+- Close-up Shrimp: "Hey, you can't just eat my bullets." Close-up Finley: "I can if I'm hungry."
+- Shrimp goes BANG again. No need to show "You're still in my spot" or another cigarette being put in his mouth — close-up of the bullet almost hitting the cigarette now in his mouth (he is always smoking; that is part of the character). Then just SLURP, no flying noodles. Finley: "Thanks for the food, but I'm going to be late." The crab family is visible in the background of the bang panel — by now the reader has been seeing them, so it is not weird.
+- Skrrrt, "No time to park, just gotta drive inside." (Keep.)
+- Shrimp taking aim, to himself: "Just need a clean shot." Youngest crab: "Dad, I'm hungry." Dad: "Well, I've got bad news. We don't have any food." (Not "can't afford.") "Well, what are we going to eat?"
+- From behind Shrimp, his gun pointing at the kart as it drives behind the crab people into the business. Close-up of Shrimp: BANG BANG BANG BANG. The full page of the crab family turning into spaghetti: love it, keep.
+- "We're all food" can be half a page, not a full page. Then a half-row: dad crab, little crab, mom crab, other little crab in a line, dad looking at the little crab beside him.
+- Finley screeching in through the doors (page 29, bottom panel): he should be looking to the **left**, not the right, for continuity. "Ooh, that does look delicious."
+- The full page of Shrimp's look: love it, keep. Shrimp looking at the dad eating the kid next to him: "Eating your child is a crime." Close-up of the spaghetti dad eating his son more. Back to Shrimp: "But you're already spaghetti. So I guess that's fine."
+- Office: "Dry Eye Eel, did you see where that fish-headed businessman went?" No "yo" — that is not how Shrimp talks. Close-up of Dry Eye Eel's crusted-over eyes, inquisitive: "What did he look like?" Shrimp: "You know — he was on fire and in a go-kart."
+- Dry Eye Eel thinking panel and the two of them looking at each other: keep. He is clearly reaching inside his jacket/tracksuit pocket, but do **not** show him pulling anything out yet. Then Shrimp: "Oh my god, is that a gun?!" (He has not gotten anything out; it could be a gun.)
+- Shrimp shoots him; he explodes into spaghetti. The pile has his two eyes in it, and the eyedrops next to it — the eyedrops from the episode, clearly labelled EYE DROPS. "Oh, they were just eyedrops." Shrimp picks them up and uses them. "Justice has never been clearer." (Keep.)
+- Ending: he checks his gun. "Uh oh, out of bullets." He looks at the pile of spaghetti in front of him, then the pile on the street: "Well, enough justice has been served today anyway."
