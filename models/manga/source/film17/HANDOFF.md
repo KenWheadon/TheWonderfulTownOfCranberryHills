@@ -2,7 +2,7 @@
 
 The second chapter of the closing arc of Volume 3: the grocery shopping. The number is not final.
 
-**Rough pages, drawn again to Ken's notes of December 31, 2026. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, drawn again to Ken's notes of December 31, 2026, twice. The 300 dpi render is on hold: do not start it until Ken asks for it.**
 
 Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 
@@ -31,7 +31,11 @@ Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 - The shop is Extreme Big Market. The red line on the ground (`LINE`) is where the cart return ends: the last cart's wheels stand just inside it, then just outside.
 - Daniel is shot on the way back to his car, so the heap is at `DP`, not at the cart return. No $100 bill any more.
 - In `goods()`, `shot='a'` is spaghetti on the shelf, `shot='A'` is gone from it, `shot='x'` is only the thirteenth egg.
-- `kind='thought'` in a bubble (page.py) is a thought balloon.
-- New sound effects in this version: FLOP, CLICK, CLINK, BOOP. The noises pages of the book explain only the Japanese ones, and BYUU is still here (page 31).
+- New sound effects in this version: FLOP, CLICK, CLINK, POP, PLOP. The noises pages of the book explain only the Japanese ones, and BYUU is still here (page 32).
 - The last cart sticks out by .15 m, half a foot (`OUT` in `scenes.py`), and stays that way to the last page.
 - `trim.FIRST['17']` is 139, after chapter 16's 32 pages. It moves with the chapters before it and must stay odd.
+- His thoughts are square caption boxes, never cloud balloons.
+- `SH.tag(..., hot=1)` turns the unit price red, only when he reads it. The dollar amount is always black.
+- His gun holds seven. `opengun()` and `volley()` show no more than that.
+- `tower()` is the ten-foot column of spaghetti on a cart, `towercart()` cart and tower, `SH.shelves(calm=1)` a quiet background, `opengun()` the open gun from chapter 13.
+- The arm in `signscene2` hides the sign's last line. Look at page 10 again if either moves.
