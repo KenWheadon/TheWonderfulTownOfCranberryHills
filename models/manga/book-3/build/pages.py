@@ -138,7 +138,7 @@ def case2(): cases('case2', [16, 17, 18])
 def tally():
     """Turned into spaghetti by him, by the chapter's own page: 13: two cigarettes 11 and 14, four crabs 19, Dry Eye Eel 27. 14: the frogs 27, 28, 29, 31 (dreams do not count).
     15: the train window 22, the ticket inspector 30, the Blind Cyclops 35 (heard, not seen). 16: the vase 9, the vacuum cleaner 13, the coat stand 15, the boy 24 (the three heaps on page 3 are memories). 17: ketchup 9, an egg 15, beans 20 and 21, spaghetti 24, the man with the cart 35. 18: the wind 45 (the beans on page 2 are chapter 17's).
-    His shots: 13 seven, 14 four (bullets from a shop), 15 seven (the manhole 2, his reflection four times 22, the inspector 30, the last one 35), 16 four, 17 eighteen (fourteen of them at the beans, 20 and 21), 18 nine (43 and 44; page 2 is a memory) = 49. He only ever fires bullets."""
+    His shots: 13 seven, 14 four (bullets from a shop), 15 seven (the manhole 2, his reflection four times 22, the inspector 30, the last one 35), 16 four, 17 eighteen (fourteen of them at the beans, 20 and 21), 18 seven (43 and 44; page 2 is a memory) = 47. He only ever fires bullets."""
     rows = [('CIGARETTES', 2), ('CRABS, ONE FAMILY OF', 4), ('EELS WITH DRY EYES', 1), ('YAKUZA FROGS, ONCE AGAIN', 4), ('SUBWAY WINDOWS', 1), ('TICKET INSPECTORS', 1), ('MEN WHO SHARED THEIR LUNCH', 1), ('THINGS IN HIS OWN HOUSE', 3), ('BOYS, AGE SEVEN', 1), ('GROCERIES, BY THE SHOT', 4), ('MEN WHO RETURNED THE CART', 1), ('THE WIND', 1)]; tot = sum(v for _, v in rows)
     im = ging(); d = ImageDraw.Draw(im); title(im, 'SPAGHETTI TALLY', W / 2, 345, 250, rot=-2); x0, x1 = S0 + 25, S1 - 25; box(im, (x0, 545, x1, 2180), w=12); d.text((x0 + 50, 578), 'TURNED INTO SPAGHETTI BY SHRIMP, THIS TIME', font=CI(46), fill=K); y = 660; h = 125
     for t, v in rows:
@@ -146,7 +146,7 @@ def tally():
         for i in range(v): x = x0 + 1290 + i * 62; P = [(x + 9 * math.sin(k * .9 + i) + rg.uniform(-2, 2), y + 18 + k * (h - 36) / 14) for k in range(15)]; d.line(P, fill=K, width=22, joint='curve'); d.line(P, fill=R, width=11, joint='curve')
         y += h
     a = (x0, 2215, x0 + 640, 2840); box(im, a, w=12); cx = (a[0] + a[2]) / 2; d.text((cx, 2300), 'SO FAR', font=BANG(92), fill=K, anchor='mm'); d.text((cx, 2535), str(tot), font=BANG(330), fill=R, anchor='mm'); d.text((cx, 2765), 'DREAMS NOT INCLUDED', font=CB(46), fill=K, anchor='mm')
-    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 49', 'SHOTS THAT WERE BULLETS: 49', 'BULLETS HE PAID FOR: 4', 'PARKING SPACES LEFT: ALL OF THEM', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'CHIEFS KIDNAPPED, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'HATS HUNG UP: 1. FOR A WHILE.']
+    b = (x0 + 675, 2215, x1, 2840); box(im, b, w=12); L = ['SHOTS FIRED: 47', 'SHOTS THAT WERE BULLETS: 47', 'BULLETS HE PAID FOR: 4', 'PARKING SPACES LEFT: ALL OF THEM', 'CRIMES SEEN ON THE SUBWAY: 0', 'CRIMES ON THE SUBWAY: ALL', 'CHIEFS KIDNAPPED, BY HIS WIFE: 1', 'TEARS, BY A UNICORN: STILL COUNTING', 'HATS HUNG UP: 1. FOR A WHILE.']
     for i, t in enumerate(L): d.text(((b[0] + b[2]) / 2, 2264 + i * 66), t, font=CB(46), fill=R if i == len(L) - 1 else K, anchor='mm')
     save(im, 'tally')
 

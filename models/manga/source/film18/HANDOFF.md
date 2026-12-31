@@ -25,6 +25,7 @@ The last chapter of Volume 3 and of its closing arc. The number is not final.
 - His gun looks out of the cookie jar from page 12 to page 33.
 - The gun that is not there (9, 10) is `scenes.ghost()`, points in the scene, and `letters.dotted()`, the dashes.
 - `twerk()` is the step of the Farty Boys, `towercart()` is chapter 17's tower on a cart, `martspag()` is the spaghetti in the shape of the market with its sign. If the sign in `lot.front()` changes, change `martspag()` too.
+- His gun holds seven bullets and he does not reload here: one shot on 43, six on 44.
 - He only ever fires bullets. The cookie is on the gun, never in it.
 - "It" for the wind and for the cart, as in Ken's lines.
 - Chief Eel's suit is called `ChiefSuit`, or it shares a material with Shrimp Detective's coat and turns that black.
