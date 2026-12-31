@@ -143,3 +143,22 @@ This chapter was the roughest of the six. Rewrite to the beat sheet below. It al
 - **Dart** gets a brighter/lighter top (lighter grey) and a **scar on his eye**.
 - **Rock Salt** reads by size. **The Boss** is the Boss.
 - Rock Salt says **"Rivet"** — deliberate spelling, not "Ribbit." Do not correct it.
+
+## Case 16: House Special -> "Cleaning House" (pages 121-150) — Ken's notes, December 31, 2026
+
+- **Rename the chapter "Cleaning House"** — funnier title. Splash: "Shrimp Detective cleans house."
+- Opens with the intro dialogue from the volume-arc notes above (why he is hanging up his hat; the boss put him on leave), then continue with the existing beginning, changed: "So I hung up my hat. At least for a week. I kept my gun — you just never know with a house."
+- Close-up of his wife: "I have to go to work. I'll be back at five." Shrimp: "Have a great day. I'll make sure to keep the house clean while you're gone." Wife: "Just don't shoot anything." Then a close-up of the **gun in the cookie jar**, speech bubble: "I'm a shrimp husband now." (Not "I'm retired.")
+- "It was quiet." BUMP. "Too quiet." The vase falls and smashes into pieces. He turns around: BANG — shoots all the pieces on the ground; they turn to spaghetti. (He broke it by bumping into it; the loud noise caused him to turn and shoot the detritus by accident.) "Oh no, that was her mother's." He sweeps it under the rug (keep). Standing on it: "Could be cleaner."
+- Vacuum: "It wasn't long before I noticed somebody following me. Who was he? What did he want?" "Back off." Turning causes the vacuum to come toward him: close-up of the vacuum approaching, close-up of his scared face, BANG as a speech bubble — no need to show it spaghettifying, the reader knows what happens. He is holding spaghetti that leads to the pile: "Time to get the broom."
+- He turns to get the broom and sees his hat and coat: zoom in on the hat and coat, "And then I saw him." Shrimp zoomed in, gun held up in a dramatic pose: "Nobody move." A **fly lands on the coat** — that causes the BANG. Remove "him again" (does not make sense) and the extra panel of just the coat and hat. He shoots it; it splorps to spaghetti. "Just when you think you know a guy."
+- Wife comes home: "I'm home." "Where's my vase?" "I cleaned it." "The rug looks fuller." "I fluffed it." "Chief is coming to dinner." "Okay — when's dinner?" "Dinner?" "Yeah, the chief's coming. Make sure to cook him something good." "How hard can it be?"
+- **Roast timing:** the recipe says roast **one hour, not one minute more**. He watches the kid for about 55 minutes, checks/sauces it ("Oh, still good" — not "pinch of salt"), and it burns. The saucing must make sense with the burning.
+- Kid sequence: zoom in on Finley's kid at the window so it is very clear what is going on. Shrimp: "That's fish-headed businessman's kid." The kid just stands there. Caption: **"59 minutes later"** — the roast is one minute over. Shrimp: "He's loitering." Wife: "He's seven." (Keep — funny.) The kid walks over to his ball. Shrimp checks the roast: "Oh, still good." CRASH in the background of that panel. At the window: the kid kicking the ball, smashing a trash can — dynamic panel, ball still impacting the dented can, showing how strong the shot was. Close-up of Shrimp on the same page.
+- Next page: full-panel art of Shrimp really dynamically pointing the gun out the window: "That's destruction of private property!"
+- As the bullet goes toward the kid, the kid says: "Crimes are fun." Hit: "Spaghetti again."
+- "Oh no" scene: zoom in on the window. Wife: "Now we have two problems." Shrimp: "What do you mean?" He looks around; the roast is completely burnt. "Uh oh" as a word bubble over that panel.
+- Six o'clock: Shrimp and his wife at the dinner table looking out the window, their faces: "I think he's here." The chief walking in the driveway, more zoomed in so his face and details read. **Remove** the setup of the steak / plate of spaghetti / Moray eel again, and the full page of spaghetti. Just: "Come in, Chief." "Something smells great."
+- All three eating: "Man, this is really good. What's in it?" Shrimp: "Oh, it's local." His wife pulls the **tie** from her serving: "Wait, isn't this fish-headed businessman's kid's tie?"
+- Close-up of Shrimp sweating: show his **full face** (currently cut weird, half a face); sweat drops **on** him, not floating around him. The Moray eel boss is also sweating; the two of them **side by side**, not stacked.
+- Final full panel, all three: "We don't talk about it." End of chapter.
