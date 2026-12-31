@@ -47,7 +47,7 @@ def tabletop(kind,s):
         c=GD.Case(); c.root.location=(.0,-.32,z); c.root.rotation_euler=(0,0,pi); c.open(1,100); s.bread=c
         for i,(x,y,a) in enumerate(((-.52,-.18,20),(-.62,-.30,-14))): LT.slice_(Tr((x,y,z+.010))@Rz(a)@Rx(90),1.15)
     if kind=='bullets':
-        for i,(x,y) in enumerate(((-.20,.02),(-.12,.03),(-.04,.0),(.04,.02),(.12,.01),(.20,.03))): LT.bullet(1.6,(x,-.35+y,z))
+        for i,(x,y) in enumerate(((-.20,.02),(-.12,.03),(-.04,.0),(.04,.02),(.12,.01),(.20,.03))): LT.bullet(1.3,(x,-.35+y,z))
     if kind=='chips':
         pass
     if kind=='deck': D.half(0).location=(0,-.35,z)
@@ -129,20 +129,18 @@ def game(o='smile',d={},extra=None,victim=1,pile=0,top=None,**k):
         if extra: extra(s)
     return f
 def beat(n):
-    """Rock Salt's dream, before the mountain. 0 one policeman, 1 a heap, 2 two more, 3 three heaps, 4 three more, 5 their car"""
+    """Rock Salt's dream, before the mountain. 0 one policeman, 1 a heap, 2 two more on both sides of it, 3 three heaps, and then their car"""
     @env(**FLAT)
     def f(s):
         import noise as NO
         heap=lambda x,y,sd,k=1.:(lambda q:LT.cap((x-.02,y-.02,q.top()-.02),(8,-14,60*(sd%3)-40),k=1.4))(LT.pile((x,y),.50*k,.44*k,seed=sd))
         cop=lambda k,x,y:s.stand(k,'o',(x,y),-90,look=(-1,0,1.5),face=E['shock'],**UP)
-        T={0:(.75,0,1.22),2:(.75,-.10,1.22),4:(.95,-.15,1.22),5:(1.25,0,.90)}.get(n)
-        if T: frogs(s,'g',None,'calm',dict(g=dict(at=(-1.05,0),yaw=90,look=(1.,0,1.3),face=dict(smile=1.4,croak=.7),aim=T,L=REST['L']))); sling(s,0,None,T,.45,'bullet',2.6)
+        T={0:(.75,0,1.22),2:(.45,.12,1.22),3:(2.05,.10,.90)}.get(n); gx={0:-1.05,2:-1.55,3:-1.85}.get(n)
+        if T: frogs(s,'g',None,'calm',dict(g=dict(at=(gx,0),yaw=90,look=(1.,0,1.3),face=dict(smile=1.4,croak=.7),aim=T,L=REST['L']))); sling(s,0,None,T,.42,'bullet',2.8)
         if n==0: cop('o',.75,0)
         if n==1: heap(0,0,5)
-        if n==2: cop('o',.70,-.12); cop('o2',1.25,.25); heap(.22,-.75,5,.7)
-        if n==3: heap(-.52,.25,5); heap(.52,.25,7); heap(0,-.35,8)
-        if n==4: cop('o',.75,-.15); cop('o2',1.22,.18); cop('o3',1.70,.0)
-        if n==5: c=NO.cruiser(); c.root.matrix_world=Tr((3.05,.35,0))@Rz(-78)
+        if n==2: cop('o',.55,.10); cop('o2',1.95,.10); heap(1.25,-.10,5,1.1)
+        if n==3: heap(.35,.05,5); heap(1.35,.05,7); heap(.85,-.55,8); c=NO.cruiser(); c.root.matrix_world=Tr((3.75,.75,0))@Rz(-78)
     return f
 @env(**FLAT)
 def feast(s):
@@ -172,7 +170,7 @@ def office(sleep=1,who='',per={},gun='shut',tongue=None,extra=None,look=(0,1.0,1
         NO.office(door=door,bright=1.); NO.lamp((-.62,.62,OD)); base.put('GreenChair_01',(0,1.42,0),0)
         if gun:
             g,c=S.revolver(True); M=Tr((.50,.52,OD+.030))@Rz(118)@Ry(-90)@Matrix.Scale(1.5,4); g.matrix_world=M; C=M@Tr((.050,-.066,.046) if gun!='shut' else (0,-.073,.068)); c.matrix_world=C; s.cyl=C; 
-            for x,y in BUL[:loose]: LT.bullet(1.6,(x,y,OD+.004))
+            for x,y in BUL[:loose]: LT.bullet(1.28,(x,y,OD+.004))
             if clean:
                 for o in list(bpy.data.objects):
                     if 'notepad' in o.name or 'yellow_pad' in o.name: o.hide_render=True
@@ -184,7 +182,7 @@ def office(sleep=1,who='',per={},gun='shut',tongue=None,extra=None,look=(0,1.0,1
             a=s.A[tongue['who']]; mo=a.mouth(0)+a.world(0).to_3x3()@V((0,.06,0))+V((0,0,-.012)); to=V(tongue.get('to') or s.cyl.translation+V((0,0,.05))); P=D.lash(mo,to,1,tongue.get('sag',.12),0,0); D.Tongue(lambda t:P).tick(0)
             
             r=random.Random(2); s.PT['tip']=tuple(to)
-            for i in range(tongue.get('b',0)): q=P[-2-11*i]; LT.bullet(1.9,M=Tr(q+V((0,0,.010)))@Rz(r.uniform(-60,60))@Rx(r.uniform(-25,25)))
+            for i in range(tongue.get('b',0)): q=P[-2-tongue.get('gap',11)*i]; LT.bullet(1.55,M=Tr(q+V((0,0,.010)))@Rz(r.uniform(-60,60))@Rx(r.uniform(-25,25)))
         if extra: extra(s)
     return f
 def gunshow(kind):
@@ -194,8 +192,9 @@ def gunshow(kind):
         import shrimp as S
         B=Tr((0,0,1.2))@Rz(-90)@Matrix.Scale(4,4)
         if kind=='sale': S.revolver().matrix_world=B; LT.sticker(Tr((-.02,-.30,1.02))@Ry(8),.62); return
-        g,c=S.revolver(True); g.matrix_world=B; C=B@Tr((.052,-.066,.040)); c.matrix_world=C
-        for i,o in((0,.030),(1,.062),(2,.110)): a=pi/3*i+pi/6; LT.bullet(1.1,M=C@Tr((.0205*math.cos(a),o,.0205*math.sin(a)))@Rx(90),shop=1)
+        g,c=S.revolver(True); g.matrix_world=B; W_=B@V((0,-.073,.068)); C=Tr((W_.x+.02,W_.y-.20,W_.z-.215))@Rz(-116)@Matrix.Scale(4.4,4); c.matrix_world=C      # the cylinder is out of its window, and the bullets go in from behind
+        LT.prim('cyl',V((W_.x-.10,W_.y-.08,W_.z-.13)),(.022,.022,.17),LT.mat('Nickel',(.62,.60,.56),.20,1.),(.5,0,0),.003,14)
+        for i in range(6): a=pi/3*i+pi/6; LT.bullet(.55,M=C@Tr((.0135*math.cos(a),(.058,.074,.029,.029,.029,.029)[i],.0135*math.sin(a)))@Rx(90),shop=1)
     return f
 @env(**FLAT)
 def shopbox(s): LT.ammobox(Tr((0,0,1.2)),6)
@@ -204,6 +203,10 @@ def wall(s):
     """what hangs by the door: the permit, and right beside it this week"""
     pin=LT.mat('RedLead',(.80,.10,.06),.35); LT.permit(Tr((-.52,0,1.27))@Ry(-3),.92); LT.calendar(Tr((.50,0,1.18))@Ry(2),.86)
     for x,z in((-.52,1.565),(.50,1.68)): LT.prim('cyl',V((x,-.02,z)),(.05,.05,.03),pin,(pi/2,0,0),.004,20).name='badgepin'
+@env(**FLAT)
+def grand(s):
+    """the Boss, for the last time: nothing round him but what he turns into"""
+    A_=lambda z:H((.42,.14,z),(.5,.2,1),(0,1,.1),2,(1,-.2,-.6)); s.stand('b','boss',(0,0),0,look=(.05,-6,2.2),face=dict(gape=1.,shock=1.),R=A_(.46),L=A_(.38)); turn('b',1.33,(0,-.20,1.20),(0,-.6,.1),n=560,fly=0)(s); LT.glory((0,-.10,1.10),front=-1)
 OVER=dict(R=H((.10,.14,.52),(-.25,.1,1),(-1,0,.1),18,(1,.1,.0)),L=H((.10,.14,.52),(-.25,.1,1),(-1,0,.1),18,(1,.1,.0)))
 def loaf(s):
     """the bread, over the small one's head"""

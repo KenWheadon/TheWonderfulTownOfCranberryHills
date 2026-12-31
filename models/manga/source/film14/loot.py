@@ -109,7 +109,23 @@ def calendar(M,w=.5):
         for j in range(3): d.ellipse((92-6*j,m-128+5*j,1108+7*j,m+128-4*j),outline=r,width=17)
     return sheet('permitcal',1200,1500,dr,M,w,'badgecalendar')
 def sticker(M,w=.3):
-    """the price it had at the yard sale"""
+    """what it says on the gun's tag, from the yard sale"""
     def dr(im,d,f):
-        r=(176,22,22); q=(28,28,34); d.rectangle((14,14,1186,686),outline=q,width=24); d.text((600,150),'YARD SALE',font=f(170,'ExtraBold'),fill=q,anchor='mm'); d.text((600,430),'HALF OFF',font=f(205,'ExtraBold'),fill=r,anchor='mm')
+        r=(176,22,22); q=(28,28,34); d.rectangle((14,14,1186,686),outline=q,width=24); d.text((600,225),'HALF OFF',font=f(225,'ExtraBold'),fill=r,anchor='mm'); d.text((600,490),'SPAGHETTI GUN',font=f(132,'ExtraBold'),fill=q,anchor='mm')
     return sheet('permitsticker',1200,700,dr,M,w,'badgesticker')
+
+def glory(c,front=1,seed=4,cam=(.03,-1.62,1.40)):
+    """the Boss goes last, and biggest: a wheel of long noodles that comes out of his middle in every direction and rolls up at the ends, with meatballs in the air. The upper half opens behind his head like a peacock's tail, the lower half comes at the reader. c: his middle, front: which way along Y the reader is"""
+    import melt; rg=np.random.default_rng(seed); k=120; u=np.linspace(0,1,k); c=np.array(c,float); G={}; N=150; q0=np.array(cam)
+    for i in range(N):
+        a=2*pi*(i+rg.uniform(-.35,.35))/N; up_=math.sin(a)>.12; far=rg.uniform(.80,1.20) if up_ else rg.uniform(.50,1.10); s=1 if i%2 else -1; e=np.array((math.cos(a),0,math.sin(a))); q=np.array((-math.sin(a),0,math.cos(a)))
+        w=rg.uniform(.03,.10); f=rg.uniform(.8,1.4); P=c+e*(.06+far*u**.9)[:,None]+q*(s*w*np.sin(2*pi*f*u)*u**.5)[:,None]; P[:,1]+=-front*(.16+rg.uniform(0,.22))*np.minimum(1,u*4) if up_ else front*(rg.uniform(.05,.62)*np.sin(pi*u*.8)+.05*(1-u))
+        t=np.clip((u-.78)/.22,0,1); R=rg.uniform(.035,.07); ang=t*2*pi*1.35; j=int(.78*k); d=P[j]-P[j-1]; d/=np.linalg.norm(d); n=np.cross(d,(0,1,0)); n/=np.linalg.norm(n)+1e-9      # the end rolls up into a snail
+        for m in range(j+1,k): rr=R*(1-.6*t[m]); P[m]=P[j]+d*rr*math.sin(ang[m])+n*s*(R-rr*math.cos(ang[m]))
+        if not up_:
+            l=(c[1]-q0[1])/(P[:,1]-q0[1]); X=q0[0]+(P[:,0]-q0[0])*l; Z=q0[2]+(P[:,2]-q0[2])*l
+            if ((np.abs(X)<.30)&(Z>c[2]+.22)).any(): continue      # his face stays clear
+        G.setdefault(int(rg.integers(0,3)),[]).append(P)
+    for g,A in G.items(): melt.tubes(A,(.0085,.0115,.015)[g])
+    for i in range(15):
+        a=math.radians(200+140*i/10+rg.uniform(-6,6)) if i<11 else math.radians((32,148,14,166)[i-11]); r=rg.uniform(.45,.85); melt.meatball((c[0]+r*math.cos(a),c[1]+front*rg.uniform(.10,.45),c[2]+r*math.sin(a)),rg.uniform(.040,.070),i+2)
