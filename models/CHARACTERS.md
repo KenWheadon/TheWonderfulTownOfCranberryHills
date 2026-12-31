@@ -19,7 +19,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Dennis the moth lawyer | `moth.dennis()`, wings `moth.Wings` | second-opinion; eating the evidence in dennis-attorney-at-law |
 | Judge Berber, the Prosecutor | `gown.judge()`, `gown.prosecutor()` | second-opinion |
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
-| Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh; the boss in mess-him-up, with better eyelids |
+| Yakuza Frogs | `frogs.frog('boss')`, also `'deal'`, `'big'`, `'small'` | business-meh; the boss in mess-him-up, with better eyelids. Names and marks since manga chapter 14: Lime is the dealer (`deal`), always in a visor; Rock Salt is the big one (`big`) and says "Rivet", never "Ribbit"; Dart is the small one (`small`), lighter grey suit, scar on one eye; the Boss. `frogid.mark(h, kind)` in `manga/source/film14` puts the visor and scar on |
 | The Snail | `snail.Snail`, what he steals `loot.py`; on the ground with a shop on his back `place.snail()` | business-is-good; robbing a shop in please-hold, with somebody's wallet in mess-him-up |
 | The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good, not-beans, off-the-table |
 | Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh, arms-length (Todd) |
@@ -82,7 +82,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Captain Couture and Officer Cuff, the Fashion Police | `fashion.captain()`, `fashion.officer()`, boots `fashion.boots()`, car `fashion.car()` | manga chapter 10, `manga/source/film10` |
 | Socks and sandals man, woman wrapped in tape, man in a tiny barrel, the worst dressed man in the city | `fashion.sockman()`, `stripewoman()` with `wrap()`, `barrelman()`, `worst()` | manga chapter 10 |
 | Golden scissors, empty boots, pile of trench coats, fashion ticket, pink radio | `fashion.py` | manga chapter 10 |
-| The frogs' black revolver, red bullets, gun permit, loose police cap, his hat without him | `loot.py` | manga chapter 14, `manga/source/film14` |
+| The frogs' black revolver, red bullets, box of shop bullets, gun permit, giant fork, naan, calendar, loose police cap, his hat without him | `loot.py` | manga chapter 14, `manga/source/film14` |
 | Ticket inspector (cap, dark uniform with TICKETS on it) | `subway.inspector()` | manga chapter 15, `manga/source/film15` |
 | Shrimp Detective's living room, kitchen, yard and front path; his red apron, feather duster, vacuum cleaner, coat stand, rug, dinner table | `house.py` | manga chapter 16, `manga/source/film16` |
 | Mr. Finley's son as plain meshes, in five poses | `house.kid()`, made by `avatars/bake_kid.py` | manga chapter 16, `manga/source/film16` |

@@ -15,7 +15,7 @@
 | 11 | [Joy Ride](pages/joy-ride/), finished pages at 300 dpi. [Script and rough pages](joy-ride-chapter-11-rough.pdf) | no film |
 | 12 | [Bench Warrant](pages/bench-warrant/), finished pages at 300 dpi. [Script and rough pages](bench-warrant-chapter-12-rough.pdf) | [timed storyboard](source/film12/storyboard/bench-warrant-storyboard.mp4), no film |
 | 13 | [Smoking Gun](smoking-gun-chapter-13-rough.pdf), script and rough pages, the first chapter of Volume 3. Redrawn to Ken's notes of December 31 | no film |
-| 14 | [Shell Game](shell-game-chapter-14-rough.pdf), script and rough pages, the second chapter of Volume 3. Waiting for notes | no film |
+| 14 | [Shell Game](shell-game-chapter-14-rough.pdf), script and rough pages, the second chapter of Volume 3. Second version, to Ken's notes | no film |
 | 15 | [Tunnel Vision](tunnel-vision-chapter-15-rough.pdf), script and rough pages, the third chapter of Volume 3. Waiting for notes | no film |
 | 16 | [House Special](house-special-chapter-16-rough.pdf), script and rough pages, the house husband chapter of Volume 3's closing arc; the number is not settled. New opening to the notes of December 31, 2026 | no film |
 | 17 | [Shelf Life](shelf-life-chapter-17-rough.pdf), script and rough pages, the grocery shopping chapter of the closing arc; the number is not settled. Waiting for notes | no film |

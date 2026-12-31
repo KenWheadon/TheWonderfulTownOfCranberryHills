@@ -30,10 +30,10 @@ class Set:
                 for kb in ob.data.shape_keys.key_blocks[1:]: kb.slider_min=-1; kb.slider_max=2; kb.value=face.get(kb.name,0)
         return a
     def make(s,who):
-        import shrimp as S,frogs as FR,uniform as U
+        import shrimp as S,frogs as FR,uniform as U,frogid as FI
         if who=='shrimp': return S.shrimp()
         if who in FR.KIND:
-            h=FR.frog(who); import bmesh; z=min(v.co.z for v in h.parts['froghead'].data.vertices)+.012; o=h.parts['body']; b=bmesh.new(); b.from_mesh(o.data)      # under the frog's chin is still somebody else's mouth
+            h=FI.mark(FR.frog(who),who); import bmesh; z=min(v.co.z for v in h.parts['froghead'].data.vertices)+.012; o=h.parts['body']; b=bmesh.new(); b.from_mesh(o.data)      # under the frog's chin is still somebody else's mouth
             bmesh.ops.delete(b,geom=[f for f in b.faces if abs(f.calc_center_median().x)<.16 and f.calc_center_median().z>z],context='FACES'); b.to_mesh(o.data); b.free(); return h
         return U.MAKE[who]()
     def stand(s,k,who,at,yaw,look=None,R=None,L=None,lean=(0,0),face={},t0=None,z=0,clip='77_02',w=1.,tail=True,fling=None):
