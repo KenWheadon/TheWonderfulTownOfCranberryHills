@@ -1,4 +1,4 @@
-"""scenes.py : what stands where in TUNNEL VISION. s Shrimp Detective, c the Blind Cyclops, l librarian, w the man with the baguette, g the pig, n granny, i the ticket inspector, o the police officer, b0 b1 burglars, b d q k the frogs (boss, dealer, big, small), z the Snail, f Mr. Finley.
+"""scenes.py : what stands where in TUNNEL VISION. s Shrimp Detective, f Mr. Finley, c the Blind Cyclops, l librarian, w the man with the baguette, g the pig, n granny, i the ticket inspector, o the police officer, b0 b1 burglars, b d q k the frogs (boss, dealer, big, small), z the Snail, f Mr. Finley.
 Inside the train we look towards +Y. Shrimp Detective is on the left of whoever he talks to. In the tunnel we stand on the gravel and look at the train: the crime is near us and he is behind the glass."""
 import bpy,math,random
 import numpy as np
@@ -86,16 +86,41 @@ def hall(s=None,x=(),sign=1):
         if s is not None: shr(S,**s)
         for g in x: g(S)
     return fn
+# ------------------------------------------------------------------ the street in front of the office (chapter 13's), with a hole where the cover should be
+HOLE=(2.4,1.35); OFF=(-1.0,5.8); KS=.92
+def outside(s=None,x=(),shut=0):
+    def fn(S):
+        import town as TN
+        S.fires=[]; TN.road.__defaults__=(None,.80); TN.rim.__defaults__=(.80,); TN.street(at=HOLE,lid=0,signs=(),shift=1.5,work=OFF,dash=0)
+        if shut: y=TN.FACE; c=sum(OFF)/2; [(PK.cube((c+q*.86,y-.06,1.45),(1.66,.08,2.62),'TnTrim','shutleaf',bevel=0),PK.cube((c+q*.86,y-.08,1.52),(1.30,.09,2.08),'TnGlass','shutglass',bevel=0),PK.cube((c+q*.16,y-.16,1.35),(.06,.08,.5),'PkK','shuthandle',bevel=.01)) for q in(-1,1)]
+        if s is not None: shr(S,**s)
+        for g in x: g(S)
+    return fn
+def fin(pose='drive',at=(0,0),yaw=0,z=0,wind=(0,0,0),size=.30,tilt=(0,0),k=1.,seed=1):
+    """Mr. Finley: the poses of chapter 13"""
+    def g(S):
+        M=Tr((*at,z))@Rz(yaw)@Rx(tilt[0])@Ry(tilt[1])@Matrix.Scale(k,4); a=W.finley(M,pose); S.A['f']=a; a.d['yaw']=yaw+dict(glance=55,glancer=-55,left=24,right=-24).get(pose,0)*.8; h=M@V(a.meta['head']); S.PT['head']=tuple(h); S.fires.append((h+V((0,0,.02)),size*k,wind,9,seed))
+    return g
+def trail(P,L=(),size=.12):
+    """what he leaves behind: tyre marks, and small flames"""
+    def g(S): W.tracks(P); [S.fires.append((V((*q,.10)),size*(1+.35*math.sin(i*2.3)),(0,0,0),5,10+i)) for i,q in enumerate(L)]
+    return g
+def beside(lines=None,x=(),**k):
+    """what he sees from the train: the go-kart lane"""
+    def fn(S):
+        S.fires=[]; W.lane(lines,**k)
+        for g in x: g(S)
+    return fn
 # ------------------------------------------------------------------ hands on things
 def pole(x,y=-.15,z=1.25,gap=.24): return dict(R=wh((x-.05,y-.04,z),(.6,.5,.0),(.5,-.6,0),78),L=wh((x-.05,y+.03,z+gap),(.6,-.5,0),(.5,.6,0),78))
 def glass(x,y=-HW+.02,z=1.30,g=.24): return dict(R=wh((x-g,y+.10,z),(0,-.35,1),(0,-1,0),4),L=wh((x+g,y+.10,z),(0,-.35,1),(0,-1,0),4))
 def atglass(x,f='squint',look=None,z=1.30,**k): return dict(at=(x,-HW+.36),z=-.14,yaw=0,look=look or (x,-9,1.0),f=f,lean=(9,0),tail=False,**{**glass(x,z=z),**k})
 # ------------------------------------------------------------------ crimes
-def burglars(x=0,y=-3.0,yaw=80,wave=1,z=TZ):
+def burglars(x=0,y=-3.0,yaw=80,wave=1,z=TZ,sz=1.55,up=0.):
     def g(S):
         S.stand('b0','burglar0',(x+.85,y),yaw,look=(x+1.2,y-3.,1.0),R=H((.18,.10,.26),(-.1,-.4,1),(-1,0,0),62) if 1 else None,L=H((.30,.34,.34),(.1,.1,1),(0,1,0),4) if wave else REST,face=E('smile'),clip='09_01',t0=.62,z=z)
         S.stand('b1','burglar2',(x-.75,y+.05),yaw,look=(x+3,y,1.),R=H((.20,.36,.0),(0,1,.2),(-1,0,0),30),L=H((.20,.36,.0),(0,1,.2),(-1,0,0),30),face=E('calm'),clip='09_01',t0=.95,z=z)
-        M=S.A['b0'].grip('Right',0).translation; W.sack(Tr((x+.18,y-.12,M.z+.02))@Rz(0),1.55)
+        M=S.A['b0'].grip('Right',0).translation; W.sack(Tr((x+.18,y-.12,M.z+.02+up))@Rz(0),sz)
     return g
 def loafers(x=0,y=-3.0,grab=None,z=TZ,who='dbq',bow=.16):
     """the frogs, in the bread business. grab: where the dealer's tongue ends"""
@@ -139,3 +164,23 @@ def finley(at,tilt=(70,0),yaw=-90,k=1.):
         M=Tr(at)@Rz(yaw)@Rx(tilt[0])@Ry(tilt[1])@Matrix.Scale(k,4); a=W.finley(M); S.A['f']=a; S.fires.append((M@V(a.meta['head'])+V((0,0,.04)),.36*k,(.1,0,.9),11,3))
     return g
 def loose(S,at,name,k=1.,yaw=0): return W.loot_(name,Tr(at)@Rz(yaw),k)
+# ------------------------------------------------------------------ the frogs' shell game, and the ticket inspector's end
+def game(x=.80,y=.10,wallet=1,tongue=0):
+    """Lime behind the box, the pig in front of it, Dart behind the pig"""
+    def g(S):
+        W.shells((x,y),1.15)
+        S.stand('d','deal',(x-.05,y+.62),0,look=(x+.6,y-.3,1.35),R=H((.16,.44,-.02),(-.1,1,-.2),(0,0,-1),20),L=H((.16,.44,-.02),(-.1,1,-.2),(0,0,-1),20),face=dict(smile=1.))
+        S.stand('g','pig',(x+.80,y+.12),-78,look=(x-.1,y,1.05),R=REST,L=REST,face=dict(aa=.3))
+        S.stand('k','small',(x+1.45,y+.10),-50,look=(x+.5,y-3,1.5),R=H((.30,.34,.0),(.2,.6,.8),(-1,0,0),30),L=REST,face=dict(smile=1.,shock=.4))
+        if wallet: q=S.A['k'].grip('Right',0).translation; W.wallet(Tr(q+V((0,-.04,.08)))@Ry(-12),1.15); S.PT['wal']=tuple(q+V((0,0,.1)))
+    return g
+def halfman(k,cut,R_=None,away=(1,.1,.1),n=460,rad=.0125,hit=None,fly=80):
+    """k has been shot: below cut they are spaghetti"""
+    def g(S):
+        import melt; bpy.context.view_layer.update(); a=S.A[k]; at=a.d['at']; h=hit or (at[0]-.18,at[1]-.10,cut+.05); S.PT['hit']=h; O=list(a.p.parts.values()); f=melt.below(cut) if R_ is None else melt.around(h,R_); S.half=getattr(S,'half',[])+[lambda R:melt.melt(R,O,f,h,away,n=n,fly=fly,fl=(.35,1.0),rad=rad)]
+    return g
+def heap(at,R=.50,H=.42,n=560,cap=1):
+    def g(S):
+        PK.pile(at,R,H,n,.0115,0,seed=5)
+        if cap: W.cap((at[0]+.05,at[1]-.02,H+.02),(-8,10,20),1.25)
+    return g

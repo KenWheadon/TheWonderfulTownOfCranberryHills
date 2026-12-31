@@ -16,7 +16,7 @@ def board(lines,at,w,h,size,yaw=0,bg='PkPaper',ink='PkInk',frame=1,name='bd',gap
     cube((0,0,0),(w,.05,h),bg,name+'p',g,bevel=.004); L=[(l,1.) if isinstance(l,str) else l for l in lines]; H=sum(k for _,k in L)*size*gap; z=H/2
     for l,k in L: words(l,(0,-.032,z-k*size*gap/2),size*k,ink,parent=g); z-=k*size*gap
     return g
-RULES=['HOLD THE HANDRAIL','STAND TO THE RIGHT',('NO GO-KARTS',1.25)]
+RULES=['HOLD THE HANDRAIL','STAND TO THE RIGHT',('GO-KARTS WELCOME',1.25)]
 WALK=[('WALK.',2.),"It's a subway."]
 SMOKE=['NO SMOKING',('ANYWHERE. EVER.',.75)]
 FISH=[('FRESH FISH',1.2),('grilled daily',.9)]
@@ -52,12 +52,15 @@ def gate(x=0.,y=0.,bar=1):
     """one lane of the turnstiles: two cabinets along X and an arm between them. People walk to +X"""
     for sy in(-1,1): box(x-.55,x+.55,y+sy*.52-.13,y+sy*.52+.13,0,1.0,'SbCar','cab',.03); box(x-.57,x+.57,y+sy*.52-.15,y+sy*.52+.15,1.0,1.05,'PkK','cabt',.01); box(x-.42,x-.30,y+sy*.52-.05,y+sy*.52+.05,1.05,1.056,'PkPaper','slot')
     if bar: rods([((x,y-.39,.92),(x,y+.36,.92),.030),((x,y-.39,.92),(x+.28,y+.12,.55),.025),((x,y-.39,.92),(x-.28,y+.12,.55),.025)],'SbRail','arm',12); ball((x,y-.39,.90),.15,'PkK','hubb')
-def gates(sign=1):
-    quad([(-30,-12,0),(30,-12,0),(30,3.2,0),(-30,3.2,0)],'SbFloor','ground'); tiles(-14,14,3.2,0,3.6); box(-30,30,-12,3.4,3.6,3.7,'SbCeil','ceil')
-    for y in(-1.56,-.52,.52,1.56): pass
+LX=-5.0      # the ladder down from the street
+def gates(sign=1,clerk=None):
+    """the hall under the manhole: a ladder at the left, the pay booth, one lane to go through, and two signs as large as a door"""
+    quad([(-30,-12,0),(30,-12,0),(30,3.2,0),(-30,3.2,0)],'SbFloor','ground'); tiles(-14,14,3.2,0,4.4); box(-30,30,-12,3.4,4.4,4.5,'SbCeil','ceil')
     gate(0,0); gate(0,1.04,1); box(-.55,.55,1.96,3.2,0,1.0,'SbCar','cab',.03)
-    if sign: board([('PAY HERE. ONE COIN.',1.15),'NOT PAYING IS A CRIME.'],(0.15,3.12,2.42),3.5,.98,.32,name='pay')
-    board(RULES,(-3.6,3.12,2.0),2.1,.95,.20,name='rules'); board(['TRAINS'],(4.2,3.12,2.4),1.7,.5,.36,name='trn')
+    if sign: board([('PAY HERE. ONE COIN.',1.12),'NOT PAYING IS A CRIME.'],(.15,3.08,3.45),4.9,1.42,.46,name='pay'); board([('GO-KARTS',1.25),('WELCOME',1.25)],(5.25,3.08,2.75),3.5,1.9,.60,name='karts')
+    box(-2.95,-1.25,1.75,3.1,0,1.02,'SbCar','booth',.02); box(-3.0,-1.2,1.70,3.1,2.05,2.32,'PkK','booth',.02); [box(x-.05,x+.05,1.75,1.85,1.02,2.05,'SbCar','booth',0) for x in(-2.90,-1.30)]; box(-3.0,-1.2,1.62,1.9,1.0,1.06,'PkK','booth',.01); words('COINS',(-2.1,1.69,2.12),.20,'PkPaper')
+    n=40; base.mesh('manh',[(LX+.62*math.cos(2*pi*i/n),1.9+.62*math.sin(2*pi*i/n),4.39) for i in range(n)],[tuple(range(n))],m('SbDark'),False)
+    rods([((LX+q*.27,2.45,0),(LX+q*.27,2.45,4.5),.035) for q in(-1,1)]+[((LX-.27,2.45,.3+.31*i),(LX+.27,2.45,.3+.31*i),.022) for i in range(14)],'SbSeat','ladder',10)
 # ------------------------------------------------------------------ the platform
 PF=-1.62      # its edge
 MOUTH=9.
@@ -194,8 +197,8 @@ def flames(R,at,size,wind=(0,0,0),seed=1,front=1,n=9):
 def loot_(name,M,k=1.):
     import loot as LO
     t=LO.MAKE[name](); t.root.matrix_world=M@Matrix.Scale(k,4); return t
-def sack(M,k=1.):
-    import hunt as H; o=H.sack(); o.matrix_world=M@Matrix.Scale(k,4); return o
+def sack(M,k=1.,words=('LOTS OF','CRIMES')):
+    import hunt as H; o=H.sack(words,1.12); o.matrix_world=M@Matrix.Scale(k,4); return o
 def bread_(M,k=1.):
     import goods as G; o=G.bread(); o.matrix_world=M@Matrix.Scale(k,4); return o
 def cane(M):
@@ -233,3 +236,39 @@ def hit(x,z,r=.21,y=HW+.02,n=46,seed=5):
         a=2*pi*i/n; q=r*g.uniform(.92,1.10); o=V((x+q*math.cos(a),y,z+q*math.sin(a))); l=g.uniform(.16,.42); ph=g.uniform(0,6); A.append(np.array([(o.x+.02*math.sin(u*8+ph)-.10*u*u,y-.03-.09*u,o.z-l*u*u) for u in[k/18 for k in range(19)]]))
     for t in range(5): A.append(np.array([(x+(r+.012*math.sin(3*a+t))*math.cos(a),y-.02-.01*t,z+(r+.012*math.cos(4*a+t))*math.sin(a)) for a in[1.6*pi*k/18+t for k in range(19)]]))
     return melt.tubes(A,.0098)
+# ------------------------------------------------------------------ December 31: the rewrite
+def tracks(P,name='track'):
+    """burning tyres leave marks along a line of points (chapter 13's)"""
+    P=[V((*q,0)) for q in P]
+    for o in(-.40,.40):
+        L=[];F=[]
+        for i,q in enumerate(P):
+            d=(P[min(i+1,len(P)-1)]-P[max(i-1,0)]).normalized(); u=V((-d.y,d.x,0)); L+=[q+u*(o-.075)+V((0,0,.012)),q+u*(o+.075)+V((0,0,.012))]
+            if i: j=2*i; F.append((j-2,j-1,j+1,j))
+        base.mesh(name,L,F,m('PkK'),False)
+def lane(lines=None,at=(0,5.6,3.4),w=8.,h=3.,size=.9,dash=1):
+    """the go-kart lane beside the train, seen from the train. lines: a sign as large as a house, with its own lamps"""
+    quad([(-60,7.,-1),(60,7.,-1),(60,7.,40),(-60,7.,40)],'SbDark','lwall'); quad([(-60,-9,0),(60,-9,0),(60,7.,0),(-60,7.,0)],'SbDark','ground'); quad([(-60,-1.5,.01),(60,-1.5,.01),(60,2.1,.01),(-60,2.1,.01)],'SbWall','laner')
+    for y in(-1.5,2.1): quad([(-60,y-.07,.02),(60,y-.07,.02),(60,y+.07,.02),(-60,y+.07,.02)],'PkPaper','lline')
+    if lines:
+        x,y,z=at; box(x-w/2-.28,x+w/2+.28,y,y+.1,z-h/2-.28,z+h/2+.28,'PkR','lfr'); box(x-w/2-.12,x+w/2+.12,y-.03,y,z-h/2-.12,z+h/2+.12,'PkK','lfr2'); board(lines,(x,y-.06,z),w,h,size,name='lsign',frame=0)
+        for s_ in(-1,1): rods([((x+s_*w*.32,y,z+h/2),(x+s_*w*.32,y,z+h/2+9),.05)],'SbRail','lhang',8)
+        for i in range(5): q=x+w*(i-2)*.21; rods([((q,y,z+h/2+.2),(q,y-.8,z+h/2+.75),.03)],'SbRail','larm',8); box(q-.32,q+.32,y-1.0,y-.62,z+h/2+.62,z+h/2+.86,'SbLamp','llamp',.03)
+def passing(name='THIRD STREET',y=HW+1.5):
+    """another station goes by outside the black windows"""
+    tiles(-9,9,y,-.5,3.2,band=(2.3,2.5)); board(name.split(' '),(1.18,y-.05,1.52),1.55,.86,.36,name='pst'); r=random.Random(3); P=[];F=[]
+    for i in range(24): x=r.uniform(-4,3); l=r.uniform(.8,2.6); z=r.uniform(.8,1.95); w=r.uniform(.006,.016); j=len(P); P+=[(x,y-.3,z),(x+l*.75,y-.3,z-w),(x+l,y-.3,z),(x+l*.75,y-.3,z+w)]; F.append((j,j+1,j+2,j+3))
+    base.mesh('streaks',P,F,m('SbDark'),False)
+def wallet(M,k=1.,open_=0):
+    """a red wallet, far too large, with money looking out of it"""
+    g=root('bagwallet',M@Matrix.Scale(k,4)); cube((0,0,0),(.30,.06,.20),'PkR','bagwalletb',g,bevel=.015); cube((.01,-.012,.10),(.26,.015,.07),'PkPaper','bagwalletm',g,bevel=.002); cube((-.02,.010,.115),(.24,.012,.07),'PkPaper','bagwalletm',g,bevel=.002); cube((.12,-.034,0),(.07,.012,.055),'PkK','bagwalletc',g,bevel=.004); return g
+def shells(at,k=1.,top=1.02,w=.78):
+    """the shell game: a box on its end and three cups"""
+    x,y=at; box(x-w/2,x+w/2,y-.22,y+.22,0,top-.03,'PkS','crate',.01); box(x-w/2-.04,x+w/2+.04,y-.26,y+.26,top-.04,top,'PkK','crate',.01)
+    for i in(-1,0,1): o=base.lathe([(.0,.19),(.062,.19),(.070,.17),(.098,.0),(.088,.0),(.05,.10)],m('PkR' if 0 else 'PkPaper'),36,'bagcup',None,False); o.location=(x+i*.25,y-.04+.03*(i%2),top); o.scale=(k,)*3
+    for i in(-1,0,1): rods([((x+i*.25-.0,y-.04+.03*(i%2),top+.045),(x+i*.25,y-.04+.03*(i%2),top+.075),.093*k)],'PkK','bagcupb',30)
+def cap(at,tilt=(0,0,0),k=1.):
+    """the inspector's cap without the inspector"""
+    from base import lathe
+    L=[lathe([(.0,.085),(.09,.083),(.128,.070),(.132,.058),(.108,.034),(.100,.030)],m('PkK'),40,'badgecap',None,False),lathe([(.100,.030),(.099,0),(.094,0)],m('PkS'),40,'badgecap',None,False),cube((0,-.115,-.004),(.15,.075,.006),'PkK','badgecap',None,(20,0,0),.002),cube((0,-.118,.050),(.045,.010,.038),'PkPaper','badgecap',None,(-14,0,0),.002)]; M=Tr(at)@Rz(tilt[2])@Rx(tilt[0])@Ry(tilt[1])@Matrix.Scale(k,4); bpy.context.view_layer.update()
+    for o in L: o.matrix_world=M@o.matrix_world

@@ -34,8 +34,8 @@ class Set:
         import subway as W,shrimp as S
         if who=='shrimp': return S.shrimp()
         if who in('boss','deal','big','small'):
-            import frogs as FR,bmesh
-            h=FR.frog(who); z=min(v.co.z for v in h.parts['froghead'].data.vertices)+.012; o=h.parts['body']; b=bmesh.new(); b.from_mesh(o.data)      # under the frog's chin is still somebody else's mouth
+            import frogs as FR,frogid,bmesh
+            h=frogid.mark(FR.frog(who),who); z=min(v.co.z for v in h.parts['froghead'].data.vertices)+.012; o=h.parts['body']; b=bmesh.new(); b.from_mesh(o.data)      # under the frog's chin is still somebody else's mouth
             bmesh.ops.delete(b,geom=[f for f in b.faces if abs(f.calc_center_median().x)<.16 and f.calc_center_median().z>z],context='FACES'); b.to_mesh(o.data); b.free(); return h
         return W.PEOPLE[who]()
     def whole(s,who):
