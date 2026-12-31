@@ -24,6 +24,7 @@ The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was
 - **Directions:** Shrimp Detective is on the left. Mr. Finley always drives off to the left and comes back from the right, so that he goes round the block the same way. Bullets fly to the right.
 - The inside of the revolver on pages 10, 24 and 30 is `opengun(n)`: n rounds in seven chambers. His own body is hidden in those panels, or it covers the camera.
 - The office has no shadows from its walls and ceiling (`visible_shadow`), or his white coat goes black in there.
+- The sign over the office door says BASS, PIKE & ROE, as in the films (`office()` in `town.py`; Ken, December 31, 2026). Chapter 15 uses the same house.
 - `lean=(forward, turn)`, in degrees.
 - He fires seven times: two cigarettes, four crabs, one eel. The cylinder shows seven rounds on page 10, one on page 24 and none on page 30. Keep the count if a shot is added or cut.
 - Page numbers start at 5 (`FIRST['13']` in `trim.py`) and the plan is `../../book-3/build/plan.py`.
