@@ -37,9 +37,9 @@ FIRST['11']=171      # and so is chapter 11 (book-2/build/plan.py)
 FIRST['13']=5      # chapter 13 opens Volume 3, which numbers its own pages: after the title pages, as in Volume 1
 FIRST['14']=37     # chapter 14 follows it (32 pages); may still move with chapter 13
 FIRST['15']=71     # and chapter 15 follows that one (34 pages)
-FIRST['16']=109    # chapter 16, after the subway chapter; moves with the chapters before it. Must stay odd
-FIRST['17']=141    # chapter 17, the grocery shopping, after that one; moves with the chapters before it. Must stay odd
-FIRST['18']=181    # chapter 18, the last of Volume 3 (48 pages); moves with the chapters before it. Must stay odd
+FIRST['16']=107    # chapter 16, after the subway chapter; moves with the chapters before it. Must stay odd
+FIRST['17']=139    # chapter 17, the grocery shopping, after that one; moves with the chapters before it. Must stay odd
+FIRST['18']=179    # chapter 18, the last of Volume 3 (48 pages); moves with the chapters before it. Must stay odd
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
 def cut(n):

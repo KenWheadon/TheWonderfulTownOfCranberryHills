@@ -155,7 +155,7 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - His gun is nickel, theirs is `loot.blackgun()`. Bullets (`RedBrass`, `RedLead`) are always red.
 
 ## Chapter 15, Tunnel Vision
-`film15/` stands on Root Cause's film, with people from Business Is Good and Noise Complaint, and Mr. Finley from chapter 13. 38 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film15/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='15'` lines in `ink.py`.
+`film15/` stands on Root Cause's film, with people from Business Is Good and Noise Complaint, and Mr. Finley from chapter 13. 36 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film15/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='15'` lines in `ink.py`.
 
 - **A reflection** is a mirrored copy of the person behind the window (`scenes.mirror()`), and a balloon with `kind='mirror'` is printed the wrong way round.
 - **Black clothes in a black tunnel** need `rim=(...)` in the panel: a white edge round those people.

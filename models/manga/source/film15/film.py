@@ -33,6 +33,11 @@ class Set:
     def make(s,who):
         import subway as W,shrimp as S
         if who=='shrimp': return S.shrimp()
+        if who=='nocoat':      # he has taken it off
+            h=S.shrimp()
+            for k,o in h.parts.items():
+                if k.startswith(('skirt','belt','buckle','collar','epaulette')): o.hide_render=True
+            return h
         if who in('boss','deal','big','small'):
             import frogs as FR,frogid,bmesh
             h=frogid.mark(FR.frog(who),who); z=min(v.co.z for v in h.parts['froghead'].data.vertices)+.012; o=h.parts['body']; b=bmesh.new(); b.from_mesh(o.data)      # under the frog's chin is still somebody else's mouth

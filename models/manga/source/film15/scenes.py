@@ -13,8 +13,8 @@ LAP=H((.10,.34,-.36),(-.35,1,-.25),(0,0,-1),14); REST=H((.25,.09,-.44),(.05,.3,-
 OPENH=H((.30,.30,-.10),(.4,.8,.2),(0,0,1),6); HIP=H((.24,.02,-.38),(-.8,.4,-.6),(-.5,-.2,1),30,(1,-.3,0)); SHRUG=dict(R=H((.40,.20,.02),(.8,.4,.2),(0,0,1),6),L=H((.40,.20,.02),(.8,.4,.2),(0,0,1),6))
 wh=lambda at,dir,palm,grip=20,pole=(.5,-.3,-.8):dict(at=at,dir=dir,palm=palm,grip=grip,pole=pole,world=1)
 def pt(**k): return lambda S:S.PT.update(k)
-def shr(s,at=(-1.0,.0),yaw=60,look=None,f='calm',R=None,L=None,aim=None,clip='77_02',t0=None,lean=(0,0),tail=False,gun=0,z=0,ext=.50,k='s',w=1.):
-    a=s.stand(k,'shrimp',at,yaw,look=look or (3,1.,1.3),R=s.aim(aim,ext) if aim else R,L=L,face=E(f),clip=clip,t0=t0,lean=lean,tail=tail,z=z,w=w)
+def shr(s,at=(-1.0,.0),yaw=60,look=None,f='calm',R=None,L=None,aim=None,clip='77_02',t0=None,lean=(0,0),tail=False,gun=0,z=0,ext=.50,k='s',w=1.,who='shrimp'):
+    a=s.stand(k,who,at,yaw,look=look or (3,1.,1.3),R=s.aim(aim,ext) if aim else R,L=L,face=E(f),clip=clip,t0=t0,lean=lean,tail=tail,z=z,w=w)
     if aim or gun: s.shoot(k)
     return a
 def walk(k,who,at,yaw,look=None,f='calm',**q): return lambda S:S.stand(k,who,at,yaw,look=look,face=E(f),**q)
@@ -80,19 +80,19 @@ def station(pl={},s=None,x=(),train=None):
         if s is not None: shr(S,**s)
         for g in x: g(S)
     return fn
-def hall(s=None,x=(),sign=1):
+def hall(s=None,x=(),signs=(None,None)):
     def fn(S):
-        S.fires=[]; W.gates(sign)
+        S.fires=[]; W.gates(signs)
         if s is not None: shr(S,**s)
         for g in x: g(S)
     return fn
 # ------------------------------------------------------------------ the street in front of the office (chapter 13's), with a hole where the cover should be
-HOLE=(2.4,1.35); OFF=(-1.0,5.8); KS=.92
-def outside(s=None,x=(),shut=0):
+HOLE=(2.4,1.35); OFF=(-1.0,5.8,10.5,0,'BASS, PIKE & ROE'); KS=.92      # the firm's name is on its door in the films The Other Side and Dry Eye Eel
+def outside(s=None,x=(),shut=0,firm=1):
     def fn(S):
         import town as TN
-        S.fires=[]; TN.road.__defaults__=(None,.80); TN.rim.__defaults__=(.80,); TN.street(at=HOLE,lid=0,signs=(),shift=1.5,work=OFF,dash=0)
-        if shut: y=TN.FACE; c=sum(OFF)/2; [(PK.cube((c+q*.86,y-.06,1.45),(1.66,.08,2.62),'TnTrim','shutleaf',bevel=0),PK.cube((c+q*.86,y-.08,1.52),(1.30,.09,2.08),'TnGlass','shutglass',bevel=0),PK.cube((c+q*.16,y-.16,1.35),(.06,.08,.5),'PkK','shuthandle',bevel=.01)) for q in(-1,1)]
+        S.fires=[]; w0=PK.words; TN.words=lambda t,at,size,*a,**k:w0(t,at,size,*a,**k) if 'ROE' in t and firm else W.squig((at[0],at[1],at[2]),min(3.4,.42*len(t)*size),size*.6,'PkInk',k.get('parent')); TN.road.__defaults__=(None,.80); TN.rim.__defaults__=(.80,); TN.street(at=HOLE,lid=0,signs=(),shift=1.5,work=OFF,dash=0)
+        if shut: y=TN.FACE; c=sum(OFF[:2])/2; [(PK.cube((c+q*.86,y-.06,1.45),(1.66,.08,2.62),'TnTrim','shutleaf',bevel=0),PK.cube((c+q*.86,y-.08,1.52),(1.30,.09,2.08),'TnGlass','shutglass',bevel=0),PK.cube((c+q*.16,y-.16,1.35),(.06,.08,.5),'PkK','shuthandle',bevel=.01)) for q in(-1,1)]
         if s is not None: shr(S,**s)
         for g in x: g(S)
     return fn
@@ -164,15 +164,34 @@ def finley(at,tilt=(70,0),yaw=-90,k=1.):
         M=Tr(at)@Rz(yaw)@Rx(tilt[0])@Ry(tilt[1])@Matrix.Scale(k,4); a=W.finley(M); S.A['f']=a; S.fires.append((M@V(a.meta['head'])+V((0,0,.04)),.36*k,(.1,0,.9),11,3))
     return g
 def loose(S,at,name,k=1.,yaw=0): return W.loot_(name,Tr(at)@Rz(yaw),k)
-# ------------------------------------------------------------------ the frogs' shell game, and the ticket inspector's end
-def game(x=.80,y=.10,wallet=1,tongue=0):
-    """Lime behind the box, the pig in front of it, Dart behind the pig"""
+# ------------------------------------------------------------------ the frogs' card trick (Ken: they cut a deck with a sword, and a tongue takes the wallet), and the ticket inspector's end
+def game(x=.80,y=.10,lick=1,bow=.10):
+    """Lime behind the table with the deck, the Boss beside him cuts it with the sword as in The Cut, the pig in front, and Dart behind the pig"""
     def g(S):
-        W.shells((x,y),1.15)
-        S.stand('d','deal',(x-.05,y+.62),0,look=(x+.6,y-.3,1.35),R=H((.16,.44,-.02),(-.1,1,-.2),(0,0,-1),20),L=H((.16,.44,-.02),(-.1,1,-.2),(0,0,-1),20),face=dict(smile=1.))
-        S.stand('g','pig',(x+.80,y+.12),-78,look=(x-.1,y,1.05),R=REST,L=REST,face=dict(aa=.3))
-        S.stand('k','small',(x+1.45,y+.10),-50,look=(x+.5,y-3,1.5),R=H((.30,.34,.0),(.2,.6,.8),(-1,0,0),30),L=REST,face=dict(smile=1.,shock=.4))
-        if wallet: q=S.A['k'].grip('Right',0).translation; W.wallet(Tr(q+V((0,-.04,.08)))@Ry(-12),1.15); S.PT['wal']=tuple(q+V((0,0,.1)))
+        T=1.0; W.table((x,y),1.0,T); W.halfdeck((x+.02,y-.04,T+.003),.16); G=V((x-.50,y+.20,T+.30)); W.katana(G,(x+.02,y-.04,T+.02),1.5)
+        S.stand('b','boss',(x-.62,y+.62),14,look=(x,y,T),R=wh(G,(.8,-.3,-.3),(.3,.3,-1),70),L=REST,face=dict(smile=1.))
+        S.stand('g','pig',(x+.92,y+.10),-80,look=(x-.05,y,1.05),R=REST,L=REST,face=dict(aa=.2))
+        S.stand('d','deal',(x+.10,y+.66),30 if lick else 0,look=(x+.8,y+.2,1.35) if lick else (x+.6,y-.3,1.35),R=H((.22,.40,-.10),(-.1,1,-.2),(0,0,-1),20),L=H((.22,.40,-.10),(-.1,1,-.2),(0,0,-1),20),face=dict(aa=1.,gape=.6) if lick else dict(smile=1.))
+        S.stand('k','small',(x+1.60,y+.12),-50,look=(x+.5,y-3,1.5),R=REST,L=REST,face=dict(smile=1.,shock=.4))
+        if lick: a=V(S.A['d'].mouth(0)); b=V((x+.92-.27,y+.02,1.30)); W.tongue([a.lerp(b,i/16)+V((0,-.10*math.sin(pi*i/16),bow*math.sin(pi*i/16))) for i in range(17)],.022); W.wallet(Tr(b+V((-.05,-.03,-.03)))@Rz(-40)@Ry(-12),1.0); S.PT['wal']=tuple(b)
+    return g
+def emptycoat(M,meat_=0,flat=.45):
+    """his trench coat with nobody in it. M: the place of its collar, the coat hangs down from there"""
+    def g(S):
+        import house as HO
+        O=[o for o in HO.stand((40,0),0,None,1,0) if o.name.startswith('coat_')]
+        import bmesh
+        for o in O:
+            if 'outfit' in o.name: b=bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b,geom=[f for f in b.faces if (o.matrix_world@f.calc_center_median()).z<.80 and abs((o.matrix_world@f.calc_center_median()).x-40)<.24],context='FACES'); b.to_mesh(o.data); b.free()
+        for o in O: o.matrix_world=M@Matrix.Diagonal((1,flat,1,1))@Tr((-40,0,-1.62))@o.matrix_world
+        r=random.Random(4)
+        for i in range(meat_): W.pastrami(M@Tr((r.uniform(-.17,.17),-.17*flat-.035,-.25-.13*i))@Rx(84)@Rz(50*i),.9,i+1)
+    return g
+def specks(who,n=60,to=(-1,-.3,-.25),spread=.5,far=.9,seed=2):
+    """nutmeg: brown dots in a cone out of somebody's mouth"""
+    def g(S):
+        r=random.Random(seed); a=V(S.A[who].mouth(0))
+        for i in range(n): d=(V(to).normalized()+V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-1,1)))*spread*.6).normalized()*r.uniform(.12,far); PK.ball(tuple(a+d),r.uniform(.004,.009),'PkK','nut')
     return g
 def halfman(k,cut,R_=None,away=(1,.1,.1),n=460,rad=.0125,hit=None,fly=80):
     """k has been shot: below cut they are spaghetti"""
