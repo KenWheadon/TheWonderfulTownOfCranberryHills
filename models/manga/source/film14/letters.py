@@ -128,5 +128,5 @@ L={
 '32b':[],
 '33a':[SAY((.32,.10),'HA. I KNEW\nTHEY WERE GUILTY.','h',86,tail=.4),SAY((.66,.90),'FROM THE MOMENT\nI SHOT THEM.','h',86,tail=.25)]}
 def cover(C):
-    C.sfx(at(1000,330),'SHELL GAME',440,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,600),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2620),'CHAPTER 14',size=74,dark=True)
+    C.sfx(at(1000,330),'SHELL GAME',400,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(at(1000,600),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(at(90,2620),'CHAPTER 14',size=74,dark=True)
 FX={'00':[cover]}

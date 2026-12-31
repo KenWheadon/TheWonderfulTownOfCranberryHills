@@ -132,7 +132,7 @@ L={
 '32b':[wind(8,3,.10,.80),jp((.08,.36),'ビュウ',170),fx((.56,.84),'SQUEAK.',170,rot=4,fill=Wh)],
 '32c':[wind(3,5,.08,.40)],
 '32d':[wind(3,9,.08,.40),fx((.62,.30),'PLOP.',190,rot=-7,fill=Wh)],
-'33a':[SAY((.50,.10),"THAT MAN DIDN'T RETURN HIS CART.",'h',84,tail=.3)],
+'33a':[SAY((.50,.10),"THAT MAN DIDN'T\nRETURN HIS CART.",'h',84,tail=.3)],
 '34a':[SAY((.70,.13),"SIR, IT'S HALF A FOOT.",'g',56)],
 '34b':[fx((.76,.20),'CLICK CLICK CLICK',100,rot=5,fill=Wh)],
 '34c':[SAY((.25,.80),"THAT'S HOW\nIT STARTS.",'h',62)],

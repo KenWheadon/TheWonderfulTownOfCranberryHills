@@ -79,7 +79,7 @@ OUT=lambda f='squint',look=(-.9,-12,1.5),**k:atglass(-.74,f,look,**k)
 PAGE=dict(at=(-.05,-3.35,1.38),look=(.02,0,1.17),lens=33)      # a full page is the window itself: he has his hands on it, and behind him is the whole train
 def wide(S): W.quad([(-9,-6,0),(9,-6,0),(9,-1.4,0),(-9,-1.4,0)],'SbFl','cfloor'); W.quad([(-9,-6,2.35),(9,-6,2.35),(9,-1.4,2.35),(-9,-1.4,2.35)],'SbCeil','cceil')
 AT=lambda x,f='squint',look=None,**k:dict(at=(x,-1.42),yaw=0,look=look or (x-.2,-9,1.3),f=f,lean=(7,0),tail=False,R=wh((x-.30,-1.86,1.42),(0,-.30,1),(0,-1,0),4),L=wh((x+.30,-1.86,1.42),(0,-.30,1),(0,-1,0),4),**k)
-full('12',p('12a',inside(dict(poles=()),AT(-.58),(wide,burglars(.90,.10,yaw=80,wave=1,z=0,sz=1.85,up=.10),lib(-1.5))),**PAGE,roll=-3))
+full('12',p('12a',inside(dict(poles=()),AT(-.58),(wide,burglars(.76,.10,yaw=80,wave=1,z=0,sz=1.85,up=.10),lib(-1.5))),**PAGE,roll=-3))
 def spit(who,P,k=.9): return lambda S:meat([V(S.A[who].mouth(0))+V(q) for q in P],k)(S)
 TURN=dict(at=(-.95,.35),yaw=70,look=(.6,.75,1.38),tail=False)
 LITTER=[(.2,.05,.012),(.75,-.25,.012),(-.25,-.35,.012),(1.05,.0,.012),(.45,-.55,.012)]

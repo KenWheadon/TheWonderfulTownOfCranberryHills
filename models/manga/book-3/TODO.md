@@ -41,6 +41,14 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 - No ads, line-up or teaser, and no cover wrap.
 - A chapter that changes length moves the ones after it: `plan.py` then says which `FIRST` in `../source/film/trim.py` is wrong.
 
+## Edges
+
+All 236 pages were checked on December 31, 2026 against [KDP's margins](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6) for 7 x 10 in with bleed: .125 in of bleed on the top, bottom and outer edge, words at least .375 in from the cut, and .5 in at the spine (151 to 300 pages). In the 2138 x 3075 file that is 150 pixels in from every side.
+
+- `page.py` keeps balloons, captions and sounds inside by itself, but not one that is wider than the safe area. Break its line or make it smaller.
+- It does not know the words that are part of the picture, such as signs. Look at those by eye: show the whole sign, or give the shop an empty board (`blank=` in chapter 13's `street()`).
+- `build/swap_pages.py` puts single new pages into a chapter's rough PDF and leaves the rest alone.
+
 ## Run it
 
     pip install pillow numpy opencv-python-headless reportlab qrcode pikepdf

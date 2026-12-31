@@ -69,7 +69,7 @@ def atgun(d=(.5,-.9,.15),dist=.5,lens=50,roll=0,side=0.,up=0):
     return fn
 full('00',p('0a',sc(None,dict(at=(.42,0),yaw=-35,size=.36,n=11),dict(at=(-.62,.15),yaw=62,aim=(2.6,-1.9,1.35),look=(2.0,-2.6,1.1),f='stern')),(-.10,-3.6,.80),(-.02,0,1.00),44,solid=1,roll=4))
 full('01',p('1a',sc(MEET,None,dict(at=(-1.6,2.1),yaw=70,look=(12,2,2.5)),(spots,)),(-14.6,-2.4,1.9),(-4.2,2.9,2.3),25,roll=-3))
-full('02',p('2a',sc(dict(MEET,gaps=(),work=None),dict(at=(0,0),yaw=-46,size=.36,n=13)),(-.50,-.86,1.00),(-.02,0,.93),36,roll=5))
+full('02',p('2a',sc(dict(MEET,gaps=(),work=None,blank=('TOOTHPASTE & GEESE',)),dict(at=(0,0),yaw=-46,size=.36,n=13)),(-.50,-.86,1.00),(-.02,0,.93),36,roll=5))
 # ------------------------------------------------------------------ 1-3. on fire, and in his spot
 three('03',p('3a',m2(fk=dict(size=.46)),(-.10,-2.75,1.25),(.22,1.9,1.30),32,roll=2),p('3b',m2(dict(f='talk')),cam=cu('s',16,2,.86,40,up=.05,roll=-3)),p('3c',m2(fk=dict(pose='talk')),cam=cu('f',34,0,1.20,38,up=.04,roll=3)),y=(.40,.69))
 two('04',p('4a',m2(dict(yaw=-60,look=(-12,2,.3),f='talk'),fk=dict(size=.36)),(4.4,-3.6,4.4),(-4.2,2.0,.1),31,roll=-3),p('4b',m2(None,dict(pose='talk',size=.24)),(-1.6,-.55,1.25),(5.45,3.35,1.95),43,roll=2),y=.50)
@@ -92,7 +92,7 @@ three('15',p('15a',m2(None,dict(pose='talk',cig=0),x=(walkers(4.6,phase=.3),)),(
 SQ=dict(at=(.35,3.05),aim=(10.4,4.0,1.15),look=(9.,3.9,1.15))
 three('16',p('16a',m2({**SQ,'f':'squint'},None),cam=cu('s',30,2,1.10,40,up=.02,side=.10,roll=-4)),p('16b',sc(CRABST,None,None,(lambda S:family(S,(0,.9,0,0),looks=dict(kid=(3.6,2.9,2.4)),yaws=(35,-20,-25,-25)),)),(4.75,.95,.80),(4.55,4.15,.88),34,roll=2),p('16c',sc(CRABST,None,None,(lambda S:family(S,(.9,0,0,0),looks=dict(dad=(4.6,1.2,.5))),)),cam=cu('dad',-30,4,3.5,40,up=.28,roll=-3)),y=(.33,.66))
 two('17',p('17a',sc(CRABST,None,None,(lambda S:family(S,(0,0,0,.9),looks=dict(kid=(3.4,2.6,2.0),teen=(4.2,2.4,1.9)),yaws=(35,-20,-25,-20)),)),cam=cu('teen',-14,2,2.9,36,up=.22,side=-.45,roll=3)),p('17b',sc(CRABST,dict(at=(10.4,4.0),yaw=112,wind=(-.9,-.3,.1),cig=0,size=.42,z=.14),dict(**SQ,f='stern'),(lambda S:family(S,(0,0,0,0),yaws=(35,-20,-25,-35)),)),(-1.05,2.42,1.98),(5.2,3.85,1.12),34,roll=-4),y=.46)
-full('18',p('18a',sc(MEET,None,dict(at=(-.6,1.6),yaw=86,aim=(3.6,3.6,1.0),look=(3.6,3.6,1.),f='shout',lean=(6,0)),(spots,)),(.75,-1.45,.85),(.02,1.75,1.18),34,roll=-9))
+full('18',p('18a',sc(dict(MEET,blank=('LARGE SHOES','BURGERS $0.00')),None,dict(at=(-.6,1.6),yaw=86,aim=(3.6,3.6,1.0),look=(3.6,3.6,1.),f='shout',lean=(6,0)),(spots,)),(.75,-1.45,.85),(.02,1.75,1.18),34,roll=-9))
 def fam(S,shock,skip=(),pile=()): family(S,shock=shock,skip=skip); [crabpile(S,i) for i in pile]
 three('19',p('19a',sc(CRABST,None,None,(lambda S:family(S,shock=WHO,skip=('teen',)),crabhalf())),(3.35,-.35,1.0),(3.75,4.15,1.20),31,fn=half,roll=5),p('19b',sc(CRABST,None,None,(lambda S:fam(S,('kid','mum','teen'),('dad',),(0,)),crabhalf('kid',.52),crabhalf('mum',.85))),(5.65,.2,.75),(5.45,4.15,.96),31,fn=half,roll=-4),p('19c',sc(CRABST,None,None,(lambda S:fam(S,('teen',),('dad','kid','mum'),(1,2)),crabhalf('teen',.64))),(7.65,1.2,.70),(7.45,4.15,.74),36,fn=half,roll=4),y=(.36,.70))
 two('20',p('20a',sc(dict(CRABST),None,None,(piles,)),(1.55,1.70,1.10),(4.35,4.35,.62),31,roll=0),p('20b',sc(CRABST,None,None,(lambda S:piles(S,{0:(4.9,2.7,.35),1:(5.4,1.,.9),2:(6.0,1.,1.),3:(7.2,1.,.9)}),)),(5.45,-1.35,1.0),(5.45,4.15,.62),29),y=.60)
@@ -112,7 +112,7 @@ UP=dict(at=(-.1,.95),yaw=20,look=(.15,.35,4.6),f='calm',lean=(-9,0),R=dict(at=(.
 two('29',p('29a',IN(UP,dropin,desk=0),cam=ateye((1.,-.75,.10),1.0,36,-3,.06)),p('29b',IN(dict(at=(-.1,.95),yaw=20,look=(.6,-3,2.0),f='shock'),eyes,desk=0),cam=ateye((.25,-1,.10),.56,36,4,.0)),y=.52)
 # ------------------------------------------------------------------ 20. enough justice: the heap in front of him, then the heaps on the street
 three('30',p('30a',IN(dict(at=(-.1,.95),yaw=70,R=OPEN,look=(.3,1.2,1.)),opengun(0),desk=0),cam=oncyl(.27,.10,0,58,roll=-6)),p('30b',IN(dict(at=(.05,1.15),yaw=84,look=(1.5,1.2,.4),f='calm',gun=1,R=HIP),eelpile),(.7,-2.3,1.25),(.72,1.2,.92),31,roll=2),p('30c',sc(MEET,None,dict(at=(11.3,3.35),yaw=-82,look=(5,4.1,.4),f='calm',gun=1,R=HIP,tail=False),(piles,)),(12.75,2.75,1.75),(6.6,3.95,.98),30,roll=-3),y=(.28,.62))
-full('31',p('31a',sc(MEET,None,dict(at=(9.0,1.15),yaw=-28,look=(8.5,.2,1.0),f='calm',gun=1,R=HIP,tail=False),(piles,)),(9.25,-1.15,.95),(9.35,2.6,1.52),33,roll=-4))
+full('31',p('31a',sc(dict(MEET,blank=('TOOTHPASTE & GEESE',)),None,dict(at=(9.48,.80),yaw=-28,look=(8.5,.2,1.0),f='calm',gun=1,R=HIP,tail=False),(piles,)),(9.95,-2.0,.95),(10.38,2.6,1.62),28,roll=-4))
 for q in('11c','12a','14c'): P[q].update(pl=.55)
 P['0a'].update(look='cover')
 for q in P.values(): q.setdefault('fig',14); q.setdefault('sky',0.)
