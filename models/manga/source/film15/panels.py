@@ -55,7 +55,7 @@ two('01',p('1a',outside(dict(at=(-.35,1.75),yaw=42,look=(2.4,5.4,1.4),f='stern',
 ARC=[(2.4,5.3),(2.75,4.6),(3.25,3.9),(3.35,3.2),(3.05,2.5),(2.55,1.9)]
 two('02',p('2a',outside(dict(at=(.55,.75),yaw=120,aim=(3.1,2.7,1.05),look=(3.1,2.9,1.2),f='shout',tail=False),(lambda S:W.tracks(ARC[:4]),fin('shout',(3.25,2.85),-14,.14,wind=(.2,.6,.3),tilt=(0,7),size=.36))),(1.75,-2.1,1.15),(2.15,3.2,1.42),27,roll=5),p('2b',outside(dict(at=(-.75,1.35),yaw=90,aim=(2.4,1.35,1.22),look=(2.4,1.35,.6),f='stern',tail=False),(lambda S:W.tracks(ARC),fin('fall',(2.4,1.50),0,-.50,tilt=(58,0),k=KS,wind=(0,.5,.5),size=.36),)),(.80,-3.0,1.75),(.92,1.45,.90),32,roll=-4),y=.50)
 RIM=lambda x:wh((HOLE[0]+x,HOLE[1]+.56,.07),(0,-1,-.35),(0,0,-1),12)
-full('03',p('3a',outside(dict(at=(2.4,2.42),z=-.86,yaw=0,look=(2.4,1.0,-1.4),f='stern',R=RIM(-.40),L=RIM(.40),lean=(62,0),tail=False),firm=0),(2.4,.98,-1.0),(2.4,1.55,.40),22,roll=3))
+full('03',p('3a',outside(dict(at=(2.4,2.42),z=-.86,yaw=0,look=(2.4,1.0,-1.4),f='stern',R=RIM(-.40),L=RIM(.40),lean=(62,0),tail=False),roof=1),(2.4,.98,-1.0),(2.4,1.55,.40),22,roll=3))
 # ------------------------------------------------------------------ down the ladder, through the gate, along the platform
 LAD=dict(at=(W.LX,2.12),z=1.35,yaw=180,look=(W.LX+3.4,-1.,1.3),f='squint',R=wh((W.LX-.12,2.42,2.93),(.3,.3,.9),(0,1,0),70),L=wh((W.LX+.12,2.42,2.62),(-.3,.3,.9),(0,1,0),70),tail=False)
 PASS=lambda *q:tuple(walk(k,w,at,yaw,look,'calm',clip='09_01',t0=t) for k,w,at,yaw,look,t in q)

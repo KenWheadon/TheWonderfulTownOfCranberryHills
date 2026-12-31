@@ -64,7 +64,7 @@ L={
 '1b':[cap((.36,.84),"BUT THIS TIME I'LL BE READY.",size=60)],
 '2a':[fx((.46,.50),'BAM!',240,rot=-7)],
 '2b':[flash(150),fx((.50,.14),'BANG!',260,rot=-5)],
-'3a':[SAY((.5,.075),"NO ONE'S EVER ASKED\nWHERE THIS HOLE GOES BEFORE.",'s',64,tail=.8),SAY((.30,.36),'BUT STARTING\nNOW, I AM.','s',68,tail=.6)],
+'3a':[SAY((.5,.075),"NO ONE'S EVER ASKED\nWHERE THIS HOLE GOES BEFORE.",'s',64,tail=.42),SAY((.30,.36),'BUT STARTING\nNOW, I AM.','s',68,tail=.25)],
 '4a':[jp((.10,.40),'カン カン',110)],
 '4b':[SAY((.30,.10),'WHERE ARE THEY GOING?','s',62)],
 '5a':[jp((.92,.40),'シーン',100,jit=.02)],

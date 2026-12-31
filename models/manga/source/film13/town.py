@@ -39,13 +39,15 @@ def house(x0,x1,h,kind,name,seed=0,shop=None,door=1):
     for i in range(1,n): cube((x0+w*i/n,y-.11,1.55),(.09,.10,2.3),'TnTrim',name+'mull',bevel=0)
     if shop: cube(((x0+x1)/2,y-.16,3.18),(w-.3,.22,.72),'PkPaper',name+'board',bevel=.02); words(shop,((x0+x1)/2,y-.285,3.18),min(.52,1.45*(w-.6)/max(1,len(shop))),'PkInk')
 SHOPS=('RUG EXCHANGE','GUMMIES: SOLD OUT','BUREAU OF FORMS','BANK','BURGERS $0.00','WIGS','LARGE SHOES','TOOTHPASTE & GEESE')
-def office(x0,x1,h=10.5,dx=.0,name='OFFICE'):
-    """where Mr. Finley works: a flat house with one word on it and a double door that stands open"""
+def office(x0,x1,h=10.5,dx=.0,name='BASS, PIKE & ROE',sz=4.02):
+    """where Mr. Finley works: a flat house with the firm's name on it, as in the films The Other Side and Dry Eye Eel (sz: how high the sign is, 0 for none), and a double door that stands open"""
     y=FACE; c=(x0+x1)/2+dx; w=x1-x0; d=1.75      # half the width of the door
     for a,b in((x0,c-d),(c+d,x1)): cube(((a+b)/2,y+2,1.6),(b-a,4,3.2),'TnTrim','off',bevel=0)
     cube(((x0+x1)/2,y+2,3.2+(h-3.2)/2),(w,4,h-3.2),'TnTrim','off',bevel=0); cube(((x0+x1)/2,y-.10,h+.1),(w+.1,.5,.32),'TnTrim','offcap',bevel=.02); cube((c,y+.9,1.6),(2*d,.1,3.2),'PkHole','offdark',bevel=0)
     for s in(-1,1): cube((c+s*(d+.07),y-.06,1.62),(.16,.2,3.0),'PkG','offjamb',bevel=0); g=root('leaf',Tr((c+s*(d+.05),y-.15,.14))@Rz(s*74)); cube((-s*.82,0,1.32),(1.64,.07,2.64),'TnTrim','leafframe',g,bevel=0); cube((-s*.82,-.02,1.40),(1.30,.08,2.10),'TnGlass','leafglass',g,bevel=0)
-    cube((c,y-.06,3.18),(2*d+.32,.2,.14),'PkG','offjamb',bevel=0); cube((c,y-.12,4.02),(4.3,.16,1.15),'PkK','offboard',bevel=.02); cube((c,y-.15,4.02),(4.14,.16,.99),'PkPaper','offboard2',bevel=.02); words(name,(c,y-.25,4.02),min(1.,9.4/len(name)),'PkInk'); sheet(c-d-.3,ROAD[1]+.3,c+d+.3,y-.6,.146,'PkS','mat')
+    cube((c,y-.06,3.18),(2*d+.32,.2,.14),'PkG','offjamb',bevel=0);
+    if sz: cube((c,y-.12,sz),(6.3,.16,1.25),'PkK','offboard',bevel=.02); cube((c,y-.15,sz),(6.12,.16,1.07),'PkPaper','offboard2',bevel=.02); words(name,(c,y-.25,sz),min(1.,13.6/len(name)),'PkInk');
+    sheet(c-d-.3,ROAD[1]+.3,c+d+.3,y-.6,.146,'PkS','mat')
     for z in(5.6,8.0):
         for i in range(3): x=x0+w*(i+.5)/3; cube((x,y-.02,z+.75),(1.2,.12,1.5),'TnTrim','owf',bevel=.01); cube((x,y-.07,z+.75),(1.02,.08,1.32),'TnWin','ow',bevel=0); cube((x,y-.12,z+.75),(.05,.04,1.32),'TnTrim','owb',bevel=0)
 def street(at=(0,0),lid=1,shift=0,hole_=1,signs=((-6.5,'NO','PARKING'),(6.8,'NO','PARKING')),dash=1,houses=1,near=0,gaps=(),work=None):

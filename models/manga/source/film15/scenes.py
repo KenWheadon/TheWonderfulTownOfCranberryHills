@@ -87,11 +87,12 @@ def hall(s=None,x=(),signs=(None,None)):
         for g in x: g(S)
     return fn
 # ------------------------------------------------------------------ the street in front of the office (chapter 13's), with a hole where the cover should be
-HOLE=(2.4,1.35); OFF=(-1.0,5.8,10.5,0,'BASS, PIKE & ROE'); KS=.92      # the firm's name is on its door in the films The Other Side and Dry Eye Eel
-def outside(s=None,x=(),shut=0,firm=1):
+HOLE=(2.4,1.35); OFF=(-1.0,5.8); KS=.92
+def outside(s=None,x=(),shut=0,roof=0):
     def fn(S):
         import town as TN
-        S.fires=[]; w0=PK.words; TN.words=lambda t,at,size,*a,**k:w0(t,at,size,*a,**k) if 'ROE' in t and firm else W.squig((at[0],at[1],at[2]),min(3.4,.42*len(t)*size),size*.6,'PkInk',k.get('parent')); TN.road.__defaults__=(None,.80); TN.rim.__defaults__=(.80,); TN.street(at=HOLE,lid=0,signs=(),shift=1.5,work=OFF,dash=0)
+        S.fires=[]; w0=PK.words; TN.words=lambda t,at,size,*a,**k:w0(t,at,size,*a,**k) if 'ROE' in t else W.squig((at[0],at[1],at[2]),min(3.4,.42*len(t)*size),size*.6,'PkInk',k.get('parent')); TN.road.__defaults__=(None,.80); TN.rim.__defaults__=(.80,); TN.street(at=HOLE,lid=0,signs=(),shift=1.5,work=(*OFF,10.5,0,'BASS, PIKE & ROE',0 if roof else 4.02),dash=0)
+        if roof: g=PK.root('roof',Tr((2.4,TN.FACE-.75,11.7))@Rx(58)); PK.cube((0,0,0),(8.6,.16,2.5),'PkK','offboard',g,bevel=.02); PK.cube((0,-.04,0),(8.4,.16,2.3),'PkPaper','offboard2',g,bevel=.02); TN.words('BASS, PIKE & ROE',(0,-.14,0),1.18,'PkInk',parent=g)      # leans over the street, so that it can be read from the bottom of the hole
         if shut: y=TN.FACE; c=sum(OFF[:2])/2; [(PK.cube((c+q*.86,y-.06,1.45),(1.66,.08,2.62),'TnTrim','shutleaf',bevel=0),PK.cube((c+q*.86,y-.08,1.52),(1.30,.09,2.08),'TnGlass','shutglass',bevel=0),PK.cube((c+q*.16,y-.16,1.35),(.06,.08,.5),'PkK','shuthandle',bevel=.01)) for q in(-1,1)]
         if s is not None: shr(S,**s)
         for g in x: g(S)
