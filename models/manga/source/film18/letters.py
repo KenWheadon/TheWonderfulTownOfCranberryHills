@@ -211,7 +211,7 @@ L={
 '31a':[RUSH((.5,.45),700,2600,90,fill=K),SAY((.50,.93),'OH MY GOD.','s',110)],
 '32a':[SAY((.32,.13),'YOUR HAT, DEAR.','w',104)],
 '33a':[fx((.19,.17),'FLUMP!',200,rot=-6),SAY((.76,.84),'THANK GOODNESS.','s',60)],
-'33b':[jp((.09,.34),'ガシッ',130)],
+'33b':[jp((.09,.34),'ギュッ',130)],
 '34a':[jp((.09,.34),'ジャキッ',130),SAY((.42,.13),'BECAUSE I HAVE\nA CASE TO SOLVE.','s',64)],
 '34b':[SAY((.28,.15),'TAKE YOUR TIME.','c',60),b((.76,.26),'THESE ROPES\nARE COMFY.',None,size=58)],
 '35a':[('fn',witness)],

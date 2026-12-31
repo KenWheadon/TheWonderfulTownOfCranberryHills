@@ -193,7 +193,7 @@ NOISE = [
  [('ブロロロ', 'BURORORO', 'A go-kart that cannot find a space.', 2), ('シーン', 'SHIIN', 'Nothing. The sound of an empty street.', 1), ('スッ', 'SU', 'A bullet, just passing through a cigarette.', 4), ('ギロッ', 'GIRO', 'One look at four hungry crabs.', 3), ('ゴソゴソ', 'GOSO GOSO', 'An eel, looking for something in his jacket.', 5),
   ('ニュル', 'NYURU', 'A tongue, going to work.', 4), ('ソロソロ', 'SORO SORO', 'Four frogs, on tiptoe.', 3), ('カン カン', 'KAN KAN', 'A ladder, going down to who knows where.', 2), ('ベチャ', 'BECHA', 'Pastrami, landing on a coat.', 4), ('シャキン', 'SHAKIN', 'A sword, cutting a deck of cards.', 3), ('ズルズル', 'ZURU ZURU', 'A ticket inspector, coming apart.', 4), ('ハァ', 'HAA', 'He got away again.', 0)],
  [('グー', 'GUU', 'Solving a case with his eyes shut.', 1), ('ジーッ', 'JIII', 'A vacuum cleaner, looking at you.', 5), ('ジュー', 'JUU', 'Dinner.', 0), ('プスプス', 'PUSU PUSU', 'The same dinner, later.', 2), ('プーン', 'PUUN', 'A fly, landing on the wrong man.', 4), ('キラキラ', 'KIRA KIRA', 'It is local.', 5),
-  ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('ビュウ', 'BYUU', 'Nothing. Just the wind.', 5), ('ガシッ', 'GASHI', 'A hand, finding a gun among the cookies.', 3), ('ドサッ', 'DOSA', 'Two robbers, arriving for dinner.', 0), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
+  ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('ビュウ', 'BYUU', 'Nothing. Just the wind.', 5), ('ギュッ', 'GYU', 'A hand, finding a gun among the cookies.', 3), ('ドサッ', 'DOSA', 'Two robbers, arriving for dinner.', 0), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
 def noise_pages():
     o = {}
     for c in CHAPTERS:
