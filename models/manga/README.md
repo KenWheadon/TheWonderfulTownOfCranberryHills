@@ -19,7 +19,7 @@
 | 15 | [Tunnel Vision](tunnel-vision-chapter-15-rough.pdf), script and rough pages, the third chapter of Volume 3. Drawn again to Ken's notes of December 31, 2026 | no film |
 | 16 | [Cleaning House](cleaning-house-chapter-16-rough.pdf), script and rough pages, the house husband chapter of Volume 3's closing arc. Drawn again to the notes of December 31, 2026 | no film |
 | 17 | [Shelf Life](shelf-life-chapter-17-rough.pdf), script and rough pages, the grocery shopping chapter of the closing arc. Drawn again to Ken's notes of December 31, 2026, 40 pages | no film |
-| 18 | [House Arrest](house-arrest-chapter-18-rough.pdf), script and rough pages, the last chapter of Volume 3; the number is not settled. Waiting for notes | no film |
+| 18 | [House Arrest](house-arrest-chapter-18-rough.pdf), script and rough pages, the last chapter of Volume 3, 48 pages, drawn again to Ken's notes of December 31, 2026 | no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 

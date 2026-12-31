@@ -1,8 +1,8 @@
 # Shrimp Detective, Volume 3: rough book
 
-The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Everything is rough: no page is at 300 dpi, and the chapters still wait for Ken's notes.** Rebuilt the same day with the second review of all six chapters. Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
+The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Everything is rough: no page is at 300 dpi, and all six chapters are redrawn to Ken's notes of December 31, 2026.** Rebuilt the same day with the second review of all six chapters. Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
 
-## Page plan: 238 pages
+## Page plan: 242 pages
 
 `python build/plan.py` prints it. The chapters are the six that [../VOLUME-3.md](../VOLUME-3.md) names, in its order.
 
@@ -17,14 +17,14 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 75-112 | Ch 15 Tunnel Vision, 38 pages | rough, drawn again to Ken's notes of December 31, 2026 |
 | 113-144 | Ch 16 Cleaning House, 32 pages | rough, drawn again to Ken's notes of December 31, 2026 |
 | 145-184 | Ch 17 Shelf Life, 40 pages | rough, drawn again to Ken's notes of December 31, 2026 |
-| 185-228 | Ch 18 House Arrest, 44 pages | rough |
-| 229 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
-| 230-231 | Residents: the neighbors | draft |
-| 232-233 | Case reports 13 to 18 | draft |
-| 234 | About the author | Volume 1's page |
-| 235 | Thank you: dinner's ready | draft |
-| 236-237 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
-| 238 | Blank, as in Volume 2 | |
+| 185-232 | Ch 18 House Arrest, 48 pages | rough, drawn again to Ken's notes of December 31, 2026 |
+| 233 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
+| 234-235 | Residents: the neighbors | draft |
+| 236-237 | Case reports 13 to 18 | draft |
+| 238 | About the author | Volume 1's page |
+| 239 | Thank you: dinner's ready | draft |
+| 240-241 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
+| 242 | Blank, as in Volume 2 | |
 
 All the jokes on these pages are drafts. No chapter has an end note to take out.
 
@@ -34,6 +34,7 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 - **Smoking Gun is revised.** Mr. Finley's striped suit, grey kart and new fire are in chapters 13, 15 and 18 and in both pictures of pages 1 and 4. The descent is off the title, the splash and the back pages; the book is about a house husband now.
 - **Tunnel Vision is rewritten** to Ken's beat sheet, still 38 pages. Its tally, case report, residents and noises are changed with it.
 - **Shelf Life is redrawn** to Ken's notes, 40 pages instead of 36, in Extreme Big Market. Its case report picture, the cart man's picture and the tally of shots are changed with it.
+- **House Arrest is redrawn** to Ken's beat sheet, 48 pages instead of 44. Its case report, Salandra's and the cart man's entries, the tally of shots and three noises are changed with it.
 - Manhole Man left the residents page with chapter 13; Chief Eel has his place, a draft.
 
 - **No bonus comic.** Volume 1 has Fresh Pasta and Volume 2 has Farty Boys; nothing is chosen for this one. It goes after the tally.

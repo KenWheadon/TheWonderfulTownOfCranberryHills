@@ -23,13 +23,13 @@ def street(night=0):
     if night:
         for a,b,z0,z1 in((WX[0]-.1,WX[1]+.1,.9,2.2),(H.DX[0]-.05,H.DX[1]+.05,0,2.2)): cube(((a+b)/2,H.Y1+.35,(z0+z1)/2),(b-a+.5,.02,z1-z0+.4),'PkK','night',bevel=0)
     if not night: H.picket(-9,9,8.0,gap=(-.6,1.8)); H.tree((-4.6,9.0),1.2); H.tree((3.6,9.4),1.1)
-def room(s,gone=0,night=0,door_=0.,hat=1,sides='blr',ceil=1,out=1,bill=0,jar=1,table=1,cab=None):
+def room(s,gone=0,night=0,door_=0.,hat=1,sides='blr',ceil=1,out=1,bill=0,jar=2,table=1,cab=None):
     H.shellroom(sides.replace('b',''),ceil); wall(); door(door_)
     if out: street(night)
     s.lamp((-1.5,-3.2,2.6),(-.5,1,.8),70*(.5 if night else 1),2.); s.lamp((2.5,-2.5,2.6),(1,1,.8),45*(.5 if night else 1),2.)
     if gone<1: H.clock(x=-.36,z=2.02,h=5,mi=0); H.picture(CX,1.80,.62,.50)
     if gone<2: H.rug(at=(-1.1,.1)); H.cabinet()
-    if jar: A.jar(Tr((CX-.25,1.86,CTOP if gone<2 else .0))@Rz(8),lid=1)
+    if jar: A.jar(Tr((CX-.25,1.86,CTOP if gone<2 else .0))@Rz(8)@Matrix.Scale(1.25 if jar==2 else 1.,4),lid=jar!=2,gun=A.STICK if jar==2 else 0)      # jar=2: open, and the gun looks out of it
     if gone<3 and table: H.table(TAB); [H.chair(a,y) for a,y in(((TAB[0]-.90,TAB[1]),90),((TAB[0]+.90,TAB[1]),-90))]
     if gone<4: A.fridge(Tr((*FR,0)))
     if bill: A.bill(Tr((FR[0]+.02,FR[1]-.385,1.46))@Rz(0)@Ry(-4),1.5); A.magnet((FR[0]+.02,FR[1]-.40,1.56),.022)

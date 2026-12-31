@@ -32,8 +32,12 @@ def jar(M,lid=1,gun=0,name='jar',label=1,n=9):
     rg=random.Random(4)
     for i in range(n): a=2*pi*i/n; cookie(Tr((.066*math.cos(a),.066*math.sin(a),.195+.004*(i%3)))@Rz(math.degrees(a))@Ry(rg.uniform(-28,-8)),.050,g,i,name=name+'_cookie')
     if gun:
-        import shrimp as S; r=S.revolver(); r.name='jargun'; r.parent=g; r.matrix_local=Tr((.012,.02,.215))@Rz(28)@Rx(96)@Ry(8)@Tr((0,.09,-.05)) if gun==1 else gun
+        import shrimp as S; r=S.revolver(); r.name='jargun'; r.parent=g; r.matrix_local=Tr((.012,.02,.215))@Rz(28)@Rx(96)@Ry(8)@Tr((0,.09,-.05)) if isinstance(gun,int) else gun
     return g
+STICK=Tr((.03,-.01,.425))@Rz(-66)@Rx(86)      # for jar(gun=STICK): the grip looks out, so that everybody can see it
+def grocerylist(M,w=.24):
+    """what she wrote down. The same list as in chapter 17"""
+    import shop as SH; return SH.grocerylist(M,w)
 def jarlid(M=None,parent=None):
     g=root('jarlid',M); g.parent=parent; z=.262 if parent else 0; lathe([(0,z+.035),(.05,z+.033),(.10,z+.020),(.124,z+.006),(.124,z),(0,z)],'ArWhite','jarlid_a',g); ball((0,0,z+.050),.040,'ArRed','jarlid_k',g); return g
 def bill(M,k=1.,name='fakebill'):

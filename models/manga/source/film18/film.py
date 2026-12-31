@@ -23,7 +23,7 @@ def named(h,who):
             if not q or q.name.endswith('_'+who): continue
             b=q.name.split('.')[0]
             if b in('Skin','Eye','hair','eyebrows','eyelashes'): q.name=b+'_'+who
-            elif b.startswith('outfit') and who in('daniel','guard','todd'): q.name=dict(daniel='DanSuit',guard='GuardSuit',todd='ToddSuit')[who]
+            elif b.startswith('outfit') and who in('daniel',): q.name=dict(daniel='DanSuit',guard='GuardSuit',todd='ToddSuit')[who]
     return h
 class Set:
     def __init__(s,sc,shot): s.sc=sc; s.shot=shot; s.A={}; s.F=Matrix.Identity(4); s.PT={}; s.gun=None; s.stars=[]
@@ -54,6 +54,9 @@ class Set:
         if who=='chief': import eel; return eel.eel()
         if who[:7]=='burglar': import hunt; return hunt.burglar(int(who[7:]))
         if who=='vendor': return O.vendor()
+        if who=='deb': import corner; return corner.deb()
+        if who=='cop': import uniform; return uniform.cop()
+        if who=='hecop': import noise; return noise.hecop()
         if who=='daniel': import look18 as LK; return LK.daniel()
         import park as PK; return PK.PEOPLE[who]()
     def stand(s,k,who,at,yaw,look=None,R=None,L=None,lean=(0,0),face={},t0=None,z=0,clip='77_02',w=1.,tail=True,fling=None):
