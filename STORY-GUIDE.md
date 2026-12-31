@@ -73,8 +73,6 @@ The town is big, and its citizens have their own business. Let it carry on behin
 
 One side story with an ending beats several without. In Lunch Ends at Two an eel hits a ketchup bottle, and nothing comes out. Later time stops, the ketchup hangs in the air, and the waitress slides his plate under it on her way past. (Reading)
 
-**A side story shares a shot. It never gets one of its own.** The first [Not Beans](models/films/not-beans/) had the Mime shopping behind the Zebra, and then a shot of closing time in which he walked home with his bags. Ken called the night and the Mime "just unneeded" (Creator). The approved cut has no side story at all, so an episode can do without one. (Reading)
-
 **Do** give the background story a beginning and an end. **Don't** let it wink at us, get explained, or pull the eye away from the line that matters.
 
 ### 7. Nothing is fatal, and nothing is forgotten (Reading)
@@ -108,6 +106,8 @@ Prove a thing once, then move on. The first Not Beans scanned the Zebra four tim
 A prop you add has to be paid off, and the payoff costs shots. A hundred-dollar bill and a trip home with the Unicorn helped to make Not Beans two minutes long. If the story works without the prop, cut it, or let it pass by in one shot: the can opener that ended the first cut now only rides the belt behind him. (Reading)
 
 **Do** finish with something we have already seen: the pig's four legs meet a two-for-one shoe sale. **Don't** repeat a step with a new prop, or bring in a new idea to escape the ending.
+
+**Every scene has to belong to the story.** The first [Not Beans](models/films/not-beans/) stopped for a scene in which the Mime walked home while the shop lights went off. He was not in the background: the whole scene was his, and it did nothing for the Zebra or his padlock. The lights going off would not have made a good scene without him either. Ken called it "just unneeded", and the approved cut has neither. (Creator)
 
 Don't let the audience see the gag coming. If we know what happens when he looks, make him try hard not to, have somebody push, and let something else (a flash) make it happen. (Creator, on Fresh Pasta)
 
@@ -208,8 +208,8 @@ Answer yes or no. Fix each no before you draw anything. Give the shot number tha
 7. Does each step make the same idea work harder?
 8. Does the ending use something we have already seen?
 9. Is the last beat the funniest, with nothing after it? Find the shot where they get what they came to want. Is that the ending?
-10. If somebody in the background is busy with their own life, does it all happen behind the main story, without a shot of its own?
-11. Is every line and every scene needed? Try the film without each one.
+10. Is somebody in the background busy with their own life?
+11. Is every line and every scene needed? Try the film without each one. Does each scene do something for the main character's story?
 12. Is every word clean, on the page and read aloud?
 13. Can every line be understood the first time, and is each one funny to hear?
 14. Could the audience guess the next beat? Then make the character fight it, and let something else tip it over.
@@ -247,7 +247,7 @@ Answer yes or no. Fix each no before you draw anything. Give the shot number tha
 | Opens at the till | He walks in and picks a padlock off a wall of them | Show the errand first |
 | His stripes brush the scanner as he talks | A red beam goes up his neck | Show the impossible thing happening |
 | Four scans and a can held up to his face | One scan, one sign, one more try | Prove it once |
-| Closing time, the dark, the Mime's shopping | Gone | A side story never gets its own shot |
+| A whole scene of the Mime walking home as the lights go off | Gone | Every scene has to belong to the story |
 | "I'm beans." and eleven more shots | "I'm beans!" and the title | Stop when they get what they came to want |
 | Ends locked in with a can opener | Ends happy on the belt | A twist after the ending takes it back |
 
@@ -264,6 +264,6 @@ Fill this in, or ask an AI to, before writing a script.
 - **Steps:** four to six, each making the same idea work harder
 - **Turn:** what we saw earlier, and how it comes back
 - **Last beat:** the final line or picture
-- **In the background:** who else is there, and what they are up to, or nobody
+- **In the background:** who else is there, and what they are up to
 
 Most films run from one minute to two and a half, with a new shot every three or four seconds.
