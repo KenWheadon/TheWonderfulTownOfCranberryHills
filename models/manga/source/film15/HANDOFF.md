@@ -1,15 +1,16 @@
 # Chapter 15, TUNNEL VISION (Volume 3, chapter 3): hand-off
 
-**State:** script and rough pages sent on December 29, 2026: [the rough PDF](../../tunnel-vision-chapter-15-rough.pdf). Waiting for the creator's notes. Do not start the 300 dpi render until they ask for it.
+**State:** drawn again on December 31, 2026, to [Ken's beat sheet](../../book-3/REVIEW-NOTES.md): [the rough PDF](../../tunnel-vision-chapter-15-rough.pdf). Do not start the 300 dpi render until Ken asks for it.
 
 The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was added to it is at the top of [SCRIPT.md](SCRIPT.md).
 
 ## Files
 
-- `subway.py`: the entrance, the gate, the platform with the tunnel mouth, the train from inside and outside, the tunnel, the map, the signs, handcuffs, a frog's tongue, a window of spaghetti, flames, and the ticket inspector (`inspector()`, new in this chapter).
+- `subway.py`: the hall under the manhole with its ladder, booth, gate and signs (`gates()`), the burning tracks, the go-kart lane with its two big signs (`lane()`), a station that goes past (`passing()`), the platform with the tunnel mouth, the train from inside and outside, the tunnel, the map, the signs, handcuffs, a frog's tongue, a window of spaghetti, flames, and the ticket inspector (`inspector()`, new in this chapter).
 - `scenes.py`: what stands where, with the crimes that go past the window. `panels.py`: pages, panels, cameras. `letters.py`: every word, sound and pair of eyes. `review.py`: the light PDF.
-- `film.py` is chapter 13's. It also knows the frogs of chapter 14, whose chin it cuts.
-- Ink rules: the `BOOK=='15'` lines in `../film/ink.py`. Red is Shrimp Detective, crime (the sack, a frog's tongue, the cash machine), pastrami, and Mr. Finley's fire. His suit is striped and his kart is grey, as in chapter 13.
+- `film.py` is chapter 13's. It also knows the frogs of chapter 14, whose chin it cuts, and gives them Lime's visor and Dart's scar with `../film14/frogid.py`. Copy that file into the workspace too.
+- The street of pages 1 to 3 is chapter 13's `town.py`, with an open manhole in it.
+- Ink rules: the `BOOK=='15'` lines in `../film/ink.py`. Red is Shrimp Detective, crime (the sack, the stolen wallet, the cash machine), pastrami, the frames of the go-kart signs, and Mr. Finley's fire. His suit is striped and his kart is grey, as in chapter 13.
 
 ## Build it
 
@@ -23,8 +24,10 @@ The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was
 - **The train runs along X and we look towards +Y.** Its floor and the platform are z 0; people in the tunnel stand at `TZ`, -0.62.
 - **A reflection** is a real mirrored copy of him behind the window: `inside(..., refl=1)` with `hole=` for the window whose black pane has to go. The copy is person `r`, so a camera can go round its face. Windows are counted from the left; 4 is the one left of the middle.
 - `rim=('b0','s')` in a panel gives those people a white edge, which black clothes need in a black tunnel.
-- The long seat is `seat2`. What a passenger has stolen on page 22 is missing from page 23 on, and is carried out on page 30: keep them the same.
+- The long seat is `seat2`.
+- After page 25 the window he shot stays spaghetti. The heap of the inspector keeps the **black cap** and the Cyclops his **white cane**: chapter 16 shows both heaps on its page 3.
+- `book-3/build/book_panels.py` uses `walk`, `bag`, `cane`, `sack` and the flames of this folder. Render `welcome` and `husband` once after a change to them.
 - `KEY` in `panels.py` is a lamp for close-ups at the end of the platform, where he is otherwise in the dark.
-- Page 21 is a black page without a picture. Everything on it is in `dark()` in `letters.py`.
-- Page numbers start at 83 (`FIRST['15']` in `trim.py`) until Volume 3 has a page plan.
+- He fires seven times: once at the manhole, four at his reflection, once at the inspector, and once where we only hear it. The tally in `book-3/build/pages.py` counts them.
+- Page numbers start at `FIRST['15']` in `trim.py`.
 - His coat is white and his hat grey, as in every other chapter. Both are rules for `BOOK=='15'` in `ink.py`.

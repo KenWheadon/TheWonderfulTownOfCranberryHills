@@ -14,7 +14,7 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 4 | Splash: the town in front of his house | rough picture, `print-art/welcome.png` |
 | 5-40 | Ch 13 Smoking Gun, 36 pages | rough, redrawn to Ken's notes of December 31, 2026 |
 | 41-82 | Ch 14 Shell Game, 42 pages | rough |
-| 83-120 | Ch 15 Tunnel Vision, 38 pages | rough |
+| 83-120 | Ch 15 Tunnel Vision, 38 pages | rough, drawn again to Ken's notes of December 31, 2026 |
 | 121-154 | Ch 16 House Special, 34 pages | rough, new opening to Ken's notes of December 31, 2026 |
 | 155-190 | Ch 17 Shelf Life, 36 pages | rough |
 | 191-234 | Ch 18 House Arrest, 44 pages | rough |
@@ -32,6 +32,7 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 
 - **House Special has its new opening** (pages 122 to 125): why he hangs up his hat.
 - **Smoking Gun is revised.** Mr. Finley's striped suit, grey kart and new fire are in chapters 13, 15 and 18 and in both pictures of pages 1 and 4. The descent is off the title, the splash and the back pages; the book is about a house husband now.
+- **Tunnel Vision is rewritten** to Ken's beat sheet, still 38 pages. Its tally, case report, residents and noises are changed with it.
 - Manhole Man left the residents page with chapter 13; Chief Eel has his place, a draft.
 
 - **No bonus comic.** Volume 1 has Fresh Pasta and Volume 2 has Farty Boys; nothing is chosen for this one. It goes after the tally.
