@@ -169,7 +169,7 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - A sign behind a face eats the face: on the last page the camera is low, so that the unicorn's head is against the sky.
 
 ## Chapter 18, House Arrest
-`film18/` stands on Root Cause's film, with chapter 16's `house.py` and chapter 17's `lot.py`. 44 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film18/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='18'` lines in `ink.py`, after the ones it shares with 17.
+`film18/` stands on Root Cause's film, with chapter 16's `house.py` and chapter 17's `lot.py`. 48 pages with the cover, all roughs so far, no film of its own. [Its hand-off](../film18/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='18'` lines in `ink.py`, after the ones it shares with 17.
 
 - **Two people in the same kind of suit** share a material, and one paints the other. Rename one (`ChiefSuit` in `named()`).
 - **Chief Eel needs a three-quarter view.** From the front his head has no shape.

@@ -1,31 +1,21 @@
 # HOUSE ARREST: script
 
-Chapter 18, the last chapter of Volume 3 and the end of its three-chapter arc. He has stopped being a detective. Salandra wants him back.
-
-Other titles: Cold Case, or The Greater Detective.
+Chapter 18, the last chapter of Volume 3. Second version, written from [Ken's beat sheet of December 31, 2026](../../book-3/REVIEW-NOTES.md). Shrimp Detective tries to be a husband instead of a detective, and Salandra gives him his job back.
 
 ## Lines that are not in Ken's story
 
-Ken's story is that Salandra tries to convince him to go back, because he is a great husband but a greater detective. How she does it is new: she commits crimes at home (a stolen cookie, a fake bill, a kidnapped boss) and he answers each one as a husband. What convinces him is the case from the end of the grocery chapter. The cart was in, and then it was out, so who took it out? It was the wind, and he turns the wind into spaghetti. The hot dog vendor from chapter 6 brings the cart man back. The burglars from Root Cause empty the house behind everybody's back. The last page is new too: he solves her three crimes and arrests her, and she says her line from chapter 6.
-
-## The idea behind the jokes
-
-- **Joy Ride the other way round.** There she asked for one evening without crimes and he could not stop. Here he sees no crime anywhere, and she commits them for him. "And that's..." comes back twice: once he ruins it, once he finishes it.
-- **Why the town needs him:** nobody in Cranberry Hills finds anything strange. He is the only one who asks. That is this volume's question, answered by his wife.
-- **He says "he" about the wind,** as he does about people.
-- **In the background:** two burglars carry the house away, a little more on every page.
+Every line comes from Ken's notes. Added: the captions "That morning." and "The next day." (twice), "Don't shoot anyone." as Salandra's words, and "And that..." before her "...is a crime." In the pictures: the shop's signs (MILK. EGGS. OTHER. and NO REFUNDS), NO SPAGHETTI on the list, the sign NOT OUR BLOCK on the police station's street, and the robbers who go on carrying things out behind everybody. "But you're a greater detective" is Salandra's line here, because it is about him.
 
 ## Planted, and where it comes back
 
 | Planted | Comes back |
 |---|---|
-| The gun goes into the cookie jar (2) | She finds it (10), and it comes out with a cookie on it (24) |
-| The stolen cookie, the fake bill, the kidnapped boss (9, 11, 14) | He solves all three (41 to 43) |
-| "And that's..." (15) | Finished properly (32) |
-| "I don't make that anymore." (16) | The whole sky (36) |
-| The sack that says NOT MINE (13) | "Well, it's not mine." (37) |
-| The unicorn crying (1) | It stops (39) |
-| Chief Eel, tied to a chair (14) | Still there (25, 40, 43) |
+| The empty hand (9, 10) | The gun, put into his hand by his wife (42) |
+| The gun in the cookie jar, in the background from page 12 | It comes out with a cookie on it (33) |
+| "There's just so many crimes." (12) | "You saw a lot of crime that was." (27) |
+| His hat on its peg, from page 12 | He looks at it (26), she gives it to him (32), and it goes on: FLUMP (33) |
+| "I shot him anyway." (29) | "It let another man take the fall." (41) |
+| Salandra: don't shoot anyone (10) | Salandra: "Keep shooting." (44) |
 
 ## Sides
 
@@ -35,47 +25,51 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 
 | Page | What happens |
 |---|---|
-| 00 | Cover. Shrimp Detective in an apron, taking aim with a feather duster. |
-| 01 | Black page. The heap in the cart corral, the unicorn crying over it. "Last week I shot a man for not returning his cart." / "He had returned his cart." |
-| 02 | His hat hangs on its peg: "My hat was already up." / The gun goes into the cookie jar: "So I put my gun where I'd never look." / The lid. CLINK. "This time, I'd just be a husband." |
-| 03 | Full page. Shrimp Husband in his apron in a spotless room. Title. |
-| 04 | Dishes: "The dishes had a dirty past. I gave them a clean record." / Ironing: "The shirt was hiding something. It was a wrinkle." / Dusting: "Nothing got past me. Not even dust." |
-| 05 | SHRIMP: Dinner is at six. SALANDRA: It's perfect. / Behind her, through the window, two burglars carry a couch. / SALANDRA: Shrimp, the neighbors are being robbed. SHRIMP: That's nice, dear. More gravy? |
-| 06 | Full page, from the road. The street: everybody carries off something, the NO STEALING sign too. "Without him, the town was helping itself." |
-| 07 | Chief Eel at the door: Seven hundred crimes since Monday. / CHIEF: We've solved none. / SHRIMP: Wipe your feet, Chief. |
-| 08 | SALANDRA: He needs a crime. / CHIEF: We have seven hundred. / SALANDRA: Closer to home. |
-| 09 | Her hand in the cookie jar, which says AFTER DINNER. / SALANDRA: I stole a cookie. Before dinner. / SHRIMP: I baked extra. |
-| 10 | She looks into the jar. / His gun, between the cookies. / Her face: So that's where it is. |
-| 11 | She draws something with a red crayon. / SALANDRA: Here. For the groceries. / The bill: ONE HUNDRED DOLARS, with a shrimp on it. |
-| 12 | SHRIMP: This is counterfeit. / He looks at it for a long time. / It goes on the fridge: It's lovely. |
-| 13 | Two burglars climb in, with a sack that says NOT MINE. SHRIMP: Shoes off, please. / SALANDRA: They're robbing us! / SHRIMP: Less to dust. |
-| 14 | Full page. Chief Eel tied to a chair. SALANDRA: I kidnapped your boss! |
-| 15 | CHIEF: It's true. She did. / Shrimp looks at him. SALANDRA: And that's... / Past the tied-up Chief, with a plate. SHRIMP: ...one more for dinner. |
-| 16 | Chief Eel, still tied up, looks at the plate. CHIEF: Is it spaghetti? / SHRIMP: I don't make that anymore. / Nobody says anything. |
-| 17 | Night, the room nearly empty. SALANDRA: You're a great husband. / SHRIMP: Thank you. / SALANDRA: But you're a greater detective. |
-| 18 | The hat on its peg. / SHRIMP: I saw a crime that wasn't there. / SHRIMP: What kind of detective does that? |
-| 19 | SALANDRA: The only one who looks. / What she remembers: Mr. Finley in his go-kart, on fire, and a man who bends down to ask. "A man was on fire. People asked if he was parking." / SALANDRA: You asked why. |
-| 20 | Full page. His face, a tear. SHRIMP: He returned his cart, Salandra. |
-| 21 | SALANDRA: So the cart was in. / SHRIMP: Yes. / SALANDRA: And then it was out. |
-| 22 | SALANDRA: Who took it out? / His eye twitches. |
-| 23 | Full page. She holds out his hat with both hands: Your hat, dear. |
-| 24 | The apron falls. / The hat goes on. / The gun comes out of the jar with a cookie on the barrel. CRUNCH. |
-| 25 | He stands in the doorway, a detective again: I have a case. / Chief Eel, alone on his chair: Take your time. |
-| 26 | Full page. The parking lot, the cart, the heap, the unicorn. "The unicorn hadn't stopped." |
-| 27 | He measures: Six inches. / SHRIMP, to the cart: Who did this to you? / SQUEAK. SHRIMP: It's scared. |
-| 28 | From high above. SHRIMP: No footprints. / SHRIMP: No fingerprints. / He licks a finger and holds it up. |
-| 29 | The finger. / His eyes go right: Somebody's breathing. / A newspaper goes by. |
-| 30 | Full page. WHOOSH! His hat flies, leaves, papers, both of them with their arms up. |
-| 31 | SALANDRA: He took your hat! / The cart rolls out by itself. SQUEAK. / Both of them stare: It was the wind. |
-| 32 | SHRIMP: He moved the cart. He let another man take the fall. / SALANDRA: And that's... / SHRIMP, hat on, gun toward us: ...a crime. |
-| 33 | SHRIMP: Freeze! / The wind blows on. / SHRIMP: He's getting away. |
-| 34 | Full page. BANG! |
-| 35 | The bullet flies through the leaves. / It stops in the air. PLIP. / A single noodle. |
-| 36 | Full page. The wind is spaghetti, all over the sky. SHLORP! |
-| 37 | FLUMP! It comes down on the two burglars and their sack. / SHRIMP: Is that our fridge? / BURGLAR: Well, it's not mine. |
-| 38 | The hot dog vendor, tongs in the heap: It's just spaghetti. / The cart man is back down to the waist. / The rest of him too: Did I return my cart? / SHRIMP: You did. |
-| 39 | He pushes it in again. CLINK. / Nobody breathes. It stays. / The unicorn has stopped crying. |
-| 40 | The front door opens: Honey, we're home. / An empty house, and Chief Eel on his chair: They took everything. |
-| 41 | Almost everything. The bill on the floor. SHRIMP: Counterfeit. / SHRIMP: Cookie crumbs. / SHRIMP, at the rope: And a kidnapping. |
-| 42 | SHRIMP: Three crimes. One suspect. / SALANDRA: Who? / He looks at her. |
-| 43 | Full page. Handcuffs, with Chief Eel still tied up behind them. SHRIMP: You're under arrest. SALANDRA: Oh... Shrimp Detective! I've missed you so much! |
+| 00 | Cover. Shrimp Detective in an apron, taking aim with a feather duster, and Salandra with his hat. |
+| 01 | Black page. The list: milk, eggs, ketchup, no spaghetti. "I was sent out to get groceries." / His cart, full. "And all I got was spaghetti." |
+| 02 | Black page, full. Extreme Big Market: he shoots the beans. BANG BANG BANG BANG. |
+| 03 | He drives, in his apron. "My wife needs more than just a detective." / Salandra waits at an empty table. "She needs a husband." |
+| 04 | Full page. A bad corner store. "And a husband gets groceries." |
+| 05 | Milk. BOOM. / Eggs. BOOM. / Ketchup. BOOM. |
+| 06 | The till. KA-CHING! / It shocks him. / CASHIER: That'll be $39.99. |
+| 07 | Two twenties. / Nobody says anything. / SHRIMP: Where's my change? |
+| 08 | CASHIER: Sir, we don't do pennies anymore. / SHRIMP: But that's theft. |
+| 09 | Full page. He draws and aims, and there is nothing in his hand. |
+| 10 | SHRIMP: Oh. / His gun, on the seat of the car outside. / That morning. SALANDRA: Don't shoot anyone. |
+| 11 | SHRIMP: I really do have a problem. / He drives home. |
+| 12 | SALANDRA: What took so long? SHRIMP: I made a lot of spaghetti. / SALANDRA: What happened? / SHRIMP: There's just so many crimes. So many crimes everywhere. |
+| 13 | SALANDRA: You have to find a way to stop. / SHRIMP: I will. I'll change. |
+| 14 | The next day. "The dishes had a dirty past. I gave them a clean record." / "The shirt was hiding something. It was a wrinkle." / "Nothing got past me in this house. Not even the dust." |
+| 15 | SHRIMP: Dinner is at six. SALANDRA: It's perfect. / Outside, two robbers carry off a couch. / SALANDRA: Shrimp, the neighbors are being robbed. SHRIMP: That's nice, dear. More gravy? |
+| 16 | CHIEF EEL: 700 crimes just today, Shrimp. / CHIEF EEL: We've solved none. I could really use your help. What do you say? / SHRIMP: Wipe your feet, Chief. |
+| 17 | SALANDRA: We don't say the C-word in this house anymore. / CHIEF EEL: Crime? / SALANDRA: No, cookies. But we should add that one to the list too. Between them the jar, and his gun looks out of it. |
+| 18 | Two robbers climb in through the dining room window. / SALANDRA: They're robbing us. / SHRIMP: Just more people to share food with. |
+| 19 | Full page. All four eat together. |
+| 20 | Full page. The next day, seven robbers. SALANDRA: They're robbing us again. SHRIMP: They're just repurposing. |
+| 21 | SALANDRA, thinking: I have to do something. This has gone too far. / SALANDRA: Shrimp, this has gone too far. / SHRIMP: The only crime I see is the dishes need to be done. |
+| 22 | Full page. SALANDRA: I kidnapped your boss. |
+| 23 | CHIEF EEL: It's true. She did. / SHRIMP: One more for dinner. |
+| 24 | "A lovely visit from a friend." / They have a great time. HA HA HA! |
+| 25 | Night. SALANDRA: You're a great husband, you know that? / SHRIMP: Thank you. / SALANDRA: But you're a greater detective. |
+| 26 | His hat on its peg. / SHRIMP: I saw crime that wasn't there. / They look at each other. SHRIMP: What kind of detective does that? |
+| 27 | SALANDRA: But you saw a lot of crime that was. / SALANDRA: Remember, you're the reason crime doesn't pile up. You're the task force. / Four officers dance. "Our police officers are a joke. They dance against crime." |
+| 28 | "They only patrol two blocks around their precinct." / SALANDRA: You're the only thing that keeps the rest of the city sane. |
+| 29 | Full page. SHRIMP: But the cart. He returned the cart, Salandra, and I shot him anyway. |
+| 30 | SALANDRA: So the cart was in, then. / SALANDRA: So who took it out? |
+| 31 | Full page. His shocked face. |
+| 32 | Full page. SALANDRA: Your hat, dear. |
+| 33 | He puts it on. FLUMP! / He pulls the gun out of the cookie jar. There is a cookie on it. |
+| 34 | SHRIMP: I have a case to solve. / CHIEF EEL, still tied up: Take your time. I like it. |
+| 35 | Full page. The parking lot, the spaghetti and the unicorn. SHRIMP: Good. A witness. |
+| 36 | SHRIMP: What did you see? / UNICORN: Neigh. / SHRIMP: Ah. Nothing. |
+| 37 | He whispers to the cart. SHRIMP: Six inches out. Who did this to you? / All the other carts are inside. / SQUEAK. SHRIMP: It's scared. |
+| 38 | SHRIMP: No one else around. No footprints. No fingerprints. / He licks his finger. SLURP. / He holds it up. SHRIMP: Somebody's breathing. |
+| 39 | A sheet of paper blows past. FLOOSH. / SHRIMP: Hmm. Could it be... / WHOOSH! |
+| 40 | SALANDRA: It took your hat. SQUEAK SQUEAK SQUEAK SQUEAK / The carts fly out and crash into the cars. CRASH! |
+| 41 | SHRIMP: Oh my gosh. It was the wind. / SHRIMP: It moved the cart and let another man take the fall. And that... / Salandra gives him his hat. SALANDRA: ...is a crime. |
+| 42 | She puts his gun into his hand. / He aims at the sky. SHRIMP: Freeze! / The wind blows harder. SHRIMP: It's getting away. |
+| 43 | Full page. BANG! |
+| 44 | SALANDRA: More. / BANG! BANG! BANG! / SALANDRA: Keep shooting. / BANG! BANG! BANG! BANG! BANG! |
+| 45 | A bullet hits the wind. PLIP. / It turns into spaghetti. SHLORP! |
+| 46 | Full page. It comes down on the whole supermarket. FLUMP! |
+| 47 | Full page. They walk home hand in hand, in a heart. |
