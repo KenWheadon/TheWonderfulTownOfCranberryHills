@@ -134,10 +134,10 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - `page.py` keeps whole balloons inside the safe area for this chapter, not only their words.
 
 ## Chapter 13, Smoking Gun
-`film13/` also stands on Root Cause's film and has no film of its own. 36 pages with the cover, all roughs so far. [Its hand-off](../film13/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='13'` lines in `ink.py`.
+`film13/` also stands on Root Cause's film and has no film of its own. 32 pages with the cover, all roughs so far. [Its hand-off](../film13/HANDOFF.md) has the steps. Its ink rules are the `BOOK=='13'` lines in `ink.py`.
 
 - **People from the avatar films** (Mr. Finley, Dry Eye Eel) have another body system. `film13/avatars/` poses them in their own film and saves plain meshes that any comic can load with `town.guest()`. They can turn to spaghetti like everybody else.
-- **Mr. Finley looks the same in every chapter of Volume 3** (Ken, December 31): a black and white striped tracksuit, a grey go-kart, a head in red dots with a white belly, and one clear red flame with a white core. Only the fire is solid red. The stripes come from `bake_fin.py`, the fire from `flames()`, the tones from the `BOOK=='13'` lines and the `BOOK in('15','18')` lines in `ink.py`.
+- **Mr. Finley looks the same in every chapter of Volume 3** (Ken, December 31, round 2): his regular businessman outfit from the films, a dark suit with a white shirt and a striped tie, also in the go-kart. No racing suit, no tracksuit. The go-kart is grey, his head is red dots with a white belly, and he has one clear red flame with a white core. Only the fire is solid red. `bake_fin.py` saves him as the film In My Way has him; the tones are the `finmale` rules in `ink.py`.
 - Materials that start with `Tn` are the street. Shop glass is one light tone, so that black suits stand out from it; only the upper windows are black.
 
 ## Chapter 10, Crime of Fashion

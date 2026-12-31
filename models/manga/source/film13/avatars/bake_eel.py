@@ -4,7 +4,13 @@ import sys,os; W0=os.path.expanduser('~/av/burger-crash'); sys.path.insert(0,W0)
 import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
 from eel import *
 from bakelib import keep,save
+from mathutils import Vector as V_
 E=Eel(); META={}
+# his eyes: in the film their colour hangs on the ball's own axes, which a baked mesh has no longer. Here white, iris and pupil are three materials
+for e in E.fh.eyes:
+    me=e['o'].data; me.materials.clear()
+    for n,c in(('eelwhite',.8),('eeliris',.3),('eelpupil',.004)): q=bpy.data.materials.get(n) or bpy.data.materials.new(n); q.use_nodes=True; q.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(c,c,c,1); me.materials.append(q)
+    for f in me.polygons: a=math.degrees(f.center.normalized().angle(V_((0,0,1)))); f.material_index=2 if a<20 else 1 if a<40 else 0
 def pose(n,hand=None,lean=0,**k):
     E.put(0,0,0,lean=lean); E.sides()
     if hand: hand()
@@ -18,7 +24,8 @@ def arms():
 pose('shock',arms,open=1.1,lid=.0,pitch=-6)
 # in the office: he only looks, his hand goes into his jacket, and comes out with something. Then his heap needs nothing of him but his eyes
 pose('stare',open=.03,lid=.52)
-def pocket(): E.hold('r',(-.02,-.20,1.36),d=(.9,.25,-.1),curl=30,thumb=20,pole=(-1,-.1,-.5))
+pose('ask',open=.30,lid=.22,pitch=-5,gaze=(0,4))
+def pocket(): E.hold('r',(.05,-.09,1.40),d=(.9,.25,-.1),curl=30,thumb=20,pole=(-1,-.1,-.5))
 pose('pocket',pocket,open=.05,lid=.48,gaze=(0,-14))
 def draw(): E.hold('r',(-.10,-.56,1.50),d=(-.05,-1,.12),curl=62,thumb=20,pole=(-1,.1,-.6))
 pose('draw',draw,open=.05,lid=.48)

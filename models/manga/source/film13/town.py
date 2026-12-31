@@ -94,7 +94,7 @@ def guest(f,pose,M=None,name=None):
 def w_(d,k): return d.M@V(d.meta[k])
 FAM=dict(dad=dict(s=1.62,args=dict(shell=(.62,.40,.30),suit=(.02,.02,.03),stripe=(.9,.9,.9))),
  mum=dict(s=1.42,args=dict(shell=(.62,.40,.30),belly=(.74,.52,.40),suit=(.75,.73,.70),stripe=(.05,.05,.05),stache=.22,eye=(.20,.32,.16))),
- teen=dict(s=1.22,args=dict(shell=(.62,.40,.30),belly=(.70,.52,.30),suit=(.16,.16,.17),stripe=(.9,.9,.9),stache=.42)),
+ teen=dict(s=1.0,args=dict(shell=(.62,.40,.30),belly=(.70,.52,.30),suit=(.16,.16,.17),stripe=(.9,.9,.9),stache=.42)),
  kid=dict(s=.78,args=dict(shell=(.62,.40,.30),belly=(.84,.62,.46),suit=(.75,.73,.70),stripe=(.05,.05,.05),stache=.15,spines=False,eye=(.16,.26,.36))))
 def crab(who,at,yaw,z=.14,**k):
     from crab import Crab
@@ -128,8 +128,8 @@ def cig(base_,d,L=.10,lit=1,k=1.7):
     """a cigarette: white, black filter, red tip"""
     B=V(base_); d=V(d).normalized(); r=.0062*k; L*=k; rods([(B-d*.03,B+d*L*.30,r*1.03)],'PkG','cig_f',14); rods([(B+d*L*.30,B+d*L*.92,r)],'PkPaper','cig_p',14); rods([(B+d*L*.92,B+d*L,r*1.02)],'FlR' if lit else 'PkPaper','cig_t',14); return B+d*L
 def bullet(at,d,k=1.,hot=0):
-    d=V(d).normalized(); o=base.lathe([(0,-.55),(.24,-.55),(.24,.12),(.21,.32),(.13,.50),(0,.58)],m('FlR' if hot else 'PkBul'),32,'bullet',None); o.matrix_world=Tr(at)@d.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Scale(k,4); return o
-PK.COL['PkBul']=(.75,.72,.62)
+    d=V(d).normalized(); o=base.lathe([(0,-.55),(.24,-.55),(.24,.12),(.21,.32),(.13,.50),(0,.58)],m('FlR' if hot else 'PkSlug'),32,'bullet',None); o.matrix_world=Tr(at)@d.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Scale(k,4); return o
+PK.COL['PkBul']=(.75,.72,.62); PK.COL['PkSlug']=(.10,.10,.11)      # the flying bullet is black, the cigarette white: nobody can mix them up
 # ------------------------------------------------------------------ Manhole Man
 def snake(s,ctrl,facing,look,k=1.5,at=(0,0),lid=1,face={},hands=None,head=(0,0,0),taper=1,rings=230,shoe_=0):
     """ctrl: points from the end of his tail to his waist, in his own metres (times k in the picture), from the manhole"""
@@ -156,6 +156,17 @@ def shoe(M,k=1.5):
 def dropper(tip,d,k=1.):
     """an eye dropper: rubber top, glass, one drop"""
     B=V(tip); d=V(d).normalized(); rods([(B,B-d*.10*k,.010*k)],'PkPaper','dropper',14); rods([(B-d*.10*k,B-d*.12*k,.016*k)],'PkS','dropper',14); ball(B-d*.155*k,(.042*k,.042*k,.07*k),'PkK','dropper')
+def bottle(M,k=1.,flip=0):
+    """the eye drops of the film Blind Spot (clinic.Bottle): nozzle at the origin of M, body along +z, 15 cm tall, EYE DROPS on two sides, to be read with the nozzle down (flip: with the nozzle up)"""
+    g=root('bottle',M@Matrix.Scale(k,4)); dg=lambda:bpy.context.evaluated_depsgraph_get()
+    base.lathe([(.0015,0),(.004,.004),(.007,.022),(.012,.026)],m('PkG'),32,'btl_tip',g); base.lathe([(.012,.026),(.030,.036),(.034,.044),(.034,.145),(.030,.152),(.0004,.153)],m('PkPaper'),48,'btl_body',g)
+    for z0,z1 in((.044,.056),(.130,.145)): base.lathe([(.0343,z0),(.0350,z0),(.0350,z1),(.0343,z1)],m('PkK'),48,'btl_band',g,False)
+    for side in(0,pi):
+        for w,z,sz in((('EYE',.106,.040),('DROPS',.074,.030)) if not flip else (('EYE',.080,.040),('DROPS',.112,.030))):
+            o=words(w,(0,0,0),sz,'PkInk',(0,0,0)); bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(dg())); W=o.matrix_world.copy(); X=[W@v.co for v in me.vertices]; bpy.data.objects.remove(o); cy=(max(v.y for v in X)+min(v.y for v in X))/2; r=.0346
+            for v,c in zip(me.vertices,X): a=c.x/r+side; v.co=(r*math.sin(a),-r*math.cos(a),z+c.y-cy) if not flip else (-r*math.sin(a),-r*math.cos(a),z-c.y+cy)
+            n=bpy.data.objects.new('words',me); bpy.context.scene.collection.objects.link(n); n.parent=g; me.materials.clear(); me.materials.append(m('PkInk'))
+    return g
 def drop(at,r=.012):
     o=base.lathe([(0,-1.),(.62,-.80),(.98,-.25),(.95,.18),(.62,.75),(.25,1.35),(0,1.9)],m('PkTear'),32,'eyedrop',None); o.location=at; o.scale=(r,)*3; return o
 def eyes_on(P,r,yaw=0,gaze=(0,-1,.1),lid=0,stalk=0):
