@@ -15,4 +15,10 @@ Shrimp and Salandra come home and realize their house has been completely emptie
 
 > Where do spaghetti shrimp come from — the shrimp with the power to spaghettify?
 
+## The hook for the next volume
+
+Ken, January 1, 2027, after the map was made. It closes chapter 6, after the question above:
+
+> Let's do the next hook being like, he knows that he has a spaghetti gun, but whose house did he buy it from?
+
 Worked out chapter by chapter, as a draft: [MAP.md](MAP.md).

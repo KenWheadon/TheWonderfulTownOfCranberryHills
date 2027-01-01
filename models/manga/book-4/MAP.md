@@ -6,7 +6,7 @@ Ken's [OUTLINE.md](OUTLINE.md) worked out chapter by chapter, January 1, 2027. I
 
 ## The volume in one breath
 
-They lose the furniture, then the money, then the last thing they own. Each way out costs them more, until the only thing left to lose is an answer Shrimp Detective has never looked for: where he comes from.
+They lose the furniture, then the money, then the last thing they own. Each way out costs them more, until Shrimp Detective has to ask where he comes from, and, on the last page, where his gun does.
 
 | Ch | Draft title | They want | They end up with | Pages, a guess |
 |---|---|---|---|---|
@@ -15,14 +15,14 @@ They lose the furniture, then the money, then the last thing they own. Each way 
 | 21 | Odd Jobs | a wage | a debt of $4,500, and no rug | 40 |
 | 22 | Flipped | to get to zero | exactly zero | 34 |
 | 23 | A Form of Shrimp | a desk job | one empty box on a form | 34 |
-| 24 | Family Style | an answer | a couch, and the question | 38 |
+| 24 | Family Style | an answer | a couch, and a bigger question | 38 |
 
 That is 218 story pages. Volume 3 has 224, without its bonus comic.
 
 **Three things run through all six chapters**
 
 - **The rug.** The robbers left it (Ken). It is the only thing in the house in 19, it is taken in 21, and it comes back in 24.
-- **The number.** What they have, in the same corner box at the end of every chapter: $0.00, -$4,000, -$4,500, $0.00. In 23 and 24 the box holds the question instead.
+- **The number.** What they have, in the same corner box at the end of every chapter: $0.00, -$4,000, -$4,500, $0.00. In 23 and 24 the box holds a question instead.
 - **Salandra is not worried.** He treats each loss as a case. She treats it as a Tuesday. He never has to win her back, because Volume 3 did that.
 
 ## Chapter 19: Some Assembly Required
@@ -118,7 +118,7 @@ This is the lowest point of the volume, and it is quiet. He did nothing wrong.
 
 ## Chapter 24: Family Style
 
-**Ken:** he goes to Melikoi. Neither has ever really thought about where he came from. Both have shrimp families, but the wider family is not shrimps. The question stays open and can lead to another volume.
+**Ken:** he goes to Melikoi. Neither has ever really thought about where he came from. Both have shrimp families, but the wider family is not shrimps. Where spaghetti shrimp come from stays open. The hook for the next volume (Ken, January 1, 2027): he knows that he has a spaghetti gun, but whose house did he buy it from?
 
 **The idea that carries it:** Melikoi can hear his narration (Served Cold). So the thing Shrimp would never say out loud gets answered anyway.
 
@@ -128,17 +128,23 @@ This is the lowest point of the volume, and it is quiet. He did nothing wrong.
 4. Shrimp opens his. The same. "That's my grandmother." A long look. "She's tall."
 5. Two detectives, one case. String and photos all over the wall, and every string leads to somebody who is not a shrimp.
 6. What they do have in common. Melikoi looks at a cup: spaghetti. Shrimp shoots a cup: spaghetti. They taste both. "Same recipe."
-7. Full page: the wall, the two of them small in front of it. No answer.
+7. Full page: the wall, the two of them small in front of it. **Where do spaghetti shrimp come from?** (Ken) No answer. Melikoi was born with it. "And you?" "Yard sale. Half off." He says it as if that settles it.
 8. On his way out he sees what he has been sitting on. Melikoi copies everything about him, so he also bought the same couch. And the lamp. And the rug. Tag still on. "Take it. I only bought it because you had it."
 9. Home. Their whole ugly house is back, exactly as it was. Salandra looks at the couch for a while. "I never liked that couch." They sit down on it.
-10. Night. He looks at his own hands. Last page, full: **Where do spaghetti shrimp come from?** (Ken)
+10. Night. He puts the gun back in the cookie jar, and the old tag is still on it: HALF OFF SPAGHETTI GUN. He has read it a hundred times. He turns it over. Nothing on the back. Salandra: "Whose yard was it?"
+11. Last page, full: his face, the tag, and a memory he can't finish, a table on a lawn with a house behind it, all in shadow. **Whose house did I buy it from?** (Ken's hook, the wording is a draft)
 
-## Four questions for Ken
+**Don't answer it, and don't hint.** No name, no face, no house that a reader could recognize.
 
-1. **His gun and the last question.** Volume 3 says that the spaghetti comes from his gun, half off at a yard sale, and in Joy Ride it works for Salandra too. Melikoi's comes from his eyes, and his mom has them. So one of the two bought it and one was born with it. The map leaves that alone in chapter 24. A way to make it the hook: Melikoi knows the handwriting on the gun's old price tag. It is his mother's. It was her yard sale. That answers nothing and makes the question bigger.
-2. **Who is not a shrimp?** Melikoi's mom is a blue shrimp in Fresh Pasta, so the map reads "immediate/extended" as: parents and wives may be shrimps, everybody else is not.
-3. **Can the bank really run?** If chapter 20 should stay a normal bank run with a crowd, steps 6 to 9 change and the debt stays.
-4. **Does he take his own rug?** The outline keeps the rug safe. Losing it in 21 gives the middle a low point and the end something to bring back.
+## Three questions for Ken
+
+1. **Who is not a shrimp?** Melikoi's mom is a blue shrimp in Fresh Pasta, so the map reads "immediate/extended" as: parents and wives may be shrimps, everybody else is not.
+2. **Can the bank really run?** If chapter 20 should stay a normal bank run with a crowd, steps 6 to 9 change and the debt stays.
+3. **Does he take his own rug?** The outline keeps the rug safe. Losing it in 21 gives the middle a low point and the end something to bring back.
+
+## Settled
+
+- **The gun** (Ken, January 1, 2027): the spaghetti comes from his gun, and he knows it. Melikoi's comes from his eyes. What nobody knows is whose house the gun came from, and that is the next volume. An earlier idea that it was Melikoi's mom's yard sale is out.
 
 ## Checked against what exists
 
