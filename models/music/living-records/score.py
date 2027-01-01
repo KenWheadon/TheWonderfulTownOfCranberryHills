@@ -1,6 +1,8 @@
 """score.py : Living Records, note by note. 13 pictures a beat (about 111 beats a minute), swung: the second half of a beat comes at two thirds.
 D minor for the shelves, F major for the jingle, G major for the chorus that is only sung once. Beat 0 is the first beat of the band."""
-FPS=24; BT=13/FPS; PRE=3.2; at=lambda b:b*BT; T=2/3
+import os
+FILM=os.environ.get("FILM","")                  # the folder of the film, when this is its sound
+FPS=24; BT=13/FPS; PRE=3.25 if FILM else 3.2; at=lambda b:b*BT; T=2/3
 R1=[(0,.62),(T,.32),(1,1.6),(2+T,.32),(3,.62),(3+T,.32),(4,2.3)]          # Pick a re-cord off the shelf
 R2=[(0,.62),(T,.32),(1,.95),(2,1.3),(4,.62),(4+T,.32),(5,1.9)]            # That's the last time. Breathe it in
 R3=[(0,.9),(1,.9),(2,.62),(2+T,.62),(4,2.6)]                             # Please don't come on down
@@ -55,4 +57,4 @@ V='Dm Dm Gm Gm A7 A7 Dm/A7 '
 CHORDS=bars('Dm Bb A7 A7 '+V+'Dm/C7 '+'F F Bb Dm F Bb C7 C7 Bb C7 F/C7 F '+'F F '+V+'A7/C7 '+'F F Bb C7 F '+'Bb F Gm Dm Bb C7 '+'C7 C7 D7 '+'G Em C D7 G Em C/D7 G/D7 Em C D7 D7')
 # ---- spoken: name, beat, what
 SAY=[('welcome',4.2,'Welcome to Living Records.'),('once',10.4,'You may listen... once.'),('hum',100.5,'We do not hum.'),('heard',138.3,'No. You have heard that one.'),('lovely',148.5,'It was lovely.'),('beautiful',186.6,'Beautiful.'),('now',240,'You have now heard this song.'),('thanks',247.5,'Thank you... for not coming.')]
-END=258
+END=265 if FILM else 258

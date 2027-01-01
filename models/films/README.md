@@ -57,6 +57,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Mess Him Up](mess-him-up/) | 31 | 1:46 |  | Spaghetti Hands wants his wallet back, so he and the frog boss settle it with their fists. His are spaghetti. The Gym Guy happens to walk past and thinks it is the greatest fight he has ever seen, more so with every limp hit. Not published yet, with the video in the folder. |
 | [Off the Table](off-the-table/) | 34 | 1:53 |  | Business Meh is selling a lamp, and the Zebra, whose lamp it is, sends in Gold Suit Man to negotiate. Every offer stops a foot away, so Business Meh cries it off the table: $20, a case of money, and the Zebra's own house. Approved by Ken as is, not published yet, with the video in the folder. |
 | [Not Beans](not-beans/) | 27 | 1:19 |  | The Zebra goes to the supermarket for a padlock, and the scanner reads his stripes as beans. The scanner is always right, so he goes on the shelf, and everybody buys beans except him, until the Unicorn comes in. Not published yet, with the video in the folder. |
+| [Living Records](living-records/) | 45 | 2:27 |  | A music video for the record shop where you hear a song for the last time. The records are alive and sing themselves. Vice Principal Void runs it, and puts every song that has been heard in a jar. Then the goat in the tie eats the last one. Please don't come on down. Not published yet, with the video in the folder. |
 
 ## Promos
 

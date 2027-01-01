@@ -191,7 +191,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Second burglar | `am_adam` | 1.02 | -1 | market-price |
 | The man in the coat | `am_echo` | .92 | -1.5 | market-price |
 | Doreen | `af_sarah+af_kore` | .90 | -1 | lunch-ends-at-two, shrimp-dance, say-it-out-loud, time-out |
-| Vice Principal Void | `bf_emma+bm_lewis` | .86 | -2, and an octave lower under it: `under()` in [`voices.py`](films/time-out/film/voices.py) | time-out, sung in [Living Records](music/living-records/) |
+| Vice Principal Void | `bf_emma+bm_lewis` | .86 | -2, and an octave lower under it: `under()` in [`voices.py`](films/time-out/film/voices.py) | time-out, spoken and sung in [living-records](films/living-records/) |
 | Businessman, later a goat | `bm_george` | .86, .95 | | hold-the-pastrami, sung in say-it-out-loud |
 | Madame Hem | `bf_isabella` .5 + `bf_emma` .5 | .80 to .86 | -1.2 | how-do-i-look, please-hold |
 | The captain, later a duck | `bm_george+am_michael` | .92 | -1.5 | in-flight-meal |
