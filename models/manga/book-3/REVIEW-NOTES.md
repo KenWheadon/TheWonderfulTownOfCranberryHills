@@ -459,3 +459,27 @@ All T1–T83 items verified present in the round-3 sections above. Clarification
 ## Round 4 — retracted (Ken checked 2026-12-31)
 
 A thumbnail-scale pre-print scan flagged supposed big issues (floating cylinder, pistol, shooting direction, Shell finale model/frog heaps). Ken reviewed the actual pages: cylinder does not float, pistol fine, direction fine, finale fine. Those flags were misreads and are retracted — do not act on them. Ken is reviewing the remaining pages himself and will dictate any real issues. Print state unchanged: 300 dpi render, cover wrap, bonus comic, subtitle, copyright year still to do.
+
+## Ken's print review (2026-12-31 / 2027-01-01) — items 1–20
+
+1. Tunnel Vision p.73: two panels only. Finley kart out of building door in arc (CRASH/WOO); going back in, Shrimp shoots and misses — red line must not hit him. Remove middle manhole panel.
+2. Remove "The trail runs cold." Keep "I thought I'd check."
+3. "the same five passengers" becomes "the same five people".
+4. Tunnel Vision p.84: restore pastrami coat joke in full, uncompressed: SHH, stealing, more pastrami, "You got pastrami on my coat." "Thank goodness I have another." Coat off, left on ground.
+5. Replace "I know pastrami is good. Thank you for all the free pastrami." with "Thanks for the free pastrami, but if you keep littering I'll give you a citation."
+6. "No no no no" scene zoomed much more on faces: Cheeto Clown eating chips, Cyclops blowing pastrami must read.
+7. "Here, have something to cheer you up" becomes "Here, some pastrami to cheer you up."
+8. Cleaning House p.117: gun back into cookie jar as close-up of hand putting it in, very clear.
+9. "Oof" fluffy rug panel zoomed out so Shrimp visible on rug.
+10. Roast timer: "ROAST COOK ONE HOUR NOT ONE MINUTE MORE".
+11. "He's loitering" becomes "He's still loitering."
+12. P.132 "And you burnt the roast" over panel showing burnt roast. P.133 opens "What are we going to do?"
+13. "And I saw him" becomes "And then I saw him."
+14. Shelf Life finale: Shrimp broken down, loads full seven, "That's how it starts," unloads all seven BANG×7 into cart guy for no reason.
+15. Unicorn tears fewer, none overlapping.
+16. "This is just a visit with a friend" spoken by Shrimp, not Chief.
+17. Laughing scene time caption "Even later that evening" at top.
+18. "You're what keeps the rest of the city sane."
+19. House Arrest p.212: hand actually gripping gun in cookie jar, model aligned.
+20. Unicorn "Neigh" lower, inside its panel.
+Everything else good per Ken.
