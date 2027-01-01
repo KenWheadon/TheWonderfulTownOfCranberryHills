@@ -86,11 +86,11 @@ def fling(S,q=.5,L=.50,n=11,seed=4):
         A.append(np.array(P))
     melt.tubes(A,.0062); S.PT['noodle']=tuple(o); S.PT['nend']=tuple(V(o)+up*L*.6)
 def slurp(S,L=.05): noodlecig(S,0,L,.8,2)
-def slurping(S,n=9,L=.55,wild=1.,seed=3,up=0.,side=(-1,1)):
+def slurping(S,n=9,L=.55,wild=1.,seed=3,up=0.,side=(-1,1),alt=1):
     """noodles on their way into his mouth: they start together between his lips, fly out in front of him and whip about at the end"""
     import melt; a=S.A['f']; d=a.ld.normalized(); up_=V((0,0,1)); sd=d.cross(up_).normalized(); B=V(a.lip)-d*.03; r=random.Random(seed); A=[]
     for i in range(n):
-        th=2*pi*i/n; l=L*r.uniform(.62,1.1); s1,s2,ph=r.uniform(*side),r.uniform(-.7,1)*(-1 if i%2 else 1),r.uniform(0,6.28); P=[]
+        th=2*pi*i/n; l=L*r.uniform(.62,1.1); s1,s2,ph=r.uniform(*side),r.uniform(-.7,1)*(-1 if i%2 and alt else 1),r.uniform(0,6.28); P=[]
         for j in range(60):
             u=j/59; w=u**1.5*wild; P.append(np.array(B+(sd*math.cos(th)+up_*math.sin(th))*.013*(1-.4*u)+d*l*(u-.18*u*u)+sd*(s1*.20*w+.055*w*math.sin(ph+u*10))+up_*((s2*.16+up)*w-.34*l*u*u+.055*w*math.cos(ph+u*9))))
         A.append(np.array(P))

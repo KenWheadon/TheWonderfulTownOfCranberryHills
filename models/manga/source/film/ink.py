@@ -21,7 +21,7 @@ def screen(h,w,cov,pitch,ang=45,ox=0,oy=0,line=False):
     y,x=np.mgrid[0:h,0:w].astype(np.float32); a=np.radians(ang); u=((x+ox)*np.cos(a)+(y+oy)*np.sin(a))/pitch; v=(-(x+ox)*np.sin(a)+(y+oy)*np.cos(a))/pitch
     if line: t=np.abs((u%1)-.5)*2; return np.clip((cov-t)*pitch*.5+.5,0,1)
     d=(np.cos(2*np.pi*u)+np.cos(2*np.pi*v))/4+.5      # 1 at dot centre, .5 checker, 0 hole centre
-    lut=np.sort(d[::7,::7].ravel()); thr=np.interp(1-cov,np.linspace(0,1,len(lut)),lut); return np.clip((d-thr)*pitch*1.6+.5,0,1)
+    lut=np.sort(d[::7,::7].ravel()); thr=np.interp(1-cov,np.linspace(0,1,len(lut)),lut); return np.where(cov>=.999,1.,np.clip((d-thr)*pitch*1.6+.5,0,1)).astype(np.float32)      # full cover is solid: at print size it had a pale speck in every cell
 def ink(pid,save=True):
     p=PANELS[pid]; z=np.load(D+pid+'.npz'); J=json.load(open(D+pid+'.json')); w,h=[int(x*SC) for x in p['res']]; W,H=w*2,h*2
     mi=z['mi'].astype(int); oi=z['oi'].astype(int); nm=z['n'].astype(np.float32); dep=z['z'].astype(np.float32); alb=z['alb'].astype(np.float32); lit=z['lit'].astype(np.float32); emi=z['emi'].astype(np.float32); glo=z['glo'].astype(np.float32)
@@ -353,6 +353,10 @@ def ink(pid,save=True):
         rd=M('LunchRed','InkR','BannerInk','Bowl','outfit_male_casualsuit','KidBow','Rim','Beak'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|(V<q[0]*.5),1,0),K)
         pi_=np.isin(mi,[i for i,n in enumerate(names) if n=='Pic' or n.startswith('Pic.')])      # the school photo is the page's own flash panel, printed as it is
         if pi_.any(): K=np.where(pi_,(alb.max(2)<.25)*1.,K); rp=pi_&(alb[...,0]-alb[...,2]>.25); bp=pi_&(alb[...,2]-alb[...,0]>.25); blue|=bp; red=np.where(pi_,(bp|rp)*1.,red)
+    if SC==1 and BOOK in('13','15','18'):      # Mr. Finley's neck is black. In the small roughs the lines between his scales run together there; at print size they do not
+        fh=M('fishskin','fin_skin')
+        if fh.any():
+            s_=12*max(1.,W/3600); g_=lambda q:cv2.GaussianBlur(q.astype(np.float32),(0,0),s_); de=g_(K*fh)/np.maximum(g_(fh),1e-3); nk=(fh&(de>.47)).astype(np.uint8); nk=cv2.morphologyEx(nk,cv2.MORPH_OPEN,np.ones((25,25))); k_=fh&(cv2.dilate(nk,np.ones((15,15)))>0); K=np.where(k_,1,K); red=np.where(k_,0,red)
     if p.get('rim'):      # a white edge round these people, so that black uniforms stand out from a dark band
         fo=set(J.get('rim',[])); pm=np.isin(oi,[i for i,n in enumerate(on) if n in fo]).astype(np.uint8); e=max(5,int(26*SC)|1); r=(cv2.dilate(pm,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(e,e)))>0)&(pm==0)&(dep>.05); K=np.where(r,0,K); red=np.where(r,0,red)
     if (N9 or BOOK in('17','18')) and not p.get('ground') and not p.get('solid'):      # a white edge round every person and what he holds, against anything that stands more than a hand behind him, another person too
