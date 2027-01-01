@@ -64,6 +64,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Sunny bathroom, news desk | `bath.py` | bean-can-woman |
 | Mr. Finley's office | `office.py` | fish-businessman |
 | Two sides of a busy street, cars, fish truck | `street.py`, `car.py` | the-other-side |
+| A paper banner to drive through, paper that burns from a point, stacks of paper that burn down to ash | `BAN` and `torn()`, `burner()`, `stack()` and `ASH` in `bps.py` | bass-pike-and-roe |
 | Office roof at dusk | `film.py` | on-fire |
 | Subway concourse, escalators, platform, train, go-kart | `world.py` | in-my-way |
 | City pavement, corner shop, bin, traffic cone | `sets.py`, `street.py` | dry-eye-eel |
@@ -180,6 +181,6 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Heroic march | job-security |
 | Smug business jazz, weeping violin | business-meh |
 | Sunny rag and piano | finger-food |
-| Walking bass, Mr. Finley's tune | fish-businessman, on-fire, in-my-way, burger-crash |
+| Walking bass, Mr. Finley's tune | fish-businessman, on-fire, in-my-way, burger-crash; twice as fast in bass-pike-and-roe |
 | Lute, recorder and drum | force-of-habit |
 | Tired waltz, love theme, jingles, gnome chase | final-form |
