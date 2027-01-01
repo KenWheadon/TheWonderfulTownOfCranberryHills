@@ -1,5 +1,5 @@
 """revolver.py : Shrimp Detective's revolver, the one reference for the whole book (Ken, January 1 2027, round 3). Seven chambers, seven bullets.
-The cylinder never leaves the gun: it turns out to his LEFT on a crane, a short arm hinged at the front of the frame under the barrel, and its axle stays joined to that arm at every angle.
+The cylinder never leaves the gun: it turns out to his RIGHT, the side it has in the films (Ken, January 1), on a crane, a short arm hinged at the front of the frame under the barrel, and its axle stays joined to that arm at every angle.
 
     import revolver as RV
     g=RV.revolver(open=0)                     # shut. Same origin as shrimp.revolver(): palm at 0, barrel along -Y, sights up +Z, RV.MUZZLE is the end of the barrel
@@ -22,8 +22,8 @@ MUZZLE=V((0,-.292,.074))
 AX=V((0,-.073,.0600))              # middle of the cylinder when the gun is shut
 R,LEN=.0238,.052                   # the cylinder
 RING,BORE=.0150,.0057              # where the chambers lie, and how wide they are
-HINGE=V((.0035,0,.0295))           # the crane turns round this line, along the barrel
-SWING=97.                          # degrees, all the way out
+HINGE=V((-.0035,0,.0295))           # the crane turns round this line, along the barrel
+SWING=-97.                         # degrees, all the way out. Minus: to his right
 Y0,Y1=AX.y-LEN/2,AX.y+LEN/2        # its front and its back
 def mats():
     """the names are what ink.py goes by: pale steel, a grey crane, the cylinder's two faces in darker dots, so that white bullets and black holes both stand out on them"""
