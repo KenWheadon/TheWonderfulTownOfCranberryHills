@@ -86,14 +86,16 @@ page('09',(.37,.33,[p('9a',room(shard(),vase=0,st=0,rug=None),(FL[0],-.35,.62),(
 def vheap(s): PK.pile(FL,.36,.26,380,.0085,5); H.flowers_on((FL[0],FL[1]-.05,.26))
 BIG=lambda s:(PK.pile(FL,.36,.26,420,.0085,5),H.flowers_on((FL[0],FL[1]-.05,.26)))
 GUNDOWN=A_((.10,.42,-.26),(.0,.55,-.8),(-1,.1,0),62)
+JB=(-2.08,1.85)      # the gun goes straight down into the middle of the jar, half of it in already
 def jarhand(a):
-    import actor as X; return X.blade_hand(V((-1.95,1.97,1.60)),V((1,0,0)),V((.05,0,-1)),grip=62,pole=V((-.5,-.6,-.5)))
-page('10',(.58,.54,[p('10a',room(vheap,on(h_,(-.72,1.10),-74,look=(FL[0],FL[1],.2),f='oh',lean=(26,0),R=GUNDOWN,L=SIDE,gun=1,tail=False),vase=0,st=0,rug=None),(-1.95,-.25,.42),(-1.12,1.05,.88),26,roll=-5)],[]),(1,1,[p('10b',room(vheap,on(h_,(-2.47,1.48),74,look=(FL[0],FL[1],.2),f='half',R=jarhand,gun=1),vase=0,st=0,pic=0),(-1.98,.22,1.50),(-2.36,1.6,1.50),41,roll=-3),p('10c',room(vheap,on(h_,(-2.25,.85),20,look=(-1.3,-.6,.0),f=dict(shock=.6)),vase=0,st=0,jar=3),cam=cu('h',-34,-14,.70,42,up=.05,roll=4))],[(.52,.56)]))
+    import actor as X; return X.blade_hand(V((JB[0]-.074,JB[1],1.43)),V((1,0,0)),V((0,0,-1)),grip=62,pole=V((-.5,-.6,-.5)))
+def nofeel(s): s.A['h'].p.parts['feelers'].hide_render=True      # nothing in front of the hand
+page('10',(.58,.54,[p('10a',room(vheap,on(h_,(-.72,1.10),-74,look=(FL[0],FL[1],.2),f='oh',lean=(26,0),R=GUNDOWN,L=SIDE,gun=1,tail=False),vase=0,st=0,rug=None),(-1.95,-.25,.42),(-1.12,1.05,.88),26,roll=-5)],[]),(1,1,[p('10b',room(vheap,on(h_,(-2.44,1.63),74,look=(FL[0],FL[1],.2),f='half',R=jarhand,gun=1),nofeel,mk(H.jar,Tr((-2.08,1.88,H.CZ))@Rz(38)),vase=0,st=0,pic=0,jar=0),(-1.50,1.22,1.70),(-2.065,1.85,1.345),56,roll=-3),p('10c',room(vheap,on(h_,(-2.25,.85),20,look=(-1.3,-.6,.0),f=dict(shock=.6)),vase=0,st=0,jar=3),cam=cu('h',-34,-14,.70,42,up=.05,roll=4))],[(.52,.56)]))
 # ------------------------------------------------------------------ under the rug
 FH=lambda at,r=.30,h=.20,n=300,rad=.0085,seed=3,meat=4:mk(PK.pile,at,r,h,n,rad,meat,seed)
 def sweep(s): a,b=s.A['h'].grip('Right',0).translation,s.A['h'].grip('Left',0).translation; H.broom(tuple(a),tuple(V((-2.42,-.30,.26))))
 def bristles(s): g=s.A['h'].grip('Right',0).translation; H.broom(tuple(g+V((.05,0,.52))),tuple(g+V((-.10,0,-.86))))
-three('11',p('11a',room(on(h_,(-2.62,.55),14,look=(-1.9,-1.2,.2),f='stern',R=A_((.34,.34,.06),(-.2,.9,.2),(-1,0,0),62)),bristles,vase=0,st=0,jar=3),(-2.55,-.95,1.42),(-2.40,.6,1.44),33,roll=-4),p('11b',room(on(h_,(-3.12,-.18),88,look=(-2.0,-.5,.2),lean=(34,0),R=A_((.02,.36,-.02),(-.6,.6,-.3),(-.4,-.2,.5),62),L=A_((.06,.42,-.30),(-.5,.7,-.3),(-.3,.3,.8),62)),FH((-2.02,-.32),.26,.18),sweep,rug=dict(flip=.95),vase=0,st=0,jar=3),(-1.62,-2.50,.95),(-2.30,-.1,.74),29,roll=4),p('11c',room(on(h_,(-1.25,.15),16,z=.10,look=(-.9,-.9,.1),f='smile',R=HIP,L=HIP),bump=.13,rug=dict(ends=3),vase=0,st=0,jar=3),(-.95,-2.45,1.25),(-1.12,0,1.22),31,roll=-3),y=(.32,.67))
+three('11',p('11a',room(on(h_,(-2.62,.55),14,look=(-1.9,-1.2,.2),f='stern',R=A_((.34,.34,.06),(-.2,.9,.2),(-1,0,0),62)),bristles,vase=0,st=0,jar=3),(-2.55,-.95,1.42),(-2.40,.6,1.44),33,roll=-4),p('11b',room(on(h_,(-3.12,-.18),88,look=(-2.0,-.5,.2),lean=(34,0),R=A_((.02,.36,-.02),(-.6,.6,-.3),(-.4,-.2,.5),62),L=A_((.06,.42,-.30),(-.5,.7,-.3),(-.3,.3,.8),62)),FH((-2.02,-.32),.26,.18),sweep,rug=dict(flip=.95),vase=0,st=0,jar=3),(-1.62,-2.50,.95),(-2.30,-.1,.74),29,roll=4),p('11c',room(on(h_,(-1.25,.15),16,z=.10,look=(-.9,-.9,.1),f='smile',R=HIP,L=HIP),bump=.13,rug=dict(ends=3),vase=0,st=0,jar=3),(-.80,-3.75,1.45),(-1.02,0,.90),31,roll=-3),y=(.32,.67))
 # ------------------------------------------------------------------ somebody follows him
 VC=(-.55,-.25); VH=dict(at=(-2.35,-.10),yaw=-70)
 def vac(hose=1,at=VC,yaw=-86):
@@ -143,7 +145,7 @@ def saucing(s):
     """a big spoon over the roast, and the red sauce that runs off it"""
     a=s.A['h'].grip('Left',0).translation; b=V((.02,-.02,H.SZ+.30)); H.rods([(a+(a-b).normalized()*.10,b,.013)],'HsWood','spoon',10); H.ball(b,(.13,.09,.05),'HsWood','spoon'); H.base.tube([tuple(b+V((-.03,-.03,.0))),tuple(b+V((-.04,-.05,-.07))),(-.02,-.07,H.SZ+.155)],[.020,.014,.018],H.m('PkR'),12,'sauce'); H.ball((-.01,-.06,H.SZ+.142),(.19,.12,.045),'PkR','sauce')
     for x,y,l in((-.07,-.10,.06),(.04,-.112,.08),(.08,-.09,.05)): H.rods([((x,y,H.SZ+.135),(x,y-.012,H.SZ+.135-l),.011)],'PkR','sauce',8)
-CARD=lambda s:H.card(Tr((-.02,.02,H.SZ+.02))@Rx(-12),[('ROAST',.090,0),('ROAST ONE HOUR.',.052,0),('NOT ONE MINUTE MORE.',.046,1)])
+CARD=lambda s:H.card(Tr((-.02,.02,H.SZ+.02))@Rx(-12),[('ROAST',.090,0),('COOK ONE HOUR.',.052,0),('NOT ONE MINUTE MORE.',.046,1)])
 KD=H.KID; KS=lambda pose='stand',yaw=10,at=KD:lambda s:s.A.update(k=H.kid(pose,at,yaw))
 three('19',P19,p('19b',kit(on(h_,**CK,look=(0,-1.5,1.2),L=STIR),on(w_,(1.10,.95),-52,look=(0,.7,1.6)),spat(),mk(H.pan)),(.45,-2.7,1.55),(.12,.7,1.22),29,roll=-3),p('19c',kit(CARD),(-.02,-1.0,1.36),(-.02,.0,1.17),36,roll=3),y=(.32,.68))
 BALL0=mk(H.toyball,(KD[0]-.62,KD[1]-.45,.13))
