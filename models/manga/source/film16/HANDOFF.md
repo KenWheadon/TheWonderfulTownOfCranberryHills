@@ -54,5 +54,5 @@ Items 8 to 13 of [Ken's print review](../../book-3/REVIEW-NOTES.md) are in, at r
 
 - In the house he is on the left and what he shoots is on the right. In the kitchen and the yard he is on the right and the boy on the left.
 - From page 5 to the last: no hat, and a plain red apron over the trench coat. On pages 1 to 4 he has no apron yet and his hat in his hand.
-- `trim.FIRST['16']` is 107 for now. Change it when the chapters before it are settled. It must stay odd.
+- `trim.FIRST['16']` is 109 for now. Change it when the chapters before it are settled. It must stay odd.
 - His head and Salandra's are solid red with white lights, also in close-ups. That is `rhi` in `ink.py`, for chapters 16, 17 and 18.

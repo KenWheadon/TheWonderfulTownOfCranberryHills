@@ -25,7 +25,7 @@ if __name__ == '__main__':
     OUT, DPI, Q = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); bad = plan.check() + [f'missing: {where(p)}' for p in plan.PLAN if where(p) and not os.path.exists(where(p))]
     if DPI >= 300: bad += [f"chapter {c['n']} is still in rough pages" for c in plan.CHAPTERS if plan.is_rough(c)]
     if bad: sys.exit('Page plan is off:\n  ' + '\n  '.join(bad))
-    c = canvas.Canvas(OUT, pagesize=(PW, PH)); c.setTitle('Shrimp Detective, Volume 3'); c.setAuthor('Ken Wheadon'); starts = {x['start']: f"Chapter {x['n']}: {x['title']}" for x in plan.CHAPTERS}
+    c = canvas.Canvas(OUT, pagesize=(PW, PH)); c.setTitle('Shrimp Detective, Volume 3'); c.setAuthor('Ken Wheadon'); starts = {x['start']: f"{'Bonus' if x['n'] == 'bonus' else 'Chapter ' + str(x['n'])}: {x['title']}" for x in plan.CHAPTERS}
     with ProcessPoolExecutor(4) as ex:
         for i, (p, jpg) in enumerate(zip(plan.PLAN, ex.map(one, [(p, DPI, Q) for p in plan.PLAN], chunksize=4))):
             c.drawImage(ImageReader(io.BytesIO(jpg)), 0, 0, PW, PH); t = starts.get(p['page']) or (MARKS.get(p['key']) if p['kind'] == 'bk' else None)
