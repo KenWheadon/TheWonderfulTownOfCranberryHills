@@ -134,3 +134,12 @@ Distilled from three full review rounds of chapters 13–18. Each round removed 
 - Remove what the reader already knows: tire marks, ground fire, repeated staging, a second showing of the same pile. Trust memory.
 - Emphasis goes to the exact detail the character obsesses over, at the moment he notices it — red on the unit price only, zoom on the face, the hand, the cart.
 - **Regression check:** a redraw can lose what the previous version had — dialogue text, a joke beat, a distinct character model duplicated. Compare against the previous version, not only against the notes. Character-truth vetoes outrank staging: Shrimp does not smile broadly; the Cyclops always spews pastrami. Reloads happen off-panel unless the reload itself matters.
+
+## Pre-delivery checklist (anti-regression)
+
+Redraws start from notes; regressions happen because nobody inventories what the previous version had. Before delivering a redrawn chapter:
+
+1. **Beat inventory:** list every dialogue line and joke beat in the previous version. Each is accounted for: kept, changed per a note, or cut per a note. Nothing silently lost.
+2. **Character model registry:** every named character in the chapter is a distinct model; no duplicates standing in for two people. Identifiers (scar, visor, blind eye) are attached to the model.
+3. **Side-by-side contact sheets:** old and new pages at thumbnail size, compared before delivery. Doubled text, dead space, and repeated staging show at that size.
+4. **Character sheets:** one sheet per recurring character — model views, identifiers, proportions, signature props, expression range (including what they never do), voice lines. TODO: build for the Volume 3 cast first, then the wider town.
