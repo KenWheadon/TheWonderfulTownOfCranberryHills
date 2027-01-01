@@ -74,7 +74,7 @@ def slab(at):
     import man; o=base.lathe([(0,.012),(.085,.012),(.092,.006),(.085,0),(0,0)],man.ham(),40,'bagham',cap=False); n=len(o.data.vertices); r=[min(1.,V((v.co.x,v.co.y,0)).length/.092) for v in o.data.vertices]; o.data.attributes.new('rad','FLOAT','POINT').data.foreach_set('value',r); o.location=at
 def head(S):
     """what is left of him, on the big plate"""
-    a=S.stand('g','goldh',(0,-.18),0,look=(0,-4,1.1),face=dict(grin=1.),z=-.72)
+    a=S.stand('g','goldh',(.02,-.28),0,look=(0,-3,2.3),face=dict(grin=1.),z=-.72)
 BB=dict(at=(1.62,.55),yaw=-58)
 R4=dict(lines=SP); RF=dict(lines=FREE)
 HP=heap((-.25,.25),1.0,2.15,2300); HP2=heap((-.55,.25),.90,.95,1500)
@@ -97,13 +97,16 @@ full('11',p('11a',place(None,(gold('gold',at=(0,0),yaw=8,look=(0,-4,1.7),f=dict(
 ONT=Tr((TB[0]-.30,TB[1]-.12,TH+.055))@Rz(-8)
 three('12',p('12a',place(FREE,(gold('gold1',at=(-1.35,-.15),yaw=30,look=(-.2,-1,1.),f=dict(grin=1.)),arm(ONT),ber(at=(.72,.0),yaw=-55,look=(-.35,-.1,.8),f='calm'))),(-.3,-3.3,1.85),(-.3,0,1.10),35,roll=-3),p('12b',place(FREE,(ber(at=(.55,-.1),yaw=-35,look=(-.3,-.45,1.2),f='squint',R=H((.10,.46,-.02),(-.3,1,.1),(0,0,1),50)),lambda S:arm(Tr(S.A['b'].grip('Right',0).translation+V((.30,.02,.0)))@Rz(180)@Ry(-6))(S))),(.05,-2.5,1.45),(.12,0,1.36),42,roll=3),p('12c',place(FREE,(arm(Tr((.0,0,1.2))@Rz(62)),),main=0),(-.36,-.42,1.33),(.02,.03,1.2),40,roll=-3),y=(.38,.70))
 EAT=lambda at,yaw,k,who,look:(lambda S:S.sit(k,who,Tr((*at,0))@Rz(yaw),0,y=.0,z=.60,look=look,R=LT,L=LT,face=E('smile'),feet=((.10,-.34,0),(.10,-.34,0)),tail=False))
-HAMP=lambda at:(lambda S:(plate(at,1.),slab((at[0],at[1],at[2]+.02))))
-two('13',p('13a',place(HAM,(ber(at=(1.62,1.9),yaw=-30,look=(-.8,-1,1.3),f='smile'),gold('gold1',at=(-1.15,1.9),yaw=20,look=(0,-4,1.6),f=dict(grin=1.)),),main=0,extra=0),(.2,-1.75,1.5),(.22,2.4,1.68),36,roll=-2),p('13b',place(HAM,(det(look=(-.35,-.1,.85)),HAMP((TB[0]-.22,TB[1]-.06,TH)),wai(at=(.70,.12),look=(-1.,0,1.3)),gold('gold1',at=(-2.35,1.0),yaw=30,look=(0,-4,1.6),f=dict(grin=1.)))),(-.45,-3.6,1.4),(-.45,0,1.24),36,roll=3),y=.50)
-DAY=lambda who,az,**k:place(HAM,(det(look=(-.35,-.1,.85)),HAMP((TB[0]-.22,TB[1]-.06,TH)),gold(who,at=(.95,.25),yaw=-15,look=(0,-4,1.6),f=dict(grin=1.),**k)))
-two('14',p('14a',DAY('gold2',0),(-.05,-3.9,1.40),(-.02,.2,1.40),38,roll=-2),p('14b',DAY('gold3',0),(-.05,-3.9,1.40),(-.02,.2,1.40),38,roll=2),y=.50)
-full('15',p('15a',place(None,(lambda S:price(HAM,at=(.0,2.9,2.02)),lambda S:plate((0,-.20,TH),1.9),head,det(look=(0,-.1,1.),at=(-1.02,.10)),HAMP((-.50,-.16,TH)),ber(at=(.92,.50),yaw=-30,look=(0,-3,1.5),f='smile'),lambda S:table((0,0),.60,'tbz')),main=0,tables=()),(-.02,-2.2,1.30),(.0,.3,1.24),32,roll=-3))
+def served(k,at=(0,0),yaw=28,z=1.15,dish=(.34,.17),mid=.27,rx=0,ry=0,tb=TB):
+    """today's ham: the part he lost, on a black dish in front of Shrimp Detective. The ham end is by him and turned to us. mid: from the ham end to the middle of the dish"""
+    x,y=tb[0]+at[0],tb[1]+at[1]; q=Rz(yaw)
+    return lambda S:(platter((x,y,TH),*dish,yaw)(S),limb(k,Tr((x,y,0))@q@Tr((-mid*z,0,0))@Ry(ry)@Rx(rx),z,TH+.022)(S))
+two('13',p('13a',place(HAM,(ber(at=(1.62,1.9),yaw=-30,look=(-.8,-1,1.3),f='smile'),gold('gold1',at=(-1.15,1.9),yaw=20,look=(0,-4,1.6),f=dict(grin=1.)),),main=0,extra=0),(.2,-1.75,1.5),(.22,2.4,1.68),36,roll=-2),p('13b',place(HAM,(det(look=(-.35,-.1,.85)),served('armL',(.02,-.10),rx=-50),wai(at=(.56,.30),look=(-1.,0,1.3)),gold('gold1',at=(-2.08,1.30),yaw=25,look=(0,-4,1.6),f=dict(grin=1.)))),(-.42,-2.75,1.72),(-.42,.2,1.40),36,roll=3),y=.50)
+DAY=lambda who,k,at,**kw:place(HAM,(det(look=(-.35,-.1,.85)),served(k,(.02,-.10),**kw),gold(who,at=at,yaw=-15,look=(0,-4,1.6),f=dict(grin=1.))))
+two('14',p('14a',DAY('gold2','armR',(.62,.75),yaw=38),(-.35,-2.75,1.72),(-.33,.2,1.40),36,roll=-2),p('14b',DAY('gold3','legL',(.80,.95),mid=.34,dish=(.42,.17),yaw=34),(-.30,-2.85,1.72),(-.28,.2,1.32),35,roll=2),y=.50)
+full('15',p('15a',place(None,(lambda S:price(HAM,at=(.0,2.9,2.02)),lambda S:plate((.02,-.30,TH),1.5),head,served('legR',(-.06,.16),yaw=24,mid=.34,dish=(.43,.17),tb=(0,0)),det(look=(0,-.1,1.),at=(-1.02,.10)),ber(at=(.92,.50),yaw=-30,look=(0,-3,1.5),f='smile'),lambda S:table((0,0),.60,'tbz')),main=0,tables=()),(-.02,-2.2,1.50),(.0,.3,1.32),32,roll=-3))
 
-for q in P.values(): q.setdefault('fig',14); q.setdefault('sky',0.); q.setdefault('town',1); q.setdefault('flat',{'outfit_toigo_suit':1.})
+for q in P.values(): q.setdefault('fig',14); q.setdefault('sky',0.); q.setdefault('town',1); q.setdefault('flat',{'outfit_toigo_suit':1.,'outfit_toigo_male_double':.46})      # his jacket is grey in the whole comic, although ink.py has it white since December 31
 for g in PAGES:
     for id,q in layout(g):
         x0,y0,x1,y1=max(0,int(min(a for a,_ in q))),max(0,int(min(c for _,c in q))),min(PW,int(max(a for a,_ in q))+1),min(PH,int(max(c for _,c in q))+1); P[id]['box']=(x0,y0); P[id]['res']=(x1-x0,y1-y0)

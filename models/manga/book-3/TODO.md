@@ -18,7 +18,7 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 109-140 | Ch 16 Cleaning House, 32 pages | rough, print review items 8 to 12 done January 1, 2027 |
 | 141-180 | Ch 17 Shelf Life, 40 pages | rough, print review items 13 to 15 done January 1, 2027 |
 | 181-228 | Ch 18 House Arrest, 48 pages | rough, print review items 16 to 20 done January 1, 2027 |
-| 229-244 | Bonus comic, Floppy Business, 16 pages | roughs approved December 29, 2026; [script](../source/filmfl/SCRIPT.md) |
+| 229-244 | Bonus comic, Floppy Business, 16 pages | roughs approved December 29, 2026, pages 242 to 244 drawn again January 1, 2027 with every lost limb on the table; [script](../source/filmfl/SCRIPT.md) |
 | 245 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
 | 246-247 | Residents: the neighbors | draft |
 | 248-249 | The line-up | draft, drawn at print size (`build/lineup.py`). Mr. Finley, the little crab, Dry Eye Eel, Rock Salt, then Dart, the ticket inspector, the coat stand, Mr. Finley's son, the man with the cart, and the wind is number 10. Behind the glass: Shrimp Detective and the witness |

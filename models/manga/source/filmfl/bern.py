@@ -83,14 +83,21 @@ def ber(at=(1.45,.35),yaw=-60,look=(-.3,-1,1.4),f='calm',R=REST,L=REST,**k): ret
 def gold(who='gold',at=(-2.6,-.4),yaw=35,look=(0,-4,1.6),f='joy',R=REST,L=REST,z=0,**k): return walk('g',who,at,yaw,look,f,R=R,L=L,z=z,**k)
 def heap(at=(-.35,0),R=.95,h=1.05,n=1500,seed=3,meat=9): return lambda S:PK.pile(at,R,h,n,.0135,meat,seed=seed)
 def pt_(**k): return lambda S:S.PT.update(k)
-def arm(M,hide=True):
-    """the arm that came off: built with a man of its own, far away, then put at M (its shoulder end at the origin, the hand towards +X)"""
+def arm(M,hide=True): return limb('armL',M)
+def limb(k,M,z=1.,on=None):
+    """a part that came off (armL, armR, legL, legR): built with a man of its own, far away, then put at M: the ham end at the origin, the hand or the foot towards +X, the toes up. z: size. on: the height of what it lies on"""
     def g(S):
-        import man; h=man.man(lose='armL'); from scenes import REST as r_
-        S.stand('ga',None,(40,0),0,look=(40,-9,1.5),L=dict(H((.20,.02,-.62),(0,.02,-1),(-1,.1,0),8),point=0)) if 0 else None
-        import actor as X; a=X.Actor(h,'77_02',at=(40,0),yaw=0,t0=2.,time=0.,lean=lambda t:(0,0),plant=True,hands=lambda t,a:S.arms(a,None,H((.24,.03,-.52),(.0,.05,-1),(-1,.1,0),10))); a.bake([1]); man.gone(h,True); bpy.context.view_layer.update(); q=man.freeze(h,'armL',name='bagarm')
-        P=np.array([tuple(v.co) for v in q.data.vertices]); c=P.mean(0); top=P[P[:,2]>P[:,2].max()-.03].mean(0); bot=P[P[:,2]<P[:,2].min()+.03].mean(0); d=V(bot-top).normalized(); q.data.transform(d.rotation_difference(V((1,0,0))).to_matrix().to_4x4()@Tr(-V(top))); q.matrix_world=M
+        import man,actor as X; h=man.man(lose=k); q_=H((.24,.03,-.52),(.0,.05,-1),(-1,.1,0),10); E_={'armR':(q_,None),'armL':(None,q_)}.get(k)
+        a=X.Actor(h,'77_02',at=(40,0),yaw=0,t0=2.,time=0.,lean=lambda t:(0,0),plant=True,**(dict(hands=lambda t,a:S.arms(a,*E_)) if E_ else {})); a.bake([1]); man.gone(h,True); bpy.context.view_layer.update(); q=man.freeze(h,k,name='bag'+k)
+        P=np.array([tuple(v.co) for v in q.data.vertices]); lo=P[:,2].min(); top=P[P[:,2]>P[:,2].max()-.03].mean(0); leg=k[:3]=='leg'; bot=P[(P[:,2]>lo+.11)&(P[:,2]<lo+.17)].mean(0) if leg else P[P[:,2]<lo+.03].mean(0); d=V(bot-top).normalized()
+        if leg: f=V(P[P[:,2]<lo+.05].mean(0)-bot); f=(f-d*f.dot(d)).normalized(); Q=Matrix((d,f.cross(d),f))      # his toes are up
+        else: Q=d.rotation_difference(V((1,0,0))).to_matrix()
+        q.data.transform(Matrix.Scale(z,4)@Q.to_4x4()@Tr(-V(top))); q.matrix_world=M if on is None else Tr((0,0,on-min((M@v.co).z for v in q.data.vertices)))@M
         for o in h.parts.values(): o.hide_render=True
+    return g
+def platter(at,a=.36,b=.17,yaw=0):
+    """a long black dish, so that a white sleeve shows on a white cloth"""
+    def g(S): o=base.lathe([(0,.006),(.80,.006),(.96,.020),(1.,.024),(.96,.014),(.78,0),(0,0)],PK.m('PkK'),56,'bagdish',cap=False); o.matrix_world=Tr(at)@Rz(yaw)@Matrix.Diagonal((a,b,1,1))
     return g
 def chart(at=(2.6,2.86,1.80),w=2.3,h=1.7):
     """the price of spaghetti: twelve, twelve, twelve, four thousand, free"""
