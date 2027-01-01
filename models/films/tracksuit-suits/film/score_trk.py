@@ -46,3 +46,4 @@ for o,d,i in((0,.18,0),(.26,.18,3),(.52,1.2,0)): r,c=CH[i]; [lead(T(11,.04+o),d,
 STINGS=[('burst',T(1,.05),T(1,.3)),('zip',T(3,1.7),T(3,2.1)),('vacuum',T(5,.2),T(5,1.7)),('quiet',T(8,1.35),T(8,1.7)),('bang',T(8,HIT),T(8,HIT+.2)),('slump',T(8,HIT+.45),T(8,HIT+.85)),('slurp',T(10,.8),T(10,1.3)),('book',T(11,.5),T(11,.9))]
 
 mu*=.80
+mu[int(T(1,.20)*SR):int(T(1,1.72)*SR)]*=.35; pt[int(T(1,.30)*SR):int(T(1,1.72)*SR)]*=.25; fx[int(T(1,.30)*SR):int(T(1,1.72)*SR)]*=.4     # the name of the shop has to be heard on a phone
