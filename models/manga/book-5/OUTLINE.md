@@ -1,0 +1,10 @@
+# Shrimp Detective Volume 5 — ideas log
+
+Ken's ideas, riffed 2027-01-01. Rough outline only, nothing locked.
+
+## Arc
+Where did his powers — the gun — come from? Shrimp tracks down the garage sale he got the gun from, then the owner of that house at the time.
+
+## Chapters
+1. **The garage sale** — Shrimp tries to track down the garage sale where he got the gun. Ends on finding it and showing the house.
+2. **The owner** — finding the owner of the house from the time he got the gun. Lots of ripping apart the house and confrontation with the current family.
