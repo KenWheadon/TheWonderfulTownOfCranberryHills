@@ -242,7 +242,7 @@ def teaser2():
     for i, t in enumerate(['HOW DO THEY SCRAPE BACK', 'FROM THE BOTTOM?']): d.text((W / 2, 480 + i * 215), t, font=fit(t, BANG, 1740, 215), fill=R, anchor='mm')
     chart_line(im, W); a = Image.open(ART + 'tz_s.png').convert('RGBA'); k = 1760 / a.height; a = a.resize((round(a.width * k), 1760), Image.LANCZOS); im.paste(a, (1240 - a.width // 2, 2618 - a.height), a)
     d = ImageDraw.Draw(im); d.rectangle((452, 2614, W, 2660), fill=K); d.line((440, 2640, W, 2640), fill=R, width=26); d.text((520, 2545), '$0.00', font=BANG(120), fill=WH, anchor='lm', stroke_width=10, stroke_fill=K)
-    d.text((W / 2, 2765), 'SHRIMP DETECTIVE WILL RETURN.', font=BANG(112), fill=R, anchor='mm'); d.text((W / 2, 2868), 'His money might not.', font=CB(66), fill=WH, anchor='mm'); save(im, 'teaser2')
+    d.text((W / 2, 2732), 'SHRIMP DETECTIVE WILL RETURN.', font=BANG(108), fill=R, anchor='mm'); d.text((W / 2, 2826), 'His money might not.', font=CB(66), fill=WH, anchor='mm'); save(im, 'teaser2')
 
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
