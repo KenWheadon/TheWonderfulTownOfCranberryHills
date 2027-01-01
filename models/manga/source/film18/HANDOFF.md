@@ -53,4 +53,4 @@ Items 16 to 20 are in, on pages 23, 24, 28, 33 and 36 (book pages 202, 203, 207,
 - "It" for the wind and for the cart, as in Ken's lines.
 - Chief Eel's suit is called `ChiefSuit`, or it shares a material with Shrimp Detective's coat and turns that black.
 - A line break in an `fx()` stops the lettering. Use two.
-- `trim.FIRST['18']` is 179, after chapter 17's 40 pages. It moves with the chapters before it and must stay odd.
+- `trim.FIRST['18']` is 181, after chapter 17's 40 pages. It moves with the chapters before it and must stay odd.

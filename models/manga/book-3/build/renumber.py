@@ -25,6 +25,7 @@ def main(pdf, old, new):
             l, t, r, b = trim.cut(n); k = im.width / (r - l); cx, cy = (trim.NUM[0] - l) * k, (trim.NUM[1] - t) * k; w, h = 84, 26; x0, y0 = round(cx - w / 2), round(cy - h / 2)
             a = np.asarray(im).copy(); pal = np.array(im.getpalette('RGB'), np.int32).reshape(-1, 3); s = pal[a[y0:y0 + h, x0:x0 + w]]; g = s.mean(2); edge = np.concatenate([g[0], g[-1], g[:, 0], g[:, -1]])
             if edge.max() - edge.min() > 8: continue      # a full-page picture: it has no number
+            if s[0].max(1).mean() - s[0].min(1).mean() > 60: continue      # the same, where the picture is flat red there
             bg = edge.mean(); ink = np.abs(g - bg) / 246; T = glyph(n, (w, h), k, cx - x0, cy - y0)
             if ink.sum() < 5: continue
             if (ink * T).sum() / max(1e-6, np.sqrt((ink ** 2).sum() * (T ** 2).sum())) < .80: miss.append(n); continue
