@@ -437,3 +437,16 @@ Ken's spoken "yeah" while dictating notes is thinking aloud, not a line. Audited
 - Aisle-nine speech bubble lower, not conflicting with panel above. Half-off: manager's hand not in front of his face. Continuity page 164: only the $2.01 spaghetti was shot; the other is not spaghetti.
 - "I didn't want the spaghetti anyway": hilarious. "Maybe I'm not a husband. Maybe I'm just a detective in an apron." (Not gunner.) Man with a choice, car right there, walked the whole way, one good man, didn't return his cart, "Sir, it's half a foot," click click, BANG, case closed: keep. Rest good.
 - Bullet count into beans: ketchup and egg already fired, so a shown reload tops up to seven from five remaining — or do not show the count. Remove stray katakana SFX glyphs. Cart-return opening continuity: windows and guy beside the return.
+
+## Case 18: House Arrest — round 3
+
+- Opening, BOOM BOOM BOOM, KA-CHING: love it.
+- "I will. For you" framing: over Salandra's shoulder looking at Shrimp; the panel above over his shoulder looking at her. About the two of them, dramatic.
+- Cleaning captions clearly inside the panels they belong to. "I focused all my energy on the dirty house." "I gave the dishes a clean record." "I uncovered the wrinkle hiding in the shirt." "And not even the dust could get past me." Dinner perfect: keep.
+- Burglars thieving the couch zoomed in — that is the main thing being shown. "The next day" caption at the top, read first, not at the bottom after "700 crimes already, Shrimp."
+- Robber at the window even more zoomed in; next panel zoomed out a bit showing him crawling through the window, not standing inside the kitchen. Close-up: "They're robbing us." "More people to share the food with." Eating with the robbers panel: love it.
+- Next week: Shrimp and Salandra closer to the foreground, using the space. Too-far panel not squished; bubbles not overlapping with confusing tails. Remove Shrimp's "Too far?" — Salandra: "Shrimp, this has gone too far." Shrimp: "Sorry, Salandra. There are dishes that need to be done."
+- That evening, kidnapped boss. Remove "One more for dinner." Just "This is just a visit with a friend," then laughing — not said on the next panel.
+- "Remember, you're the reason this city can sleep." (Not "crime doesn't pile up.") "But he returned the cart, Salandra, and I shot him anyway." Salandra: "But the cart was out."
+- Squeak: no spiky wheel. SQUEAK SQUEAK SQUEAK with the cart vibrating. Hat taken clearly: whoosh, Salandra and Shrimp closer up, hat visibly taken. "It took your hat." Crash: love it. "...is a crime" at the lower part of the panel so it does not give away the sentence.
+- "You know what to do" a little higher; FREEZE on the right side of the panel below it. BANG BANG. Extreme Big Mart covered in spaghetti: an extreme giant spaghetti pile on top of the mart, not a bunch of black lines.
