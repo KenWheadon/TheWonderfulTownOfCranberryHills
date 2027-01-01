@@ -23,7 +23,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | The Snail | `snail.Snail`, what he steals `loot.py`; on the ground with a shop on his back `place.snail()` | business-is-good; robbing a shop in please-hold, with somebody's wallet in mess-him-up |
 | The Zebra | `zebra.zebra()`, cane `zebra.cane()` | business-is-good, not-beans, off-the-table |
 | Nana, Todd | `nana.nana()`, `nana.todd()` | business-meh, arms-length (Todd) |
-| Blind Cyclops | `cyclops.cyclops()` | second-opinion, time-out |
+| Blind Cyclops | `cyclops.cyclops()` | second-opinion, time-out, living-records |
 | Daniel | `cast.json`, built by `character.Human` | mane-street |
 | Unicorn | `unicorn.py`, mesh in `assets/shared/unicorn.npz` | mane-street; as a customer, not-beans |
 
@@ -46,7 +46,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Rug Exchange salesman, plaid suit and loose hairpiece | `rugs.MAKE['r']`, hairpiece `rugs.toupee()` | rug-exchange |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
-| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud, both in silence: he never speaks (Creator); the woman with chips in time-out, where they go soggy |
+| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud, both in silence: he never speaks (Creator); the woman with chips in time-out, where they go soggy; and loses a song in living-records |
 | Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo, singing in please-hold; i-dont-know |
 | Two more police officers, and a burglar with one very good note | `place.third()`, `place.big()`, `place.burglar()` | please-hold, i-dont-know |
 | Juggernaut, a chinchilla the size of a wardrobe, with a red handbag. Her fur takes spaghetti shots and there is always more of it | `jugg.juggernaut(spots=...)`, eyelids `jugg.lids()`, handbag `jugg.bag()` | i-dont-know |
@@ -54,10 +54,11 @@ Each entry gives the code that builds the character and the film to copy it from
 | The bullet tree, which talks | `roots.tree()`, face `hunt.visage()` | root-cause |
 | Burglars with a sack that says NOT MINE | `hunt.burglar()`, `hunt.sack()` | root-cause |
 | A man who sells spaghetti out of his coat | `market.dealer()`, `market.Coat` | market-price |
-| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two; sitting on a bench in shrimp-dance, on a stool and singing in say-it-out-loud; bearded, then grey and hollow, in time-out |
+| Mr. Noon, the gunslinger with a clock for a head | `noon.man()`, `noon.Noon` | lunch-ends-at-two; sitting on a bench in shrimp-dance, on a stool and singing in say-it-out-loud; bearded, then grey and hollow, in time-out; the first customer of living-records, and dancing there |
 | Doreen the waitress, her beehive and the bees | `noon.doreen()`, `noon.Bee` | lunch-ends-at-two; selling, doreens-diner; dancing in shrimp-dance; say-it-out-loud; time-out |
-| Vice Principal Void, a dark void who tells people what they are doing wrong: a hole full of stars with half-moon glasses, a pencil in its bun and one very long finger. "We do not point." It would like the last slice of pie, and says so to nobody. It has a napkin and its own fork. After a holiday it is full of sunset. Runs Living Records, the shop where you hear a song for the last time, and sings [its song](music/living-records/) | `void.Void`; the hole in the floor `void.hole()`, the way down and up `void.fall()`, `void.lift()`, grey and hollow `void.hollow()`, napkin `extras.bib()`, fork `extras.fork()` | time-out |
-| The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`, a mouth that sings `acting.singer_mouth()`, singing from a recording `acting.goat()`; as a man `film.py`, `specs` | hold-the-pastrami, singing in say-it-out-loud, in the line, and eating the last slice of pie, in time-out |
+| Vice Principal Void, a dark void who tells people what they are doing wrong: a hole full of stars with half-moon glasses, a pencil in its bun and one very long finger. "We do not point." It would like the last slice of pie, and says so to nobody. It has a napkin and its own fork. After a holiday it is full of sunset. Runs Living Records, the shop where you hear a song for the last time, and sings [its song](films/living-records/) | `void.Void`; the hole in the floor `void.hole()`, the way down and up `void.fall()`, `void.lift()`, grey and hollow `void.hollow()`, napkin `extras.bib()`, fork `extras.fork()` | time-out, living-records |
+| The Living Records: soprano (red), alto (yellow), tenor (teal), bass (purple), the one that gets played (pink) and the gold one. Records with a face on the label, gloves and little red shoes, who sing themselves and go grey once they have been heard | `records.Rec` | living-records |
+| The goat who drove here, in glasses and a tie, once a businessman | `bar.goat()`, `bar.tie()`, a mouth that opens `bar.jaw()`, a mouth that sings `acting.singer_mouth()`, singing from a recording `acting.goat()`; as a man `film.py`, `specs` | hold-the-pastrami, singing in say-it-out-loud, in the line, and eating the last slice of pie, in time-out; eating the last record, and then singing it, in living-records |
 | Madame Hem, who runs the clothes shop with the runway, with a tape measure round her neck | `wear.hem()` | how-do-i-look, please-hold |
 | The captain of Cranberry Air, who never lets go of his microphone, later a duck in his cap | `cast_air.MAKE['c']` | in-flight-meal |
 | The flight attendant in a red pillbox hat, later an ostrich in it | `cast_air.MAKE['a']`, `birds.Ostrich` | in-flight-meal |
