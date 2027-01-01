@@ -4,4 +4,4 @@ for f in $S/film/*; do case $(basename $f) in film.py|panels.py|letters.py|*.sh|
 cp $S/film17/shop.py $D/; cp $S/film18/film.py $D/film18b.py; cp $S/film18/scenes.py $D/scenes18.py; cp $S/film18/letters.py $D/letters18.py; cp $S/film19/store.py $S/film19/crew.py $S/film20/bank20.py $D/
 for f in film scenes letters; do cp $S/film19/$f.py $D/${f}19b.py; cp $S/film20/$f.py $D/${f}20b.py; done
 cp $S/../../films/business-is-good/film/snail.py $D/; cp $S/../../films/business-is-good/film/loot.py $D/stolen.py
-cp $S/film21/*.py $S/film21/*.sh $D/
+cp $S/film21/*.py $S/film21/*.sh $S/film21/SCRIPT.md $D/
