@@ -38,3 +38,25 @@ This is about the graphic novel. A film still starts with a storyboard: [models/
 **When something is finished, put all of it in the repository:** voice lines, code, new characters, sets, props and graphics, the storyboard, and the new names in [models/CHARACTERS.md](models/CHARACTERS.md) and the voice files.
 
 If something stops you, tell the person you work for at once, in plain words, with what would fix it.
+## Model delegation (usage discipline)
+
+Ken benchmarked Opus 5.6 / Sonnet 5.6 / Opus 5.5 / Sonnet 5.5: creative quality needs the best model (currently Opus 5.6), but most execution does not. Default sub-agents to Sonnet; escalate explicitly.
+
+**Opus 5.6 — taste and decisions only**
+- Story beats, dialogue, jokes, character truth
+- Panel/scene composition choices, camera/positioning decisions
+- Creative review and final pass on anything creative
+- Writing the spec other agents execute
+
+**Sonnet — execution**
+- Code that implements a decided layout/spec
+- Rendering, DPI exports (phone-review and 300 dpi), file wrangling, commits
+- Fidelity/validity checks against a written checklist (panel guide, character sheets)
+- Wiki/site updates, captions, thumbnails, boilerplate
+
+**Rules**
+1. Opus writes a short precise spec; Sonnet executes; Opus spot-checks the result. Redos burn more limit than the spec costs.
+2. If a Sonnet task needs a creative call not covered by the spec, stop and escalate — never improvise creatively.
+3. Batch mechanical work into one agent run (e.g. render all chapters at once), not one spin per item.
+4. Keep central-chat context lean: specs live in files (MAP, REVIEW-NOTES, outlines); fresh chat per chapter/episode where practical.
+5. A cheaper model producing work Opus must redo is not cheaper. When in doubt on a creative task, use Opus; when in doubt on a mechanical task, use Sonnet.
