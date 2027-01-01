@@ -59,3 +59,31 @@ Out of scope v1 (agent territory):
 ## Success test
 Ken's tweak pass on a chapter rough takes minutes, not a notes round; review notes
 shrink to story-level items; zero regressions from regeneration.
+
+## Pipeline quick wins (before/independent of the editor)
+
+Already lightweight (code-built scenes, no .blend bloat, low-DPI roughs), but:
+
+### Rendering
+- **Cache unchanged panels:** hash panel scene data, re-render only changed panels.
+  Biggest single win on notes rounds (20 of 200 panels touched = ~10x).
+- **Parallel renders:** panels are independent; render across processes/cores.
+- **Two-tier preview:** ultra-low-res/fast pass for layout checks (positions, tails,
+  counts); full render only once layout is approved.
+- **Warm Blender process:** one persistent bpy process per chapter, no cold start
+  per panel.
+
+### Adjustments
+- **Panel data as JSON** (editor phase 1): agents editing data instead of code is
+  faster and regression-proof even without the editor UI.
+- **Checklist validation script:** machine-checkable panel-guide rules (tail targets,
+  bullet counts, caption order, known-info repeats) run before Ken sees a rough.
+- **Diff renders:** side-by-side old/new panels in review PDFs for at-a-glance
+  fix verification.
+
+### Building scenes
+- **Character/prop registry with presets:** named poses/expressions/outfits
+  (e.g. "Finley: businessman, grey kart"); character sheets made machine-readable.
+- **Template panels:** parameterized common stagings (two-shot dialogue,
+  over-shoulder, splash, establishing); agents compose instead of inventing staging,
+  reducing repeated-staging notes.
