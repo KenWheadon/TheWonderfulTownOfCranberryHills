@@ -450,3 +450,7 @@ Ken's spoken "yeah" while dictating notes is thinking aloud, not a line. Audited
 - "Remember, you're the reason this city can sleep." (Not "crime doesn't pile up.") "But he returned the cart, Salandra, and I shot him anyway." Salandra: "But the cart was out."
 - Squeak: no spiky wheel. SQUEAK SQUEAK SQUEAK with the cart vibrating. Hat taken clearly: whoosh, Salandra and Shrimp closer up, hat visibly taken. "It took your hat." Crash: love it. "...is a crime" at the lower part of the panel so it does not give away the sentence.
 - "You know what to do" a little higher; FREEZE on the right side of the panel below it. BANG BANG. Extreme Big Mart covered in spaghetti: an extreme giant spaghetti pile on top of the mart, not a bunch of black lines.
+
+## Audit — round 3 coverage (2026-12-31)
+
+All T1–T83 items verified present in the round-3 sections above. Clarifications: eyedrops bottle consistency is chapter-local, not a standing concern (T19); no duplicate character models anywhere in the book, not only Tunnel Vision (T48).
