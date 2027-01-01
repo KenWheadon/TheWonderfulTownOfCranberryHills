@@ -469,3 +469,9 @@ rather than redrawing from memory.
 - Boss frog distinguishing marks beyond role; Pig Man's four legs in manga.
 - Cyclops gender presentation; exact relative heights across the cast.
 - Finley's kid's name; Deb-as-every-counter in the manga; burglars' sack.
+
+## Round-3 character truths (creator, Dec 2026)
+
+- **Shrimp** is "just a detective in an apron," never a gunner; he apologises to Salandra ("Sorry, Salandra. There are dishes that need to be done") rather than deflecting. "You just never know with a house this dirty."
+- **Salandra** has agency in both directions: she stops him shooting groceries ("It's just groceries") and later hands him the gun ("You know what to do"). Her lines are plain and final.
+- **The Chief's** verdict on Shrimp: "You're the reason this city can sleep."
