@@ -1,6 +1,6 @@
 # Volume 4: the map
 
-Ken's [OUTLINE.md](OUTLINE.md) worked out chapter by chapter, January 1, 2027. It is a first pass to change. Chapter 19 is drawn as [rough pages](../some-assembly-required-chapter-19-rough.pdf); where the pages differ from this map, [the script](../source/film19/SCRIPT.md) wins. Where the two differ, the outline wins.
+Ken's [OUTLINE.md](OUTLINE.md) worked out chapter by chapter, January 1, 2027. It is a first pass to change. Chapters [19](../some-assembly-required-chapter-19-rough.pdf) and [20](../bank-run-chapter-20-rough.pdf) are drawn as rough pages; where the pages differ from this map, their scripts ([19](../source/film19/SCRIPT.md), [20](../source/film20/SCRIPT.md)) win. Where the two differ, the outline wins.
 
 **Ken** marks what comes from Ken's outline, teaser or review notes. Everything else, every quoted line and every title included, is **a draft by Claude**.
 
