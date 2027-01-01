@@ -450,6 +450,7 @@ body.rugpull #desk{animation:pulled .9s ease-in-out}
     <button class="dicon" data-open="radio"><span class="g">📻</span><span>WCRN Radio</span></button>
     <button class="dicon" data-open="map"><span class="g">🕸️</span><span>Shrimp's web</span></button>
     <button class="dicon" data-open="arc"><span class="g">🗂️</span><span>Case files</span></button>
+    <button class="dicon" data-open="sheets"><span class="g">📋</span><span>Character sheets</span></button>
     <button class="dicon" data-open="quiz"><span class="g">🔦</span><span>Interrogation room</span></button>
     <button class="dicon" data-open="continuity"><span class="g">📋</span><span>Continuity desk</span></button>
     <button class="dicon" data-open="reg"><span class="g">🏛️</span><span>Town Hall</span></button>
@@ -470,6 +471,7 @@ body.rugpull #desk{animation:pulled .9s ease-in-out}
   <li><button data-open="radio">📻 WCRN Radio</button></li>
   <li><button data-open="map">🕸️ Shrimp's web</button></li>
   <li><button data-open="arc">🗂️ Shrimp Detective case files</button></li>
+  <li><button data-open="sheets">📋 Character sheets</button></li>
   <li><button data-open="quiz">🔦 Interrogation room</button></li>
   <li><button data-open="continuity">📋 Continuity desk</button></li>
   <li><button data-open="reg">🏛️ Town Hall: become a citizen</button></li>
@@ -705,9 +707,9 @@ function openList(){
    <div class="lst" id="lrows" style="height:calc(100% - 150px);min-height:200px"></div><div class="status-bar" style="margin-top:4px"><p class="status-bar-field" id="lst"></p></div>`,{w:420,h:560});
   if(!mobile()){el.style.left=Math.max(4,innerWidth-440)+'px';el.style.top='12px'}
   const draw=()=>{const q=$('lq').value.trim().toLowerCase(),s=$('ls').value,f=$('lf').value;
-    let L=chans.map((c,k)=>[c,k]).filter(([c])=>(!f||(f==='confirmed')===(c.status==='confirmed'))&&(!q||[c.name,c.bio,c.catchphrase,c.visualNotes].join(' ').toLowerCase().includes(q)||String(c.id)===q.replace(/^0+/,'')));
+    let L=chans.map((c,k)=>[c,k]).filter(([c])=>(!f||(f==='confirmed')===(c.status==='confirmed'))&&(!q||[c.name,c.bio,c.catchphrase,c.visualNotes,(c.sheet||[]).map(r=>r.k+' '+r.v).join(' ')].join(' ').toLowerCase().includes(q)||String(c.id)===q.replace(/^0+/,'')));
     L.sort(([a],[b])=>s==='name'?a.name.localeCompare(b.name,undefined,{sensitivity:'base'}):s==='eps'?b.episodeIds.length-a.episodeIds.length||a.name.localeCompare(b.name):s==='tall'?(b.h||0)-(a.h||0)||a.name.localeCompare(b.name):a.id-b.id);
-    $('lrows').innerHTML=L.map(([c,k])=>`<button class="row" data-i="${k}"><span class="ico" style="--bg:${bg(c)}">${pic(c)}</span><span class="num">${pad(c.id)}</span><span>${esc(c.name)}${c.status!=='confirmed'?' <i style="opacity:.6">(unconfirmed)</i>':''}</span><span style="margin-left:auto;opacity:.6;white-space:nowrap">${s==='tall'&&c.h?c.h.toFixed(2)+' m':c.episodeIds.length+' ep'}</span></button>`).join('')||'<p id="none" style="padding:8px">No signal. No one matches that. Suspicious.</p>';
+    $('lrows').innerHTML=L.map(([c,k])=>`<button class="row" data-i="${k}"><span class="ico" style="--bg:${bg(c)}">${pic(c)}</span><span class="num">${pad(c.id)}</span><span>${esc(c.name)}${c.sheet?' 📋':''}${c.status!=='confirmed'?' <i style="opacity:.6">(unconfirmed)</i>':''}</span><span style="margin-left:auto;opacity:.6;white-space:nowrap">${s==='tall'&&c.h?c.h.toFixed(2)+' m':c.episodeIds.length+' ep'}</span></button>`).join('')||'<p id="none" style="padding:8px">No signal. No one matches that. Suspicious.</p>';
     $$('#lrows .row').forEach(r=>r.onclick=()=>{go(+r.dataset.i);focus('tv');if(mobile())el.classList.add('hide');tasks()});
     $('lst').textContent=`${L.length} of ${chans.length} citizens`;
     clearTimeout(draw._t);if(!L.length&&q.length>2)draw._t=setTimeout(()=>$('none')&&shootEl($('none'),'The search came up empty. So did the suspect.'),600)};
@@ -724,14 +726,25 @@ function showFile(id){
   const facts=[['Catchphrase',c.catchphrase],['Personality',c.personality],['Look',c.visualNotes],['Voice',c.voiceNotes]].filter(f=>f[1]);
   const picHtml=c.emoji?emoHtml(c.emoji):c.pic?`<img src="${esc(c.pic)}" alt="${esc(c.name)}, rendered from the films' character code">`:c.still?`<img class="still" src="${esc(c.still)}" alt=""><span class="cap">No 3D model yet. Still from episode ${ce[0]?.number??''}.</span>`:`${NOPIC}<span class="cap">No picture yet. Not even a still.</span>`;
   win('file',`File No. ${pad(c.id)}: ${c.name}`,`<div class="file"><div><div class="pic" style="--bg:${bg(c)}">${picHtml}</div><button data-c="${c.id}" style="width:100%;margin-top:6px">📺 Watch on channel ${c.id}</button><button data-share="${c.id}" style="width:100%;margin-top:6px">📤 Share this citizen</button>${c.custom?`<button id="moveout" style="width:100%;margin-top:6px">🚚 Move out of town</button>`:''}</div><div>
-   <div class="tags">${c.custom?'<span class="tag">Registered at Town Hall, on this device</span>':''}${c.status!=='confirmed'?'<span class="tag warn">unconfirmed name</span>':''}${c.socialHandle?`<span class="tag">${esc(c.socialHandle)}</span>`:''}${c.h?`<span class="tag">${c.h.toFixed(2)} m tall, hat included</span>`:''}<span class="tag">${ce.length} episode${ce.length===1?'':'s'}</span></div>
+   <div class="tags">${c.custom?'<span class="tag">Registered at Town Hall, on this device</span>':''}${c.status!=='confirmed'?'<span class="tag warn">unconfirmed name</span>':''}${c.socialHandle?`<span class="tag">${esc(c.socialHandle)}</span>`:''}${c.h?`<span class="tag">${c.h.toFixed(2)} m tall, hat included</span>`:''}<span class="tag">${ce.length} episode${ce.length===1?'':'s'}</span>${c.sheet?'<span class="tag">📋 Character sheet</span>':''}</div>
    ${spaghettied.has(c.id)?'<span class="stamp">Currently spaghetti</span>':''}
    <p>${esc(c.bio)||'<i>No bio yet.</i>'}</p>${facts.length?`<dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
+   ${c.sheet?`<h3>📋 Character sheet</h3><dl>${c.sheet.map(r=>`<dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd>`).join('')}</dl>`:''}
    <h3>Episodes</h3><div class="strip">${ce.map(epBtn).join('')||'None listed.'}</div>
    ${thr.length?`<h3>Story threads</h3><div class="chips">${thr.map(tchip).join('')}</div>`:''}
    ${with_.length?`<h3>Often on screen with</h3><div class="chips">${with_.map(fchip).join('')}</div>`:''}</div></div>`,{w:720,h:560});
   if(c.custom){$('moveout').onclick=()=>removeMine(c.id);return}
   if(location.hash!=='#c'+id)setHash('#c'+id);
+}
+
+/* ---------- Character sheets ---------- */
+function openSheets(){
+  if(wins.sheets){wins.sheets.classList.remove('hide');focus('sheets');return}
+  const sheeted=chans.filter(c=>c.sheet);
+  const el=win('sheets','Character sheets - Shrimp Detective cast',`<p class="lede">Character sheets for the Shrimp Detective manga cast and other Cranberry Hills residents: role, look, identifiers, props, expression, voice and relationships. Pick a citizen to open their full file and sheet.</p>
+   <div class="lst" style="height:calc(100% - 110px);min-height:200px">${sheeted.map(c=>`<button class="row" data-file="${c.id}"><span class="ico" style="--bg:${bg(c)}">${pic(c)}</span><span class="num">${pad(c.id)}</span><span>${esc(c.name)}</span><span style="margin-left:auto;opacity:.6;white-space:nowrap">📋 sheet</span></button>`).join('')}</div>
+   <div class="status-bar" style="margin-top:4px"><p class="status-bar-field">${sheeted.length} character sheets on file</p></div>`,{w:460,h:560});
+  if(!mobile()){el.style.left='24px';el.style.top='12px'}
 }
 
 /* ---------- TV Guide: episodes ---------- */
@@ -884,7 +897,7 @@ function openBin(){
   win('bin','Recycle Bin',`<p class="lede">Spaghetti incidents so far: <b>${tally}</b>. The bin cannot be emptied. The spaghetti is load-bearing.</p>${L.length?`<div class="lst">${L.map(c=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 6px"><span class="ico" style="--bg:#f5d37a"><img src="art/cameo/spag.webp" alt=""></span><span>Spaghetti (formerly ${esc(c.name)})</span><button style="margin-left:auto" data-restore="${c.id}">Restore</button></div>`).join('')}</div>`:'<p>No citizens in here yet. Ask Shrimp to fix that.</p>'}`,{w:380,auto:true});
   $$('[data-restore]',wins.bin).forEach(b=>b.onclick=()=>{spaghettied.delete(+b.dataset.restore);render();openBin();say('Fine. Put back together. Mostly.')});
 }
-const opens={reg:openReg,tv:openTV,list:openList,guide:openGuide,threads:()=>openThreads(),town:openTown,radio:openRadio,map:openMap,arc:openArc,quiz:openQuiz,continuity:openCont,town0:openMyTown,bin:openBin,
+const opens={reg:openReg,tv:openTV,list:openList,sheets:openSheets,guide:openGuide,threads:()=>openThreads(),town:openTown,radio:openRadio,map:openMap,arc:openArc,quiz:openQuiz,continuity:openCont,town0:openMyTown,bin:openBin,
   beans:()=>win('beans','beans.txt - Notepad',`<textarea style="width:100%;height:100%;font-family:monospace;resize:none" aria-label="beans.txt">There are no beans in the bathroom.\nThere were never beans in the bathroom.\n\nTHIS JUST IN: BEANS.</textarea>`,{w:400,h:260}),
   shutdown:()=>alertBox('Shut down','You can never leave Cranberry Hills.','🛑')};
 function openIcon(b){$('menu').classList.add('hide');opens[b.dataset.open]?.()}
