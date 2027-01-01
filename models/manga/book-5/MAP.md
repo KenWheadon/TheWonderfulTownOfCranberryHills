@@ -1,6 +1,6 @@
 # Volume 5: the map
 
-Ken's [OUTLINE.md](OUTLINE.md) worked out chapter by chapter, January 1, 2027. It is a first pass to change. Where the two differ, the outline wins. Once a chapter is drawn, its own script wins over this map.
+Ken's [OUTLINE.md](OUTLINE.md) worked out chapter by chapter, January 1, 2027. It is a first pass to change. Where the two differ, the outline wins. Chapter [25](../everything-must-go-chapter-25-rough.pdf) is drawn as rough pages; where the pages differ from this map, its [script](../source/film25/SCRIPT.md) wins.
 
 **Ken** marks what comes from Ken's outline or Ken's notes. Everything else, every quoted line and every title included, is **a draft by Claude**.
 
