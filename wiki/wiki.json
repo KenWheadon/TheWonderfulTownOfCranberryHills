@@ -1507,6 +1507,158 @@
       "status": "confirmed",
       "visualNotes": "A very large, very fluffy grey chinchilla with a small red bag.",
       "voiceNotes": ""
+    },
+    {
+      "bio": "Yakuza Frog dealer and planner. Always wears a visor. His plan: take Shrimp Detective's ammo. Dream: 'This is a gun.' 'Okay.' BANG. 'That was the game. What a quick game.' (Shrimp Detective manga, Shell Game.)",
+      "catchphrase": "",
+      "episodeIds": [
+        28,
+        30,
+        42,
+        76
+      ],
+      "id": 95,
+      "name": "Lime",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "The big Yakuza Frog, the muscle. Says 'Rivet' — deliberate spelling, never 'Ribbit.' Dreamed of shooting the whole police department into a spaghetti pile. (Shrimp Detective manga, Shell Game.)",
+      "catchphrase": "Rivet.",
+      "episodeIds": [
+        28,
+        30,
+        42,
+        76
+      ],
+      "id": 96,
+      "name": "Rock Salt",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "The small Yakuza Frog. One blind white eye with a plain flat scar below it; first appears in Shell Game, origin unexplored. 'I was spaghetti for a week. I smelled like basil.' (Shrimp Detective manga.)",
+      "catchphrase": "I smelled like basil.",
+      "episodeIds": [
+        28,
+        30,
+        42,
+        76
+      ],
+      "id": 97,
+      "name": "Dart",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Leader of the Yakuza Frogs. Polite menace. 'You try, Rock Salt.' Loves Nan. Their game: cut a deck of cards with a sword, then take the wallet off the person's chest with the tongue. (Shrimp Detective manga, Shell Game.)",
+      "catchphrase": "I love Nan.",
+      "episodeIds": [
+        28,
+        30,
+        42,
+        76
+      ],
+      "id": 98,
+      "name": "Boss Frog",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Manager of the Extreme Big Market, open 24 hours a day. 'Sir, you're going to have to pay for that.' All shot merchandise must be paid for, even if it was a crime. (Shrimp Detective manga, Shelf Life.)",
+      "catchphrase": "You know the drill.",
+      "episodeIds": [],
+      "id": 99,
+      "name": "Store Manager",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Works the cart return at the Extreme Big Market. Watched a man not return his cart, half a foot out. (Shrimp Detective manga, Shelf Life.)",
+      "catchphrase": "Sir, it's half a foot.",
+      "episodeIds": [],
+      "id": 100,
+      "name": "Cart-Return Guy",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Subway ticket inspector. 'Ticket, please.' No ticket is a crime, sir; no crimes are possible only in the go-kart lane. (Shrimp Detective manga, Tunnel Vision.)",
+      "catchphrase": "Ticket, please.",
+      "episodeIds": [],
+      "id": 101,
+      "name": "Ticket Inspector",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Corner-store cashier. 'That'll be $39.99.' The store does not do pennies anymore. (Shrimp Detective manga, House Arrest.)",
+      "catchphrase": "Thanks.",
+      "episodeIds": [],
+      "id": 102,
+      "name": "Deb",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "They rob the neighbours, then Shrimp and Salandra, then come back next week. They are just repurposing. More people to share the food with. (Shrimp Detective manga, Cleaning House / House Arrest.)",
+      "catchphrase": "",
+      "episodeIds": [],
+      "id": 103,
+      "name": "Burglars",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Dad, kid and mom crabs outside Bass, Pike & Roe. 'Dad, I'm hungry.' 'We don't got food.' We're all food. (Shrimp Detective manga, Smoking Gun.)",
+      "catchphrase": "We're all food.",
+      "episodeIds": [],
+      "id": 104,
+      "name": "Crab Family",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Mr. Finley's seven-year-old son. Climbs the fence, loiters by the trash cans. Seven-year-olds are allowed to loiter. Spaghettied again. (Shrimp Detective manga, Cleaning House.)",
+      "catchphrase": "Crimes are fun.",
+      "episodeIds": [],
+      "id": 105,
+      "name": "Mr. Finley's Kid",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "",
+      "voiceNotes": ""
     }
   ],
   "continuity": [
