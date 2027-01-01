@@ -1,6 +1,6 @@
 # Volume 4: the map
 
-Ken's [OUTLINE.md](OUTLINE.md) worked out chapter by chapter, January 1, 2027. It is a first pass to change, and nothing is drawn. Where the two differ, the outline wins.
+Ken's [OUTLINE.md](OUTLINE.md) worked out chapter by chapter, January 1, 2027. It is a first pass to change. Chapter 19 is drawn as [rough pages](../some-assembly-required-chapter-19-rough.pdf); where the pages differ from this map, [the script](../source/film19/SCRIPT.md) wins. Where the two differ, the outline wins.
 
 **Ken** marks what comes from Ken's outline, teaser or review notes. Everything else, every quoted line and every title included, is **a draft by Claude**.
 
