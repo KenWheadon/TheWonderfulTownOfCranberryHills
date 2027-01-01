@@ -14,17 +14,17 @@
 | 10 | [Crime of Fashion](pages/crime-of-fashion/), finished pages at 300 dpi. [Script and rough pages](crime-of-fashion-chapter-10-rough.pdf) | [storyboard](source/film10/storyboard/), no film |
 | 11 | [Joy Ride](pages/joy-ride/), finished pages at 300 dpi. [Script and rough pages](joy-ride-chapter-11-rough.pdf) | no film |
 | 12 | [Bench Warrant](pages/bench-warrant/), finished pages at 300 dpi. [Script and rough pages](bench-warrant-chapter-12-rough.pdf) | [timed storyboard](source/film12/storyboard/bench-warrant-storyboard.mp4), no film |
-| 13 | [Smoking Gun](smoking-gun-chapter-13-rough.pdf), script and rough pages, the first chapter of Volume 3. Redrawn to Ken's notes of December 31 | no film |
-| 14 | [Shell Game](shell-game-chapter-14-rough.pdf), script and rough pages, the second chapter of Volume 3. Fourth version, to Ken's notes | no film |
-| 15 | [Tunnel Vision](tunnel-vision-chapter-15-rough.pdf), script and rough pages, the third chapter of Volume 3. Drawn again to Ken's print review | no film |
-| 16 | [Cleaning House](cleaning-house-chapter-16-rough.pdf), script and rough pages, the house husband chapter of Volume 3's closing arc. Drawn again to the round 3 notes and the print review, January 1, 2027 | no film |
-| 17 | [Shelf Life](shelf-life-chapter-17-rough.pdf), script and rough pages, the grocery shopping chapter of the closing arc. Drawn again to Ken's three rounds of notes of December 31, 2026, 40 pages | no film |
-| 18 | [House Arrest](house-arrest-chapter-18-rough.pdf), script and rough pages, the last chapter of Volume 3, 48 pages, drawn again to the round 3 notes, January 1, 2027 | no film |
+| 13 | [Smoking Gun](pages/smoking-gun/), finished pages at 300 dpi, the first chapter of Volume 3. [Script and rough pages](smoking-gun-chapter-13-rough.pdf) | no film |
+| 14 | [Shell Game](pages/shell-game/), finished pages at 300 dpi, the second chapter of Volume 3. [Script and rough pages](shell-game-chapter-14-rough.pdf) | no film |
+| 15 | [Tunnel Vision](pages/tunnel-vision/), finished pages at 300 dpi, the third chapter of Volume 3. [Script and rough pages](tunnel-vision-chapter-15-rough.pdf) | no film |
+| 16 | [Cleaning House](pages/cleaning-house/), finished pages at 300 dpi, the house husband chapter of Volume 3. [Script and rough pages](cleaning-house-chapter-16-rough.pdf) | no film |
+| 17 | [Shelf Life](pages/shelf-life/), finished pages at 300 dpi, the grocery shopping chapter of Volume 3. [Script and rough pages](shelf-life-chapter-17-rough.pdf) | no film |
+| 18 | [House Arrest](pages/house-arrest/), finished pages at 300 dpi, the last chapter of Volume 3, 48 pages. [Script and rough pages](house-arrest-chapter-18-rough.pdf) | no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
-| Bonus | [Floppy Business](floppy-business-bonus-rough.pdf), script and rough pages, the bonus comic of Volume 3. Roughs approved | no film |
+| Bonus | [Floppy Business](pages/floppy-business/), finished pages at 300 dpi, the bonus comic of Volume 3. [Script and rough pages](floppy-business-bonus-rough.pdf) | no film |
 
-**Ideas for the chapters of Volume 3** are in [VOLUME-3.md](VOLUME-3.md). The rough book, chapters 13 to 18 with the pages around them, is in [`book-3/`](book-3/TODO.md).
+**Ideas for the chapters of Volume 3** are in [VOLUME-3.md](VOLUME-3.md). The book, chapters 13 to 18 with the pages around them, all at 300 dpi, is in [`book-3/`](book-3/TODO.md).
 
 **A new chapter goes from the idea straight to rough, lettered pages.** If there is already a film or a storyboard, it starts from that. The steps are in [AGENTS.md](../../AGENTS.md#from-an-idea-to-a-graphic-novel).
 

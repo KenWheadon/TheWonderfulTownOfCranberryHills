@@ -1,6 +1,6 @@
-# Shrimp Detective, Volume 3: rough book
+# Shrimp Detective, Volume 3
 
-The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Everything is rough: no page is at 300 dpi, and all six chapters are redrawn to Ken's notes of December 31, 2026.** Rebuilt the same day with the second review of all six chapters. Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
+The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Every page is finished at 300 dpi** (Ken asked for the print run on January 1, 2027; done the same day). The chapters are in `../pages/`, their inked panels in `../print-art/`. Each page was compared with its approved rough. Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
 
 ## Page plan: 258 pages
 
@@ -8,17 +8,17 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 
 | Page | What | State |
 |---|---|---|
-| 1 | Title: Shrimp Detective in his apron takes aim with a feather duster, and his hat flies off. "House husband." is a draft subtitle | rough picture, `print-art/husband.png` |
+| 1 | Title: Shrimp Detective in his apron takes aim with a feather duster, and his hat flies off. "House husband." is a draft subtitle | `print-art/husband.png`, at print size |
 | 2 | Copyright and credits, as a parking ticket | draft; the dedication to Jessy-Jean Kafka is in (Ken, December 31, 2026); check the year before print |
 | 3 | Contents | fills itself from `plan.py` |
-| 4 | Splash: the town in front of his house | rough picture, `print-art/welcome.png` |
-| 5-36 | Ch 13 Smoking Gun, 32 pages | rough, round 3 notes done January 1, 2027 |
-| 37-70 | Ch 14 Shell Game, 34 pages | rough, fourth version, to all three rounds of Ken's notes |
-| 71-108 | Ch 15 Tunnel Vision, 38 pages | rough, print review items 1 to 7 done January 1, 2027 |
-| 109-140 | Ch 16 Cleaning House, 32 pages | rough, print review items 8 to 12 done January 1, 2027 |
-| 141-180 | Ch 17 Shelf Life, 40 pages | rough, print review items 13 to 15 done January 1, 2027 |
-| 181-228 | Ch 18 House Arrest, 48 pages | rough, print review items 16 to 20 done January 1, 2027 |
-| 229-244 | Bonus comic, Floppy Business, 16 pages | roughs approved December 29, 2026, pages 242 to 244 drawn again January 1, 2027 with every lost limb on the table; [script](../source/filmfl/SCRIPT.md) |
+| 4 | Splash: the town in front of his house | `print-art/welcome.png`, at print size |
+| 5-36 | Ch 13 Smoking Gun, 32 pages | finished at 300 dpi; round 3 notes done January 1, 2027 |
+| 37-70 | Ch 14 Shell Game, 34 pages | finished at 300 dpi; fourth version, to all three rounds of Ken's notes |
+| 71-108 | Ch 15 Tunnel Vision, 38 pages | finished at 300 dpi; print review items 1 to 7 done January 1, 2027 |
+| 109-140 | Ch 16 Cleaning House, 32 pages | finished at 300 dpi; print review items 8 to 12 done January 1, 2027 |
+| 141-180 | Ch 17 Shelf Life, 40 pages | finished at 300 dpi; print review items 13 to 15 done January 1, 2027 |
+| 181-228 | Ch 18 House Arrest, 48 pages | finished at 300 dpi; print review items 16 to 20 done January 1, 2027 |
+| 229-244 | Bonus comic, Floppy Business, 16 pages | finished at 300 dpi; roughs approved December 29, 2026, pages 242 to 244 drawn again January 1, 2027 with every lost limb on the table; [script](../source/filmfl/SCRIPT.md) |
 | 245 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
 | 246-247 | Residents: the neighbors | draft |
 | 248-249 | The line-up | draft, drawn at print size (`build/lineup.py`). Mr. Finley, the little crab, Dry Eye Eel, Rock Salt, then Dart, the ticket inspector, the coat stand, Mr. Finley's son, the man with the cart, and the wind is number 10. Behind the glass: Shrimp Detective and the witness |
@@ -58,9 +58,10 @@ All 236 pages of that version were checked on December 31, 2026 against [KDP's m
     cd models/manga/book-3
     python build/plan.py                       # the page plan, and what is wrong with it
     python build/pages.py                      # the pages round the chapters (or name some: title contents)
-    python build/build.py review.pdf 90 30     # the one light review copy, 19 MB
+    python build/build.py review.pdf 90 30     # the one light copy for reading, 17 MB
+    python build/build.py print.pdf 300 92     # the print file for KDP, about 435 MB, so it is not in git
 
-The chapters come out of their rough PDFs (`build/rough.py`). Finished pages in `../pages/NAME/` replace them by themselves; `build.py` refuses 300 dpi until all six are there. The pictures on the other pages are cut from rough pages too, so check the crops then.
+The chapters come from `../pages/NAME/`. A chapter without that folder comes out of its rough PDF (`build/rough.py`), and `build.py` refuses 300 dpi until it is there. The pictures on the other pages are cut from the finished pages: after a change to a chapter, run `python build/pages.py` again.
 
 ## The teaser
 

@@ -1,5 +1,7 @@
 # Volume 3: chapter ideas
 
+**All six chapters and the bonus comic are finished at 300 dpi** (January 1, 2027): see the table in [README.md](README.md).
+
 The creator's ideas for the third Shrimp Detective volume, in the creator's own words (slips of the tongue are taken out), so that nothing gets lost before it is drawn. Add new ideas at the end. How an idea becomes pages is in [AGENTS.md](../../AGENTS.md#from-an-idea-to-a-graphic-novel).
 
 ## What the volume is about
