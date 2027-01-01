@@ -41,6 +41,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Wet night street, detective's office, chief's office | `noir.py` | second-opinion |
 | Dining room | `home.py` | second-opinion |
 | Clinic, operating theatre, hospital corridor, rocket lab, launch pad, space, hot dog cart | `opinion.py` | second-opinion |
+| Hot dog stand by day, six foot dog, mustard bottle and streams, vendor's folded hat | `hotdog.py` | hot-dog-stand |
 | Library with a counter | `noise.library()` | noise-complaint |
 | Moonlit hill, woods, a hill cut open to show the roots, tunnel, cave | `roots.py` | root-cause |
 | City on fire | `hunt.city()` | root-cause |

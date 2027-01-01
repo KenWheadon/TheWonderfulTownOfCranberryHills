@@ -47,7 +47,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Eye Witness | `ew.witness()`, in other clothes `wear.wit()` | second-opinion, how-do-i-look, dancing in shrimp-dance |
 | Tony's pizza cook, paper hat and mustache | `pizza.cook()` | i-saw-that, with angry eyebrows and shouting in tonys-pizza |
 | Rug Exchange salesman, plaid suit and loose hairpiece | `rugs.MAKE['r']`, hairpiece `rugs.toupee()` | rug-exchange |
-| Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
+| Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion; the hot dog vendor also hot-dog-stand |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
 | Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud, both in silence: he never speaks (Creator); the woman with chips in time-out, where they go soggy; the man in the loud shirt sells gummy bears in gummy-bear-emporium |
 | Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo, singing in please-hold; i-dont-know |
