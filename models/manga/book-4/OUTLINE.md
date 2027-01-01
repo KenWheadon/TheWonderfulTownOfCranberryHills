@@ -14,3 +14,5 @@ Shrimp and Salandra come home and realize their house has been completely emptie
 6. **Melikoi** — Shrimp goes to talk to Melikoi: he has never really thought about where he came from. Melikoi neither. Both have shrimp families, but their immediate/extended families are not shrimps. Ends on the still-open question, leading into a possible next volume without needing to be solved:
 
 > Where do spaghetti shrimp come from — the shrimp with the power to spaghettify?
+
+Worked out chapter by chapter, as a draft: [MAP.md](MAP.md).
