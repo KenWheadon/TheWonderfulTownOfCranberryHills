@@ -1607,5 +1607,23 @@
    "whoosh": 2.0,
    "yank": 3.0
   }
+ },
+ "one-bomb": {
+  "sfx": {
+   "clang": 3.0,
+   "cricket": 8.0,
+   "fire": 30.0,
+   "flamer": 4.0,
+   "flop": 3.0,
+   "hose": 15.0,
+   "impact": 3.0,
+   "pop": 6.0,
+   "siren": 6.0,
+   "steam": 10.0,
+   "street": 25.1,
+   "thud": 1.5,
+   "whoosh": 2.0,
+   "wind": 12.0
+  }
  }
 }
