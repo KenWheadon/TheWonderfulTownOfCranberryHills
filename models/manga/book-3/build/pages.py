@@ -21,7 +21,7 @@ def fit(text, fnt, width, start, low=20):
 def crop(name, cx, cy, w, size, plain=None):
     """a cut from an inked picture: centre and width as shares of the picture's width, to an exact size. plain: a box, in the same shares, painted over in the colour of its corner: the tail of a balloon on a flat ground"""
     a = src(name)
-    if plain: q = tuple(int(v * a.width) for v in plain); a.paste(a.getpixel(q[:2]), q)
+    if plain: q = tuple(int(v * a.width) for v in plain); a.paste(a.getpixel(q[:2]), (min(q[0], q[2]), min(q[1], q[3]), max(q[0], q[2]), max(q[1], q[3])))
     ww = w * a.width; hh = ww * size[1] / size[0]; x = cx * a.width - ww / 2; y = cy * a.height - hh / 2
     x = min(max(x, 0), max(a.width - ww, 0)); y = min(max(y, 0), max(a.height - hh, 0)); return a.crop((int(x), int(y), int(x + ww), int(y + hh))).resize(size, Image.LANCZOS)
 def cover_fit(a, size, fx=.5, fy=.5):
@@ -157,7 +157,7 @@ RES = [
  [('MR. FINLEY', 'Smoking Gun, Tunnel Vision', 'Is on fire. Says it is quite cozy. The whole street was free. He wanted the closest spot.', 'STILL LATE', ('13/12', .62, .53, .56)),
   ('THE TRACKSUIT CRABS', 'Smoking Gun', 'A family of four. There was no food. Then there was.', 'LUNCH', ('13/21', .34, .33, .44)),
   ('DRY EYE EEL', 'Smoking Gun', 'Reached into his pocket for his eye drops. It could have been a gun.', 'STILL DRY', ('13/26', .37, .23, .42)),
-  ('CHIEF EEL', 'Cleaning House, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/26', .495, .555, .19)),
+  ('CHIEF EEL', 'Cleaning House, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/26', .470, .555, .19, (.43, .692, .36, .752))),
   ('THE YAKUZA FROGS', 'Shell Game, Tunnel Vision', 'Had a dream each, seven bullets, and a permit. The permit was good until Tuesday.', "IT'S WEDNESDAY", ('14/07', .50, .53, .92)),
   ('NANA SUPLEX', 'Shell Game, Shelf Life', 'Got a naan from a frog. Buys spaghetti. Only when it is on sale.', 'VERY LIKED', ('14/13', .45, .80, .38))],
  [('THE BLIND CYCLOPS', 'Tunnel Vision', 'Speaks pastrami, and shares it. Had no distribution license.', 'UNLICENSED', ('15/35', .68, .45, .40)),
@@ -169,7 +169,7 @@ RES = [
 def residents(key, head, L):
     im = ging(); d = ImageDraw.Draw(im); title(im, head, W / 2, 340, 230, rot=-2); x0, x1 = S0 + 40, S1 - 40; h = 362; aw = 352
     for i, (n, seen, tx, st, a) in enumerate(L):
-        y = 532 + i * (h + 17); box(im, (x0, y, x1, y + h), w=10); im.paste(crop(*a, (aw, h - 12)), (x0 + 6, y + 6)); d.line((x0 + aw + 9, y, x0 + aw + 9, y + h), fill=K, width=9); X = x0 + aw + 44
+        y = 532 + i * (h + 17); box(im, (x0, y, x1, y + h), w=10); im.paste(crop(*a[:4], (aw, h - 12), *a[4:]), (x0 + 6, y + 6)); d.line((x0 + aw + 9, y, x0 + aw + 9, y + h), fill=K, width=9); X = x0 + aw + 44
         d.text((X, y + 24), n, font=BANG(72), fill=R); d.text((X, y + 112), 'SEEN IN: ' + seen, font=CI(36), fill=K); yy = para(im, tx, X, y + 164, x1 - X - 30, CB(44), lead=1.22); d.text((X, y + h - 62), 'STATUS: ' + st, font=CB(40), fill=R)
         if yy > y + h - 64: print('   ! resident text low', n)
     save(im, key)
@@ -193,9 +193,9 @@ def thanks():
 # ---------------------------------------------------------------- strange noises
 NOISE = [
  [('ブロロロ', 'BURORORO', 'A go-kart that cannot find a space.', 2), ('シーン', 'SHIIN', 'Nothing. The sound of an empty street.', 1), ('スッ', 'SU', 'A bullet, just passing through a cigarette.', 4), ('ギロッ', 'GIRO', 'One look at four hungry crabs.', 3), ('ゴソゴソ', 'GOSO GOSO', 'An eel, looking for something in his jacket.', 5),
-  ('ニュル', 'NYURU', 'A tongue, going to work.', 4), ('ソロソロ', 'SORO SORO', 'Four frogs, on tiptoe.', 3), ('ゴゴゴ', 'GO GO GO', 'A man with an empty gun, looking very sure.', 3), ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('カン カン', 'KAN KAN', 'A ladder, going down to who knows where.', 2), ('ベチャ', 'BECHA', 'Pastrami, landing on a coat.', 4), ('バサッ', 'BASA', 'A coat, landing on the floor. He has more.', 1), ('シャキン', 'SHAKIN', 'A sword, cutting a deck of cards.', 3), ('ズルズル', 'ZURU ZURU', 'A ticket inspector, coming apart.', 4), ('ハァ', 'HAA', 'He got away again.', 0)],
- [('グー', 'GUU', 'Solving a case with his eyes shut.', 1), ('パタパタ', 'PATA PATA', 'A feather duster. So far, so good.', 1), ('ジッ', 'JI', 'Looking at the spaghetti.', 2), ('チラッ', 'CHIRA', 'Looking at the rug.', 3), ('ガシッ', 'GASHI', 'Grabbing the broom.', 2), ('ジーッ', 'JIII', 'A vacuum cleaner, looking at you.', 5), ('プーン', 'PUUN', 'A fly, landing on the wrong man.', 4), ('ホカホカ', 'HOKA HOKA', 'Fresh, hot spaghetti. It was a coat.', 4), ('ジュー', 'JUU', 'Dinner.', 0), ('テクテク', 'TEKU TEKU', 'A boy of seven, loitering.', 1), ('プスプス', 'PUSU PUSU', 'The same dinner, later.', 2), ('キラキラ', 'KIRA KIRA', 'It is local.', 5), ('ダラダラ', 'DARA DARA', 'Sweat. He knows what was for dinner.', 3), ('ギクッ', 'GIKU', 'So does the Chief.', 4),
-  ('ドサッ', 'DOSA', 'A robber, arriving for dinner.', 0), ('ギュッ', 'GYU', 'A hand, finding a gun among the cookies.', 3), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5), ('ポツン', 'POTSUN', 'One noodle, alone on a plate. Family size.', 4)]]
+  ('ニュル', 'NYURU', 'A tongue, going to work.', 4), ('ソロソロ', 'SORO SORO', 'Four frogs, on tiptoe.', 3), ('ゴゴゴ', 'GO GO GO', 'A man with an empty gun, looking very sure.', 3), ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('カン カン', 'KAN KAN', 'A ladder, going down to who knows where.', 2), ('ベチャ', 'BECHA', 'Pastrami, landing on a coat.', 4), ('バサッ', 'BASA', 'A coat, landing on the floor. He has more.', 1), ('シャキン', 'SHAKIN', 'A sword, cutting a deck of cards.', 3), ('ズルズル', 'ZURU ZURU', 'A ticket inspector, coming apart.', 4), ('ハァ', 'HAA', 'He got away again.', 0), ('グー', 'GUU', 'Solving a case with his eyes shut.', 1), ('パタパタ', 'PATA PATA', 'A feather duster. So far, so good.', 1)],
+ [('ジッ', 'JI', 'Looking at the spaghetti.', 2), ('チラッ', 'CHIRA', 'Looking at the rug.', 3), ('ガシッ', 'GASHI', 'Grabbing the broom.', 2), ('ジーッ', 'JIII', 'A vacuum cleaner, looking at you.', 5), ('プーン', 'PUUN', 'A fly, landing on the wrong man.', 4), ('ホカホカ', 'HOKA HOKA', 'Fresh, hot spaghetti. It was a coat.', 4), ('ジュー', 'JUU', 'Dinner.', 0), ('テクテク', 'TEKU TEKU', 'A boy of seven, loitering.', 1), ('プスプス', 'PUSU PUSU', 'The same dinner, later.', 2), ('キラキラ', 'KIRA KIRA', 'It is local.', 5), ('ダラダラ', 'DARA DARA', 'Sweat. He knows what was for dinner.', 3), ('ギクッ', 'GIKU', 'So does the Chief.', 4),
+  ('ドサッ', 'DOSA', 'A robber, arriving for dinner.', 0), ('ギュッ', 'GYU', 'A hand, finding a gun among the cookies.', 3), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5), ('ポツン', 'POTSUN', 'One noodle, alone on a plate. Family size.', 4), ('ダラーン', 'DARAAN', 'A noodle, hanging. It is supposed to.', 3)]]
 def noise_pages():
     o = {}
     for c in CHAPTERS:

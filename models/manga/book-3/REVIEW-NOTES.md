@@ -483,3 +483,5 @@ A thumbnail-scale pre-print scan flagged supposed big issues (floating cylinder,
 19. House Arrest p.212: hand actually gripping gun in cookie jar, model aligned.
 20. Unicorn "Neigh" lower, inside its panel.
 Everything else good per Ken.
+
+**Status (January 1, 2027): 1 to 20 are done at rough size.** Ken added two on the same day: Chief Eel is centered on the neighbors page, and the bonus comic Floppy Business, which Volume 2 did not use, is in this book after House Arrest. The book is 254 pages now.

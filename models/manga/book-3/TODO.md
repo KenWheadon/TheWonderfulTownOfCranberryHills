@@ -2,7 +2,7 @@
 
 The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Everything is rough: no page is at 300 dpi, and all six chapters are redrawn to Ken's notes of December 31, 2026.** Rebuilt the same day with the second review of all six chapters. Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
 
-## Page plan: 236 pages
+## Page plan: 254 pages
 
 `python build/plan.py` prints it. The chapters are the six that [../VOLUME-3.md](../VOLUME-3.md) names, in its order.
 
@@ -14,17 +14,18 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 4 | Splash: the town in front of his house | rough picture, `print-art/welcome.png` |
 | 5-36 | Ch 13 Smoking Gun, 32 pages | rough, round 3 notes done January 1, 2027 |
 | 37-70 | Ch 14 Shell Game, 34 pages | rough, fourth version, to all three rounds of Ken's notes |
-| 71-106 | Ch 15 Tunnel Vision, 36 pages | rough, fourth version, to the third round of Ken's notes |
-| 107-138 | Ch 16 Cleaning House, 32 pages | rough, round 3 notes done January 1, 2027 |
-| 139-178 | Ch 17 Shelf Life, 40 pages | rough, round 3 notes done January 1, 2027 |
-| 179-226 | Ch 18 House Arrest, 48 pages | rough, round 3 notes done January 1, 2027 |
-| 227 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
-| 228-229 | Residents: the neighbors | draft |
-| 230-231 | Case reports 13 to 18 | draft |
-| 232 | About the author | Volume 1's page |
-| 233 | Thank you: dinner's ready | draft |
-| 234-235 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
-| 236 | Blank, as in Volume 2 | |
+| 71-108 | Ch 15 Tunnel Vision, 38 pages | rough, print review items 1 to 7 done January 1, 2027 |
+| 109-140 | Ch 16 Cleaning House, 32 pages | rough, print review items 8 to 12 done January 1, 2027 |
+| 141-180 | Ch 17 Shelf Life, 40 pages | rough, print review items 13 to 15 done January 1, 2027 |
+| 181-228 | Ch 18 House Arrest, 48 pages | rough, print review items 16 to 20 done January 1, 2027 |
+| 229-244 | Bonus comic, Floppy Business, 16 pages | roughs approved December 29, 2026; [script](../source/filmfl/SCRIPT.md) |
+| 245 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
+| 246-247 | Residents: the neighbors | draft |
+| 248-249 | Case reports 13 to 18 | draft |
+| 250 | About the author | Volume 1's page |
+| 251 | Thank you: dinner's ready | draft |
+| 252-253 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
+| 254 | Blank, as in Volume 2 | |
 
 All the jokes on these pages are drafts. No chapter has an end note to take out.
 
@@ -32,12 +33,12 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 
 - **House Special is now Cleaning House**, 32 pages: Ken's new opening and the notes for the rest. Its case report, residents, tally and noises are changed with it.
 - **Smoking Gun is revised three times.** Round 3: the open revolver follows `revolver-reference.png`, every shot counts to seven. The second version has 32 pages instead of 36. Mr. Finley wears his own dark business suit in chapters 13 and 15 and on the splash; his kart is grey and his fire is new. The descent is off the title, the splash and the back pages; the book is about a house husband now.
-- **Tunnel Vision is rewritten** to Ken's beat sheet, now 36 pages, and redrawn to the third round of notes. Its case report, residents and noises are changed with it: the Cheeto Clown has the Snail's place, who is not on the train any more.
+- **Tunnel Vision is rewritten** to Ken's beat sheet, now 38 pages, and redrawn to the third round of notes and the print review. Its case report, residents and noises are changed with it: the Cheeto Clown has the Snail's place, who is not on the train any more.
 - **Shelf Life is redrawn** to all three rounds of Ken's notes, 40 pages, in Extreme Big Market. Its case report picture, the cart man's picture and the tally of shots are changed with it. It has no Japanese sounds any more, so BYUU is off the noises pages.
 - **House Arrest is redrawn** to all three rounds of Ken's notes, 48 pages. Its case report, Salandra's and the cart man's entries, the tally of shots and three noises are changed with it.
 - Manhole Man left the residents page with chapter 13; Chief Eel has his place, a draft.
 
-- **No bonus comic.** Volume 1 has Fresh Pasta and Volume 2 has Farty Boys; nothing is chosen for this one. It goes after the tally.
+- **The bonus comic is Floppy Business** (Ken, January 1, 2027). Volume 1 has Fresh Pasta and Volume 2 has Farty Boys. An older cover for this volume, with him coming out of the hole, is only on the branch `claude/project-thread-5zv1fu`: it belongs to the descent, which the book is not about any more.
 - No ads, line-up or teaser, and no cover wrap.
 - A chapter that changes length moves the ones after it: `plan.py` then says which `FIRST` in `../source/film/trim.py` is wrong.
 
