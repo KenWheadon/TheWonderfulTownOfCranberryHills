@@ -95,7 +95,8 @@ def pyramid(n=6,at=(PX,PY),hit=()):
     for i,p in enumerate(H): can(p,'ShR',.80); pop((p[0],p[1]-.05,p[2]+.20),(.1*(i%3-1),-.7,.7),34,(.16,.50),i,.0095); heap_on((p[0],p[1]-.02,p[2]+.16),i)
     cube((at[0],at[1],.03),(1.8,1.05,.06),'ShBoard','pallet',bevel=.01); [can(p,'ShR' if (i%2) else 'ShW',1.72) for i,p in enumerate(P)]
     for p in P:
-        if p[1]<=at[1]-.2 or p[2]>1.4: words('BEANS',(p[0],p[1]-.1345,p[2]+.18),.066,'PkInk' if 0 else 'PkInk')
+        if p[1]<=at[1]-.2 or p[2]>1.4: words('BEANS',(p[0],p[1]-.1345,p[2]+.18),.066,'PkInk')
+    return [(p[0],p[1]-.08,p[2]+.20) for p in H]
 def heap_on(at,seed=1):
     """noodles that hang down over what is left of a can"""
     import melt; rg=np.random.default_rng(seed); u=np.linspace(0,1,30); A=[]
@@ -132,17 +133,8 @@ def value13(at,k=1.2,egg=1):
     if egg: ball((x1-n+.010,0,.064),(.060,.060,.086),'ShW','eggs13egg',g)
     o=root('eggs13lidr'); o.parent=g; o.matrix_local=Tr((0,d,.058))@Rx(-100)@Tr((0,-d,0)); tub('eggs13lid',[(1.,0),(.95,.044)],o,1)
     return tuple(V(at)+V((x1-n+.010,0,.056))*k)
-def paysign(at=(0,0),z=0,k=1.):
-    """what Todd points at. The last line is low enough for an arm to hide it"""
+def paysign(at=(0,0),z=0,k=1.,last=1):
+    """what Todd points at. last=0: his arm is where the last line will be"""
     g=root('listpay',Tr((*at,z))@Matrix.Scale(k,4)); rods([((0,.03,0),(0,.03,1.25),.022)],'PkS','listpole',12,g); cube((0,0,.01),(.46,.34,.02),'PkK','listfoot',g,bevel=.004); cube((0,.0,1.77),(1.46,.04,1.02),'PkK','listb',g,bevel=.01); cube((0,-.006,1.77),(1.40,.04,.96),'PkPaper','listf',g,bevel=.004)
-    for t,z_,s,c in(('ALL SHOT MERCHANDISE',2.09,.105,'PkInk'),('MUST BE PAID FOR.',1.89,.135,'PkInkR'),('EVEN IF IT WAS A CRIME.',1.372,.080,'PkInk')): words(t,(0,-.029,z_),s,c,parent=g,depth=.0004)
+    for t,z_,s,c in(('ALL SHOT MERCHANDISE',2.09,.105,'PkInk'),('MUST BE PAID FOR.',1.89,.135,'PkInkR'),('EVEN IF IT WAS A CRIME.',1.385,.094,'PkInk'))[:3 if last else 2]: words(t,(0,-.029,z_),s,c,parent=g,depth=.0004)
     return g
-def bul(*a):
-    """one of his, in red: there are so many of them here that white ones look like pebbles"""
-    o=T.bullet(*a); o.data.materials.clear(); o.data.materials.append(m('LtRed')); return o
-def bullets(at,n=60,R=.5,k=.12,seed=2,up=0.):
-    """his red bullets, a lot of them. up: how high they are strewn"""
-    r=random.Random(seed)
-    for i in range(n):
-        a=r.uniform(0,6.283); q=R*math.sqrt(r.random()); z=r.uniform(.03,up) if up else .02+.35*max(0,1-q/R)*r.random()
-        bul((at[0]+q*math.cos(a),at[1]+q*math.sin(a),at[2]+z),tuple(V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-.8,.8) if up else r.uniform(-.2,.2))).normalized()),k,0)

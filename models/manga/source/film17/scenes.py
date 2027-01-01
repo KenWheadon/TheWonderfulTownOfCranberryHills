@@ -44,14 +44,14 @@ def turn(k,cut=1.05,hit=None,away=(0,-.8,.1),**kw):
 def many(*F):
     def f(s): [g(s) for g in F]
     return f
-def fly(to,t=.5,k=.22):
-    """a bullet on its way from the gun"""
-    def f(s): m_=V(s.PT['gun']); g=V(to); p=m_.lerp(g,t); T.bullet(tuple(p),tuple((g-m_).normalized()),k,0); s.PT['fly']=tuple(p); s.PT['from']=tuple(m_); s.PT['hit']=tuple(g)
+def hit(*to):
+    """where the red lines of his shots end: at the first place alone (hit), or one line for each (h0, h1 ..)"""
+    def f(s): s.PT.update({'hit':tuple(to[0])}|{f'h{i}':tuple(q) for i,q in enumerate(to)})
     return f
 def halfthing(make,cut,hit,away=(.4,-.9,.2),**kw):
     """goes into extra=: a thing that is spaghetti up to the height `cut`"""
     def f(s):
-        import melt; g=make(); O=[o for o in g.children_recursive if o.type in('MESH','CURVE','FONT')]
+        import melt; s.PT['hit']=tuple(hit); g=make(); O=[o for o in g.children_recursive if o.type in('MESH','CURVE','FONT')]
         def go(R): bpy.context.view_layer.update(); melt.melt(R,O,melt.below(cut),tuple(hit),away,**{'n':170,'fly':46,'rad':.0072,'fl':(.12,.42),'floor':Z2,'step':.018,'lid':.10,'fringe':40,**kw})
         s.half=go
     return f
@@ -100,7 +100,7 @@ def goods(what,shot='',hot='',wet=0):
 def aisle(what='ketchup',shot='',h={},t=None,n=None,g=None,extra=None,seed=2,both=1,hot='',wet=0,sign=1,calm=0):
     @env(**SHOP)
     def f(s):
-        SH.floor(); SH.shelves(-7,7,seed,gaps=((-.22,1.12,2),)); goods(what,shot,hot,wet)
+        SH.floor(); SH.shelves(-7,7,seed,gaps=((-.62,1.12,2),)); goods(what,shot,hot,wet)
         if sign: SH.hang(SIGN[what],(2.3,.2,2.85))
         if both: SH.shelves(-7,7,seed+5,y=-4.7,face=1,calm=calm)
         if h is not None: him(s,**h)
@@ -115,8 +115,12 @@ def beans(h={},t=None,whole=1,extra=None,g=None,sign=1,hit=(),bigc=1):
     def f(s):
         SH.floor(); SH.shelves(-7,7,4,y=2.6)
         if bigc: import beanlady as BL; BL.bigcan(BIGC,-6,lid=0,k=1.25)
-        if whole==2: SH.heap((.55,.45),1.1,1.0,900,9,7,.0125); SH.pyramid(4,(SH.PX,SH.PY+.35)); r=random.Random(6); [SH.can((r.uniform(-.7,1.8),r.uniform(-.9,.2),r.uniform(.5,2.5)),'ShR' if i%2 else 'ShW',1.6).__setattr__('rotation_euler',(r.uniform(-1.4,1.4),r.uniform(-1.4,1.4),0)) for i in range(11)]; PK.splash((.4,.0,1.1),80,(.4,1.3),(.1,1.),4,.0135)
-        elif whole: SH.pyramid(8,hit=hit); SH.bogo((SH.PX,SH.PY-.62,1.42) if sign==2 else (SH.PX,SH.PY,3.50)) if sign else None
+        if whole==2:
+            SH.heap((.55,.45),1.1,1.0,900,9,7,.0125); SH.pyramid(4,(SH.PX,SH.PY+.35)); r=random.Random(6)
+            for i in range(11):
+                q=(r.uniform(-.7,1.3),r.uniform(-.9,.2),r.uniform(.5,2.4)); SH.can(q,'ShR' if i%2 else 'ShW',1.6).rotation_euler=(r.uniform(-1.4,1.4),r.uniform(-1.4,1.4),0); s.PT[f'h{i}']=(q[0],q[1]-.05,q[2]+.1)
+            PK.splash((.4,.0,1.1),80,(.4,1.3),(.1,1.),4,.0135)
+        elif whole: Q=SH.pyramid(8,hit=hit); s.PT.update({f'h{i}':q for i,q in enumerate(Q)}); SH.bogo((SH.PX,SH.PY-.62,1.42) if sign==2 else (SH.PX,SH.PY,3.50)) if sign else None
         if h is not None: him(s,**{**dict(at=(-1.35,-.25),yaw=70,look=(.4,.3,1.6)),**h})
         if t is not None: one(s,'t','todd',**{**dict(at=(2.15,-.25),yaw=-70,look=(-1.35,-.2,1.6)),**t})
         if extra: extra(s)
@@ -131,44 +135,47 @@ def noodlesin(k='h',load=.3,n=60):
             p=np.array(q[0].lerp(q[1],rg.uniform(-.1,1.1)))+rg.normal(0,.03,3)+[.10,0,0]; l=rg.uniform(.15,.45); w=rg.uniform(-.14,.14); A.append(np.stack([p[0]+w*np.sin(u*3.1)+.03*np.sin(u*9+i),p[1]+.09*np.cos(u*3.1+i),p[2]+.07*np.sin(u*3.1)-l*u**1.4],1))
         melt.tubes(A,.0115)
     return f
+def offshelf(x,w=.16,y1=.84,z1=.86,n=90,seed=5):
+    """the spaghetti slides off the shelf and drops straight into the cart that stands under it"""
+    def f(s):
+        import melt; rg=np.random.default_rng(seed); u=np.linspace(0,1,44); A=[]
+        for i in range(n):
+            a=rg.uniform(0,.35); b=rg.uniform(.45,1.); q=a+(b-a)*u; x0=x+rg.uniform(-w,w); y=np.where(q<.3,1.30-.62*q,1.114-(1.114-y1)*np.minimum(1,(q-.3)/.25))+rg.uniform(-.04,.04); z=np.where(q<.3,Z2+.05+.10*np.sin(q/.3*2.4),Z2+.117-(Z2+.117-z1)*((q-.3)/.7)**1.5); A.append(np.stack([x0+.035*np.sin(u*8+i)+rg.uniform(-.05,.05)*u,y+.02*np.cos(u*7+i),z+.012*np.sin(u*9+i)],1))
+        melt.tubes(A,.0115)
+    return f
 LIFT=H((.12,.42,-.02),(-.2,.9,.1),(0,0,1),24)
 @env(**SHOP)
 def signscene2(s):
     """Todd, and the sign that settles it"""
-    SH.floor(); SH.shelves(-7,7,4,y=1.6); SH.paysign((.12,.30)); one(s,'t','todd',(-.20,.06),4,look=(-1.6,-2.4,1.5),face='boredtalk',L=H((.66,.08,.17),(1,.05,.0),(0,1,0),30,(.2,-.4,-1),point=1))
+    SH.floor(); SH.shelves(-7,7,4,y=1.6); SH.paysign((.12,.30),last=0); one(s,'t','todd',(-.20,.06),4,look=(-1.6,-2.4,1.5),face='boredtalk',L=H((.66,.08,.17),(1,.05,.0),(0,1,0),30,(.2,-.4,-1),point=1))
 @env(**SHOP)
 def signscene3(s):
-    """his arm is down, and there is one more line"""
-    SH.floor(); SH.shelves(-7,7,4,y=1.6); SH.paysign((.12,.30)); one(s,'t','todd',(-.84,.00),62,look=(.1,.30,1.42),face='bored')
+    """he has stepped aside, and there is one more line: he points at it"""
+    SH.floor(); SH.shelves(-7,7,4,y=1.6,calm=1); SH.paysign((.12,.30)); one(s,'t','todd',(-1.02,.10),38,look=(-1.9,-2.4,1.5),face='boredtalk',L=H((-.60,.20,1.40),(1,.05,-.02),(0,1,0),30,(.2,-.4,-1),point=1,world=1))
 @env(**SHOP)
 def beanwoman(s):
     import beanlady as BL
-    SH.floor(); SH.shelves(-7,7,4,y=2.6); BL.bigcan((0,0),-8,lid=1.02); [setattr(PK.ball((x,y,z),(.085,.058,.058),'ShR','can_bean',None,10),'rotation_euler',(x*9,z*7,0)) for x,y,z in((-.42,-.1,1.35),(-.55,.0,1.75),(.48,-.15,1.25),(.62,-.1,1.62),(-.33,-.2,1.98),(-.70,-.1,1.12))]; one(s,'b','beans',(0,0),-14,look=(-1.1,-3,1.45),face='talk',R=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4),L=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4)); PY_=SH.PY; SH.pyramid(8,(1.95,1.2))
+    SH.floor(); BL.bigcan((0,0),-8,lid=1.02); [setattr(PK.ball((x,y,z),(.085,.058,.058),'ShR','can_bean',None,10),'rotation_euler',(x*9,z*7,0)) for x,y,z in((-.42,-.1,1.35),(-.55,.0,1.75),(.48,-.15,1.25),(.62,-.1,1.62),(-.33,-.2,1.98),(-.70,-.1,1.12))]; one(s,'b','beans',(0,0),-14,look=(-1.1,-3,1.45),face='talk',R=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4),L=H((.34,.24,.16),(.5,.4,1),(0,1,.1),4))
 def eggsin(s):
     """the dozen that is left goes into the cart as well"""
     g=SH.eggs((0,0,0),12,.95); g.matrix_world=Tr((.10,.02,1.14))@Rx(24)@Matrix.Scale(.95,4)
 def radio(s):
     G=s.A['g'].grip('Right',0).translation; g=PK.root('radio',Tr(G+V((0,-.02,.05)))@Rz(-30)); cube((0,0,0),(.065,.04,.15),'PkK','radiob',g,bevel=.008); rods([((.02,0,.07),(.02,0,.19),.007)],'PkK','radioa',8,g)
-def volley(to,n=7,k=.17):
-    """one bullet behind the other, all the way from the gun to the beans"""
-    def f(s):
-        g=V(s.PT['gun']); q=V(to); r=random.Random(5)
-        for i in range(n): p=g.lerp(q,.12+.85*i/(n-1)); SH.bul((p.x,p.y+r.uniform(-.05,.05),p.z+r.uniform(-.07,.07)),tuple((q-g).normalized()),k,0)
-        s.PT['hit']=tuple(q)
-    return f
 OPEN=H((.0,.50,.06),(-.2,.85,.35),(-1,0,0),62)
-def opengun(n,k='h',nxt=0,out=0):
-    """the revolver in his right hand with its cylinder out to the side, as in chapter 13. n: how many of the seven chambers have a bullet in them. nxt: the next bullet is on its way in. out: seven empties fall. The camera looks over the grip"""
+def opengun(n,k='h',nxt=0):
+    """the shared revolver (film/revolver.py) open in his right hand. n: how many of the seven chambers are full. nxt: the next bullet is half in. The camera (overgun in panels.py) looks over the grip, with his eyes"""
     def f(s):
-        import shrimp as S_; a=s.A[k]; M=S_.gun_matrix(a,0); o,c=S_.revolver(open_=True); o.name='revolver'; c.name='revolver_cyl'; o.matrix_world=M; C=M@Tr((-.052,-.070,.060)); c.matrix_world=C; s.gunM=M; s.cyl=C; P=root('revolver_rounds',C); R3=C.to_3x3()
+        import shrimp as S_,revolver as RV; a=s.A[k]; M=S_.gun_matrix(a,0); RV.revolver(1,n,out={n:.02} if nxt else {}).matrix_world=M; s.gunM=M; s.PT['cyl']=tuple(RV.axis(M,1).translation)
         for q_,ob in a.p.parts.items():
-            if not q_.startswith('hand'): ob.hide_render=True      # we look with his eyes
-        for i in range(7):
-            q=2*pi/7*i+pi/6; at=(.0145*math.cos(q),.0268,.0145*math.sin(q)); full=i<n; rods([(V(at)-V((0,.003,0)),V(at)+V((0,.0012 if full else .0006,0)),.0058)],'LtRed' if full else 'PkK','revolver_r',24,P)
-            if full: rods([(V(at),V(at)+V((0,.0020,0)),.0021)],'PkK','revolver_r',16,P)
-            if nxt and i==n: SH.bul(tuple(C@(V(at)+V((0,.034,0)))),tuple(R3@V((0,-1,0))),.030,0)
-        r=random.Random(8)
-        for i in range(out): p=C@V((.012+.022*(i%3)+r.uniform(-.004,.004),.050+.012*(i%2),0))+V((0,0,-.026-.0165*i)); d=V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-.6,.6))).normalized()*.013; rods([(p-d,p+d,.0058)],'PkS','empty',18); rods([(p+d*.98,p+d*1.02,.0044)],'PkK','emptyh',18)
+            if not q_.startswith('hand'): ob.hide_render=True
+    return f
+def empties(at=(0,0),n=26,fall=7,seed=3,k=2.1):
+    """his empty shells on the floor, and more on their way down. Too many to count: a reload happens between the pictures"""
+    def f(s):
+        import revolver as RV; r=random.Random(seed)
+        for i in range(n+fall):
+            a=r.uniform(0,6.283); q=.24*math.sqrt(r.random()); up=i>=n; z=.012 if not up else .10+.075*(i-n)+r.uniform(-.02,.02)
+            p=V((at[0]+q*math.cos(a)*(.45 if up else 1.25),at[1]+q*math.sin(a)*(.45 if up else .8),z)); d=V((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-1,1) if up else 0)).normalized()*.014*k; b=p+d*2; rods([(p,b,.0056*k)],'PkS','shell',20); rods([(p-d*.08,p,.0066*k)],'PkS','shellrim',20); rods([(b,b+d*.02,.0046*k)],'PkK','shellhole',20)
     return f
 def hisgun(n,day=0,**k):
     """only his hands and the open gun"""
@@ -215,9 +222,9 @@ def wave(s):
     SH.heap((.55,.55),1.55,2.45,1900,16,7,.0125); PK.splash((.3,.2,2.1),90,(.5,1.6),(.1,1.),4,.0135); PK.splash((.7,-.3,.7),60,(.5,1.3),(.1,.8),6,.0135); SH.bogo((.55,.75,3.55))
     r=random.Random(2); [SH.can((r.uniform(-.8,1.8),r.uniform(-.9,-.2),.9+r.uniform(0,1.9)),'ShR',1.5).__setattr__('rotation_euler',(r.uniform(-1,1),r.uniform(-1,1),r.uniform(0,3))) for _ in range(4)]
 def aislewreck(s):
-    """what the shop looks like when he leaves it"""
-    for x,y,R,H_ in((1.9,-.25,.62,.50),(3.6,.35,.55,.42),(5.6,-.30,.75,.62),(7.6,.3,.7,.6),(1.0,-2.0,.6,.5),(2.9,-2.5,.7,.6),(4.9,-1.8,.7,.6)): SH.heap((x,y),R,H_,480,4,int(x*10))
-    for x,z in((.9,Z2),(2.7,SH.ROW[3]),(4.4,Z2),(6.2,Z2)): SH.onshelf(x,z,.22,.17,80,int(x*7),L=(.4,1.3),floorpile=0)
+    """what he leaves behind him: the beans, all of them"""
+    SH.heap((3.3,-.15),1.25,1.55,1500,14,7,.0125); r=random.Random(4)
+    for i in range(7): SH.can((r.uniform(1.5,3.2),r.uniform(-1.9,-.9),.14),'ShR' if i%2 else 'ShW',1.72).rotation_euler=(pi/2,0,r.uniform(0,3))
 def escort(hf='calm',gf='stern',extra=None,h={},g={}):
     """out, to the left, past everything"""
     @env(**SHOP)

@@ -25,9 +25,9 @@ def front(doors=0.,name='EXTREME BIG MARKET'):
     cube((0,Y-.12,6.05),(12.6,.34,4.7),'PkK','board',bevel=.04); words(a,(0,Y-.31,7.05),2.62,'LtW'); words(b,(0,Y-.31,4.72),1.62,'LtW')
     cube((0,Y-.14,9.62),(14.6,.36,2.2),'LtRed','opensign',bevel=.04); words('OPEN 24 HOURS A DAY',(0,Y-.34,9.62),1.30,'LtW')
     for sx in(-1,1):
-        for k in range(16):
+        for k in range(29):
             a,b=sorted((sx*(4.1+k*.42),sx*(4.1+(k+1)*.42))); base.mesh('awn',[(a,Y,3.6),(b,Y,3.6),(b,Y-1.4,2.95),(a,Y-1.4,2.95),(a,Y-1.4,2.70),(b,Y-1.4,2.70)],[(0,1,2,3),(3,2,5,4)],m('LtRed' if k%2 else 'PkPaper'),False)
-        for a,b in((2.3,6.2),(6.6,11.)):
+        for a,b in((2.3,6.2),(6.6,11.),(11.4,16.2)):
             x=sx*(a+b)/2; cube((x,Y,1.7),(b-a+.2,.2,2.5),'TnTrim','wf',bevel=0); cube((x,Y-.06,1.7),(b-a,.16,2.3),'TnGlass','glass',bevel=0); cube((x,Y-.15,1.7),(.07,.06,2.3),'TnTrim','mull',bevel=0)
         cube((sx*4.2,Y-.17,1.75),(1.5,.03,1.3),'PkPaper','poster',bevel=0); words('CARROTS' if sx>0 else 'FRESH APPLES',(sx*4.2,Y-.20,2.12),.24 if sx>0 else .19); words('2 FOR $1' if sx>0 else '99¢',(sx*4.2,Y-.20,1.62),.34 if sx>0 else .55,'PkInkR')
         cube((sx*1.84,Y,1.4),(.12,.5,2.8),'TnTrim','jamb',bevel=0)
