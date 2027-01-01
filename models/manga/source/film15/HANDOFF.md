@@ -1,6 +1,6 @@
 # Chapter 15, TUNNEL VISION (Volume 3, chapter 3): hand-off
 
-**State:** drawn again on December 31, 2026, to the third round of [Ken's notes](../../book-3/REVIEW-NOTES.md), and again on January 1, 2027, to his print review (items 1 to 7), 38 pages with the cover: [the rough PDF](../../tunnel-vision-chapter-15-rough.pdf). Do not start the 300 dpi render until Ken asks for it.
+**State:** drawn again on December 31, 2026, to the third round of [Ken's notes](../../book-3/REVIEW-NOTES.md), and again on January 1, 2027, to his print review (items 1 to 7), 38 pages with the cover: [the rough PDF](../../tunnel-vision-chapter-15-rough.pdf). Finished at 300 dpi on January 1, 2027: the pages are in [`pages/tunnel-vision`](../../pages/tunnel-vision), the inked panels in [`print-art/chapter-15`](../../print-art/chapter-15).
 
 The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was added to it is at the top of [SCRIPT.md](SCRIPT.md).
 
@@ -16,6 +16,7 @@ The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was
 
 1. Set up `~/w` for chapter 13, with [its steps](../film13/HANDOFF.md#build-it), then make `~/w/film15` the same way: a copy of `~/w/film`, the shared scripts from `../film/`, chapter 11's `park.py`, and this folder's files over it.
 2. Set up `business-is-good` (frogs, burglars, Snail, loot) and `noise-complaint` (librarian, the man with the baguette, the officer) as well, and copy the modules that are missing from `film15` out of them.
+   Take `house.py` from chapter 16, not the one of `noise-complaint`: the empty coat on page 15 is its `stand()`.
 3. `~/w/av13/fin.blend` and `.json` are Mr. Finley from `film13/avatars/bake_fin.py`.
 4. Roughs: `SC=.4 W=4 N=1 bash film15/render.sh 7a 7b`, then `SC=.4 python film15/page.py`, then `mkdir -p /tmp/pdf; PYTHONPATH=film15 python film15/review.py OUT.pdf SCRIPT.md`. `PYTHONPATH=film15 python film15/panels.py` prints the panels.
 

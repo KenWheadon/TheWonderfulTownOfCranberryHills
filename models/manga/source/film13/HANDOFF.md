@@ -1,6 +1,6 @@
 # Chapter 13, SMOKING GUN (Volume 3, chapter 1): hand-off
 
-**State:** redrawn on January 1, 2027 to round 3 of [Ken's notes](../../book-3/REVIEW-NOTES.md): [the rough PDF](../../smoking-gun-chapter-13-rough.pdf). Do not start the 300 dpi render until Ken asks for it.
+**State:** redrawn on January 1, 2027 to round 3 of [Ken's notes](../../book-3/REVIEW-NOTES.md): [the rough PDF](../../smoking-gun-chapter-13-rough.pdf). Finished at 300 dpi on January 1, 2027: the pages are in [`pages/smoking-gun`](../../pages/smoking-gun), the inked panels in [`print-art/chapter-13`](../../print-art/chapter-13).
 
 The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was added to it is at the top of [SCRIPT.md](SCRIPT.md).
 

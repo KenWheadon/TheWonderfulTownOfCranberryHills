@@ -201,6 +201,12 @@ def ink(pid,save=True):
         n3=cv2.GaussianBlur(nm,(0,0),3.5); n3/=np.linalg.norm(n3,axis=2,keepdims=True)+1e-6; n3=cv2.GaussianBlur(np.maximum(1-(n3*np.roll(n3,-8,0)).sum(2),1-(n3*np.roll(n3,-8,1)).sum(2)),(0,0),1.); crease|=(np.roll(n3,(4,4),(0,1))>.075)&shell&~np.isin(oi,[i for i,n in enumerate(on) if n.startswith(('feelers','legs','lid'))])
     if p.get('sky',1.)<.9 or (BOOK=='8' and p['s'] in NIGHT): crease&=~sky
     As=cv2.GaussianBlur(A,(0,0),1.); al=np.maximum(np.abs(As-np.roll(As,-2,0)),np.abs(As-np.roll(As,-2,1)))>.10; al&=~(tex|shell|pasta|mo)
+    if SC==1 and BOOK not in('13','14'): al&=~M('CardEdge')      # the edges of a deck are many thin stripes: at print size each one gave a line, and the deck went black
+    if SC==1 and BOOK not in('13','14'):      # printed lines on cloth and skin that the step of two pixels misses near by, where the picture on them is soft: the same step as in the small roughs, only where there is no line yet. Not on frogs, whose skin and eyes are blotchy
+        k9=lambda q,n:cv2.dilate(q.astype(np.uint8),np.ones((n,n)))>0
+        g_=cv2.GaussianBlur(A,(0,0),2.5); gx,gy=[np.abs(np.roll(g_,-3,a)-np.roll(g_,2,a)) for a in(1,0)]; al2=k9(((gx>.045)&(gx>=gy*.7)&(gx>=cv2.dilate(gx,np.ones((1,7)))))|((gy>.045)&(gy>=gx*.7)&(gy>=cv2.dilate(gy,np.ones((7,1))))),3)
+        k_,l_,s_,c_=cv2.connectedComponentsWithStats(al.astype(np.uint8)); ln_=np.maximum(s_[:,2],s_[:,3])>=60; ln_[0]=False; al2&=~k9(ln_[l_],11)&~(tex|shell|pasta|mo|M('Frog','CardEdge','Pastrami','Skin','CycEye')); k_,l_,s_,c_=cv2.connectedComponentsWithStats(al2.astype(np.uint8)); hi_=np.zeros(k_,bool); hi_[np.unique(l_[(np.maximum(gx,gy)>.085)&al2])]=True; hi_[0]=False; al|=(hi_&(np.maximum(s_[:,2],s_[:,3])>=90))[l_]      # a faint stretch counts where it goes on from a clear one. Not on frogs, skin and meat, which are blotchy
+        al|=M('CycEye')&(np.maximum(gx,gy)>.10)      # the dark ring of his eye
     fgd=p.get('split',3.2); near=dep<fgd
     on_=lambda *q:np.isin(oi,[i for i,n in enumerate(on) if n and n.startswith(q)]); thin=on_('feelers','legs'); thin=thin|(cv2.dilate(thin.astype(np.uint8),np.ones((3,3)))>0); sil=(dl>.10)&~pasta&~thin; line=lambda m,s,t:cv2.GaussianBlur(m.astype(np.float32),(0,0),s)>t
     fine=(depth|(ido>0)|(idm>0)|crease|al); lw=p.get('lw',1.)
