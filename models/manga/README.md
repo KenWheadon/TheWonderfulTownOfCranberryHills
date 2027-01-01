@@ -27,13 +27,14 @@
 | 23 | A Form of Shrimp, the fifth chapter of Volume 4, 32 pages, rough. [Script and rough pages](a-form-of-shrimp-chapter-23-rough.pdf) | no film |
 | 24 | Family Style, the sixth and last chapter of Volume 4, 40 pages, rough. [Script and rough pages](family-style-chapter-24-rough.pdf) | no film |
 | 25 | Everything Must Go, the first chapter of Volume 5, 36 pages, rough. [Script and rough pages](everything-must-go-chapter-25-rough.pdf) | no film |
+| 26 | Open House, Volume 5, 34 pages, rough. [Script and rough pages](open-house-chapter-26-rough.pdf) | no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 | Bonus | [Floppy Business](pages/floppy-business/), finished pages at 300 dpi, the bonus comic of Volume 3. [Script and rough pages](floppy-business-bonus-rough.pdf) | no film |
 
 **Volume 4 is being drawn, as rough pages:** chapters 19 to 24 are done. Ken's [outline](book-4/OUTLINE.md), and the [map](book-4/MAP.md) of its six chapters, a first pass.
 
-**Volume 5 is being drawn, as rough pages:** chapter 25 is done. Ken's [outline](book-5/OUTLINE.md), and the [map](book-5/MAP.md) of its six chapters, 25 to 30, a first pass.
+**Volume 5 is being drawn, as rough pages:** chapters 25 and 26 are done. Ken's [outline](book-5/OUTLINE.md), and the [map](book-5/MAP.md) of its six chapters, 25 to 30, a first pass.
 
 **Ideas for the chapters of Volume 3** are in [VOLUME-3.md](VOLUME-3.md). The book, chapters 13 to 18 with the pages around them, all at 300 dpi, is in [`book-3/`](book-3/TODO.md).
 

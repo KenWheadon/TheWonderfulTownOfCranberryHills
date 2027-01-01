@@ -11,7 +11,7 @@ He wants to know whose yard it was. It was his. So he wants to know whose gun it
 | Ch | Draft title | He wants | He ends up with | Pages, a guess |
 |---|---|---|---|---|
 | 25 | Everything Must Go | the yard | a house | 36 |
-| 26 | Open House | the owner | an address | 36 |
+| 26 | Open House | the owner | an address | 34 |
 | 27 | Mother Sauce | the seller | his mom, and no dad | 34 |
 | 28 | Family Business | his dad | five other criminals | 38 |
 | 29 | Cooking the Books | his dad, still | one honest gang, and a rumor | 38 |
@@ -115,7 +115,7 @@ That is about 220 story pages, the same as Volume 4.
 
 None of them holds up chapter 25.
 
-1. **Does he not know that it was his own house?** The map plays it as something the reader sees in 26, and he only in 27. If Ken would rather have it as a surprise for both, the pencil marks and the drawing go.
+1. **Does he not know that it was his own house?** The map plays it as something the reader sees in 26, and he only in 27. **Draft choice, taken for the rough pages of chapter 26 and not picked by Ken:** only the reader notices. If Ken would rather have it as a surprise for both, the pencil marks and the drawing go (pages 8 to 12).
 2. **Is the gun in the newspaper his gun?** The map leaves it open. The picture can show the same gun, or only a gun.
 3. **The toy gun:** a flag that says BANG, or water?
 

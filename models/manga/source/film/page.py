@@ -42,7 +42,7 @@ class Pg:
             for i in range(220): an=2*math.pi*i/220; c,q_=math.cos(an),math.sin(an); e=2/2.5; u=1.0+.13*abs(math.sin(an*6)); q.append((cx+a*u*abs(c)**e*math.copysign(1,c),cy+b*u*abs(q_)**e*math.copysign(1,q_)))
         else:
             for i in range(90): an=2*math.pi*i/90; c,q_=math.cos(an),math.sin(an); e=2/2.5; q.append((cx+a*abs(c)**e*math.copysign(1,c),cy+b*abs(q_)**e*math.copysign(1,q_)))
-        if s.rec and BOOK in('9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','fl'):      # the whole balloon stays in the safe area, not only its words
+        if s.rec and BOOK in('9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','fl'):      # the whole balloon stays in the safe area, not only its words
             X,Y=[p[0] for p in q],[p[1] for p in q]; e=size*.07; ox=max(0,trim.SAFE+e-min(X))-max(0,max(X)-(PW-trim.SAFE-e)); oy=max(0,trim.SAFE+e-min(Y))-max(0,max(Y)-(PH-trim.SAFE-e)); cx+=ox; cy+=oy; q=[(x+ox,y+oy) for x,y in q]; w0=s.rec[-1]; w0['box']=[round(w0['box'][i]+(oy if i%2 else ox)) for i in range(4)]; w0['balloon']=[round(min(X)+ox),round(min(Y)+oy),round(max(X)+ox),round(max(Y)+oy)]
         T=None
         if tip and kind=='thought':

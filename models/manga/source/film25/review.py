@@ -6,7 +6,7 @@ from pypdf import PdfWriter,PdfReader
 D=os.path.expanduser('~/w/roughpages25/'); T=open(sys.argv[2]).read(); rows=re.findall(r'^\| (\d\d) \| (.*) \|$',T,re.M); e=html.escape
 own=re.search(r"## Lines that are not in Ken's story\n\n(.*?)\n\n##",T,re.S).group(1)
 H='<style>@page{size:7in 10in;margin:.55in}body{font:14.5pt/1.42 Helvetica,Arial,sans-serif;color:#111}h1{font-size:30pt;margin:0}h2{font-size:17pt;margin:22px 0 6px}p{margin:0 0 9px}.r{break-inside:avoid;padding:7px 0;border-top:1px solid #ccc}.n{font-weight:700;color:#e23426}ol{margin:2px 0 0;padding-left:26px}</style>'
-H+='<h1>Everything Must Go</h1><p>The sixth and last chapter of Volume 4, script and rough pages. 40 pages with the cover.</p><h2>What was added</h2><p>'+e(re.sub(r"Ken's outline",'Your outline',own))+' Any of these can be cut.'+'</p><h2>Script</h2>'
+H+='<h1>Everything Must Go</h1><p>The first chapter of Volume 5, script and rough pages. 36 pages with the cover.</p><h2>What was added</h2><p>'+e(re.sub(r"Ken's outline",'Your outline',own))+' Any of these can be cut.'+'</p><h2>Script</h2>'
 for n,t in rows: H+=f'<div class=r><span class=n>{"Cover" if n=="00" else "Page "+str(int(n))}</span><ol>'+''.join(f'<li>{e(x)}</li>' for x in re.sub(r'^Cover\. ','',t).split(' / '))+'</ol></div>'
 os.makedirs('/tmp/pdf',exist_ok=True)
 CHROME='/opt/pw-browsers/chromium'
