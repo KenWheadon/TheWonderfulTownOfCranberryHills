@@ -2,7 +2,7 @@
 
 Twenty-three seconds with a guy who sells gummy bears. The shop is next door to Tracksuit Suits, and it is robbed through the wall the whole time. He has noticed that he is robbed. He has not noticed the hole.
 
-For Shrimp Detective Volume 3. The shop and most of the words are Ken's idea. **Volume 3 has no cover yet**, so the book in the last picture wears the draft title page of the [rough book](../../manga/VOLUME-3.md). The storyboard was approved on Jan 1, 2027. How to make another: [the commercial guide](../../../COMMERCIAL-GUIDE.md).
+For Shrimp Detective Volume 3. The shop and most of the words are Ken's idea. **Volume 3 has no cover yet**, so the book in the last picture wears the draft title page of the [rough book](../../manga/VOLUME-3.md). The storyboard and the finished film were approved on Jan 1, 2027. How to make another: [the commercial guide](../../../COMMERCIAL-GUIDE.md).
 
 Watch it here: [gummy-bear-emporium.mp4](gummy-bear-emporium.mp4), 0:23, 1280x720. It is not published yet.
 
