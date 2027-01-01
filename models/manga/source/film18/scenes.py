@@ -78,7 +78,7 @@ def hatin(k,side_='Right',up=.04):
     """his hat in somebody's hand"""
     def f(s): G=s.A[k].grip(side_,0); c=G.translation; A.hat(Tr(c+V((0,-.03,up)))@Rx(8)@Rz(20))
     return f
-def flyhat(s): A.hat(Tr((1.75,-5.6,2.95))@Rx(-30)@Ry(-38),1.25)
+def flyhat(s): h=Tr((3.36,-5.75,2.28)); A.hat(h@Ry(28)@Rx(20),1.45); s.PT.update(hat=(3.36,-5.75,2.28),head=tuple(s.A['s'].mouth(0)))
 # ------------------------------------------------------------------ at home
 import home18 as HM,house as HO
 CT=HM.CTOP; TB=HM.TAB; TZ=HM.TZ; CX=HM.CX
@@ -167,8 +167,8 @@ def carout(s): CO.gunseat()
 def saidit(s): HM.room(s,jar=0,table=0); w_(s,(0,0),-6,(-.3,-4,1.45),'stern',R=H((.12,.40,.20),(0,.2,1),(0,-1,0),62,point=1),L=HIP)
 def drivehome(s): T.street((0,0),lid=0,hole_=0,signs=(),dash=1); CO.ride(Tr((.2,-1.3,0))@Rz(90)); s.PT['car']=(.2,-1.3,.8)
 # 12 13 home from the shop
-def homefrom(sf='calm',wf='calm',near=0,sl=None,wl=None):
-    def f(s): HM.room(s,0,jar=0,hat=1,door_=0 if near else -100); w_(s,(-.48,-.3) if near else (-.62,.35),62,wl or (.7,.4,1.55),wf,**CLASP); h_(s,(.48,-.3) if near else (.70,.95),-60,sl or (-.6,.4,1.55),sf,R=REST,L=H((.10,.30,-.30),(-.6,.8,.1),(0,0,1),20)); CO.bag(held(s,'s','Left',(.10,-.08,-.12)),.8)
+def homefrom(sf='calm',wf='calm',near=0,sl=None,wl=None,gap=.48):
+    def f(s): HM.room(s,0,jar=0,hat=1,door_=0 if near else -100); w_(s,(-gap,-.3) if near else (-.62,.35),62,wl or (.7,.4,1.55),wf,**CLASP); h_(s,(gap,-.3) if near else (.70,.95),-60,sl or (-.6,.4,1.55),sf,R=REST,L=H((.10,.30,-.30),(-.6,.8,.1),(0,0,1),20)); CO.bag(held(s,'s','Left',(.10,-.08,-.12)),.8)
     return f
 # 16 17 the Chief
 def visit2(cf='talk',sf='calm',wf='calm'):
@@ -187,9 +187,7 @@ def supper(wf='calm',sf='smile',robbers='',sR=None,sat=0,wl=None,sl=None,gone=0,
         else: h_(s,(TD[0]+1.02,TD[1]+.05),-80,sl or (TD[0]-.9,TD[1],1.4),sf,R=sR or TRAY,L=HIP)
         for x,y in((-.36,-.04),(.36,-.04))+(((-.20,.30),(.22,.30)) if robbers=='sit' else ()): A.plate((TD[0]+x,TD[1]+y,TZ))
         if not sat and not sR: A.plate(tuple(s.A['s'].grip('Right',0).translation+V((0,-.02,.045))))
-        if robbers=='in':
-            who(s,'b','burglar0',(-2.10,1.15),25,look=(-.9,-.6,1.4),R=H((.20,.10,.32),(.2,.0,1),(0,1,0),60),L=REST); k=hunt.sack(fat=1.5); k.matrix_world=Tr((-2.10,1.42,1.80))@Matrix.Scale(1.1,4)
-            who(s,'q','burglar1',(-2.85,2.62),10,look=(-1,0,1.4),lean=(24,0),R=W((-3.0,2.10,1.12),(0,-1,0),(0,0,-1),20),L=W((-2.55,2.10,1.12),(0,-1,0),(0,0,-1),20))
+        if robbers=='in': crawl(s)
         if robbers=='sit':
             for i,x in((0,-.42),(1,.46)): HM.chairsit(s,'bq'[i],'burglar%d'%i,(TD[0]+x,TD[1]+.98),8 if i==0 else -10,look=(TD[0]+(.9 if i==0 else -.9),TD[1]-.3,1.45),face=E('happy' if i==0 else 'talk2'),R=H((.12,.40,-.06),(-.2,1,.3),(-1,0,0),40),L=FKN)
     return f
@@ -198,16 +196,16 @@ def tvset(M):
 def lamp_(M):
     g=PK.root('lamp',M); rods([((0,0,-.7),(0,0,.35),.02)],'PkS','lamp_p',10,g); PK.shell([(.13,.13,.55,0),(.22,.22,.25,0)],'PkPaper','lamp_s',g,28,2.); return g
 def crowd(s):
-    """seven of them, and each has something of the house"""
+    """seven of them, all different, and each has something of the house. She and he stand in front, close to us"""
     import hunt
     HM.room(s,1,table=0,door_=-105,jar=GUNJ); SH_=dict(R=H((.20,.10,.32),(.2,.0,1),(0,1,0),60),L=REST)
-    def bg(k,i,at,yaw,**q): who(s,k,'burglar%d'%(i%3),at,yaw,look=front_(at,yaw),**{**CARRY,**q})
-    bg('b',0,(-3.0,.75),82); bg('q',1,(-.70,.75),82); couch(Tr((-1.85,.75,.80))@Matrix.Scale(.92,4))
-    bg('b2',2,(.62,1.35),172); A.fridge(Tr((.60,2.25,.35))@Rx(-14)@Matrix.Scale(.9,4))
-    bg('b3',0,(1.75,.95),-60); tvset(Tr((1.42,.72,1.12))@Rz(-60)); bg('b4',1,(2.75,.35),-75); lamp_(Tr((2.38,.24,1.15))@Ry(14))
-    bg('b5',2,(-2.55,-.55),78); HO.clock(x=0,z=0,h=2,mi=10); mv(('clockb','clockf','hand'),Tr((-2.15,-.62,1.18))@Rz(20)@Tr((0,-HO.Y1,0)))
-    bg('b6',1,(2.55,-1.05),-70,**SH_); k=hunt.sack(fat=1.7); k.matrix_world=Tr((2.70,-.90,1.86))@Matrix.Scale(1.15,4); up=H((.40,.10,.35),(.5,.2,1),(0,1,0),2,(1,0,.3))
-    w_(s,(-.55,-1.25),48,(.5,-1.3,1.55),'yell',R=up,L=up); h_(s,(.72,-1.22),-52,(-.5,-1.2,1.55),'calm',R=H((.12,.44,-.20),(-.3,1,-.5),(-1,0,0),62),L=HIP); dust(s,tilt=110)
+    def bg(k,i,at,yaw,**q): who(s,k,'burglar%d'%i,at,yaw,look=front_(at,yaw),**{**CARRY,**q})
+    bg('b',0,(-1.90,1.05),82); bg('q',1,(-.34,1.05),82); couch(Tr((-1.12,1.05,.80))@Matrix.Scale(.56,4)@Matrix.Diagonal((1,1.3,1.3,1)))
+    bg('b2',2,(.20,1.45),172); A.fridge(Tr((.20,2.28,.35))@Rx(-14)@Matrix.Scale(.9,4))
+    bg('b3',3,(.56,.55),-70); tvset(Tr((.22,.43,1.02))@Rz(-70)@Matrix.Scale(.8,4)); bg('b4',4,(2.02,.95),-75); lamp_(Tr((1.66,.84,1.15))@Ry(14))
+    bg('b5',5,(-1.66,-.40),62); HO.clock(x=0,z=0,h=2,mi=10); mv(('clockb','clockf','hand'),Tr((-1.34,-.60,1.20))@Rz(16)@Tr((0,-HO.Y1,0)))
+    bg('b6',6,(1.68,-.35),-60,**SH_); k=hunt.sack(fat=1.5); k.matrix_world=Tr((1.86,-.18,1.84))@Matrix.Scale(1.05,4); up=H((.24,.30,.06),(.2,.7,.8),(0,0,1),2,(1,0,-.2))
+    w_(s,(-.50,-1.60),48,(.5,-1.65,1.55),'yell',R=OPEN,L=OPEN); h_(s,(.52,-1.56),-52,(-.5,-1.55,1.55),'calm',tail=False,R=H((.12,.34,-.16),(-.2,1,.4),(-1,0,0),62),L=HIP); dust(s,tilt=60)
 def enough(wf='squint',sf='calm',wl=None,wyaw=20):
     def f(s): HM.room(s,2,jar=GUNJ); burg(s,0,(.15,1.35),88); lamp_(Tr((.55,1.32,1.15))@Ry(14)); burg(s,1,(-2.7,1.2),88); tvset(Tr((-2.32,1.15,1.12))@Rz(88)); w_(s,(-.55,-.45),wyaw,wl or (-.2,-4,1.4),wf,R=H((.02,.27,.10),(-.3,.1,1),(0,-1,0),30),L=REST); h_(s,(.95,-.30),-70,(-.5,-.45,1.5),sf,R=REST,L=HIP)
     return f
@@ -215,7 +213,7 @@ def todishes(s):
     HO.kitchen(cook=0,back=1); s.lamp((-.5,-3.,2.7),(0,.5,.9),70,2.); L_=H((.10,.38,-.16),(-.2,1,.1),(0,0,1),10); h_(s,(-.55,.75),62,(.5,1.6,1.1),'smile',tail=False,R=L_,L=L_); a,b=[s.A['s'].grip(q,0).translation for q in('Right','Left')]; c=(a+b)/2; rg=random.Random(3)
     for x,y,z,n in((c.x,c.y,c.z+.03,11),(.55,1.70,.925,13),(.95,1.72,.925,17),(1.35,1.70,.925,9)):
         for i in range(n): HO.plate((x+rg.uniform(-.014,.014),y+rg.uniform(-.014,.014),z+.026*i),food=0)
-    burg(s,0,(1.75,.75),-150); tvset(Tr((1.56,.42,1.12))@Rz(-150))
+    burg(s,0,(1.34,.42),88); tvset(Tr((1.84,.40,1.12))@Matrix.Scale(.86,4))
 # 22 to 24 the Chief stays
 def kidnap2(s): HM.room(s,2,table=0,jar=GUNJ,night=1); tied(s,(.10,-.55),24,'calm'); up=H((.42,.22,.02),(1,.4,-.1),(0,0,1),4,(1,0,-.2)); w_(s,(-.80,-.40),22,(.7,-4,1.6),'yell',R=up,L=up); burg(s,0,(1.9,1.1),80); tvset(Tr((2.28,1.04,1.12))@Rz(80))
 def onemore(cf='talk',sf='smile'):
@@ -226,6 +224,10 @@ def friend(cf='happy',sf='happy',wf='half',cl=None,sR=None):
         HM.room(s,2,table=0,jar=GUNJ,night=1); HO.table((0,-.55)); HM.chairsit(s,'w','salandra',(-1.0,-.50),82,look=(.2,-.2,1.45),face=E(wf),R=FKN,L=FKN); tied(s,(-.05,.45),4,cf,look=cl or (.9,-.5,1.5)); HM.chairsit(s,'s','husband',(1.0,-.50),-80,look=(0,.4,1.55),face=E(sf),R=sR or H((.22,.36,.16),(.2,.6,1),(0,1,0),4),L=FKN)
         for x,y in((-.42,-.58),(.40,-.58),(0,-.22)): A.plate((x,y,TZ))
     return f
+def justavisit(s):
+    """the Chief, tied up, at the table between the two of them"""
+    HM.room(s,2,table=0,jar=GUNJ,night=1); HO.table((0,-.45)); tied(s,(.05,.42),26,'talk',look=(.9,-.6,1.5)); HM.chairsit(s,'w','salandra',(-.98,-.30),74,look=(0,.4,1.45),face=E('half'),R=FKN,L=FKN); HM.chairsit(s,'s','husband',(1.02,-.30),-74,look=(0,.4,1.5),face=E('calm'),R=FKN,L=FKN)
+    for x,y in((-.42,-.48),(.40,-.48),(.02,-.14)): A.plate((x,y,TZ))
 # 25 to 32 the evening: they sit face to face
 def facing(wf='calm',sf='sad',wl=None,sl=None,lean=4,gap=.62,hat=1,**k):
     def f(s):
@@ -240,7 +242,7 @@ def cops(kind='dance'):
         T.street((0,0),lid=0,hole_=0,signs=(),dash=1,houses=0); [T.house(x,x+w,h,i%2,'ps%d'%i,i,None) for i,(x,w,h) in enumerate(((-17,8,9.),(-9,5.8,10.4),(-3.2,6.4,8.6),(3.2,5.6,10.),(8.8,8,9.2)))]; cube((0,5.38,3.18),(5.6,.30,.80),'PkK','pboard',bevel=.02); words('POLICE',(0,5.21,3.18),.62,'LtW')
         if kind=='dance':
             c=NO.cruiser(); c.root.matrix_world=Tr((.2,2.0,0))@Rz(90)
-            for k,n,x,y,yaw,w in(('k1','cop',-1.30,-.65,100,.8),('k2','hecop',.15,-.85,100,-.6),('k3','cop',1.60,-.65,100,.8)): twerk(s,k,n,(x,y),yaw,w,look=(x+2,-7,1.2))
+            for k,n,x,y,yaw,w in(('k1','cop',-1.30,-.65,100,.8),('k2','hecop',.15,-.85,100,-.6),('k3','cop3',1.60,-.65,100,.8)): twerk(s,k,n,(x,y),yaw,w,look=(x+2,-7,1.2))
         else:
             who(s,'k1','cop',(-1.4,4.35),84,look=(4,4.3,1.6),R=REST,L=REST,clip='37_01',t0=.62); who(s,'k2','hecop',(1.3,4.25),-84,look=(-4,4.3,1.6),R=REST,L=REST,clip='37_01',t0=2.15)
             T.sign((3.0,3.45),('NOT','OUR','BLOCK'),name='sb1'); burg(s,0,(4.3,4.3),84); tvset(Tr((4.72,4.25,1.12))@Rz(84)); burg(s,1,(5.9,4.6),84); lamp_(Tr((6.3,4.55,1.15))@Ry(14))
@@ -267,7 +269,7 @@ def flycarts(s):
     for i,(x,y,t,k) in enumerate(CR): s.PT['hit%d'%i]=(x+.2,y-2.0,1.0)
     blow(36)
 def handgun(s):
-    import shrimp as S; lotbase(s); who(s,'w','salandra',(2.6,-3.6),70,look=(3.6,-3.6,1.55),face='stern',R=H((.02,.50,.06),(0,1,.1),(0,0,1),14),L=REST); who(s,'s','shrimp',(3.75,-3.55),-68,look=(3.0,-3.7,1.25),face='calm',tail=False,R=REST,L=HIP); G=s.A['w'].grip('Right',0).translation; g=S.revolver(); g.matrix_world=Tr(G+V((.05,-.02,.07)))@Rz(88)@Rx(34)@Matrix.Scale(1.25,4); s.PT['given']=tuple(G)
+    import revolver as RV; lotbase(s); who(s,'w','salandra',(2.6,-3.6),70,look=(3.6,-3.6,1.55),face='stern',R=H((.02,.50,.06),(0,1,.1),(0,0,1),14),L=REST); who(s,'s','shrimp',(3.75,-3.55),-68,look=(3.0,-3.7,1.25),face='calm',tail=False,R=REST,L=HIP); G=s.A['w'].grip('Right',0).translation; g=RV.revolver(0); g.matrix_world=Tr(G+V((.05,-.02,.07)))@Rz(88)@Rx(34)@Matrix.Scale(1.25,4); s.PT['given']=tuple(G)
 def windhit(half=0):
     """the wind, and the red bullet in it. half: where it was hit it is noodles already"""
     def f(s):
@@ -292,8 +294,8 @@ def hands(s):
 # ================================================================== round 2 of Ken's notes (December 31, 2026)
 def ghost(s,k='s'):
     """the outline of the gun that is not in his hand: 110 places round its shape, for the dotted line that letters.py draws"""
-    import shrimp as S,cv2
-    g=S.revolver(); g.matrix_world=S.gun_matrix(s.A[k],0); bpy.context.view_layer.update(); Mi=g.matrix_world.inverted(); im=np.zeros((900,900),np.uint8); q=lambda p:(int(450+p.y*1400),int(450-p.z*1400)); xs=[]
+    import shrimp as S,revolver as RV,cv2
+    g=RV.revolver(0); g.matrix_world=S.gun_matrix(s.A[k],0); bpy.context.view_layer.update(); Mi=g.matrix_world.inverted(); im=np.zeros((900,900),np.uint8); q=lambda p:(int(450+p.y*1400),int(450-p.z*1400)); xs=[]
     for o in [g,*g.children_recursive]:
         if o.type!='MESH': continue
         X=Mi@o.matrix_world; P=[X@v.co for v in o.data.vertices]; xs+=[p.x for p in P]; [cv2.fillConvexPoly(im,cv2.convexHull(np.array([q(P[i]) for i in f.vertices],np.int32)),255) for f in o.data.polygons]; o.hide_render=True; o.hide_viewport=True
@@ -330,8 +332,13 @@ def carview(s): CO.dashgun(); s.PT['cargun']=CO.DASHGUN
 def comehome(s): HM.room(s,0,jar=0,hat=1,door_=-105); h_(s,(.55,1.72),-24,(-.7,-.6,1.5),'smile',tail=False,R=REST,L=H((.10,.30,-.30),(-.6,.8,.1),(0,0,1),20)); CO.bag(held(s,'s','Left',(.10,-.08,-.12)),.8); w_(s,(-1.05,-.10),128,(.5,1.6,1.5),'smile',**CLASP)
 def morning(s): HM.room(s,table=0); h_(s,(.0,-.2),4,(.0,-5,1.7),'stern',R=H((.16,.34,.24),(0,.1,1),(-1,0,0),62),L=HIP); dust(s,tilt=0)
 def climbing(s):
-    """one leg over the window sill"""
-    HM.room(s,0,table=0,jar=GUNJ); who(s,'q','burglar1',(-2.66,2.50),10,look=(-2.2,-1.5,1.2),face='sly',lean=(34,0),R=W((-3.02,2.02,1.08),(0,-1,0),(0,0,-1),20),L=W((-2.28,2.02,1.08),(0,-1,0),(0,0,-1),20))
+    """half through the window, seen from the room"""
+    HM.room(s,0,table=0,jar=GUNJ); crawl(s,mate=0)
+def climbing2(s): HM.room(s,0,table=0,jar=GUNJ); crawl(s)
+def crawl(s,mate=1,face='sly'):
+    """he is on his way in: the hips on the window sill, one leg still in the street, both hands on the cabinet side of it. Nobody stands in the kitchen yet. mate: the next one waits outside"""
+    x=(HM.WX[0]+HM.WX[1])/2; M=Tr((x,2.20,0)); s.sit('q','burglar1',M,0.,y=.10,z=1.02,pelvis=(52,0,0),spine=14,knee=.30,feet=((.22,-.34,.50),(.10,.62,.42)),look=(-1.2,-1.6,1.35),w=.9,face=E(face),R=W((x-.34,1.72,.98),(0,-1,-.2),(0,0,-1),16),L=W((x+.34,1.74,.98),(0,-1,-.2),(0,0,-1),16))
+    if mate: who(s,'b','burglar0',(x+.62,3.25),-8,look=(-1.2,-1.6,1.4),R=REST,L=REST)
 def table3(s,at,**k): A.courses((*at,TZ),**k)
 def later(s,look=(0,-2,1.3),face='smile'):
     """the Chief, still tied up, at the table behind them"""
@@ -352,23 +359,27 @@ def onecart(he=None,front=0,cars=1):
         if cars: LO.parked(which=(-1,-2,-3),row2=0)
         if he: he(s,y)
     return f
+def shaking(s):
+    """the cart trembles: its own wires a second and a third time, a little to each side"""
+    onecart()(s); y=LINE-.10
+    for i,(dx,dz,r) in enumerate(((-.045,.016,-1.6),(.045,.020,1.6))):
+        e=LO.cart((LO.CX+dx,y),0); e.matrix_world=Tr((LO.CX+dx,y,dz))@Ry(r)
+        for c in e.children: c.name='ghostcart'; c.data=c.data.copy(); c.data.materials.clear(); c.data.materials.append(PK.m('LtGhost'))
+    for k,q in dict(c0=(-.28,-.02,1.0),c1=(.28,-.02,1.0),c2=(-.24,.90,.90),c3=(.24,.90,.90),c4=(-.22,.05,.16),c5=(.22,.05,.16)).items(): s.PT[k]=(LO.CX+q[0],y+q[1],q[2])
 def squat(face='talk',look=(5.45,-2.4,.10),dx=0.,d=.78,hand=1):
     """down on his heels behind the cart"""
     def f(s,y): M=Tr((5.4+dx,y-d,0))@Rz(180); s.sit('s','shrimp',M,0,y=.12,z=.36,pelvis=(14,0,0),spine=26,knee=.35,feet=((.15,-.16,0),(.15,-.16,0)),look=look,face=E(face),R=W((5.4+.16,y-.03,1.0),(0,1,-.1),(0,0,-1),40) if hand else H((.12,.30,-.30),(-.2,1,0),(0,0,-1),20),L=H((.16,.30,-.30),(-.2,1,0),(0,0,-1),20))
     return f
 def martspag(s):
-    """all of the wind on all of the market, and it still has the shape of the market"""
-    import melt; LO.lot(); LO.parked(which=(-3,-1,2),row2=0); LO.corral(out=.15); LO.front(); rg=np.random.default_rng(5); Y=LO.FY; Wd=14.2; H_=6.3; S0,S1,T_=-7.2,7.2,10.8; u=np.linspace(0,1,44); B=[]
-    for i in range(3400):
-        x0=rg.uniform(-Wd,Wd); on_=S0<x0<S1; top=(T_ if on_ else H_)+rg.uniform(-.05,.12); y1=Y-(.62 if on_ else .30)-rg.uniform(0,.16); zb=rg.uniform(.1,top-1.2)
-        if abs(x0)<2.1: zb=max(zb,2.95+rg.uniform(0,.25))
-        a=.16; back=rg.uniform(.4,3.5); f=np.clip((u-a)/(1-a),0,1); z=np.where(u<a,top,top-(top-zb)*f); y=np.where(u<a,Y+back+(y1-Y-back)*u/a,y1); x=x0+.13*np.sin(u*rg.uniform(8,16)+i)+rg.uniform(-.25,.25)*f; x=np.clip(x,S0+.05,S1-.05) if on_ else x; y=np.where(on_&(z<4.1),y+.30,y); B.append(np.stack([x,y,z],1))
-    for i in range(700):      # along the edges, so that the box and the sign on it are easy to see
-        e=i%4; j=.10; t=u*rg.uniform(1.,3.); w=lambda c:c+rg.uniform(-j,j)+.05*np.sin(u*20+i)
-        if e==0: x0=rg.uniform(S0,S1-3); B.append(np.stack([x0+t,np.full(44,Y-.70)+w(0),w(T_)],1))
-        elif e==1: x0=rg.uniform(-Wd,Wd-3); B.append(np.stack([x0+t,w(Y-.40),w(H_)],1)) if not S0-3<x0<S1 else None
-        else: sx=(S0,S1,-Wd,Wd)[(i//4)%4]; hi=T_ if (i//4)%4<2 else H_; B.append(np.stack([w(sx),w(Y-.6),hi-t*(1. if hi==T_ else 1.6)],1))
-    melt.tubes(B,.075)
-    for t,z,k in(('OPEN 24 HOURS A DAY',9.55,1.22),('EXTREME',7.05,2.62),('BIG MARKET',4.85,1.62)): words(t,(0,Y-1.10,z),k,'PkInkR' if z>9 else 'PkInk')
-    for x,y,R_,h,n in((-9,11.4,3.0,1.2,420),(8.5,11.4,3.0,1.3,420)): PK.pile((x,y),R_,h,n,.075,7,seed=int(x+20))
-    who(s,'w','salandra',(1.4,-6.6),172,look=(1.4,14,6),face='wide',**CLASP); who(s,'s','shrimp',(2.35,-6.5),180,look=(1.4,14,6),face='calm',tail=False,R=H((.22,.06,-.30),(0,.4,-1),(-1,0,0),60)); s.shoot('s')
+    """all of the wind, on top of the market: one giant heap of spaghetti on its roof, and the store under it still to be seen, sign and all"""
+    import melt; LO.lot(); LO.parked(which=(-3,-1,2),row2=0); LO.corral(out=.15); LO.front(); rg=np.random.default_rng(5); Y=LO.FY; u=np.linspace(0,1,60); B=[]; RX,RY,Z0,HH=19.5,9.,6.2,23.; C_=(0.,Y+9.6)
+    def skin(a,r):      # the heap: r 0 on its top .. 1 at its foot
+        k=1+.07*np.sin(a*3+1)+.05*np.sin(a*5+.4); return np.stack([C_[0]+RX*k*r*np.cos(a),C_[1]+RY*k*r*np.sin(a),Z0+HH*(1-r**1.9)*(1+.05*np.sin(a*4+r*7))],-1)
+    for i in range(1700):      # noodles that lie round and over it, in loops
+        a0=rg.uniform(0,2*pi); r0=rg.uniform(0,1)**.55; c=rg.uniform(1.0,3.0); th=rg.uniform(0,6.3)+u*rg.uniform(3.5,8.)*rg.choice([-1,1]); d=(u-.5)*rg.uniform(0,5.); q=rg.uniform(0,6.3)
+        a=a0+(c*np.cos(th)+d*np.cos(q))/(RX*max(.22,r0)); r=np.clip(np.abs(r0+(c*.8*np.sin(th)+d*np.sin(q))/RX),.01,1.02); P=skin(a,r); P[:,2]+=.22*np.sin(u*9+i)+rg.uniform(-.3,.4); B.append(P)
+    for i in range(330):      # and over the edge of the roof, on both sides of the sign and behind it
+        x0=rg.uniform(-17.5,17.5); on_=abs(x0)<7.6; l=rg.uniform(.8,4.6) if not on_ else rg.uniform(.0,.15); zt=10.95 if on_ else 6.4; f=np.clip((u-.45)/.55,0,1); y=np.where(u<.45,Y+4-(4.9 if on_ else 4.5)*u/.45,Y-.9+.0*u); z=np.where(u<.45,zt+1.6*(1-u/.45)+.25*np.sin(u*9+i),zt+.25-(l+.3)*f**1.1); B.append(np.stack([x0+.55*np.sin(u*rg.uniform(7,13)+i)+rg.uniform(-.9,.9)*u,y,z],1))
+    melt.tubes(B,.21); cube((0,C_[1]+1.2,9.5),(26,9,8),'PkK','runner_core',bevel=1.5)
+    for q in[tuple(skin(a,r_)+np.array([0,0,-.9])) for a,r_ in((-1.95,.72),(-1.1,.66),(-1.75,.42),(-1.2,.30),(-2.35,.50),(-.75,.82),(-1.6,.08),(-2.5,.84))]: ball(q,2.5,'Beef','bigmeat')
+    who(s,'w','salandra',(1.75,-11.6),172,look=(1.4,14,9),face='wide',**CLASP); who(s,'s','shrimp',(2.95,-11.5),180,look=(1.4,14,9),face='calm',tail=False,R=H((.22,.06,-.30),(0,.4,-1),(-1,0,0),60)); s.shoot('s')

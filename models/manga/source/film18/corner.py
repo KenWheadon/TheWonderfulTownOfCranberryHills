@@ -106,15 +106,15 @@ def gunseat(gun=1):
     cube((0,.0,.48),(4.4,.10,.60),'LtCar0','side',bevel=.03); rods([((-X,0,.78),(-X+.36,.0,1.44),.05),((X,0,.78),(X-.05,.0,1.44),.05),((-X+.36,0,1.44),(X-.05,0,1.44),.05)],'LtCar0','wframe',12); cube((X-.28,-.07,.62),(.20,.04,.05),'PkS','chandle',bevel=.01)
     cube((.10,.42,.66),(1.05,.62,.18),'PkG','seat',bevel=.06); cube((.64,.42,1.05),(.18,.60,.80),'PkG','seat',rot=(0,math.radians(12),0),bevel=.06); cube((0,1.35,.80),(2.6,.06,.9),'LtCarW','far',bevel=0); rods([((-X+.3,1.32,1.2),(-X+.5,1.32,1.5),.04)],'LtCar0','wframe',8)
     if gun:
-        import shrimp as S; g=S.revolver(); g.name='seatgun'; g.matrix_world=Tr((.05,.30,.80))@Rz(-62)@Ry(80)@Matrix.Scale(1.7,4); return g
+        import revolver as RV; g=RV.revolver(0); g.name='seatgun'; g.matrix_world=Tr((.05,.30,.80))@Rz(-62)@Ry(80)@Matrix.Scale(1.7,4); return g
 DASHGUN=(-.10,-.86,.93)
 def dashgun():
     """what he sees through the front window of the shop: his car, nose to us, and the gun on the dashboard"""
     seats(); [o.__setattr__('hide_render',True) for o in bpy.data.objects if o.name.split('.')[0] in('wheel',)]
-    import shrimp as S; cube((0,-1.62,.42),(1.66,1.30,.42),'LtCar0','bonnet',bevel=.10); cube((0,-2.28,.24),(1.74,.16,.40),'LtCar0','nose',bevel=.05); cube((0,-2.37,.32),(.86,.05,.18),'PkK','grille',bevel=.01); cube((0,-2.38,.04),(1.80,.16,.14),'PkS','bumper',bevel=.04)
+    import revolver as RV; cube((0,-1.62,.42),(1.66,1.30,.42),'LtCar0','bonnet',bevel=.10); cube((0,-2.28,.24),(1.74,.16,.40),'LtCar0','nose',bevel=.05); cube((0,-2.37,.32),(.86,.05,.18),'PkK','grille',bevel=.01); cube((0,-2.38,.04),(1.80,.16,.14),'PkS','bumper',bevel=.04)
     for sx in(-1,1): ball((sx*.64,-2.34,.34),(.17,.08,.13),'PkPaper','hlamp'); rods([((sx*.70,-1.9,-.27),(sx*.92,-1.9,-.27),.33)],'PkK','fwheel',28)
     cube((0,-.88,.79),(1.60,.42,.06),'PkPaper','dashtop',bevel=.01)
-    g=S.revolver(); g.name='dashgun'; g.matrix_world=Tr(DASHGUN)@Rz(-90)@Ry(0)@Matrix.Scale(2.3,4)
+    g=RV.revolver(0); g.name='dashgun'; g.matrix_world=Tr(DASHGUN)@Rz(-90)@Ry(0)@Matrix.Scale(2.6,4)
     X,Z0,Z1,y=1.18,.02,1.62,-3.1      # the shop's window frame, dark, close to us
     for c,sz in(((0,y,Z1+1.0),(6,.12,2.0)),((0,y,Z0-1.0),(6,.12,2.0)),((-X-1.5,y,.8),(3.0,.12,4)),((X+1.5,y,.8),(3.0,.12,4))): cube(c,sz,'PkK','shopwin',bevel=0)
     return g

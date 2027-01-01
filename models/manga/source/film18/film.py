@@ -45,14 +45,15 @@ class Set:
                 for kb in ob.data.shape_keys.key_blocks[1:]: kb.slider_min=-1; kb.slider_max=2; kb.value=face.get(kb.name,0)
         return a
     def make(s,who):
-        """who: shrimp (as always), husband (no hat, an apron), bare (no hat, no apron), salandra, chief, burglar0 to 2, vendor, daniel, or anybody from park.PEOPLE"""
+        """who: shrimp (as always), husband (no hat, an apron), bare (no hat, no apron), salandra, chief, burglar0 to 6, vendor, daniel, or anybody from park.PEOPLE"""
         import shrimp as S,opinion as O
         if who=='shrimp': return S.shrimp()
         if who in('bare','bare2'): return S.shrimp(hat=False)
         if who=='husband': import look18 as LK; return LK.husband()
         if who=='salandra': return O.salandra()
         if who=='chief': import eel; return eel.eel()
-        if who[:7]=='burglar': import hunt; return hunt.burglar(int(who[7:]))
+        if who[:7]=='burglar': import look18 as LK; return LK.burglar(int(who[7:]))
+        if who=='cop3': import look18 as LK; return LK.cop3()
         if who=='vendor': return O.vendor()
         if who=='deb': import corner; return corner.deb()
         if who=='cop': import uniform; return uniform.cop()
@@ -91,9 +92,8 @@ class Set:
     def shoot(s,k,black=False,open_=False):
         """the revolver in this person's right hand. black: the frogs' own, which must never be taken for his"""
         import shrimp as S_
-        g=S_.revolver(open_); M=S_.gun_matrix(s.A[k],0)
-        if open_: g,c=g; c.matrix_world=M@Matrix.Translation((.050,-.066,.046)); s.cyl=c.matrix_world.copy()
-        g.matrix_world=M; s.gunM=M; s.gunO=g; s.PT['gun']=tuple(M@S_.MUZZLE); s.PT['aim']=tuple(M@(S_.MUZZLE+V((0,-1.,0)))); return g
+        import revolver as RV      # the book's seven-shot revolver, ../film/revolver.py
+        g=RV.revolver(1. if open_ else 0.); M=S_.gun_matrix(s.A[k],0); g.matrix_world=M; s.gunM=M; s.gunO=g; z=V(RV.MUZZLE); s.PT['gun']=tuple(M@z); s.PT['aim']=tuple(M@(z+V((0,-1.,0)))); return g
     # ------------------------------------------------ light
     def lamp(s,at,to,watts,size=1.,col=(1,1,1)):
         l=bpy.data.lights.new('Key','AREA'); l.energy=watts; l.size=size; l.color=col; o=bpy.data.objects.new('Key',l); s.sc.collection.objects.link(o); o.location=at; o.rotation_euler=(V(to)-V(at)).to_track_quat('-Z','Y').to_euler(); return o

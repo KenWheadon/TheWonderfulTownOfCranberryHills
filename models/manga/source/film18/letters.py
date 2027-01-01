@@ -129,6 +129,22 @@ def label(at,t,key,size=58):
         C.caption((at[0]*w,at[1]*h),t,size=size)
     return('fn',f)
 def TICK_(key): return('fn',lambda C,w,h,PT:C.ticks(PT[key][:2],70,120,14,fill=K,wd=8) if key in PT else None)
+def shiver(C,w,h,PT):
+    """the cart shakes: short curves on both sides of it"""
+    q=[PT[k][:2] for k in('c0','c1','c2','c3','c4','c5') if k in PT]
+    if not q: return
+    x0,x1=min(x for x,_ in q),max(x for x,_ in q); ya,yb=min(y for _,y in q),max(y for _,y in q)
+    for X,Y,s in((x1,ya+.10*h,1),(x1,ya+.32*h,1)):
+        for d in(56,100,144):
+            c=[((X+s*(d+26*math.cos(a)))*C.k,(Y+86*math.sin(a))*C.k) for a in[-1.1+2.2*i/10 for i in range(11)]]
+            for col,g in((Wh,24),(K,10)): C.d.line(c,fill=col,width=int(g*C.k),joint='curve')
+def gone(C,w,h,PT):
+    """the way his hat went: strokes from his head up to it"""
+    if 'hat' not in PT or 's' not in PT: return
+    (x,y),(X,Y)=PT['s'][:2],PT['hat'][:2]; y-=.10*h; D=math.hypot(X-x,Y-y) or 1; c,q=(X-x)/D,(Y-y)/D
+    for i,(a,b_) in enumerate(((.18,.62),(.05,.70),(.22,.60))):
+        o=(i-1)*52; P=[((x+c*D*u-q*o)*C.k,(y+q*D*u+c*o)*C.k) for u in(a,b_)]
+        for col,g in((Wh,30),(K,12)): C.d.line(P,fill=col,width=int(g*C.k))
 def witness(C,w,h,PT):
     """what he says, big, along the bottom"""
     C.text((w/2,h*.885),'A WITNESS.','talk',190,Wh,stroke=26,sfill=K)
@@ -170,30 +186,30 @@ L={
 '12b':[SAY((.72,.20),'WHAT TOOK\nSO LONG?','w',62)],
 '12c':[SAY((.27,.22),'THERE WERE JUST\nSO MANY CRIMES.','s',56),b((.22,.74),'EVERYWHERE\nI WENT.',None,size=56)],
 '13a':[SAY((.42,.88),'YOU HAVE TO FIND A WAY TO STOP.','w',58)],
-'13b':[SAY((.78,.30),'I WILL.\nFOR YOU.','s',66)],
-'14a':[cap((.05,.05),'I GAVE THE DIRTY DISHES\nA CLEAN RECORD.',size=44)],
-'14b':[cap((.06,.80),'I UNCOVERED THE WRINKLE\nTHE SHIRT WAS HIDING.',size=44)],
-'14c':[cap((.03,.82),'AND NOT EVEN THE DUST COULD GET PAST ME.',size=54)],
+'13b':[SAY((.85,.27),'I WILL.\nFOR YOU.','s',66)],
+'14a':[cap((.04,.05),'I GAVE THE DISHES\nA CLEAN RECORD.',size=44)],
+'14b':[cap((.06,.05),'I UNCOVERED THE WRINKLE\nHIDING IN THE SHIRT.',size=44)],
+'14c':[cap((.03,.80),'AND NOT EVEN THE DUST COULD GET PAST ME.',size=54)],
 '15a':[SAY((.30,.13),"IT'S PERFECT.",'w',62)],
-'15b':[fx((.50,.30),'HUP! HUP!',120,rot=-3,fill=Wh,edge=K)],
+'15b':[fx((.50,.17),'HUP! HUP!',120,rot=-3,fill=Wh,edge=K)],
 '15c':[SAY((.27,.13),'SHRIMP, THE NEIGHBORS\nARE BEING ROBBED.','w',54),SAY((.79,.84),"THAT'S NICE, DEAR.\nMORE GRAVY?",'s',54)],
-'16a':[DARK((.03,.80),'THE NEXT DAY.',50),SAY((.50,.12),'700 CRIMES ALREADY, SHRIMP.','c',56)],
+'16a':[DARK((.03,.05),'THE NEXT DAY.',50),SAY((.63,.15),'700 CRIMES ALREADY, SHRIMP.','c',54)],
 '16b':[SAY((.76,.28),"WE'VE SOLVED NONE.\nI COULD REALLY\nUSE YOUR HELP.",'c',54)],
 '16c':[SAY((.25,.30),'FEEL FREE TO COME IN,\nCHIEF, BUT LEAVE THAT\nCRIME STUFF AT THE DOOR.','s',46)],
 '17a':[SAY((.72,.24),"WE DON'T SAY\nTHE C WORD IN THIS\nHOUSE ANYMORE.",'w',54)],
 '17b':[SAY((.78,.24),'CRIME?','c',70)],
 '17c':[SAY((.64,.14),'NO. COOKIES.','w',66)],
 '18a':[],
-'18b':[YELL((.60,.15),"THEY'RE\nROBBING US.",'w',58)],
+'18b':[YELL((.52,.16),"THEY'RE\nROBBING US.",'w',50)],
 '18c':[SAY((.46,.14),'MORE PEOPLE TO\nSHARE THE FOOD WITH.','s',46)],
 '19a':[],
-'20a':[DARK((.075,.065),'NEXT WEEK.',70),YELL((.34,.21),"THEY'RE ROBBING\nUS AGAIN.",'w',84,tail=.93),SAY((.70,.33),"THEY'RE JUST\nREPURPOSING.",'s',84)],
+'20a':[DARK((.075,.065),'NEXT WEEK.',70),YELL((.36,.18),"THEY'RE ROBBING\nUS AGAIN.",'w',74,tail=.90),SAY((.74,.305),"THEY'RE JUST\nREPURPOSING.",'s',84)],
 '21b':[YELL((.50,.15),'SHRIMP, THIS HAS\nGONE TOO FAR.','w',66)],
-'21c':[SAY((.62,.12),'TOO FAR?','s',60),b((.62,.29),'THE ONLY CRIME I SEE IS\nTHE DISHES NEEDING TO BE DONE.',None,size=50)],
+'21c':[SAY((.56,.15),'SORRY, SALANDRA.\nTHERE ARE DISHES THAT\nNEED TO BE DONE.','s',56)],
 '22a':[DARK((.075,.065),'THAT EVENING.',70),YELL((.46,.20),'I KIDNAPPED\nYOUR BOSS.','w',108)],
 '23a':[SAY((.72,.20),"IT'S TRUE. SHE DID.",'c',62)],
-'23b':[SAY((.62,.11),'ONE MORE FOR DINNER.','s',64)],
-'24a':[SAY((.50,.11),'THIS IS JUST A VISIT WITH A FRIEND.','c',56),fx((.17,.34),'HA HA HA!',130,rot=-8,fill=Wh,edge=K),fx((.83,.30),'HA HA!',120,rot=7,fill=Wh,edge=K)],
+'23b':[SAY((.50,.13),'THIS IS JUST A VISIT\nWITH A FRIEND.','c',64)],
+'24a':[fx((.21,.15),'HA HA HA!',150,rot=-8,fill=Wh,edge=K),fx((.80,.14),'HA HA!',150,rot=7,fill=Wh,edge=K),fx((.50,.10),'HA!',130,rot=-3,fill=Wh,edge=K)],
 '24b':[SAY((.68,.16),"YOU'RE A GREAT HUSBAND,\nYOU KNOW THAT?",'w',58)],
 '25b':[SAY((.26,.18),'THANK YOU.','s',66)],
 '25c':[SAY((.72,.18),"BUT YOU'RE A\nGREATER DETECTIVE.",'w',62)],
@@ -201,12 +217,12 @@ L={
 '26b':[SAY((.21,.16),"I SAW CRIME THAT\nWASN'T THERE.",'s',58)],
 '26c':[SAY((.52,.13),'WHAT KIND OF DETECTIVE DOES THAT?','s',58)],
 '27a':[SAY((.50,.14),'BUT YOU SAW A LOT OF CRIME THAT WAS.','w',52)],
-'27b':[SAY((.73,.26),"REMEMBER, YOU'RE THE\nREASON CRIME\nDOESN'T PILE UP.",'w',54)],
+'27b':[SAY((.73,.26),"REMEMBER, YOU'RE THE\nREASON THIS CITY\nCAN SLEEP.",'w',54)],
 '27c':[bounce('hipk1','hipk2','hipk3'),cap((.03,.05),'OUR POLICE OFFICERS ONLY KNOW\nHOW TO DANCE AGAINST CRIME.',size=54)],
 '28a':[cap((.03,.06),'AND THEY ONLY PATROL TWO BLOCKS\nAROUND THEIR PRECINCT.',size=56)],
 '28b':[SAY((.60,.13),"YOU'RE THE ONLY THING THAT KEEPS\nTHE REST OF THE CITY SANE.",'w',54)],
-'29a':[tear(-.06,-.055,58),SAY((.50,.13),'BUT THE CART. HE RETURNED\nTHE CART, SALANDRA,\nAND I SHOT HIM ANYWAY.','s',78)],
-'30a':[SAY((.46,.13),'BUT YOU SAID THE CART WAS OUT.','w',60)],
+'29a':[tear(-.06,-.055,58),SAY((.50,.13),'BUT HE RETURNED\nTHE CART, SALANDRA,\nAND I SHOT HIM ANYWAY.','s',78)],
+'30a':[SAY((.46,.13),'BUT THE CART WAS OUT.','w',60)],
 '30b':[SAY((.70,.86),'SO WHO TOOK IT OUT?','w',68)],
 '31a':[RUSH((.5,.45),700,2600,90,fill=K),SAY((.50,.93),'OH MY GOD.','s',110)],
 '32a':[SAY((.32,.13),'YOUR HAT, DEAR.','w',104)],
@@ -220,20 +236,20 @@ L={
 '36c':[SAY((.70,.86),'UH. SO, NOTHING.','s',66)],
 '37a':[SAY((.70,.13),'SIX INCHES OUT.','s',58)],
 '37b':[SAY((.76,.24),'WHO DID THIS\nTO YOU?','s',56)],
-'37c':[SQ(.20,.24,150,-6),TICK_('wh1'),b((.78,.82),"IT'S SCARED.",None,size=62)],
+'37c':[('fn',shiver),SQ(.18,.16,140,-7),SQ(.17,.50,150,5),SQ(.17,.84,140,-4),b((.80,.84),"IT'S SCARED.",None,size=62)],
 '38a':[SAY((.24,.11),'NO ONE ELSE AROUND.','s',54),b((.76,.13),'NO FOOTPRINTS.\nNO FINGERPRINTS.',None,size=54)],
 '38b':[('fn',lick),fx((.17,.70),'SLURP',160,rot=-8,fill=Wh,edge=K)],
 '38c':[wind(4,5,.10,.60,a=.04),SAY((.72,.86),"SOMEBODY'S BREATHING.",'s',58)],
 '39a':[wind(5,3,.08,.75,a=.05),fx((.20,.76),'FLOOSH',130,rot=-5,fill=Wh,edge=K)],
 '39b':[SAY((.73,.82),'HMM. COULD IT BE...','s',62),wind(3,8,.05,.40,a=.04)],
-'39c':[wind(4,4,.04,.42,a=.03),fx((.52,.18),'WHOOSH!',360,rot=-5)],
+'39c':[wind(3,4,.42,.66,a=.03),('fn',gone),fx((.30,.15),'WHOOSH!',290,rot=-4)],
 '40a':[YELL((.20,.27),'IT TOOK\nYOUR HAT.','w',62),SQ(.88,.12,84,-8),SQ(.90,.62,90,5),SQ(.13,.70,84,-4),SQ(.36,.90,100,4)],
 '40b':[wind(7,6,.05,.75,a=.03),crash(('hit0',120),('hit1',130),('hit2',130),('hit3',120)),fx((.24,.17),'CRASH!',300,rot=-8),fx((.76,.11),'CRASH!',230,rot=6),fx((.70,.87),'CRASH!',260,rot=-4)],
 '41a':[SAY((.62,.13),'OH MY GOSH.\nIT WAS THE WIND.','s',58),wind(2,8,.03,.22,x0=.5)],
 '41b':[SAY((.29,.26),'IT MOVED THE CART\nAND LET ANOTHER MAN\nTAKE THE FALL.','s',52),b((.24,.80),'AND THAT...',None,size=58)],
-'41c':[SAY((.26,.14),'...IS A CRIME.','w',70)],
-'42a':[SAY((.36,.88),'YOU KNOW WHAT TO DO.','w',58)],
-'42b':[wind(5,11,.06,.55,x0=.40),YELL((.25,.21),'FREEZE!','s',84)],
+'41c':[SAY((.30,.84),'...IS A CRIME.','w',70)],
+'42a':[SAY((.33,.80),'YOU KNOW WHAT TO DO.','w',58)],
+'42b':[wind(5,11,.06,.50,x1=.62),YELL((.76,.20),'FREEZE!','s',84)],
 '42c':[wind(12,2,.05,.80,a=.07),b((.70,.88),"IT'S GETTING AWAY.",None,size=62)],
 '43a':[wind(5,7,.05,.40,a=.022),flash(230),fx((.42,.15),'BANG!',520,rot=-8)],
 '44a':[SAY((.62,.16),'MORE.','w',72)],
@@ -242,11 +258,11 @@ L={
 '44d':[flash(190),*bangs((.20,.12,230,-9),(.60,.13,270,5),(.21,.42,260,6),(.20,.80,250,-6))],
 '45a':[wind(4,3,.05,.98),trail_((.02,.62),(.30,.55),6,26),star(120,'hit'),fx((.76,.26),'PLIP.',140,rot=-4,fill=Wh,edge=K)],
 '45b':[fx((.30,.17),'SHLORP!',250,rot=-5)],
-'46a':[fx((.40,.10),'FLUMP!',380,rot=-4),SAY((.52,.90),'YOU DID IT. YOU DEFEATED THE WIND.','w',72,tail=.75)],
+'46a':[fx((.50,.085),'FLUMP!',380,rot=-4),SAY((.52,.90),'YOU DID IT. YOU DEFEATED THE WIND.','w',72,tail=.45)],
 '47a':[heart(.50,.50,.40)],
 '5d':[fx((.60,.15),'KA-CHING!',230,rot=-7)],
-'14d':[RUSH((.52,.42),520,2400,70,fill=K),DARK((.04,.07),'THE NEXT DAY.',50),cap((.44,.80),'I FOCUSED ALL MY ENERGY\nON THE CRIMES OF CLEANING.',size=52)],
-'18d':[jp((.10,.40),'ドサッ',130)],
+'14d':[RUSH((.52,.42),520,2400,70,fill=K),DARK((.04,.07),'THE NEXT DAY.',50),cap((.40,.68),'I FOCUSED ALL MY ENERGY\nON THE DIRTY HOUSE.',size=52)],
+'18d':[jp((.90,.44),'ドサッ',120)],
 }
 from trim import at as AT
 def cover(C): C.sfx(AT(1000,330),'HOUSE ARREST',332,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(AT(1000,585),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(AT(90,2620),'CHAPTER 18',size=74,dark=True)

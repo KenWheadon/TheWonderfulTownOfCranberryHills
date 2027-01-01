@@ -193,7 +193,7 @@ def make(g):
     for id,a,x0,y0 in late:          # figures that step out of their panel
         A=Image.open(D+id+'_a.png').resize(a.size,Image.LANCZOS); e=ImageDraw.Draw(A); sh.paste(INK if g['bg']=='white' else PAPER,(x0*S,y0*S),grow(A,8)); sh.paste(a,(x0*S,y0*S),A)
     for id,q in layout(g):           # bubbles may cross the borders
-        if os.path.exists(D+id+'.json'): x0,y0=P[id]['box']; w,h=P[id]['res']; PT={k:(v[0]/SC,v[1]/SC) for k,v in json.load(open(D+id+'.json'))['pt'].items()}; C=Pg(sh); C.rec=rec; C.quad=q if BOOK=='15' and not g['bleed'] else None; run(C,L.get(id,[]),w,h,PT,'over',x0,y0)
+        if os.path.exists(D+id+'.json'): x0,y0=P[id]['box']; w,h=P[id]['res']; PT={k:(v[0]/SC,v[1]/SC) for k,v in json.load(open(D+id+'.json'))['pt'].items()}; C=Pg(sh); C.rec=rec; C.quad=q if (BOOK=='15' or g.get('inside')) and not g['bleed'] else None; run(C,L.get(id,[]),w,h,PT,'over',x0,y0)
     C=Pg(sh); C.rec=rec
     if PRINT and not g['bleed']: n=str(trim.number(BOOK,g['name'])); w,h=C.size(n,'talk',34); C.keep('number',n,trim.NUM,(-w/2,-h/2,w/2,h/2),34); C.text(trim.NUM,n,'talk',34,PAPER if g['bg']=='black' else INK)
     elif not g['bleed']: C.text((PW/2,PH-40),str(int(g['name'])),'talk',34,PAPER if g['bg']=='black' else INK)

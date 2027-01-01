@@ -138,7 +138,7 @@ def ink(pid,save=True):
         cov=np.where(wear,np.where(Al<.050,1.,np.where(Al<.10,.55,np.where(Al<.22,.30,np.where(V<q[0]*.7,.18,0)))),cov); cov=np.where(sk&(Al<.19),np.maximum(cov,.30),cov); cov=np.where(sk&(Al<.022),1.,cov); cov=np.where(hr,np.where(Al<.055,1.,np.where(Al<.13,.55,.13)),cov)
         cov=np.where(M('Petal','Pearl','ArWhite','ArWater','PaperHat','SackRope','MustB','Mustard'),np.where(sh,.13,0.),cov); cov=np.where(M('ArGrey'),np.where(sh,.62,.34),cov); cov=np.where(M('ArPale','ArRope','SteelB'),np.where(sh,.24,.07),cov); cov=np.where(M('ArBlack','ArChip','SackInk','Beanie'),1.,cov); cov=np.where(M('ArCookie'),np.where(sh,.46,.24),cov); cov=np.where(M('ArLeaf'),.46,cov); cov=np.where(M('Sack')&~M('SackInk','SackRope'),np.where(sh,.34,.13),cov)
         for n,v in dict(HsPapA=.0,HsPapB=.10,HsWood=1.,HsFloor=.13,HsTrim=np.where(sh,.13,0.),HsCeil=.10,HsDoor=.62,HsCloth=np.where(sh,.18,0.),HsRugA=np.where(sh,.80,.62),HsRugB=np.where(sh,.13,0.),HsRugC=np.where(sh,.46,.34),HsCab=np.where(sh,.62,.46),HsGrass=.13,HsPath=0.,HsLeaf=.46,HsSteel=np.where(sh,.30,.08),HsVase=np.where(sh,.18,0.),HsMeat=np.where(sh,.46,.24),HsChina=0.).items(): cov=np.where(M(n),v,cov)      # chapter 16's house
-        cov=np.where(M('ChiefSuit'),np.where(V>q[2],.80,1.),cov)
+        cov=np.where(M('ChiefSuit'),np.where(V>q[2],.80,1.),cov); cov=np.where(M('LtGhost'),.26,cov)      # LtGhost: the cart that shakes, page 37
         for k_,v_ in p.get('flat',{}).items(): cov=np.where(M(k_),v_,cov)
     if BOOK=='15':      # the subway: pale tiles, pale train, black tunnel. Everything flat, so that people and crimes stand out
         Al=cv2.GaussianBlur(A,(0,0),max(.6,2.*SC)); sk=M('Skin','skin'); hr=M('hair','eyebrows'); sh=V<q[0]*.9; wear=M('outfit_male_casualsuit','outfit_female_casualsuit','outfit_male_elegantsuit','outfit_male_worksuit','outfit_female','outfit_wdg','outfit_toigo_female')
@@ -219,7 +219,7 @@ def ink(pid,save=True):
     if BOOK=='16': I&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((max(13,int(24*SC)),)*2))>0)
     if BOOK=='13':
         I&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((max(5,int(9*SC)),)*2))>0); fw=M('FlW')|M('FlR'); I&=~(cv2.erode(fw.astype(np.uint8),np.ones((3,3)))>0); I|=line(M('FlW')&(idm>0),1.4*lw,.13)
-    if BOOK in('17','18'): I&=~(cv2.dilate(M('PkInk','PkInkR','TagInk','LtW').astype(np.uint8),np.ones((max(7,int(29*SC)|1),)*2))>0); I&=~M('LtWire')&~(M('Bill')&~(ido>0))
+    if BOOK in('17','18'): I&=~(cv2.dilate(M('PkInk','PkInkR','TagInk','LtW').astype(np.uint8),np.ones((max(7,int(29*SC)|1),)*2))>0); I&=~M('LtWire','LtGhost')&~(M('Bill')&~(ido>0))
     if BOOK=='15':
         I&=~(cv2.dilate(M('PkInk','SackInk','CapInk').astype(np.uint8),np.ones((max(7,int(21*SC)),)*2))>0); fw=M('FlW')|M('FlR'); I&=~(cv2.erode(fw.astype(np.uint8),np.ones((3,3)))>0); I|=line(M('FlW')&(idm>0),1.4*lw,.13)
     if NC: I&=~(cv2.dilate(M('InkF','BagInk').astype(np.uint8),np.ones((5,5)))>0)&~(M('form','book')&~M('books'))
