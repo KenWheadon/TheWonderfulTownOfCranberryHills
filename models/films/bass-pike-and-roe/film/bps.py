@@ -17,6 +17,22 @@ def bk(n,x,y,z=0,yaw=0,s=1):
     M=T3(x,y,z,yaw)@Matrix.Scale(s,4)
     for o,m in BK[n]:o.matrix_world=M@m;o.hide_render=False
     return M
+# the same people moving (move_bps.py, spag_bps.py): a mesh per part and where its points are in every picture
+import numpy as np
+MV={};MVD={}
+for n in 'read evid line spag'.split():
+    if not os.path.exists(f'~/w/baked/mv/{n}.blend'):MV[n]=[];continue      # only before pts.py and spag_bps.py have run
+    with bpy.data.libraries.load(f'~/w/baked/mv/{n}.blend') as(a,b):nn=list(a.objects);b.objects=list(nn)
+    for o in b.objects:sc().objects.link(o);o.pass_index=1 if 'runner_spag' in o.name else 0
+    MV[n]=list(zip(b.objects,nn))
+def mv(n,t,x,y,z=0,yaw=0,s=1,hide=()):
+    """clip n at second t, standing at x,y,z"""
+    M=T3(x,y,z,yaw)@Matrix.Scale(s,4)
+    if n not in MVD:
+        MVD.clear();d=np.load(f'~/w/baked/mv/{n}.npz');MVD[n]={k:d[k] for k in d.files}
+    for o,nm in MV[n]:
+        A_=MVD[n][nm];f=min(len(A_)-1,max(0,round(t*FPS)));o.data.vertices.foreach_set('co',A_[f].ravel());o.data.update();o.matrix_world=M;o.hide_render=any(h in o.name for h in hide)
+    return M
 def T3(x,y,z,yaw=0,pitch=0,roll=0):return Matrix.Translation((x,y,z))@Matrix.Rotation(D2(yaw),4,'Z')@Matrix.Rotation(D2(pitch),4,'X')@Matrix.Rotation(D2(roll),4,'Y')
 # ---- paper that burns from a point: img, width, height, where it starts
 def burner(name,img,w,h,c,both=True):
@@ -86,11 +102,11 @@ star=emis(mat('star',color=(1,.9,.5)),(1,.72,.25),9);vs=[(0,0,0)]
 for i in range(18):a=math.pi*i/9;r_=.16 if i%2 else .05;vs.append((r_*math.cos(a),0,r_*math.sin(a)))
 STAR=new('star',vs,[(0,i+1,(i+1)%18+1) for i in range(18)],star)
 PSET=list(G.leaves.users_collection and [o for o in bpy.context.scene.objects if o.name.split('.')[0] in('leaves','pot','soil')])
-XTRA=[DV,EV,BAN,TORN,TIE,STAR]+[s[0] for s in SCR]+[o for L in ST_ for o in L]+ASH+[o for v in BK.values() for o,_ in v]
+XTRA=[DV,EV,BAN,TORN,TIE,STAR]+[s[0] for s in SCR]+[o for L in ST_ for o in L]+ASH+[o for v in BK.values() for o,_ in v]+[o for v in MV.values() for o,_ in v]
 DESK=[o for o in OFFICE if o.name.split('.')[0] in('dt','dp','dl','mon','m','ms','mb','mq') and o.type=='MESH' and abs((o.matrix_world@Vector(o.bound_box[0])).x)<1.0 and (o.matrix_world@Vector(o.bound_box[0])).y<0]
 HERO=(.95,.55);HB=(1.20,1.30);HY=-24         # where the next client waits, all through the film
 FZ=[None]
-def scene(t,mins=52,stacks=1,ashes=0,hero='read',ev=0,boss_=True,couple=False,fin=True,kart=False,dim=.78,at=HB):
+def scene(t,mins=52,stacks=1,ashes=0,hero='read',ev=0,boss_=True,couple=False,fin=True,kart=False,dim=.78,at=HB,yaw=HY):
     start(fire=1,dim=dim,cup=0,mins=mins,fin=fin,boss=boss_,dave=True);FZ[0]=None
     for o in XTRA+TRAY+PSET:o.hide_render=True
     for o in G.mon.children:o.hide_render=True
@@ -98,10 +114,10 @@ def scene(t,mins=52,stacks=1,ashes=0,hero='read',ev=0,boss_=True,couple=False,fi
     for o in bpy.context.scene.objects:
         if o.name.startswith('stk'):o.hide_render=True
     if stacks:[setattr(o,'hide_render',False) for L in ST_ for o in L]
-    if ashes:[setattr(o,'hide_render',False) for o in ASH]
+    for o in ASH:o.matrix_world=Matrix.Identity(4);o.hide_render=not ashes
     if hero:
-        M=bk(hero,*at,0,HY)
-        if hero in('read','peer'):EV.hide_render=False;EV.matrix_world=M@Matrix.Translation((0,-.40,1.46))@Matrix.Rotation(D2(90-8),4,'X');EVK(ev)
+        M=mv(*(hero if hero!='read' else ('read',t)),*at,0,yaw,hide=('revolver',) if hero[0]=='evid' and t<2.3 else ())
+        if 1:EV.hide_render=False;EV.matrix_world=M@Matrix.Translation((0,-.40,1.46))@Matrix.Rotation(D2(90-8),4,'X');EVK(ev)
         return M
 def rcam(loc,tgt,lens,roll=0,focus=None,fs=5,t=0,shake=0):
     cam(loc,tgt,lens,focus=focus,fs=fs,t=t,shake=shake);CAM.rotation_euler=(CAM.rotation_euler.to_matrix()@Matrix.Rotation(D2(roll),3,'Z')).to_euler()
@@ -121,18 +137,23 @@ def s_name(t):
             x=math.copysign(.75+abs(x)*.6,x);o.hide_render=False;o.location=(x*(.6+.7*v),-1.7+yy*v*1.1,1.5+z*v*.9-.5*u*u);o.rotation_euler=(ph+w*u,ph*2+w*.7*u,ph)
     burning(t,1,1.3);rcam((0,-4.25,1.74),(0,-1.9,1.48),21,roll=-5*min(1,max(0,u)*5),focus=(0,-2.3,1.5),fs=9,t=t)
 def s_offer(t):
-    scene(t,mins=52);a=ss(.0,.2,t);finup(t,0,.02,0,lean=16,look=(0,15))
-    for k,g in(('l',1),('r',-1)):FN.hand(k,(.42*g,-.52,1.36+.10*(1-a) if g>0 else 1.28+.10*(1-a)),d=(0,-1,-.1),curl=6,pole=(g,.5,-.2))
+    scene(t,mins=52);a=ss(.0,.2,t);finup(t,0,.02,0,lean=16-5*math.sin(math.pi*min(1,max(0,(t-1.02)/.30))),look=(0,15))
+    for k,g in(('l',1),('r',-1)):FN.hand(k,(.42*g,-.52,(1.36 if g>0 else 1.28)+.32*(1-a)+.16*math.sin(math.pi*min(1,max(0,(t-1.02)/.26)))),d=(0,-1,-.1),curl=6,pole=(g,.5,-.2))
     say='f2';FN.done(t,say,.05);burning(t,1,1.2);boss(t,x=-1.25,y=.75,yaw=32,look=(0,4),arms='clasp');rcam((.10,-1.95,1.36),(.06,0,1.40),20,roll=8,focus=(0,-.2,1.5),fs=9,t=t)
 def s_ash(t):
-    b=ss(.35,.75,t);scene(t,mins=53,stacks=t<.6,ashes=t>=.6);finup(t,0,.02,0,lean=14,look=(0,24))
+    b=ss(.35,.75,t);scene(t,mins=53,stacks=t<.74,ashes=t>=.45);finup(t,0,.02,0,lean=14,look=(0,24))
     for k,g in(('l',1),('r',-1)):FN.hand(k,(.42*g,-.52,(1.36 if g>0 else 1.28)-.42*b),d=(0,-1,-.1),curl=6,pole=(g,.5,-.2))
     FN.done(t,open=.15);burning(t,1,1.3);boss(t,x=-1.25,y=.75,yaw=32,look=(0,10),arms='clasp')
     FZ[0]=Vector((0,-.80,1.1))
-    for o in [o for L in ST_ for o in L]:o.pass_index=1
+    g_=ss(.28,.72,t);A_=Matrix.Translation((0,0,.752))@Matrix.Diagonal((1,1,max(.05,ss(.45,.8,t)),1))@Matrix.Translation((0,0,-.752))
+    for o in ASH:o.matrix_world=A_
+    for L in ST_:
+        for i,o in enumerate(L):
+            o.pass_index=1
+            if t<.74 and (i+1)/len(L)>1-g_:o.hide_render=True
     if .05<t<.95:
         for x,y,h_ in((-.42,-.62,.50),(.42,-.62,.58),(-.68,-.50,.30),(.70,-.55,.34)):
-            for j in range(4):fx('pfire',(x,y-.17,.78+h_*j/3),2.2*ss(.05,.3,t)*(1-ss(.7,.95,t)),None,w=.13)
+            for j in range(4):fx('pfire',(x,y-.17,.78+h_*(1-.8*g_)*j/3),2.2*ss(.05,.3,t)*(1-ss(.7,.95,t)),None,w=.13)
     rcam((0,-2.25,1.16),(0,-.2,1.24),24,roll=0,focus=(0,-.5,1.1),fs=9,t=t)
 DVC=Vector((-.52,-.46,1.34))
 def s_div(t):
@@ -144,33 +165,37 @@ def s_div(t):
     if .9<t<1.8:fx('pfire',DVC+up*(-.1+.2*k),1.2*ss(.9,1.1,t),None,w=.05+.08*k)
     burning(t,1,1.3);rcam((-.50,-2.35,1.46),(-.50,-.1,1.42),27,roll=-7,focus=DVC,fs=8,t=t)
 def s_print(t):
-    scene(t,mins=57,stacks=0,ashes=1);finup(t,0,-.14,0,lean=26,look=(0,22+8*ss(.0,.2,t)-8*ss(.9,1.1,t)));FN.hand('r',(-.22,-.86,1.24),d=(.35,-.85,-.45),curl=20,pole=(-1,.4,-.4));FN.hand('l',(.38,-.62,.82),d=(-.2,-1,-.1),curl=10);FN.done(t,'f5',.05,open=.6 if t>.95 else 0,gaze=(0,10));burning(t,1,1.3);boss(t,x=-1.25,y=.75,yaw=32,look=(0,4),arms='clasp');rcam((.05,-1.50,1.34),(.02,-.3,1.36),22,roll=6,focus=(0,-.5,1.4),fs=9,t=t)
-BANG=3.55
+    scene(t,mins=57,stacks=0,ashes=1);finup(t,0,-.14,0,lean=26,look=(0,22+8*ss(.0,.2,t)-8*ss(.9,1.1,t)));rc=ss(.62,.95,t)*(1-.7*ss(1.25,1.6,t));FN.hand('r',(-.24+.12*rc,-.80-.20*rc,1.27-.13*rc),d=(.35+.1*rc,-.85,-.45-.25*rc),curl=26-18*rc,pole=(-1,.4,-.4));FN.hand('l',(.38,-.62,.82),d=(-.2,-1,-.1),curl=10);FN.done(t,'f5',.05,open=.6 if t>.95 else 0,gaze=(0,10));burning(t,1,1.3);boss(t,x=-1.25,y=.75,yaw=32,look=(0,4),arms='clasp');rcam((.05,-1.50,1.34),(.02,-.3,1.36),22,roll=6,focus=(0,-.5,1.4),fs=9,t=t)
+BANG=3.55;SW=BANG+.04
+FLASH=bpy.data.objects.new('flash',bpy.data.lights.new('flash','POINT'));sc().objects.link(FLASH);FLASH.data.color=(1,.72,.38);FLASH.data.shadow_soft_size=.06;XTRA.append(FLASH)
 def s_evid(t):
-    h=ss(.75,1.55,t);d=ss(1.7,2.2,t);gone=t>2.15;aim=t>2.55;sp=t>BANG+.10;scene(t,mins=59,stacks=0,ashes=1,hero='aim' if aim else 'peer' if t>1.0 else 'read',ev=-.25+.66*h+.9*d,fin=not sp,boss_=False,at=HERO)
-    E=EV.matrix_world.copy() if not aim else None;c=Vector((.77,.17,1.46))
-    if aim or gone:EV.hide_render=True
-    if aim:bk('aim',*HERO,0,-78)
+    h=ss(.75,1.55,t);d=ss(1.7,2.2,t);gone=t>2.15;up=ss(2.45,2.80,t);sp=t>=SW;scene(t,mins=59,stacks=0,ashes=1,hero=('evid',t),ev=-.25+.66*h+.9*d,fin=not sp,boss_=False,at=HERO,yaw=HY+(-78-HY)*ss(2.16,2.62,t))
+    c=Vector((.77,.17,1.46))
+    if gone:EV.hide_render=True
     if not sp:
-        finup(t,-.28,.02,0,lean=6,look=(34,14),tw=26)
-        if not aim:FN.hand('l',c+Vector((-.22,-.10,.02)),d=(.8,.15,.2),curl=12,pole=(.4,-.6,-.9))
-        else:
-            for k,g in(('l',1),('r',-1)):FN.hand(k,(-.28+.34*g,-.40,1.46),d=(.1*g,-.1,1),curl=6,pole=(g,.3,-.7))
-        if t<2.5:FN.hand('r',(-.62,-.36,1.10),d=(-.3,-.8,.3),curl=10,pole=(-1,.4,-.6))
-        FN.done(t,'f6',.05,open=.55 if .75<t<1.2 else .25 if aim else 0);burning(t,1,1.1)
-        if .7<t<2.2:fx('pfire',c+Vector((0,-.03,.05)),1.1,None,w=.12)
-        if aim and t>=BANG:STAR.hide_render=False;STAR.location=(.13,.40,1.50)
-    else:pile(t,-.18,-.50,.752,.72)
-    rcam((.18,-2.45,1.44),(.18,0,1.33),31,focus=(.1,-.1,1.4),fs=8)
+        finup(t,-.28,.02,0,lean=6-4*up,look=(34,14),tw=26);L=lambda a,b,u:tuple(Vector(a).lerp(Vector(b),u));dn=ss(2.05,2.35,t)
+        FN.hand('l',L(L(c+Vector((-.22,-.10,.02)),(.20,-.36,1.22),dn),(.06,-.40,1.46),up),d=L((.8,.15,.2),(.1,-.1,1),up),curl=12-6*up,pole=L((.4,-.6,-.9),(1,.3,-.7),up))
+        FN.hand('r',L((-.62,-.36,1.10),(-.62,-.40,1.46),up),d=L((-.3,-.8,.3),(-.1,-.1,1),up),curl=10-4*up,pole=L((-1,.4,-.6),(-1,.3,-.7),up))
+        FN.done(t,'f6',.05,open=.55 if .75<t<1.2 else .35*up);burning(t,1,1.1)
+        if .7<t<2.2:fx('pfire',c+Vector((0,-.03,.05)),1.1*(1-ss(2.,2.2,t)),None,w=.12)
+    else:pile(t-SW,-.18,-.50,.752,.72)
+    mz=Vector((.13,.40,1.50))
+    if BANG<=t<BANG+.085:STAR.hide_render=False;STAR.matrix_world=Matrix.Translation(mz)@Matrix.Rotation(t*40,4,'Y')@Matrix.Scale(1.15 if t<BANG+.03 else .8,4);FLASH.hide_render=False;FLASH.location=mz+Vector((-.08,-.1,0));FLASH.data.energy=45 if t<BANG+.03 else 20
+    if BANG+.04<t<BANG+.9:fx('smoke',mz,.5*(1-ss(.3,.9,t-BANG)),None)
+    if BANG+.03<=t<BANG+.12:fx('spark',Vector((-.22,-.12,1.40)),1,None)
+    rcam((.18,-2.45,1.44),(.18,0,1.33),31,focus=(.1,-.1,1.4),fs=8,t=t,shake=.5*math.exp(-9*(t-BANG)) if t>=BANG else 0)
 def pile(t,x,y,z,s=.72,k=1.):
-    M=bk('pile',x,y,z,0,s);TIE.hide_render=False;TIE.matrix_world=Matrix.Translation((x+.02,y-.19*s/.72,z+.33*s))@Matrix.Rotation(-1.1,4,'Z')@Matrix.Rotation(.62,4,'Y')@Matrix.Scale(1.35,4);top=Vector((x,y,z+.30*s));FZ[0]=top
+    mv('spag',t,x,y,z,0,s);top0=Vector((x,y,z+.30*s));k_=ss(.28,.80,t);top=Vector((-.17,-.12,1.56)).lerp(top0,k_);FZ[0]=top;TIE.hide_render=False
+    u=min(max(0,t-.06),.90);w=u/.90;rest=Vector((x+.02,y-.19*s/.72,z+.33*s));p0=Vector((-.17,-.24,1.40));v0=(rest.z-p0.z+4.9*.81)/.90;p=p0.lerp(rest,w);p.z=p0.z+v0*u-4.9*u*u
+    if t>.96:p.z+=.03*abs(math.sin((t-.96)*13))*math.exp(-9*(t-.96))
+    TIE.matrix_world=Matrix.Translation(p)@Matrix.Rotation(-1.1+(1-w)*5,4,'Z')@Matrix.Rotation(.62+(1-w)*7.5,4,'Y')@Matrix.Scale(1.35,4)
     f=lambda q:1+.22*math.sin(t*17+q)+.16*math.sin(t*29.3+2.1*q)
     for l,p,e,q in zip(FL_,((0,.05,.62),(.30,-.25,.2),(-.30,-.25,.2)),(11,3.0,3.0),(0,2,4)):l.location=top+Vector(p);l.data.energy=e*f(q);l.hide_render=False
     fx('fire',top,k)
 def s_line(t):
-    scene(t,mins=59.5,stacks=0,ashes=0,hero=None,fin=False,boss_=False);bk('line',.52,.10,0,-6);pile(t,-.18,-.50,.752,.72);rcam((.18,-1.72,1.36),(.16,0,1.34),27,focus=(.42,-.1,1.5),fs=7)
+    scene(t,mins=59.5,stacks=0,ashes=0,hero=None,fin=False,boss_=False);mv('line',t,.52,.10,0,-6);pile(t+1.31,-.18,-.50,.752,.72);rcam((.18,-1.72,1.36),(.16,0,1.34),27,focus=(.42,-.1,1.5),fs=7)
 def s_book(t):
-    scene(t,mins=60,stacks=0,ashes=0,hero=None,fin=False,boss_=False);DA.show(False);boss(t,x=.86,y=.55,yaw=-8,look=(0,2),say='b1',off=.25,arms='clasp');pile(t,-.24,-.48,.752,.72);bk('book',.34-1.5*.62*math.cos(D2(7)),-.66-1.5*.62*math.sin(D2(7)),.752,7,.62)
+    scene(t,mins=60,stacks=0,ashes=0,hero=None,fin=False,boss_=False);DA.show(False);u_=ss(.95,1.20,t);boss(t,x=.86,y=.55,yaw=-8,look=(-34*(1-u_),14-12*u_),say='b1',off=.25,arms='clasp');pile(t+4,-.24,-.48,.752,.72);bk('book',.34-1.5*.62*math.cos(D2(7)),-.66-1.5*.62*math.sin(D2(7)),.752,7,.62)
     for o in bpy.context.scene.objects:
         if o.name.split('.')[0] in('mug',):o.hide_render=True
     rcam((.06,-2.25,1.24),(.08,-.2,1.13),29,focus=(.2,-.6,1.0),fs=8,t=t)

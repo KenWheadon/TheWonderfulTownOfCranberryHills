@@ -107,6 +107,7 @@ These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed wi
 |---|---|---|
 | Mr. Finley | `cast.Fin`, his head `fish.FishHead` | burger-crash |
 | Mr. Finley on fire, and his cigarettes | `burn.burning()`, `burn.Cig`, painted by `fx.py` | burger-crash |
+| Shrimp Detective, and Mr. Finley falling to pieces as spaghetti, as moving plain meshes for the avatar kit | `mv()` and `pile()` in `bps.py`, made by `move_bps.py` and `spag_bps.py` | bass-pike-and-roe |
 | Mr. Finley's family | `home.family()`; `fam.family()` is the newer copy, for outdoors | eel-cave, wanted |
 | His boss, Dave | `cast.people()` | burger-crash |
 | Dry Eye Eel | `eel.Eel`; fried, `bear.fried()`; second jaws, `bear.EelJaws`; without his eyes, `film.gone()` | burger-crash; final-form; blind-spot |

@@ -66,7 +66,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 
 ## Commercials
 
-12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the next three with Volume 2, the last three with Volume 3. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
+12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the next three with Volume 2, the rest with Volume 3. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
 
 | Film | Shots | Length | Business | Story | How Shrimp Detective comes in |
 |---|---|---|---|---|---|
@@ -79,6 +79,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Melikoi, Also a Detective](melikoi-also-a-detective/) | 9 | 0:22 | Melikoi, also a detective | Melikoi solves every case the same day, because he did it, with his eye beams. For Volume 3. Approved, not published yet, with the video in the folder. | He is the statue in Melikoi's shrine to him, from the first shot |
 | [Doreen's Diner](doreens-diner/) | 11 | 0:21 | Doreen's Diner | A waitress sells fresh honey out of her own beehive, bees included, and very slow service. For Volume 3. Approved, not published yet, with the video in the folder. | He is the customer the camera flies past, waiting so long that he has cobwebs. This time he is the spaghetti: the cook is Melikoi |
 | [Sole Mates Shoes](sole-mates-shoes/) | 9 | 0:21 | Sole Mates Shoes | A salesman in tears sells single shoes and finds you the stranger who has the other one. For Volume 3. Approved, not published yet, with the video in the folder. | He is the prize behind a game show curtain, with Melikoi behind the other |
+| [Bass, Pike & Roe](bass-pike-and-roe/) | 8 | 0:20 | Bass, Pike & Roe | Mr. Finley's firm, the paperwork people. He is on fire, so your paperwork is gone by five, and your divorce papers, and the small print on your screen. For Volume 3. Storyboard approved as is, not published yet, with the video in the folder. | He is the next client, behind a folder marked EVIDENCE from the second shot, until Mr. Finley takes hold of it |
 
 ## Avatar films
 

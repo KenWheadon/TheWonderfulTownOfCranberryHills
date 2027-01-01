@@ -103,7 +103,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Bowl announcer |  | `GajVvhZvi2sVN7lYuhtB` |  | the-bowl |
 | FBI lead agent |  | `M9UAxraM2w5tCjpOaIB0` |  | the-bowl |
 | FBI agent one |  | `MYiFAKeVwcvm4z9VsFAR` |  | the-bowl |
-| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint, shrimp-dance, melikoi-also-a-detective, doreens-diner, sole-mates-shoes, i-dont-know |
+| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint, shrimp-dance, melikoi-also-a-detective, doreens-diner, sole-mates-shoes, i-dont-know, bass-pike-and-roe |
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
 | Eye Witness | Timmy - Anxious Nerd | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair, i-saw-that, how-do-i-look |
 | Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold, melikoi-also-a-detective, sole-mates-shoes |
@@ -147,8 +147,8 @@ A few ids serve two characters. An empty voice name means that only the id was k
 
 | Character | Kokoro voice | Speed | Pitch | Films |
 |---|---|---|---|---|
-| Mr. Finley | `am_onyx` | .75 to .92, shouting 1.1 | | fish-businessman, the-other-side, on-fire, in-my-way, burger-crash, eel-cave, final-form, wanted |
-| His boss | `bf_emma` | .90 to .95 | | fish-businessman, on-fire, in-my-way, final-form |
+| Mr. Finley | `am_onyx` | .75 to .92, shouting 1.1 | | fish-businessman, the-other-side, on-fire, in-my-way, burger-crash, eel-cave, final-form, wanted, bass-pike-and-roe (speed 1 to 1.08) |
+| His boss | `bf_emma` | .90 to .95 | | fish-businessman, on-fire, in-my-way, final-form, bass-pike-and-roe (.86) |
 | Dave | `am_liam` | .90 | | fish-businessman, on-fire, in-my-way |
 | Mr. Finley's children | `af_nova`, `af_bella` | .92, .90 | +3.2, +5.5 | eel-cave, wanted |
 | Mr. Finley's children's mother | `af_heart` | .86 | -1 | wanted |
