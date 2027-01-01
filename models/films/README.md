@@ -66,7 +66,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 
 ## Commercials
 
-12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the next three with Volume 2, the last three with Volume 3. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
+12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the next three with Volume 2, the others with Volume 3. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
 
 | Film | Shots | Length | Business | Story | How Shrimp Detective comes in |
 |---|---|---|---|---|---|
@@ -79,6 +79,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Melikoi, Also a Detective](melikoi-also-a-detective/) | 9 | 0:22 | Melikoi, also a detective | Melikoi solves every case the same day, because he did it, with his eye beams. For Volume 3. Approved, not published yet, with the video in the folder. | He is the statue in Melikoi's shrine to him, from the first shot |
 | [Doreen's Diner](doreens-diner/) | 11 | 0:21 | Doreen's Diner | A waitress sells fresh honey out of her own beehive, bees included, and very slow service. For Volume 3. Approved, not published yet, with the video in the folder. | He is the customer the camera flies past, waiting so long that he has cobwebs. This time he is the spaghetti: the cook is Melikoi |
 | [Sole Mates Shoes](sole-mates-shoes/) | 9 | 0:21 | Sole Mates Shoes | A salesman in tears sells single shoes and finds you the stranger who has the other one. For Volume 3. Approved, not published yet, with the video in the folder. | He is the prize behind a game show curtain, with Melikoi behind the other |
+| [Tracksuit Suits](tracksuit-suits/) | 11 | 0:30 | Tracksuit Suits, not in Volume 1 | The Tracksuit Crab and Dry Eye Eel sell tracksuits and eat the free gummy bears, which come through a hole in the wall. For Volume 3. Storyboard approved, not published yet, with the video in the folder. | He is the middle mannequin, in a beige tracksuit, in every shot of the shop |
 
 ## Avatar films
 
