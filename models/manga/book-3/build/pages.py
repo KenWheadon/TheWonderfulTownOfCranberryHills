@@ -204,7 +204,7 @@ def noise_pages():
     return o
 def noises(key, head, L, foot):
     im = ging(); d = ImageDraw.Draw(im); title(im, head, W / 2, 340, 250, rot=-2); x0, x1 = S0 + 45, S1 - 45; h = min(174, (2806 - 532) // len(L) - 14); k_ = h / 174; bw = 535; at = noise_pages()
-    miss = [j for j in at if j not in {x[0] for q in NOISE for x in q} | {'！', '!?', '・・・', 'ブロロ'}]
+    miss = [j for j in at if j not in {x[0] for q in NOISE for x in q} | {'！', '!?', '・・・'}]
     if miss: print('   ! sounds that are not in the guide:', miss)
     for i, (j, ro, tx, v) in enumerate(L):
         y = 532 + i * (h + 14); box(im, (x0, y, x1, y + h), w=8); d.rectangle((x0, y, x0 + bw, y + h), fill=K); d.text((x0 + bw / 2, y + h / 2), j, font=fit(j, DELA, bw - 60, min(104, h - 60)), fill=WH, anchor='mm'); X = x0 + bw + 34

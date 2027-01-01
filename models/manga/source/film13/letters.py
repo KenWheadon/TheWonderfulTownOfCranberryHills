@@ -28,7 +28,7 @@ L={
 '4a':[SAY((.30,.13),'THERE ARE LOTS OF SPOTS.','s',62)],
 '4b':[SAY((.36,.13),"THIS ONE'S THE CLOSEST.",'f',62)],
 '5a':[SAY((.27,.24),'TIME FOR ANOTHER\nLOOP AROUND.','f',60)],
-'5b':[SAY((.32,.12),'DOES THE FIRE HURT?','s',62),jp((.93,.42),'ブロロ',120)],
+'5b':[SAY((.32,.12),'DOES THE FIRE HURT?','s',62),jp((.93,.4735),'ブロロロ',120)],
 '5c':[SAY((.72,.20),"IT'S QUITE\nCOZY.",'f',66)],
 '6a':[fx((.52,.84),'VROOOOM!',230,rot=-5)],
 '6b':[jp((.08,.40),'シーン',110,jit=.02)],
