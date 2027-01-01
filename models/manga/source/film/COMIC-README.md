@@ -195,6 +195,12 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - **A day in three pictures:** page 26 keeps the camera and him where they are, and only the clock, the Snail and what is missing change (`hours()` in `scenes.py`).
 - **A person as a statue** is `marble()` in `jobs21.py`: the same body, in one grey.
 
+## Chapter 22, Flipped
+`film22/` stands on chapter 21's folder in the same way. 34 pages with the cover, all roughs, no film. [Its hand-off](../film22/HANDOFF.md) has the steps. It has blue as well (`BL` in `ink.py`), for Melikoi in the background.
+
+- **He stands behind the grill and faces us,** so a question and the one who is asked are in one picture with his face.
+- **One thing in two states** reads by its tone: a raw patty is red, a flipped one grey with black stripes, a burnt one black.
+
 ## Farty Boys, the second bonus comic
 32 pages with the cover, 73 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 
