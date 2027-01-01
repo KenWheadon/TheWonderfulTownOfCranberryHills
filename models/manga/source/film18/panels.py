@@ -90,7 +90,7 @@ full('29',p('29a',evening(sf=dict(blink=.22,aa=.25),sl=(-.4,-6,1.35)),cam=cu('s'
 two('30',p('30a',facing('calm','sad',lean=10),(.90,-1.75,1.32),(-.26,-.5,1.22),36,roll=-4,**NI),p('30b',facing('sly',lean=10),cam=cu('w',-14,-3,.62,44,up=.07,roll=4),**NI),y=.52)
 full('31',p('31a',evening(sf='shock',sl=(-.2,-4,1.4)),cam=cu('s',-4,-4,.50,40,up=.10,roll=-6),ground='red',halo=0))
 full('32',p('32a',offer,cam=cu('w',-4,3,1.30,52,up=-.12,roll=-3),**NI))
-two('33',p('33a',flumphat,cam=cu('s',-8,-6,1.0,42,up=.10,roll=-3),**NI),p('33b',jargrab,cam=pt('jar',(.10,-1.05,.10),40,.04,side=.04,roll=4),**NI),y=.46)
+two('33',p('33a',flumphat,cam=cu('s',-8,-6,1.0,42,up=.10,roll=-3),**NI),p('33b',jargrab,cam=pt('jar',(.10,-1.05,.10),40,.04,side=.04,roll=4),**{**NI,'flat':{**NI['flat'],'GripWood':.92}}),y=.46)
 two('34',p('34a',outofjar,cam=pt('cg',(.15,-1.05,.10),36,-.10,side=.16,roll=4),**NI),p('34b',attable,(-.25,-3.0,1.62),(.32,-.2,1.25),50,roll=3,**NI),y=.52)
 full('35',p('35a',lotscene(x=2.35,y=-6.2,gap=.95,yaw=(118,116),sl=(6.5,-5.7,1.6),wl=(6.5,-5.7,1.6),tail=False),(9.2,-20.3,2.2),(.95,5.6,4.6),71,roll=2))
 three('36',p('36a',ask(),(5.75,-9.6,1.30),(5.65,-5.8,1.36),36,roll=-3),p('36b',ask('calm'),cam=pt('u',(.25,-2.1,.0),44,.10,side=-.10,roll=3)),p('36c',ask('half'),cam=cu('s',-24,-2,.90,42,up=.03,roll=-3)),y=(.40,.70))

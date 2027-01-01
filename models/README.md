@@ -43,7 +43,7 @@ The helper scripts look for `venv` or `.venv` inside the film's workspace. Link 
 - `kit/`: people (MakeHuman bodies, skins, hair, clothes, rig) and a small furniture library
 - `films/`: one folder per film
 - `assets/`: files that several films share, painted animals, a car
-- `music/`: the Shrimp Detective theme. The other tunes are played by code in each film's `mix.py`
+- `music/`: the Shrimp Detective theme, and [the Living Records song](music/living-records/), sung by Vice Principal Void. The other tunes are played by code in each film's `mix.py`
 - `manga/`: finished chapters as PDF, and the code that inks them
 - `tools/`: `setup_film.py` and `setup_avatar_film.py` build a working folder, `record_line.py` records a voice line, `code_index.py` rebuilds the code indexes
 - `examples/`: one character in one picture, in 30 lines

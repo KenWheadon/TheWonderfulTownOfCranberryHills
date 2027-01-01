@@ -347,7 +347,7 @@ def attable(s): HM.room(s,3,hat=0,jar=1,night=1); HO.table((.30,-.72)); tied(s,(
 def jargrab(s):
     """a hand on the gun in the jar"""
     HM.room(s,3,night=1,hat=0,jar=0); HO.cabinet(); J=(CX+.10,1.72,CT); A.jar(Tr(J)@Rz(8)@Matrix.Scale(1.45,4),lid=0,gun=A.STICK); s.PT['jar']=(J[0],J[1],J[2]+.42)
-    h_(s,(CX+.66,1.22),-104,(J[0]+.1,J[1]-.1,1.42),'stern',kind='shrimp',tail=False,R=W((J[0]+.03,J[1]-.03,J[2]+.70),(-.9,.1,-.15),(0,0,-1),52),L=REST)
+    h_(s,(CX+.66,1.22),-104,(J[0]+.1,J[1]-.1,1.42),'stern',kind='shrimp',tail=False,R=W((J[0]-.02,J[1]-.03,J[2]+.71),(-.9,.1,-.15),(0,0,-1),52),L=REST)
 def twerk(s,k,n,at,yaw,w=0.,look=(0,-8,1.2),face='happy'):
     """the step of the Farty Boys (films/farty-boys/film/moves.py): hands on the knees, back flat. w -1..1: where the bounce is"""
     M=Tr((*at,0))@Rz(yaw); q=lambda sx:M@V((sx*.27,-.30,.56)); D=M.to_3x3()
