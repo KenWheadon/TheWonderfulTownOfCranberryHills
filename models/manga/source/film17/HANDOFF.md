@@ -2,7 +2,7 @@
 
 The second chapter of the closing arc of Volume 3: the grocery shopping. The number is not final.
 
-**Rough pages, drawn again to Ken's notes of December 31, 2026, twice. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, drawn again to Ken's notes of December 31, 2026, three times. The 300 dpi render is on hold: do not start it until Ken asks for it.**
 
 Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 
@@ -18,7 +18,7 @@ Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 
 1. `setup_film.py root-cause --to ~/w`. Then `second-opinion`, `mane-street`, `the-bowl` and `noise-complaint`, each to a folder of its own, and copy their `dl/`, `ext/` and `bvh/` into `~/w`.
 2. Make `~/w/film17/` from Root Cause's film. Lay the shared scripts from `source/film/` over it (not its `film.py`, `panels.py` and `letters.py`), then this folder. Add `unicorn.npz` and `bill.png` from Mane Street, and put `source/fonts/` at `~/w/fonts/`.
-3. `cd ~/w; SC=.4 W=4 sh film17/render.sh 1a 1b` draws and inks roughs, `SC=.4 python film17/page.py 01` letters a page. Without `SC` it is full size. All 90 roughs take about eight minutes on four cores.
+3. `cd ~/w; SC=.4 W=4 sh film17/render.sh 1a 1b` draws and inks roughs, `SC=.4 python film17/page.py 01` letters a page. Without `SC` it is full size. All 89 roughs take about eight minutes on four cores.
 
 ## Rules of this chapter
 
@@ -31,11 +31,21 @@ Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 - The shop is Extreme Big Market. The red line on the ground (`LINE`) is where the cart return ends: the last cart's wheels stand just inside it, then just outside.
 - Daniel is shot on the way back to his car, so the heap is at `DP`, not at the cart return. No $100 bill any more.
 - In `goods()`, `shot='a'` is spaghetti on the shelf, `shot='A'` is gone from it, `shot='x'` is only the thirteenth egg.
-- New sound effects in this version: FLOP, CLICK, CLINK, POP, PLOP. The noises pages of the book explain only the Japanese ones, and BYUU is still here (page 32).
+- No Japanese sound effects in this chapter any more: the wind on page 32 is drawn lines.
 - The last cart sticks out by .15 m, half a foot (`OUT` in `scenes.py`), and stays that way to the last page.
 - `trim.FIRST['17']` is 139, after chapter 16's 32 pages. It moves with the chapters before it and must stay odd.
 - His thoughts are square caption boxes, never cloud balloons.
 - `SH.tag(..., hot=1)` turns the unit price red, only when he reads it. The dollar amount is always black.
-- His gun holds seven. `opengun()` and `volley()` show no more than that.
+- His gun holds seven. The gun is the shared seven-shot one in `../film/revolver.py`. `opengun(n,k)` shows n cartridges in the cylinder and one going in. By the beans he has fired two, so page 19 tops it up.
 - `tower()` is the ten-foot column of spaghetti on a cart, `towercart()` cart and tower, `SH.shelves(calm=1)` a quiet background, `opengun()` the open gun from chapter 13.
-- The arm in `signscene2` hides the sign's last line. Look at page 10 again if either moves.
+- `signscene2` leaves the sign's last line off and `signscene3` puts it back, with Todd beside the sign.
+- A panel's `PT['hit']` or `PT['h0']`, `PT['h1']`... is what his shot hits: the red line in `letters.py` runs from the gun to it, and only that thing turns into spaghetti (`hit()`, `halfthing()`, `SH.pyramid(hit=)`).
+
+## Not done: putting round 3 into Volume 3
+
+Ken left this to someone else, so nothing in `book-3/` was changed with round 3. The chapter still has 40 pages (139 to 178) with the same pages in the same places. For whoever combines them:
+
+- The pages to swap in are the ones in [shelf-life-chapter-17-rough.pdf](../../shelf-life-chapter-17-rough.pdf).
+- The book's own pages borrow pictures from pages 31 and 33 here (`17/31`, `17/33` in `book-3/build/pages.py`): draw them again.
+- The noises pages list BYUU ("Nothing. Just the wind."), and this chapter has no BYUU now, so that entry has no page to point at. Take it out first.
+- The number of shots he fires in the chapter is the same, eighteen.

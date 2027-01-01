@@ -75,9 +75,9 @@ class Set:
         def fn(a): return S_.aim_hand(s.shoulder(a),V(to),ext,pole=pole)
         return fn
     def shoot(s,k,flash=False):
-        """the revolver in this person's right hand"""
-        import shrimp as S_
-        g=S_.revolver(); M=S_.gun_matrix(s.A[k],0); g.matrix_world=M; s.gunM=M; s.PT['gun']=tuple(M@S_.MUZZLE); s.PT['aim']=tuple(M@(S_.MUZZLE+V((0,-1.,0)))); return g
+        """the shared seven-shot revolver (film/revolver.py) in this person's right hand"""
+        import shrimp as S_,revolver as RV
+        g=RV.revolver(0); M=S_.gun_matrix(s.A[k],0); g.matrix_world=M; s.gunM=M; s.PT['gun']=tuple(M@S_.MUZZLE); s.PT['aim']=tuple(M@(S_.MUZZLE+V((0,-1.,0)))); return g
     # ------------------------------------------------ light
     def lamp(s,at,to,watts,size=1.,col=(1,1,1)):
         l=bpy.data.lights.new('Key','AREA'); l.energy=watts; l.size=size; l.color=col; o=bpy.data.objects.new('Key',l); s.sc.collection.objects.link(o); o.location=at; o.rotation_euler=(V(to)-V(at)).to_track_quat('-Z','Y').to_euler(); return o
