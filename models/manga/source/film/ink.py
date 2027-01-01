@@ -6,6 +6,7 @@ import panels
 D2=getattr(panels,'DRAFT2',False)      # redrawn chapters: thick, pale, outlined noodles
 PRINT=getattr(panels,'PRINT',False)      # a chapter laid out for the printed book: heavier thin lines, and the picture is kept at twice page size until the page is put together
 SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; D=os.path.expanduser(f'~/w/art{BOOK}/' if SC==1 else f'~/w/rough{BOOK}/')
+if BOOK=='fl': BOOK='15'      # Floppy Business, a bonus comic, is inked by the rules of chapter 15
 N9=BOOK in('9','10')      # chapter 10 is inked by the rules of chapter 9, and has some of its own
 NC=BOOK in('7','fb')      # chapter 7 and Farty Boys have the same people, band and rules
 BLUE=(24,98,222); BL=BOOK in('5','12','fp') or bool(os.environ.get('BLUE'))      # chapters with Melikoi, or his family, have blue as well
@@ -273,7 +274,7 @@ def ink(pid,save=True):
     if BOOK=='18' and M('FlR').any(): rd=M('FlR')|(M('suit')&~M('suitx')); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.30)&~M('FlR')),1,0),K); K=np.where(wl&rd,0,K); K=np.where(M('FlW')&~I,0,K); red=np.where(M('FlW'),0,red)      # Mr. Finley, as she remembers him
     if BOOK=='15':      # red is him, and crime: the sack, a frog's tongue, the cash machine. And Mr. Finley's fire, and the clown's nose
         rd=M('Nose','FlR','PkR','PkInkR','RedFelt','Sack','AtmB',*(('outfit_toigo_halter',) if p.get('town') else ()))&~M('SackInk'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.25)&~M('FlR','PkInkR','AtmB')),1,0),K); K=np.where(wl&rd,0,K); K=np.where((M('FlW')&~I)|M('SackInk'),0,K); red=np.where(M('SackInk'),0,red)
-        ms=M('Pastrami')
+        ms=M('Pastrami','Ham')
         if ms.any(): As_=cv2.GaussianBlur(A,(0,0),max(.6,2*SC)); fat=ms&(As_>np.percentile(As_[ms],72)); red=np.where(ms&~fat,1,red); K=np.where(ms,np.where(I,1,0),K)
     if BOOK=='15' and M('ScarInk').any(): sc=M('ScarInk'); e_=max(5,int(22*SC)|1); rg_=(cv2.dilate(sc.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(e_,e_)))>0)&~sc&M('Frog_'); K=np.where(sc,1,np.where(rg_,0,K))      # Dart's scar: a black cut with a white edge
     if BOOK=='16':      # red is him, his apron, her hat and dress, the vase's bands, the ball, the tie and the ketchup

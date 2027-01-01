@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import plan
 K = (9, 9, 9); PW, PH = 7.125 * inch, 10.25 * inch; NUMF = ImageFont.truetype(plan.M + '/source/fonts/ComicNeue-Bold.ttf', 34)
 A = plan.BOOK + '/rough/author.png'; SHARED = {'author': A if os.path.exists(A) else plan.M + '/book/pages/author.png'}      # Volume 1's page. Until the one with his photos is on main, put a copy in rough/ (not in git)
-MARKS = dict(title='Title', contents='Contents', tally='Spaghetti tally', res1='Residents', case1='Case reports', author='About the author', thanks='Thank you', sfx1='Strange noises')
+MARKS = dict(title='Title', contents='Contents', tally='Spaghetti tally', res1='Residents', lineup1='The line-up', case1='Case reports', author='About the author', thanks='Thank you', sfx1='Strange noises')
 def where(p): return p['file'] or (None if p['key'] == 'blank' else SHARED.get(p['key'], f"{plan.BOOK}/pages/{p['key']}.png"))
 def one(a):
     p, dpi, q = a; f = where(p); im = Image.open(f).convert('RGB') if f else Image.new('RGB', (2138, 3075), (255, 255, 255))
@@ -25,7 +25,7 @@ if __name__ == '__main__':
     OUT, DPI, Q = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); bad = plan.check() + [f'missing: {where(p)}' for p in plan.PLAN if where(p) and not os.path.exists(where(p))]
     if DPI >= 300: bad += [f"chapter {c['n']} is still in rough pages" for c in plan.CHAPTERS if plan.is_rough(c)]
     if bad: sys.exit('Page plan is off:\n  ' + '\n  '.join(bad))
-    c = canvas.Canvas(OUT, pagesize=(PW, PH)); c.setTitle('Shrimp Detective, Volume 3'); c.setAuthor('Ken Wheadon'); starts = {x['start']: f"Chapter {x['n']}: {x['title']}" for x in plan.CHAPTERS}
+    c = canvas.Canvas(OUT, pagesize=(PW, PH)); c.setTitle('Shrimp Detective, Volume 3'); c.setAuthor('Ken Wheadon'); starts = {x['start']: f"{'Bonus' if x['n'] == 'bonus' else 'Chapter ' + str(x['n'])}: {x['title']}" for x in plan.CHAPTERS}
     with ProcessPoolExecutor(4) as ex:
         for i, (p, jpg) in enumerate(zip(plan.PLAN, ex.map(one, [(p, DPI, Q) for p in plan.PLAN], chunksize=4))):
             c.drawImage(ImageReader(io.BytesIO(jpg)), 0, 0, PW, PH); t = starts.get(p['page']) or (MARKS.get(p['key']) if p['kind'] == 'bk' else None)

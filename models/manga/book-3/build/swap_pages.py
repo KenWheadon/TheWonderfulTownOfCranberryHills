@@ -1,6 +1,6 @@
 """swap_pages.py CHAPTER.pdf NN=PAGE.png [NN=PAGE.png ..] : puts single new rough pages into a chapter's rough PDF. Every other page stays the file it was.
 
-    python build/swap_pages.py ../shelf-life-chapter-17-rough.pdf 03=~/w/roughpages17/03.png      # 00 is the cover
+    python build/swap_pages.py ../shelf-life-chapter-17-rough.pdf 03=~/w/roughpages17/03.png      # 00 is the cover. Floppy Business works too
 
 PAGE.png is what page.py writes, bleed included. It is cut to 7 x 10 and put on the PDF's own palette, as review.py does."""
 import os, sys, re, zlib
@@ -9,7 +9,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + '/../../source/film')
 import trim
 def main(pdf, *pairs):
-    first = trim.FIRST[re.search(r'chapter-(\d+)', os.path.basename(pdf)).group(1)]; new = {int(a.split('=')[0]): os.path.expanduser(a.split('=', 1)[1]) for a in pairs}; i = 0
+    c = re.search(r'chapter-(\d+)', os.path.basename(pdf)); first = trim.FIRST[c.group(1) if c else 'fl']; new = {int(a.split('=')[0]): os.path.expanduser(a.split('=', 1)[1]) for a in pairs}; i = 0
     with pikepdf.open(pdf, allow_overwriting_input=True) as d:
         for p in d.pages:
             X = [x for x in p.get('/Resources', {}).get('/XObject', {}).values() if x.get('/Subtype') == '/Image'] if '/Resources' in p else []

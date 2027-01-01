@@ -232,7 +232,8 @@
    "no-standing",
    "al-dente",
    "business-meh",
-   "angel-hair"
+   "angel-hair",
+   "one-bomb"
   ],
   "delivery": "completely flat"
  },
@@ -245,7 +246,8 @@
    "duty-free",
    "on-my-break",
    "short-stack",
-   "job-security"
+   "job-security",
+   "one-bomb"
   ],
   "delivery": ""
  },
@@ -263,7 +265,8 @@
   "voice_name": "",
   "id": "RIxlkEgVTlW2XuYWyYjL",
   "films": [
-   "return-window"
+   "return-window",
+   "one-bomb"
   ],
   "delivery": ""
  },
@@ -406,7 +409,9 @@
    "melikoi-also-a-detective",
    "doreens-diner",
    "sole-mates-shoes",
-   "i-dont-know"
+   "i-dont-know",
+   "gummy-bear-emporium",
+   "bass-pike-and-roe"
   ],
   "delivery": "dry, tired, short sentences"
  },
@@ -581,7 +586,8 @@
   "voice_name": "George, perpetually exasperated",
   "id": "O9Nfm6ANLL7Jj3qDdBKR",
   "films": [
-   "job-security"
+   "job-security",
+   "one-bomb"
   ],
   "delivery": ""
  },
@@ -639,7 +645,8 @@
   "voice_name": "",
   "id": "U0xH5XqH9N0NawL9bdEo",
   "films": [
-   "job-security"
+   "job-security",
+   "one-bomb"
   ],
   "delivery": ""
  },
@@ -649,7 +656,8 @@
   "id": "hgnWqggl2GuD6Xmc3ymR",
   "films": [
    "job-security",
-   "nugget"
+   "nugget",
+   "one-bomb"
   ],
   "delivery": "flat"
  },
@@ -667,7 +675,8 @@
   "voice_name": "",
   "id": "wGkprrTXgBM5EC3Znt6U",
   "films": [
-   "job-security"
+   "job-security",
+   "one-bomb"
   ],
   "delivery": "gleeful"
  },
@@ -676,7 +685,8 @@
   "voice_name": "",
   "id": "UEw8Jol3Z7Kb3TdaL0BQ",
   "films": [
-   "job-security"
+   "job-security",
+   "one-bomb"
   ],
   "delivery": ""
  },
