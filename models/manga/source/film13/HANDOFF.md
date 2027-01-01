@@ -25,6 +25,7 @@ The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was
 - The open revolver on pages 10, 24 and 30 is `opengun(n)`: `../film/revolver.py` with n rounds in seven chambers, seen by `overgun()`, a camera in the gun's own space. The cylinder swings out to his right and stays on its arm; the sheet is [revolver-reference.png](../../book-3/revolver-reference.png). Show it open only where he counts.
 - **A red line stops at what it hits:** `flash(to='cig',stop=1)` in `letters.py`. `fan=` draws one line for each shot.
 - The hand in the pocket on pages 26 and 27 is modelled for the close-up (`pockethand()`), and his arm is stretched to reach over his eye on page 29 (`longarm()`).
+- Sizes that are made for the picture: Mr. Finley and his kart are 2.1 times as big behind the crabs on page 17, and the small heaps are bigger and closer to dad on page 31 (`heap4()`). On page 29 his feelers lie down, so that nothing crosses the drop (`dropin()`).
 - Page 27 has its own layout, `under()`: a strip on top and two upright panels below it, because the eel is tall.
 - The office has no shadows from its walls and ceiling (`visible_shadow`), or his white coat goes black in there.
 - The sign over the office door says BASS, PIKE & ROE, as in the films (`office()` in `town.py`; Ken, December 31, 2026). Chapter 15 uses the same house.

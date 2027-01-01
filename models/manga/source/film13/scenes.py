@@ -108,17 +108,20 @@ def family(S,mouths=(.0,0,0,0),shock=(),looks=None,who=WHO,skip=(),yaws=(35,-20,
         if k in skip: continue
         lk=(looks or {}).get(k,(CX[0],CY-1.2,1.5) if i else (CX[2],CY-1.8,.9)); sh=k in shock
         S.A[k]=T.crab(k,(CX[i],CY),yaws[i],mouth=1. if sh else mouths[i],lid=0. if sh else .45,look=lk,brow=-1 if sh else 0,**(dict(l=dict(q=(.62,-.25,1.15),d=(.3,-.2,1),open=1),r=dict(q=(-.62,-.25,1.15),d=(-.3,-.2,1),open=1)) if sh else {}))
-def crabpile(S,i,k=1.,l=None,r=None,look=None,lid=.45,yaw=None):
+def crabpile(S,i,k=1.,l=None,r=None,look=None,lid=.45,yaw=None,at=None):
     """a heap of spaghetti that has kept its eye stalks and its little pincers: the crab's own ones, on the noodles"""
-    who=WHO[i]; s_=T.FAM[who]['s']; R_=.38*s_*k; h=.30*s_*k; PK.pile((CX[i],CY),R_,h,int(300+160*s_),.0115*max(.75,s_/1.4),3 if who!='kid' else 1,seed=3+i,floor=.14)
-    z=.14+h-.78*s_; zq=lambda w:(w-z)/s_; lo=.14+h*.62; a=T.crab(who,(CX[i],CY),(8,-6,-6,-14)[i] if yaw is None else yaw,z=z,mouth=0,lid=lid,look=look or (CX[i]-.6,CY-3.,.9),l=l or dict(q=(.40,-.34,zq(lo+.10*s_)),d=(.55,-.45,.75),open=.55),r=r or dict(q=(-.42,-.34,zq(lo+.06*s_)),d=(-.60,-.45,.65),open=.55))
+    X_,Y_=at or (CX[i],CY); who=WHO[i]; s_=T.FAM[who]['s']; R_=.38*s_*k; h=.30*s_*k; PK.pile((X_,Y_),R_,h,int(300+160*s_),.0115*max(.75,s_/1.4),3 if who!='kid' else 1,seed=3+i,floor=.14)
+    z=.14+h-.78*s_; zq=lambda w:(w-z)/s_; lo=.14+h*.62; a=T.crab(who,(X_,Y_),(8,-6,-6,-14)[i] if yaw is None else yaw,z=z,mouth=0,lid=lid,look=look or (X_-.6,Y_-3.,.9),l=l or dict(q=(.40,-.34,zq(lo+.10*s_)),d=(.55,-.45,.75),open=.55),r=r or dict(q=(-.42,-.34,zq(lo+.06*s_)),d=(-.60,-.45,.65),open=.55))
     import bmesh
     for n,p in a.crab.P.items():
         o=p['o']
         if n in('eyes','iris','pupil'): continue
         if n!='chitin': o.hide_render=True; continue
         b=bmesh.new(); b.from_mesh(o.data); b.verts.ensure_lookup_table(); c0=8*126; c1=c0+2*a.crab.cn+2*144; c2=c1+4*96+2*60; bmesh.ops.delete(b,geom=[v for v in b.verts if v.index<c0 or c1<=v.index<c2],context='VERTS'); b.to_mesh(o.data); b.free()
-    a._m=V((CX[i],CY-.25,.14+h*.75)); S.A['p%d'%i]=a; S.PT['e%d'%i]=tuple(a.crab.eye_w[0]); return a
+    a._m=V((X_,Y_-.25,.14+h*.75)); S.A['p%d'%i]=a; S.PT['e%d'%i]=tuple(a.crab.eye_w[0]); return a
+def heap4(S):
+    """the last page: the four of them close together, the small ones to the front and bigger than they are, so that each of them shows behind dad"""
+    for i,x,y,k,yw in((0,3.0,4.45,1.,-10),(1,3.95,3.62,1.8,-35),(2,5.10,4.45,1.45,-35),(3,5.85,3.62,1.9,-40)): crabpile(S,i,k=k,yaw=yw,at=(x,y),look=(.6,1.2,1.2))
 def piles(S,looks={},**k): return [crabpile(S,i,**{**k,**({'look':looks[i]} if i in looks else {})}) for i in range(4)]
 def eating(S):
     """dad helps himself to the heap next to him. His claw hangs on an arm of spaghetti that comes out of his own heap, and both his pupils show"""
@@ -220,9 +223,14 @@ def longarm(S,D):
             q=W_@v.co; t=min(1,max(0,(q-s0).dot(u)/n)); v.co=I@(q+D*(t*t*(3-2*t)))
         o.modifiers.clear(); o.data=me
     return g+D
-def dropin(S,face=(1.,-.75,.10),gap=.05,hold=.240):
+def dropin(S,face=(1.,-.75,.10),gap=.05,hold=.240,fall=.35,r=.013,low=.3):
     """the bottle of eye drops straight up and down over his eye, nozzle down, the label the right way up and turned to us (face). He holds it by its upper end, and one drop is on its way"""
-    e=eyeat(S,1); g=S.A['s'].grip('Right',0).translation; tip=V((e.x,e.y,e.z+.045+gap)); f=V(face); g=longarm(S,tip+V((0,0,hold))+f.normalized()*.030-g); T.bottle(Tr(tip)@Rz(math.degrees(math.atan2(f.x,-f.y))),BOT); T.drop((e.x,e.y,e.z+.045+gap*.35),.013); S.PT['eye']=tuple(e); S.PT['eye2']=tuple(eyeat(S,-1)); S.PT['tip']=tuple(tip)
+    e=eyeat(S,1); g=S.A['s'].grip('Right',0).translation; tip=V((e.x,e.y,e.z+.045+gap)); f=V(face); g=longarm(S,tip+V((0,0,hold))+f.normalized()*.030-g); T.bottle(Tr(tip)@Rz(math.degrees(math.atan2(f.x,-f.y))),BOT); T.drop((e.x,e.y,e.z+.045+gap*fall),r); S.PT['eye']=tuple(e); S.PT['eye2']=tuple(eyeat(S,-1)); S.PT['tip']=tuple(tip); S.PT['drop']=(e.x,e.y,e.z+.045+gap*fall)
+    o=S.A['s'].p.parts['feelers']; me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); W_=o.matrix_world.copy(); I=W_.inverted(); z0=e.z+.03      # his feelers lie down, out of the way of the drop
+    for v in me.vertices:
+        q=W_@v.co
+        if q.z>z0: q.z=z0+(q.z-z0)*low; v.co=I@q
+    o.modifiers.clear(); o.data=me
 def holdrop(S):
     g=S.A['s'].grip('Right',0).translation; T.bottle(Tr(g+V((-.020,.026,.228)))@Rz(44)@Rx(180)@Rz(180),BOT,1)
 def eyes(S): S.PT.update(eye=tuple(eyeat(S,-1)),eye2=tuple(eyeat(S,1)))
