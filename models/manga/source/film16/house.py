@@ -137,7 +137,7 @@ def jar(M,gun=0,k=1.):
     """the cookie jar of chapter 18, open. gun: his revolver stands in it, grip up"""
     g=root('jar',M@Matrix.Scale(k,4)); base.lathe([(0,.0),(.105,.0),(.125,.02),(.135,.10),(.135,.20),(.118,.245),(.118,.262),(.110,.262),(.110,.240),(.125,.19),(.122,.03),(0,.02)],m('HsChina'),48,'jarpot',g,False); base.lathe([(.137,.205),(.140,.205),(.140,.216),(.137,.216)],m('PkR'),48,'jarband',g,False); words('COOKIES',(0,-.142,.115),.062,parent=g); q=random.Random(4)
     for i in range(9): a=2*pi*i/9; cookie(Tr((.066*math.cos(a),.066*math.sin(a),.205+.004*(i%3)))@Rz(math.degrees(a))@Ry(q.uniform(-28,-8)),.05,i,g)
-    if gun: import shrimp as S; r=S.revolver(); r.name='jargun'; r.parent=g; r.matrix_local=Tr((.03,-.01,.425))@Rz(-66)@Rx(86)
+    if gun: import revolver as RV; r=RV.revolver(0); r.name='jargun'; r.parent=g; r.matrix_local=Tr((.03,-.01,.425))@Rz(-66)@Rx(86) if gun==1 else Tr((-.03,-.01,.425))@Rz(66)@Rx(86)      # the shared seven-shot revolver; 2: its grip to the left, as he puts it back
 def shards(at,k=1.,n=11,seed=5,spread=.42,z=0.):
     """what is left of the vase on the floor: curved pieces, a neck, the flowers. Returns its parts"""
     o0=set(bpy.data.objects); q=random.Random(seed); prof=[(.062,.0),(.095,.09),(.105,.16),(.085,.23),(.045,.285)]

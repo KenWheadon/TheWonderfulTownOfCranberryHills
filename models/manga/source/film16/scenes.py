@@ -12,8 +12,9 @@ A_=lambda at,dir=(0,1,.2),palm=(-1,0,0),grip=20,pole=(.7,-.3,-.8),**k:dict(at=at
 SIDE=A_((.25,.09,-.44),(.05,.3,-1),(-1,.1,0),26); HIP=A_((.24,.02,-.38),(-.8,.4,-.6),(-.5,-.2,1),30,(1,-.3,0)); HOLD=A_((.14,.38,-.06),(-.2,.9,.4),(-1,0,0),62); LOW=A_((.10,.40,-.30),(-.4,.8,-.2),(-.4,-.3,.9),40); UPH=A_((.34,.16,.34),(.1,.2,1),(0,1,.1),4,(1,-.2,-.6)); SHOW=A_((.10,.40,.02),(-.2,.6,.8),(-.6,.2,.6),36)
 TABLE=A_((.18,.36,-.24),(-.3,1,-.05),(0,0,-1),8); FORK=A_((.10,.36,.04),(-.7,.6,.3),(-.3,.2,.9),50)
 def who(s,k,kind,at,yaw,look=None,f='calm',R=SIDE,L=SIDE,aim=None,ext=.50,gun=0,**kw):
-    a=s.stand(k,kind,at,yaw,look=look or (at[0]+3*math.sin(math.radians(yaw)),at[1]-3*math.cos(math.radians(yaw)),1.55),R=s.aim(aim,ext) if aim else R,L=L,face=E(f),**kw)
-    if aim or gun: s.shoot(k)
+    left=kw.pop('hand','Right')=='Left'; to=s.aim(aim,ext,S='Left' if left else 'Right') if aim else None      # hand: the one that holds the revolver
+    a=s.stand(k,kind,at,yaw,look=look or (at[0]+3*math.sin(math.radians(yaw)),at[1]-3*math.cos(math.radians(yaw)),1.55),R=to if aim and not left else R,L=to if aim and left else L,face=E(f),**kw)
+    if aim or gun: s.shoot(k,'Left' if left else 'Right')
     return a
 def h_(s,at,yaw,kind='husband',**k): return who(s,'h',kind,at,yaw,**k)
 def w_(s,at,yaw,**k): return who(s,'w','salandra',at,yaw,**k)
@@ -30,7 +31,7 @@ def room(*G,bump=0,rug={},cab=1,vase=1,st=1,clock=(10,0),pic=1,table=0,jar=1,sid
         if rug is not None: H.rug(**{**dict(bump=bump,ends=ends),**rug})
         if cab: H.cabinet()
         if vase: H.vase()
-        if cab and jar: H.jar(Tr((-2.08,1.88,H.CZ)),gun=jar==2)
+        if cab and jar: H.jar(Tr((-2.08,1.88,H.CZ)),gun=max(0,jar-1))
         if clock: H.clock(h=clock[0],mi=clock[1])
         if pic: H.picture(-3.05,1.85,.52,.66); H.picture(2.75,1.85,.70,.54)
         if st: H.stand(s=s)

@@ -10,6 +10,9 @@ class Lazy:      # hands that are worked out once the body is posed
     def items(s): return s.fn().items()
     def __bool__(s): return True
 def grip_at(at,dir,palm,grip,pole,world=True): return dict(at=at,dir=dir,palm=palm,grip=grip,pole=pole)
+def lefty(h):
+    """a right hand's grip on the revolver, for the left hand: the same place, the palm from the other side"""
+    return {**h,'palm':-h['palm'],'at':h['at']+h['palm']*.060}
 class Set:
     def __init__(s,sc,shot): s.sc=sc; s.shot=shot; s.A={}; s.F=Matrix.Identity(4); s.PT={}; s.gun=None; s.stars=[]
     # ------------------------------------------------ people
@@ -56,12 +59,13 @@ class Set:
     def aim(s,to,ext=.50,pole=(0,0,-1),S='Right'):
         """a hand that points the revolver at a place"""
         import shrimp as S_
-        def fn(a): return S_.aim_hand(s.shoulder(a),V(to),ext,pole=pole)
+        def fn(a):
+            h=S_.aim_hand(s.shoulder(a,S),V(to),ext,pole=pole)
+            return h if S=='Right' else lefty(h)
         return fn
-    def shoot(s,k,flash=False):
-        """the revolver in this person's right hand"""
-        import shrimp as S_
-        g=S_.revolver(); M=S_.gun_matrix(s.A[k],0); g.matrix_world=M; s.gunM=M; s.PT['gun']=tuple(M@S_.MUZZLE); s.PT['aim']=tuple(M@(S_.MUZZLE+V((0,-1.,0)))); return g
+    def shoot(s,k,side='Right'):
+        """the shared seven-shot revolver in this person's hand"""
+        import shrimp as S_,actor as X,revolver as RV; g=RV.revolver(0); M=S_.gun_matrix(s.A[k],0) if side=='Right' else s.A[k].grip('Left',0)@Matrix.Rotation(math.radians(X.TILT),4,'X'); g.matrix_world=M; s.gunM=M; s.PT["gun"]=tuple(M@RV.MUZZLE); s.PT["aim"]=tuple(M@(RV.MUZZLE+V((0,-1.,0)))); return g
     # ------------------------------------------------ light
     def lamp(s,at,to,watts,size=1.,col=(1,1,1)):
         l=bpy.data.lights.new('Key','AREA'); l.energy=watts; l.size=size; l.color=col; o=bpy.data.objects.new('Key',l); s.sc.collection.objects.link(o); o.location=at; o.rotation_euler=(V(to)-V(at)).to_track_quat('-Z','Y').to_euler(); return o
