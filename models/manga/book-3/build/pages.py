@@ -74,7 +74,7 @@ def copyright_():
         d.rectangle((x0, y0, x1, y1), outline=K, width=5); d.text((x0 + 26, y0 + 18), lab, font=BANG(48), fill=R); y = para(im, text, x0 + 26, y0 + 80, x1 - x0 - 52, f, lead=lead)
         if y > y1 - 8: print('   ! cell overfull', lab, y, y1)
     d.rectangle((m, 540, X1, 1290), outline=K, width=5)
-    cell(X0, 540, m, 740, 'VEHICLE', 'Shrimp Detective. Volume 3. First edition.'); cell(X0, 740, m, 930, 'DRIVER', '© 2026 Ken Wheadon. All rights reserved.')
+    cell(X0, 540, m, 740, 'VEHICLE', 'Shrimp Detective. Volume 3. First edition.'); cell(X0, 740, m, 930, 'DRIVER', '© 2027 Ken Wheadon. All rights reserved.')
     cell(X0, 930, m, 1290, 'WHO OWNS THE NAMES', 'The Wonderful Town of Cranberry Hills, Shrimp Detective, and all characters, names and designs in this book are trademarks of Ken Wheadon.')
     ph = Image.new('RGB', (610, 660), WH); e = ImageDraw.Draw(ph); ph.paste(crop('13/02', .57, .45, .52, (540, 500)), (35, 35)); e.rectangle((35, 35, 575, 535), outline=K, width=6); e.rectangle((0, 0, 609, 659), outline=K, width=8); e.text((305, 598), 'EXHIBIT C: PARKED', font=BANG(58), fill=K, anchor='mm')
     put(im, ph.convert('RGBA').rotate(3, resample=Image.BICUBIC, expand=True), 1606, 915); y = 1290; d.rectangle((X0, y, X1, y + 130), outline=K, width=5); d.text((X0 + 26, y + 65), 'PARKED', font=BANG(48), fill=R, anchor='lm')

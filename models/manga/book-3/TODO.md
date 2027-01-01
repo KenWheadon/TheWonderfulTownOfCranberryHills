@@ -9,7 +9,7 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | Page | What | State |
 |---|---|---|
 | 1 | Title: Shrimp Detective in his apron takes aim with a feather duster, and his hat flies off. "House husband." is a draft subtitle | `print-art/husband.png`, at print size |
-| 2 | Copyright and credits, as a parking ticket | draft; the dedication to Jessy-Jean Kafka is in (Ken, December 31, 2026); check the year before print |
+| 2 | Copyright and credits, as a parking ticket | draft; the dedication to Jessy-Jean Kafka is in (Ken, December 31, 2026); © 2027 (Ken, January 1, 2027) |
 | 3 | Contents | fills itself from `plan.py` |
 | 4 | Splash: the town in front of his house | `print-art/welcome.png`, at print size |
 | 5-36 | Ch 13 Smoking Gun, 32 pages | finished at 300 dpi; round 3 notes done January 1, 2027 |
