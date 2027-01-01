@@ -41,7 +41,7 @@ Shrimp Detective; Mr. Finley; the Blind Cyclops, whose words come out as pastram
 | 07 | He looks into the tunnel. "And there — darkness." "The perfect place for crime to hide." / SHRIMP: Any crime in there? THE DARK: ...No. / "Thought I'd check." "The trail runs cold." |
 | 08 | Two lights in the dark. / WHOOOOSH! / The train has stopped and the doors are open. ANNOUNCER: Mind the gap. |
 | 09 | He points his gun down at the gap. / Straight down, with him: the gap. SHRIMP: I wonder what it did. |
-| 10 | Full page. The train, and five people on one bench. "The same five passengers who were standing outside." "Suspicious." |
+| 10 | Full page, from above, over his hat. The train, and five people on one bench, corner to corner. "The same five passengers who were standing outside." "Suspicious." |
 | 11 | At the window. "But now is not the time for suspicions." "It's the time to find crime." / From outside, his face against the glass. SHRIMP: It's too dark. |
 | 12 | Full page. SHRIMP: I can't see anything. Behind him two thieves run past with a sack that says LOTS OF CRIMES. |
 | 13 | The thieves leave. CYCLOPS: (Behind you.) / Pastrami hits his coat. SHRIMP: Shh. / The coat lies on the floor. He has another one on under it. |
