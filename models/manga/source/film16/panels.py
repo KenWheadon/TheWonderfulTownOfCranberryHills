@@ -27,7 +27,8 @@ def seq(*F):
     return fn
 def marks(bpy,R): R.PT.update({k:v for k,v in R.S.PT.items() if k!='gun'})
 def p(id,scene,at=(0,-4,1.5),look=(0,0,1.5),lens=35,fn=None,cam=None,tilt=0,loc=1,**k):
-    k={'sky':0.,'exp':3.,'sexp':1.5,**k}; P[id]=dict(s='X',t=0.,set={**dict(scene=scene,cam=dict(at=at,look=look,lens=lens,tilt=tilt,loc=loc)),**k.pop('set',{})},fn=seq(*[f for f in(cam,marks,fn) if f]),**k); return id
+    k={'sky':0.,'exp':3.,'sexp':1.5,**k}; k['flat']={'HsPapB':.065,**k.get('flat',{})}      # the stripes of the paper at half their tone: Ken, round 3
+    P[id]=dict(s='X',t=0.,set={**dict(scene=scene,cam=dict(at=at,look=look,lens=lens,tilt=tilt,loc=loc)),**k.pop('set',{})},fn=seq(*[f for f in(cam,marks,fn) if f]),**k); return id
 PAGES=[]
 FULL=(-.095,-.07,1.095,1.09); W_,H_=PW-2*MG,PH-2*MG-FOOT
 def page(name,*rows,bg='white',edge=''):
@@ -69,27 +70,30 @@ def three_heaps(s):
 page('03',(.37,.32,[p('3a',room(lambda s:mirror(s,-.55,1.30),on(h_,(-.62,.72),158,look=(-.52,2.0,1.62),kind='bare',tail=False,L=HIP,R=HIP),cab=0,vase=0,st=0,pic=0,clock=None),(.62,-1.30,1.58),(-.45,1.15,1.40),36,fn=reflect,roll=3)],[]),(.64,.68,[p('3b',three_heaps,(0,-3.4,1.05),(0,0,.60),31,ground='black',halo=9,fgx=('icap','dbot','dcap','deye','cane'))],[]),(1,1,[p('3c',room(bare,on(w_,**SHE,f='talk'),**OP),cam=cu('w',26,-16,.78,40,up=.06,side=-.20,roll=4))],[]))
 three('04',p('4a',room(bare,on(h_,(.86,1.22),34,look=(1.1,.3,1.25),**ME,f='half',R=A_((.08,.44,-.02),(-.5,.8,.1),(0,0,1),40),L=A_((.08,.44,-.02),(-.5,.8,.1),(0,0,1),40)),hatin(off=(-.06,-.06,.03)),**OP),(1.0,-.80,1.45),(.66,1.1,1.40),34,roll=3),p('4b',room(bare,on(w_,**SHE,f='wide'),**OP),cam=cu('w',-20,8,1.15,42,up=.0,side=.16,roll=-3)),p('4c',room(bare,on(h_,**HE,**ME,f='half'),**OP),cam=cu('h',16,-6,.62,42,up=.06,side=-.10,roll=4)),y=(.36,.66))
 HATUP=dict(at=(1.50,1.52,1.84),dir=(.7,.6,.3),palm=(0,0,-1),grip=40,pole=(.2,.6,-.8),world=1)
-three('05',p('5a',room(bare,on(h_,(1.02,1.12),52,look=(1.62,1.66,1.86),**ME,f='half',L=HATUP),hatin(off=(.03,-.03,-.02)),rug=None,st=0),(1.05,-1.05,1.42),(1.30,1.4,1.60),42,roll=-4),p('5b',room(on(h_,(.72,1.02),-14,look=(1.5,-1.5,1.5),R=HIP,L=HIP,f='half'),rug=None),(1.30,-2.0,1.05),(1.14,1.4,1.28),40,roll=3),p('5c',room(on(h_,(2.0,-.2),10,R=A_((.02,.42,-.02),(-.7,.6,.2),(-.2,.5,.7),62),gun=1),st=0,pic=0),(1.75,-1.75,1.34),(2.08,-.3,1.25),40,roll=-3),y=(.35,.70))
-full('06',p('6a',room(on(h_,(-1.2,.1),12,look=(-.9,-4,1.5),f='stern',L=RAISE,R=HIP),dust()),(-.55,-2.75,.85),(-1.05,.2,1.30),33,roll=4))
+three('05',p('5a',room(bare,on(h_,(1.02,1.12),52,look=(1.62,1.66,1.86),**ME,f='half',L=HATUP),hatin(off=(.03,-.03,-.02)),rug=None,st=0),(1.05,-1.05,1.42),(1.30,1.4,1.60),42,roll=-4),p('5b',room(on(h_,(.72,1.02),-14,look=(1.5,-1.5,1.5),R=HIP,L=HIP,f='half'),rug=None),(1.30,-1.85,1.30),(1.10,1.4,1.52),40,roll=3),p('5c',room(on(h_,(2.0,-.2),10,look=(1.55,-1.2,1.30),f='half',R=A_((.02,.42,.10),(-.7,.6,.2),(-.2,.5,.7),62),gun=1),st=0,pic=0),(1.78,-1.66,1.52),(1.98,-.3,1.50),37,roll=-3),y=(.31,.60))
+full('06',p('6a',room(on(h_,(-1.2,.1),12,look=(-.9,-4,1.5),f='stern',L=RAISE,R=HIP),dust()),(-.84,-1.72,1.34),(-1.10,.1,1.70),38,roll=4))
 # ------------------------------------------------------------------ she goes to work
 DOOR=(.62,1.62); OUT=dict(door=78); SW=dict(look=(-.7,.75,1.55)); HD=((-.75,.55),55); JAR=(-2.08,1.88)
-page('07',(.28,.24,[p('7a',room(on(w_,DOOR,-40,**SW,f='talk'),**OUT),cam=cu('w',14,2,1.05,42,up=.02,roll=-3))],[]),(.54,.58,[p('7b',room(on(h_,*HD,look=(.6,1.6,1.55),f='smile')),cam=cu('h',-16,2,.95,40,up=.05,side=.17,roll=3))],[]),(1,1,[p('7c',room(on(w_,DOOR,-40,**SW,f='stern'),**OUT),cam=cu('w',4,2,.72,42,up=.05,roll=-3)),p('7d',room(jar=2),(-2.03,1.33,1.42),(-2.07,1.88,1.25),38,roll=-4)],[(.46,.42)]))
+page('07',(.28,.24,[p('7a',room(on(w_,DOOR,-40,**SW,f='talk'),**OUT),cam=cu('w',14,2,1.05,42,up=.02,roll=-3))],[]),(.54,.58,[p('7b',room(on(h_,*HD,look=(.6,1.6,1.55),f='smile')),cam=cu('h',-16,2,.95,40,up=.05,side=.17,roll=3))],[]),(1,1,[p('7c',room(on(w_,DOOR,-40,**SW,f='stern'),**OUT),cam=cu('w',4,2,.72,42,up=.05,roll=-3)),p('7d',room(jar=2),(-2.02,1.20,1.36),(-2.035,1.88,1.185),38,roll=-4)],[(.44,.40)]))
 # ------------------------------------------------------------------ the vase
-VP=Tr(H.VASE); FL=(-1.15,1.12)
+VP=Tr(H.VASE); FL=(-1.52,1.02); HB=dict(at=(-.92,1.36),yaw=150)      # he is to the right of the vase, so it goes over to the left, and that is where it lies
 def tiltvase(a): return lambda s:setattr(s,'thing',H.vase(Tr(H.VASE)@Ry(a)))
 def shard(**k): return lambda s:setattr(s,'thing',H.shards(FL,1.45,**k))
 REACH=dict(at=(-.50,1.76,1.74),dir=(.0,.5,1.),palm=(-1,0,0),grip=62,pole=(.6,.2,-.8),world=1)
-def falling(s): H.vase(Tr((-1.28,1.32,.66))@Ry(128)@Rx(24)); s.PT.update(b0=(-1.28,1.32,.62),b1=(-1.05,1.45,1.55))
-three('08',p('8a',room(on(h_,(-1.75,1.00),14,look=(-1.25,.2,1.62),f='half',L=A_((.50,.20,.02),(.25,.2,1),(-1,0,0),62)),dust(),st=0),(-1.25,-.85,1.46),(-1.42,1.1,1.66),34,roll=-3),p('8b',room(on(h_,(-.92,1.36),150,z=.05,look=(-.36,2.1,2.05),f='talk',R=REACH,lean=(6,0)),tiltvase(-20),dust('h','Right'),vase=0,st=0),(-.75,-1.75,1.05),(-.95,1.6,1.42),34,roll=4),p('8c',room(falling,vase=0,st=0),(-1.30,-.15,.90),(-1.16,1.35,.62),36,roll=-7),y=(.30,.72))
-three('09',p('9a',room(shard(),vase=0,st=0,rug=None),(-1.15,-.35,.62),(-1.15,1.15,.10),36,roll=5),p('9b',room(shard(),on(h_,(-2.45,.55),62,look=(FL[0],FL[1],.1),f='shock',tail=False),vase=0,st=0),cam=cu('h',-34,-6,1.0,42,up=.05,roll=-5)),p('9c',room(shard(),on(h_,(-2.55,.75),84,aim=(FL[0],FL[1],.05),look=(FL[0],FL[1],.05),f='shout',tail=False),lambda s:s.PT.update(fly=(FL[0],FL[1],.10)),vase=0,st=0,rug=None),(-1.35,-2.15,1.05),(-1.80,.9,.86),29,roll=-6),y=(.30,.56))
+def falling(s): H.vase(Tr((-1.38,1.40,.86))@Ry(-112)@Rx(16)); s.PT.update(b0=(-1.46,1.40,.86),b1=(-1.18,1.62,1.42))
+three('08',p('8a',room(on(h_,(-1.75,1.00),14,look=(-1.25,.2,1.62),f='half',L=A_((.50,.20,.02),(.25,.2,1),(-1,0,0),62)),dust(),st=0),(-1.25,-.85,1.46),(-1.42,1.1,1.66),34,roll=-3),p('8b',room(on(h_,(-.92,1.36),150,z=.05,look=(-.36,2.1,2.05),R=REACH,lean=(6,0),tail=False),tiltvase(-20),dust('h','Right'),vase=0,st=0),(-.95,-1.25,1.20),(-1.02,1.6,1.50),36,roll=4),p('8c',room(on(h_,(-.92,1.36),150,z=.05,look=(-.36,2.1,2.05),R=REACH,lean=(6,0),tail=False),falling,vase=0,st=0),(-1.42,-.30,.95),(-1.43,1.4,.86),34,roll=-5),y=(.28,.60))
+page('09',(.37,.33,[p('9a',room(shard(),vase=0,st=0,rug=None),(FL[0],-.35,.62),(FL[0],1.05,.10),36,roll=5)],[]),(1,1,[p('9c',room(shard(),on(h_,(-.52,1.02),-88,aim=(FL[0],FL[1],.05),look=(FL[0],FL[1],.05),f='shout',tail=False),lambda s:s.PT.update(fly=(FL[0],FL[1],.10)),vase=0,st=0,rug=None),(-1.62,-1.00,.62),(-.99,1.0,.92),31,roll=5)],[]))      # crash, and the gun goes off: no face in between
 def vheap(s): PK.pile(FL,.36,.26,380,.0085,5); H.flowers_on((FL[0],FL[1]-.05,.26))
 BIG=lambda s:(PK.pile(FL,.36,.26,420,.0085,5),H.flowers_on((FL[0],FL[1]-.05,.26)))
-page('10',(.60,.56,[p('10a',room(vheap,on(h_,(-1.95,1.18),78,look=(FL[0],FL[1],.2),f='oh',lean=(30,0),R=SIDE,L=SIDE,tail=False),vase=0,st=0,rug=None),(-.95,-.30,.42),(-1.45,1.1,.80),26,roll=5)],[]),(1,1,[p('10b',room(vheap,on(h_,(-2.25,.85),70,look=(FL[0],FL[1],.2),f='half'),vase=0,st=0),cam=cu('h',-30,-4,.85,42,up=.05,roll=-3)),p('10c',room(vheap,on(h_,(-2.25,.85),20,look=(-1.3,-.6,.0),f=dict(shock=.6)),vase=0,st=0),cam=cu('h',-34,-14,.70,42,up=.05,roll=4))],[(.48,.52)]))
+GUNDOWN=A_((.10,.42,-.26),(.0,.55,-.8),(-1,.1,0),62)
+def jarhand(a):
+    import actor as X; return X.blade_hand(V((-1.95,1.97,1.60)),V((1,0,0)),V((.05,0,-1)),grip=62,pole=V((-.5,-.6,-.5)))
+page('10',(.58,.54,[p('10a',room(vheap,on(h_,(-.72,1.10),-74,look=(FL[0],FL[1],.2),f='oh',lean=(26,0),R=GUNDOWN,L=SIDE,gun=1,tail=False),vase=0,st=0,rug=None),(-1.95,-.25,.42),(-1.12,1.05,.88),26,roll=-5)],[]),(1,1,[p('10b',room(vheap,on(h_,(-2.47,1.48),74,look=(FL[0],FL[1],.2),f='half',R=jarhand,gun=1),vase=0,st=0,pic=0),(-1.98,.22,1.50),(-2.36,1.6,1.50),41,roll=-3),p('10c',room(vheap,on(h_,(-2.25,.85),20,look=(-1.3,-.6,.0),f=dict(shock=.6)),vase=0,st=0,jar=3),cam=cu('h',-34,-14,.70,42,up=.05,roll=4))],[(.52,.56)]))
 # ------------------------------------------------------------------ under the rug
 FH=lambda at,r=.30,h=.20,n=300,rad=.0085,seed=3,meat=4:mk(PK.pile,at,r,h,n,rad,meat,seed)
 def sweep(s): a,b=s.A['h'].grip('Right',0).translation,s.A['h'].grip('Left',0).translation; H.broom(tuple(a),tuple(V((-2.42,-.30,.26))))
 def bristles(s): g=s.A['h'].grip('Right',0).translation; H.broom(tuple(g+V((.05,0,.52))),tuple(g+V((-.10,0,-.86))))
-three('11',p('11a',room(on(h_,(-2.75,.25),24,look=(-1.9,-1.2,.2),f='stern',R=A_((.20,.40,.06),(-.2,.9,.2),(-1,0,0),62)),bristles,vase=0,st=0),(-1.85,-1.45,.95),(-2.55,.2,1.28),36,roll=-4),p('11b',room(on(h_,(-3.12,-.18),88,look=(-2.2,-.3,.1),lean=(16,0),R=A_((.02,.36,-.02),(-.6,.6,-.3),(-.4,-.2,.5),62),L=A_((.06,.42,-.30),(-.5,.7,-.3),(-.3,.3,.8),62)),FH((-2.02,-.32),.26,.18),sweep,rug=dict(flip=.95),vase=0,st=0),(-1.7,-2.6,1.05),(-2.25,-.1,.62),31,roll=4),p('11c',room(on(h_,(-1.25,.15),16,z=.10,look=(-.9,-.9,.1),f='smile',R=HIP,L=HIP),bump=.13,rug=dict(ends=3),vase=0,st=0),(-.9,-3.5,1.15),(-1.15,0,1.08),31,roll=-3),y=(.32,.65))
+three('11',p('11a',room(on(h_,(-2.62,.55),14,look=(-1.9,-1.2,.2),f='stern',R=A_((.34,.34,.06),(-.2,.9,.2),(-1,0,0),62)),bristles,vase=0,st=0,jar=3),(-2.55,-.95,1.42),(-2.40,.6,1.44),33,roll=-4),p('11b',room(on(h_,(-3.12,-.18),88,look=(-2.0,-.5,.2),lean=(34,0),R=A_((.02,.36,-.02),(-.6,.6,-.3),(-.4,-.2,.5),62),L=A_((.06,.42,-.30),(-.5,.7,-.3),(-.3,.3,.8),62)),FH((-2.02,-.32),.26,.18),sweep,rug=dict(flip=.95),vase=0,st=0,jar=3),(-1.62,-2.50,.95),(-2.30,-.1,.74),29,roll=4),p('11c',room(on(h_,(-1.25,.15),16,z=.10,look=(-.9,-.9,.1),f='smile',R=HIP,L=HIP),bump=.13,rug=dict(ends=3),vase=0,st=0,jar=3),(-.95,-2.45,1.25),(-1.12,0,1.22),31,roll=-3),y=(.32,.67))
 # ------------------------------------------------------------------ somebody follows him
 VC=(-.55,-.25); VH=dict(at=(-2.35,-.10),yaw=-70)
 def vac(hose=1,at=VC,yaw=-86):
@@ -97,9 +101,11 @@ def vac(hose=1,at=VC,yaw=-86):
         a=s.A.get('h'); b=a.grip('Right',0).translation if a else V((-2.5,-.3,1)); s.thing=H.vacuum(Tr((*at,.0))@Rz(yaw),1.25,[(-1.25,-.55,.25),(-1.75,-.40,.55),tuple(b)] if hose else None)
         if hose: H.wand(tuple(b),(-3.05,-.75,.05))
     return g
-RV=dict(rug=dict(bump=.13,ends=3),vase=0,st=0)
+RV0=dict(rug=dict(bump=.13,ends=3),vase=0,st=0); RV=dict(jar=3,**RV0)      # his gun is in the cookie jar until he says back off
+inhand=lambda s:H.wand(tuple(s.A['h'].grip('Right',0).translation+V((.03,0,.10))),(-2.75,-.85,.05))
 WANDH=A_((.12,.38,-.20),(-.2,.9,-.3),(-1,0,0),62)
-three('12',p('12a',room(on(h_,**VH,look=(-3.6,-1,.6),R=WANDH),vac(),**RV),(-1.4,-3.45,1.45),(-1.55,-.1,.90),25,roll=-3),p('12b',room(on(h_,**VH,look=(-3.6,-1,.6),R=WANDH),vac(),**RV),(-1.85,-.95,.55),(-.62,-.24,.27),36,roll=4),p('12c',room(on(h_,(-2.35,-.10),55,aim=(-.6,-.25,.35),look=(-.6,-.25,.3),f='stern'),**RV),(-.85,-.95,.55),(-2.2,-.1,1.40),30,roll=-6),y=(.36,.68))
+three('12',p('12a',room(on(h_,**VH,look=(-3.6,-1,.6),R=WANDH),vac(),**RV),(-1.4,-3.35,1.40),(-1.62,-.1,.92),30,roll=-3),p('12b',room(on(h_,**VH,look=(-3.6,-1,.6),R=WANDH),vac(),**RV),(-1.85,-.95,.55),(-.62,-.24,.27),36,roll=4),p('12c',room(on(h_,(-2.35,-.10),55,R=WANDH,hand='Left',aim=(-.6,-.25,.35),look=(-.6,-.25,.3),f='stern'),inhand,**RV0),(-.95,-.95,.70),(-2.2,-.1,1.44),32,roll=-6),y=(.36,.66))
+GUNLOW=A_((.30,.16,-.36),(.1,.5,-.8),(-1,0,0),62)
 def strands(s,n=15):
     """noodles from his fist, over the floor, into the heap: what the hose has become"""
     import melt,numpy as np; from scipy.interpolate import CubicSpline; g=s.A['h'].grip('Right',0).translation; rg=np.random.default_rng(3); A=[]
@@ -107,25 +113,26 @@ def strands(s,n=15):
     for i in range(5): e=rg.normal(0,.03,3); A.append(np.linspace(np.array(g)+[0,0,.02],np.array(g)+[e[0],e[1],-.24-.05*i],44)+np.sin(np.linspace(0,7,44))[:,None]*.012)
     melt.tubes(A,.0105)
 VHEAP=FH(VC,.44,.32,460,.0095)
-three('13',p('13a',room(vac(0,VC,-80),on(h_,(-2.35,-.10),86,aim=(VC[0],VC[1],.30),look=(VC[0],VC[1],.2),f='shout',tail=False),lambda s:s.PT.update(fly=(VC[0]-.30,VC[1],.32)),**RV),(-.95,-2.15,.62),(-1.42,-.15,.86),25,roll=-6),p('13b',room(on(h_,(-2.35,-.10),70,look=(-1.0,-.5,.2),f='half'),**RV),cam=cu('h',-24,-2,.82,40,up=.05,side=.10,roll=5)),p('13c',room(on(h_,(-2.35,-.10),68,look=(-.6,-.25,.1),f='half',R=A_((.10,.42,-.10),(-.3,.9,.3),(-1,0,0),62)),VHEAP,strands,**RV),(-1.30,-2.95,1.30),(-1.45,-.1,.92),29,roll=4),y=(.40,.68))
+HOLDS=A_((.10,.42,-.06),(-.3,.9,.3),(-1,0,0),62)
+page('13',(.40,.36,[p('13a',room(vac(),on(h_,(-2.35,-.10),86,R=WANDH,hand='Left',aim=(VC[0],VC[1],.30),look=(VC[0],VC[1],.2),f='shout',tail=False),lambda s:s.PT.update(fly=(VC[0]-.30,VC[1],.32)),**RV0),(-1.15,-2.05,.70),(-1.50,-.15,.92),25,roll=-6)],[]),(.66,.70,[p('13b',room(on(h_,(-2.35,-.10),68,look=(-1.6,-.5,.9),f='half',R=HOLDS,L=GUNLOW,hand='Left',gun=1),VHEAP,strands,**RV0),(-1.45,-2.15,1.34),(-1.74,-.1,1.30),33,roll=4)],[]),(1,1,[p('13c',room(on(h_,(-2.35,-.10),70,look=(-1.0,-.5,.2),f='half'),**RV0),cam=cu('h',-24,-2,.82,40,up=.05,side=.10,roll=5)),p('13d',room(on(h_,(-1.55,-.18),82,look=(-.55,-.45,.45),f='stern',R=A_((.40,.30,-.20),(-.3,.9,.3),(-1,0,0),62),L=A_((.46,.26,-.20),(.2,.5,.9),(-1,0,0),62),hand='Left',gun=1),VHEAP,strands,pic=0,**RV0),(.34,-.92,.50),(-1.34,-.16,.90),29,roll=-5)],[(.42,.38)]))
 # ------------------------------------------------------------------ a man in a hat, and a fly
-SH=dict(at=(-.62,.95),yaw=78); ST=(1.55,1.62,1.36); R2=dict(rug=dict(bump=.13,ends=3),vase=0); FX_=(1.47,1.40)
+SH=dict(at=(-.62,.95),yaw=78); ST=(1.55,1.62,1.36); R2=dict(rug=dict(bump=.13,ends=3),vase=0,jar=1); FX_=(1.47,1.40)
 def flyon(k=1.5,x=FX_[0],z=FX_[1]):
     def g(s):
         bpy.context.view_layer.update(); hit,q,n,_,o,_=bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(),V((x,.6,z)),V((0,1,0))); q=q if hit else V((x,1.5,z)); H.fly(Tr(q+V((0,-.018*k,0)))@Rz(12)@Ry(-24),k); s.PT['fl']=tuple(q)
     return g
 GUNUP=A_((.24,.24,.20),(-.1,.25,1),(-1,0,0),62)
-three('14',p('14a',room(VHEAP,**R2),(1.28,.42,1.20),(1.62,1.66,1.56),34,roll=-6),p('14b',room(VHEAP,on(h_,**SH,look=(1.5,1.4,1.6),f='stern',R=GUNUP,gun=1,tail=False),**R2),cam=cu('h',-24,-8,1.00,40,up=.06,side=.0,roll=6)),p('14c',room(VHEAP,flyon(1.28),**R2),(1.36,.86,1.44),(1.52,1.5,1.41),40,roll=-4),y=(.33,.68))
-full('15',p('15a',room(VHEAP,on(h_,(-.45,.32),66,aim=ST,look=ST,f='shout',tail=False),flyon(1.04,1.60,1.44),lambda s:s.PT.update(fly=ST),**R2),(2.62,.86,1.26),(.55,1.12,1.42),24,roll=-7))
-def standin(s): s.thing=[o for o in H.stand(s=s,hat=0) if not o.hide_render]; H.fedora((1.45,1.42,2.02),(-24,20,-30),1.05); H.fly(Tr((1.18,1.40,1.80))@Ry(-40),1.44)
+three('14',p('14a',room(VHEAP,**R2),(1.28,.42,1.20),(1.62,1.66,1.56),34,roll=-6),p('14b',room(VHEAP,on(h_,**SH,look=(1.5,1.4,1.6),f='stern',R=GUNUP,gun=1,tail=False),**R2),cam=cu('h',-24,-8,1.00,40,up=.06,side=.0,roll=6)),p('14c',room(VHEAP,flyon(1.02),**R2),(1.36,.86,1.44),(1.52,1.5,1.41),40,roll=-4),y=(.33,.68))
+full('15',p('15a',room(VHEAP,on(h_,(-.45,.32),66,aim=ST,look=ST,f='shout',tail=False),flyon(.83,1.60,1.44),lambda s:s.PT.update(fly=ST),**R2),(2.62,.86,1.26),(.55,1.12,1.42),24,roll=-7))
+def standin(s): s.thing=[o for o in H.stand(s=s,hat=0) if not o.hide_render]; H.fedora((1.45,1.42,2.02),(-24,20,-30),1.05); H.fly(Tr((1.18,1.40,1.80))@Ry(-40),1.15)
 def sheap(s): PK.pile((1.62,1.45),.46,.40,520,.0105,5); s.PT['hat']=(1.62,1.40,.55); H.fedora((1.62,1.42,.46),(-14,8,-25),1.05)
 three('16',p('16a',room(standin,st=0,**R2),(.95,-.75,1.20),(1.55,1.6,1.42),28,fn=half('T',cut=1.10,hit=(1.55,1.55,1.30),away=(1,.1,.2),n=520,fly=80,rad=.0105,fl=(.2,.6),lid=.12),roll=6),p('16b',room(on(h_,(.25,1.25),70,look=(1.6,1.5,.4),tail=False),sheap,st=0,**R2),(1.9,-.75,.55),(.88,1.35,1.08),25,roll=-4),p('16c',room(on(h_,(.25,1.25),50,look=(1.3,.2,.6),f='half',lean=(8,0)),st=0,**R2),cam=cu('h',4,-4,.85,42,up=.05,roll=4)),y=(.36,.68))
 # ------------------------------------------------------------------ she comes home
-HILL=.66; R3=dict(rug=dict(bump=HILL,ends=12),vase=0,st=0,clock=(5,0)); TOP=(-1.25,.10); ZT=HILL*.93
+HILL=.66; R3=dict(rug=dict(bump=HILL,ends=12),vase=0,st=0,jar=3,clock=(5,0)); TOP=(-1.25,.10); ZT=HILL*.93
 def hatpeg(s): H.fedora((-1.55,1.88,H.CZ+.02),(0,0,-20),1.0)
-two('17',p('17a',room(on(h_,TOP,20,z=ZT+.0,look=(-1,-.6,.4),f='stern',lean=(10,0),R=UPH,L=UPH),hatpeg,**R3),(-.7,-3.3,1.30),(-1.15,.1,1.22),28,roll=-4),p('17b',room(on(h_,TOP,66,z=ZT,look=(.55,2.1,1.5),f='wide',R=SIDE,L=SIDE),hatpeg,**R3),(-.75,-2.0,1.75),(-.42,1.0,1.55),26,roll=4),y=.50)
+two('17',p('17a',room(on(h_,TOP,20,z=ZT+.0,look=(-1,-.6,.4),f='stern',lean=(10,0),R=UPH,L=UPH),hatpeg,**R3),(-.74,-3.1,1.30),(-1.12,.1,1.30),31,roll=-4),p('17b',room(on(h_,TOP,66,z=ZT,look=(.55,2.1,1.5),f='wide',R=SIDE,L=SIDE),hatpeg,**R3),(-.75,-2.0,1.75),(-.42,1.0,1.55),26,roll=4),y=.50)
 CV=dict(door=78,**R3); HX=dict(at=TOP,yaw=50,z=ZT,look=(.4,1.2,1.5)); WX_=dict(at=(.42,1.12),yaw=-48)
-three('18',p('18a',room(on(h_,**HX,f='talk'),on(w_,**WX_,look=(-1.4,1.8,1.1),f='talk'),hatpeg,**CV),(-.1,-2.5,1.55),(-.42,.8,1.50),29,roll=-3),p('18b',room(on(h_,**HX,tail=False),on(w_,**WX_,look=(-1.1,.0,.3),f='talk'),**CV),(.15,-2.75,.42),(-.52,.6,1.42),23,roll=4),p('18c',room(on(h_,**HX,f='half'),**CV),cam=cu('h',6,-6,.75,42,up=.05,roll=-3)),y=(.36,.70))
+three('18',p('18a',room(on(h_,**HX,f='talk'),on(w_,**WX_,look=(-1.4,1.8,1.1),f='talk'),hatpeg,**CV),(-.1,-2.5,1.55),(-.42,.8,1.50),29,roll=-3),p('18b',room(on(h_,**HX,tail=False),on(w_,**WX_,look=(-1.1,.0,.3),f='talk'),**CV),(.15,-2.75,.42),(-.52,.6,1.50),27,roll=4),p('18c',room(on(h_,**HX,f='half'),**CV),cam=cu('h',6,-6,.75,42,up=.05,roll=-3)),y=(.36,.70))
 P19=p('19a',room(on(w_,**WX_,look=(-1.2,.1,2.1),f='talk'),**CV),cam=cu('w',12,2,.85,42,up=.05,roll=3))
 # ------------------------------------------------------------------ dinner for the boss
 CK=dict(at=(0,.72),yaw=0); STIR=A_((-.02,.46,-.22),(-.2,.9,-.4),(-.6,0,-.6),62); GOO=(0,-.10,1.0)
@@ -158,15 +165,20 @@ def bul(at,d,k=.10):
     def g(s): b=H.base.lathe([(0,-.55),(.24,-.55),(.24,.12),(.21,.32),(.13,.50),(0,.58)],H.m('PkR'),32,'bullet',None); b.matrix_world=Tr(at)@V(d).normalized().to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Scale(k,4); s.PT.update(b0=tuple(at),b1=tuple(V(at)-V(d).normalized()*1.7),br=(at[0],at[1],at[2]+.22*k))
     return g
 KH=(KD[0]+.05,KD[1]-.12,.72)
-two('24',p('24a',yard(KS('up',-30),lambda s:s.PT.update(k=(KD[0],KD[1],1.12)),bul((-3.13,5.26,1.02),(.50,.84,-.25),.10),cans='down'),(-4.15,4.75,1.02),(-3.10,6.40,.96),24,roll=-6),p('24b',yard(KS('aw',-55),lambda s:s.PT.update(k=(KD[0],KD[1],1.10)),cans=None),(-4.75,5.15,.95),(KD[0]-.42,KD[1]+.30,.66),34,fn=half('k',cut=.74,hit=KH,away=(-.5,.85,.1),n=330,fly=80,rad=.0105,fl=(.3,.8),lid=.10),roll=4),y=.50)
+GUN23=(-1.16,2.47,1.43)      # where the muzzle is on page 23
+def shotline(s):
+    """the bullet on the line from his gun to the boy"""
+    a,b=V(GUN23),V(KH); d=(b-a).normalized(); at=b-d*.95; bul(tuple(at),d,.15)(s); s.PT.update(gun=GUN23,fly=tuple(a+(b-a)*1.05),k=(KD[0],KD[1],1.12))
+two('24',p('24a',yard(WALLIN,KS('up',-42),on(h_,(-1.02,1.84),194,aim=AT,look=AT,f='shout',lean=(20,0),ext=.56,tail=False),shotline,cans=None),(-4.35,6.35,.86),(-2.35,5.15,.96),27,roll=-5),p('24b',yard(KS('aw',-55),lambda s:s.PT.update(k=(KD[0],KD[1],1.10)),cans=None),(-4.45,5.25,.95),(KD[0]-.34,KD[1]+.25,.70),34,fn=half('k',cut=.74,hit=KH,away=(-.5,.85,.1),n=330,fly=80,rad=.0105,fl=(.3,.8),lid=.10),roll=4),y=.52)
 def heap(k=1.,tie=1,at=KD):
     def g(s):
         PK.pile(at,.46*k,.34*k,520,.0105*k,5,seed=8); s.PT['heap']=(at[0],at[1],.42*k)
         if tie: H.tie(Tr((at[0]-.10*k,at[1]-.02 if tie==1 else at[1]+.16*k,.47*k))@Rz(0 if tie==1 else 180)@Rx(-52),1.9*k)
     return g
 LITIN=lambda s:(H.quad([(-4,.55,0),(2,.55,0),(2,.55,2.9),(-4,.55,2.9)],'HsTrim','inside'),s.lamp((-1.4,4.2,2.2),(-1.15,1.9,1.5),60,1.))
-page('25',(.50,.46,[p('25a',yard(LITIN,on(h_,(-1.42,1.70),196,look=(-2.65,6.1,.2),f='oh',tail=False),on(w_,(-.86,1.52),58,look=(.4,.75,1.35),f='oh',tail=False),cans=None),(-1.75,5.2,1.50),(-1.15,1.9,1.60),92,roll=3)],[]),(.76,.80,[p('25b',kit(on(h_,(-.62,1.05),20,look=(1.0,.6,1.55),f='half')),cam=cu('h',-14,0,.95,42,up=.05,side=.10,roll=-3))],[]),(1,1,[p('25c',kit(mk(H.pan,burnt=1)),(.38,-.95,1.42),(.05,-.04,1.02),38,roll=4)],[]))
-page('26',(.30,.26,[p('26a',kit(on(w_,(1.0,1.05),-40,look=(-.6,.9,1.6),f='wide')),cam=cu('w',-16,2,1.0,42,up=.12,roll=3)),p('26b',kit(on(h_,(-.62,1.05),34,look=(1.0,.6,1.55),f='squint')),cam=cu('h',14,-4,.92,42,up=.13,side=.04,roll=-4))],[(.48,.52)]),(.54,.58,[p('26c',yard(heap(1.,1),mk(H.toyball,(KD[0]+.75,KD[1]+.25,.13)),cans=None),(KD[0]+.10,KD[1]-2.1,.85),(KD[0]+.10,KD[1],.34),44,roll=-4)],[]),(1,1,[p('26d',front(on(c_,(0,3.0),14,look=(.9,-1,1.5),f='smile',R=A_((.10,.36,.06),(-.2,.9,.3),(-1,0,0),52)),lambda s:KET(s)),cam=cu('c',24,0,1.05,40,up=-.06,side=.02,roll=-3))],[]))
+page('25',(.50,.46,[p('25a',yard(LITIN,on(h_,(-1.42,1.70),196,look=(-2.65,6.1,.2),f='oh',tail=False),on(w_,(-.86,1.52),58,look=(.4,.75,1.35),f='oh',tail=False),cans=None),(-1.75,5.2,1.50),(-1.15,1.9,1.60),92,roll=3)],[]),(.76,.80,[p('25b',kit(on(h_,(-.62,1.05),20,look=(1.0,.6,1.55),f='talk')),cam=cu('h',-14,0,.95,42,up=.05,side=.10,roll=-3))],[]),(1,1,[p('25c',kit(mk(H.pan,burnt=1)),(.38,-.95,1.42),(.05,-.04,1.02),38,roll=4)],[]))
+def bell(s): H.cube((.74,1.42,1.5),(.16,.16,3.2),'HsTrim','post',bevel=0); H.cube((.655,1.40,1.36),(.03,.10,.15),'HsSteel','bellp',bevel=.01); H.ball((.635,1.40,1.36),(.03,.055,.055),'PkR','bellb')
+page('26',(.44,.40,[p('26a',kit(on(w_,(1.0,1.05),-40,look=(-.6,.9,1.6),f='wide')),cam=cu('w',-16,2,.92,40,up=.13,roll=3)),p('26b',kit(on(h_,(-.62,1.05),34,look=(1.0,.6,1.55),f='squint')),cam=cu('h',14,-4,.86,40,up=.13,side=.04,roll=-4))],[(.50,.54)]),(1,1,[p('26d',front(on(c_,(-.02,2.35),8,clip='16_15',t0=1.0,look=(.2,-1,1.45),f='smile',R=A_((.16,.34,-.02),(-.2,.9,.3),(-1,0,0),52)),lambda s:KET(s)),(.42,-.15,1.02),(.05,2.3,1.16),33,roll=-3)],[]))
 # ------------------------------------------------------------------ dinner
 def dine(h={},w={},c={},food=1,x=(),only='hwc',ck=(6,15)):
     def g(s):
@@ -184,7 +196,7 @@ ASIDE=A_((.27,.32,.02),(-.2,.6,.8),(-.3,.2,.9),50)
 UPF=A_((.06,.34,.18),(-.6,.5,.7),(-.3,.2,.9),50)
 OUTL=(1.7,-4.5,1.25)
 KET=lambda s:H.ketchup(held(s,'c','Right',(0,0,-.10)),1.35)
-two('27',p('27a',room(on(c_,(.62,1.72),-28,look=(-.4,.7,1.6),f='talk',R=A_((.12,.36,.02),(-.2,.9,.3),(-1,0,0),52)),on(w_,(-.42,.95),140,look=(.6,1.7,1.6)),KET,hatpeg,door=78,**{**R3,'clock':(6,0)}),(-.65,-1.9,1.50),(.15,1.4,1.38),33,roll=3),p('27b',room(on(c_,TOP,34,z=ZT-.03,look=(-.6,-1.2,.1),f='wide',lean=(6,9),clip='37_01',t0=.62,R=A_((.50,.14,.10),(1,.3,.2),(0,-.4,.9),52),L=A_((.52,.10,.16),(1,.1,.3),(0,0,-1),6)),on(h_,(.55,1.15),-30,look=(-1.0,.0,1.0),f='wide',R=SIDE,L=SIDE),on(w_,(1.15,1.35),-34,look=(-1.0,.1,1.6),f='smile'),KET,hatpeg,**{**R3,'clock':(6,0)}),(-.60,-3.0,1.45),(-.72,.5,1.45),27,roll=-6),y=.42)
+two('27',p('27a',room(on(c_,(.62,1.72),-28,look=(-.4,.7,1.6),f='talk',R=A_((.12,.36,.02),(-.2,.9,.3),(-1,0,0),52)),on(w_,(-.42,.95),140,look=(.6,1.7,1.6)),KET,hatpeg,door=78,**{**R3,'clock':(6,0)}),(-.65,-1.9,1.50),(.15,1.4,1.38),33,roll=3),p('27b',room(on(c_,TOP,34,z=ZT-.03,look=(-.6,-1.2,.1),f='wide',lean=(6,9),clip='37_01',t0=.62,R=A_((.50,.14,.10),(1,.3,.2),(0,-.4,.9),52),L=A_((.52,.10,.16),(1,.1,.3),(0,0,-1),6)),on(h_,(.55,1.15),-30,look=(-1.0,.0,1.0),f='wide',R=SIDE,L=SIDE),on(w_,(1.15,1.35),-34,look=(-1.0,.1,1.6),f='smile'),KET,hatpeg,**{**R3,'clock':(6,0)}),(-.60,-2.85,1.45),(-.66,.5,1.42),30,roll=-6),y=.42)
 full('28',p('28a',dine(),(2.95,-3.15,1.68),(1.66,-.30,.98),36,roll=-3))
 def tiefork(s,k=1.55):
     M=held(s,'w','Right',(0,-.02,0),0,20); q=M@V((0,0,.11*1.35)); H.tie(Tr(q+V((0,0,.0)))@Rz(s.A['w'].d['yaw']+TF[0]),k); s.PT['tie']=tuple(q-V((0,0,.13)))

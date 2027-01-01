@@ -27,6 +27,15 @@ Every note for this chapter in [Ken's notes](../../book-3/REVIEW-NOTES.md) is do
 
 All of Ken's round 2 notes are in. New with them: the boy's poses `climb`, `lower` and `walk` in `avatars/bake_kid.py` (bake again if `~/w/av16` is older), and `also=` on a balloon in `../film/page.py`: a second tail, for two people who say the same thing. The Chief on the rug walks with the clip `37_01`, which has to be in `~/w/cmu/data/037/`.
 
+## Round 3 (January 1, 2027)
+
+All of Ken's round 3 notes are in, at rough size. What came new with them:
+
+- His gun is the shared one, `../film/revolver.py`, in either hand: `hand='Left'` in `film.py`. It is in his left hand on pages 12 and 13, because the right one holds the vacuum cleaner.
+- `house.py` and `scenes.py`: `jar=1` is the cookie jar alone, `jar=2` and `jar=3` have the gun in it. The vase falls to the left, away from him.
+- The dots in the striped wallpaper are half as dark as in round 2, on every page of the chapter.
+- Page 9 lost the surprised panel, page 13 has four panels now, and page 26 lost the heap with the tie. 32 pages as before, four shots as before.
+
 ## How it is built
 
 1. Build `~/w` as in [chapter 14](../film14/HANDOFF.md#how-it-is-built), but as `~/w/film16/`, with `park.py` from `film13`.

@@ -84,7 +84,7 @@ two('09',p('9a',station(dict(mouth=0,sign_=None),dict(at=(1.35,-2.45),yaw=140,ta
 # ------------------------------------------------------------------ in the train. He looks out, and it happens behind him
 NEARW=dict(poles=())
 def wide(S): W.quad([(-9,-6,0),(9,-6,0),(9,-1.4,0),(-9,-1.4,0)],'SbFl','cfloor'); W.quad([(-9,-6,2.35),(9,-6,2.35),(9,-1.4,2.35),(-9,-1.4,2.35)],'SbCeil','cceil')
-full('10',p('10a',inside(dict(poles=(),x0=-9),dict(at=(.45,-1.35),yaw=-163,look=(-.2,.8,1.1),f='squint',tail=False,R=REST,L=HIP,z=-.5),(wide,)+five(look=(1.5,-1.1,1.5),cane=1)),(1.05,-2.25,2.25),(.11,.72,.73),38,roll=32))      # down over his hat: the row runs corner to corner, so the two at the back are as big as the rest
+full('10',p('10a',inside(dict(poles=(),x0=-9),dict(at=(.45,-1.35),yaw=-163,look=(-.2,.8,1.1),f='squint',tail=False,R=REST,L=HIP,z=-.5),(wide,)+five(look=(1.5,-1.1,1.5),cane=1)),(1.07,-2.25,2.25),(.15,.72,.73),36.5,roll=32))      # down over his hat: the row runs corner to corner, so the two at the back are as big as the rest
 FACEW=dict(at=(-.74,HW-.66),yaw=180,look=(-.74,9,1.0),lean=(20,0),tail=False,R=wh((-.50,HW-.10,1.38),(0,.35,1),(0,1,0),4),L=wh((-.98,HW-.10,1.38),(0,.35,1),(0,1,0),4))
 two('11',p('11a',inside(dict(poles=()),dict(FACEW)),(-.75,-2.1,1.55),(-.05,1.3,1.30),30,roll=-3),p('11b',tun(dict(poles=()),atglass(-.74,f='squint',look=(-.5,-9,1.1)),()),(-.60,-2.55,1.44),(-.66,-1.4,1.38),32,roll=4),y=.52)
 OUT=lambda f='squint',look=(-.9,-12,1.5),**k:atglass(-.74,f,look,**k)

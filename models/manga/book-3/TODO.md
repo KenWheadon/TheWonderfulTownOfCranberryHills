@@ -15,7 +15,7 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 5-36 | Ch 13 Smoking Gun, 32 pages | rough, round 3 notes done January 1, 2027 |
 | 37-70 | Ch 14 Shell Game, 34 pages | rough, fourth version, to all three rounds of Ken's notes |
 | 71-106 | Ch 15 Tunnel Vision, 36 pages | rough, fourth version, to the third round of Ken's notes |
-| 107-138 | Ch 16 Cleaning House, 32 pages | rough, round 2 notes of December 31, 2026 done |
+| 107-138 | Ch 16 Cleaning House, 32 pages | rough, round 3 notes done January 1, 2027 |
 | 139-178 | Ch 17 Shelf Life, 40 pages | rough, drawn again to Ken's notes of December 31, 2026 |
 | 179-226 | Ch 18 House Arrest, 48 pages | rough, drawn again to Ken's notes of December 31, 2026 |
 | 227 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
