@@ -20,11 +20,12 @@
 | 16 | [Cleaning House](pages/cleaning-house/), finished pages at 300 dpi, the house husband chapter of Volume 3. [Script and rough pages](cleaning-house-chapter-16-rough.pdf) | no film |
 | 17 | [Shelf Life](pages/shelf-life/), finished pages at 300 dpi, the grocery shopping chapter of Volume 3. [Script and rough pages](shelf-life-chapter-17-rough.pdf) | no film |
 | 18 | [House Arrest](pages/house-arrest/), finished pages at 300 dpi, the last chapter of Volume 3, 48 pages. [Script and rough pages](house-arrest-chapter-18-rough.pdf) | no film |
+| 19 | Some Assembly Required, the first chapter of Volume 4, 40 pages, rough. [Script and rough pages](some-assembly-required-chapter-19-rough.pdf) | no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 | Bonus | [Floppy Business](pages/floppy-business/), finished pages at 300 dpi, the bonus comic of Volume 3. [Script and rough pages](floppy-business-bonus-rough.pdf) | no film |
 
-**Volume 4 is being planned:** Ken's [outline](book-4/OUTLINE.md), and the [map](book-4/MAP.md) of its six chapters, a first pass.
+**Volume 4 is being drawn, as rough pages:** chapter 19 is done. Ken's [outline](book-4/OUTLINE.md), and the [map](book-4/MAP.md) of its six chapters, a first pass.
 
 **Ideas for the chapters of Volume 3** are in [VOLUME-3.md](VOLUME-3.md). The book, chapters 13 to 18 with the pages around them, all at 300 dpi, is in [`book-3/`](book-3/TODO.md).
 

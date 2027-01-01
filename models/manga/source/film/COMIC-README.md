@@ -176,6 +176,13 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - **A full page is tall:** the lens counts for the height, so take a longer one than for a wide panel, or everybody is tiny.
 - **An evening** is `NI` in `panels.py`: darker paper and floor, and a black pane behind the window.
 
+## Chapter 19, Some Assembly Required
+`film19/` stands on chapter 18's folder: `setup.sh` in it makes the workspace, and its `film.py`, `scenes.py` and `letters.py` import chapter 18's and add to them. 40 pages with the cover, all roughs, no film. [Its hand-off](../film19/HANDOFF.md) has the steps. It shares the ink rules of 18.
+
+- **Aim a little above the mouths** (`look` z 1.4 to 1.6 for two people who stand), and the balloons have room over the heads.
+- **Half a flat thing** needs its faces cut up first (`fine()` in `scenes.py`), because `melt` takes whole faces away.
+- **Salandra sitting on the floor** wears a second piece of dress over her legs (`lap`).
+
 ## Farty Boys, the second bonus comic
 32 pages with the cover, 73 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 
