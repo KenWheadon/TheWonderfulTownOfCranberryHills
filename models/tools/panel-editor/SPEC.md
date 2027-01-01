@@ -87,3 +87,90 @@ Already lightweight (code-built scenes, no .blend bloat, low-DPI roughs), but:
 - **Template panels:** parameterized common stagings (two-shot dialogue,
   over-shoulder, splash, establishing); agents compose instead of inventing staging,
   reducing repeated-staging notes.
+
+## Panel render caching — detailed spec
+
+Inspected 2027-01-01 against chapters 25–30 (`models/manga/source/film25–30`),
+`source/film/comic.py`, `ink.py`, `trim.py`, and `book-3/build/`.
+
+### How it renders now
+- Unit of work is the **panel** (id like `1a`, `24a`), defined in `panels.py` via
+  `p(id, scene, at, look, lens, fn=..., **tone)`; page layout (`page/two/three/full`)
+  assigns each panel its pixel `box`/`res` on the 2138×3075 (300 dpi) page.
+- `render.sh PANEL..` fans out with `xargs -P${W:-3} -n${N:-4}`: 3 workers, 4 panels
+  per process. Each worker cold-starts Python + bpy + the whole film module chain,
+  runs `comic.py` then `ink.py` for its batch. Blender threads fixed at 2.
+- `comic.py` builds the scene per panel and renders **two passes**: `_b.exr`
+  (light/colour, Cycles 8 spp at 0.45× panel res) and `_g.exr` (geometry/index
+  passes, 1 spp at 2×), packed by `pack.py` into `PANEL.npz` + `PANEL.json`
+  (fg/rim object lists, projected points, material/object index maps).
+- `ink.py` turns npz+json into the final panel PNG at 2× panel res (ink lines,
+  flat tones, screentone; chapter-specific material rules keyed by BOOK).
+- Lettering (`letters.py`, dict `L` per panel id) is applied later at page
+  assembly, not baked into panel art. Pages assemble into `~/w/roughpagesNN/`,
+  then `review.py` builds the phone PDF; book build (`book-3/build/`) consumes
+  finished pages, rough PDF pages only as fallback.
+- Resolution tiers: `SC=1` print (300 dpi geometry, output `~/w/artNN/`),
+  `SC=.4` rough (`~/w/roughNN/`, 8 spp, looser ink thresholds).
+- **Existing cache:** `comic.py` skips a panel if `PANEL.npz` exists and `SC==1`
+  (override `FORCE=1`). Existence only — no invalidation. Editing a scene,
+  camera, or builder silently reuses stale art unless a human remembers FORCE
+  or deletes files. Rough tier never skips. This is the gap to fix.
+
+### Dependencies (what a panel's pixels actually depend on)
+Transitive and wide: `panels.py` (camera, tone dicts, layout res/box),
+`scenes.py` (scene builders), `film.py` chain (chapter inherits previous
+chapters' film/scenes/letters as `filmNNb.py`, plus copied builder modules —
+`sale25.py`, `mother27.py`, `frogid.py`, town/shrimp/frogs/folk, etc. per
+`setup.sh`), `comic.py`/`ink.py`/`pack.py` themselves, `trim.py` constants,
+env (`SC`, `BLUE`, `FILM_VO`), bpy/Blender version, and panel kwargs
+(`hide`, `nofg`, `flat`, `cuts`, `exp`, `spp`, `roll`, `flip`, lambdas in
+`fn`/`extra` — closures, not serializable data).
+Lettering depends only on `letters.py` + panel `box/res` + projected points
+in `PANEL.json`; it must not invalidate art.
+
+### Cache design
+Three layers, each content-addressed, checked before spawning workers:
+1. **Passes** (`npz`+`json`): key = hash of (panel id, chapter source-closure
+   hash, panel res, SC tier, env flags, bpy version, comic.py/pack.py hash).
+2. **Inked panel PNG**: key = hash of (passes key, ink.py hash, BOOK rules,
+   panel tone/flat/cuts kwargs). Tone-only tweaks re-ink without re-rendering.
+3. **Lettered page**: key = hash of (inked panel keys on page, letters.py
+   entries for those panels, layout geometry, trim.py hash). Dialogue edits
+   re-letter only, seconds not minutes.
+
+- **Source-closure hash:** hash every `.py` in the chapter workspace (`~/w/filmNN/`)
+  that the panel import graph can reach; v1 simply hashes all workspace `.py`
+  files (conservative: any builder edit invalidates the chapter — correct, if
+  coarse). v2 refinement: per-panel AST segment of the `p(...)` call + the
+  scene function's source + imported builder modules, so editing one scene
+  invalidates only its panels. Closures/lambdas are hashed by source text,
+  never by value.
+- **Manifest:** `~/w/cacheNN/manifest.json` maps panel id -> {passes key,
+  ink key, page key, timestamps, render seconds}. `render.sh` consults it and
+  passes only stale panels to xargs; `--force` and `--panel` overrides kept.
+- **Store:** content-addressed files `~/w/cacheNN/<key>.npz|.json|.png`,
+  hardlinked/copied into `artNN/`/`roughNN/` on hit. Atomic write (tmp+rename)
+  + per-panel lockfile so parallel workers never read a half-packed npz.
+- **Invalidation rules:** scene/camera/builder/comic change -> layer 1;
+  ink.py/tone/flat change -> layer 2 only; letters/layout/trim change ->
+  layer 3 only; SC tier and bpy version are part of every key (rough and
+  print never share entries); deleted/renamed panel ids orphan entries,
+  pruned by manifest sweep, never reused by a different panel with same id
+  unless the full key matches.
+- **Storage:** inked print panels in repo (`print-art/chapter-18`) average
+  ~205 KB, ~105 files/22 MB per chapter; npz passes are the bulk (measure on
+  first run; budget 0.5–2 GB per chapter across both tiers). Cache lives in
+  `~/w/` (not git), LRU-prune rough tier first, keep print tier for the
+  current book. Repo keeps only final print-art PNGs as now.
+- **Parallel fit:** unchanged fan-out (W=3, N=4, 2 Blender threads); cache
+  check is a pre-pass in `render.sh`, so hits cost no worker spawn. Warm-process
+  work (separate quick win) composes: fewer cold starts for the panels that do
+  render. Report hit/miss + seconds saved in the render log summary.
+
+### Rollout
+1. Manifest + layer-1 key (whole-workspace hash), replace existence skip.
+2. Layer 2/3 keys; letters-only and tone-only fast paths.
+3. Per-panel AST hashing (v2 granularity) once manifest proves trustworthy.
+Success: a notes round touching 20 panels re-renders ~20 panels, dialogue-only
+rounds render none, and no stale panel ever ships because FORCE was forgotten.
