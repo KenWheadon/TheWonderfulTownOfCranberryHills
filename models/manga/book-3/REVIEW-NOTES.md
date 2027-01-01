@@ -405,3 +405,19 @@ Page references are the printed page numbers in the updated rough book (234 page
 - "Hey, that's not allowed." Go-kart lane only / "He's still going pretty fast" / no crimes possible in the lane / "Well, he's got me there": keep.
 - Ticket beat restored in full: inspector behind him, "Ticket, please." Shrimp: "I don't have a ticket." Inspector: "That's a crime, sir." Shrimp: "But the sign said no crimes are possible." Inspector: "That's only in the go-kart lane." Shrimp: "Uh oh." BANG. "Sir?" "Interrupting me while I'm on the case is now a crime" — bubble not bleeding between panels.
 - Sitting back down beside the Cyclops lady, bad day / cheer up: keep. Remove the smile on page 105 entirely — Shrimp never smiles like that. "Do you have a distribution license for that?" bubble tail from Shrimp; side-by-side composition, not stacked with his head on her body. "What?" BANG ending: good.
+
+## Case 16: Cleaning House — round 3
+
+- "A small percentage of those I shoot might not be guilty." (Drop "and maybe" — definite.) "But isn't everyone guilty of something?" "Very guilty. But still." Hat, at least for a week: love it. "And kept my gun. You just never know with a house this dirty."
+- Cleans House splash (page 113): zoom in on Shrimp, star of the shot. Cropping generally: character moment over background dead space and noise.
+- Next-day lines: keep. Cookie jar and pistol centred vertically in frame, not bleeding off the bottom with empty space above. Striped background opacity reduced about 50%.
+- "Soon it was quiet" and "Too quiet" both in square narrator boxes, consistent.
+- Vase physics: Shrimp is right of the vase, so it tilts and falls left. Close-up page 115: vase not cut off, Shrimp at the edge of frame where he was. Crash, then straight to BANG — no surprised panel; showing his surprise removes the reader's.
+- "Oh no, that was her mother's": sweat bubble in the second panel; bottom left, gun going back into the cookie jar; right panel carries the difference, no sweat mark needed there. Grabbing the broom, cookie jar with gun in background: "Time to clean up this mess." "Ooh, fluffy rug": love it.
+- "It wasn't long before I noticed somebody following me." "But who was he? What did he want?" "Back off": keep.
+- Page 120 panels below the BANG flipped: holding the spaghetti directly below the BANG; "Dang, more evidence to hide" / "Time to get the broom" layout at the bottom. Top panel: still holding part of the vacuum — that sells the spaghetti in his hand below. Low camera by the spaghetti pile, front of Shrimp, spaghetti in right hand, pistol in left: "Time to get the broom."
+- Fly another 20% smaller. BANG works. Stomp stomp, knock knock: keep. "Cleaned it." "And the rug looks fuller." "Fluffed it."
+- Chief dinner, how hard can it be, roast one hour not one minute more, kid climbing, "What's he doing?": keep.
+- BANG bullet alignment fixed. "Spaghettied again." (The again stays.)
+- Both "Uh oh." Shrimp: "I spaghettied the neighbor's son. Again." Burnt roast. Salandra: "And you burnt the roast. What are we going to do?" Shrimp: "I'll take care of it." Remove the son-spaghetti panel — it gives away the joke.
+- Chief walking up the entranceway, full bottom panel. "Something smells great." "Wow, I love this big fluffy rug." Halfway through the meal, Chief: "The spaghetti tastes different. What is it?" "Oh, it's local." "Is this our neighbor's kid?" Everything else: good.
