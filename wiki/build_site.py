@@ -78,6 +78,123 @@ MANGA = {
     ],
 }
 
+# Character sheets (models/manga/CHARACTER-SHEETS.md): the Volume 3 cast's
+# sheets, shown in each citizen's file on the site. Production notes are
+# stripped for the public version: no code references, no staging orders.
+SHEETS = ROOT / "models" / "manga" / "CHARACTER-SHEETS.md"
+SHEET_IDS = {
+    "Shrimp Detective": [3], "Salandra": [56], "Mr. Finley": [2],
+    "Dry Eye Eel": [6], "Lime": [95], "Rock Salt": [96], "Dart": [97],
+    "Boss frog": [98], "Cyclops (pastrami)": [28],
+    "Moray Eel, the Chief": [44], "Mr. Finley's kid": [105],
+    "Crab family (chapter 13)": [104],
+    "Store manager (Extreme Big Market)": [99],
+    "Beans woman (Bean Can Woman)": [26], "Unicorn": [39],
+    "Ticket inspector": [101], "Deb, corner-store cashier": [102],
+    "Burglars": [103], "Police officers": [40],
+}
+SHEET_LABELS = {"Role": "Role", "Model / look": "Look",
+                "Identifiers": "Identifiers", "Signature props": "Props",
+                "Expression range": "Expression", "Voice": "Voice",
+                "Relationships": "Relationships"}
+
+
+def sheet_clean(text):
+    """Public version of a sheet bullet: no code, no internal orders."""
+    import re
+    text = re.sub(r"`[^`]*`", "", text)
+    text = re.sub(r"\((?:manga|avatar|second-opinion|business-meh|"
+                  r"mane-street|noise-complaint|please-hold|root-cause|"
+                  r"farty-boys)[^)]*\)", "", text)
+    text = re.sub(r"\bCode:\s*[^.]*\.", "", text)
+    text = re.sub(r"\bManga mesh[^.]*\.", "", text)
+    text = re.sub(r"\bModel reference:[^.]*\.", "", text)
+    text = text.replace("**unverified**", "(unconfirmed)")
+    text = text.replace("unverified", "unconfirmed")
+    text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
+    text = re.sub(r"\*([^*]+)\*", r"\1", text)
+    text = re.sub(r",? attached to the model,? consistent every panel", "", text)
+    text = re.sub(r"\( also holds", "(they also hold", text)
+    text = re.sub(r" Name/model (?:\*\*)?unverified.*$", "", text)
+    text = text.rstrip(" -")
+    # drop production-order sentences and code remnants
+    keep = []
+    for sent in re.split(r"(?<=\.) ", text):
+        low = sent.lower()
+        if any(w in low for w in ("codes:", "identifiers via", "attached to the model",
+                                  "propagate to", "do not explain", "keep consistent",
+                                  "model reference", "in the tree", "mesh", "follow the model")):
+            continue
+        keep.append(sent)
+    text = " ".join(keep)
+    text = re.sub(r"\([^)]*[,;]\s*\)", "", text)
+    text = re.sub(r"\(\s*[,;][^)]*\)", "", text)
+    text = re.sub(r"\s+([,.;:])", r"\1", text)
+    text = re.sub(r"\(\s*\)", "", text)
+    text = re.sub(r"\s{2,}", " ", text).strip(" ;")
+    return text
+
+
+def character_sheets():
+    """{citizen id: [{k, v}, ...]} parsed from CHARACTER-SHEETS.md."""
+    import re
+    if not SHEETS.exists():
+        return {}
+    sections, cur = {}, None
+    for line in SHEETS.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^#{2,3} (.+)$", line)
+        if m:
+            cur = m.group(1).strip()
+            sections[cur] = []
+        elif cur:
+            sections[cur].append(line)
+    out = {}
+
+    def bullets(lines):
+        items, cur = [], None
+        for line in lines:
+            m = re.match(r"^- \*\*([^*]+):\*\* (.*)$", line)
+            if m:
+                cur = [m.group(1).strip(), m.group(2)]
+                items.append(cur)
+            elif cur and line.startswith("  ") and line.strip():
+                cur[1] += " " + line.strip()
+            elif line.strip() == "---":
+                cur = None
+        return [(SHEET_LABELS[k], sheet_clean(v)) for k, v in items
+                if k in SHEET_LABELS and sheet_clean(v)]
+
+    for heading, ids in SHEET_IDS.items():
+        rows = bullets(sections.get(heading, []))
+        for cid in ids:
+            out.setdefault(cid, []).extend(
+                {"k": k, "v": v} for k, v in rows)
+    # group rules ride along on each frog's sheet
+    group = bullets(sections.get("The Yakuza Frogs (group rules)", []))
+    role = [r for r in group if r[0] == "Role"]
+    for cid in (95, 96, 97, 98):
+        if cid in out and role:
+            out[cid].insert(0, {"k": "The Yakuza Frogs", "v": role[0][1]})
+    # cart-return guy: first bullet of the two-people section
+    cart = bullets(sections.get("Cart-return guy and the cart man", []))
+    # that section's bullets are not labelled; parse it directly
+    raw = " ".join(l.strip() for l in
+                   sections.get("Cart-return guy and the cart man", []))
+    m = re.search(r"\*\*Cart-return guy:\*\* (.*?)(?=\*\*The cart man)", raw)
+    if m:
+        out[100] = [{"k": "Role", "v": sheet_clean(m.group(1))}]
+    # five passengers: Pig Man and Cheeto Clown get their lineup entries
+    raw = " ".join(l.strip() for l in
+                   sections.get("The five passengers (Tunnel Vision)", []))
+    for cid, pat in [(7, r"\*\*Pig\*\* — (.*?)(?=\d\. \*\*)"),
+                     (12, r"\*\*Cheeto Clown\*\* — (.*?)$")]:
+        m = re.search(pat, raw)
+        if m:
+            out[cid] = [{"k": "Role",
+                         "v": "One of the five passengers in Tunnel Vision. "
+                              + sheet_clean(m.group(1))}]
+    return {cid: rows for cid, rows in out.items() if rows}
+
 
 def main():
     data = json.loads(WIKI.read_text(encoding="utf-8"))
@@ -87,6 +204,11 @@ def main():
 
     for kind, fields in KEEP.items():
         data[kind] = [{k: item[k] for k in fields if k in item} for item in data[kind]]
+
+    sheets = character_sheets()
+    for c in data["characters"]:
+        if c["id"] in sheets:
+            c["sheet"] = sheets[c["id"]]
 
     for ep in data["episodes"]:
         src = by_video.get(ep["videoId"])
@@ -194,6 +316,16 @@ def main():
                      f'{esc(c["title"])}</a></li>'
                      for c in MANGA["cases"] if c["number"] in b["cases"]]
         noscript.append("</ol>")
+    sheeted = [c for c in data["characters"] if c.get("sheet")]
+    noscript.append('<h2 id="character-sheets">Character sheets</h2><p>'
+                    "Character sheets for the Shrimp Detective manga cast "
+                    "and Cranberry Hills residents: role, look, identifiers, "
+                    "props, expression, voice and relationships.</p>")
+    for c in sorted(sheeted, key=lambda c: c["name"]):
+        noscript.append(f"<h3>{esc(c['name'])} — character sheet</h3><dl>")
+        noscript += [f"<dt>{esc(r['k'])}</dt><dd>{esc(r['v'])}</dd>"
+                     for r in c["sheet"]]
+        noscript.append("</dl>")
     noscript.append("<h2>Citizens</h2><p>" +
                     ", ".join(esc(c["name"]) for c in
                               sorted(data["characters"], key=lambda c: c["name"])) +
@@ -212,13 +344,15 @@ def main():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"<url><loc>{site}</loc></url>\n"
         f"<url><loc>{site}#shrimp-detective</loc></url>\n"
+        f"<url><loc>{site}#character-sheets</loc></url>\n"
         "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {site}sitemap.xml\n", encoding="utf-8")
     print(f"docs/index.html: {len(data['characters'])} citizens, "
           f"{len(data['episodes'])} episodes, {sum('thumb' in e for e in data['episodes'])} thumbnails, "
           f"{sum('pic' in c for c in data['characters'])} portraits, "
-          f"{len(data['places'])} places, {len(data['radio'])} radio stations")
+          f"{len(data['places'])} places, {len(data['radio'])} radio stations, "
+          f"{sum('sheet' in c for c in data['characters'])} character sheets")
 
 
 if __name__ == "__main__":
