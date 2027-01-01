@@ -98,6 +98,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Hot, cold, flat and giant ducks; coats on a rail | `ads2.ducks`, `ads2.rail` | garys-snacks, suds-and-duds |
 | Honey that runs out of a beehive, a stack of pancakes, bees that settle on somebody, cobwebs between any three points | `v3.pancakes`, `v3.web`, `pour` and `beeson` in `v3.extras` | doreens-diner |
 | A wall of shoeboxes that bursts, one red shoe on anybody, a bow between two moving shoes, two curtains that open | `v3.shoebox`, `v3.one_shoe`, `v3.shop`, `laces` in `v3.extras` | sole-mates-shoes |
+| A candy shop with jars of gummy bears that arms steal one by one, a hole in the wall behind a poster that lifts, a name tag, a dollar, a counter full of gummy bears | `gum.shop`, `gum.jar`, `gum.poster`, `gum.Thief`, `gum.tag`, `gum.dollar`, `gum.heap` | gummy-bear-emporium |
 | A magnifying glass with a huge eye in it, a stamped case file, a handbag, a plinth with a rope | `v3.magnifier`, `v3.solved`, `v3.handbag`, `v3.lair` | melikoi-also-a-detective |
 | Eye beams that bend and bounce | `mel.Beams` | served-cold |
 | Flying chips, a sea of chips | `chips.py` | the-bowl |

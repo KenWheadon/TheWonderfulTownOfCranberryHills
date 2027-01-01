@@ -66,7 +66,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 
 ## Commercials
 
-12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the next three with Volume 2, the last three with Volume 3. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
+12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the next three with Volume 2, the rest with Volume 3. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
 
 | Film | Shots | Length | Business | Story | How Shrimp Detective comes in |
 |---|---|---|---|---|---|
@@ -79,6 +79,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Melikoi, Also a Detective](melikoi-also-a-detective/) | 9 | 0:22 | Melikoi, also a detective | Melikoi solves every case the same day, because he did it, with his eye beams. For Volume 3. Approved, not published yet, with the video in the folder. | He is the statue in Melikoi's shrine to him, from the first shot |
 | [Doreen's Diner](doreens-diner/) | 11 | 0:21 | Doreen's Diner | A waitress sells fresh honey out of her own beehive, bees included, and very slow service. For Volume 3. Approved, not published yet, with the video in the folder. | He is the customer the camera flies past, waiting so long that he has cobwebs. This time he is the spaghetti: the cook is Melikoi |
 | [Sole Mates Shoes](sole-mates-shoes/) | 9 | 0:21 | Sole Mates Shoes | A salesman in tears sells single shoes and finds you the stranger who has the other one. For Volume 3. Approved, not published yet, with the video in the folder. | He is the prize behind a game show curtain, with Melikoi behind the other |
+| [Gummy Bear Emporium](gummy-bear-emporium/) | 9 | 0:23 | Gummy Bear Emporium, next door to Tracksuit Suits | A guy sells gummy bears while the Tracksuit Crab and Dry Eye Eel empty his shelves through a hole in the wall. For Volume 3. Storyboard approved, not published yet, with the video in the folder. | He is the next customer in line, behind Granny, with a dollar. He shoots the victim, and the thieves get away with it |
 
 ## Avatar films
 
