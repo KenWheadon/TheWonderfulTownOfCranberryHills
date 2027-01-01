@@ -2,7 +2,7 @@
 
 The house husband chapter of Volume 3's closing arc. Chapter 16; it was called House Special before.
 
-**Rough pages, drawn again to Ken's notes. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, drawn again to Ken's notes. Finished at 300 dpi on January 1, 2027: the pages are in [`pages/cleaning-house`](../../pages/cleaning-house), the inked panels in [`print-art/chapter-16`](../../print-art/chapter-16).**
 
 ## Ken's story, in his own words
 
