@@ -101,13 +101,14 @@ Each entry gives the code that builds the character and the film to copy it from
 | FBI agents | `crew.py` | the-bowl |
 | Businessman, foodie, trucker in the diner | `cust.py` | business-meh |
 | The Sole Mates salesman, in pink and in tears | `v3.seller()` | sole-mates-shoes |
+| Shrimp Detective in a tracksuit, mannequins in tracksuits, anybody in a tracksuit in any colour | `trk.Shr()`, `trk.mannequin()`, `trk.body(colour)` | tracksuit-suits |
 | A guy, who sells gummy bears: the man in the loud shirt with a name tag that says A GUY | `gum.guy()` | gummy-bear-emporium |
 | The Tracksuit Crab and Dry Eye Eel, alive in a film kit scene, and their arms alone, as long as needed | `crab.Crab`, `dryeel.make()` with the folder `dry/`, `gum.Arm` | gummy-bear-emporium |
 | Officers, guards, mall cop | `uniform.py` | business-meh |
 
 ## In the avatar films
 
-These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed with the modules above without work. People there are `cast.Actor`.
+These use the tools in [AVATAR-FILMS.md](AVATAR-FILMS.md) and cannot be mixed with the modules above without work. Dry Eye Eel, his gummy bears and the Tracksuit Crab have been: [`dryeel.py` and `crab.py`](films/tracksuit-suits/film/README.md) put them into a film of the other kind. People there are `cast.Actor`.
 
 | Character | Code | Copy from |
 |---|---|---|
