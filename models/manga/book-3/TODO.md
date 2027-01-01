@@ -40,7 +40,7 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 - Manhole Man left the residents page with chapter 13; Chief Eel has his place, a draft.
 
 - **The bonus comic is Floppy Business** (Ken, January 1, 2027). Volume 1 has Fresh Pasta and Volume 2 has Farty Boys. An older cover for this volume, with him coming out of the hole, is only on the branch `claude/project-thread-5zv1fu`: it belongs to the descent, which the book is not about any more.
-- No ads or teaser. The cover wrap is in [`cover/`](cover/README.md), for review.
+- No ads or teaser. The cover wrap is in [`cover/`](cover/README.md), approved, with its print PDF for 256 pages. Make that PDF again if the count changes.
 - A chapter that changes length moves the ones after it: `plan.py` then says which `FIRST` in `../source/film/trim.py` is wrong.
 
 ## Edges

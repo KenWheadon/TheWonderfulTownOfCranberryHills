@@ -1,18 +1,18 @@
 # Shrimp Detective, Volume 3: the cover
 
-The wrap for the Amazon KDP paperback (back, spine, front), for **256 pages**: 14.827 x 10.25 in, spine 0.577 in, 7 x 10 in trim, standard color on white paper. **For review.** The print PDF is not made yet: wait until Ken says that he is happy with it.
+The wrap for the Amazon KDP paperback (back, spine, front), for **256 pages**: 14.827 x 10.25 in, spine 0.577 in, 7 x 10 in trim, standard color on white paper. **Approved by Ken** (January 1, 2027: "Print and merge it"). The file for KDP is [`shrimp-detective-volume-3-cover.pdf`](shrimp-detective-volume-3-cover.pdf), 600 dpi CMYK. It fits 256 pages only: if the count changes, make it again as below.
 
 ![The cover](shrimp-detective-volume-3-cover-preview.jpg)
 
 Ken asked (January 1, 2027) for Shrimp Detective as a house husband, like page 1 of the book but with a layout of its own and with others from the volume. Volume 1 is red and Volume 2 is black, so this one is white. He holds a spray bottle the way he holds his gun on Volume 1, and the suspects (Mr. Finley, Lime, Dry Eye Eel) hang on his clothes line by the shoulders, arms crossed. On the back hang Salandra's list and his hat.
 
-All the words are drafts: "Cleaning up this town.", "Evidence remover", the list, "The vase" and the three lines under it. "Don't shoot anything" is Salandra's line from Cleaning House.
+The words are new: "Cleaning up this town.", "Evidence remover", the list, "The vase" and the three lines under it. "Don't shoot anything" is Salandra's line from Cleaning House.
 
 ## When the page count changes
 
     pip install numpy pillow opencv-python-headless pymupdf
     python cover.py            # takes the count from ../build/plan.py
-    PRINT=1 python cover.py    # also writes the 600 dpi CMYK PDF for KDP (needs pikepdf). Only when Ken asks
+    PRINT=1 python cover.py    # also writes the 600 dpi CMYK PDF for KDP (needs pikepdf)
 
 It ends with `PASS` when the words keep KDP's distances and the barcode's corner is plain.
 
