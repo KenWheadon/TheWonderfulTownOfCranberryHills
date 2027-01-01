@@ -230,7 +230,8 @@
    "catchphrase": "BUSINESS IS GOOD!",
    "episodeIds": [
     42,
-    79
+    79,
+    84
    ],
    "id": 51,
    "name": "Gold Suit Man",
@@ -404,7 +405,8 @@
    "bio": "A man made of pancakes. He is a person and has a mortgage. Hunted by diners with forks, he sought a topping so disgusting nobody would eat him; mustard, fish, a men's-room plunger, wet cement, and bees all failed. He ended by discovering he is delicious and eating himself. (Script: Short Stack.)",
    "catchphrase": "I'm a PERSON! I have a MORTGAGE!",
    "episodeIds": [
-    39
+    39,
+    84
    ],
    "id": 41,
    "name": "Pancake Man",
@@ -483,7 +485,8 @@
     34,
     42,
     53,
-    68
+    68,
+    85
    ],
    "id": 22,
    "name": "Snail",
@@ -918,7 +921,8 @@
     34,
     60,
     64,
-    82
+    82,
+    85
    ],
    "id": 40,
    "name": "The Police",
@@ -1210,7 +1214,8 @@
    "bio": "Folding his whites at Dot's laundromat when the Cyclops's pastrami and nutmeg ruins them (ep. 13).",
    "catchphrase": "",
    "episodeIds": [
-    13
+    13,
+    84
    ],
    "id": 74,
    "name": "Nelson",
@@ -1448,7 +1453,8 @@
    "bio": "Runs a clothing shop with a runway where the fitting rooms should be. You stain it, you buy it — a policy the blind Cyclops tested repeatedly with pastrami. (Film: How Do I Look?)",
    "catchphrase": "You stain it. You buy it.",
    "episodeIds": [
-    75
+    75,
+    85
    ],
    "id": 90,
    "name": "Madame Hem",
@@ -3049,6 +3055,7 @@
     53,
     7
    ],
+   "film": "housewarming",
    "id": 59,
    "number": 59,
    "storyBits": "Thirty years of fires; the Fire Chief just wants to sit down. Furniture arrives whether he ordered it or not. A fireplace is a place for fire.",
@@ -3056,8 +3063,7 @@
    "threadIds": [],
    "title": "Housewarming",
    "url": "https://www.youtube.com/watch?v=YSxFhf3NTV4&list=PLNmQumVO6xuE",
-   "videoId": "YSxFhf3NTV4",
-   "film": "housewarming"
+   "videoId": "YSxFhf3NTV4"
   },
   {
    "characterIds": [
@@ -3492,6 +3498,38 @@
    "title": "Time out",
    "url": "https://www.youtube.com/watch?v=iN93rSAxRg8&list=PLNmQumVO6xuE",
    "videoId": "iN93rSAxRg8"
+  },
+  {
+   "characterIds": [
+    74,
+    41,
+    51
+   ],
+   "film": "an-arm-and-a-leg",
+   "id": 84,
+   "number": 84,
+   "storyBits": "Nelson would like to eat Pancake Man. A man with a mortgage is a person. Gold Suit Man plays with the interest rate. It comes with ham.",
+   "summary": "Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. (Film: An Arm and a Leg.)",
+   "threadIds": [],
+   "title": "An arm and a leg",
+   "url": "https://www.youtube.com/watch?v=9PyuUn0w0Ds&list=PLNmQumVO6xuE",
+   "videoId": "9PyuUn0w0Ds"
+  },
+  {
+   "characterIds": [
+    90,
+    22,
+    40
+   ],
+   "film": "please-hold",
+   "id": 85,
+   "number": 85,
+   "storyBits": "Madame Hem calls the police about a snail who is not buying anything. The hold music is the police, live. Could you put me back on hold?",
+   "summary": "Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. (Film: Please Hold.)",
+   "threadIds": [],
+   "title": "Police? Please hold",
+   "url": "https://www.youtube.com/watch?v=-Xa3vkF7Sg4&list=PLNmQumVO6xuE",
+   "videoId": "-Xa3vkF7Sg4"
   }
  ],
  "threads": [
@@ -3652,16 +3690,6 @@
    "film": "market-price",
    "note": "Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.",
    "title": "Market Price"
-  },
-  {
-   "film": "please-hold",
-   "note": "Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not on the playlist yet.",
-   "title": "Please Hold"
-  },
-  {
-   "film": "an-arm-and-a-leg",
-   "note": "Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. Not on the playlist yet.",
-   "title": "An Arm and a Leg"
   }
  ]
 }
