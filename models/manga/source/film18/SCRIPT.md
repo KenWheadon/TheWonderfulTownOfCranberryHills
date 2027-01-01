@@ -1,6 +1,6 @@
 # HOUSE ARREST: script
 
-Chapter 18, the last chapter of Volume 3. Fourth version: [Ken's beat sheet of December 31, 2026](../../book-3/REVIEW-NOTES.md) with their round 2 and round 3 notes on it. Shrimp Detective tries to be a husband instead of a detective, and Salandra gives him his job back.
+Chapter 18, the last chapter of Volume 3. Fourth version: [Ken's beat sheet of December 31, 2026](../../book-3/REVIEW-NOTES.md) with their round 2 and round 3 notes and print review (items 16 to 20) on it. Shrimp Detective tries to be a husband instead of a detective, and Salandra gives him his job back.
 
 ## Lines that are not in Ken's story
 
@@ -48,17 +48,17 @@ At home Salandra is on the left and he is on the right. In the parking lot they 
 | 20 | Full page. Next week. The two of them, close to us, and behind them seven different robbers. SALANDRA: They're robbing us again. SHRIMP: They're just repurposing. |
 | 21 | SALANDRA: Shrimp, this has gone too far. / SHRIMP: Sorry, Salandra. There are dishes that need to be done. |
 | 22 | Full page. That evening. SALANDRA: I kidnapped your boss. |
-| 23 | CHIEF EEL: It's true. She did. / At the table, with a plate. CHIEF EEL: This is just a visit with a friend. |
-| 24 | All three laugh. HA HA HA! / SALANDRA: You're a great husband, you know that? |
+| 23 | CHIEF EEL: It's true. She did. / At the table, the Chief beside him. SHRIMP: This is just a visit with a friend. |
+| 24 | Even later that evening. All three laugh. HA HA HA! / SALANDRA: You're a great husband, you know that? |
 | 25 | SHRIMP: Thank you. / SALANDRA: But you're a greater detective. |
 | 26 | His hat on its peg. / SHRIMP: I saw crime that wasn't there. / They look at each other. SHRIMP: What kind of detective does that? |
 | 27 | SALANDRA: But you saw a lot of crime that was. / SALANDRA: Remember, you're the reason this city can sleep. / Three officers twerk before the police station. "Our police officers only know how to dance against crime." |
-| 28 | "And they only patrol two blocks around their precinct." / SALANDRA: You're the only thing that keeps the rest of the city sane. |
+| 28 | "And they only patrol two blocks around their precinct." / SALANDRA: You're what keeps the rest of the city sane. |
 | 29 | Full page. SHRIMP: But he returned the cart, Salandra, and I shot him anyway. |
 | 30 | SALANDRA: But the cart was out. / SALANDRA: So who took it out? |
 | 31 | Full page. SHRIMP: Oh my god. |
 | 32 | Full page. SALANDRA: Your hat, dear. |
-| 33 | He puts it on. FLUMP! SHRIMP: Thank goodness. / His hand takes hold of the gun in the cookie jar. |
+| 33 | He puts it on. FLUMP! SHRIMP: Thank goodness. / His hand is closed round the grip of the gun, the barrel still down in the cookie jar. |
 | 34 | It comes out with a cookie on it. SHRIMP: Because I have a case to solve. / CHIEF EEL, still tied up at the table: Take your time. These ropes are comfy. |
 | 35 | Full page. The market's sign as large as a title, the two of them, the spaghetti and the unicorn. "A witness." along the bottom. |
 | 36 | SHRIMP: What did you see? / UNICORN: Neigh. / SHRIMP: Uh. So, nothing. |

@@ -225,8 +225,8 @@ def friend(cf='happy',sf='happy',wf='half',cl=None,sR=None):
         for x,y in((-.42,-.58),(.40,-.58),(0,-.22)): A.plate((x,y,TZ))
     return f
 def justavisit(s):
-    """the Chief, tied up, at the table between the two of them"""
-    HM.room(s,2,table=0,jar=GUNJ,night=1); HO.table((0,-.45)); tied(s,(.05,.42),26,'talk',look=(.9,-.6,1.5)); HM.chairsit(s,'w','salandra',(-.98,-.30),74,look=(0,.4,1.45),face=E('half'),R=FKN,L=FKN); HM.chairsit(s,'s','husband',(1.02,-.30),-74,look=(0,.4,1.5),face=E('calm'),R=FKN,L=FKN)
+    """the three of them at the table: he talks, and the Chief, tied up, sits beside him"""
+    HM.room(s,2,table=0,jar=GUNJ,night=1); HO.table((0,-.45)); tied(s,(.05,.42),26,'smile',look=(.9,-.6,1.5)); HM.chairsit(s,'w','salandra',(-.98,-.30),74,look=(0,.4,1.45),face=E('half'),R=FKN,L=FKN); HM.chairsit(s,'s','husband',(1.02,-.30),-74,look=(-.6,-.5,1.45),face=E('talk'),R=FKN,L=FKN)
     for x,y in((-.42,-.48),(.40,-.48),(.02,-.14)): A.plate((x,y,TZ))
 # 25 to 32 the evening: they sit face to face
 def facing(wf='calm',sf='sad',wl=None,sl=None,lean=4,gap=.62,hat=1,**k):
@@ -345,9 +345,9 @@ def later(s,look=(0,-2,1.3),face='smile'):
     HO.table((0,.62)); tied(s,(0,1.52),0,face,look=look); A.plate((0,1.02,TZ)); A.plate((-.36,.62,TZ),None); A.plate((.36,.62,TZ),None)
 def attable(s): HM.room(s,3,hat=0,jar=1,night=1); HO.table((.30,-.72)); tied(s,(.30,.12),14,'smile'); A.plate((.12,-.42,TZ)); A.plate((.62,-.70,TZ),None)
 def jargrab(s):
-    """a hand on the gun in the jar"""
-    HM.room(s,3,night=1,hat=0,jar=0); HO.cabinet(); J=(CX+.10,1.72,CT); A.jar(Tr(J)@Rz(8)@Matrix.Scale(1.45,4),lid=0,gun=A.STICK); s.PT['jar']=(J[0],J[1],J[2]+.42)
-    h_(s,(CX+.66,1.22),-104,(J[0]+.1,J[1]-.1,1.42),'stern',kind='shrimp',tail=False,R=W((J[0]-.02,J[1]-.03,J[2]+.71),(-.9,.1,-.15),(0,0,-1),52),L=REST)
+    """his hand round the grip of the gun, whose barrel is still down in the jar. The gun is put into the fist by shoot(), so the two always fit"""
+    HM.room(s,3,night=1,hat=0,jar=0); HO.cabinet(); J=(CX+.10,1.72,CT); A.jar(Tr(J)@Rz(8)@Matrix.Scale(1.45,4),lid=0); s.PT['jar']=(J[0],J[1],J[2]+.42)
+    h_(s,(CX+.62,1.50),-100,(J[0]+.1,J[1]-.1,1.42),'stern',kind='shrimp',tail=False,R=W((J[0]+.05,J[1]-.03,J[2]+.64),(0,.10,-1),(-1,0,0),62),L=REST); s.shoot('s')
 def twerk(s,k,n,at,yaw,w=0.,look=(0,-8,1.2),face='happy'):
     """the step of the Farty Boys (films/farty-boys/film/moves.py): hands on the knees, back flat. w -1..1: where the bounce is"""
     M=Tr((*at,0))@Rz(yaw); q=lambda sx:M@V((sx*.27,-.30,.56)); D=M.to_3x3()
