@@ -138,7 +138,7 @@ This is the lowest point of the volume, and it is quiet. He did nothing wrong.
 
 ## Three questions for Ken
 
-1. **Who is not a shrimp?** Melikoi's mom is a blue shrimp in Fresh Pasta, so the map reads "immediate/extended" as: parents and wives may be shrimps, everybody else is not.
+1. **Who is not a shrimp?** Melikoi's mom is a blue shrimp in Fresh Pasta, so the map reads "immediate/extended" as: parents and wives may be shrimps, everybody else is not. **Ken, January 1, 2027:** both dads are shrimps too, and both are absent. They are in chapter 24 as two photographs without them.
 2. **Can the bank really run?** If chapter 20 should stay a normal bank run with a crowd, steps 6 to 9 change and the debt stays.
 3. **Does he take his own rug?** The outline keeps the rug safe. Losing it in 21 gives the middle a low point and the end something to bring back.
 

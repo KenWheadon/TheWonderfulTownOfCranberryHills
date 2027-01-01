@@ -46,6 +46,12 @@ def ph_gran(s):
     """the picture ends below her head"""
     studio('PkG'); P_(s,'a','gran',(.25,.14),-4,z=.30,R=H((.05,.26,-.10),(-.5,.3,-.2),(-1,0,0),20),L=H((.05,.26,-.12),(-.5,.3,-.2),(-1,0,0),20)); who(s,'y','shrimp',(-.20,-.05),8,z=-.30,look=(-.2,-6,1.1),face='calm',tail=False,R=REST,L=REST); off(s,None,(2.2,.0,1.45)); FY.base.lathe([(.36,.0),(.33,.45),(.25,.95),(.17,1.24)],FY.m('PkK'),48,'skirt').location=(.25,.14,0)
 def ph_wife(s): studio(); W_(s,(-.34,0),10,(-.2,-6,1.45),'half'); who(s,'y','shrimp',(.36,0),-10,look=(.2,-6,1.45),face='calm',tail=False,R=REST,L=REST); off(s,(-2.4,-.4,.0),(2.6,-.4,.0))
+def ph_dadm(s):
+    """Melikoi aged seven, beside a big chair with nobody in it"""
+    studio('PkG'); M=Tr((.34,.15,0)); g=FY.root('dadc',M); [cube(p,z,'PkK','dch',g,bevel=.05) for p,z in(((0,0,.30),(.80,.72,.26)),((0,.32,.72),(.80,.20,.90)),((-.40,-.02,.42),(.16,.74,.50)),((.40,-.02,.42),(.16,.74,.50)))]; cube((0,-.06,.48),(.60,.60,.12),'PkS','dcu',g,bevel=.04); P_(s,'k','kid',(-.48,-.05),6,'calm',look=(-.3,-6,1.1)); off(s,(-2.4,-.4,1.45),(2.6,-.4,.6))
+def ph_dads(s):
+    """he sits at the low end of a seesaw. There is nobody at the high end"""
+    LO.flat(-60,-30,60,60,0,'HsGrass','lawn'); [HO.tree((x,24.),1.9) for x in(-9,-4.5,8)]; FY.seesaw(13); M=Tr((1.22,0,0))@Rz(-90); s.sit('y','shrimp',M,0.,y=0,z=.34,feet=((.24,-.34,0),(.24,-.34,0)),look=(-3,-2.2,1.3),face=E('calm'),R=H((.06,.36,-.22),(0,1,0),(0,0,-1),50),L=H((.06,.36,-.22),(0,1,0),(0,0,-1),50)); off(s,(-2.6,-.4,.2),(3.2,-.4,1.95))
 # ------------------------------------------------------------------ one case
 def onecase(s): FY.board(); X_(s,(-.55,.95),176,(-.4,2.7,2.1)); S_(s,(.55,.95),184,(.4,2.7,2.1))
 def atboard(xf='calm',sf='calm',xl=None,sl=None,**k):
