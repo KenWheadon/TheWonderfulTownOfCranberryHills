@@ -2,7 +2,7 @@
 
 Twenty seconds at Mr. Finley's firm, the paperwork people. Your paperwork is gone by five, because he is on fire. So are your divorce papers, the small print on your own screen, and the folder of the next client.
 
-A commercial for Shrimp Detective Volume 3, like [Melikoi](../melikoi-also-a-detective/), [Doreen's Diner](../doreens-diner/) and [Sole Mates Shoes](../sole-mates-shoes/). The firm is the one on the door in [The Other Side](../the-other-side/). **Volume 3 has no cover yet**, so the book in the last picture wears the draft title page of the [rough book](../../manga/VOLUME-3.md). The storyboard was approved as is on Jan 1, 2027.
+A commercial for Shrimp Detective Volume 3, like [Melikoi](../melikoi-also-a-detective/), [Doreen's Diner](../doreens-diner/) and [Sole Mates Shoes](../sole-mates-shoes/). The firm is the one on the door in [The Other Side](../the-other-side/). **Volume 3 has no cover yet**, so the book in the last picture wears the draft title page of the [rough book](../../manga/VOLUME-3.md). The storyboard was approved as is on Jan 1, 2027, and the finished film the same day.
 
 Watch it here: [bass-pike-and-roe-commercial.mp4](bass-pike-and-roe-commercial.mp4), 0:20, 1280x720. It is not published yet.
 
