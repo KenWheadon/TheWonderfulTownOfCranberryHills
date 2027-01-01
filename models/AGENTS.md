@@ -128,3 +128,25 @@ Older films differ in small ways. Each film's own `README.md` beside its code sa
 - End on the same kind of end card as the other films: the title large, "starring ..." under it, on a dark ground for the avatar films (`edit.sh` in [in-my-way](films/in-my-way/film/edit.sh)), or the title worked into the film's own world as in `card()` of the others.
 - Deliver two files: the full-quality film and a phone copy of about 15 MB at 720p with the same sound. A 57 MB file would not open on the creator's phone.
 - Use made-up brands for anything new.
+## Model delegation (usage discipline)
+
+Ken benchmarked Opus 5.6 / Sonnet 5.6 / Opus 5.5 / Sonnet 5.5: creative quality needs the best model (currently Opus 5.6), but most execution does not. Default sub-agents to Sonnet; escalate explicitly.
+
+**Opus 5.6 — taste and decisions only**
+- Story beats, dialogue, jokes, character truth
+- Panel/scene composition choices, camera/positioning decisions
+- Creative review and final pass on anything creative
+- Writing the spec other agents execute
+
+**Sonnet — execution**
+- Code that implements a decided layout/spec
+- Rendering, DPI exports (phone-review and 300 dpi), file wrangling, commits
+- Fidelity/validity checks against a written checklist (panel guide, character sheets)
+- Wiki/site updates, captions, thumbnails, boilerplate
+
+**Rules**
+1. Opus writes a short precise spec; Sonnet executes; Opus spot-checks the result. Redos burn more limit than the spec costs.
+2. If a Sonnet task needs a creative call not covered by the spec, stop and escalate — never improvise creatively.
+3. Batch mechanical work into one agent run (e.g. render all chapters at once), not one spin per item.
+4. Keep central-chat context lean: specs live in files (MAP, REVIEW-NOTES, outlines); fresh chat per chapter/episode where practical.
+5. A cheaper model producing work Opus must redo is not cheaper. When in doubt on a creative task, use Opus; when in doubt on a mechanical task, use Sonnet.
