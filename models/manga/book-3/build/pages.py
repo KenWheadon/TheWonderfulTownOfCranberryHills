@@ -109,7 +109,7 @@ def splash():
 # ---------------------------------------------------------------- case reports
 CASES = {
  13: dict(art=('13/21', .60, .71, .33), crime='Arson. The victim did it to himself.', suspects='One man, on fire. He wanted the closest spot.', result='Four crabs and an eel. The man is at work.', note='He drove inside?', stamp='PARKED'),
- 14: dict(art=('14/33', .5, .46, .56), crime='Six stolen bullets. One expired permit.', suspects='Four frogs. They looked everywhere else.', result='Four frogs, spaghetti once again. It was the gun.', note='He bought a gun at a yard sale?', stamp='WEDNESDAY'),
+ 14: dict(art=('14/33', .5, .46, .56), crime='Seven stolen bullets. One expired permit.', suspects='Four frogs. They looked everywhere else.', result='Four frogs, spaghetti once again. It was the gun.', note='He bought a gun at a yard sale?', stamp='WEDNESDAY'),
  15: dict(art=('15/18', .43, .45, .56), crime="All of them, right behind him.", suspects='A man in the window. Trench coat. Shifty eyes.', result='He shot the window. And two witnesses.', note='He never paid the coin.', stamp='TOO DARK'),
  16: dict(art=('16/31', .50, .66, .44), crime='Destruction of private property, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='One burnt roast. One very good dinner.', note='I had seconds.', stamp='LOCAL'),
  17: dict(art=('17/33', .5, .66, .74), crime='Half a foot.', suspects='Ketchup. One egg. Beans. Spaghetti. The one good man in this town.', result='More spaghetti than anybody needed.', note='He brought it back.', stamp='ON SALE'),
@@ -156,7 +156,7 @@ RES = [
   ('THE TRACKSUIT CRABS', 'Smoking Gun', 'A family of four. There was no food. Then there was.', 'LUNCH', ('13/21', .34, .33, .44)),
   ('DRY EYE EEL', 'Smoking Gun', 'Reached into his jacket for his eye drops. It could have been a gun.', 'STILL DRY', ('13/26', .37, .23, .42)),
   ('CHIEF EEL', 'Cleaning House, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/26', .54, .74, .36)),
-  ('THE YAKUZA FROGS', 'Shell Game, Tunnel Vision', 'Had a dream each, six bullets, and a permit. The permit was good until Tuesday.', "IT'S WEDNESDAY", ('14/07', .50, .53, .92)),
+  ('THE YAKUZA FROGS', 'Shell Game, Tunnel Vision', 'Had a dream each, seven bullets, and a permit. The permit was good until Tuesday.', "IT'S WEDNESDAY", ('14/07', .50, .53, .92)),
   ('NANA SUPLEX', 'Shell Game, Shelf Life', 'Got a naan from a frog. Buys spaghetti. Only when it is on sale.', 'VERY LIKED', ('14/13', .45, .80, .38))],
  [('THE BLIND CYCLOPS', 'Tunnel Vision', 'Speaks pastrami, and shares it. Had no distribution license.', 'UNLICENSED', ('15/33', .625, .42, .40)),
   ('THE SNAIL', 'Tunnel Vision', 'The fastest thing on the train. The cash machine is not his.', 'GO. GO. GO.', ('15/18', .81, .555, .32)),

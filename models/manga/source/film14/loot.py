@@ -7,16 +7,23 @@ from base import lathe,tube
 pi=math.pi; Tr=Matrix.Translation; R_=lambda a,x:Matrix.Rotation(math.radians(a),4,x)
 def join(L,n): bpy.context.view_layer.update(); return K.join(L,n)
 def bullet(k=1.,at=(0,0,0),M=None,shop=0):
-    """stands on z=0, nose up, 6 cm at k=1: large, so that it reads. Red ones are the "magic" six, white ones (shop=1) came from a shop this morning"""
+    """stands on z=0, nose up, 6 cm at k=1: large, so that it reads. Red ones are the "magic" seven, white ones (shop=1) came from a shop this morning"""
     br=mat('ShopBrass',(.86,.84,.78),.4) if shop else mat('RedBrass',(.60,.03,.02),.3); ld=mat('ShopLead',(.80,.78,.74),.45) if shop else mat('RedLead',(.80,.10,.06),.35)
     o=join([lathe([(0,0),(.0125,0),(.0125,.003),(.0108,.0045),(.0108,.006),(.0120,.0075),(.0120,.036),(0,.036)],br,40),lathe([(.0112,.036),(.0110,.042),(.0092,.051),(.0055,.057),(0,.0595)],ld,40,cap=False)],'bagbullet'); o.matrix_world=(M or Tr(at))@Matrix.Scale(k,4); return o
 def blackgun():
-    """their revolver: the same maker, but black, and with a short barrel"""
-    import shrimp as S; g=S.revolver(); b=mat('FrogGun',(.012,.012,.014),.25,Coat_Weight=.6); w=mat('FrogGrip',(.70,.68,.62),.4)
-    for i,m in enumerate(g.data.materials):
-        if m.name.startswith('Nickel'): g.data.materials[i]=b
-        if m.name.startswith('GripWood'): g.data.materials[i]=w
-    g.name='gunblack'; return g
+    """their revolver, and nobody may take it for his. His is a long, slim, silver one with a wooden grip. Theirs is a black snub nose: one square slab of a barrel with three slots in it, a fat drum with seven chambers, a hooded hammer and a white grip that curls into a hook. Held like his: the origin is in the palm, the barrel goes along -Y, and the bore is as high"""
+    b=mat('FrogGun',(.012,.012,.014),.25,Coat_Weight=.6); e=mat('FrogGripEdge',(.86,.86,.88),.4); w=mat('FrogGrip',(.70,.68,.62),.4); k=mat('Bore',(.002,.002,.002),.9); L=[]
+    L.append(tube([(0,-.008,.034),(0,.004,.008),(0,.016,-.018),(0,.030,-.044),(0,.034,-.062),(0,.024,-.078),(0,.006,-.082)],[.0165,.0185,.0190,.0205,.0200,.0165,.0110],w,18)); L[-1].scale=(.86,1,1)
+    L+=[prim('box',V((0,-.014,.056)),(.026,.050,.060),b,bevel=.008),prim('box',V((0,-.068,.030)),(.024,.090,.014),b,bevel=.004),prim('box',V((0,-.068,.106)),(.022,.096,.012),b,bevel=.003)]
+    L.append(prim('cyl',V((0,-.068,.068)),(.064,.064,.062),b,(pi/2,0,0),.004,40))
+    for i in range(7): a=2*pi/7*i+pi/2; L.append(prim('cyl',V((.0330*math.cos(a),-.082,.068+.0330*math.sin(a))),(.0100,.0100,.040),e,(pi/2,0,0),0,16)); L.append(prim('cyl',V((.0205*math.cos(a+pi/7),-.0995,.068+.0205*math.sin(a+pi/7))),(.011,.011,.002),k,(pi/2,0,0),0,14))
+    L+=[prim('box',V((0,-.150,.076)),(.034,.100,.062),b,bevel=.004),prim('box',V((0,-.199,.076)),(.0352,.006,.0632),e,bevel=.001),prim('cyl',V((0,-.2026,.074)),(.0200,.0200,.002),k,(pi/2,0,0),0,24),prim('box',V((0,-.190,.112)),(.005,.012,.012),e,bevel=.001)]
+    for y in(-.128,-.150,-.172):
+        for x in(-1,1): L.append(prim('box',V((x*.0172,y,.088)),(.0012,.012,.020),e,(.35,0,0),.0004))
+    L+=[prim('box',V((0,.014,.092)),(.016,.026,.030),b,(-.45,0,0),.006)]
+    L.append(tube([(0,-.022-.036*(1-math.cos(q)),.026-.032*math.sin(q)) for q in np.linspace(0,pi,18)],.0036,b,8)); L.append(tube([(0,-.046,.026),(0,-.053,.014),(0,-.049,.002)],.0034,e,8))
+    g=join(L,'gunblack'); g.data.set_sharp_from_angle(angle=.6); return g
+BLACKMUZZLE=V((0,-.204,.074))
 def button(M,k=1.):
     bl=mat('CoatButton',(.09,.045,.02),.3,Coat_Weight=.6); bk=mat('BtnHole',(.01,.008,.006),.8)
     o=join([lathe([(.0,.0025),(.009,.0025),(.0105,.0045),(.0135,.0045),(.0145,.002),(.0135,0),(0,0)],bl,32)]+[prim('cyl',V((x*.0032,y*.0032,.0027)),(.0026,.0026,.0008),bk,bevel=0,seg=12) for x in(-1,1) for y in(-1,1)],'badgebutton'); o.matrix_world=M@Matrix.Scale(k,4); return o

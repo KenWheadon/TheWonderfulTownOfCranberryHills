@@ -2,7 +2,7 @@
 
 The second chapter of Volume 3.
 
-**Rough pages, third version: redrawn to both rounds of Ken's notes of December 31, 2026 ([REVIEW-NOTES.md](../../book-3/REVIEW-NOTES.md)). The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, fourth version: redrawn to all three rounds of Ken's notes of December 31, 2026 ([REVIEW-NOTES.md](../../book-3/REVIEW-NOTES.md)). The 300 dpi render is on hold: do not start it until Ken asks for it.**
 
 ## Ken's story, in his own words
 
@@ -29,7 +29,7 @@ It stands on three films:
 - Dreams and the memory of The Cut are on black paper, everything else on white.
 - The bullets are red. The frogs' gun is black with a white grip and his is nickel, so that nobody mixes them up.
 - `trim.FIRST['14']` is 37 for now: chapter 13 has 32 pages and starts at 5. Change it when chapter 13 is settled. It must stay odd.
-- **The frogs:** Lime is the dealer and always wears a visor, a black band with a white bill. Dart is the small one, with a lighter grey suit, one blind white eye without a pupil, and a plain scar straight down below it, no stitches. Rock Salt is the big one and says "Rivet", never "Ribbit": Ken wants it that way. The Boss is the Boss. `frogid.mark(h, kind)`, straight after `frogs.frog(kind)`, puts the visor, the blind eye and the scar on; the ink rules are under book 14 in `../film/ink.py`.
+- **The frogs:** Lime is the dealer and always wears a visor, a black band with a white bill. Dart is the small one, with a lighter grey suit, a very large pupil in the eye that sees, one blind white eye without a pupil, and a flat, straight scar right below it that is part of the head (`frogid.scar`), no stitches. Rock Salt is the big one and says "Rivet", never "Ribbit": Ken wants it that way. The Boss is the Boss. `frogid.mark(h, kind)`, straight after `frogs.frog(kind)`, puts the visor, the blind eye and the scar on; the ink rules are under book 14 in `../film/ink.py`.
 - **Shrimp Detective only ever shoots bullets.** The frogs' bullets, the ones they stole and the ones from the shop, only go plink on him.
 - Rock Salt's dream grows: four panels of `beat`, up to the giant fork in `feast`.
 - The Boss's big spaghetti page (31) is the scene `grand`, made with `loot.glory`.

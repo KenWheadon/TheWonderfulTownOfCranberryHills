@@ -47,7 +47,7 @@ def tabletop(kind,s):
         c=GD.Case(); c.root.location=(.0,-.32,z); c.root.rotation_euler=(0,0,pi); c.open(1,100); s.bread=c
         for i,(x,y,a) in enumerate(((-.52,-.18,20),(-.62,-.30,-14))): LT.slice_(Tr((x,y,z+.010))@Rz(a)@Rx(90),1.15)
     if kind=='bullets':
-        for i,(x,y) in enumerate(((-.20,.02),(-.12,.03),(-.04,.0),(.04,.02),(.12,.01),(.20,.03))): LT.bullet(1.3,(x,-.35+y,z))
+        for i,(x,y) in enumerate(((-.24,.02),(-.16,.03),(-.08,.0),(.0,.02),(.08,.01),(.16,.03),(.24,.01))): LT.bullet(1.3,(x,-.35+y,z))
     if kind=='chips':
         pass
     if kind=='deck': D.half(0).location=(0,-.35,z)
@@ -103,7 +103,7 @@ def onebullet(s): LT.bullet(20,(0,0,0))
 def paper(s): LT.permit(Tr((0,0,1.2)),1.2)
 @env(**FLAT)
 def hisgun(s):
-    import shrimp as S; g=S.revolver(); g.matrix_world=Tr((0,0,1.2))@Rz(-90)@Matrix.Scale(4,4)
+    import revolver as RV; g=RV.revolver(); g.matrix_world=Tr((0,0,1.2))@Rz(-90)@Matrix.Scale(4,4)
 # ------------------------------------------------------------------ dreams
 BT=(.55,.60); BY=-1.05
 def border(face='calm',o='calm',boss={},small={},who='bk',extra=None,officer=1,oh=None,pile=0):
@@ -140,8 +140,20 @@ def beat(n):
         if n==0: cop('o',.75,0)
         if n==1: heap(0,0,5)
         if n==2: cop('o',.55,.10); cop('o2',1.95,.10); heap(1.25,-.10,5,1.1)
-        if n==3: heap(.35,.05,5); heap(1.35,.05,7); heap(.85,-.55,8); c=NO.cruiser(); c.root.matrix_world=Tr((3.75,.75,0))@Rz(-78)
+        if n==3: heap(.35,.05,5); heap(1.35,.05,7); heap(.85,-.55,8); s.half=halfcar(NO.cruiser(),Tr((3.75,.75,0))@Rz(-78),T)
     return f
+def halfcar(c,M,hit):
+    """the police car in the moment after the shot: the half with the motor is spaghetti already, the half with the trunk is still a car"""
+    c.root.matrix_world=M; cut=M@V((0,-.15,0)); d=(M.to_3x3()@V((0,-1,0))).normalized()
+    def go(R):
+        import melt
+        bpy.context.view_layer.update(); L=[]
+        def walk(o):
+            L.append(o); [walk(q) for q in o.children]
+        walk(c.root); f=lambda p:(p-np.array(cut))@np.array(d)+.06*melt.wave(p*.7,.4)
+        melt.melt(R,L,f,tuple(M@V((0,-2.4,.75))),tuple(d*.8+V((0,-.5,.45))),n=1500,k=40,step=.045,rad=.021,fly=70,fl=(.5,1.3),cone=.6,fringe=260,seed=3,lid=.9)
+        R.PT['hit']=tuple(M@V((0,-2.4,.75)))
+    return go
 @env(**FLAT)
 def feast(s):
     """a mountain of spaghetti that was a police department, and one diner"""
@@ -161,15 +173,15 @@ def nana(b='smile',n='calm',boss={},nh=None,extra=None):
         if extra: extra(s)
     return f
 # ------------------------------------------------------------------ his office at night
-OD=.8216; BUL=[(.62,.30),(.52,.26),(.42,.29),(.33,.25),(.70,.38),(.24,.31)]      # his six bullets, out of the gun, standing on the desk
-def office(sleep=1,who='',per={},gun='shut',tongue=None,extra=None,look=(0,1.0,1.1),door=.95,face='shut',loose=6,clean=1):
+OD=.8216; BUL=[(.27+.03*(i%2),.49-.052*i) for i in range(7)]      # his seven bullets, out of the gun, standing on the desk in a row: a reader can count them
+def office(sleep=1,who='',per={},gun='shut',tongue=None,extra=None,look=(0,1.0,1.1),door=.95,face='shut',loose=7,clean=1):
     """the desk is at y .55 and he sits behind it (+Y). The door is at x .95, y -2.7. The camera is on the +X side: door and frogs left, he right"""
     @env(**NIGHT)
     def f(s):
-        import noir as NO,shrimp as S,base
+        import noir as NO,revolver as RV,base
         NO.office(door=door,bright=1.); NO.lamp((-.62,.62,OD)); base.put('GreenChair_01',(0,1.42,0),0)
         if gun:
-            g,c=S.revolver(True); M=Tr((.50,.52,OD+.030))@Rz(118)@Ry(-90)@Matrix.Scale(1.5,4); g.matrix_world=M; C=M@Tr((.050,-.066,.046) if gun!='shut' else (0,-.073,.068)); c.matrix_world=C; s.cyl=C; 
+            g=RV.revolver(0. if gun=='shut' else 1.,0); M=Tr((.50,.52,OD+.030))@Rz(118)@Ry(-90)@Matrix.Scale(1.5,4); g.matrix_world=M; C=RV.axis(M,0. if gun=='shut' else 1.); s.cyl=C
             for x,y in BUL[:loose]: LT.bullet(1.28,(x,y,OD+.004))
             if clean:
                 for o in list(bpy.data.objects):
@@ -186,15 +198,18 @@ def office(sleep=1,who='',per={},gun='shut',tongue=None,extra=None,look=(0,1.0,1
         if extra: extra(s)
     return f
 def gunshow(kind):
-    """his gun on its own: open, with a shop's bullets going in ('load'), or on its side with the price from the yard sale ('sale')"""
+    """his gun on its own, by the reference sheet: open, with the last of a shop's seven bullets going in ('load'), or on its side with the price from the yard sale ('sale')"""
     @env(**FLAT)
     def f(s):
-        import shrimp as S
-        B=Tr((0,0,1.2))@Rz(-90)@Matrix.Scale(4,4)
-        if kind=='sale': S.revolver().matrix_world=B; LT.sticker(Tr((-.02,-.30,1.02))@Ry(8),.62); return
-        g,c=S.revolver(True); g.matrix_world=B; W_=B@V((0,-.073,.068)); C=Tr((W_.x+.02,W_.y-.20,W_.z-.215))@Rz(-116)@Matrix.Scale(4.4,4); c.matrix_world=C      # the cylinder is out of its window, and the bullets go in from behind
-        LT.prim('cyl',V((W_.x-.10,W_.y-.08,W_.z-.13)),(.022,.022,.17),LT.mat('Nickel',(.62,.60,.56),.20,1.),(.5,0,0),.003,14)
-        for i in range(6): a=pi/3*i+pi/6; LT.bullet(.55,M=C@Tr((.0135*math.cos(a),(.058,.074,.029,.029,.029,.029)[i],.0135*math.sin(a)))@Rx(90),shop=1)
+        import revolver as RV
+        if kind=='sale': RV.revolver().matrix_world=Tr((0,0,1.2))@Rz(-90)@Matrix.Scale(4,4); LT.sticker(Tr((-.02,-.30,1.02))@Ry(8),.62); return
+        g=RV.revolver(1.,7,{1:.034}); g.matrix_world=Matrix.Scale(10,4)      # as on the sheet
+    return f
+def fist(at,d,u=(0,0,1),pole=(.8,-.2,-.7)):
+    """a right hand that holds the revolver where you want it: at (out, forward, up) from the chest, the barrel along d, the sights towards u"""
+    def f(a):
+        from actor import blade_hand
+        G,P=a.solve(0); W=a.world(0); M=W.to_3x3(); q=lambda v:M@V((-v[0],-v[1],v[2])); return blade_hand(W@(P['Spine2']+V((-at[0],-at[1],at[2]))),q(u),q(d),grip=62,pole=q(pole))
     return f
 @env(**FLAT)
 def shopbox(s): LT.ammobox(Tr((0,0,1.2)),6)
