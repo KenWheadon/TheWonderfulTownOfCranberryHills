@@ -1,6 +1,6 @@
 # Shrimp Detective, Volume 3: the cover
 
-The wrap for the Amazon KDP paperback (back, spine, front), for **256 pages**: 14.827 x 10.25 in, spine 0.577 in, 7 x 10 in trim, standard color on white paper. **Approved by Ken** (January 1, 2027: "Print and merge it"). The file for KDP is [`shrimp-detective-volume-3-cover.pdf`](shrimp-detective-volume-3-cover.pdf), 600 dpi CMYK. It fits 256 pages only: if the count changes, make it again as below.
+The wrap for the Amazon KDP paperback (back, spine, front), for **258 pages**: 14.831 x 10.25 in, spine 0.581 in, 7 x 10 in trim, standard color on white paper. **Approved by Ken** (January 1, 2027: "Print and merge it"). The file for KDP is [`shrimp-detective-volume-3-cover.pdf`](shrimp-detective-volume-3-cover.pdf), 600 dpi CMYK. It fits 258 pages only: if the count changes, make it again as below.
 
 ![The cover](shrimp-detective-volume-3-cover-preview.jpg)
 

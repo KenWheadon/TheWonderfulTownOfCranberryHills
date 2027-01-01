@@ -217,6 +217,33 @@ def sfx1(): noises('sfx1', 'STRANGE NOISES', NOISE[0], 'THE BARS SHOW HOW STRANG
 @page
 def sfx2(): noises('sfx2', 'NOISES AT HOME', NOISE[1], 'NO BARS MEANS IT IS NORMAL HERE.')
 
+# ---------------------------------------------------------------- the teaser: Volume 4 (Ken, January 1, 2027): the house is empty, the wallets are empty, the money is in burgers, and burgers are at an all-time low. The words are a draft
+def chart_line(im, off):
+    """the price of a burger, over both pages: up, up, and then to the floor. off: 0 on the left page, W on the right one"""
+    Q = [(-20, 2700), (210, 2610), (330, 2660), (560, 2490), (690, 2560), (930, 2370), (1080, 2450), (1330, 2270), (1470, 2340), (1760, 2190), (1900, 2290), (W + 60, 2130), (W + 190, 2330), (W + 270, 2260), (W + 440, 2640), (W + 2 * 2138, 2640)]
+    L = Image.new('RGBA', (2 * W, 2 * H), (0, 0, 0, 0)); d = ImageDraw.Draw(L); q = [(2 * (x - off), 2 * y) for x, y in Q]
+    for c, w in ((K, 92), (R, 52)):
+        d.line(q, fill=c, width=w, joint='curve'); [d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=c) for x, y in q]
+    L = L.resize((W, H), Image.LANCZOS); im.paste(L, (0, 0), L)
+def night():
+    im = blank(K); sc = dots((W, H), step=22, r=4, col=(60, 60, 60)); im.paste(sc, (0, 0), sc); return im
+def shot(im, id, r, t, top=0):
+    """a picture in a white frame, and its words in the lower left corner, or in the upper right one"""
+    x, y, w, h = r; d = ImageDraw.Draw(im); im.paste(ImageOps.fit(Image.open(ART + id + '.png').convert('RGB'), (w, h), Image.LANCZOS), (x, y)); d.rectangle((x - 8, y - 8, x + w + 8, y + h + 8), outline=WH, width=10)
+    f = fit(t, CI, w - 130, 62); tw = d.textlength(t, font=f); q = (x + w - tw - 96, y + 26) if top else (x + 26, y + h - 122); d.rectangle((*q, q[0] + tw + 70, q[1] + 96), fill=WH, outline=K, width=8); d.text((q[0] + 35 + tw / 2, q[1] + 49), t, font=f, fill=K, anchor='mm')
+@page
+def teaser1():
+    im = night(); d = ImageDraw.Draw(im); d.text((W / 2, 270), 'NEXT TIME IN CRANBERRY HILLS', font=BANG(110), fill=R, anchor='mm')
+    shot(im, 'tz_room', (209, 400, 1720, 800), 'THE HOUSE IS EMPTY.', 1); shot(im, 'tz_wallet', (209, 1246, 837, 790), 'SO ARE THE WALLETS.'); shot(im, 'tz_burger', (1092, 1246, 837, 790), 'THE MONEY IS IN BURGERS.')
+    chart_line(im, 0); d = ImageDraw.Draw(im); d.text((1929, 2640), 'THE PRICE OF A BURGER', font=BANG(84), fill=WH, anchor='rm'); save(im, 'teaser1')
+@page
+def teaser2():
+    im = night(); d = ImageDraw.Draw(im); d.text((W / 2, 300), 'Burgers are at an all-time low.', font=CB(84), fill=WH, anchor='mm')
+    for i, t in enumerate(['HOW DO THEY SCRAPE BACK', 'FROM THE BOTTOM?']): d.text((W / 2, 480 + i * 215), t, font=fit(t, BANG, 1740, 215), fill=R, anchor='mm')
+    chart_line(im, W); a = Image.open(ART + 'tz_s.png').convert('RGBA'); k = 1760 / a.height; a = a.resize((round(a.width * k), 1760), Image.LANCZOS); im.paste(a, (1240 - a.width // 2, 2618 - a.height), a)
+    d = ImageDraw.Draw(im); d.rectangle((452, 2614, W, 2660), fill=K); d.line((440, 2640, W, 2640), fill=R, width=26); d.text((520, 2545), '$0.00', font=BANG(120), fill=WH, anchor='lm', stroke_width=10, stroke_fill=K)
+    d.text((W / 2, 2765), 'SHRIMP DETECTIVE WILL RETURN.', font=BANG(112), fill=R, anchor='mm'); d.text((W / 2, 2868), 'His money might not.', font=CB(66), fill=WH, anchor='mm'); save(im, 'teaser2')
+
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     os.makedirs(OUT3, exist_ok=True)
