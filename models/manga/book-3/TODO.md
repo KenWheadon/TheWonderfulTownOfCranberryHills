@@ -2,7 +2,7 @@
 
 The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Everything is rough: no page is at 300 dpi, and all six chapters are redrawn to Ken's notes of December 31, 2026.** Rebuilt the same day with the second review of all six chapters. Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
 
-## Page plan: 254 pages
+## Page plan: 256 pages
 
 `python build/plan.py` prints it. The chapters are the six that [../VOLUME-3.md](../VOLUME-3.md) names, in its order.
 
@@ -21,11 +21,12 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 229-244 | Bonus comic, Floppy Business, 16 pages | roughs approved December 29, 2026; [script](../source/filmfl/SCRIPT.md) |
 | 245 | Spaghetti tally | counted from the pages; the count is explained in `build/pages.py` |
 | 246-247 | Residents: the neighbors | draft |
-| 248-249 | Case reports 13 to 18 | draft |
-| 250 | About the author | Volume 1's page |
-| 251 | Thank you: dinner's ready | draft |
-| 252-253 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
-| 254 | Blank, as in Volume 2 | |
+| 248-249 | The line-up | draft, drawn at print size (`build/lineup.py`). Mr. Finley, the little crab, Dry Eye Eel, Rock Salt, then Dart, the ticket inspector, the coat stand, Mr. Finley's son, the man with the cart, and the wind is number 10. Behind the glass: Shrimp Detective and the witness |
+| 250-251 | Case reports 13 to 18 | draft |
+| 252 | About the author | Volume 1's page |
+| 253 | Thank you: dinner's ready | draft |
+| 254-255 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
+| 256 | Blank, as in Volume 2 | |
 
 All the jokes on these pages are drafts. No chapter has an end note to take out.
 
@@ -39,7 +40,7 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 - Manhole Man left the residents page with chapter 13; Chief Eel has his place, a draft.
 
 - **The bonus comic is Floppy Business** (Ken, January 1, 2027). Volume 1 has Fresh Pasta and Volume 2 has Farty Boys. An older cover for this volume, with him coming out of the hole, is only on the branch `claude/project-thread-5zv1fu`: it belongs to the descent, which the book is not about any more.
-- No ads, line-up or teaser, and no cover wrap.
+- No ads or teaser, and no cover wrap.
 - A chapter that changes length moves the ones after it: `plan.py` then says which `FIRST` in `../source/film/trim.py` is wrong.
 
 ## Edges
@@ -59,6 +60,22 @@ All 236 pages of that version were checked on December 31, 2026 against [KDP's m
     python build/build.py review.pdf 90 30     # the one light review copy, 19 MB
 
 The chapters come out of their rough PDFs (`build/rough.py`). Finished pages in `../pages/NAME/` replace them by themselves; `build.py` refuses 300 dpi until all six are there. The pictures on the other pages are cut from rough pages too, so check the crops then.
+
+## The line-up
+
+`build/lineup.py` draws the spread from the people in `print-art/lineup/`. Words, places and the wall can be changed there without a render: `python build/lineup.py`. Where Volume 1's wall measures feet and Volume 2's loudness, this one measures guilt.
+
+Every person is drawn in the code of their own chapter, by `build/lineup_panels.py`. To draw them again, make the workspaces of chapters 13 to 18 as their hand-offs say, and run that file in the `panels.py` of `film13`, `14`, `15`, `16`, `17` and `18`, just before `PANELS=`, with `exec(open(...).read())`. Then, without `SC`:
+
+    python film13/comic.py lu_crab lu_eel && python film13/ink.py lu_crab lu_eel
+    python film14/comic.py lu_rock lu_dart && python film14/ink.py lu_rock lu_dart
+    python film15/comic.py lu_fin lu_inspector && python film15/ink.py lu_fin lu_inspector
+    python film16/comic.py lu_coat lu_kid && python film16/ink.py lu_coat lu_kid
+    python film17/comic.py lu_cart && python film17/ink.py lu_cart
+    python film18/comic.py lu_window && python film18/ink.py lu_window
+    python build/lineup.py pull ~/w
+
+Each picture takes about ten seconds at full size. `film15` also needs chapter 13's `town.py` for the cigarette.
 
 ## The two pictures of pages 1 and 4
 

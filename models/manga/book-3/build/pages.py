@@ -99,8 +99,9 @@ def contents():
     for i, c in enumerate(CHAPTERS[:6]):
         x, y = x0 + (i % 3) * (cw + gx), y0 + (i // 3) * (ch + gy); box(im, (x, y, x + cw, y + ch), w=12); im.paste(crop(f"{c['n']}/00", *A[c['n']], (cw - 12, 700)), (x + 6, y + 6)); d.line((x, y + 706, x + cw, y + 706), fill=K, width=10)
         t = c['title'].upper(); d.text((x + cw / 2, y + 760), f"CASE {c['n']}", font=CB(40), fill=K, anchor='mm'); d.text((x + cw / 2, y + 836), t, font=fit(t, BANG, cw - 76, 98), fill=R, anchor='mm'); d.text((x + cw / 2, y + 922), f"PAGE {c['start']}", font=CB(50), fill=K, anchor='mm')
-    box(im, (S0 + 20, 2610, S1 - 20, 2830), w=12); d.text((W / 2, 2664), 'OTHER EVIDENCE', font=BANG(66), fill=R, anchor='mm')
-    d.text((W / 2, 2730), f"BONUS COMIC, {CH['bonus']['title'].upper()}: PAGE {CH['bonus']['start']}.  RESIDENTS: PAGE {PAGE['res1']}.", font=CB(42), fill=K, anchor='mm'); d.text((W / 2, 2786), f"TALLY: PAGE {PAGE['tally']}.  CASE REPORTS: PAGE {PAGE['case1']}.  STRANGE NOISES: PAGE {PAGE['sfx1']}.", font=CB(42), fill=K, anchor='mm'); save(im, 'contents')
+    box(im, (S0 + 20, 2606, S1 - 20, 2860), w=12); d.text((W / 2, 2660), 'OTHER EVIDENCE', font=BANG(66), fill=R, anchor='mm')
+    for i, s in enumerate((f"BONUS COMIC, {CH['bonus']['title'].upper()}: PAGE {CH['bonus']['start']}.  TALLY: PAGE {PAGE['tally']}.", f"RESIDENTS: PAGE {PAGE['res1']}.  THE LINE-UP: PAGE {PAGE['lineup1']}.", f"CASE REPORTS: PAGE {PAGE['case1']}.  STRANGE NOISES: PAGE {PAGE['sfx1']}.")): d.text((W / 2, 2724 + 48 * i), s, font=CB(42), fill=K, anchor='mm')
+    save(im, 'contents')
 
 # ---------------------------------------------------------------- 4. splash: the town in front of his house
 @page
