@@ -17,6 +17,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Salandra, his wife | `opinion.salandra()`; as noodles, `home.Wife` | second-opinion |
 | Melikoi, the blue shrimp | `mel.melikoi()`, eye beams `mel.Beams` | second-opinion; in a paper hat, `v3.melikoi(dict(cook=1))`, doreens-diner |
 | The relatives of Melikoi (an uncle with a mustache, two aunts, three cousins) and Shrimp Detective's tall grandmother, only in photographs | `family24.MAKE` in [models/manga/source/film24](manga/source/film24/family24.py) | manga chapter 24, Family Style |
+| The masked shrimp of the old newspapers, in grey; Melikoi's mother in the present, with her dark glasses (`wears()`) | `news30.robin()`, `news30.wears()` in [models/manga/source/film30](manga/source/film30/news30.py) | manga chapter 30, Old News |
 | Dennis the moth lawyer | `moth.dennis()`, wings `moth.Wings` | second-opinion; eating the evidence in dennis-attorney-at-law |
 | Judge Berber, the Prosecutor | `gown.judge()`, `gown.prosecutor()` | second-opinion |
 | Moray Eel, Chief Eel | `eel.eel()` | second-opinion |
