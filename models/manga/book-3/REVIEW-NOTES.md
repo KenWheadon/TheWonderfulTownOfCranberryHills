@@ -425,3 +425,15 @@ Page references are the printed page numbers in the updated rough book (234 page
 ## Correction — dictated affirmations are not dialogue
 
 Ken's spoken "yeah" while dictating notes is thinking aloud, not a line. Audited round-3 chapters 13–16: the only offenders are in Shell Game round 3. Fix: "Oh yeah, he's loading bullets" becomes "Oh, he's loading bullets"; "Yeah, I just bought them on the way here" becomes "I just bought them on the way here."
+
+## Case 17: Shelf Life — round 3
+
+- Opening: the list does not block Salandra's face; it is secondary, Shrimp looking at her is the main component. "Now I solve dinner" is when the list matters. "Remember, don't shoot anything." "But what if it's guilty?" "It's just groceries": love it.
+- Ketchup continuity: one small bottle throughout. The spaghettification happens on the bottle actually shot, not a neighbouring bottle. Red line, not a giant bullet.
+- Page 150, Shrimp: "Fine print." (Not "Fine.") Manager moves out of the way, pointing at EVEN IF IT WAS A CRIME: "So?" "I guess I'll take it" laid out clearly, bubble not blocking his face. Floop into the cart aligned where the spaghetti would land; Shrimp's position at the shelf continuous.
+- Weird egg container: love it. "And 40 cents an egg." Egg BANG shot: more of Shrimp, panel shifted right, no dead shelf space. Flooping eggs: cart aligned where he can grab them. "I know."
+- Buy-one-get-one-free tighter: full bean stack panel, Shrimp beside it with cart full of spaghetti and a question mark, attendant beside it; close-up "Which one's free?" "Either one." "So they're all free." Manager: "That's not what I said." "That means some of these beans are lying. Now talk." "The silent type, eh?": keep.
+- Beans lady popping out zoomed in and emphasized. "There are no beans." "That's all I needed to hear." BANGs: love it. Spaghetti in cart, aisle nine: funny. Twice the spaghetti, twice the price, plus a cent; "They thought no one would check"; BANG; "Now it's cooked": keep.
+- Aisle-nine speech bubble lower, not conflicting with panel above. Half-off: manager's hand not in front of his face. Continuity page 164: only the $2.01 spaghetti was shot; the other is not spaghetti.
+- "I didn't want the spaghetti anyway": hilarious. "Maybe I'm not a husband. Maybe I'm just a detective in an apron." (Not gunner.) Man with a choice, car right there, walked the whole way, one good man, didn't return his cart, "Sir, it's half a foot," click click, BANG, case closed: keep. Rest good.
+- Bullet count into beans: ketchup and egg already fired, so a shown reload tops up to seven from five remaining — or do not show the count. Remove stray katakana SFX glyphs. Cart-return opening continuity: windows and guy beside the return.
