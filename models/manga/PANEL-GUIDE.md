@@ -110,3 +110,26 @@ Do this on the small roughs, before the full-size render. Fix each no.
 
 - Save the inked pictures in [`print-art/`](print-art/) with every chapter, so that a change of words needs no render.
 - Extra pages move every later chapter. Change only your chapter's line in `SPAN` in `trim.py`, and number the later chapters again once, when the notes on all chapters are settled.
+
+## Lessons from the Volume 3 review rounds (creator, Dec 2026)
+
+Distilled from three full review rounds of chapters 13–18. Each round removed a layer between reader and joke: story confusion, then reading confusion, then physical confusion. Check new chapters against all three layers before showing roughs.
+
+**Physics must obey itself, even when the world is absurd.**
+- A shot's red line stops at what it hits — a cigarette, a frog — never extends past the target.
+- The revolver follows the reference sheet: cylinder swings out attached on its central axis, seven chambers, seven bullets everywhere. Counts matter when the reader is invited to count ("These are my last seven"), and then every BANG is countable — four shots, four red lines.
+- Attach identifiers to the model, not to the panel: Dart's flat scar below his blind white eye, Lime's visor. Independently positioned details drift and read as errors. A seeing pupil is drawn big so a blind eye reads by contrast.
+- Anatomy inside the gag stays connected: pupils visible in a slurp, crab claws attached to their spaghetti, a bottle right way up with a drip that makes sense, hands that are hands, not blobs. A different character's gun looks like a different gun.
+- Panel shape matches subject shape: a tall spaghettification does not live in a horizontal strip; a BANG from the panel above never cuts off a head.
+
+**Dialogue commits.**
+- Definite beats questioning: "He has a gun!" not "Is that a gun?!"; "I love Nan" not "I really like Nan"; "rules the world" not "has all the power."
+- Shorten by removing filler the picture already carries: drop "just," "well," "you know" when a neighbouring panel uses them or the staging says it. Broader statute-like phrasing is funnier: "Family cannibalism is a crime."
+- A throwaway line still needs a transition into the next beat ("To dinner?" → "Let's take him out to dinner").
+- Group lines are said by the whole group, bubble close to them, bodies in frame.
+
+**Placement is pacing.**
+- Bubbles and sound effects never cover the speaker, the subject, or bleed into the panel above/below when there is room in their own panel. SKRRRT goes upper right; the drift is the picture.
+- Signs and captions appear only when the reader is meant to read them, and reveal timing is a joke mechanism: costs one coin first, not paying is a crime only as he commits it.
+- Remove what the reader already knows: tire marks, ground fire, repeated staging, a second showing of the same pile. Trust memory.
+- Emphasis goes to the exact detail the character obsesses over, at the moment he notices it — red on the unit price only, zoom on the face, the hand, the cart.
