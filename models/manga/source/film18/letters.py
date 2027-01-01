@@ -199,7 +199,6 @@ L={
 '17a':[SAY((.72,.24),"WE DON'T SAY\nTHE C WORD IN THIS\nHOUSE ANYMORE.",'w',54)],
 '17b':[SAY((.78,.24),'CRIME?','c',70)],
 '17c':[SAY((.64,.14),'NO. COOKIES.','w',66)],
-'18a':[],
 '18b':[YELL((.52,.16),"THEY'RE\nROBBING US.",'w',50)],
 '18c':[SAY((.46,.14),'MORE PEOPLE TO\nSHARE THE FOOD WITH.','s',46)],
 '19a':[],
@@ -227,8 +226,8 @@ L={
 '31a':[RUSH((.5,.45),700,2600,90,fill=K),SAY((.50,.93),'OH MY GOD.','s',110)],
 '32a':[SAY((.32,.13),'YOUR HAT, DEAR.','w',104)],
 '33a':[fx((.19,.17),'FLUMP!',200,rot=-6),SAY((.76,.84),'THANK GOODNESS.','s',60)],
-'33b':[jp((.09,.34),'ギュッ',130)],
-'34a':[jp((.09,.34),'ジャキッ',130),SAY((.42,.13),'BECAUSE I HAVE\nA CASE TO SOLVE.','s',64)],
+'33b':[jp((.75,.57),'ギュッ',130)],
+'34a':[jp((.18,.40),'ジャキッ',130),SAY((.42,.13),'BECAUSE I HAVE\nA CASE TO SOLVE.','s',64)],
 '34b':[SAY((.28,.15),'TAKE YOUR TIME.','c',60),b((.76,.26),'THESE ROPES\nARE COMFY.',None,size=58)],
 '35a':[('fn',witness)],
 '36a':[SAY((.52,.88),'WHAT DID YOU SEE?','s',62,tail=.72)],
@@ -262,7 +261,7 @@ L={
 '47a':[heart(.50,.50,.40)],
 '5d':[fx((.60,.15),'KA-CHING!',230,rot=-7)],
 '14d':[RUSH((.52,.42),520,2400,70,fill=K),DARK((.04,.07),'THE NEXT DAY.',50),cap((.40,.68),'I FOCUSED ALL MY ENERGY\nON THE DIRTY HOUSE.',size=52)],
-'18d':[jp((.90,.44),'ドサッ',120)],
+'18a':[jp((.21,.84),'ドサッ',115,vert=False)],
 }
 from trim import at as AT
 def cover(C): C.sfx(AT(1000,330),'HOUSE ARREST',332,rot=-3,fill=Wh,edge=K,halo=R,seed=9,jit=.07); C.text(AT(1000,585),'A SHRIMP DETECTIVE MYSTERY','talk',74,Wh,stroke=12,sfill=K); C.caption(AT(90,2620),'CHAPTER 18',size=74,dark=True)

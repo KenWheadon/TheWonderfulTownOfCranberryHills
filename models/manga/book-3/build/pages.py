@@ -195,7 +195,7 @@ NOISE = [
  [('ブロロロ', 'BURORORO', 'A go-kart that cannot find a space.', 2), ('シーン', 'SHIIN', 'Nothing. The sound of an empty street.', 1), ('スッ', 'SU', 'A bullet, just passing through a cigarette.', 4), ('ギロッ', 'GIRO', 'One look at four hungry crabs.', 3), ('ゴソゴソ', 'GOSO GOSO', 'An eel, looking for something in his jacket.', 5),
   ('ニュル', 'NYURU', 'A tongue, going to work.', 4), ('ソロソロ', 'SORO SORO', 'Four frogs, on tiptoe.', 3), ('ゴゴゴ', 'GO GO GO', 'A man with an empty gun, looking very sure.', 3), ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('カン カン', 'KAN KAN', 'A ladder, going down to who knows where.', 2), ('ベチャ', 'BECHA', 'Pastrami, landing on a coat.', 4), ('バサッ', 'BASA', 'A coat, landing on the floor. He has more.', 1), ('シャキン', 'SHAKIN', 'A sword, cutting a deck of cards.', 3), ('ズルズル', 'ZURU ZURU', 'A ticket inspector, coming apart.', 4), ('ハァ', 'HAA', 'He got away again.', 0)],
  [('グー', 'GUU', 'Solving a case with his eyes shut.', 1), ('パタパタ', 'PATA PATA', 'A feather duster. So far, so good.', 1), ('ジッ', 'JI', 'Looking at the spaghetti.', 2), ('チラッ', 'CHIRA', 'Looking at the rug.', 3), ('ガシッ', 'GASHI', 'Grabbing the broom.', 2), ('ジーッ', 'JIII', 'A vacuum cleaner, looking at you.', 5), ('プーン', 'PUUN', 'A fly, landing on the wrong man.', 4), ('ホカホカ', 'HOKA HOKA', 'Fresh, hot spaghetti. It was a coat.', 4), ('ジュー', 'JUU', 'Dinner.', 0), ('テクテク', 'TEKU TEKU', 'A boy of seven, loitering.', 1), ('プスプス', 'PUSU PUSU', 'The same dinner, later.', 2), ('キラキラ', 'KIRA KIRA', 'It is local.', 5), ('ダラダラ', 'DARA DARA', 'Sweat. He knows what was for dinner.', 3), ('ギクッ', 'GIKU', 'So does the Chief.', 4),
-  ('ドサッ', 'DOSA', 'Two robbers, arriving for dinner.', 0), ('ギュッ', 'GYU', 'A hand, finding a gun among the cookies.', 3), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
+  ('ドサッ', 'DOSA', 'A robber, arriving for dinner.', 0), ('ギュッ', 'GYU', 'A hand, finding a gun among the cookies.', 3), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
 def noise_pages():
     o = {}
     for c in CHAPTERS:
@@ -209,7 +209,7 @@ def noises(key, head, L, foot):
     for i, (j, ro, tx, v) in enumerate(L):
         y = 532 + i * (h + 14); box(im, (x0, y, x1, y + h), w=8); d.rectangle((x0, y, x0 + bw, y + h), fill=K); d.text((x0 + bw / 2, y + h / 2), j, font=fit(j, DELA, bw - 60, min(104, h - 60)), fill=WH, anchor='mm'); X = x0 + bw + 34
         d.text((X, y + 20 * k_), ro, font=BANG(int(22 + 46 * k_)), fill=R); d.text((x1 - 30, y + 44), f'PAGE {at[j]}', font=CI(38), fill=K, anchor='rm'); d.text((X, y + h * .557), tx, font=fit(tx, CB, x1 - X - 24, 42), fill=K); w = 40; xs = x1 - 210 - 5 * (w + 8)
-        for k in range(5): hh = 14 + k * 9; d.rectangle((xs + k * (w + 8), y + 66 - hh, xs + k * (w + 8) + w, y + 66), fill=R if k < v else WH, outline=K, width=4)
+        for k in range(5): hh = 14 + k * 9; yb = y + min(66, h * .49); d.rectangle((xs + k * (w + 8), yb - hh, xs + k * (w + 8) + w, yb), fill=R if k < v else WH, outline=K, width=4)
     d.text((W / 2, 2848), foot, font=CB(44), fill=K, anchor='mm', stroke_width=12, stroke_fill=WH); save(im, key)
 @page
 def sfx1(): noises('sfx1', 'STRANGE NOISES', NOISE[0], 'THE BARS SHOW HOW STRANGE IT IS.')
