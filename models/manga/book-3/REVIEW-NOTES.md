@@ -336,3 +336,26 @@ Page references are the printed page numbers in the updated rough book (234 page
 - EXTREME BIG MART as the massive title again; "A witness" as text along the bottom. Unicorn and Shrimp framing for "What did you see?": keep. "Neigh." — remove the tears so it reads clearly, and not in an awkward position. Shrimp, one speech bubble: "Uh. So, nothing."
 - "Six inches out." He looks at the pavement and the wheels. Crouching next to the cart, close on his face: "Who did this to you?" Squeaking. "It's scared." No cart corral on page 222.
 - Salandra handing Shrimp the gun: gun facing the other way, tilting down — currently it looks like she is pointing it at herself. She says: "You know what to do." FREEZE does not bleed between panels. The spaghetti-over-the-mart panel in the shape of the mart, giant sign included, so it reads. Salandra: "You did it. You defeated the wind." Holding-hands ending: keep.
+
+## Standing notes — round 3
+
+- **Revolver reference sheet:** make one and use it everywhere in the book. The cylinder swings out attached on its central axis — it never comes out or looks broken. Seven chambers, seven bullets, consistent in every loading/open-gun shot.
+
+## Case 13: Smoking Gun — round 3
+
+- Opening through "This one's the closest": good. Crab specks on page 11 panel 2: fine.
+- Every open-revolver/cylinder shot currently looks broken, cylinder coming out. Fix per the reference sheet: cylinder swings out attached.
+- "These are my last ones" becomes "These are my last seven." Readers count along with him.
+- Page 16 BANG: the red beam stops at Finley's cigarette; it does not extend past him. Page 19 top panel: same. Finley more to the right in his lane, right side of the panel from the viewer's perspective.
+- Page 19 bottom slurp does not read — a few blobs. Extended graphic noodles everywhere, like the previous slurp. Panels 2–3 and the first slurp: great, keep.
+- SKRRRT sound effect moves to the upper right so it does not cover Finley and the kart spinning; more emphasis on the go-kart drift.
+- "No time to park. Gotta drive inside." (Remove "just" — there is another just on the next page.) "I just need a clean shot" at the top right, not competing with "Dad, I'm hungry."
+- Dad: "Well, I've got bad news. We don't got food." Kid: "What are we going to eat?" (No "well.")
+- Crab lineup shot: Shrimp on the right side, on the road, so the lineup of crabs reads; Finley's fire bigger so he is visible behind the crabs. BANG BANG BANG BANG with four red lines from the gun.
+- Slurp page: good. "We're all food": below, just the dad next to his kid, zoomed in on their faces, his eyes looking over — not the four of them again. In the slurp, pupils visible; crab claws connected to the spaghetti.
+- Finley: "Ooh, they look delicious." Shrimp's reaction shot: classic, keep. "Family cannibalism is a crime." Slurp again: pupils visible, claw not broken. "But you're already spaghetti. So I guess that's fine" lower in its panel on page 28, not bleeding into the panel above.
+- Walking in and seeing Dry Eye Eel: keep the shot, remove the tire marks (we know he came in here), frame zoomed in more with the characters closer in the room.
+- "What did he look like?" "He was on fire and in a go-kart." (Drop "you know.") Hand reaching into pocket emphasized and rendered clearly, not a blob; more zoom. "He has a gun!" — definite, not "Oh my god, is that a gun?!"
+- Dry Eye Eel spaghettification: the BANG from the panel above currently cuts off his head, and a horizontal strip is the wrong shape for him — redo the panel shape. Remove the fire on the ground; it does not read. Spaghetti eel beside the eyedrops; Shrimp: "Oh, they were just eye drops."
+- Eyedrops bottle consistent size (not suddenly massive), right way up when dripping, label readable, holding and drip clear — the payoff depends on it.
+- "Justice has never been clearer": love it. Out-of-bullets gun fixed per reference sheet. Final family lineup more dramatic: Shrimp more to the right, family on the left, angled.
