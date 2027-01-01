@@ -1,10 +1,10 @@
 # Volume 3, chapter 1 (chapter 13), script: SMOKING GUN
 
-32 pages: the cover and 31. Rough pages, redrawn to Ken's second round of notes of December 31, 2026. No 300 dpi render until Ken asks for it. Other titles: **No Parking**, **The Closest One**.
+32 pages: the cover and 31. Rough pages, redrawn to Ken's third round of notes, January 1, 2027. No 300 dpi render until Ken asks for it. Other titles: **No Parking**, **The Closest One**.
 
 ## Lines that are not in Ken's story
 
-The story and every spoken line are Ken's. The caption on the first page is from the first version, with the word Ken changed. "It was somebody" is off the title page, because the page before it now says "someone". One silent panel is an addition: on page 24 he looks into his gun and sees one bullet left. His revolver holds seven, and he fires seven: two cigarettes, four crabs, one eel. So "these are my last ones" and "out of bullets" both add up.
+The story and every spoken line are Ken's. The caption on the first page is from the first version, with the word Ken changed. "It was somebody" is off the title page, because the page before it now says "someone". One silent panel is an addition: on page 24 he looks into his gun and sees one bullet left. His revolver holds seven, and he fires seven: two cigarettes, four crabs, one eel. So "these are my last seven" and "out of bullets" both add up, and readers can count along.
 
 ## The idea behind the jokes
 
@@ -31,25 +31,25 @@ Shrimp Detective; Mr. Finley in his go-kart, in his own dark suit and striped ti
 | 07 | SKRRRT! He stops in front of him / "DID SOMEBODY SET YOU ON FIRE?" / "I KIND OF DID." |
 | 08 | "WELL, THAT'S KIND OF ARSON." / "AND YOU'RE IN MY SPOT." |
 | 09 | The gun, close. "YOU MIGHT HAVE HEARD WHAT I DO TO CRIMINALS." / VROOOOM! "SOUNDS LIKE ANOTHER LOOP AROUND TO ME." |
-| 10 | He watches him round the corner / He looks into his gun. "THESE ARE MY LAST ONES." / VRRRRRR! Past the office, where the crab family is walking now |
-| 11 | BANG! The line goes through Mr. Finley's head / A black bullet, just in front of a white cigarette / SHLORP! Half of the cigarette is spaghetti and flies straight up |
+| 10 | He watches him round the corner / He looks into his gun: seven rounds, the cylinder swung out to his right on its arm. "THESE ARE MY LAST SEVEN." / VRRRRRR! Past the office, where the crab family is walking now |
+| 11 | BANG! The red line stops at Mr. Finley's cigarette / A black bullet, just in front of a white cigarette / SHLORP! Half of the cigarette is spaghetti and flies straight up |
 | 12 | Full page: SLUUUUUURP! |
 | 13 | "HEY, YOU CAN'T JUST EAT MY BULLETS!" / "I CAN IF I'M HUNGRY." |
-| 14 | BANG! The crabs are behind him / The bullet, nearly at the cigarette in his mouth / SLURP. |
-| 15 | "THANKS FOR THE FOOD, BUT I'M GOING TO BE LATE." / SKRRRRRRT! A donut / "NO TIME TO PARK, JUST GOTTA DRIVE INSIDE!" |
-| 16 | He takes aim. "JUST NEED A CLEAN SHOT." / The youngest crab: "DAD, I'M HUNGRY." / "WELL, I'VE GOT BAD NEWS. WE DON'T HAVE ANY FOOD." |
-| 17 | "WELL, WHAT ARE WE GOING TO EAT?" / From behind him: his gun, the crabs, and behind them the go-kart on its way into the office |
-| 18 | Full page: BANG! BANG! BANG! BANG! |
+| 14 | BANG! Mr. Finley is on the right, in his lane, and the red line stops at his cigarette. The crabs are behind him / The bullet, nearly at the cigarette in his mouth / SLUUUURP! Noodles everywhere |
+| 15 | "THANKS FOR THE FOOD, BUT I'M GOING TO BE LATE." / SKRRRRRRT! at the upper right. The go-kart in the middle of its drift / "NO TIME TO PARK. GOTTA DRIVE INSIDE." |
+| 16 | He takes aim. "I JUST NEED A CLEAN SHOT." / The youngest crab: "DAD, I'M HUNGRY." / "WELL, I'VE GOT BAD NEWS. WE DON'T GOT FOOD." |
+| 17 | "WHAT ARE WE GOING TO EAT?" / He stands on the road, on the right, and aims along the line of crabs. Mr. Finley's fire is behind them |
+| 18 | Full page: BANG! BANG! BANG! BANG! Four red lines |
 | 19 | SHLORP! Dad / SHLORP! SHLORP! The little one and mom / SHLOP. The other little one |
-| 20 | Four heaps with eye stalks and pincers. "WE'RE ALL FOOD." / In a row: dad, little one, mom, little one. Dad looks at the one beside him |
-| 21 | SLUUUURP! Dad eats him / Mr. Finley in the office door, looking back at them. "OOH, THAT DOES LOOK DELICIOUS." |
+| 20 | Four heaps with eye stalks and pincers. "WE'RE ALL FOOD." / Close: only dad and the little one. Dad's eyes go over to him |
+| 21 | SLUUUURP! Dad eats him / Mr. Finley in the office door, looking back at them. "OOH, THEY LOOK DELICIOUS." |
 | 22 | Full page: the look |
-| 23 | "EATING YOUR CHILD IS A CRIME." / SLURP. He goes on / "BUT YOU'RE ALREADY SPAGHETTI. SO I GUESS THAT'S FINE." |
-| 24 | One bullet left. CLICK. / He goes in / The office. Tyre tracks, small fires, and only Dry Eye Eel |
-| 25 | "DRY EYE EEL, DID YOU SEE WHERE THAT FISH-HEADED BUSINESSMAN WENT?" / His crusty eyes. "WHAT DID HE LOOK LIKE?" / "YOU KNOW. HE WAS ON FIRE AND IN A GO-KART." |
-| 26 | Dry Eye Eel thinks / They look at each other / He reaches into his jacket |
-| 27 | "OH MY GOD, IS THAT A GUN?!" / BANG! / SPLURP! |
-| 28 | A heap with his two eyes, and next to it a bottle: EYE DROPS / "OH. THEY WERE JUST EYE DROPS." |
-| 29 | PLIP. Into his own eye / "JUSTICE HAS NEVER BEEN CLEARER." |
+| 23 | "FAMILY CANNIBALISM IS A CRIME." / SLURP. He goes on / "BUT YOU'RE ALREADY SPAGHETTI. SO I GUESS THAT'S FINE." |
+| 24 | One bullet left. CLICK. / He goes in / The office, closer: only Dry Eye Eel |
+| 25 | "DRY EYE EEL, DID YOU SEE WHERE THAT FISH-HEADED BUSINESSMAN WENT?" / His crusty eyes. "WHAT DID HE LOOK LIKE?" / "HE WAS ON FIRE AND IN A GO-KART." |
+| 26 | Dry Eye Eel thinks / They look at each other / Close: his hand goes into his pocket |
+| 27 | "HE HAS A GUN!" / BANG! / SPLURP! An upright panel: he is spaghetti from the chest down |
+| 28 | A heap with his two eyes, and next to it a bottle: EYE DROPS / He holds the bottle. "OH, THEY WERE JUST EYE DROPS." |
+| 29 | PLIP. He holds the bottle over his own eye / "JUSTICE HAS NEVER BEEN CLEARER." |
 | 30 | He looks into his gun. "UH OH. OUT OF BULLETS." / He looks at the heap in front of him / He looks at the heaps on the street |
-| 31 | Full page: "WELL, ENOUGH JUSTICE HAS BEEN SERVED TODAY ANYWAY." |
+| 31 | Full page, on a slant: the family on the left, he on the right. "WELL, ENOUGH JUSTICE HAS BEEN SERVED TODAY ANYWAY." |
