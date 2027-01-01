@@ -24,6 +24,8 @@
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 | Bonus | [Floppy Business](pages/floppy-business/), finished pages at 300 dpi, the bonus comic of Volume 3. [Script and rough pages](floppy-business-bonus-rough.pdf) | no film |
 
+**Volume 4 is being planned:** Ken's [outline](book-4/OUTLINE.md), and the [map](book-4/MAP.md) of its six chapters, a first pass.
+
 **Ideas for the chapters of Volume 3** are in [VOLUME-3.md](VOLUME-3.md). The book, chapters 13 to 18 with the pages around them, all at 300 dpi, is in [`book-3/`](book-3/TODO.md).
 
 **A new chapter goes from the idea straight to rough, lettered pages.** If there is already a film or a storyboard, it starts from that. The steps are in [AGENTS.md](../../AGENTS.md#from-an-idea-to-a-graphic-novel).
