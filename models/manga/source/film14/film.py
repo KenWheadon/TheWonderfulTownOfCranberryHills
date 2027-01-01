@@ -65,9 +65,8 @@ class Set:
     def shoot(s,k,black=False,open_=False):
         """the revolver in this person's right hand. black: the frogs' own, which must never be taken for his"""
         import shrimp as S_,loot as LT
-        g=LT.blackgun() if black else S_.revolver(open_); M=S_.gun_matrix(s.A[k],0)
-        if open_: g,c=g; c.matrix_world=M@Matrix.Translation((.050,-.066,.046)); s.cyl=c.matrix_world.copy()
-        g.matrix_world=M; s.gunM=M; s.gunO=g; s.PT['gun']=tuple(M@S_.MUZZLE); s.PT['aim']=tuple(M@(S_.MUZZLE+V((0,-1.,0)))); return g
+        import revolver as RV; g=LT.blackgun() if black else RV.revolver(1. if open_ else 0.); M=S_.gun_matrix(s.A[k],0)
+        g.matrix_world=M; s.gunM=M; s.gunO=g; mz=LT.BLACKMUZZLE if black else RV.MUZZLE; s.PT['gun']=tuple(M@mz); s.PT['aim']=tuple(M@(mz+V((0,-1.,0)))); return g
     # ------------------------------------------------ light
     def lamp(s,at,to,watts,size=1.,col=(1,1,1)):
         l=bpy.data.lights.new('Key','AREA'); l.energy=watts; l.size=size; l.color=col; o=bpy.data.objects.new('Key',l); s.sc.collection.objects.link(o); o.location=at; o.rotation_euler=(V(to)-V(at)).to_track_quat('-Z','Y').to_euler(); return o

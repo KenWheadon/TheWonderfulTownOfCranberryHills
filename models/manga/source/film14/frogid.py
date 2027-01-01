@@ -1,4 +1,4 @@
-"""frogid.py : how a reader tells the four Yakuza frogs apart (Ken, December 31, 2026). Lime, the dealer, always has a visor. Dart, the small one, has a lighter grey suit and one blind eye, white with no pupil, with a plain scar straight down below it.
+"""frogid.py : how a reader tells the four Yakuza frogs apart (Ken, December 31, 2026). Lime, the dealer, always has a visor. Dart, the small one, has a lighter grey suit, a very large pupil in the eye that sees, and one blind eye, white with no pupil, with a flat straight scar right below it that is part of the head.
 Rock Salt reads by his size and his dark glasses, and the Boss is the Boss. mark(h, kind) goes on every frog straight after frogs.frog(kind); any chapter with these frogs can use it. The ink rules are 'Visor', 'ScarInk', 'BlindEye' and 'SuitDart' in ../film/ink.py"""
 import bpy,math
 import numpy as np
@@ -22,16 +22,22 @@ def visor(h):
     brim=mesh('visorbrim',P,[(i*(m+1)+j,(i+1)*(m+1)+j,(i+1)*(m+1)+j+1,i*(m+1)+j+1) for i in range(n) for j in range(m)],mat('VisorBrim',(.03,.30,.06),.2,Coat_Weight=.6),.007)
     h.rigid('Head',[band,brim],'visor')
 def blind(h):
-    """his left eye has no colour and no pupil"""
+    """his left eye has no colour and no pupil, and the one that sees has a pupil that nearly fills it, so that nobody misses which is which"""
     me=h.parts['eyeL'].data; m=mat('BlindEye',(.93,.92,.90),.25); [me.materials.__setitem__(i,m) for i in range(len(me.materials))]
+    for q in h.parts['eyeR'].data.materials:
+        for n in q.node_tree.nodes:      # frogs.eye_mat draws the pupil as an ellipse .50 wide and .235 high
+            if n.type=='MATH' and n.operation=='DIVIDE': v=n.inputs[1]; v.default_value={.50:PUPIL[0],.235:PUPIL[1]}.get(round(v.default_value,3),v.default_value)
+PUPIL=(.68,.62); CUT=(.176,.126,.0062)      # the scar: from under the eye, down to the corner of the mouth, and half its width, on a head of size 1
 def scar(h):
-    """one plain line, straight down from under the blind eye"""
-    from base import tube
-    me=h.parts['froghead'].data; O=np.array(h.P_((0,0,0))); v=np.empty(len(me.vertices)*3,np.float32); (me.shape_keys.key_blocks[0].data if me.shape_keys else me.vertices).foreach_get('co',v); v=(v.reshape(-1,3)-O)/h.k
-    d=V((.50,-.86,.06)).normalized(); c=V(EC); m=mat('ScarInk',(.01,.005,.005),.8); X=(c+d*ER).x+.010
-    def skin(z): X_=X+.35*(EC[2]-ER-z); k=(np.abs(v[:,0]-X_)<.007)&(np.abs(v[:,2]-z)<.006)&(v[:,1]<.0); return V((X_,v[k,1].min()-.002,z)) if k.any() else None
-    A=[p for p in(skin(EC[2]-ER-.004-.066*q) for q in np.linspace(0,1,12)) if p]; n=len(A)
-    h.rigid('Head',[tube([tuple(h.P_(tuple(p))) for p in A],[0.0080*h.k*(.30+.70*math.sin(pi*(.12+.76*i/(n-1)))) for i in range(n)],m,8)],'scar')
+    """one flat, straight cut, straight down from under the blind eye. It is part of the head: a strip laid on the skin itself, which goes where the face goes in every picture"""
+    from mathutils.bvhtree import BVHTree
+    o=h.parts['froghead']; me=o.data; O=np.array(h.P_((0,0,0))); v=np.empty(len(me.vertices)*3,np.float32); (me.shape_keys.key_blocks[0].data if me.shape_keys else me.vertices).foreach_get('co',v); v=(v.reshape(-1,3)-O)/h.k
+    T=BVHTree.FromPolygons(v.tolist(),[tuple(p.vertices) for p in me.polygons]); d=V((.50,-.86,0)).normalized(); s=V((0,0,1)).cross(d); c=V((EC[0],EC[1],0))+d*ER*.9; a,b,w=CUT; n=24; P=[]
+    for i in range(n+1):
+        z=a+(b-a)*i/n; e=w*min(1,.45+4*i/n,.25+5*(n-i)/n)
+        for u in(-1,-.33,.33,1):
+            q,nr,_,_=T.ray_cast(c+s*e*u+V((0,0,z))+d*.2,-d); P.append(q)
+    P=[q+d*.0012 for q in P]; h.rigid('Head',[mesh('scar',[tuple(h.P_(tuple(q))) for q in P],[(4*i+j,4*i+j+1,4*i+j+5,4*i+j+4) for i in range(n) for j in range(3)],mat('ScarInk',(.01,.005,.005),.8),.0024)],'scar')
 def mark(h,kind):
     if kind=='deal': visor(h)
     if kind=='small':
