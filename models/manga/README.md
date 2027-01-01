@@ -25,7 +25,7 @@
 | 21 | Odd Jobs, the third chapter of Volume 4, 36 pages, rough. [Script and rough pages](odd-jobs-chapter-21-rough.pdf) | no film |
 | 22 | Flipped, the fourth chapter of Volume 4, 34 pages, rough. [Script and rough pages](flipped-chapter-22-rough.pdf) | no film |
 | 23 | A Form of Shrimp, the fifth chapter of Volume 4, 32 pages, rough. [Script and rough pages](a-form-of-shrimp-chapter-23-rough.pdf) | no film |
-| 24 | Family Style, the sixth and last chapter of Volume 4, 38 pages, rough. [Script and rough pages](family-style-chapter-24-rough.pdf) | no film |
+| 24 | Family Style, the sixth and last chapter of Volume 4, 40 pages, rough. [Script and rough pages](family-style-chapter-24-rough.pdf) | no film |
 | Bonus | [Fresh Pasta](fresh-pasta-bonus.pdf) | [fresh-pasta](../films/fresh-pasta/) |
 | Bonus | [Farty Boys](farty-boys-bonus.pdf) | [farty-boys](../films/farty-boys/) |
 | Bonus | [Floppy Business](pages/floppy-business/), finished pages at 300 dpi, the bonus comic of Volume 3. [Script and rough pages](floppy-business-bonus-rough.pdf) | no film |

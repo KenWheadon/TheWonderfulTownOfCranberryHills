@@ -24,6 +24,7 @@ def snap(at,w=.40,h=.48,kind='s',tilt=0,parent=None,y=0):
     """a photograph on the wall, front to -Y. kind: s him, m Melikoi, or the number of somebody who is not a shrimp"""
     g=root('snap',Tr(at)@Ry(tilt)); g.parent=parent; cube((0,0,0),(w,.010,h),'PkPaper','sn',g,bevel=0); cube((0,-.007,h*.03),(w*.86,.006,h*.80),'PkS' if kind in('s','m') else 'PkG','snb',g,bevel=0); z=-h*.33; k=w
     rods([((w/2*a,-.008,h/2*b),(w/2*c,-.008,h/2*d),.0035) for a,b,c,d in((-1,-1,1,-1),(1,-1,1,1),(1,1,-1,1),(-1,1,-1,-1))],'PkK','sne',5,g)
+    if kind=='e': return g      # nobody in it
     if kind in('s','m'):
         ball((0,-.014,z+k*.10),(k*.52,.016,k*.34),'PkPaper','snc',g); o=ball((0,-.022,z+k*.42),(k*.24,.016,k*.36),'PkR','snh',g)
         if kind=='m': o.data=o.data.copy(); o.data.materials.clear(); o.data.materials.append(cblue())
@@ -57,8 +58,11 @@ def corridor(open_=0):
     cube((0,.88,2.245),(1.22,.10,.09),'HsTrim','cfr',bevel=0); g=root('cdoor',Tr((b,1.,0))@Rz(-95 if open_ else 0)); w=b-a; c=-w/2; [cube((c,0,z),(w,.05,h),'HsDoor','cleaf',g,bevel=0) for z,h in((.52,1.04),(2.09,.22))]; [cube((x,0,1.5),(.13,.05,.98),'HsDoor','cleaf',g,bevel=0) for x in(-w+.065,-.065)]; cube((c,0,1.5),(w-.24,.02,.96),'PkPaper','cglass',g,bevel=0); ball((-w+.07,-.06,1.0),.075,'HsSteel','cknob',g)
     if not open_: words('MELIKOI',(c,-.014,1.62),.165,'PkInk',parent=g); words('ALSO A DETECTIVE',(c,-.014,1.38),.075,'PkInk',parent=g)
     if open_: LO.flat(-4,1.1,4,3.4,0,'HsFloor','cfl2'); cube((0,3.4,2),(8,.1,4),'HsPapA','cback',bevel=0); r=random.Random(2); [snap((x,3.33,z),.36,.44,'s',r.uniform(-5,5)) for x in(-.55,-.10,.35,.8) for z in(1.0,1.55,2.1)]
+def seesaw(a=13):
+    """his end is down, and nobody is on the other"""
+    g=root('seesaw',Tr((0,0,.50))@Ry(a)); cube((0,0,0),(3.0,.26,.06),'PkPaper','ssp',g,bevel=.01); [(rods([((x,-.13,.03),(x,-.13,.26),.018),((x,.13,.03),(x,.13,.26),.018),((x,-.13,.26),(x,.13,.26),.018)],'PkK','ssh',8,g)) for x in(-.92,.92)]; rods([((0,-.16,.46),(0,.16,.46),.05),((-.24,0,0),(0,0,.46),.035),((.24,0,0),(0,0,.46),.035)],'PkK','ssf',12)
 # ------------------------------------------------------------------ one case
-NODES=[(-2.55,2.72,1),(-1.75,3.02,2),(-.95,2.66,3),(.95,2.72,5),(1.75,3.04,6),(2.55,2.70,7),(-2.75,1.95,8),(-1.90,2.14,9),(1.90,2.12,10),(2.75,1.92,12),(-2.35,1.28,13),(-1.45,1.38,14),(1.45,1.36,15),(2.35,1.26,16),(0,3.06,18)]
+NODES=[(-2.55,2.72,1),(-1.75,3.02,'e'),(-.95,2.66,3),(.95,2.72,5),(1.75,3.04,'e'),(2.55,2.70,7),(-2.75,1.95,8),(-1.90,2.14,9),(1.90,2.12,10),(2.75,1.92,12),(-2.35,1.28,13),(-1.45,1.38,14),(1.45,1.36,15),(2.35,1.26,16),(0,3.06,18)]
 def board(k=1.,strings=1):
     """every photograph they have, and string. Every string leads to somebody who is not a shrimp"""
     walls(0,0); y=BY-.05; r=random.Random(7); A_=(-.42,2.48); B=(.42,2.48)

@@ -208,7 +208,7 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - **One person in both chairs:** the same picture twice, he at the left end and then at the right end, and somebody in the middle who looks from one to the other.
 
 ## Chapter 24, Family Style
-`film24/` stands on chapter 23's folder in the same way. 38 pages with the cover, all roughs, no film. [Its hand-off](../film24/HANDOFF.md) has the steps.
+`film24/` stands on chapter 23's folder in the same way. 40 pages with the cover, all roughs, no film. [Its hand-off](../film24/HANDOFF.md) has the steps.
 
 - **A photograph** is a picture of its own with a white edge and four corners on black, drawn by `PHOTO()` in `letters.py`. Who talks stands outside the photograph, so the balloon's tail leaves it.
 - **Two shrimps who talk on a couch:** the wide picture from the front, then each of them close, from the side that the other one sits on.
