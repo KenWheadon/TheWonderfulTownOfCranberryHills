@@ -41,11 +41,10 @@ Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 - `signscene2` leaves the sign's last line off and `signscene3` puts it back, with Todd beside the sign.
 - A panel's `PT['hit']` or `PT['h0']`, `PT['h1']`... is what his shot hits: the red line in `letters.py` runs from the gun to it, and only that thing turns into spaghetti (`hit()`, `halfthing()`, `SH.pyramid(hit=)`).
 
-## Not done: putting round 3 into Volume 3
+## Round 3 is in Volume 3
 
-Ken left this to someone else, so nothing in `book-3/` was changed with round 3. The chapter still has 40 pages (139 to 178) with the same pages in the same places. For whoever combines them:
+Done January 1, 2027. The book takes the pages from [shelf-life-chapter-17-rough.pdf](../../shelf-life-chapter-17-rough.pdf) by itself; the chapter still has 40 pages (139 to 178).
 
-- The pages to swap in are the ones in [shelf-life-chapter-17-rough.pdf](../../shelf-life-chapter-17-rough.pdf).
-- The book's own pages borrow pictures from pages 31 and 33 here (`17/31`, `17/33` in `book-3/build/pages.py`): draw them again.
-- The noises pages list BYUU ("Nothing. Just the wind."), and this chapter has no BYUU now, so that entry has no page to point at. Take it out first.
+- The case report and the man with the cart on the residents page are cut from the new pages 33 and 31 (`17/33`, `17/31` in `book-3/build/pages.py`). If either page is drawn again, look at those two crops. `plain=` in the case report paints over the tail of the balloon.
+- BYUU is off the noises pages.
 - The number of shots he fires in the chapter is the same, eighteen.
