@@ -133,3 +133,4 @@ Distilled from three full review rounds of chapters 13–18. Each round removed 
 - Signs and captions appear only when the reader is meant to read them, and reveal timing is a joke mechanism: costs one coin first, not paying is a crime only as he commits it.
 - Remove what the reader already knows: tire marks, ground fire, repeated staging, a second showing of the same pile. Trust memory.
 - Emphasis goes to the exact detail the character obsesses over, at the moment he notices it — red on the unit price only, zoom on the face, the hand, the cart.
+- **Regression check:** a redraw can lose what the previous version had — dialogue text, a joke beat, a distinct character model duplicated. Compare against the previous version, not only against the notes. Character-truth vetoes outrank staging: Shrimp does not smile broadly; the Cyclops always spews pastrami. Reloads happen off-panel unless the reload itself matters.
