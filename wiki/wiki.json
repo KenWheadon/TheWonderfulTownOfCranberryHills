@@ -467,7 +467,8 @@
     72,
     73,
     74,
-    82
+    82,
+    86
    ],
    "id": 3,
    "name": "Shrimp",
@@ -922,7 +923,8 @@
     60,
     64,
     82,
-    85
+    85,
+    86
    ],
    "id": 40,
    "name": "The Police",
@@ -1288,7 +1290,8 @@
     51,
     55,
     60,
-    64
+    64,
+    86
    ],
    "id": 79,
    "name": "The Noisy Man",
@@ -3530,6 +3533,24 @@
    "title": "Police? Please hold",
    "url": "https://www.youtube.com/watch?v=-Xa3vkF7Sg4&list=PLNmQumVO6xuE",
    "videoId": "-Xa3vkF7Sg4"
+  },
+  {
+   "characterIds": [
+    3,
+    79,
+    40
+   ],
+   "film": "market-price",
+   "id": 86,
+   "number": 86,
+   "storyBits": "Shrimp was gone one night. A noodle costs four thousand dollars, everybody he ever shot was guilty, and he has one bullet, four hundred crimes, and the Noisy Man. Part 3 of the noise complaint story.",
+   "summary": "Shrimp Detective was gone for one night. He came back to a different city: the law was gone, so was the spaghetti, and a noodle costs four thousand dollars. The police checked everybody he ever shot — they did it, all of them (the man with the bread was just bread). He has one bullet, four hundred crimes, and the Noisy Man. So he asks the Noisy Man how loud it goes. Nobody had ever asked him that. There's been a noise complaint. (Film: Market Price.)",
+   "threadIds": [
+    11
+   ],
+   "title": "Market price",
+   "url": "https://www.youtube.com/watch?v=pdv89v_zhKY&list=PLNmQumVO6xuE",
+   "videoId": "pdv89v_zhKY"
   }
  ],
  "threads": [
@@ -3588,7 +3609,8 @@
     73,
     74,
     76,
-    82
+    82,
+    86
    ],
    "id": 11,
    "status": "confirmed",
@@ -3685,11 +3707,6 @@
    "film": "last-light",
    "note": "The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.",
    "title": "Last Light"
-  },
-  {
-   "film": "market-price",
-   "note": "Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.",
-   "title": "Market Price"
   }
  ]
 }
