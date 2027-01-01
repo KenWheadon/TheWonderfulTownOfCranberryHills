@@ -142,4 +142,4 @@ Redraws start from notes; regressions happen because nobody inventories what the
 1. **Beat inventory:** list every dialogue line and joke beat in the previous version. Each is accounted for: kept, changed per a note, or cut per a note. Nothing silently lost.
 2. **Character model registry:** every named character in the chapter is a distinct model; no duplicates standing in for two people. Identifiers (scar, visor, blind eye) are attached to the model.
 3. **Side-by-side contact sheets:** old and new pages at thumbnail size, compared before delivery. Doubled text, dead space, and repeated staging show at that size.
-4. **Character sheets:** one sheet per recurring character — model views, identifiers, proportions, signature props, expression range (including what they never do), voice lines. TODO: build for the Volume 3 cast first, then the wider town.
+4. **Character sheets:** one sheet per recurring character — model views, identifiers, proportions, signature props, expression range (including what they never do), voice lines. Volume 3 cast: [CHARACTER-SHEETS.md](CHARACTER-SHEETS.md); wider town to follow.
