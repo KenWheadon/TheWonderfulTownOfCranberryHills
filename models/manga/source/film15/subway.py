@@ -58,7 +58,7 @@ def gates(signs=(None,None)):
     """the hall under the manhole: a ladder at the left, the pay booth, one lane to go through, and two signs as large as a door. signs: the words of each, or None for squiggles"""
     quad([(-30,-12,0),(30,-12,0),(30,3.2,0),(-30,3.2,0)],'SbFloor','ground'); tiles(-14,14,3.2,0,4.4); box(-30,30,-12,3.4,4.4,4.5,'SbCeil','ceil')
     gate(0,0); gate(0,1.04,1); box(-.55,.55,1.96,3.2,0,1.0,'SbCar','cab',.03)
-    [board(t or ['~~~~','~~~'],(x,3.08,2.95),w,1.5,.48,name='pay') for t,x,w in zip(signs,(.15,4.35),(3.9,3.7))]
+    [board(t or ['~~~~','~~~'],(x,3.08,2.95),w,1.5,.48,name='pay') for t,x,w in zip(signs,(.15,6.9),(3.9,3.7))]
     box(-2.95,-1.25,1.75,3.1,0,1.02,'SbCar','booth',.02); box(-3.0,-1.2,1.70,3.1,2.05,2.32,'PkK','booth',.02); [box(x-.05,x+.05,1.75,1.85,1.02,2.05,'SbCar','booth',0) for x in(-2.90,-1.30)]; box(-3.0,-1.2,1.62,1.9,1.0,1.06,'PkK','booth',.01); squig((-2.1,1.69,2.18),1.1,.16,'PkPaper')
     n=40; base.mesh('manh',[(LX+.62*math.cos(2*pi*i/n),1.9+.62*math.sin(2*pi*i/n),4.39) for i in range(n)],[tuple(range(n))],m('SbDark'),False)
     rods([((LX+q*.27,2.45,0),(LX+q*.27,2.45,4.5),.035) for q in(-1,1)]+[((LX-.27,2.45,.3+.31*i),(LX+.27,2.45,.3+.31*i),.022) for i in range(14)],'SbSeat','ladder',10)
@@ -158,7 +158,7 @@ def inspector():
     """the ticket inspector: new in this chapter"""
     import uniform as U,folk as FO
     CS1='outfit_male_casualsuit01'; h=U.man('caucasian',.8,'min','skin_old_caucasian_male.jpg','hair_short02',CS1,(.020,.020,.024),'eyes_grey.png','eyebrows_eyebrow008',{'head/head-rectangular':.6,'nose/nose-scale-depth-incr':.6},{'mouth-corner-puller':-.15}); FO.grey_hair(h,(.10,.09,.085),(.50,.48,.45),.6); U.cap(h,(.020,.020,.024)); U.dress(h,CS1,'TICKETS',(.95,.95,.95),size=.034); return h
-PEOPLE=dict(cyclops=_f('cyclops','cyclops'),librarian=_f('noise','librarian'),chips=_f('noise','chips'),elbows=_f('noise','elbows'),bread=_f('noise','bread'),mime=_f('noise','mime'),pig=_f('folk','pig'),granny=_f('folk','granny'),cop=_f('uniform','cop'),inspector=inspector,office=_f('uniform','office'),burglar0=lambda:__import__('hunt').burglar(0),burglar1=lambda:__import__('hunt').burglar(1),burglar2=lambda:__import__('hunt').burglar(2))
+PEOPLE=dict(clown=_f('oldcast','clown'),cyclops=_f('cyclops','cyclops'),librarian=_f('noise','librarian'),chips=_f('noise','chips'),elbows=_f('noise','elbows'),bread=_f('noise','bread'),mime=_f('noise','mime'),pig=_f('folk','pig'),granny=_f('folk','granny'),cop=_f('uniform','cop'),inspector=inspector,office=_f('uniform','office'),burglar0=lambda:__import__('hunt').burglar(0),burglar1=lambda:__import__('hunt').burglar(1),burglar2=lambda:__import__('hunt').burglar(2))
 # ------------------------------------------------------------------ Mr. Finley, from chapter 13's avatars
 class Doll:
     def __init__(s,objs,mouth,yaw=0,at=(0,0),M=None): s.M=M or Matrix(); s._m=V(mouth); s.d=dict(yaw=yaw,at=at); s.p=type('P',(),{})(); s.p.parts={o.name:o for o in objs}; s.meta={}
@@ -227,15 +227,15 @@ def curtain(x0,x1,y=HW+.02,z=WZ[1],L=.95,n=90,seed=2,wind=-.35,cut=None):
         A.append(np.array(P))
     return melt.tubes(A,.0098)
 
-def hit(x,z,r=.21,y=HW+.02,n=46,seed=5):
-    """a pane that has just been shot: cracks, and a hole whose rim is spaghetti already"""
+def hit(x=-.74,z=1.40,r=.40,y=HW+.02,n=84,seed=5,out=-1,crack='PkPaper',short=1.):
+    """the one window he shot: a round hole whose rim is spaghetti, and cracks. The same hole in every panel. out: the side the noodles hang to, -1 towards us. short: how far the ones along the top hang into the hole, less when he has his head in it. crack: black where the pane is seen against the light inside"""
     import melt; g=random.Random(seed); C=[]; A=[]
     for i in range(13):
         a=2*pi*i/13+g.uniform(-.12,.12); p=V((x+r*math.cos(a),y,z+r*math.sin(a))); l=g.uniform(.10,.30); q=p+V((math.cos(a+.25)*l,0,math.sin(a+.25)*l*.8)); q.z=min(WZ[1]-.04,max(WZ[0]+.04,q.z)); w=q+V((math.cos(a-.2)*l,0,math.sin(a-.2)*l*.7)); w.z=min(WZ[1]-.03,max(WZ[0]+.03,w.z)); C+=[(p,q,.006),(q,w,.0035)]
-    rods(C,'PkPaper','crack',6)
+    rods(C,crack,'crack',6)
     for i in range(n):
-        a=2*pi*i/n; q=r*g.uniform(.92,1.10); o=V((x+q*math.cos(a),y,z+q*math.sin(a))); l=g.uniform(.16,.42); ph=g.uniform(0,6); A.append(np.array([(o.x+.02*math.sin(u*8+ph)-.10*u*u,y-.03-.09*u,o.z-l*u*u) for u in[k/18 for k in range(19)]]))
-    for t in range(5): A.append(np.array([(x+(r+.012*math.sin(3*a+t))*math.cos(a),y-.02-.01*t,z+(r+.012*math.cos(4*a+t))*math.sin(a)) for a in[1.6*pi*k/18+t for k in range(19)]]))
+        a=2*pi*i/n; q=r*g.uniform(.92,1.10); o=V((x+q*math.cos(a),y,z+q*math.sin(a))); l=g.uniform(.16,.42)*(short if math.sin(a)>.15 else 1.); ph=g.uniform(0,6); A.append(np.array([(o.x+.02*math.sin(u*8+ph)-.10*u*u,y+out*(.03+.09*u),o.z-l*u*u) for u in[k/18 for k in range(19)]]))
+    for t in range(5): A.append(np.array([(x+(r+.012*math.sin(3*a+t))*math.cos(a),y+out*(.02+.01*t),z+(r+.012*math.cos(4*a+t))*math.sin(a)) for a in[1.6*pi*k/18+t for k in range(19)]]))
     return melt.tubes(A,.0098)
 # ------------------------------------------------------------------ December 31: the rewrite
 def tracks(P,name='track'):

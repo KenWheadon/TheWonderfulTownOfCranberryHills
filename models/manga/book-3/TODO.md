@@ -14,7 +14,7 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 4 | Splash: the town in front of his house | rough picture, `print-art/welcome.png` |
 | 5-36 | Ch 13 Smoking Gun, 32 pages | rough, redrawn to Ken's notes of December 31, 2026 |
 | 37-70 | Ch 14 Shell Game, 34 pages | rough, third version, to both rounds of Ken's notes |
-| 71-106 | Ch 15 Tunnel Vision, 36 pages | rough, third version, to both rounds of Ken's notes of December 31, 2026 |
+| 71-106 | Ch 15 Tunnel Vision, 36 pages | rough, fourth version, to the third round of Ken's notes |
 | 107-138 | Ch 16 Cleaning House, 32 pages | rough, round 2 notes of December 31, 2026 done |
 | 139-178 | Ch 17 Shelf Life, 40 pages | rough, drawn again to Ken's notes of December 31, 2026 |
 | 179-226 | Ch 18 House Arrest, 48 pages | rough, drawn again to Ken's notes of December 31, 2026 |
@@ -32,7 +32,7 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 
 - **House Special is now Cleaning House**, 32 pages: Ken's new opening and the notes for the rest. Its case report, residents, tally and noises are changed with it.
 - **Smoking Gun is revised twice.** The second version has 32 pages instead of 36. Mr. Finley wears his own dark business suit in chapters 13 and 15 and on the splash; his kart is grey and his fire is new. The descent is off the title, the splash and the back pages; the book is about a house husband now.
-- **Tunnel Vision is rewritten** to Ken's beat sheet, now 36 pages, and redrawn once more to the second round of notes. Its tally, case report, residents and noises are changed with it.
+- **Tunnel Vision is rewritten** to Ken's beat sheet, now 36 pages, and redrawn to the third round of notes. Its case report, residents and noises are changed with it: the Cheeto Clown has the Snail's place, who is not on the train any more.
 - **Shelf Life is redrawn** to both rounds of Ken's notes, 40 pages, in Extreme Big Market. Its case report picture, the cart man's picture and the tally of shots are changed with it.
 - **House Arrest is redrawn** to Ken's beat sheet, 48 pages instead of 44. Its case report, Salandra's and the cart man's entries, the tally of shots and three noises are changed with it.
 - Manhole Man left the residents page with chapter 13; Chief Eel has his place, a draft.

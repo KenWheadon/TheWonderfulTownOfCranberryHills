@@ -12,6 +12,9 @@ H=lambda at,dir=(0,1,.2),palm=(-1,0,0),grip=20,pole=(.7,-.3,-.8),**k:dict(at=at,
 LAP=H((.10,.34,-.36),(-.35,1,-.25),(0,0,-1),14); REST=H((.25,.09,-.44),(.05,.3,-1),(-1,.1,0),26); POINT=dict(H((.10,.50,.20),(0,1,.05),(0,0,-1),62),point=1)
 OPENH=H((.30,.30,-.10),(.4,.8,.2),(0,0,1),6); HIP=H((.24,.02,-.38),(-.8,.4,-.6),(-.5,-.2,1),30,(1,-.3,0)); SHRUG=dict(R=H((.40,.20,.02),(.8,.4,.2),(0,0,1),6),L=H((.40,.20,.02),(.8,.4,.2),(0,0,1),6))
 wh=lambda at,dir,palm,grip=20,pole=(.5,-.3,-.8):dict(at=at,dir=dir,palm=palm,grip=grip,pole=pole,world=1)
+def hold(at,rod,fingers,yaw=0,grip=70,side='R',pole=(.5,-.3,-.8)):
+    """a fist round a rod (a sword, a rung), all in the world: the thumb points along rod, the fingers go fingers' way first"""
+    B=V(rod).normalized(); F=V(fingers); F=(F-B*F.dot(B)).normalized(); P_=B.cross(F) if side=='R' else F.cross(B); M=Rz(-yaw).to_3x3(); sx=-1 if side=='R' else 1; f=lambda v:(lambda q:(sx*q.x,-q.y,q.z))(M@v); return wh(at,f(F),f(P_),grip,pole)
 def pt(**k): return lambda S:S.PT.update(k)
 def shr(s,at=(-1.0,.0),yaw=60,look=None,f='calm',R=None,L=None,aim=None,clip='77_02',t0=None,lean=(0,0),tail=False,gun=0,z=0,ext=.50,k='s',w=1.,who='shrimp'):
     a=s.stand(k,who,at,yaw,look=look or (3,1.,1.3),R=s.aim(aim,ext) if aim else R,L=L,face=E(f),clip=clip,t0=t0,lean=lean,tail=tail,z=z,w=w)
@@ -37,6 +40,20 @@ def breadman(x=1.72,loaf=1,**q):
 def stickloaf(M,k=1.):
     import noise as NO; o=NO.baguette(); o.matrix_world=M@Matrix.Scale(k,4); return o
 def pig(x=3.45,**q): return rider('g','pig',x,**q)
+def bagof(k,side='Left',d=(0,-.05,.06)):
+    """the Cheeto Clown's bag of Cheetos. Its front is turned away from nobody, and its label is a squiggle: nobody has to read it"""
+    def g(S):
+        import street as SR; h=S.A[k].grip(side,0).translation+V(d); M=Tr(h)@Rz(S.A[k].d['yaw']); b=bpy.data.objects.new('bagchips',SR.bag_mesh(1.,True)); b.data.materials.clear(); b.data.materials.append(W.m('PkG')); bpy.context.scene.collection.objects.link(b); b.matrix_world=M@Matrix.Scale(1.15,4)
+        for i in range(5): o=bpy.data.objects.new('bagpuff',SR.puff_mesh(i)); o.data.materials.clear(); o.data.materials.append(W.m('PkPaper')); bpy.context.scene.collection.objects.link(o); o.matrix_world=M@Tr((-.06+.03*i,-.005,.165+.012*(i%2)))@Ry(60+17*i)@Matrix.Scale(1.5,4)
+    return g
+def jester(x=-.08,f=None,eat=1,**q):
+    """the Cheeto Clown on the seat, with his bag"""
+    def g(S): rider('j','clown',x,f=f or dict(aa=.35),**{**dict(z=.58,L=H((.08,.30,-.14),(-.5,1,.25),(0,-.3,1),40),R=H((.10,.24,.20),(-.5,.35,.75),(0,-1,0),30) if eat else LAP,knee=.16),**q})(S); bagof('j')(S)
+    return g
+SEATS=dict(n=-1.34,w=-.74,j=-.06,c=.66,g=1.36)      # the same five passengers, in the same places, in every picture: the nanny, the bread man, the Cheeto Clown, the Cyclops, the pig. They sit opposite the window that he looks out of
+def five(off='',look=None,cane=1,**q):
+    k=lambda n:dict(look=look,**q.get(n,{})) if look else q.get(n,{})
+    return tuple(f for n,f in(('n',gran(SEATS['n'],**k('n'))),('w',breadman(SEATS['w'],**k('w'))),('j',jester(SEATS['j'],**k('j'))),('c',cyc(SEATS['c'],cane=cane,**k('c'))),('g',pig(SEATS['g'],**k('g')))) if n not in off)
 def gran(x=-3.3,**q): return rider('n','granny',x,**{**dict(z=.52),**q})
 ALL=lambda **k:[gran(),lib(),cyc(),breadman(**k),pig()]
 def mirror(S,y=HW+.05,who=('s',),name='refl_'):
@@ -114,7 +131,7 @@ def beside(lines=None,x=(),**k):
     return fn
 # ------------------------------------------------------------------ hands on things
 def pole(x,y=-.15,z=1.25,gap=.24): return dict(R=wh((x-.05,y-.04,z),(.6,.5,.0),(.5,-.6,0),78),L=wh((x-.05,y+.03,z+gap),(.6,-.5,0),(.5,.6,0),78))
-def glass(x,y=-HW+.02,z=1.30,g=.24): return dict(R=wh((x-g,y+.10,z),(0,-.35,1),(0,-1,0),4),L=wh((x+g,y+.10,z),(0,-.35,1),(0,-1,0),4))
+def glass(x,y=-HW+.02,z=1.30,g=.24): return dict(R=wh((x-g,y+.10,z),(0,.35,1),(0,1,0),4),L=wh((x+g,y+.10,z),(0,.35,1),(0,1,0),4))
 def atglass(x,f='squint',look=None,z=1.30,**k): return dict(at=(x,-HW+.36),z=-.14,yaw=0,look=look or (x,-9,1.0),f=f,lean=(9,0),tail=False,**{**glass(x,z=z),**k})
 # ------------------------------------------------------------------ crimes
 def burglars(x=0,y=-3.0,yaw=80,wave=1,z=TZ,sz=1.55,up=0.):
@@ -166,14 +183,14 @@ def finley(at,tilt=(70,0),yaw=-90,k=1.):
     return g
 def loose(S,at,name,k=1.,yaw=0): return W.loot_(name,Tr(at)@Rz(yaw),k)
 # ------------------------------------------------------------------ the frogs' card trick (Ken: they cut a deck with a sword, and a tongue takes the wallet), and the ticket inspector's end
-def game(x=.80,y=.10,lick=1,bow=.10):
-    """Lime behind the table with the deck, the Boss beside him cuts it with the sword as in The Cut, the pig in front, and Dart behind the pig"""
+def game(x=.80,y=.10,lick=1,bow=.10,up=0,k4=1):
+    """Lime behind the table with the deck, the Boss beside him cuts it with the sword as in The Cut, the pig in front, and Dart behind the pig. up: the sword is over his head and the deck is whole. lick: the deck is cut and the tongue has the wallet"""
     def g(S):
-        T=1.0; W.table((x,y),1.0,T); W.halfdeck((x+.02,y-.04,T+.003),.16); G=V((x-.50,y+.20,T+.30)); W.katana(G,(x+.02,y-.04,T+.02),1.5)
-        S.stand('b','boss',(x-.62,y+.62),14,look=(x,y,T),R=wh(G,(.8,-.3,-.3),(.3,.3,-1),70),L=REST,face=dict(smile=1.))
+        T=1.0; W.table((x,y),1.0,T); W.halfdeck((x+.02,y-.04,T+.003),.0 if up else .22); G=V((x-.74,y+.40,1.76)) if up else V((x-.50,y+.20,T+.30)); to=V((x+.14,y+.36,2.12)) if up else V((x+.02,y-.04,T+.02)); W.katana(G,to,1.35 if up else 1.5)
+        S.stand('b','boss',(x-.62,y+.62),14,look=(x,y,T),R=hold(G,to-G,(0,-1,-.4),14),L=REST,face=dict(smile=1.))
         S.stand('g','pig',(x+.92,y+.10),-80,look=(x-.05,y,1.05),R=REST,L=REST,face=dict(aa=.2))
         S.stand('d','deal',(x+.10,y+.66),30 if lick else 0,look=(x+.8,y+.2,1.35) if lick else (x+.6,y-.3,1.35),R=H((.22,.40,-.10),(-.1,1,-.2),(0,0,-1),20),L=H((.22,.40,-.10),(-.1,1,-.2),(0,0,-1),20),face=dict(aa=1.,gape=.6) if lick else dict(smile=1.))
-        S.stand('k','small',(x+1.60,y+.12),-50,look=(x+.5,y-3,1.5),R=REST,L=REST,face=dict(smile=1.,shock=.4))
+        if k4: S.stand('k','small',(x+1.60,y+.12),-50,look=(x+.5,y-3,1.5),R=REST,L=REST,face=dict(smile=1.,shock=.4))
         if lick: a=V(S.A['d'].mouth(0)); b=V((x+.92-.27,y+.02,1.30)); W.tongue([a.lerp(b,i/16)+V((0,-.10*math.sin(pi*i/16),bow*math.sin(pi*i/16))) for i in range(17)],.022); W.wallet(Tr(b+V((-.05,-.03,-.03)))@Rz(-40)@Ry(-12),1.0); S.PT['wal']=tuple(b)
     return g
 def emptycoat(M,meat_=0,flat=.45):

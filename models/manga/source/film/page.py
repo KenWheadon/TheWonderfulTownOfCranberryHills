@@ -27,6 +27,7 @@ class Pg:
         for i,l in enumerate(ls): s.d.text((xy[0]*S,xy[1]*S+(i-(len(ls)-1)/2)*lh),l,font=f,fill=fill,anchor='mm',stroke_width=int(stroke*S),stroke_fill=sfill)
     def keep(s,kind,t,at,box,size=0):
         """print pages: moves lettering in from the cut and the spine, and notes where it went for preflight.py. box = left, top, right, bottom around at"""
+        if getattr(s,'quad',None): at=inside(s.quad,at,box,t)
         if s.rec is None: return at
         x,y=at; o=[]
         for c,a,b,n in((x,box[0],box[2],PW),(y,box[1],box[3],PH)): lo,hi=trim.SAFE-a,n-trim.SAFE-b; o.append(c if lo>hi else min(max(c,lo),hi))
@@ -143,6 +144,18 @@ class Pg:
         r=random.Random(seed)
         for _ in range(n):
             a=r.uniform(*cone); d=R*r.uniform(.45,1.); z=R*r.uniform(.015,.055)*(1.4-d/R); x,y=at[0]+d*math.cos(a),at[1]+d*math.sin(a); c,q=math.cos(a),math.sin(a); s.d.polygon([((x-c*z*4)*S,(y-q*z*4)*S),((x-q*z)*S,(y+c*z)*S),((x+q*z)*S,(y-c*z)*S)],fill=fill); s.d.ellipse([(x-z)*S,(y-z)*S,(x+z)*S,(y+z)*S],fill=fill)
+def inside(q,at,box,t='',m=16):
+    """chapter 15: no words cross from one panel into the next (Ken, round 3). q = the panel's four corners, clockwise from the top left"""
+    (ax,ay),(bx,by),(cx,cy),(dx,dy)=q; x,y=at; X=lambda a,b,u:a[0]+(b[0]-a[0])*(u-a[1])/((b[1]-a[1]) or 1); Y=lambda a,b,u:a[1]+(b[1]-a[1])*(u-a[0])/((b[0]-a[0]) or 1); x0,y0=at
+    for _ in range(4):
+        l=max(X(q[0],q[3],y+v) for v in(box[1],box[3]))+m; r=min(X(q[1],q[2],y+v) for v in(box[1],box[3]))-m
+        if box[2]-box[0]<r-l: x=min(max(x,l-box[0]),r-box[2])
+        else: x=(l+r-box[0]-box[2])/2; print('too wide for its panel:',t)
+        u=max(Y(q[0],q[1],x+v) for v in(box[0],box[2]))+m; d=min(Y(q[3],q[2],x+v) for v in(box[0],box[2]))-m
+        if box[3]-box[1]<d-u: y=min(max(y,u-box[1]),d-box[3])
+        else: y=(u+d-box[1]-box[3])/2; print('too tall for its panel:',t)
+    if abs(x-x0)+abs(y-y0)>40: print('moved',round(x-x0),round(y-y0),repr(t))
+    return x,y
 BEHIND=('focus','trail','ticks','flash')
 Pg.flash=Pg.burst
 def art(id):
@@ -180,7 +193,7 @@ def make(g):
     for id,a,x0,y0 in late:          # figures that step out of their panel
         A=Image.open(D+id+'_a.png').resize(a.size,Image.LANCZOS); e=ImageDraw.Draw(A); sh.paste(INK if g['bg']=='white' else PAPER,(x0*S,y0*S),grow(A,8)); sh.paste(a,(x0*S,y0*S),A)
     for id,q in layout(g):           # bubbles may cross the borders
-        if os.path.exists(D+id+'.json'): x0,y0=P[id]['box']; w,h=P[id]['res']; PT={k:(v[0]/SC,v[1]/SC) for k,v in json.load(open(D+id+'.json'))['pt'].items()}; C=Pg(sh); C.rec=rec; run(C,L.get(id,[]),w,h,PT,'over',x0,y0)
+        if os.path.exists(D+id+'.json'): x0,y0=P[id]['box']; w,h=P[id]['res']; PT={k:(v[0]/SC,v[1]/SC) for k,v in json.load(open(D+id+'.json'))['pt'].items()}; C=Pg(sh); C.rec=rec; C.quad=q if BOOK=='15' and not g['bleed'] else None; run(C,L.get(id,[]),w,h,PT,'over',x0,y0)
     C=Pg(sh); C.rec=rec
     if PRINT and not g['bleed']: n=str(trim.number(BOOK,g['name'])); w,h=C.size(n,'talk',34); C.keep('number',n,trim.NUM,(-w/2,-h/2,w/2,h/2),34); C.text(trim.NUM,n,'talk',34,PAPER if g['bg']=='black' else INK)
     elif not g['bleed']: C.text((PW/2,PH-40),str(int(g['name'])),'talk',34,PAPER if g['bg']=='black' else INK)

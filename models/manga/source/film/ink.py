@@ -150,6 +150,10 @@ def ink(pid,save=True):
     if BOOK in('15','18') and M('finmale').any():      # Mr. Finley as in chapter 13: his dark business suit and a grey kart, so that only his fire is solid red
         A8=cv2.GaussianBlur(A.astype(np.float32),(0,0),max(.6,.8*SC))
         for n,v in dict(finmale=np.where(A8<.09,np.where(V>q[1],.80,1.),np.where(A8<.26,.34,np.where(V<q[0]*.9,.13,0.))),kred=np.where(V<q[0]*.9,.62,.34),fishskin=0.,fin_skin=0.,finshoes=1.,mouth=1.,throat=1.,kfr=.80,sdst=.13,ssteel=0.,s_plate=0.).items(): cov=np.where(M(n),v,cov)
+    if BOOK=='15': cov=np.where(M('Ink2'),0.,cov)      # TICKETS on the inspector's black strip is meant to be read
+    if BOOK=='15' and M('ClownSuit').any():      # the Cheeto Clown: one half of his suit is white with black dots, the other black with white dots; a white ruff, a dark wig, and a red nose, so that nobody takes him for anybody else
+        A9=cv2.GaussianBlur(A.astype(np.float32),(0,0),max(.6,1.2*SC))
+        for n,v in dict(ClownSuit=np.where(A9>.30,0.,1.),wig=np.where(V<q[0]*.7,1.,.62),Ruff=np.where(V<q[0]*.7,.18,0.),Pom=1.,Nose=0.,ShoeRed=1.,Sole=0.).items(): cov=np.where(M(n),v,cov)
     if BOOK=='15':
         for k_,v_ in p.get('flat',{}).items(): cov=np.where(M(k_),v_,cov)
     if p.get('town'):      # the pictures of a volume, where the whole town meets: his coat is white and his trousers black, as in most chapters; the Chief's suit is black
@@ -206,6 +210,7 @@ def ink(pid,save=True):
         rs=V<q[0]*.55; cov=np.where(M('RvSteel'),np.where(rs,.34,.0),cov); cov=np.where(M('RvCrane'),np.where(rs,.62,.24),cov); cov=np.where(M('RvFace'),.46,cov); cov=np.where(M('RvBrass'),0.,cov); cov=np.where(M('RvDark','Bore'),1.,cov)
     if BL: bm=M('BeamNoodle','BeamCore'); I&=~bm; I|=bm&(line(bm&(ido>0),.8*lw,.42)|line(bm&(dl>.03),.7*lw,.5)) if bm.any() else False
     I[glow&M('Neon')]=False
+    if BOOK=='15': I&=~M('Ink2')
     I&=~(M('Scorch') if BOOK=='4' else np.zeros_like(sky))
     if BOOK=='6': I&=~(cv2.dilate(M('InkF','InkW','Board','Blot','Pulse','SignY').astype(np.uint8),np.ones((7,7)))>0)&~(M('BlotPaper')&(cv2.dilate(M('Blot').astype(np.uint8),np.ones((9,9)))>0))
     if BOOK=='8': I&=~(cv2.dilate(M('LabelInk','LabelRed','SackInk','BagInk','book').astype(np.uint8),np.ones((max(9,int(17*SC)),)*2))>0)&~(M('LabelWhite')&(cv2.dilate(M('LabelGreen').astype(np.uint8),np.ones((5,5)))>0))
@@ -266,8 +271,8 @@ def ink(pid,save=True):
     if BOOK=='18':      # red is him, her dress and hat, the crayon, the apron and the jar's lid
         rd=M('ArRed','outfit_toigo_halter','ApronR','KetB'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|(V<q[0]*.30),1,0),K); K=np.where(wl&rd,0,K); I0=cv2.dilate(M('PkInkR').astype(np.uint8),np.ones((max(3,int(7*SC)),)*2))>0; K=np.where(I0&M('ArWhite'),0,K)
     if BOOK=='18' and M('FlR').any(): rd=M('FlR')|(M('suit')&~M('suitx')); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.30)&~M('FlR')),1,0),K); K=np.where(wl&rd,0,K); K=np.where(M('FlW')&~I,0,K); red=np.where(M('FlW'),0,red)      # Mr. Finley, as she remembers him
-    if BOOK=='15':      # red is him, and crime: the sack, a frog's tongue, the cash machine. And Mr. Finley's fire
-        rd=M('FlR','PkR','PkInkR','RedFelt','Sack','AtmB',*(('outfit_toigo_halter',) if p.get('town') else ()))&~M('SackInk'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.25)&~M('FlR','PkInkR','AtmB')),1,0),K); K=np.where(wl&rd,0,K); K=np.where((M('FlW')&~I)|M('SackInk'),0,K); red=np.where(M('SackInk'),0,red)
+    if BOOK=='15':      # red is him, and crime: the sack, a frog's tongue, the cash machine. And Mr. Finley's fire, and the clown's nose
+        rd=M('Nose','FlR','PkR','PkInkR','RedFelt','Sack','AtmB',*(('outfit_toigo_halter',) if p.get('town') else ()))&~M('SackInk'); red=np.where(rd,1,red); K=np.where(rd,np.where(I|((V<q[0]*.25)&~M('FlR','PkInkR','AtmB')),1,0),K); K=np.where(wl&rd,0,K); K=np.where((M('FlW')&~I)|M('SackInk'),0,K); red=np.where(M('SackInk'),0,red)
         ms=M('Pastrami')
         if ms.any(): As_=cv2.GaussianBlur(A,(0,0),max(.6,2*SC)); fat=ms&(As_>np.percentile(As_[ms],72)); red=np.where(ms&~fat,1,red); K=np.where(ms,np.where(I,1,0),K)
     if BOOK=='15' and M('ScarInk').any(): sc=M('ScarInk'); e_=max(5,int(22*SC)|1); rg_=(cv2.dilate(sc.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(e_,e_)))>0)&~sc&M('Frog_'); K=np.where(sc,1,np.where(rg_,0,K))      # Dart's scar: a black cut with a white edge

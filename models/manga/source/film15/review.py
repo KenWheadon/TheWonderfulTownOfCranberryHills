@@ -1,14 +1,17 @@
 """review.py OUT.pdf SCRIPT.md : one light PDF for reading on a phone: the script first, then the rough lettered pages cut to 7 x 10 in"""
-import sys,io,re,os,html,glob,img2pdf,subprocess
+import sys,io,re,os,html,glob,img2pdf
 from PIL import Image
 import trim
 from pypdf import PdfWriter,PdfReader
 D=os.path.expanduser('~/w/roughpages15/'); T=open(sys.argv[2]).read(); rows=re.findall(r'^\| (\d\d) \| (.*) \|$',T,re.M); e=html.escape
 own=re.search(r"## Lines that are not in Ken's story\n\n(.*?)\n\n##",T,re.S).group(1)
-H='<style>@page{size:7in 10in;margin:.55in}body{font:14.5pt/1.42 Helvetica,Arial,sans-serif;color:#111}h1{font-size:30pt;margin:0}h2{font-size:17pt;margin:22px 0 6px}p{margin:0 0 9px}.r{break-inside:avoid;padding:7px 0;border-top:1px solid #ccc}.n{font-weight:700;color:#e23426}ol{margin:2px 0 0;padding-left:26px}</style>'
-H+='<h1>Tunnel Vision</h1><p>Volume 3, chapter 3 (chapter 15 in all), script and rough pages. 36 pages with the cover. Drawn again to your second round of notes, December 31, 2026.</p><h2>Not in your story</h2><p>'+e(own)+'</p><h2>Script</h2>'
-for n,t in rows: H+=f'<div class=r><span class=n>{"Cover" if n=="00" else "Page "+str(int(n))}</span><ol>'+''.join(f'<li>{e(x)}</li>' for x in re.sub(r'^Cover\. ','',t).split(' / '))+'</ol></div>'
-open('/tmp/pdf/s.html','w').write('<meta charset=utf-8>'+H); subprocess.run(['/opt/pw-browsers/chromium','--headless','--no-sandbox','--no-pdf-header-footer','--print-to-pdf=/tmp/pdf/s.pdf','/tmp/pdf/s.html'],check=True,capture_output=True)
+from reportlab.platypus import SimpleDocTemplate,Paragraph,KeepTogether,HRFlowable,Spacer
+from reportlab.lib.styles import ParagraphStyle as PS
+from reportlab.lib.units import inch
+X=lambda s:e(s,quote=False); B=PS('b',fontName='Helvetica',fontSize=14,leading=19.5,spaceAfter=8); H1=PS('h1',parent=B,fontName='Helvetica-Bold',fontSize=28,leading=34); H2=PS('h2',parent=B,fontName='Helvetica-Bold',fontSize=17,leading=22,spaceBefore=12); NB=PS('n',parent=B,fontName='Helvetica-Bold',textColor='#e23426',spaceAfter=1); LI=PS('l',parent=B,leftIndent=24,bulletIndent=4,spaceAfter=2)
+F=[Paragraph('Tunnel Vision',H1),Paragraph('Volume 3, chapter 3 (chapter 15 in all), script and rough pages. 36 pages with the cover, 71 to 106 in the book. Drawn again to your third round of notes, December 31, 2026.',B),Paragraph('Not in your story',H2),Paragraph(X(own),B),Paragraph('Script',H2)]
+for n,t in rows: F.append(KeepTogether([HRFlowable(width='100%',color='#cccccc',thickness=.7,spaceBefore=5,spaceAfter=4),Paragraph(('Cover' if n=='00' else f'Page {int(n)}')+f' <font color="#777777" size="11">({trim.FIRST["15"]+int(n)})</font>',NB)]+[Paragraph(X(x),LI,bulletText=f'{k}.') for k,x in enumerate(re.sub(r'^Cover\. ','',t).split(' / '),1)]))
+SimpleDocTemplate('/tmp/pdf/s.pdf',pagesize=(7*inch,10*inch),leftMargin=.55*inch,rightMargin=.55*inch,topMargin=.55*inch,bottomMargin=.55*inch).build(F)
 N=5; INK,PAPER,RED,BLUE=(9,9,9),(255,255,255),(226,52,38),(24,98,222); mix=lambda a,b:[tuple(round(p+(q-p)*i/N) for p,q in zip(a,b)) for i in range(N+1)]
 COL=list(dict.fromkeys(mix(INK,PAPER)+mix(INK,RED)+mix(RED,PAPER)+mix(INK,BLUE)+mix(BLUE,PAPER))); pal=Image.new('P',(1,1)); pal.putpalette([v for q in COL for v in q]+list(PAPER)*(256-len(COL)))
 P=[]
