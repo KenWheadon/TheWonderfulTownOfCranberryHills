@@ -102,7 +102,7 @@ L={
 '23a':[star(80),fx((.40,.13),'BANG! BANG! BANG! BANG!',140,rot=-3),fx((.27,.42),'PLINK.',110,rot=-8,fill=Wh),fx((.72,.36),'PLINK.',110,rot=6,fill=Wh),fx((.27,.76),'PLINK.',110,rot=5,fill=Wh),fx((.74,.72),'PLINK.',110,rot=-4,fill=Wh)],
 '23b':[SAY((.50,.17),'YOU TRY,\nROCK SALT.','b',52)],
 '23c':[RUSH((.55,.50),560,2300,120,Wh,wd=14),star(150),fx((.50,.87),'BANG! BANG!',200,rot=-5)],
-'23d':[RUSH((.42,.45),560,2300,110,Wh,wd=13),star(80,'hit'),star(80,'hit2'),fx((.78,.24),'PLINK.',170,rot=-6,fill=Wh),fx((.80,.80),'PLINK.',170,rot=5,fill=Wh)],
+'23d':[RUSH((.42,.45),560,2300,110,Wh,wd=13),star(66,'hit'),star(66,'hit2'),fx((.78,.24),'PLINK.',170,rot=-6,fill=Wh),fx((.80,.80),'PLINK.',170,rot=5,fill=Wh)],
 '24a':[fx((.28,.20),'CLICK.',130,rot=-8,fill=Wh),fx((.14,.44),'CLICK.',130,rot=5,fill=Wh),fx((.13,.84),'CLICK.',130,rot=-5,fill=Wh)],
 '24b':[SAY((.60,.11),"WHY ISN'T HE\nSPAGHETTI?",'b',46)],'24c':[],'24d':[],'24e':[],
 '24f':[SAY((.74,.84),"I DON'T REALLY\nLIKE SPAGHETTI.",'h',62)],
