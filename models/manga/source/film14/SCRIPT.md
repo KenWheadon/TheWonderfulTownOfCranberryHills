@@ -55,8 +55,8 @@ The words are Ken's, from his story and his review notes. Small additions: the c
 | 22 | BANG! The bullet leaves the Boss's gun. / It hits him in the chest. / It bounces off. PLINK. |
 | 23 | From behind the frogs: BANG! four times, PLINK. four times. / The Boss hands the gun to Rock Salt. BOSS: You try, Rock Salt. / Close on Rock Salt. BANG! BANG! / Both bullets, noses on his forehead. PLINK. PLINK. |
 | 24 | Rock Salt, in the same pose, still aims at him: CLICK. CLICK. CLICK. / Four scared faces in a row. BOSS: Why isn't he spaghetti? / SHRIMP: I don't really like spaghetti. |
-| 25 | He reaches into his pocket. / A brand new box of bullets, $4.99. / They go into the open cylinder of his gun. CLACK! / LIME: Oh yeah, he's loading bullets. |
-| 26 | SHRIMP, with the box: Yeah. I just bought them on the way here. / LIME: But those aren't magic. / SHRIMP, aiming: Nope. |
+| 25 | He reaches into his pocket. / A brand new box of bullets, $4.99. / They go into the open cylinder of his gun. CLACK! / LIME: Oh, he's loading bullets. |
+| 26 | SHRIMP, with the box: I just bought them on the way here. / LIME: But those aren't magic. / SHRIMP, aiming: Nope. |
 | 27 | BANG! / Dart is spaghetti from the neck down. SHLORP! |
 | 28 | LIME: They're just store-bought. / SHRIMP: Yep. / BANG! SPLURP! Lime. |
 | 29 | BOSS: So it's never the bullets? / SHRIMP: Nope. / Over his shoulder: BANG! FLOP! Rock Salt. |
