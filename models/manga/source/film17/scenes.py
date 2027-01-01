@@ -17,7 +17,7 @@ SHOW=H((.10,.40,.02),(-.2,.6,.8),(-.6,.2,.6),36)
 PALMUP=H((.30,.30,-.08),(.5,.7,.2),(0,0,1),8)
 HIPGUN=H((.24,.10,-.44),(.05,.30,-1),(-1,.15,0),62)
 GUNUP=H((.20,.26,.22),(0,.25,1),(-1,0,0),62)
-E=dict(calm=dict(shock=.3),talk=dict(aa=.7,shock=.3),shock=dict(shock=1.,gape=.45),wide=dict(shock=1.),frown=dict(frown=1.),stern=dict(frown=1.,slit=.35),smile=dict(smile=1.),grin=dict(proud=1.,smile=.6),proud=dict(smile=1.,soft=.5,blink=1.),shut=dict(blink=1.,smile=.6),half=dict(blink=.45),sad=dict(frown=1.2,blink=.2),slit=dict(slit=.8,frown=.6),yell=dict(gape=1.,shock=.8),bored=dict(bored=1.),boredtalk=dict(bored=.8,aa=.7),think=dict(think=1.))
+E=dict(calm=dict(shock=.3),talk=dict(aa=.7,shock=.3),shock=dict(shock=1.,gape=.45),wide=dict(shock=1.),frown=dict(frown=1.),stern=dict(frown=1.,slit=.35),smile=dict(smile=1.),grin=dict(proud=1.,smile=.6),proud=dict(smile=1.,soft=.5,blink=1.),shut=dict(blink=1.,smile=.6),half=dict(blink=.45),sad=dict(frown=1.2,blink=.2),slit=dict(slit=.8,frown=.6),yell=dict(gape=1.,shock=.8),bored=dict(bored=1.),boredtalk=dict(bored=.8,aa=.7),think=dict(think=1.),broken=dict(frown=.35,shock=1.15))
 def ex(q): return E[q] if isinstance(q,str) else q
 def env(pk={},**k):
     def d(f): f.env=k; f.pk=pk; return f
@@ -285,6 +285,10 @@ def tears(k=.030,drops=(.10,.30,.62),sides=('eyeL','eyeR')):
 def slump(s,at=DP):
     """the man, falling: no longer a man and not yet a heap"""
     SH.heap(at,.60,.34,560,3,5,.0110); PK.splash((at[0],at[1],.55),130,(.35,1.05),(.2,1.),4,.0125); PK.splash((at[0]+.05,at[1]-.1,1.0),60,(.25,.8),(-.3,1.),6,.0125)
+def weep(s):
+    """he has broken down: one tear under each eye"""
+    a=s.A['h']
+    for x in(-1,1): T.drop(a.point('Head',a.p.eye+V((x*.078,-.022,-.050)),0),.0115)
 def streams(n=5):
     """what has already run down its face"""
     def f(s):
