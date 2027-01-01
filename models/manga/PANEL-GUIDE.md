@@ -155,3 +155,4 @@ Redraws start from notes; regressions happen because nobody inventories what the
 - **SFX must not read as a different action:** BAM reads as shooting — a kart crash is CRASH. Squeaks vibrate the cart, not a spiky wheel. No stray katakana in an English book.
 - **One text system:** square narrator boxes for internal/setup lines, speech bubbles for speech — consistently, every chapter. Doubled competing lines are one line, chosen.
 - **Never repeat staging:** same characters/situation means new angle, zoom, or perspective each panel. A beat already shown (tire marks, ground fire, son spaghetti) is not shown again.
+- **Review methodology:** visual defect claims require full-page high-resolution renders viewed individually. Thumbnail/contact-sheet scans produce false flags (floating parts, model regressions) and miss real issues (dropped jokes, speaker attribution, zoom). Script/dialogue-layer checks are reliable at any scale; visual claims are not.
