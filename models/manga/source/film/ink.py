@@ -244,7 +244,7 @@ def ink(pid,save=True):
     if fur.any(): I&=~(cv2.erode(fur.astype(np.uint8),np.ones((5,5)))>0); I|=line((dl>.035)&fur,.8*lw,.42)
     # where it is black, lines turn white so shapes still read
     dark=cov>=.97; dk=cv2.erode(dark.astype(np.uint8),np.ones((7,7)))>0; wl=line((depth|(ido>0)|crease)&~pasta,WHITE[0],WHITE[1])&dk&~sky; I&=~dk
-    if BOOK=='15': wl&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((5,5)))>0)
+    if BOOK=='15' or (BOOK in('17','18') and SC==1): wl&=~(cv2.dilate(M('PkInk').astype(np.uint8),np.ones((5,5)))>0)
     if not p.get('wl',1): wl[:]=False
     if p.get('felt'): cov=np.where(M('Felt')&~dark,.02,cov)      # a white hat against a grey wall
     K=screen(H,W,cov,p.get('pitch',7)*2); K=np.where(dark,1,K); K=np.where(cov<=.01,0,K); K=np.where(I,1,K); K=np.where(wl,0,K)

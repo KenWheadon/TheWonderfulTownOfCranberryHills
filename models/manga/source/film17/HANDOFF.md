@@ -2,7 +2,7 @@
 
 The second chapter of the closing arc of Volume 3: the grocery shopping. The number is not final.
 
-**Rough pages, drawn again to Ken's notes of December 31, 2026, three times. The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, drawn again to Ken's notes of December 31, 2026, three times. Finished at 300 dpi on January 1, 2027: the pages are in [`pages/shelf-life`](../../pages/shelf-life), the inked panels in [`print-art/chapter-17`](../../print-art/chapter-17).**
 
 Ken's story in his own words is in [VOLUME-3.md](../../VOLUME-3.md).
 
