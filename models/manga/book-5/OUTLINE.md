@@ -12,3 +12,5 @@ Where did his powers — the gun — come from? Shrimp tracks down the garage sa
 4. **Tracking down Dad** — Shrimp has to track down his dad but hits lots of hassle on the way. He enlists Mr. Finley (fish-headed businessman) for his business-world knowledge. They keep getting pulled off track by all the crime in business.
 5. **Business crime chaos** — another chapter of it. The frog gang might be the most honest businessmen. The Boss mentions he encountered one other shrimp who used a gun to spaghetti, years ago.
 6. **Melikoi's mother** — tracking down that person: it is Melikoi's mother, but it is another goose chase. She just used a toy gun and her eye lasers, did not want people tracking it back to her. She pretended to use a gun because when she was younger there was the great shrimp Robin Hood, masked, who really did use a gun to spaghetti the evil. She shows the old newspapers. The masked figure's gun was real, not eyes.
+
+Worked out chapter by chapter, as a draft: [MAP.md](MAP.md).
