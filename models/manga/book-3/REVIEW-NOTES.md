@@ -421,3 +421,7 @@ Page references are the printed page numbers in the updated rough book (234 page
 - BANG bullet alignment fixed. "Spaghettied again." (The again stays.)
 - Both "Uh oh." Shrimp: "I spaghettied the neighbor's son. Again." Burnt roast. Salandra: "And you burnt the roast. What are we going to do?" Shrimp: "I'll take care of it." Remove the son-spaghetti panel — it gives away the joke.
 - Chief walking up the entranceway, full bottom panel. "Something smells great." "Wow, I love this big fluffy rug." Halfway through the meal, Chief: "The spaghetti tastes different. What is it?" "Oh, it's local." "Is this our neighbor's kid?" Everything else: good.
+
+## Correction — dictated affirmations are not dialogue
+
+Ken's spoken "yeah" while dictating notes is thinking aloud, not a line. Audited round-3 chapters 13–16: the only offenders are in Shell Game round 3. Fix: "Oh yeah, he's loading bullets" becomes "Oh, he's loading bullets"; "Yeah, I just bought them on the way here" becomes "I just bought them on the way here."

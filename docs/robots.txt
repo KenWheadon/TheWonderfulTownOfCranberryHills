@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kenwheadon.github.io/TheWonderfulTownOfCranberryHills/docs/sitemap.xml

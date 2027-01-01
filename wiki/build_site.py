@@ -43,8 +43,45 @@ KEEP = {
 }
 
 
+# Shrimp Detective manga / graphic novels: books and cases, for the case
+# files window, the noscript page and search engines.
+MANGA = {
+    "series": "Shrimp Detective",
+    "blurb": ("Shrimp Detective is Ken Wheadon's manga and graphic novel series "
+              "set in Cranberry Hills. Shrimp solves every crime by shooting "
+              "the suspect with a revolver that turns them into spaghetti. "
+              "His wife Salandra would like him to stop shooting the groceries."),
+    "books": [
+        {"volume": 1, "title": "Everything Is a Crime", "cases": [1, 2, 3, 4, 5, 6]},
+        {"volume": 2, "title": "There's Been a Complaint", "cases": [7, 8, 9, 10, 11, 12]},
+        {"volume": 3, "title": "Volume 3", "cases": [13, 14, 15, 16, 17, 18]},
+    ],
+    "cases": [
+        {"number": 1, "title": "Al Dente", "pdf": "models/manga/al-dente-chapter-1.pdf"},
+        {"number": 2, "title": "The Cut", "pdf": "models/manga/the-cut-chapter-2.pdf"},
+        {"number": 3, "title": "Finger Food", "pdf": "models/manga/finger-food-chapter-3.pdf"},
+        {"number": 4, "title": "Angel Hair", "pdf": "models/manga/angel-hair-chapter-4.pdf"},
+        {"number": 5, "title": "Served Cold", "pdf": "models/manga/served-cold-chapter-5.pdf"},
+        {"number": 6, "title": "Second Opinion", "pdf": "models/manga/second-opinion-chapter-6.pdf"},
+        {"number": 7, "title": "Noise Complaint", "pdf": "models/manga/noise-complaint-chapter-7.pdf"},
+        {"number": 8, "title": "Root Cause", "pdf": "models/manga/root-cause-chapter-8.pdf"},
+        {"number": 9, "title": "Market Price", "pdf": "models/manga/market-price-chapter-9-rough.pdf"},
+        {"number": 10, "title": "Crime of Fashion", "pdf": "models/manga/crime-of-fashion-chapter-10-rough.pdf"},
+        {"number": 11, "title": "Joy Ride", "pdf": "models/manga/joy-ride-chapter-11-rough.pdf"},
+        {"number": 12, "title": "Bench Warrant", "pdf": "models/manga/bench-warrant-chapter-12-rough.pdf"},
+        {"number": 13, "title": "Smoking Gun", "pdf": "models/manga/smoking-gun-chapter-13-rough.pdf"},
+        {"number": 14, "title": "Shell Game", "pdf": "models/manga/shell-game-chapter-14-rough.pdf"},
+        {"number": 15, "title": "Tunnel Vision", "pdf": "models/manga/tunnel-vision-chapter-15-rough.pdf"},
+        {"number": 16, "title": "Cleaning House", "pdf": "models/manga/cleaning-house-chapter-16-rough.pdf"},
+        {"number": 17, "title": "Shelf Life", "pdf": "models/manga/shelf-life-chapter-17-rough.pdf"},
+        {"number": 18, "title": "House Arrest", "pdf": "models/manga/house-arrest-chapter-18-rough.pdf"},
+    ],
+}
+
+
 def main():
     data = json.loads(WIKI.read_text(encoding="utf-8"))
+    data["manga"] = MANGA
     (OUT / "thumbs").mkdir(parents=True, exist_ok=True)
     by_video = {p.stem.split("-", 1)[1]: p for p in THUMBS.glob("*.jpg") if "-" in p.stem}
 
@@ -110,9 +147,10 @@ def main():
                 OUT / "share.jpg", "JPEG", quality=85, optimize=True)
 
     site = "https://kenwheadon.github.io/TheWonderfulTownOfCranberryHills/docs/"
-    desc = ("Episode guide and citizen registry for The Wonderful Town of "
-            "Cranberry Hills, Ken Wheadon's absurd 3D-animated YouTube Shorts "
-            "series. Shrimp Detective, Sushi Man, Mr. Finley and 80+ more residents.")
+    desc = ("Episode guide, citizen registry and Shrimp Detective manga case "
+            "files for The Wonderful Town of Cranberry Hills, Ken Wheadon's "
+            "absurd 3D-animated YouTube Shorts series and graphic novels. "
+            "Shrimp Detective, Salandra, Sushi Man, Mr. Finley and 100+ residents.")
     jsonld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -125,6 +163,15 @@ def main():
              "numberOfEpisodes": len(data["episodes"]),
              "sameAs": ["https://youtube.com/playlist?list=PLNmQumVO6xuE",
                         "https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills"]},
+            {"@type": "BookSeries", "name": "Shrimp Detective",
+             "description": MANGA["blurb"], "url": site + "#shrimp-detective",
+             "author": {"@type": "Person", "name": "Ken Wheadon"},
+             "genre": ["Manga", "Graphic novel", "Comedy", "Detective fiction"],
+             "hasPart": [{"@type": "Book", "position": b["volume"],
+                          "name": f"Shrimp Detective Volume {b['volume']}: {b['title']}",
+                          "author": {"@type": "Person", "name": "Ken Wheadon"},
+                          "isPartOf": {"@type": "BookSeries", "name": "Shrimp Detective"}}
+                         for b in MANGA["books"]]},
         ],
     }
     esc = html_lib.escape
@@ -138,7 +185,16 @@ def main():
     noscript += [f'<li><a href="{esc(e["url"], quote=True)}">'
                  f'{e["number"]}. {esc(e["title"])}</a> — {esc(e.get("summary", "")[:200])}</li>'
                  for e in eps]
-    noscript.append("</ol><h2>Citizens</h2><p>" +
+    repo = "https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/main/"
+    noscript.append("</ol><h2 id=\"shrimp-detective\">Shrimp Detective manga</h2><p>" +
+                    esc(MANGA["blurb"]) + "</p>")
+    for b in MANGA["books"]:
+        noscript.append(f"<h3>Shrimp Detective Volume {b['volume']}: {esc(b['title'])}</h3><ol>")
+        noscript += [f'<li>Case {c["number"]}: <a href="{repo}{esc(c["pdf"], quote=True)}">'
+                     f'{esc(c["title"])}</a></li>'
+                     for c in MANGA["cases"] if c["number"] in b["cases"]]
+        noscript.append("</ol>")
+    noscript.append("<h2>Citizens</h2><p>" +
                     ", ".join(esc(c["name"]) for c in
                               sorted(data["characters"], key=lambda c: c["name"])) +
                     "</p></main></noscript>")
@@ -151,6 +207,14 @@ def main():
             .replace("<!--NOSCRIPT-->", "\n".join(noscript)))
     (OUT / "index.html").write_text(html, encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"<url><loc>{site}</loc></url>\n"
+        f"<url><loc>{site}#shrimp-detective</loc></url>\n"
+        "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {site}sitemap.xml\n", encoding="utf-8")
     print(f"docs/index.html: {len(data['characters'])} citizens, "
           f"{len(data['episodes'])} episodes, {sum('thumb' in e for e in data['episodes'])} thumbnails, "
           f"{sum('pic' in c for c in data['characters'])} portraits, "
