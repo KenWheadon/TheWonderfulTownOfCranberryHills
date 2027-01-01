@@ -47,4 +47,10 @@ Done January 1, 2027. The book takes the pages from [shelf-life-chapter-17-rough
 
 - The case report and the man with the cart on the residents page are cut from the new pages 33 and 31 (`17/33`, `17/31` in `book-3/build/pages.py`). If either page is drawn again, look at those two crops. `plain=` in the case report paints over the tail of the balloon.
 - BYUU is off the noises pages.
-- The number of shots he fires in the chapter is the same, eighteen.
+- The number of shots he fires in the chapter is twenty-four since Ken's print review: seven go into the man with the cart, not one.
+
+## Ken's print review, January 1, 2027
+
+- Items 14 and 15, and the caption of page 29 (item 13), are in: pages 29, 34, 35 and 39 are new, the other 36 are the files they were.
+- He has broken down before he shoots: `BROKE` and the face `broken`, and `weep()` puts a tear under each of his eyes. He loads seven, and page 35 has seven BANGs and seven red lines (`SEVEN`), all into the man.
+- The unicorn cries only on the side we see: one tear far away, three close up, none touching.
