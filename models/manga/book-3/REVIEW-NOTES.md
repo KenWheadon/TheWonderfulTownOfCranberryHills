@@ -455,23 +455,7 @@ Ken's spoken "yeah" while dictating notes is thinking aloud, not a line. Audited
 
 All T1–T83 items verified present in the round-3 sections above. Clarifications: eyedrops bottle consistency is chapter-local, not a standing concern (T19); no duplicate character models anywhere in the book, not only Tunnel Vision (T48).
 
-## Round 4 — big issues only (pre-print check, Ken-approved 2026-12-31)
 
-Ken wants a print version next and will review the physical copy. Fix these major issues first; tiny things wait.
+## Round 4 — retracted (Ken checked 2026-12-31)
 
-### Systemic: the revolver model
-- Cylinder floats detached from the frame with no swing-out arm/central axis in close-ups: Smoking Gun pp. 15, 29, 35; Shell Game p. 62 (chamber count also wrong, not seven, on the page readers count; stray katakana beside it); Shelf Life p. 158 shows six chambers while p. 173 correctly shows seven.
-- Shell Game pp. 58, 64: Shrimp holds a short pistol, not his long revolver, collapsing the frogs'-gun-is-different distinction.
-- House Arrest pp. 212–213: climax gun retrieval unreadable (rectangle-on-a-stick in cookie jar, thin sliver, cookie-on-gun illegible); same broken tiny model in jar pp. 193/197/202.
-- Fix the revolver model once (cylinder attached on central axis, seven chambers, long barrel), re-render those pages everywhere.
-
-### Chapter flags
-- Smoking Gun pp. 22–23: shooting direction reverses — aims left at crab lineup, then full-page BANG×4 aims right into building front, no crabs/Finley in frame. P. 20 top panel unreadable (upside-down kart fragment, disembodied Finley).
-- Shell Game finale pp. 69–70: Shrimp pale pink with one-big-eye/moustache face (model regression); only two frog heaps on table, script says four.
-- Tunnel Vision p. 86: Boss's sword floats detached above table, bubble tail points at empty space. P. 92: Cheeto Clown fully occluded behind Shrimp, four of five passengers visible. P. 104: top quarter dead halftone, reads as crop error.
-- Shelf Life pp. 159–160: 7 BANGs but only 5 red lines each page.
-- House Arrest: stray katakana SFX pp. 197/212/213; p. 197 robber seated on sill rather than crawling, second robber missing; p. 181 recap white not black, red line overshoots through pile, 4 BANGs/1 line.
-- Cleaning House: no big issues.
-
-### Print state (from TODO.md)
-Pages are rough 130 dpi; 300 dpi print render still to do. No cover wrap, no bonus comic chosen, "House husband" subtitle draft, copyright year to check.
+A thumbnail-scale pre-print scan flagged supposed big issues (floating cylinder, pistol, shooting direction, Shell finale model/frog heaps). Ken reviewed the actual pages: cylinder does not float, pistol fine, direction fine, finale fine. Those flags were misreads and are retracted — do not act on them. Ken is reviewing the remaining pages himself and will dictate any real issues. Print state unchanged: 300 dpi render, cover wrap, bonus comic, subtitle, copyright year still to do.
