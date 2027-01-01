@@ -6,7 +6,7 @@ import film as F
 from shots import SHOTS
 from panels import PANELS
 import panels; D2=getattr(panels,'DRAFT2',False)      # chapters redrawn with melt.py and spag.py
-SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; D=os.path.expanduser(f'~/w/art{BOOK}/' if SC==1 else f'~/w/rough{BOOK}/'); os.makedirs(D,exist_ok=True); BY={s['id']:s for s in SHOTS}
+SC=float(os.environ.get('SC','1')); BOOK=os.path.basename(os.path.dirname(os.path.abspath(__file__)))[4:]; D=os.path.expanduser(f'~/w/art{BOOK}/' if SC==1 else f'~/w/rough{BOOK}/'); os.makedirs(D,exist_ok=True); BY={s['id']:s for s in SHOTS}; BOOK='15' if BOOK=='fl' else BOOK      # Floppy Business is drawn like chapter 15
 def merge(a,b):
     for k,v in b.items():
         if isinstance(v,dict) and isinstance(a.get(k),dict): merge(a[k],v)

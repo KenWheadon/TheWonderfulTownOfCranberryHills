@@ -2,7 +2,7 @@
 
 Thirty seconds in a shop that sells nothing but tracksuits. The Tracksuit Crab does the selling. His business partner, Dry Eye Eel, eats the free gummy bears, which come through a hole in the wall from the Gummy Bear Emporium next door.
 
-Made for Shrimp Detective Volume 3. **Volume 3 has no cover yet**, so the book in the last picture wears the draft title page of the [rough book](../../manga/VOLUME-3.md). The storyboard was approved on Jan 1, 2027. How to make the next one: [the commercial guide](../../../COMMERCIAL-GUIDE.md).
+Made for Shrimp Detective Volume 3. The book in the last picture wears the real [cover of Volume 3](../../manga/book-3/cover/). The storyboard was approved on Jan 1, 2027. How to make the next one: [the commercial guide](../../../COMMERCIAL-GUIDE.md).
 
 Watch it here: [tracksuit-suits-commercial.mp4](tracksuit-suits-commercial.mp4), 0:30, 1280x720. It is not published yet.
 
@@ -47,4 +47,4 @@ The crab and the eel are both `bm_lewis`, 2.5 and 1.3 semitones down, as in thei
 
 ## Credits
 
-Nobody in it moves by motion capture, so the last picture has no credit line. The words on the picture are set in Luckiest Guy (Apache 2.0, [licence](../../licenses/font-luckiestguy-Apache-2.0.txt)). `film/cover-3.png` is the draft title page of Volume 3, which is all rights reserved like the book. Everything else is in [CREDITS.md](../../CREDITS.md).
+Nobody in it moves by motion capture, so the last picture has no credit line. The words on the picture are set in Luckiest Guy (Apache 2.0, [licence](../../licenses/font-luckiestguy-Apache-2.0.txt)). `film/cover-3.png` is the front of the cover of Volume 3, which is all rights reserved like the book. Everything else is in [CREDITS.md](../../CREDITS.md).

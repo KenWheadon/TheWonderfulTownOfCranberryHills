@@ -97,7 +97,7 @@ def sit(t,s,G_,P):
     for S_ in('Left','Right'): r=Matrix.Rotation(math.radians(-82),3,'X'); s._turn(G_,P,S_+'UpLeg',r); s._turn(G_,P,S_+'Leg',r.inverted())
 # ------------------------------------------------------------------ the book
 def book(at,yaw=.16,back=-.06,s=1.):
-    """Volume 3. The cover is not settled: film/cover-3.png is the draft title page of the rough book"""
+    """Volume 3. film/cover-3.png is the front of its cover"""
     m=bpy.data.materials.new('Cover'); m.use_nodes=True; t=m.node_tree; p=t.nodes['Principled BSDF']; i=t.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(HERE+'/cover-3.png'); t.links.new(i.outputs[0],p.inputs['Base Color']); p.inputs['Roughness'].default_value=.45; p.inputs['Coat Weight'].default_value=.2; p.inputs['Coat Roughness'].default_value=.3
     w,h,d=.556,.80,.047; b=box((-w/2,0.001,0),(w/2,d,h),M_('Pages',(.90,.88,.82),.8),'book',.002); me=bpy.data.meshes.new('cover'); me.from_pydata([(-w/2,0,0),(w/2,0,0),(w/2,0,h),(-w/2,0,h)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[k],'uv',q) for k,q in enumerate(((0,0),(1,0),(1,1),(0,1)))]; me.materials.append(m); c=link(bpy.data.objects.new('cover',me)); bk=box((-w/2,d,0),(w/2,d+.002,h),M_('CoverBack',(.02,.02,.02),.45),'bookback'); M=Tr(at)@R_(yaw,'Z')@R_(back,'X')@Matrix.Scale(s,4)
     for o in(b,c,bk): o.matrix_world=M

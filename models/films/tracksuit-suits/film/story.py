@@ -38,5 +38,5 @@ for n,(s,i,t) in enumerate(P):
     L=textwrap.wrap(what,60); 
     if len(L)>4-k: print('LONG',s['id'],i,len(L),k)
     for l in L: d.text((x,yy),l,font=f('Regular',25),fill=(70,66,62)); yy+=31
-d.text((M,im.height-58),"The book cover is a stand-in: Volume 3's draft title page. The real cover isn't settled yet.",font=f('Medium',25),fill=(80,76,72))
+im=im.crop((0,0,im.width,im.height-60))
 im.save(sys.argv[1],quality=90); print(AD,im.size,round(TOTAL,1))

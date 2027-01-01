@@ -66,7 +66,7 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 
 ## Commercials
 
-12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the next three with Volume 2, the others with Volume 3. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
+12 to 20 second advertisements for the businesses in Shrimp Detective Volume 1. Each ends with Shrimp Detective and the book: the first three with Volume 1, the next three with Volume 2, the rest with Volume 3. How to make one: [the commercial guide](../../COMMERCIAL-GUIDE.md).
 
 | Film | Shots | Length | Business | Story | How Shrimp Detective comes in |
 |---|---|---|---|---|---|
@@ -79,7 +79,9 @@ In the order they were made. Each folder holds the code, voice recordings, word 
 | [Melikoi, Also a Detective](melikoi-also-a-detective/) | 9 | 0:22 | Melikoi, also a detective | Melikoi solves every case the same day, because he did it, with his eye beams. For Volume 3. Approved, not published yet, with the video in the folder. | He is the statue in Melikoi's shrine to him, from the first shot |
 | [Doreen's Diner](doreens-diner/) | 11 | 0:21 | Doreen's Diner | A waitress sells fresh honey out of her own beehive, bees included, and very slow service. For Volume 3. Approved, not published yet, with the video in the folder. | He is the customer the camera flies past, waiting so long that he has cobwebs. This time he is the spaghetti: the cook is Melikoi |
 | [Sole Mates Shoes](sole-mates-shoes/) | 9 | 0:21 | Sole Mates Shoes | A salesman in tears sells single shoes and finds you the stranger who has the other one. For Volume 3. Approved, not published yet, with the video in the folder. | He is the prize behind a game show curtain, with Melikoi behind the other |
-| [Tracksuit Suits](tracksuit-suits/) | 11 | 0:30 | Tracksuit Suits, not in Volume 1 | The Tracksuit Crab and Dry Eye Eel sell tracksuits and eat the free gummy bears, which come through a hole in the wall. For Volume 3. Storyboard approved, not published yet, with the video in the folder. | He is the middle mannequin, in a beige tracksuit, in every shot of the shop |
+| [Gummy Bear Emporium](gummy-bear-emporium/) | 9 | 0:23 | Gummy Bear Emporium, next door to Tracksuit Suits | A guy sells gummy bears while the Tracksuit Crab and Dry Eye Eel empty his shelves through a hole in the wall. For Volume 3. Approved, not published yet, with the video in the folder. | He is the next customer in line, behind Granny, with a dollar. He shoots the victim, and the thieves get away with it |
+| [Tracksuit Suits](tracksuit-suits/) | 11 | 0:30 | Tracksuit Suits, next door to the Gummy Bear Emporium | The Tracksuit Crab and Dry Eye Eel sell tracksuits and eat the free gummy bears, which come through a hole in the wall. For Volume 3. Storyboard approved, not published yet, with the video in the folder. | He is the middle mannequin, in a beige tracksuit, in every shot of the shop |
+| [Bass, Pike & Roe](bass-pike-and-roe/) | 8 | 0:20 | Bass, Pike & Roe | Mr. Finley's firm, the paperwork people. He is on fire, so your paperwork is gone by five, and your divorce papers, and the small print on your screen. For Volume 3. Approved, not published yet, with the video in the folder. | He is the next client, behind a folder marked EVIDENCE from the second shot, until Mr. Finley takes hold of it |
 
 ## Avatar films
 
@@ -108,3 +110,4 @@ These 18 use other bodies and other voices than the films above, and their own s
 | [Fresh Pasta](fresh-pasta/) | 26 | 1:26 |  | Melikoi at seven, on picture day, with one rule: don't stare. The photographer keeps telling him to look at the camera. He gets him to close his eyes instead, until the flash goes off. His mom has the same eyes. First draft. |
 | [I Saw That](i-saw-that/) | 24 | 1:20 |  | Eye Witness orders a pizza at Tony's, where he can see the kitchen. The cook spits on it. "I saw that!" So he makes it again, worse each time, until he has Eye Witness face the window. Approved as is, not on the playlist yet. |
 | [Lunch Run](lunch-run/) | 19 | 0:51 |  | Pig Man wants a sandwich that is only on sale today, so he collects one at full speed on his tandem: two rugs, a manhole lid and a duck. Then he finds out what the ham is. Not published yet, with the video in the folder. |
+| [One Bomb](one-bomb/) | 29 | 1:40 |  | A man has one bomb left and a whole burning street begging him to use it on them. He sings about it, in front of a shop called BOMBS. Approved as is, not published yet, with the video in the folder. A review of why it works is [still to do](one-bomb/README.md#to-do-later). |

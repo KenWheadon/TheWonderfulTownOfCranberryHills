@@ -17,4 +17,5 @@ export AVATAR_WS=/full/path/to/workspace/blind-spot
 - The mouths: keep `mouth` and `open` at 0 while somebody speaks. A fixed value there hides the lip movement.
 - `vo_trk.py KOKORO_DIR [lines]`: the crab and the eel. Shrimp Detective's line is ElevenLabs.
 - From the workspace folder: `film/b.sh trk S03 S06:1.2` stills; `film/strip3.sh trk S05` movement; `film/hd.sh trk S01 S02` the real render; `AD=trk python film/mix3.py out/trk/mix.wav` sound; `AD=trk film/join3.sh tracksuit-suits-commercial` the film and a phone copy; `AD=trk python film/story.py OUT.jpg` the storyboard.
+- `cover-3.png` is the front of Volume 3's approved cover, cut from its preview. The five earlier Volume 3 commercials still have the draft title page there.
 - A picture takes about 19 s on four slow processor cores, and three shots at once are no faster per picture than one: about 3 hours for the film.
