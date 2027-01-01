@@ -36,15 +36,23 @@ All of Ken's round 3 notes are in, at rough size. What came new with them:
 - The dots in the striped wallpaper are half as dark as in round 2, on every page of the chapter.
 - Page 9 lost the surprised panel, page 13 has four panels now, and page 26 lost the heap with the tie. 32 pages as before, four shots as before.
 
+## Print review (January 1, 2027)
+
+Items 8 to 13 of [Ken's print review](../../book-3/REVIEW-NOTES.md) are in, at rough size, on pages 10, 11, 19, 21, 25 and 26. 32 pages and four shots as before.
+
+- Page 10: the gun goes into the jar in a close-up of his hand. `jarhand()` aims for the middle of the jar (`JB`). The jar there is turned so that its label faces the camera. His sweat drops went, because his face is not in the picture.
+- Page 25: Salandra says "And you burnt the roast." from outside the picture, over the roast.
+- Item 13 was already right here, on page 14. The line it means is in Shelf Life.
+
 ## How it is built
 
 1. Build `~/w` as in [chapter 14](../film14/HANDOFF.md#how-it-is-built), but as `~/w/film16/`, with `park.py` from `film13`.
-2. The boy: `setup_avatar_film.py wanted --to ~/av/wanted`, then run `avatars/bake_kid.py` with `PYTHONPATH=film13/avatars`. It writes `~/w/av16/kid.blend`, which is not in the repository.
+2. The boy: `setup_avatar_film.py wanted --to ~/av/wanted`, then run `avatars/bake_kid.py` (the setup stops at its voices without Kokoro; the boy bakes all the same) with `PYTHONPATH=film13/avatars`. It writes `~/w/av16/kid.blend`, which is not in the repository.
 3. `cd ~/w; SC=.4 bash film16/render.sh 1a 1b` draws and inks roughs, `SC=.4 python film16/page.py 01` letters a page. Without `SC` it is full size.
 
 ## Rules of this chapter
 
 - In the house he is on the left and what he shoots is on the right. In the kitchen and the yard he is on the right and the boy on the left.
 - From page 5 to the last: no hat, and a plain red apron over the trench coat. On pages 1 to 4 he has no apron yet and his hat in his hand.
-- `trim.FIRST['16']` is 107 for now. Change it when the chapters before it are settled. It must stay odd.
+- `trim.FIRST['16']` is 109 for now. Change it when the chapters before it are settled. It must stay odd.
 - His head and Salandra's are solid red with white lights, also in close-ups. That is `rhi` in `ink.py`, for chapters 16, 17 and 18.

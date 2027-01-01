@@ -38,6 +38,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Dylan and Brenda, restaurant crew | `staff.dylan()`, `staff.brenda()` | nugget |
 | Pancake Man | `pancakeman.py`, class `Stack` | short-stack; with a coffee, floating or upside down, `pancake()` in `mortgage_acts.py`, an-arm-and-a-leg |
 | Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg; one arm or leg that moves by itself `deal.Limb`, off-the-table |
+| Bernard, who owns the restaurant Chez Bernard; his waiter is from duck-machine | `bern.bernard()`, `bern.waiter()` in [`manga/source/filmfl`](manga/source/filmfl/bern.py) | the manga's Floppy Business |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
 | The delivery man, brown uniform, PRONTO on his chest, a clipboard | `house.delivery()`, `house.clipboard()`, `house.pillow()` | housewarming |
 | Spaghetti Hands | `paws.man()`, hands `paws.Paw` | finger-food, mess-him-up |
@@ -46,7 +47,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Rug Exchange salesman, plaid suit and loose hairpiece | `rugs.MAKE['r']`, hairpiece `rugs.toupee()` | rug-exchange |
 | Doctor, surgeon, psychiatrist, rocket scientist, hot dog vendor | `opinion.py` | second-opinion |
 | The noisy man and his one-man band | `noise.noisy()`, `noise.Band` | noise-complaint |
-| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud, both in silence: he never speaks (Creator); the woman with chips in time-out, where they go soggy |
+| Bongo player, woman with chips, librarian, mime, man who looks loud, man in the loud shirt, man with a baguette, man with the elbows of a drummer | `noise.py`, by letter in `noise.MAKE` | noise-complaint; the mime dances in shrimp-dance and sings a duet in say-it-out-loud, both in silence: he never speaks (Creator); the woman with chips in time-out, where they go soggy; the man in the loud shirt sells gummy bears in gummy-bear-emporium |
 | Two police officers | `noise.hecop()`, `uniform.cop()` | noise-complaint, dancing in farty-boys and farty-boys-promo, singing in please-hold; i-dont-know |
 | Two more police officers, and a burglar with one very good note | `place.third()`, `place.big()`, `place.burglar()` | please-hold, i-dont-know |
 | Juggernaut, a chinchilla the size of a wardrobe, with a red handbag. Her fur takes spaghetti shots and there is always more of it | `jugg.juggernaut(spots=...)`, eyelids `jugg.lids()`, handbag `jugg.bag()` | i-dont-know |
@@ -97,6 +98,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | FBI agents | `crew.py` | the-bowl |
 | Businessman, foodie, trucker in the diner | `cust.py` | business-meh |
 | The Sole Mates salesman, in pink and in tears | `v3.seller()` | sole-mates-shoes |
+| A guy, who sells gummy bears: the man in the loud shirt with a name tag that says A GUY | `gum.guy()` | gummy-bear-emporium |
+| The Tracksuit Crab and Dry Eye Eel, alive in a film kit scene, and their arms alone, as long as needed | `crab.Crab`, `dryeel.make()` with the folder `dry/`, `gum.Arm` | gummy-bear-emporium |
 | Officers, guards, mall cop | `uniform.py` | business-meh |
 
 ## In the avatar films

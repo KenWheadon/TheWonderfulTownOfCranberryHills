@@ -1,6 +1,6 @@
 # Chapter 15, TUNNEL VISION (Volume 3, chapter 3): hand-off
 
-**State:** drawn again on December 31, 2026, to the third round of [Ken's notes](../../book-3/REVIEW-NOTES.md), 36 pages with the cover: [the rough PDF](../../tunnel-vision-chapter-15-rough.pdf). Do not start the 300 dpi render until Ken asks for it.
+**State:** drawn again on December 31, 2026, to the third round of [Ken's notes](../../book-3/REVIEW-NOTES.md), and again on January 1, 2027, to his print review (items 1 to 7), 38 pages with the cover: [the rough PDF](../../tunnel-vision-chapter-15-rough.pdf). Do not start the 300 dpi render until Ken asks for it.
 
 The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was added to it is at the top of [SCRIPT.md](SCRIPT.md).
 
@@ -25,13 +25,15 @@ The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was
 - **A reflection** is a real mirrored copy of him behind the window: `inside(..., refl=1)` with `hole=` for the window whose black pane has to go. The copy is person `r`, so a camera can go round its face. Windows are counted from the left; 4 is the one left of the middle.
 - `rim=('b0','s')` in a panel gives those people a white edge, which black clothes need in a black tunnel.
 - The long seat is `seat2`.
-- The window he shot (page 21) has one round hole with a rim of spaghetti in every picture after it: `hit()` from inside, `outhole()` from outside. The heap of the inspector keeps the **black cap** and the Cyclops his **white cane**: chapter 16 shows both heaps on its page 3.
+- The window he shot (page 23) has one round hole with a rim of spaghetti in every picture after it: `hit()` from inside, `outhole()` from outside. The heap of the inspector keeps the **black cap** and the Cyclops his **white cane**: chapter 16 shows both heaps on its page 3.
 - `book-3/build/book_panels.py` uses `walk`, `bag`, `cane`, `sack` and the flames of this folder. Render `welcome` and `husband` once after a change to them.
 - `KEY` in `panels.py` is a lamp for close-ups at the end of the platform, where he is otherwise in the dark.
 - The five passengers sit where `SEATS` in `scenes.py` puts them: `five(off=)` leaves out the ones who are up. He never smiles.
 - His gun is the shared seven-shot one, `../film/revolver.py`.
 - In `H()` and `wh()` the direction of a hand and its palm follow the body (out, forward, up); only the place in `wh()` is in the world.
 - `inside()` in `../film/page.py` keeps every balloon, caption and sound of this chapter within its own panel. `flash(stop=)` ends the line of a shot at what it hits.
-- He fires seven times: once at the manhole, four at his reflection, once at the inspector, and once where we only hear it. The tally in `book-3/build/pages.py` counts them.
+- He fires seven times: once at the manhole (a miss, the line goes over Mr. Finley), four at his reflection, once at the inspector, and once where we only hear it. The tally in `book-3/build/pages.py` counts them.
+- The coat joke (pages 13 to 16) needs its four pages: Shh, more stealing, more pastrami, the coat comes off and stays on the floor. Ken asked for it not to be squeezed again.
+- `NOS_()` and `munch()` in `panels.py` are the close-ups of the five who say No (page 25).
 - Page numbers start at `FIRST['15']` in `trim.py`.
 - His coat is white and his hat grey, as in every other chapter. Both are rules for `BOOK=='15'` in `ink.py`.
