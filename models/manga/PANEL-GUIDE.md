@@ -145,3 +145,13 @@ Redraws start from notes; regressions happen because nobody inventories what the
 4. **Character sheets:** one sheet per recurring character — model views, identifiers, proportions, signature props, expression range (including what they never do), voice lines. Volume 3 cast: [CHARACTER-SHEETS.md](CHARACTER-SHEETS.md); wider town to follow.
 - **Never show the joke before it lands:** no surprised-reaction panel before the BANG, no picture of the spaghetti son before the dinner reveal. Prop continuity carries causality — gun in and out of the cookie jar, vacuum part still in hand when it becomes spaghetti. Falls obey direction: a thing bumped from the right tilts and falls left.
 - **Dictation hygiene:** the creator's spoken affirmations ("yeah") while giving notes are thinking aloud, never dialogue. Only clearly quoted lines go in bubbles.
+
+## More Volume 3 lessons — design it right first time
+
+- **Caption reading order:** time captions ("The next day," "That evening") go at the top, read first, inside the panel they belong to. A caption at the bottom is read after the joke it sets up.
+- **Intimate beats get over-shoulder cameras:** two people deciding something — over her shoulder to him, over his shoulder to her. Foreground the couple; use the space.
+- **Crop to the character moment:** background is secondary and must not block faces (a list, a sign, a shelf). Dead space and competing halftone/noise are cut or faded (stripes at half opacity); characters use the full panel, never tiny in a big room.
+- **Prop continuity across panels:** the same bottle is shot and spaghettified, not its neighbour; only items actually shot turn; the cart is where spaghetti can land and where hands can grab; window holes, seating, and positions persist. Nobody hovers; thumbs on the correct sides.
+- **SFX must not read as a different action:** BAM reads as shooting — a kart crash is CRASH. Squeaks vibrate the cart, not a spiky wheel. No stray katakana in an English book.
+- **One text system:** square narrator boxes for internal/setup lines, speech bubbles for speech — consistently, every chapter. Doubled competing lines are one line, chosen.
+- **Never repeat staging:** same characters/situation means new angle, zoom, or perspective each panel. A beat already shown (tire marks, ground fire, son spaghetti) is not shown again.
