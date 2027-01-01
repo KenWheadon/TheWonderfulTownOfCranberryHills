@@ -55,14 +55,14 @@ Unit prices are per 100 ml and per 100 g, as in a real store. Ketchup: $4.00 for
 | 26 | SHRIMP: But what about the spaghetti? / TODD, one palm up: We'll make it half off. Just go. / He is walked out. "I was asked to leave. I didn't want the spaghetti anyway." |
 | 27 | The checkout. The same tower, right out of the picture. TODD: That's a lot of spaghetti. / NANA SUPLEX: It was on sale. |
 | 28 | Outside, with the list and no groceries. "Maybe I'm not a husband. / Maybe I'm just a detective in an apron." |
-| 29 | Across the lot, a man with a cart. "And I saw him. / A man with a choice. / His car was right there." |
+| 29 | Across the lot, a man with a cart. "And then I saw him. / A man with a choice. / His car was right there." |
 | 30 | Full page. "But he walked the whole way." |
 | 31 | He pushes the cart into the return. CLANK. / His little hands. / SHRIMP: There's one good man in this town. |
 | 32 | The man turns and walks back towards his car. / A gust of wind, and the carts shake. SQUEAK. / The last cart's wheel, inside the red line. / PLOP. Outside it. |
 | 33 | Full page, his eyes. SHRIMP: That man didn't return his cart. |
-| 34 | GUARD: Sir, it's half a foot. / He loads his gun. CLICK. CLICK. / SHRIMP: That's how it starts. |
-| 35 | Full page, over his shoulder. BANG! All the way across the parking lot. |
+| 34 | He has broken down: bent over, his eyes on the ground. GUARD: Sir, it's half a foot. / He loads all seven. CLICK. seven times. / His face, wide eyes, a tear under each. SHRIMP: That's how it starts. |
+| 35 | Full page, over his shoulder. Seven BANGs, seven red lines, and all seven go into the man on his way to his car. |
 | 36 | The man is spaghetti from head to toe. SHLORP! / He falls down. FLOP. |
 | 37 | A heap of spaghetti in the parking lot. / SHRIMP, walking away: Case closed. |
 | 38 | The doors are open and it is dark inside. CLOP CLOP CLOP. / The unicorn comes out. |
-| 39 | It runs up to the heap. / Close: it cries. |
+| 39 | It runs up to the heap. / Close: it cries, three tears, one under the other. |
