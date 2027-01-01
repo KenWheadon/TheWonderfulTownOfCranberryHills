@@ -42,6 +42,7 @@ FIRST['17']=141    # chapter 17, the grocery shopping, after that one; moves wit
 FIRST['18']=181    # chapter 18, the last of Volume 3 (48 pages); moves with the chapters before it. Must stay odd
 FIRST['19']=5      # chapter 19 opens Volume 4, which numbers its own pages. Must stay odd
 FIRST['20']=45     # chapter 20 (36 pages) follows chapter 19 (40 pages); moves with it. Must stay odd
+FIRST['21']=81     # chapter 21 (36 pages) follows chapter 20 (36 pages); moves with it
 FIRST['fl']=229    # Floppy Business, the bonus comic of Volume 3, after chapter 18; moves with it. Must stay odd
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
