@@ -2,7 +2,7 @@
 
 The last chapter of Volume 3 and of its closing arc. The number is not final.
 
-**Rough pages of the fourth version: Ken's beat sheet, round 2 and round 3 notes of December 31, 2026** ([REVIEW-NOTES.md](../../book-3/REVIEW-NOTES.md), Case 18). No 300 dpi render until Ken asks for it.
+**Rough pages of the fourth version: Ken's beat sheet, round 2 and round 3 notes of December 31, 2026** ([REVIEW-NOTES.md](../../book-3/REVIEW-NOTES.md), Case 18). Finished at 300 dpi on January 1, 2027: the pages are in [`pages/house-arrest`](../../pages/house-arrest), the inked panels in [`print-art/chapter-18`](../../print-art/chapter-18).
 
 ## Done
 
