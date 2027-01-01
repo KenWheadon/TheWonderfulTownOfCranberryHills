@@ -377,3 +377,47 @@ Page references are the printed page numbers in the updated rough book (234 page
 - "But ours isn't" bubble lower, not covering the speaking frog (covering a neighbour is fine). The frogs' gun a different style of revolver, clearly a different gun. Bullet path lines up with the gun. Bullet hitting and flying off: keep. Centre panel page 59: full-size bullet, no compression effect. Plink plink: keep.
 - Handoff: Boss: "You try, Rock Salt." Zoom in on Rock Salt, dramatic BANG BANG, arms fixed. Plink bullets clearly hitting Shrimp's forehead. Click click click in the same dramatic pose, still aiming at Shrimp — not up at the ceiling.
 - "Why isn't he spaghetti?" Dart not sliding outside the panel, Rock Salt centred. "I don't really like spaghetti." Brand-new bullets: love it. "Oh yeah, he's loading bullets." "Yeah, I just bought them on the way here." BANG. "They're just store-bought." BANG. "So it's never the bullets?" "Nope." BANG. "Does that mean it was the gun?" "Hey, half off at a yard sale. Can't say no to that deal." Perfect. Final BANG: super amazing. He grabs the bullets back; the rest is great.
+
+## Standing notes — round 3 (continued)
+
+- **Reloads:** Shrimp reloads off-panel by default. Show a reload only when it matters — counting, an empty gun, a gag. Showing every reload becomes tiresome.
+
+## Case 15: Tunnel Vision — round 3
+
+- "I was waiting for a suspect that kept giving me the slip": keep. "This time I'd be ready." (Not "I'll be ready.")
+- CRASH, not BAM — BAM reads as shooting. The kart arc: zoom on the kart coming out of the doors at an upward angle, Finley going "Woo!", then sliding into the hole. Bottom of page 73: zoom in on Shrimp shooting at Finley in the kart.
+- Page 74: thumbs reversed. Fix the hands.
+- "No one's ever asked where this hole goes before. But now I'm asking."
+- Ladder: closer, side profile, one arm high above his head — convey climbing down. "Where are they going?" zoomed in on the people moving, less tunnel; halftone on people competing with surrounding halftone — reduce.
+- Turnstile: Shrimp farther away, turnstile up ahead, people going through it. "Oh, you just walk through it." COSTS ONE COIN TO ENTER and NOT PAYING IS A CRIME: keep, squiggles keep. Signs farther apart — on page 76 the other sign bumped right, off the panel; the coin sign far left, barely its edge visible.
+- Quiet room, one line only (currently doubled competing text): "Everyone just standing around quietly in a room. There's nothing more suspicious than quiet." People bigger, using the full panel, layout readable; tunnel in background keep.
+- Pages 78–79 compress to one page: top third, looking in, "And there — darkness. The perfect place for crime to hide." Middle third, one panel: "Any crime in there?" "...No." Bottom strip: "Thought I'd check. The trail runs cold." (Remove "Oh good.")
+- Page 80 mind-the-gap: restore the angled shot pointing down at the gap. Layout: see the hole, a sound, the whoosh stops, doors open, "Mind the gap," looking down at it, "I wonder what it did."
+- Same five passengers: nobody hovering — everyone seated on the bench. Use the full page; no tiny characters in dead train-car space.
+- Suspicions / too dark / lots of crimes: keep. The Cyclops's dialogue text is missing — restore what they are saying.
+- Coat removal: another trench coat immediately underneath; removed coat on the ground, no half-halftone stain. Restore the earlier pacing. Never three repeated same stagings — vary angle, zoom, perspective.
+- "But they were doing crime" sequence: make it make sense again.
+- Shell game in background, bigger and clearer, two beats: sword up, "First we cut the deck"; sword down, deck cut, tongue taking the wallet, "Then we take your wallet." Pig and interrupting exchange: keep.
+- Remove the "I wish there was a way for me to see all the crime I know is happening in the darkness" panel — no payoff. Straight from "Interrupting me feels like it should be a crime" to "Oh my goodness" and he sees himself. "Nobody move." "You're good. But not good enough." BANG BANG BANG BANG: keep.
+- Window spaghetti hole consistent (page 94), the circular hole version. Cyclops never says there is no pastrami or nutmeg — out of character. Seating logic consistent with people behind Shrimp when he shoots.
+- No duplicate passengers: five distinct characters — nanny, pig, bread guy, Cyclops, and the Cheeto Clown. The duplicated grandmother model goes.
+- "Me neither. My eyes were shut": keep. Window consistent. Finley in the kart centred in his panel, not at the bottom.
+- "Hey, that's not allowed." Go-kart lane only / "He's still going pretty fast" / no crimes possible in the lane / "Well, he's got me there": keep.
+- Ticket beat restored in full: inspector behind him, "Ticket, please." Shrimp: "I don't have a ticket." Inspector: "That's a crime, sir." Shrimp: "But the sign said no crimes are possible." Inspector: "That's only in the go-kart lane." Shrimp: "Uh oh." BANG. "Sir?" "Interrupting me while I'm on the case is now a crime" — bubble not bleeding between panels.
+- Sitting back down beside the Cyclops lady, bad day / cheer up: keep. Remove the smile on page 105 entirely — Shrimp never smiles like that. "Do you have a distribution license for that?" bubble tail from Shrimp; side-by-side composition, not stacked with his head on her body. "What?" BANG ending: good.
+
+## Case 16: Cleaning House — round 3
+
+- "A small percentage of those I shoot might not be guilty." (Drop "and maybe" — definite.) "But isn't everyone guilty of something?" "Very guilty. But still." Hat, at least for a week: love it. "And kept my gun. You just never know with a house this dirty."
+- Cleans House splash (page 113): zoom in on Shrimp, star of the shot. Cropping generally: character moment over background dead space and noise.
+- Next-day lines: keep. Cookie jar and pistol centred vertically in frame, not bleeding off the bottom with empty space above. Striped background opacity reduced about 50%.
+- "Soon it was quiet" and "Too quiet" both in square narrator boxes, consistent.
+- Vase physics: Shrimp is right of the vase, so it tilts and falls left. Close-up page 115: vase not cut off, Shrimp at the edge of frame where he was. Crash, then straight to BANG — no surprised panel; showing his surprise removes the reader's.
+- "Oh no, that was her mother's": sweat bubble in the second panel; bottom left, gun going back into the cookie jar; right panel carries the difference, no sweat mark needed there. Grabbing the broom, cookie jar with gun in background: "Time to clean up this mess." "Ooh, fluffy rug": love it.
+- "It wasn't long before I noticed somebody following me." "But who was he? What did he want?" "Back off": keep.
+- Page 120 panels below the BANG flipped: holding the spaghetti directly below the BANG; "Dang, more evidence to hide" / "Time to get the broom" layout at the bottom. Top panel: still holding part of the vacuum — that sells the spaghetti in his hand below. Low camera by the spaghetti pile, front of Shrimp, spaghetti in right hand, pistol in left: "Time to get the broom."
+- Fly another 20% smaller. BANG works. Stomp stomp, knock knock: keep. "Cleaned it." "And the rug looks fuller." "Fluffed it."
+- Chief dinner, how hard can it be, roast one hour not one minute more, kid climbing, "What's he doing?": keep.
+- BANG bullet alignment fixed. "Spaghettied again." (The again stays.)
+- Both "Uh oh." Shrimp: "I spaghettied the neighbor's son. Again." Burnt roast. Salandra: "And you burnt the roast. What are we going to do?" Shrimp: "I'll take care of it." Remove the son-spaghetti panel — it gives away the joke.
+- Chief walking up the entranceway, full bottom panel. "Something smells great." "Wow, I love this big fluffy rug." Halfway through the meal, Chief: "The spaghetti tastes different. What is it?" "Oh, it's local." "Is this our neighbor's kid?" Everything else: good.
