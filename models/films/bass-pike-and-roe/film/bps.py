@@ -169,7 +169,7 @@ def s_print(t):
 BANG=3.55;SW=BANG+.04
 FLASH=bpy.data.objects.new('flash',bpy.data.lights.new('flash','POINT'));sc().objects.link(FLASH);FLASH.data.color=(1,.72,.38);FLASH.data.shadow_soft_size=.06;XTRA.append(FLASH)
 def s_evid(t):
-    h=ss(.75,1.55,t);d=ss(1.7,2.2,t);gone=t>2.15;up=ss(2.45,2.80,t);sp=t>=SW;scene(t,mins=59,stacks=0,ashes=1,hero=('evid',t),ev=-.25+.66*h+.9*d,fin=not sp,boss_=False,at=HERO,yaw=HY+(-78-HY)*ss(2.16,2.62,t))
+    h=ss(.75,1.55,t);d=ss(1.7,2.2,t);gone=t>2.15;up=ss(2.45,2.80,t);sp=t>=SW;scene(t,mins=59,stacks=0,ashes=1,hero=('evid',t-1/FPS if BANG<=t<BANG+.04 else t),ev=-.25+.66*h+.9*d,fin=not sp,boss_=False,at=HERO,yaw=HY+(-78-HY)*ss(2.16,2.62,t))
     c=Vector((.77,.17,1.46))
     if gone:EV.hide_render=True
     if not sp:
@@ -180,6 +180,8 @@ def s_evid(t):
         if .7<t<2.2:fx('pfire',c+Vector((0,-.03,.05)),1.1*(1-ss(2.,2.2,t)),None,w=.12)
     else:pile(t-SW,-.18,-.50,.752,.72)
     mz=Vector((.13,.40,1.50))
+    if BANG<=t<BANG+.085:          # at the end of the barrel, wherever the kick has put it
+        g=next(o for o,nm in MV['evid'] if 'revolver' in nm);V_=[g.matrix_world@v.co for v in g.data.vertices];x0=min(v.x for v in V_);E_=[v for v in V_ if v.x<x0+.01];mz=sum(E_,Vector())/len(E_)+Vector((-.05,-.02,0))
     if BANG<=t<BANG+.085:STAR.hide_render=False;STAR.matrix_world=Matrix.Translation(mz)@Matrix.Rotation(t*40,4,'Y')@Matrix.Scale(1.15 if t<BANG+.03 else .8,4);FLASH.hide_render=False;FLASH.location=mz+Vector((-.08,-.1,0));FLASH.data.energy=45 if t<BANG+.03 else 20
     if BANG+.04<t<BANG+.9:fx('smoke',mz,.5*(1-ss(.3,.9,t-BANG)),None)
     if BANG+.03<=t<BANG+.12:fx('spark',Vector((-.22,-.12,1.40)),1,None)
