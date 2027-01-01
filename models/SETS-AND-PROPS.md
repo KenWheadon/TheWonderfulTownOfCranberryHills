@@ -25,6 +25,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Doreen's Diner on karaoke day: a stage with a foil curtain, an amplifier, microphones, spots that take turns, and a karaoke screen whose words light up on the beat | `place.build()`, `place.screen()`, `place.stage()`; `place_n.py` | say-it-out-loud |
 | Doreen's Diner with a line in front of the counter: a pie stand, a wall clock with a second hand, a hanging sign that says PLEASE WAIT YOUR TURN | `place.diner()`, `place.clock()`, `place.pie()`, `place.turn_sign()` | time-out |
 | The shadow dimension: stars for ever, one corner, one chair | `place.shadow()`, `place.chair()` | time-out |
+| Living Records, a record shop: a counter, sleeves of songs nobody can recall, jars on every shelf, a front with a door and a window seen from both sides, and the back room at night with a wall of jars | `place.py`: `B` the shop, `F` its street side, `E` from outside, `N` the back room | living-records |
 | Police station: a desk with five telephones, a cell with a door that swings, a WANTED poster, DAYS SINCE THE LAST SONG | `place.station()` | please-hold |
 | Police station with bars that bend while you watch: her outline, curtains, a bow, or gone; a sign with DAYS, HOURS or MINUTES SINCE THE LAST ESCAPE | `place.station(bars=..., to=..., unit=...)` | i-dont-know |
 | Madame Hem's clothes shop, with less and less in it | `place.shop(gone=...)` | please-hold |
@@ -116,6 +117,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Anybody turned grey and hollow for a few minutes, wearing off when you like | `void.hollow()` | time-out |
 | A round hole in the floor that people fall into and come up out of, like a lift | `void.hole()`, `void.fall()`, `void.lift()` | time-out |
 | Food that has been away for centuries: a chip as limp as a wet leaf that drips, moldy pastrami with fur, nutmeg in lumps | `extras.soggy()`, `extras.moldy()`, `extras.nutlump()` | time-out |
+| A gramophone with a horn, a song in a jar with a lid, record sleeves with any title, notes that fly and bend, a HEARD stamp | `records.gramophone()`, `records.jar()`, `records.sleeve()`, `records.note()`, `records.stream()`; the stamp in `shots.py` | living-records |
 | Disco light spots, candle, book, matchbooks, lighter, blowtorch, telephone | `sets2.py` | mood-lighting |
 | Bowl of soup with steam, ketchup in mid air | `noon.bowl`, `noon.steam`, `noon.glob` | lunch-ends-at-two |
 | Rugs yanked out from under somebody at full speed, a pile on the back seat, a pig sandwich | `town.yanked`, `town.slab`, `Load` in `film.py` | lunch-run |
@@ -165,6 +167,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
 | A slow double bass strut with finger snaps and a clarinet, for somebody who has just walked out of jail, and steel bars that groan, made in code | i-dont-know |
 | A slow waltz on a diner radio, one bar of lift music and a ding, a low organ for the shadow dimension, a very small music box for a secret love of pie, a steel drum after a holiday, made in code | time-out |
+| A small shop band: double bass, brushes, piano, vibraphone and a muted trumpet, in a song with four singing records, made in code | [living-records](music/living-records/) |
 | Supermarket ceiling music, and the Zebra's own slap bass groove played over it, made in code | not-beans |
 | Court orchestra and lobby organ | no-standing |
 | Banjo, tuba and whistle | tandem, lunch-run |

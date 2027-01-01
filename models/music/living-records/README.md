@@ -2,7 +2,7 @@
 
 Living Records is the record shop where you hear a song for the last time: once you have heard it there, you can never hear it again. Vice Principal Void from [Time Out](../../films/time-out/) runs it, and sings its song. The records on the shelves are alive and sing back. Please don't come on down.
 
-Listen: [living-records.mp3](living-records.mp3), 2:24.
+Watch the music video: [Living Records](../../films/living-records/), 2:27. Listen: [living-records.mp3](living-records.mp3), 2:24.
 
 The song keeps the shop's rule. The chorus has been heard, so it does not come back: the second time the needle is pulled off, and only the bass and the finger snaps are left where it was. The song she loved best is only silence. The last chorus is a new one, and is not finished either.
 
@@ -69,7 +69,7 @@ pip install kokoro-onnx numpy scipy pyworld "setuptools<80" sherpa-onnx
 python sing.py KOKORO_FOLDER && python mix.py out/mix.wav && python hear.py out/mix.wav
 ```
 
-Times in `words.json` count from beat 0. In the finished song that is 3.2 seconds in (`PRE`).
+Times in `words.json` count from beat 0. In the finished song that is 3.2 seconds in (`PRE`). The film starts a beat earlier: run `mix.py` with `FILM=` the film's `film` folder and `PRE` is 3.25 seconds, 78 pictures, and the sounds of the film are in it.
 
 | Singer | Voice |
 |---|---|

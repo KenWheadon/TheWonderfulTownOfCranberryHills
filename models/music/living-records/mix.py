@@ -3,7 +3,7 @@ A small shop band: double bass, brushes, piano, vibraphone, muted trumpet, and t
 import sys,os,re,subprocess,numpy as np
 from scipy.signal import butter,sosfiltfilt,resample_poly,fftconvolve
 from score import *
-H=os.path.dirname(os.path.abspath(__file__)); SR=44100; LEN=PRE+at(END)+1.; N=int(LEN*SR); rng=np.random.default_rng(33)
+H=os.path.dirname(os.path.abspath(__file__)); SR=44100; LEN=PRE+at(END)+(0 if FILM else 1.); N=int(LEN*SR); rng=np.random.default_rng(33)
 X=lambda d:np.arange(int(d*SR))/SR; hz=lambda m:440*2**((np.asarray(m)-69)/12); nz=lambda v:v/(abs(v).max()+1e-9); Q=lambda b:PRE+at(b); bus=lambda:np.zeros((N,2))
 def filt(v,a,b): return sosfiltfilt(butter(2,[a,min(b,SR*.49)],'band',fs=SR,output='sos'),v,axis=0)
 def fade(v,a=.003,b=.03): v=v.copy(); i,j=max(1,int(a*SR)),max(1,int(b*SR)); v[:i]*=np.linspace(0,1,i); v[-j:]*=np.linspace(1,0,j); return v
@@ -68,10 +68,11 @@ def crackle(t0,t1,g=1.):
 def thump(t,g): x=X(.16); put(fx,np.sin(2*np.pi*np.cumsum(60*np.exp(-x*20)+48)/SR)*np.exp(-x*26),t,g); put(fx,nz(noise(.03,900,6000))*np.exp(-X(.03)*120),t,g*.5)
 def scratch(t,g=.5): d=.34; x=X(d); sp=np.interp(x,(0,.05,.10,.16,.24,d),(.3,2.4,.5,2.8,1.2,.1)); s=nz(noise(3*d,350,4200)); v=np.interp(np.cumsum(sp),np.arange(len(s)),s); put(fx,fade(nz(filt(v,300,7000))*np.minimum(1,sp/2),.004,.06),t,g)
 ENDN=Q(CUT)+.36
-thump(.55,.5); crackle(.6,Q(CUT)+.02); scratch(Q(CUT2)-.02,.42); scratch(Q(CUT)-.02,.5); thump(ENDN+.2,.35)
-for k in range(9): t=ENDN+.9+1.8*k; t<LEN-1.2 and (crackle(t-.1,min(t+1.7,LEN-.3),.55),put(fx,nz(noise(.012,500,3500)),t,.10),put(fx,nz(noise(.012,400,2500)),t+.07,.06))
-thump(Q(END)-.9,.45)                     # the arm goes back, and the lamp goes out
-put(fx,nz(noise(.02,1200,7000))*np.exp(-X(.02)*200),Q(END)-.15,.35)
+NDL=2.15 if FILM else .55; thump(NDL,.5); crackle(NDL+.05,Q(CUT)+.02); scratch(Q(CUT2)-.02,.42); scratch(Q(CUT)-.02,.5); thump(ENDN+.2,.35)
+for k in range(9): t=ENDN+.9+1.8*k; t<(Q(244.6) if FILM else LEN-1.2) and (crackle(t-.1,min(t+1.7,LEN-.3),.55),put(fx,nz(noise(.012,500,3500)),t,.10),put(fx,nz(noise(.012,400,2500)),t+.07,.06))
+if not FILM: thump(Q(END)-.9,.45)                     # the arm goes back, and the lamp goes out
+if not FILM: put(fx,nz(noise(.02,1200,7000))*np.exp(-X(.02)*200),Q(END)-.15,.35)
+else: sys.path.insert(0,FILM); import effects; effects.add(globals())        # what is seen in the film is heard: doors, jars, a goat
 # ---- NEEDLE: where the band stops
 g=np.ones(N)
 def stop(a,b): i,j=int(Q(a)*SR),int(Q(b)*SR); w=int(.03*SR); g[i:i+w]*=np.linspace(1,0,w); g[i+w:j]=0

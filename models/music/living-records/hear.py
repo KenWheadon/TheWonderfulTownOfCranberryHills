@@ -7,5 +7,5 @@ def hear(r,a): s=r.create_stream(); z=np.zeros(6400,np.float32); s.accept_wavefo
 if len(sys.argv)>1: F=sys.argv[1]; off=PRE
 else: F=H+'/vo/song_v.mp3'; off=0
 v=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',F,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,np.float32)
-L=[(n[0][0],n[-1][0]+n[-1][1]+.3,t) for t,n,_ in VOID]+([(b-.3,b+6.5,t) for _,b,t in SAY]+[(47.7,52,'(records) Living Records!'),(63.7,68,'(records) Living Records!')] if off else [])
+L=[(n[0][0],n[-1][0]+n[-1][1]+.3,t) for t,n,_ in VOID]+([(b-.3,b+6.5,t) for _,b,t in SAY]+[(47.7,52,'(records) Living Records!'),(63.7,68,'(records) Living Records!')]+([(253.6,257.5,'(goat) Living Rec')] if FILM else []) if off else [])
 for a,b,t in sorted(L): print(f'{t:42}','|',' | '.join(hear(r,v[int(max(0,off+at(a)-.15)*16000):int((off+at(b))*16000)]) for r in E),flush=True)
