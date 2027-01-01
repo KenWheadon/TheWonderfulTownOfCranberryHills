@@ -202,6 +202,8 @@ def ink(pid,save=True):
     I=np.zeros((H,W),bool); I|=line(fine&~near&~pasta,FAR[0]*lw,FAR[1]); I|=line(fine&near&~pasta&~thin,1.6*lw,.13); I|=line(((ido>0)|(dl>.03))&thin,FEEL[0]*lw,FEEL[1]); I|=line(sil&near,2.6*lw,.13)
     I|=line(((dl>.006)|(cr>.35))&pasta,(1.4 if D2 and SC==1 else .8)*lw,p.get('pl',.22 if D2 and SC==1 else .30))
     if D2: I|=line((ido>0)&pasta,(2.0 if SC==1 else 1.15)*lw,.15); I|=line(cv2.dilate((ido>0).astype(np.uint8)*~pasta,np.ones((3,3)))*pasta,(3.2 if SC==1 else 2.)*lw,.12); mt=M('Beef'); I|=line((ido>0)&(cv2.dilate(mt.astype(np.uint8),np.ones((5,5)))>0),(4. if SC==1 else 2.6)*lw,.10)      # any two noodles that touch belong to different objects
+    if M('Rv').any():      # the seven-shot revolver, revolver.py: pale steel in every light, the cylinder's faces darker, white bullets, black holes
+        rs=V<q[0]*.55; cov=np.where(M('RvSteel'),np.where(rs,.34,.0),cov); cov=np.where(M('RvCrane'),np.where(rs,.62,.24),cov); cov=np.where(M('RvFace'),.46,cov); cov=np.where(M('RvBrass'),0.,cov); cov=np.where(M('RvDark','Bore'),1.,cov)
     if BL: bm=M('BeamNoodle','BeamCore'); I&=~bm; I|=bm&(line(bm&(ido>0),.8*lw,.42)|line(bm&(dl>.03),.7*lw,.5)) if bm.any() else False
     I[glow&M('Neon')]=False
     I&=~(M('Scorch') if BOOK=='4' else np.zeros_like(sky))
