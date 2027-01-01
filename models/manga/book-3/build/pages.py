@@ -18,9 +18,11 @@ def fit(text, fnt, width, start, low=20):
     d = ImageDraw.Draw(Image.new('L', (1, 1))); s = start
     while s > low and d.textlength(text, font=fnt(s)) > width: s -= 2
     return fnt(s)
-def crop(name, cx, cy, w, size):
-    """a cut from an inked picture: centre and width as shares of the picture's width, to an exact size"""
-    a = src(name); ww = w * a.width; hh = ww * size[1] / size[0]; x = cx * a.width - ww / 2; y = cy * a.height - hh / 2
+def crop(name, cx, cy, w, size, plain=None):
+    """a cut from an inked picture: centre and width as shares of the picture's width, to an exact size. plain: a box, in the same shares, painted over in the colour of its corner: the tail of a balloon on a flat ground"""
+    a = src(name)
+    if plain: q = tuple(int(v * a.width) for v in plain); a.paste(a.getpixel(q[:2]), q)
+    ww = w * a.width; hh = ww * size[1] / size[0]; x = cx * a.width - ww / 2; y = cy * a.height - hh / 2
     x = min(max(x, 0), max(a.width - ww, 0)); y = min(max(y, 0), max(a.height - hh, 0)); return a.crop((int(x), int(y), int(x + ww), int(y + hh))).resize(size, Image.LANCZOS)
 def cover_fit(a, size, fx=.5, fy=.5):
     s = max(size[0] / a.width, size[1] / a.height); a = a.resize((math.ceil(a.width * s), math.ceil(a.height * s)), Image.LANCZOS)
@@ -112,12 +114,12 @@ CASES = {
  14: dict(art=('14/33', .5, .46, .56), crime='Seven stolen bullets. One expired permit.', suspects='Four frogs. They looked everywhere else.', result='Four frogs, spaghetti once again. It was the gun.', note='He bought a gun at a yard sale?', stamp='WEDNESDAY'),
  15: dict(art=('15/12', .70, .47, .60), crime="All of them, right behind him.", suspects='A man in the window. Trench coat. Shifty eyes.', result='He shot the window. And two witnesses.', note='He never paid the coin.', stamp='TOO DARK'),
  16: dict(art=('16/31', .50, .66, .44), crime='Destruction of private property, by a boy of seven.', suspects='A vase. A vacuum cleaner. A man who was a coat.', result='One burnt roast. One very good dinner.', note='I had seconds.', stamp='LOCAL'),
- 17: dict(art=('17/33', .5, .66, .74), crime='Half a foot.', suspects='Ketchup. One egg. Beans. Spaghetti. The one good man in this town.', result='More spaghetti than anybody needed.', note='He brought it back.', stamp='ON SALE'),
+ 17: dict(art=('17/33', .555, .61, .74), plain=(.44, .30, .56, .54), crime='Half a foot.', suspects='Ketchup. One egg. Beans. Spaghetti. The one good man in this town.', result='More spaghetti than anybody needed.', note='He brought it back.', stamp='ON SALE'),
  18: dict(art=('18/47', .5, .52, .56), crime='Moving a cart. Letting another man take the fall.', suspects='It left no footprints. Somebody was breathing.', result='The wind is spaghetti. So is the supermarket.', note='These ropes are comfy.', stamp='IN LOVE')}
 def cases(key, ns):
     im = ging(); d = ImageDraw.Draw(im); title(im, 'CASE REPORTS', W / 2, 345, 260, rot=-2); x0, x1 = S0 + 25, S1 - 25; h = 735; aw = 480
     for i, n in enumerate(ns):
-        y = 545 + i * (h + 22); k = CASES[n]; box(im, (x0, y, x1, y + h), w=12); im.paste(crop(*k['art'], (aw, h - 12)), (x0 + 6, y + 6)); d.line((x0 + aw + 10, y, x0 + aw + 10, y + h), fill=K, width=10); X = x0 + aw + 46; ww = x1 - X - 40
+        y = 545 + i * (h + 22); k = CASES[n]; box(im, (x0, y, x1, y + h), w=12); im.paste(crop(*k['art'], (aw, h - 12), k.get('plain')), (x0 + 6, y + 6)); d.line((x0 + aw + 10, y, x0 + aw + 10, y + h), fill=K, width=10); X = x0 + aw + 46; ww = x1 - X - 40
         t = f"CASE {n}: {CH[n]['title'].upper()}"; d.text((X, y + 28), t, font=fit(t, BANG, ww, 92), fill=R); yy = y + 142
         for lab, tx in (('CRIME', k['crime']), ('SUSPECTS', k['suspects']), ('RESULT', k['result']), ("CHIEF'S NOTE", k['note'])):
             lw = d.textlength(lab + ':', font=BANG(56)) + 16; d.text((X, yy - 4), lab + ':', font=BANG(56), fill=K); f_ = CB(54); line = ''; xx = X + lw; w_ = ww - lw
@@ -162,7 +164,7 @@ RES = [
   ('THE CHEETO CLOWN', 'Tunnel Vision', 'Sat next to everything that happened. Did not stop eating.', 'STILL EATING', ('15/06', .45, .41, .34)),
   ('THE TICKET INSPECTOR', 'Tunnel Vision', 'Can read a sign. Pointed out that this was not the go-kart lane.', 'INTERRUPTED', ('15/29', .575, .265, .34)),
   ("MR. FINLEY'S SON", 'Cleaning House', 'Seven. Owned a ball and a red tie.', "WE DON'T TALK ABOUT IT", ('16/20', .30, .405, .32)),
-  ('THE MAN WITH THE CART', 'Shelf Life', 'Returned it. Was shot for it. It was the wind.', 'HE DID RETURN IT', ('17/31', .55, .50, .42)),
+  ('THE MAN WITH THE CART', 'Shelf Life', 'Returned it. Was shot for it. It was the wind.', 'HE DID RETURN IT', ('17/31', .555, .535, .33)),
   ('SALANDRA', 'Cleaning House, Shelf Life, House Arrest', 'Married a husband. Kidnapped a chief to get her detective back.', 'KEEP SHOOTING', ('18/22', .20, .40, .36))]]
 def residents(key, head, L):
     im = ging(); d = ImageDraw.Draw(im); title(im, head, W / 2, 340, 230, rot=-2); x0, x1 = S0 + 40, S1 - 40; h = 362; aw = 352
@@ -193,7 +195,7 @@ NOISE = [
  [('ブロロロ', 'BURORORO', 'A go-kart that cannot find a space.', 2), ('シーン', 'SHIIN', 'Nothing. The sound of an empty street.', 1), ('スッ', 'SU', 'A bullet, just passing through a cigarette.', 4), ('ギロッ', 'GIRO', 'One look at four hungry crabs.', 3), ('ゴソゴソ', 'GOSO GOSO', 'An eel, looking for something in his jacket.', 5),
   ('ニュル', 'NYURU', 'A tongue, going to work.', 4), ('ソロソロ', 'SORO SORO', 'Four frogs, on tiptoe.', 3), ('ゴゴゴ', 'GO GO GO', 'A man with an empty gun, looking very sure.', 3), ('チャッ', 'CHA', 'Loading bullets. Regular ones.', 1), ('カン カン', 'KAN KAN', 'A ladder, going down to who knows where.', 2), ('ベチャ', 'BECHA', 'Pastrami, landing on a coat.', 4), ('バサッ', 'BASA', 'A coat, landing on the floor. He has more.', 1), ('シャキン', 'SHAKIN', 'A sword, cutting a deck of cards.', 3), ('ズルズル', 'ZURU ZURU', 'A ticket inspector, coming apart.', 4), ('ハァ', 'HAA', 'He got away again.', 0)],
  [('グー', 'GUU', 'Solving a case with his eyes shut.', 1), ('パタパタ', 'PATA PATA', 'A feather duster. So far, so good.', 1), ('ジッ', 'JI', 'Looking at the spaghetti.', 2), ('チラッ', 'CHIRA', 'Looking at the rug.', 3), ('ガシッ', 'GASHI', 'Grabbing the broom.', 2), ('ジーッ', 'JIII', 'A vacuum cleaner, looking at you.', 5), ('プーン', 'PUUN', 'A fly, landing on the wrong man.', 4), ('ホカホカ', 'HOKA HOKA', 'Fresh, hot spaghetti. It was a coat.', 4), ('ジュー', 'JUU', 'Dinner.', 0), ('テクテク', 'TEKU TEKU', 'A boy of seven, loitering.', 1), ('プスプス', 'PUSU PUSU', 'The same dinner, later.', 2), ('キラキラ', 'KIRA KIRA', 'It is local.', 5), ('ダラダラ', 'DARA DARA', 'Sweat. He knows what was for dinner.', 3), ('ギクッ', 'GIKU', 'So does the Chief.', 4),
-  ('ビュウ', 'BYUU', 'Nothing. Just the wind.', 5), ('ドサッ', 'DOSA', 'Two robbers, arriving for dinner.', 0), ('ギュッ', 'GYU', 'A hand, finding a gun among the cookies.', 3), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
+  ('ドサッ', 'DOSA', 'Two robbers, arriving for dinner.', 0), ('ギュッ', 'GYU', 'A hand, finding a gun among the cookies.', 3), ('ジャキッ', 'JAKI', 'A gun, coming out of a cookie jar. With a cookie.', 5)]]
 def noise_pages():
     o = {}
     for c in CHAPTERS:
