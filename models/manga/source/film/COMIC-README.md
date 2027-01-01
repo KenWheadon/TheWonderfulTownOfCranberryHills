@@ -207,6 +207,12 @@ Both chapters were redrawn in it: 27 and 30 pages. The first versions are in the
 - **A thing that runs out** is the clock of a chapter: the form burns from the top down, so how much of it is left tells the time in every picture.
 - **One person in both chairs:** the same picture twice, he at the left end and then at the right end, and somebody in the middle who looks from one to the other.
 
+## Chapter 24, Family Style
+`film24/` stands on chapter 23's folder in the same way. 38 pages with the cover, all roughs, no film. [Its hand-off](../film24/HANDOFF.md) has the steps.
+
+- **A photograph** is a picture of its own with a white edge and four corners on black, drawn by `PHOTO()` in `letters.py`. Who talks stands outside the photograph, so the balloon's tail leaves it.
+- **Two shrimps who talk on a couch:** the wide picture from the front, then each of them close, from the side that the other one sits on.
+
 ## Farty Boys, the second bonus comic
 32 pages with the cover, 73 panels, in `filmfb/`, made from the finished film's scenes. Set up `farty-boys` with `setup_film.py --to ~/w`, rename its `film/` to `filmfb/`, lay `source/filmfb/` over it, and link the shared scripts from `source/film/` into it (`melt.py`, `spag.py`, `trim.py`, `screenbook.py` and `sheets.py` too). Its `film.py` is the film's with `R.A=A; R.T=T; R.THING=THING; R.hits=[]` added before `R.go=tick`. `BOOK` is `fb`. It shares chapter 7's ink rules (`NC` in `ink.py`), because it has the same people and the same band.
 
