@@ -51,6 +51,7 @@ FIRST['26']=41
 FIRST['27']=75
 FIRST['28']=109
 FIRST['29']=143
+FIRST['30']=177
 FIRST['fl']=229    # Floppy Business, the bonus comic of Volume 3, after chapter 18; moves with it. Must stay odd
 def number(book,name): return FIRST[book]+int(name)    # page '00' is the chapter's cover
 def right(n): return n%2==1
