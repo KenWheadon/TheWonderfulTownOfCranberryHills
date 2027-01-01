@@ -2,7 +2,7 @@
 
 The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https://github.com/KenWheadon/TheWonderfulTownOfCranberryHills/blob/claude/project-thread-1gn8sx/models/manga/book-2/TODO.md). Put together December 29, 2026. **Everything is rough: no page is at 300 dpi, and all six chapters are redrawn to Ken's notes of December 31, 2026.** Rebuilt the same day with the second review of all six chapters. Volume 1's rules in [../book/TODO.md](../book/TODO.md) hold here too.
 
-## Page plan: 256 pages
+## Page plan: 258 pages
 
 `python build/plan.py` prints it. The chapters are the six that [../VOLUME-3.md](../VOLUME-3.md) names, in its order.
 
@@ -26,7 +26,8 @@ The third collected book (KDP paperback, 7 x 10 in), built like [Volume 2](https
 | 252 | About the author | Volume 1's page |
 | 253 | Thank you: dinner's ready | draft |
 | 254-255 | Strange noises (sound guide) | page numbers are read from the chapters' lettering |
-| 256 | Blank, as in Volume 2 | |
+| 256-257 | The teaser for Volume 4 | draft, drawn at print size (see "The teaser") |
+| 258 | Blank, as in Volume 2 | |
 
 All the jokes on these pages are drafts. No chapter has an end note to take out.
 
@@ -40,7 +41,7 @@ All the jokes on these pages are drafts. No chapter has an end note to take out.
 - Manhole Man left the residents page with chapter 13; Chief Eel has his place, a draft.
 
 - **The bonus comic is Floppy Business** (Ken, January 1, 2027). Volume 1 has Fresh Pasta and Volume 2 has Farty Boys. An older cover for this volume, with him coming out of the hole, is only on the branch `claude/project-thread-5zv1fu`: it belongs to the descent, which the book is not about any more.
-- No ads or teaser. The cover wrap is in [`cover/`](cover/README.md), approved, with its print PDF for 256 pages. Make that PDF again if the count changes.
+- No ads. The cover wrap is in [`cover/`](cover/README.md), approved, with its print PDF for 258 pages. Make that PDF again if the count changes.
 - A chapter that changes length moves the ones after it: `plan.py` then says which `FIRST` in `../source/film/trim.py` is wrong.
 
 ## Edges
@@ -60,6 +61,12 @@ All 236 pages of that version were checked on December 31, 2026 against [KDP's m
     python build/build.py review.pdf 90 30     # the one light review copy, 19 MB
 
 The chapters come out of their rough PDFs (`build/rough.py`). Finished pages in `../pages/NAME/` replace them by themselves; `build.py` refuses 300 dpi until all six are there. The pictures on the other pages are cut from rough pages too, so check the crops then.
+
+## The teaser
+
+`teaser1` and `teaser2` of `build/pages.py`, pages 256-257: what Volume 4 is about (Ken, January 1, 2027, "for now"). The house is empty, the wallets are empty, the money is in burgers, burgers are at an all-time low: how do they scrape back from the bottom? The other words are a draft. Words and the price line can be changed without a render: `python build/pages.py teaser1 teaser2`.
+
+The pictures are `print-art/tz_*.png`. To draw them again, make the workspace of chapter 18, run `build/teaser_panels.py` in its `panels.py` just before `PANELS=`, with `exec(open(...).read())`, then, without `SC`, `bash film18/render.sh tz_room tz_wallet tz_burger tz_s` and `python build/pull_teaser.py ~/w/art18`.
 
 ## The line-up
 

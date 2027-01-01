@@ -11,8 +11,8 @@ CHAPTERS = [dict(n=n, dir=d, title=t, src=str(n), rough=f'{d}-chapter-{n}-rough.
     (16, 'cleaning-house', 'Cleaning House'), (17, 'shelf-life', 'Shelf Life'), (18, 'house-arrest', 'House Arrest')]] + [
     dict(n='bonus', dir='floppy-business', title='Floppy Business', src='fl', rough='floppy-business-bonus-rough.pdf')]
 FRONT = ['title', 'copyright', 'contents', 'splash']
-BACK = ['tally', 'res1', 'res2', 'lineup1', 'lineup2', 'case1', 'case2', 'author', 'thanks', 'sfx1', 'sfx2']      # then a blank page: the very last page of a book is blank
-SPREADS = [('res1', 'res2'), ('lineup1', 'lineup2'), ('case1', 'case2'), ('sfx1', 'sfx2')]
+BACK = ['tally', 'res1', 'res2', 'lineup1', 'lineup2', 'case1', 'case2', 'author', 'thanks', 'sfx1', 'sfx2', 'teaser1', 'teaser2']      # then a blank page: the very last page of a book is blank
+SPREADS = [('res1', 'res2'), ('lineup1', 'lineup2'), ('case1', 'case2'), ('sfx1', 'sfx2'), ('teaser1', 'teaser2')]
 NONUM = {'title', 'copyright', 'splash', 'blank'}
 def is_rough(c): return not os.path.isdir(f"{M}/pages/{c['dir']}")
 def home(c): return rough.make(f"{M}/{c['rough']}", f"{BOOK}/rough/{c['dir']}") if is_rough(c) else f"{M}/pages/{c['dir']}"
