@@ -78,7 +78,7 @@ def hatin(k,side_='Right',up=.04):
     """his hat in somebody's hand"""
     def f(s): G=s.A[k].grip(side_,0); c=G.translation; A.hat(Tr(c+V((0,-.03,up)))@Rx(8)@Rz(20))
     return f
-def flyhat(s): h=Tr((3.36,-5.75,2.28)); A.hat(h@Ry(28)@Rx(20),1.45); s.PT.update(hat=(3.36,-5.75,2.28),head=tuple(s.A['s'].mouth(0)))
+def flyhat(s): h=Tr((3.34,-5.75,2.06)); A.hat(h@Ry(28)@Rx(20),1.45); s.PT.update(hat=(3.34,-5.75,2.06),head=tuple(s.A['s'].mouth(0)))
 # ------------------------------------------------------------------ at home
 import home18 as HM,house as HO
 CT=HM.CTOP; TB=HM.TAB; TZ=HM.TZ; CX=HM.CX

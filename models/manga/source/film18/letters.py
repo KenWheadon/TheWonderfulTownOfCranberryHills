@@ -123,7 +123,7 @@ def label(at,t,key,size=58):
     """a small box with an arrow to the thing"""
     def f(C,w,h,PT):
         if key in PT:
-            (x,y),(X,Y)=(at[0]*w+230,at[1]*h+50),PT[key][:2]; D=math.hypot(X-x,Y-y); c,q=(X-x)/D,(Y-y)/D; X-=c*70; Y-=q*70; A_=[(X,Y),(X-c*62-q*36,Y-q*62+c*36),(X-c*62+q*36,Y-q*62-c*36)]
+            (x,y),(X,Y)=(at[0]*w+230,at[1]*h+50),PT[key][:2]; D=math.hypot(X-x,Y-y); c,q=(X-x)/D,(Y-y)/D; X-=c*215; Y-=q*215; A_=[(X,Y),(X-c*62-q*36,Y-q*62+c*36),(X-c*62+q*36,Y-q*62-c*36)]
             for col,g in((Wh,34),(R,15)): C.d.line([(x*C.k,y*C.k),((X-c*50)*C.k,(Y-q*50)*C.k)],fill=col,width=int(g*C.k))
             C.d.polygon([(a*C.k,b_*C.k) for a,b_ in A_],fill=R); C.d.line([(a*C.k,b_*C.k) for a,b_ in A_+A_[:1]],fill=Wh,width=int(7*C.k))
         C.caption((at[0]*w,at[1]*h),t,size=size)
@@ -205,7 +205,7 @@ L={
 '19a':[],
 '20a':[DARK((.075,.065),'NEXT WEEK.',70),YELL((.36,.18),"THEY'RE ROBBING\nUS AGAIN.",'w',74,tail=.90),SAY((.74,.305),"THEY'RE JUST\nREPURPOSING.",'s',84)],
 '21b':[YELL((.50,.15),'SHRIMP, THIS HAS\nGONE TOO FAR.','w',66)],
-'21c':[SAY((.56,.15),'SORRY, SALANDRA.\nTHERE ARE DISHES THAT\nNEED TO BE DONE.','s',56)],
+'21c':[SAY((.52,.20),'SORRY, SALANDRA.\nTHERE ARE DISHES\nTHAT NEED\nTO BE DONE.','s',54)],
 '22a':[DARK((.075,.065),'THAT EVENING.',70),YELL((.46,.20),'I KIDNAPPED\nYOUR BOSS.','w',108)],
 '23a':[SAY((.72,.20),"IT'S TRUE. SHE DID.",'c',62)],
 '23b':[SAY((.50,.13),'THIS IS JUST A VISIT\nWITH A FRIEND.','c',64)],
