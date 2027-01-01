@@ -1,6 +1,6 @@
 # Chapter 13, SMOKING GUN (Volume 3, chapter 1): hand-off
 
-**State:** redrawn on December 31, 2026 to round 2 of [Ken's notes](../../book-3/REVIEW-NOTES.md): [the rough PDF](../../smoking-gun-chapter-13-rough.pdf). Do not start the 300 dpi render until Ken asks for it.
+**State:** redrawn on January 1, 2027 to round 3 of [Ken's notes](../../book-3/REVIEW-NOTES.md): [the rough PDF](../../smoking-gun-chapter-13-rough.pdf). Do not start the 300 dpi render until Ken asks for it.
 
 The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was added to it is at the top of [SCRIPT.md](SCRIPT.md).
 
@@ -22,7 +22,10 @@ The idea in the creator's words is in [VOLUME-3.md](../../VOLUME-3.md). What was
 
 - Flames are flat and turn to the camera, so they are made after the camera is set (`fire()` in `panels.py`).
 - **Directions:** Shrimp Detective is on the left. Mr. Finley always drives off to the left and comes back from the right, so that he goes round the block the same way. Bullets fly to the right.
-- The inside of the revolver on pages 10, 24 and 30 is `opengun(n)`: n rounds in seven chambers. His own body is hidden in those panels, or it covers the camera.
+- The open revolver on pages 10, 24 and 30 is `opengun(n)`: `../film/revolver.py` with n rounds in seven chambers, seen by `overgun()`, a camera in the gun's own space. The cylinder swings out to his right and stays on its arm; the sheet is [revolver-reference.png](../../book-3/revolver-reference.png). Show it open only where he counts.
+- **A red line stops at what it hits:** `flash(to='cig',stop=1)` in `letters.py`. `fan=` draws one line for each shot.
+- The hand in the pocket on pages 26 and 27 is modelled for the close-up (`pockethand()`), and his arm is stretched to reach over his eye on page 29 (`longarm()`).
+- Page 27 has its own layout, `under()`: a strip on top and two upright panels below it, because the eel is tall.
 - The office has no shadows from its walls and ceiling (`visible_shadow`), or his white coat goes black in there.
 - The sign over the office door says BASS, PIKE & ROE, as in the films (`office()` in `town.py`; Ken, December 31, 2026). Chapter 15 uses the same house.
 - `lean=(forward, turn)`, in degrees.

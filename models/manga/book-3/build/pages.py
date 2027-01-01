@@ -154,7 +154,7 @@ def tally():
 RES = [
  [('MR. FINLEY', 'Smoking Gun, Tunnel Vision', 'Is on fire. Says it is quite cozy. The whole street was free. He wanted the closest spot.', 'STILL LATE', ('13/12', .62, .53, .56)),
   ('THE TRACKSUIT CRABS', 'Smoking Gun', 'A family of four. There was no food. Then there was.', 'LUNCH', ('13/21', .34, .33, .44)),
-  ('DRY EYE EEL', 'Smoking Gun', 'Reached into his jacket for his eye drops. It could have been a gun.', 'STILL DRY', ('13/26', .37, .23, .42)),
+  ('DRY EYE EEL', 'Smoking Gun', 'Reached into his pocket for his eye drops. It could have been a gun.', 'STILL DRY', ('13/26', .37, .23, .42)),
   ('CHIEF EEL', 'Cleaning House, House Arrest', 'Came to dinner and had seconds. He knows what was in it.', "DOESN'T TALK ABOUT IT", ('16/26', .54, .74, .36)),
   ('THE YAKUZA FROGS', 'Shell Game, Tunnel Vision', 'Had a dream each, six bullets, and a permit. The permit was good until Tuesday.', "IT'S WEDNESDAY", ('14/07', .50, .53, .92)),
   ('NANA SUPLEX', 'Shell Game, Shelf Life', 'Got a naan from a frog. Buys spaghetti. Only when it is on sale.', 'VERY LIKED', ('14/13', .45, .80, .38))],
