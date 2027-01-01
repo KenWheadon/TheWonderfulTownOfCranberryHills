@@ -2,7 +2,7 @@
 
 The second chapter of Volume 3.
 
-**Rough pages, fourth version: redrawn to all three rounds of Ken's notes of December 31, 2026 ([REVIEW-NOTES.md](../../book-3/REVIEW-NOTES.md)). The 300 dpi render is on hold: do not start it until Ken asks for it.**
+**Rough pages, fourth version: redrawn to all three rounds of Ken's notes of December 31, 2026 ([REVIEW-NOTES.md](../../book-3/REVIEW-NOTES.md)). Finished at 300 dpi on January 1, 2027: the pages are in [`pages/shell-game`](../../pages/shell-game), the inked panels in [`print-art/chapter-14`](../../print-art/chapter-14).**
 
 ## Ken's story, in his own words
 
@@ -36,3 +36,4 @@ It stands on three films:
 - On a panel with `ground`, only the people, the gun and what `fgx` names are cut out. Name a new prop there, or it disappears from the lettered page although the drawing shows it.
 - `flip=1` on a panel mirrors the drawing before it is lettered. The office panels use it, so that the desk stays on one side.
 - A panel's id starts with its page number (`17a` is on page 17), because the sound guide of the book reads its page numbers from there.
+- `furniture.py` builds close copies of the ten Poly Haven things that show on pages 14, 17 and 18 of the chapter (book pages 50, 53 and 54): armchair, desk, shelf with drawers, desk lamp, covered car, hydrants, street lamp, bins, bench and plant. The finished pages are drawn with them, because Poly Haven was out of reach. With the real models in `dl/`, render panels 13b, 13c, 16a, 17a and 17c again and nothing else changes.
