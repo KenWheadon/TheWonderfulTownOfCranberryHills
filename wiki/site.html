@@ -578,7 +578,7 @@ function openTV(){
   if(wins.tv){wins.tv.classList.remove('hide');focus('tv');return}
   const cover=E.get(4)||eps[0];
   win('tv','Channel 8 Viewer',`<div class="tvapp">
-   <div><div class="cab"><div class="bezel"><div class="screen on" id="screen" title="Tap for the file. Swipe to change channel.">
+   <div><div class="cab"><div class="bezel"><div class="screen on" id="screen" title="Click the character for the next channel. Double-click them to poke them. Swipe to change channel.">
      <div class="show" id="show"></div><div class="chnum" id="chnum"></div>
      <div class="bars" id="bars"><div class="c"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>We interrupt this program. This just in: beans.</p></div>
      <div class="info" id="info"></div><div class="osd" id="osd"></div><div class="osdvol" id="osdvol"></div>
@@ -607,11 +607,19 @@ function openTV(){
   $('pwr').onclick=()=>power();
   $('grab').onclick=()=>holdRemote(true);$('rback').onclick=()=>holdRemote(false);
   $('remote').addEventListener('click',e=>{if(mobile()&&!e.target.closest('button'))holdRemote(false)});
-  const sc=$('screen');let sx=null,sy=0;
+  const sc=$('screen');let sx=null,sy=0,pokeT=null;
   sc.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
   sc.addEventListener('pointerup',e=>{if(sx===null||tvOff)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
     if(e.target.closest('.chmenu,button,a'))return;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));else if(Math.abs(dx)<10&&Math.abs(dy)<10)$('info').classList.toggle('on')});
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){clearTimeout(pokeT);pokeT=null;go(i+(dx<0?1:-1));return}
+    if(Math.abs(dx)>=10||Math.abs(dy)>=10)return;
+    /* Browsing is not an easter egg: one click on the character flips to the
+       next channel. Poking them (double-click / double-tap) is the interaction
+       that can set off their egg. Tapping elsewhere on the screen: the file. */
+    if(e.target.closest('#show img,#show .emo,#show .nopic')){
+      if(pokeT){clearTimeout(pokeT);pokeT=null;runEgg(chans[i],true)}
+      else pokeT=setTimeout(()=>{pokeT=null;go(i+1)},280);
+    }else $('info').classList.toggle('on')});
   onClose.tv=()=>{holdRemote(false);menuOn=false};
   tvOff=false;render();
 }
@@ -639,9 +647,10 @@ function go(n,quiet){
   if(tvOff)power();
   i=(n+chans.length)%chans.length;switches++;$('info')?.classList.remove('on');
   staticBurst();setTimeout(render,calm.matches?0:160);if($('knob'))$('knob').style.transform=`rotate(${i*27}deg)`;
-  if(switches%13===0)beans();
   if(Math.random()<.1){const s=$('tvsnail');s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}
-  if(!quiet){const c=chans[i];if(EGGS[c.id])setTimeout(()=>{if(chans[i]===c)runEgg(c)},calm.matches?60:480);else if(Math.random()<.15)comment()}
+  /* Channel switches never trigger easter eggs. Eggs need an interaction:
+     poke the character on screen, dial a number nobody lives on, cheat codes. */
+  if(!quiet&&Math.random()<.15)comment()
 }
 function tuneTo(id){const k=idxOf(id);if(k<0)return;go(k);focus('tv')}
 function surf(then){let k=0;const t=setInterval(()=>{go(Math.floor(Math.random()*chans.length),true);if(++k>5){clearInterval(t);then&&then()}},230)}
@@ -690,7 +699,7 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
 /* ---------- Citizens: the channel list ---------- */
 function openList(){
   if(wins.list){wins.list.classList.remove('hide');focus('list');return}
-  const el=win('list','Citizens - Channel list',`<p class="lede">Every citizen is a channel. Pick one to watch, then tap the screen for their file. Pictures are rendered from the films' own character code; the few with no 3D model yet show a still from their first episode.</p>
+  const el=win('list','Citizens - Channel list',`<p class="lede">Every citizen is a channel. Pick one to watch. Click the character for the next channel, double-click them to poke them, tap the rest of the screen for their file. Pictures are rendered from the films' own character code; the few with no 3D model yet show a still from their first episode.</p>
    <div class="field-row" style="margin-bottom:6px"><label for="lq">Find:</label><input id="lq" type="search" placeholder="Name, number or anything in their file" style="flex:1;min-width:0"></div>
    <div class="field-row" style="margin-bottom:6px;flex-wrap:wrap;gap:6px"><label for="ls">Sort:</label><select id="ls"><option value="id">Channel number</option><option value="name">A to Z</option><option value="eps">Most episodes</option><option value="tall">Tallest</option></select><select id="lf" aria-label="Names"><option value="">Everyone</option><option value="confirmed">Confirmed names</option><option value="un">Unconfirmed names</option></select></div>
    <div class="lst" id="lrows" style="height:calc(100% - 150px);min-height:200px"></div><div class="status-bar" style="margin-top:4px"><p class="status-bar-field" id="lst"></p></div>`,{w:420,h:560});
@@ -864,7 +873,7 @@ function openMyTown(){
   const open=D.continuity.filter(c=>c.status==='open');
   win('town0','My Town - Properties',`<fieldset><legend>The Wonderful Town of Cranberry Hills</legend><p style="margin:0;line-height:1.45">None of these people did it. Probably.<br>Population: ${D.characters.length} (approximately). Spaghetti is not counted.</p></fieldset>
   <div class="stats">${[[D.characters.length,'citizens','list'],[eps.length,'episodes','guide'],[D.threads.length,'threads','threads'],[open.length,'open questions','continuity']].map(([n,l,o])=>`<button data-open="${o}"><b>${n}</b>${l}</button>`).join('')}</div>
-  <p style="margin:8px 0 0">🥚 Easter eggs found on this device: <b id="eggct">${found.size}</b> of ${EGGN}. Try every channel, some numbers nobody lives on, and the old cheat codes.</p>
+  <p style="margin:8px 0 0">🥚 Easter eggs found on this device: <b id="eggct">${found.size}</b> of ${EGGN}. Poke the citizens on screen (double-click them), try some numbers nobody lives on, and the old cheat codes. Just flipping channels finds nothing.</p>
   <h3>The usual suspects</h3><div class="lineup"><div class="row2">${LINE.map(x=>C.get(x)).filter(c=>c&&c.pic&&c.h).map(c=>`<button data-file="${c.id}" aria-label="${esc(c.name)}"><img src="${esc(c.pic)}" alt="" style="--h:${Math.min(c.h,2.35)}"><span>${esc(c.name)}</span></button>`).join('')}</div></div>
   <p style="margin-top:10px;line-height:1.45">Built from wiki.json in <a href="${REPO}" target="_blank" rel="noopener">The Wonderful Town of Cranberry Hills</a>. Story content is CC BY-NC 4.0 (non-commercial, credit Ken Wheadon); code is PolyForm Noncommercial 1.0.0 (non-commercial, credit Ken Wheadon). The Eye Witness, down by the clock, is watching.</p>`,{w:620,auto:true});
 }
@@ -1096,7 +1105,7 @@ const EGGS={
  76:['The FBI comes through the wall',()=>{layer('<i class="crack"></i>',2600);rain('🔺',16);cap('FBI!\n(WRONG BOWL)')}],
  77:['The Bowl Announcer',()=>tick("AND THEY'RE ALL RIDING THE BOWL ··· EVERYONE AT ONCE ··· THIS IS UNPRECEDENTED ··· IT IS A BOWL ··· ")],
  78:['Close the fridge door',()=>{layer('<i class="frost"></i>',3000);cap('CLOSE THE DOOR.')}]};
-function runEgg(c){if(!c||!wins.tv||tvOff||spaghettied.has(c.id))return;const e=EGGS[c.id];if(!e)return;const k='c'+c.id;if(found.has(k)&&Math.random()>.45)return;try{e[1]()}catch(err){}egg(k,e[0])}
+function runEgg(c,force){if(!c||!wins.tv||tvOff||spaghettied.has(c.id))return;const e=EGGS[c.id];if(!e)return;const k='c'+c.id;if(!force&&found.has(k)&&Math.random()>.45)return;try{e[1]()}catch(err){}egg(k,e[0])}
 /* secret channels: numbers nobody lives on */
 const SECRET={
  0:['Channel zero',()=>layer('<div class="test"><div class="c"><i style="background:#fff"></i><i style="background:#ff0"></i><i style="background:#0ff"></i><i style="background:#0f0"></i><i style="background:#f0f"></i><i style="background:#f00"></i><i style="background:#00f"></i></div><p>PLEASE STAND BY</p></div>',3200)],
