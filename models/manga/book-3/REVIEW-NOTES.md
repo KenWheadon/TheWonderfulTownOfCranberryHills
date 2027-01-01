@@ -359,3 +359,21 @@ Page references are the printed page numbers in the updated rough book (234 page
 - Dry Eye Eel spaghettification: the BANG from the panel above currently cuts off his head, and a horizontal strip is the wrong shape for him — redo the panel shape. Remove the fire on the ground; it does not read. Spaghetti eel beside the eyedrops; Shrimp: "Oh, they were just eye drops."
 - Eyedrops bottle consistent size (not suddenly massive), right way up when dripping, label readable, holding and drip clear — the payoff depends on it.
 - "Justice has never been clearer": love it. Out-of-bullets gun fixed per reference sheet. Final family lineup more dramatic: Shrimp more to the right, family on the left, angled.
+
+## Standing notes — round 3 (continued)
+
+- **Seven bullets everywhere:** upgrade all bullet counts in the book to seven, consistent with the revolver reference sheet.
+
+## Case 14: Shell Game — round 3
+
+- Dart's seeing pupil much bigger, to emphasize the blind eye. The red line under "literally two volumes ago" stops at the frog.
+- Basil pacing: someone else says "I was spaghetti for a week"; next panel Dart in the middle with the two talkers on either side: "I smelled like basil." "You still do." "Rivet." The visor is much better now.
+- "We have to take him out." "To dinner?" "Let's take him out to dinner." "What if he couldn't turn us into spaghetti?" (Not "make him useless.") "I'm listening." "His ammo. We take it." "That's a great idea, Lime. Then the power of spaghetti is in our hands. Whoever has the bullets rules the world." All four frogs together: "Oh my gosh." Bubble closer to them, bodies shown, framed better — not only the lower half of the frame.
+- Dart's dream: perfect. Lime's dream: "That was the game" below his face, not covering it. Rock Salt's dream: the cop car half turning into spaghetti. Boss dream: "I love Nan." (Not "I really like Nan.")
+- Dart's scar: attach it to the model. Flat, straight, below the blind eye, consistent every panel — currently independently positioned and curved, with weird placement.
+- "Boss, won't we need a gun for this?" "Oh, we got a gun." Another frog: "Awesome, and a permit." (The permit is shown; the Boss does not need to say it.)
+- That night: great. "Whose dream are we going to dream first, Boss?" keep. Frogs bumped right so Rock Salt is not cut off.
+- Bubble placement: "One of you stole my bullets" higher, not bleeding into the frame below. "Well, we definitely didn't steal them" lower, not bleeding into the panel above. "We just took them." "Taking without permission — that's a crime": keep.
+- "But ours isn't" bubble lower, not covering the speaking frog (covering a neighbour is fine). The frogs' gun a different style of revolver, clearly a different gun. Bullet path lines up with the gun. Bullet hitting and flying off: keep. Centre panel page 59: full-size bullet, no compression effect. Plink plink: keep.
+- Handoff: Boss: "You try, Rock Salt." Zoom in on Rock Salt, dramatic BANG BANG, arms fixed. Plink bullets clearly hitting Shrimp's forehead. Click click click in the same dramatic pose, still aiming at Shrimp — not up at the ceiling.
+- "Why isn't he spaghetti?" Dart not sliding outside the panel, Rock Salt centred. "I don't really like spaghetti." Brand-new bullets: love it. "Oh yeah, he's loading bullets." "Yeah, I just bought them on the way here." BANG. "They're just store-bought." BANG. "So it's never the bullets?" "Nope." BANG. "Does that mean it was the gun?" "Hey, half off at a yard sale. Can't say no to that deal." Perfect. Final BANG: super amazing. He grabs the bullets back; the rest is great.
