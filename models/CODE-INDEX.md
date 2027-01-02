@@ -13,7 +13,7 @@ about.py : what the README and the script say about this film
 
 ## acting
 
-[`films/living-records/film/acting.py`](films/living-records/film/acting.py) (in 5 films)
+[`films/living-records/film/acting.py`](films/living-records/film/acting.py) (in 6 films)
 
 acting.py : short words for what people do in a shot. Places are metres; for hands: out to that side, forward, up, from the middle of the chest.
 
@@ -35,7 +35,7 @@ acting.py : short words for what people do in a shot. Places are metres; for han
 
 ## actor
 
-[`films/a-regular-guy/film/actor.py`](films/a-regular-guy/film/actor.py) (in 65 films)
+[`films/a-regular-guy/film/actor.py`](films/a-regular-guy/film/actor.py) (in 66 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -161,7 +161,7 @@ The sky over Cranberry Hills: a sky with painted clouds, the town and the sea fa
 
 ## animals
 
-[`films/living-records/film/animals.py`](films/living-records/film/animals.py) (in 13 films)
+[`films/living-records/film/animals.py`](films/living-records/film/animals.py) (in 14 films)
 
 Animals as single meshes with painted colours, facing -Y, standing on the floor. animal(name) -> object
 
@@ -180,7 +180,7 @@ animatic.py SOUND.wav OUT.mp4 : the board pictures, each held for as long as its
 
 ## bank
 
-[`films/tracksuit-suits/film/bank.py`](films/tracksuit-suits/film/bank.py) (in 44 films)
+[`films/tracksuit-suits/film/bank.py`](films/tracksuit-suits/film/bank.py) (in 45 films)
 
 First National Bank: the street front, the marble hall, the teller's window, and the giant burger ticker.
 
@@ -200,7 +200,7 @@ First National Bank: the street front, the marble hall, the teller's window, and
 
 ## bar
 
-[`films/living-records/film/bar.py`](films/living-records/film/bar.py) (in 7 films)
+[`films/living-records/film/bar.py`](films/living-records/film/bar.py) (in 8 films)
 
 Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon, the goat who drove here.
 
@@ -223,7 +223,7 @@ Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon
 
 ## base
 
-[`films/a-regular-guy/film/base.py`](films/a-regular-guy/film/base.py) (in 59 films)
+[`films/a-regular-guy/film/base.py`](films/a-regular-guy/film/base.py) (in 60 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -250,7 +250,7 @@ Shared helpers: materials, boxes, imports, skinned creatures.
 
 ## beats
 
-[`films/living-records/film/beats.py`](films/living-records/film/beats.py) (in 8 films)
+[`films/living-records/film/beats.py`](films/living-records/film/beats.py) (in 9 films)
 
 beats.py : the clock of Living Records. 13 pictures a beat, about 111 beats a minute, swung. The band starts 6 beats (78 pictures) into the film.
 
@@ -382,7 +382,7 @@ place.py : the street of The Shrimp Dance, by day, all made in code. stop() is t
 
 ## cast
 
-[`films/a-regular-guy/film/cast.py`](films/a-regular-guy/film/cast.py) (in 67 films)
+[`films/a-regular-guy/film/cast.py`](films/a-regular-guy/film/cast.py) (in 68 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -452,7 +452,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/a-regular-guy/film/character.py`](films/a-regular-guy/film/character.py) (in 71 films)
+[`films/a-regular-guy/film/character.py`](films/a-regular-guy/film/character.py) (in 72 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -603,7 +603,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/a-regular-guy/film/crowd.py`](films/a-regular-guy/film/crowd.py) (in 58 films)
+[`films/a-regular-guy/film/crowd.py`](films/a-regular-guy/film/crowd.py) (in 59 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -617,7 +617,7 @@ The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the g
 
 ## cust
 
-[`films/tracksuit-suits/film/cust.py`](films/tracksuit-suits/film/cust.py) (in 21 films)
+[`films/tracksuit-suits/film/cust.py`](films/tracksuit-suits/film/cust.py) (in 22 films)
 
 The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
@@ -643,7 +643,7 @@ cuts.py : lines cut out of older recordings, or put together from two of them. N
 
 ## cyclops
 
-[`films/a-regular-guy/film/cyclops.py`](films/a-regular-guy/film/cyclops.py) (in 55 films)
+[`films/a-regular-guy/film/cyclops.py`](films/a-regular-guy/film/cyclops.py) (in 56 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -667,7 +667,7 @@ The Cyclops: one big clouded eye in the middle of the face, real lids that slide
 
 ## dance
 
-[`films/living-records/film/dance.py`](films/living-records/film/dance.py) (in 6 films)
+[`films/living-records/film/dance.py`](films/living-records/film/dance.py) (in 7 films)
 
 dance.py : the four steps of the Shrimp Dance for any Actor, on the beat. They are arrest orders: Hands up. Get down. Little legs. Step back. D=routine([(beat,'up'),(beat,'down'),...], b0=beat of the shot's second 0, ph=beats late, k=how big) -> dict(dance=..., hands=..., root=...) for an Actor. Steps: idle nod groove sway up down legs back freeze. A step holds until the next one. 'back' hops backwards twice and stays there; 'home' comes forward again while grooving.
 
@@ -713,7 +713,7 @@ OFF THE TABLE: everything that ends up on the table, and then off it. The table'
 
 ## deli
 
-[`films/a-regular-guy/film/deli.py`](films/a-regular-guy/film/deli.py) (in 36 films)
+[`films/a-regular-guy/film/deli.py`](films/a-regular-guy/film/deli.py) (in 37 films)
 
 Pastrami and nutmeg. Slices fly, slap onto faces and stay there, bent to the face; nutmeg comes whole and as dust.
 
@@ -772,7 +772,7 @@ dennis_vo.py ASSETS : Dennis as a lawyer on local TV. Kokoro says the lines in h
 
 ## diner
 
-[`films/a-regular-guy/film/diner.py`](films/a-regular-guy/film/diner.py) (in 18 films)
+[`films/a-regular-guy/film/diner.py`](films/a-regular-guy/film/diner.py) (in 19 films)
 
 The diner. The counter runs along X at y=0, its top at Z0. The kitchen is at -Y, the customers and the street at +Y.
 
@@ -855,7 +855,7 @@ Customers' hands that pick nuggets up, and the chosen nugget: dipped head first,
 
 ## eel
 
-[`films/a-regular-guy/film/eel.py`](films/a-regular-guy/film/eel.py) (in 51 films)
+[`films/a-regular-guy/film/eel.py`](films/a-regular-guy/film/eel.py) (in 52 films)
 
 The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and head of a laced moray.
 
@@ -1019,7 +1019,7 @@ A person in the air. Fly(person, pose=fn, path=fn): pose(t) says where the limbs
 
 ## folk
 
-[`films/a-regular-guy/film/folk.py`](films/a-regular-guy/film/folk.py) (in 63 films)
+[`films/a-regular-guy/film/folk.py`](films/a-regular-guy/film/folk.py) (in 64 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -1045,7 +1045,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/a-regular-guy/film/food.py`](films/a-regular-guy/film/food.py) (in 52 films)
+[`films/a-regular-guy/film/food.py`](films/a-regular-guy/film/food.py) (in 53 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -1140,7 +1140,7 @@ Gary: a vending machine with eyes, a flap for a mouth, a bow tie, and nothing bu
 
 ## gear
 
-[`films/a-regular-guy/film/gear.py`](films/a-regular-guy/film/gear.py) (in 58 films)
+[`films/a-regular-guy/film/gear.py`](films/a-regular-guy/film/gear.py) (in 59 films)
 
 The POCKETMAX: a handheld the size of a television, its rubber neck strap, the X-ray spine, and the living room.
 
@@ -1304,14 +1304,14 @@ hearlines.py : the two recognisers listen to every recorded line by itself
 
 ## hearmix
 
-[`films/i-dont-know/film/hearmix.py`](films/i-dont-know/film/hearmix.py) (in 5 films)
+[`films/i-dont-know/film/hearmix.py`](films/i-dont-know/film/hearmix.py) (in 6 films)
 
 hearmix.py [FILE] a-b ... : two speech recognisers listen to the finished sound (out/mix.wav, or a film) between these beats of the song, or between seconds with an s in front
 
 
 ## home
 
-[`films/tracksuit-suits/film/home.py`](films/tracksuit-suits/film/home.py) (in 29 films)
+[`films/tracksuit-suits/film/home.py`](films/tracksuit-suits/film/home.py) (in 30 films)
 
 Shrimp's dining room, his wife (spaghetti), and the evidence. home(door) builds the room; Wife(...) is a person-shaped figure of noodles that can slump into a pile on her chair; burns() are the two marks on the wall; suspect() is a meatball.
 
@@ -1428,7 +1428,7 @@ Granny's kitchen and its haunted appliances. Back wall y=2.6, front wall y=-3.4,
 
 ## kitset
 
-[`films/a-regular-guy/film/kitset.py`](films/a-regular-guy/film/kitset.py) (in 55 films)
+[`films/a-regular-guy/film/kitset.py`](films/a-regular-guy/film/kitset.py) (in 56 films)
 
 film.py PROJECT.json MODE [--shot ID] [--frames A-B] MODE: board (one or more stills per shot) | animatic (rough video frames) | still | final
 
@@ -1532,7 +1532,7 @@ lines_rec.py KOKORO_FOLDER : cuts the ElevenLabs takes in raw/ into lines (by lo
 
 ## lips
 
-[`films/a-regular-guy/film/lips.py`](films/a-regular-guy/film/lips.py) (in 67 films)
+[`films/a-regular-guy/film/lips.py`](films/a-regular-guy/film/lips.py) (in 68 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1590,7 +1590,7 @@ Sets for LUNCH RUN: home-made grass, trees, sky, lamps and shop fronts (no downl
 
 ## man
 
-[`films/a-regular-guy/film/man.py`](films/a-regular-guy/film/man.py) (in 4 films)
+[`films/a-regular-guy/film/man.py`](films/a-regular-guy/film/man.py) (in 5 films)
 
 The man from "Business Is Good": gold suit, disco-ball glasses, pointed teeth, and a body that comes apart. h=man(lost={'armL','armR','legR','legL','body'}) builds him without those parts; h.region['armL'] are the meshes of one part. freeze(h,'armL',joint) turns a part, in the pose of the current frame, into one loose object.
 
@@ -1638,7 +1638,7 @@ market.py : inside Mane Street Market, for Not Beans. The checkout (front) and t
 
 ## master
 
-[`films/i-dont-know/film/master.py`](films/i-dont-know/film/master.py) (in 4 films)
+[`films/i-dont-know/film/master.py`](films/i-dont-know/film/master.py) (in 5 films)
 
 master.py : what every song mix ends with: voices made clear, the words on top, one loudness (-14 LUFS), and a table of how far the words stand above everything else.
 
@@ -1653,7 +1653,7 @@ master.py : what every song mix ends with: voices made clear, the words on top, 
 
 ## mel
 
-[`films/tracksuit-suits/film/mel.py`](films/tracksuit-suits/film/mel.py) (in 29 films)
+[`films/tracksuit-suits/film/mel.py`](films/tracksuit-suits/film/mel.py) (in 30 films)
 
 Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spaghetti eye beams, his shrine office, a business card, sunglasses, a ball of noodles in mid-air.
 
@@ -1724,7 +1724,7 @@ AD=mel|din|sho mix3.py OUT.wav : the sound of one Volume 3 commercial. Everythin
 
 ## mocap
 
-[`films/a-regular-guy/film/mocap.py`](films/a-regular-guy/film/mocap.py) (in 65 films)
+[`films/a-regular-guy/film/mocap.py`](films/a-regular-guy/film/mocap.py) (in 66 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
@@ -1864,7 +1864,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/a-regular-guy/film/motion.py`](films/a-regular-guy/film/motion.py) (in 71 films)
+[`films/a-regular-guy/film/motion.py`](films/a-regular-guy/film/motion.py) (in 72 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1914,7 +1914,7 @@ mug.py : the Snail's photograph for the WANTED poster, once, into t/mug.png
 
 ## nana
 
-[`films/a-regular-guy/film/nana.py`](films/a-regular-guy/film/nana.py) (in 31 films)
+[`films/a-regular-guy/film/nana.py`](films/a-regular-guy/film/nana.py) (in 32 films)
 
 Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
@@ -1929,7 +1929,7 @@ Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
 ## noir
 
-[`films/tracksuit-suits/film/noir.py`](films/tracksuit-suits/film/noir.py) (in 32 films)
+[`films/tracksuit-suits/film/noir.py`](films/tracksuit-suits/film/noir.py) (in 33 films)
 
 Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's office, a rotary phone, the client, pearls, a badge, a fork, muzzle flashes.
 
@@ -1957,7 +1957,7 @@ Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's
 
 ## noise
 
-[`films/tracksuit-suits/film/noise.py`](films/tracksuit-suits/film/noise.py) (in 26 films)
+[`films/tracksuit-suits/film/noise.py`](films/tracksuit-suits/film/noise.py) (in 27 films)
 
 NOISE COMPLAINT: the people who were (or looked) too loud, the one-man band, two cops and their car, the library, papers, notebook, cricket, loading the revolver. MAKE[letter](d) builds a person; b bongos, c chips, l librarian, q mime, u loud look, h loud shirt, p bread, e elbows, k j cops, n the noisy man.
 
@@ -2018,7 +2018,7 @@ Pasta that used to be something else: the tongue's droop, the sword's droop, the
 
 ## noon
 
-[`films/tracksuit-suits/film/noon.py`](films/tracksuit-suits/film/noon.py) (in 12 films)
+[`films/tracksuit-suits/film/noon.py`](films/tracksuit-suits/film/noon.py) (in 13 films)
 
 Mr. Noon, who has a clock for a head, and Doreen, whose hair is a beehive. Also the bowl, the spoon, the pie, the flip clock and the ketchup. N=Noon(person); every picture: N.pose(f, M, minutes, ...) where M carries rest space to the world with the head bone.
 
@@ -2088,7 +2088,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/a-regular-guy/film/oldcast.py`](films/a-regular-guy/film/oldcast.py) (in 58 films)
+[`films/a-regular-guy/film/oldcast.py`](films/a-regular-guy/film/oldcast.py) (in 59 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -2125,7 +2125,7 @@ Fight effects: gunfire, bullets sliced into sushi, glowing knife arcs, shock rin
 
 ## opinion
 
-[`films/tracksuit-suits/film/opinion.py`](films/tracksuit-suits/film/opinion.py) (in 28 films)
+[`films/tracksuit-suits/film/opinion.py`](films/tracksuit-suits/film/opinion.py) (in 29 films)
 
 SECOND OPINION: the wife in her bowl, Salandra, the experts, the hot dog vendor, and the places they work. Bowl(): a mixing bowl of spaghetti with a red hat and pearls, one empty to move. MAKE[letter]() builds a person. clinic, theatre, hall, couch, lab, pad, space, cart: the sets.
 
@@ -2308,7 +2308,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/a-regular-guy/film/people.py`](films/a-regular-guy/film/people.py) (in 68 films)
+[`films/a-regular-guy/film/people.py`](films/a-regular-guy/film/people.py) (in 69 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -2420,7 +2420,7 @@ A REGULAR GUY: the staging, one function per shot. Each builds who and what is i
 
 ## place
 
-[`films/living-records/film/place.py`](films/living-records/film/place.py) (in 8 films)
+[`films/living-records/film/place.py`](films/living-records/film/place.py) (in 9 films)
 
 place.py : LIVING RECORDS, inside and from the street. x runs along the counter (y=0), Vice Principal Void stands behind it (+y), the back wall is at y=BK, the shop window and the door are at y=FR. build(view): B towards the back wall, F towards the street, A both, E from the street, N nowhere (a back room with one lamp).
 
@@ -2519,7 +2519,7 @@ place.py : the two ends of the telephone line. SHOP: Madame Hem's, which has les
 
 ## props
 
-[`films/a-regular-guy/film/props.py`](films/a-regular-guy/film/props.py) (in 63 films)
+[`films/a-regular-guy/film/props.py`](films/a-regular-guy/film/props.py) (in 64 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -2630,7 +2630,7 @@ HAPPY CLUCK. Counter along X, its top at Z0, front edge at y=0, staff at y>.9, k
 
 ## resto
 
-[`films/first-national-bank/film/resto.py`](films/first-national-bank/film/resto.py) (in 4 films)
+[`films/now-with-ham/film/resto.py`](films/now-with-ham/film/resto.py) (in 5 films)
 
 Chez Bernard: a small candle-lit restaurant at night. Also the waiter, the bag of chips and the chalkboard.
 
@@ -2970,7 +2970,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/a-regular-guy/film/setpieces.py`](films/a-regular-guy/film/setpieces.py) (in 68 films)
+[`films/a-regular-guy/film/setpieces.py`](films/a-regular-guy/film/setpieces.py) (in 69 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -2996,7 +2996,7 @@ The grocery store, parking lot, carts, corral, cars and $100 bill.
 
 ## setroom
 
-[`films/living-records/film/setroom.py`](films/living-records/film/setroom.py) (in 22 films)
+[`films/living-records/film/setroom.py`](films/living-records/film/setroom.py) (in 23 films)
 
 The sushi bar at night: hinoki counter, cedar walls, paper windows, lanterns. Metres. The door is at +Y, the counter at -Y.
 
@@ -3097,7 +3097,7 @@ shout.py ASSETS : Tony's lines as a man who sells pizza by shouting. Kokoro says
 
 ## shrimp
 
-[`films/a-regular-guy/film/shrimp.py`](films/a-regular-guy/film/shrimp.py) (in 45 films)
+[`films/a-regular-guy/film/shrimp.py`](films/a-regular-guy/film/shrimp.py) (in 46 films)
 
 Detective Shrimp: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
 
@@ -3131,7 +3131,7 @@ Where this film meets part 1's detective: his arms, the revolver, and what its b
 
 ## singer
 
-[`films/i-dont-know/film/singer.py`](films/i-dont-know/film/singer.py) (in 4 films)
+[`films/i-dont-know/film/singer.py`](films/i-dont-know/film/singer.py) (in 5 films)
 
 singer.py : makes Kokoro voices sing. S=Singers(KOKORO_FOLDER, {letter: voice}); S.sing(who, phonemes, midi note, seconds) puts one spoken syllable on one note with WORLD, S.shout(...) lifts a spoken line, track(...) lays a whole part. The method of Farty Boys and The Shrimp Dance.
 
@@ -3176,7 +3176,7 @@ The snail burglar: striped jersey, eye mask on his stalks, and somebody else's p
 
 ## song
 
-[`films/one-bomb/film/song.py`](films/one-bomb/film/song.py) (in 5 films)
+[`films/one-bomb/film/song.py`](films/one-bomb/film/song.py) (in 6 films)
 
 song.py KOKORO_FOLDER : sings ONE BOMB with Kokoro and WORLD (the method of Farty Boys): each syllable is spoken once, then put on its note and its beat. Writes out/song.npz, vo/m_song.mp3 with its syllables in words.json for the lips (second 0 = beat 0), and one mp3 for the crowd.
 
@@ -3192,7 +3192,7 @@ song.py KOKORO_FOLDER : sings ONE BOMB with Kokoro and WORLD (the method of Fart
 
 ## songcheck
 
-[`films/i-dont-know/film/songcheck.py`](films/i-dont-know/film/songcheck.py) (in 5 films)
+[`films/i-dont-know/film/songcheck.py`](films/i-dont-know/film/songcheck.py) (in 6 films)
 
 songcheck.py LETTERS a-b ... : two speech recognisers listen to these singers (out/*_song.npy), one by one and all together, between these beats
 
@@ -3200,7 +3200,7 @@ songcheck.py LETTERS a-b ... : two speech recognisers listen to these singers (o
 
 ## spag
 
-[`films/tracksuit-suits/film/spag.py`](films/tracksuit-suits/film/spag.py) (in 42 films)
+[`films/tracksuit-suits/film/spag.py`](films/tracksuit-suits/film/spag.py) (in 43 films)
 
 Shot things turn to spaghetti. Spag(objects or points, at, t0) : the victim stands for a moment as itself, made of noodles, then slumps into a pile with sauce and meatballs. Call .tick(t) before every picture. .top(t) is the height of the pile, so a hat can land on it.
 
@@ -3342,7 +3342,7 @@ strut.py : the Zebra's own music, a 1980s strut in E minor, as it was played in 
 
 ## supers
 
-[`films/a-regular-guy/film/supers.py`](films/a-regular-guy/film/supers.py) (in 13 films)
+[`films/a-regular-guy/film/supers.py`](films/a-regular-guy/film/supers.py) (in 14 films)
 
 The words on the picture, as a local TV ad would set them. draw(im,sup,t) -> im with the words that show at t.
 
@@ -3408,7 +3408,7 @@ Disco Toad: the head of the Yakuza Frogs (frogs.py), with real warts, and mirror
 
 ## toppings
 
-[`films/a-regular-guy/film/toppings.py`](films/a-regular-guy/film/toppings.py) (in 18 films)
+[`films/a-regular-guy/film/toppings.py`](films/a-regular-guy/film/toppings.py) (in 19 films)
 
 Everything they try on. Each maker returns objects placed in the frame of Jack's top (tj) or Dollar's top (td); z=0 is the surface.
 
@@ -3477,7 +3477,7 @@ TRACKSUIT SUITS, a commercial: the shop, its stolen gummy bears, and three who a
 
 ## troupe
 
-[`films/a-regular-guy/film/troupe.py`](films/a-regular-guy/film/troupe.py) (in 52 films)
+[`films/a-regular-guy/film/troupe.py`](films/a-regular-guy/film/troupe.py) (in 53 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -3563,7 +3563,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/tracksuit-suits/film/uniform.py`](films/tracksuit-suits/film/uniform.py) (in 42 films)
+[`films/tracksuit-suits/film/uniform.py`](films/tracksuit-suits/film/uniform.py) (in 43 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 
@@ -3662,7 +3662,7 @@ THE VOLUME 3 COMMERCIALS: Melikoi's office with a statue in it, Doreen's Diner, 
 
 ## veh
 
-[`films/tracksuit-suits/film/veh.py`](films/tracksuit-suits/film/veh.py) (in 27 films)
+[`films/tracksuit-suits/film/veh.py`](films/tracksuit-suits/film/veh.py) (in 28 films)
 
 Things to ride, in metres, front towards -Y, wheels on z=0. Each is a class with .root (an empty) and .roll(frame, metres).
 
@@ -3724,7 +3724,7 @@ voice.py: the same polish for every spoken line: less mud, more consonants, even
 
 ## voices
 
-[`films/i-dont-know/film/voices.py`](films/i-dont-know/film/voices.py) (in 11 films)
+[`films/i-dont-know/film/voices.py`](films/i-dont-know/film/voices.py) (in 12 films)
 
 voices.py KOKORO_FOLDER [names] : the spoken lines of I Don't Know, made with Kokoro.
 

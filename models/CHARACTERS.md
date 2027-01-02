@@ -39,8 +39,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | The seagull | `gull.Gull` | nugget |
 | Dylan and Brenda, restaurant crew | `staff.dylan()`, `staff.brenda()` | nugget |
 | Pancake Man | `pancakeman.py`, class `Stack` | short-stack; with a coffee, floating or upside down, `pancake()` in `mortgage_acts.py`, an-arm-and-a-leg |
-| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg; one arm or leg that moves by itself `deal.Limb`, off-the-table |
-| Bernard, who owns the restaurant Chez Bernard; his waiter is from duck-machine | `bern.bernard()`, `bern.waiter()` in [`manga/source/filmfl`](manga/source/filmfl/bern.py) | the manga's Floppy Business |
+| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg; one arm or leg that moves by itself `deal.Limb`, off-the-table; one loose arm or leg, `place.part('legL')`, now-with-ham |
+| Bernard, who owns the restaurant Chez Bernard; his waiter is from duck-machine | `bern.bernard()`, `bern.waiter()` in [`manga/source/filmfl`](manga/source/filmfl/bern.py); in color, singing, `place.bernard()` in [`now-with-ham`](films/now-with-ham/film/place.py) | the manga's Floppy Business; now-with-ham |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
 | The man with one bomb, and his bomb | `bombman.man()`; placed over his head by `bmb()` in `shots.py` | one-bomb |
 | The talking fire extinguisher shop | `bombman.Face` | one-bomb |
