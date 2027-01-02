@@ -31,11 +31,7 @@ L=dict(
  c3=[(0,'NOW you need a tracksuit!',1.02)],
  p6=[(0,"I'm a customer.",.95)],
  e10=[(0,"You're on a hanger.",.82)],
- g1=[(0,"Ooh. This one's warm.",.80)],
- g2=[(0,'How much?',.82)],
- e11=[(0,'Nineteen dollars.',.82)],
- p7=[(0,"I'll take me.",.92)],
- c4=[(0,'Sold!',.92)])
+ g1=[(0,"Ooh. This one's warm.",.80)])
 for n,S in L.items():
     if ONLY and n not in ONLY: continue
     w=n[0]; o=[np.zeros(int(.05*SR))]; at=.05; T=[]

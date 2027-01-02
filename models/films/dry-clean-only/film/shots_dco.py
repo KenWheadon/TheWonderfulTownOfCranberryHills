@@ -1,7 +1,7 @@
 """DRY CLEAN ONLY. Pig Man tries to buy one tracksuit at Tracksuit Suits. The shop's back wall is at +Y; people face the camera at -Y (yaw 0). Seconds, metres, degrees."""
 from shotkit import *
 import dco, trk
-from dco import heldsuit,twenty,snackbag,cheeto,drop,puddle
+from dco import heldsuit,snackbag,cheeto,drop,puddle
 S=Film('track'); D2=math.radians
 osc=lambda t,f,a=1.,p=0.:a*sin(t*f+p)
 def claw(q,d=(0,-1,.2),open=.1,**k): return dict(q=q,d=d,open=open,**k)
@@ -116,23 +116,6 @@ GW=lambda t:(1.62-.52*smooth(t/1.5),1.62-.02*smooth(t/1.5),152)
 S("This one's warm",3.5,'Medium, along the rail','Granny works her way along the sleeves. Green. Red. The next sleeve has an arm in it.',say="GRANNY: Ooh. This one's warm.",vo=[('g1',1.20)],world=IN,
   p=RAILED(tag=TAG,look=at_(1.15,1.55,1.35,w=.9),face=dict(shock=seq([0,0],[1.0,0],[1.2,.9],[9,.9]))),g=P((1.40,1.64),-112,look=lambda t:(V((.95,2.1,1.15)) if t<1.5 else V((.8,1.9,1.35)),.8),hands=hands(R=H(lambda t:(1.45-.585*ramp(t,.15,.8),1.94,1.13+.05*sin(t*5)*(t>.9)),(-1,.3,0),(1,0,0),42,pole=(.5,-.3,-1),world=True),L=H([.10,.25,-.28],(-.3,1,.1),(0,0,1),40)),face=dict(smile=seq([0,.1],[1.2,.1],[1.5,.6],[9,.6]))),
   cam=dict(at=(.94,-.25,1.50),look=(.98,1.9,1.38),lens=29,fstop=5,focus=(.9,1.8,1.4)),board=[2.])
-def e25(t,E): return dict(put=(-.16,1.20,62),lid=.44,head=(.20,.20,0),pitch=12,yaw=osc(t,1.1,2))
-S('How much?',3.3,'Three-shot','They talk across him. Her purse opens.',say='GRANNY: How much? DRY EYE EEL: Nineteen dollars. SOUND: a purse clicks open.',vo=[('g2',.15),('e11',1.35)],world=IN,
-  eel=e25,p=RAILED(tag=TAG,look=lambda t:(V((1.35,1.3,1.35)) if t<1.3 else V((0,1.1,1.75)),.9),face=dict(shock=con(.6),sad=con(.5))),g=P((1.34,1.48),-80,look=lambda t:(V((-.1,1.0,1.72)),.8),hands=hands(L=H([.16,.30,-.10],(-.3,1,.3),(0,0,1),40),R=H([.10,.30,-.02],(-.5,1,0),(0,0,-1),30))),props=[dict(make=dco.v3.handbag,M=lambda t,A,C,E:Tr(A['g'].grip('Left',t).translation+V((0,-.01,-.02)))@R_(A['g'].yaw,'Z'))],
-  cam=dict(at=(.60,-.80,1.50),look=(.60,1.8,1.42),lens=26,fstop=6,focus=(.8,1.7,1.5)),board=[.7,2.4])
-S("I'll take me",2.9,'Close on Pig Man','He looks at the purse. He looks at the tag. A hand comes up out of the sleeve with a twenty in it.',say="PIG MAN: I'll take me.",vo=[('p7',1.45)],world=IN,
-  p=RAILED(tag=TAG,look=lambda t:(V((.25,1.3,1.1)) if t<.55 else V((.66,1.5,1.2)) if t<1.05 else V((.9,.3,1.62)),.9),hands=hands(L=H([.37,.02,-.52],(.12,0,-1),(-1,0,0),14),R=H(lambda t:[.37-.15*ramp(t,.75,.45),.02+.24*ramp(t,.75,.45),-.52+.58*ramp(t,.75,.45)],lambda t:(-.05,.25-.1*ramp(t,.75,.45),-1+2*ramp(t,.75,.45)),lambda t:(-1,0,0) if t<.9 else (0,1,0),lambda t:14+36*ramp(t,.6,.3))),face=dict(smile=seq([0,0],[1.3,0],[1.6,.8],[9,.8]),shock=seq([0,.7],[1.,.7],[1.3,0],[9,0]))),
-  props=[dict(make=twenty,M=lambda t,A,C,E:Tr(A['p'].grip('Right',t).translation+V((-.01,-.030,.040)))@R_(.06*sin(t*4),'Y')@Matrix.Scale(1.15,4),t0=.80)],cam=dict(at=(.66,.50,1.62),look=(.62,2.0,1.60),lens=31,fstop=5,focus=(.64,1.85,1.55)),board=[2.])
-def c28(t): u=ramp(t,.02,.2); return crab(t,x=.15,y=.30,yaw=6,crouch=.12*abs(sin(t*10)),pitch=-6+osc(t,12,2),l=claw((.60,-.45,.58+.44*u+.03*sin(t*13)),(.35,-.35,1),.9),r=claw((-.60,-.45,.58+.44*u+.03*sin(t*12)),(-.35,-.35,1),.9),lid=.0,brow=.5,look=(.15,-2.5,1.5))
-S('Sold',1.3,'Low, wide lens','The happiest crab in the world.',say='TRACKSUIT CRAB: SOLD!',vo=[('c4',.08)],
-  crab=c28,cam=dict(at=[[0,(.10,-2.5,.98)],[.3,(.12,-2.1,1.0)],[2,(.12,-2.05,1.0)]],look=(.15,.1,1.16),lens=22,roll=con(-5),fstop=8,focus=(.15,-.4,1.1),shake_at=[.1],shake=.012),board=[.5])
-def carry(t,a):
-    N=dco.neck(a,t); M=a.world(t).to_3x3(); return {'Right':dict(at=N@V((-.10,.03,.36)),dir=M@V((.45,-.25,1)),palm=M@V((1,.1,-.3)),grip=62,w=1.,pole=M@V((-1,.1,.1)))}
-OUT=lambda t:(.30+.10*t,.35-.30*0*t,8)
-S('One tracksuit, one customer',4.2,'Wide, straight, slow','Pig Man walks out of the shop in his new tracksuit. He is carrying himself, by the hook.',say='SOUND: boots that do not squelch. The bell.',
-  crab=lambda t:crab(t,x=-1.25,y=.75,yaw=30,look=(.4,-.6,1.5),mouth=.42*(1-ramp(t,.55,.6))+.03,l=claw((.55,-.45,.85+.10*sin(t*9)),(.2,-.3,1),.6)),eel=lambda t,E:dict(put=(1.55,1.10,-28),lid=.44,yaw=-10+osc(t,1.1,2)),g=GRAN((.55,1.72),172,hands=hands(R=H([.20,.42,.02],(0,1,0),(-1,0,0),35))),world=dict(slot=[]),
-  p=P((.05,1.15),3,wear='track',clip='37_01',t0=.1,time=.84,travel=(.2,2.2),plant=False,lean=lambda t:(0,0),hook=.42,tag=TAG,face=dict(smile=con(.8)),look=at_(.2,-6,1.5,w=.7),hands=carry),
-  cam=dict(at=[[0,(.18,-3.2,1.42)],[4.2,(.18,-3.3,1.55)]],look=[[0,(.15,.6,1.25)],[4.2,(.15,.6,1.52)]],lens=25,fstop=8,focus=[[0,(.2,.6,1.3)],[4.2,(.2,-1.2,1.3)]]),board=[1.2,3.2])
 S('The end',2.6,'Title card','Dry Clean Only. Starring Pig Man.',say='SOUND: one last bell.',card=1,board=[1.])
 SHOTS=S.L
 if __name__=='__main__':

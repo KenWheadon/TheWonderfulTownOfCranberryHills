@@ -1,6 +1,6 @@
 # Dry Clean Only, the script
 
-A Cranberry Hills short, 1:14. 29 shots.
+A Cranberry Hills short, 1:02. 25 shots.
 
 ## The pitch
 
@@ -10,7 +10,7 @@ A Cranberry Hills short, 1:14. 29 shots.
 - **Practical objection:** he is not dry. He is not clean.
 - **Steps:** he says he won't wash it, he gets inspected, he goes through the car wash, he points at the other customer, he goes to the dry cleaner's.
 - **Turn:** he comes back on a hanger, so they put him out with the stock.
-- **Last beat:** somebody else wants him. He buys himself, and carries himself out by the hook.
+- **Last beat:** Granny works her way along the sleeves and finds one with an arm in it. "Ooh. This one's warm."
 
 ## Who is in it
 
@@ -28,22 +28,22 @@ The questions are in the [story guide](../../../STORY-GUIDE.md#check-a-new-idea-
 2. The customers are dry clean only (S04, S06, S07), and nobody argues with that. Pig Man asks how.
 3. Pig Man fixes each problem exactly as it is put to him (S05, S11, S15). The crab shouts and the eel inspects, as they always do.
 4. He is not dry, or he is not clean (S08, S09, S11).
-5. Nobody is charming about it. A man is sold off a rail for $19 (S23, S25).
+5. Nobody is charming about it. A man is hung on a rail for $19 (S23).
 6. The eel is calm in every scene, and the clown in every one of his.
-7. Muddy, wet, pressed, for sale, bought (S09, S11, S18, S23, S26).
-8. The hanger he came in on (S18) is how he leaves (S28). The tag (S23) is what he pays.
-9. He gets what he came for in S27, and S28 is him walking out with it. Nothing follows but the title.
+7. Muddy, wet, pressed, for sale, picked out (S09, S11, S18, S23, S24).
+8. The hanger he came in on (S18) is why he is stock (S22). Granny feels a sleeve in the first shot (S01) and his in the last (S24).
+9. He gets what he came for in S22: he is wearing it. S24 is what it costs him. Nothing follows but the title.
 10. Cheeto Clown turns a white tracksuit orange (S01, S10, S12, S14) and has it cleaned (S17). Granny works her way along the sleeves (S01, S24).
 11. Each scene is caused by the one before it. The clown's scene gives Pig Man his argument (S13) and his question (S15).
 12. Yes.
-13. Two speech recognisers heard all 24 lines in the finished mix.
+13. Two speech recognisers heard all 20 lines in the finished mix.
 14. Everybody can guess that he needs a dry cleaner. Nobody sees him come back on the rail (S18).
-15. The pictures carry it: he asks, he is checked, he washes, he is hung up, he pays (S02, S08, S11, S18, S26).
-16. The Cheetos get eaten, the tag gets paid, the hanger gets carried. The blue tracksuit from S03 is the one that the crab keeps holding up (S04, S21).
+15. The pictures carry it: he asks, he is checked, he washes, he is hung up, he is picked (S02, S08, S11, S18, S24).
+16. The Cheetos get eaten, and the tag goes on him. The blue tracksuit from S03 is the one that the crab keeps holding up (S04, S21).
 17. Yes, see 11.
 18. The lines give the verdicts. The pictures show what he does about them.
-19. Close on Pig Man when he works it out (S15), and when he hears the purse (S26).
-20. "I'll take me." (S26)
+19. Close on Pig Man when he works it out (S15).
+20. "Ooh. This one's warm." (S24)
 21. Mud, drips, orange, the plastic and the $19 tag all read small. The joke of S12 needs the sound.
 22. He walks in and asks for a tracksuit before anything is strange (S01, S02).
 
@@ -145,22 +145,6 @@ A claw snaps a price tag on him. Sound: click.
 
 Granny works her way along the sleeves. Green. Red. The next sleeve has an arm in it. Granny: Ooh. This one's warm.
 
-**25. How much?** (three-shot, 3.3 s)
-
-They talk across him. Her purse opens. Granny: How much? Dry Eye Eel: Nineteen dollars. Sound: a purse clicks open.
-
-**26. I'll take me** (close on Pig Man, 2.9 s)
-
-He looks at the purse. He looks at the tag. A hand comes up out of the sleeve with a twenty in it. Pig Man: I'll take me.
-
-**27. Sold** (low, wide lens, 1.3 s)
-
-The happiest crab in the world. Tracksuit Crab: SOLD!
-
-**28. One tracksuit, one customer** (wide, straight, slow, 4.2 s)
-
-Pig Man walks out of the shop in his new tracksuit. He is carrying himself, by the hook. Sound: boots that do not squelch. The bell.
-
-**29. The end** (title card, 2.6 s)
+**25. The end** (title card, 2.6 s)
 
 Dry Clean Only. Starring Pig Man. Sound: one last bell.

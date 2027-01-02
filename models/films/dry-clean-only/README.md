@@ -2,7 +2,7 @@
 
 Pig Man goes to Tracksuit Suits for one tracksuit. Dry Eye Eel will not sell him one. The sign on the wall says DRY CLEAN ONLY, and it means the customers.
 
-This is the approved cut. Ken approved it on Jan 2, 2027. Watch it here: [dry-clean-only.mp4](dry-clean-only.mp4), 1:14, 1280x720. It is not published yet.
+Ken approved the first cut (1:14) on Jan 2, 2027, and then asked for it to end on "This one's warm." This is that recut, waiting for Ken to approve it. Watch it here: [dry-clean-only.mp4](dry-clean-only.mp4), 1:02, 1280x720. It is not published yet.
 
 It is the short about the shop from the [Tracksuit Suits commercial](../tracksuit-suits/). "Dry clean only." was the eel's one line there. Here he means it.
 
@@ -27,14 +27,14 @@ The mix uses no sound files. Its levels are checked and two speech recognisers l
 - Dry Eye Eel sells by inspection. Dry and clean are two different things, and he says which one you are not.
 - There is a dry cleaner's next door, through two flaps in the wall. It does people. They come back on the ceiling rail, on a hanger, in plastic, pressed flat.
 - A tracksuit is $19. So is somebody in one.
-- Pig Man now owns a tracksuit, and himself.
+- Pig Man got his tracksuit. He was last seen on the rail, for $19.
 - Cheeto Clown comes out of the dry cleaner's as orange as he went in.
 
 The shop, its owners and the idea of customers trying to buy something there are the creator's. The story and the words are drafts by Claude.
 
 ## Voices
 
-All free Kokoro voices, so all 24 lines can be made again at no cost with [`vo_dco.py`](film/vo_dco.py).
+All free Kokoro voices, so all 20 lines can be made again at no cost with [`vo_dco.py`](film/vo_dco.py).
 
 | Line | Who | Words |
 |---|---|---|
@@ -58,10 +58,6 @@ All free Kokoro voices, so all 24 lines can be made again at no cost with [`vo_d
 | `p6` | Pig Man | I'm a customer. |
 | `e10` | Dry Eye Eel | You're on a hanger. |
 | `g1` | Granny | Ooh. This one's warm. |
-| `g2` | Granny | How much? |
-| `e11` | Dry Eye Eel | Nineteen dollars. |
-| `p7` | Pig Man | I'll take me. |
-| `c4` | Tracksuit Crab | Sold! |
 
 The crab and the eel are `bm_lewis`, 2.5 and 1.3 semitones down, as in their own films. Pig Man (`am_eric+am_liam`, up 1) and Granny (`am_echo+am_santa`, up 2) are stand-ins for their ElevenLabs voices. Cheeto Clown only crunches.
 
@@ -73,7 +69,7 @@ The title is set in Luckiest Guy (Apache 2.0, [licence](../../licenses/font-luck
 
 ## Shots
 
-29 shots.
+25 shots.
 
 | Shot | Name | Seconds | What happens |
 |---|---|---|---|
@@ -101,8 +97,4 @@ The title is set in Luckiest Guy (Apache 2.0, [licence](../../licenses/font-luck
 | S22 | You're on a hanger | 3.6 | Pig Man has his tracksuit. He is wearing it, on his hanger, on the rail, between a red one and a green one. Pig Man: I'm a customer. Dry Eye Eel: You're on a hanger. |
 | S23 | Nineteen dollars | 1.7 | A claw snaps a price tag on him. Sound: click. |
 | S24 | This one's warm | 3.5 | Granny works her way along the sleeves. Green. Red. The next sleeve has an arm in it. Granny: Ooh. This one's warm. |
-| S25 | How much? | 3.3 | They talk across him. Her purse opens. Granny: How much? Dry Eye Eel: Nineteen dollars. Sound: a purse clicks open. |
-| S26 | I'll take me | 2.9 | He looks at the purse. He looks at the tag. A hand comes up out of the sleeve with a twenty in it. Pig Man: I'll take me. |
-| S27 | Sold | 1.3 | The happiest crab in the world. Tracksuit Crab: SOLD! |
-| S28 | One tracksuit, one customer | 4.2 | Pig Man walks out of the shop in his new tracksuit. He is carrying himself, by the hook. Sound: boots that do not squelch. The bell. |
-| S29 | The end | 2.6 | Dry Clean Only. Starring Pig Man. Sound: one last bell. |
+| S25 | The end | 2.6 | Dry Clean Only. Starring Pig Man. Sound: one last bell. |
