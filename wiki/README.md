@@ -1196,7 +1196,7 @@ Eight Navy SEALs who stormed Sushi Man's bar with rifles up. He diced their bull
 
 ### Nelson
 
-Folding his whites at Dot's laundromat when the Cyclops's pastrami and nutmeg ruins them (ep. 13).
+Folding his whites at Dot's laundromat when the Cyclops's pastrami and nutmeg ruins them (ep. 13). Had one jar of pickles and five bolts on the door, and lost the pickles. He paid a dollar for it, because he has manners. (Film: A Regular Guy, not published yet.)
 
 - Episodes: 13
 
@@ -1407,6 +1407,13 @@ Pulled over Spaghetti Hands for erratic driving (creator's notes) and stopped th
 Prosecutes rug pulling in Rug Court and parking in Parking Court. Her exhibits, star witness, and jury were all eaten by Dennis; in the parking trial she was exhausted by one vehicle, two seats, and four legs, moved to tears by the back seat's testimony, and started a new form when the tandem was parked in court. (Scripts: Rug Court, No Standing.)
 
 - Episodes: 16, 25
+
+### The regular guy
+
+Lives in the sewer, and will come to your house and eat your pickles. It costs nothing, and you don't have to tell him if you have any: he'll smell them. He comes up through the sink and goes home down it, and puts the plug back in. All money is converted into pickles. He is not Manhole Man, who is much longer and sells rugs. (Film: A Regular Guy, not published yet.)
+
+- Catchphrase: I'm just a regular guy, though.
+- Visual: Bald with a few long hairs combed over, blue shirt, khaki trousers, of normal length.
 
 ### The Rug (unconfirmed)
 

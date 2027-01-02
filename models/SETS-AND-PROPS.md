@@ -102,6 +102,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | A wall of shoeboxes that bursts, one red shoe on anybody, a bow between two moving shoes, two curtains that open | `v3.shoebox`, `v3.one_shoe`, `v3.shop`, `laces` in `v3.extras` | sole-mates-shoes |
 | A tracksuit shop with rails, a podium and a hole in the wall; fat jars of gummy bears, labelled; a zip that closes over the lens; an empty tracksuit that falls over a heap; gummy bears hoovered out of a jar; noodles slurped into a mouth | `trk.shop`, `trk.jar`, `trk.Zip`, `trk.Drape`, `stream` in `trk.extras`, `trk.Noodles` | tracksuit-suits |
 | A candy shop with jars of gummy bears that arms steal one by one, a hole in the wall behind a poster that lifts, a name tag, a dollar, a counter full of gummy bears | `gum.shop`, `gum.jar`, `gum.poster`, `gum.Thief`, `gum.tag`, `gum.dollar`, `gum.heap` | gummy-bear-emporium |
+| A yellow kitchen with a door with five bolts, curtains, a lamp and a fridge door that a strong breath can pull, and a sink that a man fits through; a jar of pickles, full, empty, or with a dollar in it; single pickles; a manhole with a lid that flies; a sink plug; an arm on its own | `pk.kitchen`, `pk.jar`, `pk.gherkin`, `pk.money`, `pk.bag`, `pk.manhole`, `pk.cover`, `plug` and `armonly` in `pk_acts.py` | a-regular-guy |
 | A magnifying glass with a huge eye in it, a stamped case file, a handbag, a plinth with a rope | `v3.magnifier`, `v3.solved`, `v3.handbag`, `v3.lair` | melikoi-also-a-detective |
 | Eye beams that bend and bounce | `mel.Beams` | served-cold |
 | Flying chips, a sea of chips | `chips.py` | the-bowl |
@@ -162,6 +163,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
 | Smug boardroom jazz: walking bass, finger snaps, vibraphone and a trumpet with a plunger, and a very sad string section for the crying, made in code | off-the-table |
 | Ukulele strut, slap bass and brass, and a slow waltz that gains an instrument each time the table does, made in code | an-arm-and-a-leg |
+| A sunny local business jingle on a cheap ukulele and a toy box, which stops dead for five bolts, is breathed in, and goes down the drain, made in code | a-regular-guy |
 | Boxing film orchestra that gets bigger with every hit and stops dead: strings, drums, brass, choir, made in code; Chopin on a piano | mess-him-up |
 | 1980s power ballad: electric piano, pads, guitars, a gated snare, from an amplifier and then from everywhere, made in code | say-it-out-loud |
 | Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |

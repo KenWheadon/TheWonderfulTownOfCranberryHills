@@ -81,7 +81,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | Haunted toaster, fridge, washer, stove, microwave, kettle | `kitchen.py` | ghost-toasters |
 | The Gamer, the kicker | `cast.gamer()`, `cast.kicker()` | second-opinion |
 | Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company |
-| Dot, Nelson, Kaylee | `crowd.py` | loose-change; Dot sells in suds-and-duds; Nelson at breakfast next door in an-arm-and-a-leg |
+| Dot, Nelson, Kaylee | `crowd.py` | loose-change; Dot sells in suds-and-duds; Nelson at breakfast next door in an-arm-and-a-leg; Nelson loses his pickles, without a word, in a-regular-guy |
+| The regular guy, who lives in the sewer and eats your pickles: bald with a few long hairs combed over, blue shirt, khaki trousers, of normal length. Not Manhole Man | `reg.man()` | a-regular-guy |
 | Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
 | Mr. Finley in his go-kart, Dry Eye Eel, as plain meshes for the manga | `town.guest()`, made by `avatars/bake_fin.py` and `bake_eel.py` | manga chapter 13, `manga/source/film13` |
 | Crab family and Manhole Man in a manga street | `town.crab()`, `town.snake()` | manga chapter 13 |

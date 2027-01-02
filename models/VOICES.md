@@ -215,6 +215,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Doreen, selling | `af_sarah+af_kore` | .80 to 1.00 | -1 | doreens-diner, made with [`vo3.py`](films/doreens-diner/film/vo3.py) |
 | The Sole Mates salesman | `am_michael` .6 + `bm_fable` .4 | .85 to .92 | shouted, with a wobble | sole-mates-shoes, made with [`vo3.py`](films/sole-mates-shoes/film/vo3.py) |
 | The guy of the Gummy Bear Emporium | `am_puck` .65 + `am_liam` .35 | .80 to 1.32 | pushed | gummy-bear-emporium, made with [`vog.py`](films/gummy-bear-emporium/film/vog.py) |
+| The regular guy | `am_eric` .6 + `am_echo` .4 | .84 to 1.20 | up to +3, with a wider tune | a-regular-guy, made with [`vor.py`](films/a-regular-guy/film/vor.py) |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 
