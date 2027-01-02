@@ -12,6 +12,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | Sushi Man | `people.chef()`, knife and sushi in `props.py` | second-opinion |
 | Pig Man | `folk.pig()`, extra legs `folk.pig_legs`, tandem `bike.Tandem` | second-opinion |
 | Pig Man in a shower cap and trunks | `wpig.py` | well-well-well |
+| Pig Man muddy, dripping, pressed flat in a garment bag on a hanger, or in a tracksuit | `dco.pig`, `tracksuit.py` | dry-clean-only |
+| Cheeto Clown in a white tracksuit that turns orange | `dco.clown`, `dco.dust` | dry-clean-only |
 | Pig Man with a second head, or lying in a sandwich | `folk.pig_head()`, `folk.neck_tube()`; `prone_pose` in `film.py` | lunch-run |
 | Shrimp Detective | `shrimp.shrimp()`, revolver `shrimp.revolver()` | second-opinion |
 | Salandra, his wife | `opinion.salandra()`; as noodles, `home.Wife` | second-opinion |
@@ -105,7 +107,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | The Sole Mates salesman, in pink and in tears | `v3.seller()` | sole-mates-shoes |
 | Shrimp Detective in a tracksuit, mannequins in tracksuits, anybody in a tracksuit in any colour | `trk.Shr()`, `trk.mannequin()`, `trk.body(colour)` | tracksuit-suits |
 | A guy, who sells gummy bears: the man in the loud shirt with a name tag that says A GUY | `gum.guy()` | gummy-bear-emporium |
-| The Tracksuit Crab and Dry Eye Eel, alive in a film kit scene, and their arms alone, as long as needed | `crab.Crab`, `dryeel.make()` with the folder `dry/`, `gum.Arm` | gummy-bear-emporium |
+| The Tracksuit Crab and Dry Eye Eel, alive in a film kit scene, and their arms alone, as long as needed | `crab.Crab`, `dryeel.make()` with the folder `dry/`, `gum.Arm` | gummy-bear-emporium, dry-clean-only |
 | Officers, guards, mall cop | `uniform.py` | business-meh |
 
 ## In the avatar films
