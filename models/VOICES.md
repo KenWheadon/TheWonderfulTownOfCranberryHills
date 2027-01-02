@@ -84,7 +84,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Dot |  | `EMYWJ6jws25NB7xJgDxG` |  | loose-change |
 | Kaylee |  | `Mq1xODcoHXXzYXUO0ImV` |  | loose-change |
 | Tourist |  | `n27L8GNoVt7SPUboEQb7` |  | the-cut |
-| Taco Shoes Guy |  | `rHWSYoq8UlV0YIBKMryp` |  | shell-company |
+| Taco Shoes Guy |  | `rHWSYoq8UlV0YIBKMryp` |  | shell-company, cant-stop-the-magic |
 | Brenda the Teller |  | `lRGgBdmdfHYNiqPVpbiS` | flat | shell-company, no-standing |
 | Moray Eel / Chief Eel | Monotone Mike | `aWSwMfJOK8iYZivczje6` | completely flat | shell-company, no-standing, al-dente, business-meh, angel-hair |
 | Nana |  | `0rEo3eAjssGDUCXHYENf` |  | return-window, duty-free, on-my-break, short-stack, job-security |
@@ -103,7 +103,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Bowl announcer |  | `GajVvhZvi2sVN7lYuhtB` |  | the-bowl |
 | FBI lead agent |  | `M9UAxraM2w5tCjpOaIB0` |  | the-bowl |
 | FBI agent one |  | `MYiFAKeVwcvm4z9VsFAR` |  | the-bowl |
-| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint, shrimp-dance, melikoi-also-a-detective, doreens-diner, sole-mates-shoes, gummy-bear-emporium, i-dont-know, bass-pike-and-roe, tracksuit-suits |
+| Shrimp Detective | Vane | `cymHWdiF8WjUCg6vvFxx` | dry, tired, short sentences | al-dente, the-cut, finger-food, angel-hair, served-cold, second-opinion, noise-complaint, shrimp-dance, melikoi-also-a-detective, doreens-diner, sole-mates-shoes, gummy-bear-emporium, i-dont-know, bass-pike-and-roe, tracksuit-suits, now-with-ham |
 | The client with the pearls | Duchess | `kfvIMuzo1IW4QLnsCT92` |  | al-dente, angel-hair |
 | Eye Witness | Timmy - Anxious Nerd | `mrQhZWGbb2k9qWJb5qeA` | nervous | angel-hair, i-saw-that, how-do-i-look |
 | Melikoi | Edward | `zYcjlYFOd3taleS0gkk3` | jealous | served-cold, melikoi-also-a-detective, sole-mates-shoes |
@@ -126,7 +126,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Foodie |  | `TAYLCUPP8QbKEvsDVJnZ` |  | short-stack |
 | Ice shop owner |  | `TAYLCUPP8QbKEvsDVJnZ` |  | job-security |
 | Trucker |  | `BIDecpCwOWfm9O9hqJ2Q` |  | short-stack, business-meh |
-| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good, cut again for an-arm-and-a-leg, off-the-table |
+| Gold Suit Man | Money Mike | `0CMJAmlZa2gMxKuJObfG` |  | business-is-good, cut again for an-arm-and-a-leg, off-the-table, now-with-ham (the same recording as in business-is-good) |
 | Fire Chief |  | `U0xH5XqH9N0NawL9bdEo` |  | job-security |
 | Brenda (fire crew, restaurant manager) |  | `hgnWqggl2GuD6Xmc3ymR` | flat | job-security, nugget |
 | Business Meh's assistant |  | `hgnWqggl2GuD6Xmc3ymR` |  | business-meh |
@@ -198,7 +198,10 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Flight attendant, later an ostrich | `af_heart+bf_emma` | .95 | | in-flight-meal |
 | Businessman, later a hen | `am_michael+am_puck` | .83 | +1 | in-flight-meal |
 | Juggernaut | `af_river` .6 + `af_heart` .4 | .70 to .92 | -2 | i-dont-know |
-| Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
+| Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting, cant-stop-the-magic |
+| The man at the skate park | `am_michael+am_echo` | .90 to .96 | -1.5 | cant-stop-the-magic |
+| Bro | `af_nova` .7 + `af_nicole` .3 | .92 | -0.5 | cant-stop-the-magic |
+| Dude | `am_onyx` .6 + `am_puck` .4 | 1.0 | -0.5 | cant-stop-the-magic |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |
 | The delivery man | `am_onyx+am_michael` | .92 | -0.5 | housewarming |
@@ -213,8 +216,10 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Dot, selling | `af_bella+bf_lily` | .95 to 1.10 | +1, pushed | suds-and-duds, made with `say_ads.py` |
 | Brenda the Teller, selling | `af_bella+af_sky` | .90 to 1.00 | -2, flat | first-national-bank, made with `say_ads.py` |
 | Doreen, selling | `af_sarah+af_kore` | .80 to 1.00 | -1 | doreens-diner, made with [`vo3.py`](films/doreens-diner/film/vo3.py) |
+| Bernard, who owns Chez Bernard (new, sung only) | `bm_daniel+am_fenrir` | .7 to 1.05 | sung, G3 to E flat 5 | now-with-ham, made with [`song.py`](films/now-with-ham/film/song.py) |
 | The Sole Mates salesman | `am_michael` .6 + `bm_fable` .4 | .85 to .92 | shouted, with a wobble | sole-mates-shoes, made with [`vo3.py`](films/sole-mates-shoes/film/vo3.py) |
 | The guy of the Gummy Bear Emporium | `am_puck` .65 + `am_liam` .35 | .80 to 1.32 | pushed | gummy-bear-emporium, made with [`vog.py`](films/gummy-bear-emporium/film/vog.py); bear-trap, [`vo_trap.py`](films/bear-trap/film/vo_trap.py) |
+| The regular guy | `am_eric` .6 + `am_echo` .4 | .84 to 1.20 | up to +3, with a wider tune | a-regular-guy, made with [`vor.py`](films/a-regular-guy/film/vor.py) |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.
 

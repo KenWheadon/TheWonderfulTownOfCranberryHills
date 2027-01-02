@@ -1,6 +1,6 @@
 # Cranberry Hills Wiki
 
-The official registry of The Wonderful Town of Cranberry Hills: 76 episodes, 92 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
+The official registry of The Wonderful Town of Cranberry Hills: 92 episodes, 110 citizens, 11 story threads. Machine-readable copy: [wiki.json](wiki.json).
 
 ## Episodes
 
@@ -642,11 +642,13 @@ Film: [i-saw-that](../models/films/i-saw-that/)
 
 ### 59. [Housewarming](https://www.youtube.com/watch?v=YSxFhf3NTV4&list=PLNmQumVO6xuE)
 
-Thirty years of fires tonight, and the Fire Chief just wants to sit down. He needs furniture — everything, start small. A delivery man greets him: same as last night. The Chief has never ordered furniture in his life. One throw pillow. A nightstand, which is a hot dog stand: it is night, and he is standing. A love seat, which he loves. Close enough. All it needs now is a fireplace. Fire. Place. Oh my god. Fire. Same time tomorrow, chief. He has never ordered furniture in his life. (Captions; film not yet in the repository.)
+Thirty years of fires tonight, and the Fire Chief just wants to sit down. He needs furniture — everything, start small. A delivery man greets him: same as last night. The Chief has never ordered furniture in his life. One throw pillow. A nightstand, which is a hot dog stand: it is night, and he is standing. A love seat, which he loves. Close enough. All it needs now is a fireplace. Fire. Place. Oh my god. Fire. Same time tomorrow, chief. He has never ordered furniture in his life. (Film: Housewarming.)
 
 *Thirty years of fires; the Fire Chief just wants to sit down. Furniture arrives whether he ordered it or not. A fireplace is a place for fire.*
 
 Citizens: Fire Chief, Pig Man
+
+Film: [housewarming](../models/films/housewarming/)
 
 ### 60. [Farty Boys](https://www.youtube.com/watch?v=DeKok68u9dg&list=PLNmQumVO6xuE)
 
@@ -846,13 +848,210 @@ Threads: Shrimp Detective
 
 Film: [mess-him-up](../models/films/mess-him-up/)
 
+### 77. [Arms length](https://www.youtube.com/watch?v=YwpXwYV3jp0&list=PLNmQumVO6xuE)
+
+Business Meh returns THE REACHER, a grabber for reaching things, because you have to hold it. The returns counter is six feet past the yellow line and Todd can't come around it, so Meh cries until the counter floats to him. The receipt is in his own breast pocket, also too far; Todd fetches it with the grabber, which proves it works. Meh wants that one. It is the same one, but this one comes with a Todd. Floor model. No returns. (Film: Arm's Length.)
+
+*Business Meh returns a grabber because you have to hold it. Todd comes with it; floor model, no returns.*
+
+Citizens: Business Meh, Todd
+
+Film: [arms-length](../models/films/arms-length/)
+
+### 78. [Blind spot](https://www.youtube.com/watch?v=NoCPb3ABk_I&list=PLNmQumVO6xuE)
+
+Dry Eye Eel can't find a gummy bear anywhere; one the size of a toddler is stuck to his back. He walks into an eye doctor's by accident — Bean Can Woman at the front desk, Spaghetti Hands the doctor, reading the chart as gummy bears all the way down. The eye drops work, his eyes drop, and one rolls behind him and sees a man in his tracksuit who has a gummy bear. He runs out after himself. (Film: Blind Spot.)
+
+*Dry Eye Eel's missing gummy bear is on his back. The eye drops work; his eyes drop.*
+
+Citizens: Dry Eye Eel, Bean Can Woman, Spaghetti Hands
+
+Film: [blind-spot](../models/films/blind-spot/)
+
+### 79. [Off the table](https://www.youtube.com/watch?v=Lp_g8pcNQBo&list=PLNmQumVO6xuE)
+
+Business Meh is selling a lamp. It is the Zebra's lamp, so the Zebra sends in a negotiator: Gold Suit Man. Every offer stops one foot short of Meh's paws, he cries, and the slime washes it off the table — first $20, then money, then the Zebra's own house. The flood brings all of it back into his hands. The Zebra goes home with his lamp to a bare rectangle. And that is called negotiating. (Film: Off the Table.)
+
+*The Zebra pays a house for his own lamp. Crying looks like bargaining; Business Meh would have taken the $20.*
+
+Citizens: Business Meh, Business Meh's Assistant, Zebra, Gold Suit Man
+
+Film: [off-the-table](../models/films/off-the-table/)
+
+### 80. [Not beans](https://www.youtube.com/watch?v=tvcLHojsFfw&list=PLNmQumVO6xuE)
+
+The Zebra needs a padlock, because nobody gets in his home. At Mane Street Market, Barb scans the padlock, then scans him: the stripes on his neck read as beans, and there is a sign — the scanner is always right. Security puts him on the bean shelf, Bean Can Woman looks along it and sees no beans, and he is reduced to 49 cents. Then a customer with a horn picks him. On the belt, he finally says it: I'm beans. (Film: Not Beans.)
+
+*The scanner is always right. The Zebra is beans, $1.99, reduced to 49 cents.*
+
+Citizens: Zebra, Barb, Bean Can Woman, Unicorn
+
+Film: [not-beans](../models/films/not-beans/)
+
+### 81. [In-flight meal](https://www.youtube.com/watch?v=0BJ8b2wBmeM&list=PLNmQumVO6xuE)
+
+Sushi Man flies to work by flapping his regular human arms, meets an airliner head-on, and politely says after you. Both of them go. In the fall, service continues — chicken, or fish? Unfortunately, we just have fish — and his sushi turns the passengers into birds, including a hen who ordered chicken and an ostrich who just runs. They grab on, both his arms are taken, so he eats a family-size roll himself and flies away a whale, with three birds on his back. (Film: In-Flight Meal.)
+
+*Sushi Man flies to work by flapping his arms. Unfortunately, we just have fish.*
+
+Citizens: Sushi Man, Gym Guy, Nana
+
+Threads: Sushi Man
+
+Film: [in-flight-meal](../models/films/in-flight-meal/)
+
+### 82. [I don't know](https://www.youtube.com/watch?v=0rBOKU-wmJ8&list=PLNmQumVO6xuE)
+
+Juggernaut, a chinchilla of very dense fur, is standing in Shrimp Detective's sun. That's theft. Six spaghetti shots do nothing — her fur is resisting arrest; it does that — so she goes to jail, and walks out again whenever nobody is looking, through bars tied in a bow. How'd she do that? She doesn't know. Shrimp guards her himself, does not blink, shoots a loitering plant, and ends up in a birdcage. She has a donut. (Film: I Don't Know.)
+
+*Juggernaut's fur is resisting arrest. How'd she do that? She doesn't know.*
+
+Citizens: Shrimp, Juggernaut, The Police
+
+Threads: Shrimp Detective
+
+Film: [i-dont-know](../models/films/i-dont-know/)
+
+### 83. [Time out](https://www.youtube.com/watch?v=iN93rSAxRg8&list=PLNmQumVO6xuE)
+
+One slice of pie is left at Doreen's Diner. Vice Principal Void, a hole full of stars in half-moon glasses, sends everybody ahead of it to the shadow dimension for doing something wrong. It takes three seconds. From the inside it takes centuries, so Mr. Noon has no time left for pie, the chips come back soggy and the pastrami moldy. It has nothing to do with the pie, it says. Then it finds a goat behind it, sends itself, and the goat eats the pie. How was it? Not long enough. (Film: Time Out.)
+
+*Vice Principal Void wants the last slice of pie. Three seconds in the shadow dimension take centuries. The goat eats the pie.*
+
+Citizens: Vice Principal Void, Mr. Noon, Doreen, Cyclops, The Goat
+
+Film: [time-out](../models/films/time-out/)
+
+### 84. [An arm and a leg](https://www.youtube.com/watch?v=9PyuUn0w0Ds&list=PLNmQumVO6xuE)
+
+Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. (Film: An Arm and a Leg.)
+
+*Nelson would like to eat Pancake Man. A man with a mortgage is a person. Gold Suit Man plays with the interest rate. It comes with ham.*
+
+Citizens: Nelson, Pancake Man, Gold Suit Man
+
+Film: [an-arm-and-a-leg](../models/films/an-arm-and-a-leg/)
+
+### 85. [Police? Please hold](https://www.youtube.com/watch?v=-Xa3vkF7Sg4&list=PLNmQumVO6xuE)
+
+Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. (Film: Please Hold.)
+
+*Madame Hem calls the police about a snail who is not buying anything. The hold music is the police, live. Could you put me back on hold?*
+
+Citizens: Madame Hem, Snail, The Police
+
+Film: [please-hold](../models/films/please-hold/)
+
+### 86. [Market price](https://www.youtube.com/watch?v=pdv89v_zhKY&list=PLNmQumVO6xuE)
+
+Shrimp Detective was gone for one night. He came back to a different city: the law was gone, so was the spaghetti, and a noodle costs four thousand dollars. The police checked everybody he ever shot — they did it, all of them (the man with the bread was just bread). He has one bullet, four hundred crimes, and the Noisy Man. So he asks the Noisy Man how loud it goes. Nobody had ever asked him that. There's been a noise complaint. (Film: Market Price.)
+
+*Shrimp was gone one night. A noodle costs four thousand dollars, everybody he ever shot was guilty, and he has one bullet, four hundred crimes, and the Noisy Man. Part 3 of the noise complaint story.*
+
+Citizens: Shrimp, The Noisy Man, The Police
+
+Threads: Shrimp Detective
+
+Film: [market-price](../models/films/market-price/)
+
+### 87. [One bomb](https://www.youtube.com/watch?v=pFpX0sjYU_U&list=PLNmQumVO6xuE)
+
+Main Street is on fire, and a man has one giant bomb left. Everybody wants to be blown up — the bakery, a hip, a building with a meeting at three. He cannot decide, so he sings about it, all the way past a shop called BOMBS, where he buys one more, hands over the first, and blows up the fire. That is how fire works, Chief. (Film: One Bomb.)
+
+*One bomb, so many things to blow up. Nobody is afraid. The fire department is part of it.*
+
+Citizens: Man With One Bomb, Shouting Building, Kevin, Moray Eel, Nana, Todd
+
+Film: [one-bomb](../models/films/one-bomb/)
+
+### 88. [Gummy bear emporium](https://www.youtube.com/watch?v=6ZVv22GwXeg&list=PLNmQumVO6xuE)
+
+A commercial for Shrimp Detective Volume 3. A guy sells gummy bears next door to Tracksuit Suits and is robbed through the wall the whole time — Tracksuit Crab's claw, Dry Eye Eel's hand. Buy them before they're stolen. He's not kidding. Shrimp wants one gummy bear, calls false advertising a crime, and shoots the victim. (Film: Gummy Bear Emporium.)
+
+*We're here until we're not. Nobody pays us. Please pay us.*
+
+Citizens: A Guy, Tracksuit Crab, Dry Eye Eel, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [gummy-bear-emporium](../models/films/gummy-bear-emporium/)
+
+### 89. [Bass, Pike & Roe!](https://www.youtube.com/watch?v=ut6PtI381Ks&list=PLNmQumVO6xuE)
+
+A commercial for Shrimp Detective Volume 3. At Mr. Finley's firm, your paperwork is gone by five, because he is on fire. Divorce papers gone, still married. Small print gone. Evidence gone — Shrimp, the next client behind the EVIDENCE folder, objects: destroying evidence is a crime. Gone by five. (Film: Bass, Pike & Roe.)
+
+*The paperwork people. Gone by five.*
+
+Citizens: Mr. Finley, Finley's Boss, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [bass-pike-and-roe](../models/films/bass-pike-and-roe/)
+
+### 90. [Hot dogs](https://www.youtube.com/watch?v=bogSZ5F4y5Q&list=PLNmQumVO6xuE)
+
+A hot dog commercial. Mustard fixes everything: flat tire, broken heart — double mustard. Try the six-foot dog. Shrimp calls it assault with mustard. Fix that. (Captions only; no film folder in repo yet.)
+
+*Mustard fixes everything.*
+
+Citizens: Hot Dog Vendor, Pig Man, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [hot-dogs](../models/films/hot-dogs/)
+
+### 91. [Tracksuit Suits](https://www.youtube.com/watch?v=qTOoLcjeX6Q&list=PLNmQumVO6xuE)
+
+Volume 3 commercial. Thirty seconds in a shop that sells nothing but tracksuits. Tracksuit Crab does the selling; Dry Eye Eel eats the free gummy bears coming through a hole in the wall from the Gummy Bear Emporium next door. Grand theft gummy. Shrimp is the middle mannequin. (Film: Tracksuit Suits.)
+
+*Grand theft gummy.*
+
+Citizens: Tracksuit Crab, Dry Eye Eel, Shrimp
+
+Threads: Shrimp Detective
+
+Film: [tracksuit-suits](../models/films/tracksuit-suits/)
+
+### 92. [Living records](https://www.youtube.com/watch?v=p7-dHiMdChE&list=PLNmQumVO6xuE)
+
+A music video for the record shop where you hear a song for the last time. The records are alive and sing themselves. Vice Principal Void runs the place: once you have heard a song there you can never hear it again — it is taken out of your head and goes on the shelf in a jar. The songs are classics, or so they say. Nobody can recall one. Please don't come on down. (Film: Living Records.)
+
+*Hear it once. Please don't come on down.*
+
+Citizens: Vice Principal Void, The Goat, Mr. Noon, Cyclops
+
+Film: [living-records](../models/films/living-records/)
+
 ## Citizens
+
+### A Guy
+
+Seller at the Gummy Bear Emporium, next door to Tracksuit Suits. His name tag says HELLO I AM A GUY. Robbed through the wall the whole commercial; he has noticed the robbery, not the hole. Nobody pays us. Please pay us. (Film: Gummy Bear Emporium.)
+
+- Catchphrase: I'm just a guy with some gummy bears.
+- Visual: Round glasses, loud blue shirt with gummy-bear blobs.
+- Episodes: 88
+
+### Barb
+
+Checkout 1 at Mane Street Market. She has seen this before. Scans a padlock, then scans the Zebra: beans. There is a sign, and she points at it — the scanner is always right. Reduced to 49 cents, he is still beans. (Film: Not Beans.)
+
+- Catchphrase: The scanner is always right.
+- Visual: Checkout clerk in a green uniform, at the till with a scanner microphone.
+- Episodes: 80
 
 ### Bean Can Woman (unconfirmed)
 
 Her lower half is a giant can of beans. She is often dripping beans places and tries to hide them, since people don't like the mess: she has rolled a rug over the beans, placed a dog over the beans, and once dragged a Channel 8 news anchor over the beans. Name provisional. (Creator's notes.)
 
-- Episodes: 6, 36, 37, 38
+- Episodes: 6, 36, 37, 38, 78, 80
+
+### Boss Frog
+
+Leader of the Yakuza Frogs. Polite menace. 'You try, Rock Salt.' Loves Nan. Their game: cut a deck of cards with a sword, then take the wallet off the person's chest with the tongue. (Shrimp Detective manga, Shell Game.)
+
+- Catchphrase: I love Nan.
+- Episodes: 28, 30, 41, 76
 
 ### Brenda the Teller
 
@@ -862,20 +1061,31 @@ Teller at First National Bank, where the bank just does cheeseburgers now (ep. 1
 - Voice: Flat.
 - Episodes: 12, 25, 43, 44, 70
 
+### Burglars
+
+They rob the neighbours, then Shrimp and Salandra, then come back next week. They are just repurposing. More people to share the food with. (Shrimp Detective manga, Cleaning House / House Arrest.)
+
+
 ### Business Meh
 
 A giant hairless cat in a pinstripe suit with a corner office. Food a foot away is too far; he has arms but doesn't want to. He cries until the slime carries the food to him: a tuna sandwich, a diner's whole fish (after a crust lands in the man's coffee), a free meal from the whole diner, which is called negotiating, and the boardroom ham. Meh (ep. 46, script: Business Meh).
 
 - Catchphrase: Business.
 - Visual: Giant hairless cat, pinstripe suit; enormous crusty eyes.
-- Episodes: 46
+- Episodes: 46, 77, 79
 
 ### Business Meh's Assistant
 
 Greets Business Meh every morning and sails past in her spinning chair when the slime takes the boardroom (ep. 46).
 
 - Catchphrase: It's in my MOUTH!
-- Episodes: 46
+- Episodes: 46, 79
+
+### Cart-Return Guy
+
+Works the cart return at the Extreme Big Market. Watched a man not return his cart, half a foot out. (Shrimp Detective manga, Shelf Life.)
+
+- Catchphrase: Sir, it's half a foot.
 
 ### Channel 8 News Anchor (unconfirmed)
 
@@ -897,19 +1107,38 @@ Shrimp's chief. Read the report on the hydrant, the clown and the client, conced
 
 - Episodes: 26, 48
 
+### Crab Family
+
+Dad, kid and mom crabs outside Bass, Pike & Roe. 'Dad, I'm hungry.' 'We don't got food.' We're all food. (Shrimp Detective manga, Smoking Gun.)
+
+- Catchphrase: We're all food.
+
 ### Cyclops
 
 An enormous blind Cyclops who taps his way around with a cane. His speech comes out as pastrami and nutmeg; his actual words appear only as subtitles, and they are very polite. Needed change for a five at the laundromat while standing in front of the change machine. Held Nana's purse during the blender match and still had it at the end. Name confirmed by script; previously listed as Blind Cyclops.
 
 - Visual: Enormous, one eye, cane.
 - Voice: Speaks pastrami and nutmeg; subtitles carry the words.
-- Episodes: 13, 14, 66, 68, 71, 75
+- Episodes: 13, 14, 66, 68, 71, 75, 83, 92
 
 ### Daniel
 
 Returned his shopping cart all the way across the lot instead of leaving it by his car, and a unicorn galloped out of the store and paid him $100 (ep. 1, script: Mane Street). Later towed around the Bowl in his shopping cart by the unicorn. Name confirmed by script.
 
 - Episodes: 1, 19
+
+### Dart
+
+The small Yakuza Frog. One blind white eye with a plain flat scar below it; first appears in Shell Game, origin unexplored. 'I was spaghetti for a week. I smelled like basil.' (Shrimp Detective manga.)
+
+- Catchphrase: I smelled like basil.
+- Episodes: 28, 30, 41, 76
+
+### Deb
+
+Corner-store cashier. 'That'll be $39.99.' The store does not do pennies anymore. (Shrimp Detective manga, House Arrest.)
+
+- Catchphrase: Thanks.
 
 ### Denise
 
@@ -942,7 +1171,7 @@ Works the diner counter; has worked there a long time and has never hurried in h
 
 - Catchphrase: Lunch ends at two.
 - Visual: Beehive hair; bees.
-- Episodes: 54, 68, 71, 73
+- Episodes: 54, 68, 71, 73, 83
 
 ### Dot
 
@@ -956,7 +1185,7 @@ Very dry. These are his eyes; this is his tracksuit. Loves gummy bears, eats nea
 
 - Catchphrase: Gummy bear.
 - Visual: Eel in a tracksuit.
-- Episodes: 22, 24, 27, 35, 36, 37, 38, 40
+- Episodes: 22, 24, 27, 35, 36, 37, 38, 40, 78, 88, 91
 
 ### Duck (unconfirmed)
 
@@ -982,11 +1211,18 @@ A witness whose whole head is one enormous eye. Name: Witness. First name: Eye. 
 
 ### Fat Rat
 
-Wants to light one candle and read a lovely book, by candlelight, with Disco Toad. It has to be a matchbook, for the ambiance; a lighter will not do, and neither will the fire department. Took a hotel matchbook without paying the $400. Chapter one: nobody paid for the hotel. (Film: Mood Lighting.)
+Wants to light one candle and read a lovely book, by candlelight, with Disco Toad. It has to be a matchbook, for the ambiance; a lighter will not do, and neither will the fire department. Took a hotel matchbook without paying the $400. Chapter one: nobody paid for the hotel. (Film: Mood Lighting.) Reads on a bench at the skate park, next to the drain, when it starts to rain lettuce. Was already here. Has been used as a skateboard, and would like it noted that you cannot use a rat like that. (Film: Can't Stop the Magic.)
 
 - Catchphrase: No ambiance.
 - Visual: A fat rat.
 - Episodes: 53
+
+### Finley's Boss
+
+Boss at Bass, Pike & Roe, Mr. Finley's firm. Paperwork gone by five. She has the last word. (Film: Bass, Pike & Roe.)
+
+- Catchphrase: Gone by five.
+- Episodes: 89
 
 ### Fire Chief
 
@@ -1036,7 +1272,7 @@ A man in a gold suit, disco glasses, and pointed teeth, made of ham. Runs down t
 
 - Catchphrase: BUSINESS IS GOOD!
 - Visual: Gold suit, disco glasses, pointed teeth.
-- Episodes: 41
+- Episodes: 41, 79, 84
 
 ### Goosepaste (unconfirmed)
 
@@ -1062,7 +1298,7 @@ A little old lady. Pedals backwards on Pig Man's tandem (ep. 11); her toaster ca
 
 Bikes every day, at the gym; no help on a real tandem (ep. 11).
 
-- Episodes: 11, 62, 65, 76
+- Episodes: 11, 62, 65, 76, 81
 
 ### Haunted Blender
 
@@ -1075,7 +1311,7 @@ Returned at one point by a short, spunky old lady. (Creator's notes.)
 Runs a cart on a corner. Said nothing while Shrimp complained about forty experts, then fixed Salandra with mustard and one twist of his tongs. It's not rocket science. It's just spaghetti (ep. 50).
 
 - Catchphrase: It's not rocket science. It's just spaghetti.
-- Episodes: 50
+- Episodes: 50, 90
 
 ### Jester Anteater (unconfirmed)
 
@@ -1091,6 +1327,14 @@ Presides over Rug Court and Parking Court in a wig made of pure wool, which Denn
 - Visual: Wool wig.
 - Episodes: 16, 25
 
+### Juggernaut
+
+A chinchilla whose fur is so dense that Shrimp Detective's spaghetti shots do nothing; she eats the spaghetti. She knows the way to the police station, goes again, and walks out of the cell whenever nobody is looking — through bars tied in a bow, into a birdcage arrangement for the detective. How'd she do that? She doesn't know. She has a donut, and a small red bag. (Film: I Don't Know.)
+
+- Catchphrase: I don't know.
+- Visual: A very large, very fluffy grey chinchilla with a small red bag.
+- Episodes: 82
+
 ### Kaylee
 
 Sees the Cyclops coming at the laundromat and wants none of it (ep. 13).
@@ -1103,7 +1347,13 @@ Sees the Cyclops coming at the laundromat and wants none of it (ep. 13).
 Firefighter. Helps with fire, then water, then fire, then water. When there is nothing left to burn, he is part of the solution. (Script: Job Security.)
 
 - Catchphrase: Fire! Water!
-- Episodes: 43, 53
+- Episodes: 43, 53, 87
+
+### Lime
+
+Yakuza Frog dealer and planner. Always wears a visor. His plan: take Shrimp Detective's ammo. Dream: 'This is a gun.' 'Okay.' BANG. 'That was the game. What a quick game.' (Shrimp Detective manga, Shell Game.)
+
+- Episodes: 28, 30, 41, 76
 
 ### Linda (unconfirmed)
 
@@ -1121,7 +1371,7 @@ A cherry. Appears in The Form - Part 4. In the captions, Dry Eye Eel does not ea
 Runs a clothing shop with a runway where the fitting rooms should be. You stain it, you buy it — a policy the blind Cyclops tested repeatedly with pastrami. (Film: How Do I Look?)
 
 - Catchphrase: You stain it. You buy it.
-- Episodes: 75
+- Episodes: 75, 85
 
 ### Mall Cop
 
@@ -1130,6 +1380,15 @@ Rides a scooter. Stopped the Yakuza Frogs' garden-gnome baby (paid six hundred, 
 - Catchphrase: Respect.
 - Visual: Segway/scooter.
 - Episodes: 30, 34
+
+### Man With One Bomb
+
+Main Street is on fire and he has one giant bomb left. Everybody wants to be blown up; he cannot decide, so he sings about it, all the way past a shop called BOMBS. (Film: One Bomb.)
+
+- Catchphrase: I have one bomb left.
+- Visual: Spiky hair, goggles on forehead, carries the bomb overhead.
+- Voice: Sings his indecision.
+- Episodes: 87
 
 ### Manhole Man
 
@@ -1155,7 +1414,7 @@ A moray eel in a pinstripe suit. Went all in on burgers at First National and ex
 - Catchphrase: I'm all in on burgers.
 - Visual: Moray eel in a pinstripe suit, briefcase full of burgers.
 - Voice: Completely flat delivery.
-- Episodes: 12, 25, 46, 54
+- Episodes: 12, 25, 46, 54, 87
 
 ### Mr. Finley
 
@@ -1163,7 +1422,7 @@ The fishheaded businessman. Surname confirmed by captions; first name unknown (c
 
 - Catchphrase: You're in my way.
 - Visual: Orange fish head, suit, permanently on fire.
-- Episodes: 9, 10, 20, 21, 24, 35, 36, 37, 38, 40, 52
+- Episodes: 9, 10, 20, 21, 24, 35, 36, 37, 38, 40, 52, 89
 
 ### Mr. Finley's Family (unconfirmed)
 
@@ -1172,13 +1431,19 @@ His wife and two children. They put up wanted posters to get him home — reward
 - Catchphrase: Everybody reads the small print.
 - Episodes: 52
 
+### Mr. Finley's Kid
+
+Mr. Finley's seven-year-old son. Climbs the fence, loiters by the trash cans. Seven-year-olds are allowed to loiter. Spaghettied again. (Shrimp Detective manga, Cleaning House.)
+
+- Catchphrase: Crimes are fun.
+
 ### Mr. Noon
 
 A gunslinger with a clock for a head. Never late. Wanted a bowl of soup; soup is ready at 2:00 and lunch ends at 2:00, so he wound time back until he fit in between, then held two o'clock exactly with both hands. The soup was hot. (Film: Lunch Ends at Two.)
 
 - Catchphrase: I'm never late.
 - Visual: Clock head under a hat; a cuckoo lives in the hat.
-- Episodes: 54, 68
+- Episodes: 54, 68, 83, 92
 
 ### Nana
 
@@ -1186,7 +1451,7 @@ A very small grandma in full wrestling gear. Suplexed a haunted blender at Mega 
 
 - Catchphrase: Bingo night's CANCELLED!
 - Visual: Tiny, wrestling gear, purse.
-- Episodes: 13, 14, 30, 34, 39, 43, 53
+- Episodes: 13, 14, 30, 34, 39, 43, 53, 81, 87
 
 ### Navy SEALs
 
@@ -1196,9 +1461,9 @@ Eight Navy SEALs who stormed Sushi Man's bar with rifles up. He diced their bull
 
 ### Nelson
 
-Folding his whites at Dot's laundromat when the Cyclops's pastrami and nutmeg ruins them (ep. 13).
+Folding his whites at Dot's laundromat when the Cyclops's pastrami and nutmeg ruins them (ep. 13). Had one jar of pickles and five bolts on the door, and lost the pickles. He paid a dollar for it, because he has manners. (Film: A Regular Guy, not published yet.)
 
-- Episodes: 13
+- Episodes: 13, 84
 
 ### Nug
 
@@ -1214,7 +1479,7 @@ A man made of pancakes. He is a person and has a mortgage. Hunted by diners with
 
 - Catchphrase: I'm a PERSON! I have a MORTGAGE!
 - Visual: A stack of pancakes with a face, arms, and legs; gets shorter as pancakes are removed.
-- Episodes: 39
+- Episodes: 39, 84
 
 ### Pig Man
 
@@ -1222,12 +1487,19 @@ A pig man in overalls (addressed in court as Mister Pig; previously listed as Ta
 
 - Catchphrase: Two seats... One me.
 - Visual: Pig head, blue overalls over red checkered shirt, four legs.
-- Episodes: 11, 17, 18, 19, 25, 42, 54, 58, 59, 62, 65, 68, 74
+- Episodes: 11, 17, 18, 19, 25, 42, 54, 58, 59, 62, 65, 68, 74, 90
 
 ### Regular Lawyer (unconfirmed)
 
 A regular lawyer. Nothing special — not to be confused with the Mothman Lawyer. Name provisional. (Creator's notes.)
 
+
+### Rock Salt
+
+The big Yakuza Frog, the muscle. Says 'Rivet' — deliberate spelling, never 'Ribbit.' Dreamed of shooting the whole police department into a spaghetti pile. (Shrimp Detective manga, Shell Game.)
+
+- Catchphrase: Rivet.
+- Episodes: 28, 30, 41, 76
 
 ### Rugnurock (unconfirmed)
 
@@ -1243,6 +1515,13 @@ Shrimp's wife: a small red hat, a flower, pearls. Found turned into spaghetti af
 - Visual: Small red hat, flower, pearls.
 - Episodes: 48, 50
 
+### Shouting Building
+
+A building on burning Main Street that shouts to be blown up. Pick me. It has a meeting at three. (Film: One Bomb.)
+
+- Catchphrase: Pick me. I have a meeting at 3.
+- Episodes: 87
+
 ### Shrimp
 
 Shrimp Detective. "The name's Shrimp. I'm a detective." Solves every crime by shooting the suspect with a revolver that turns them into spaghetti and meatballs: hydrants, a clown, a client, his phone, lamp and fern, his own Chief, his mirror image, and the viewer. Best month ever (ep. 26). Four suits, thirteen to a gang, is organized crime; miscounting, bribery and counterfeit are crimes too (ep. 28). Ten years ago he shot a concert pianist's hands for waving (ep. 47). His wife Salandra was turned into spaghetti by Melikoi, a fan in the same hat (eps. 48 to 50). His name is Shrimp Detective, never the other way round; Shrimp for short.
@@ -1250,7 +1529,7 @@ Shrimp Detective. "The name's Shrimp. I'm a detective." Solves every crime by sh
 - Catchphrase: Case closed.
 - Visual: Shrimp head with long feelers, trench coat, fedora, revolver.
 - Voice: Hard-boiled voiceover: dry, tired, short sentences.
-- Episodes: 26, 28, 41, 47, 48, 49, 50, 51, 55, 60, 61, 62, 63, 64, 67, 68, 69, 70, 72, 73, 74
+- Episodes: 26, 28, 41, 47, 48, 49, 50, 51, 55, 60, 61, 62, 63, 64, 67, 68, 69, 70, 72, 73, 74, 82, 86, 88, 89, 90, 91
 
 ### Snail
 
@@ -1258,7 +1537,7 @@ A very large snail burglar in a burglar mask, too slow to flee, so he claims to 
 
 - Catchphrase: I'm the vase.
 - Visual: Enormous snail, burglar mask.
-- Episodes: 33, 34, 41, 53, 68
+- Episodes: 33, 34, 41, 53, 68, 85
 
 ### Spaghetti Hands
 
@@ -1266,13 +1545,19 @@ A man with spaghetti for hands, in white tie and tails. Once a concert pianist, 
 
 - Catchphrase: Ten years ago, you shot my hands! I was a concert pianist!
 - Visual: Tails and white cuffs; two limp handfuls of spaghetti, sometimes a meatball.
-- Episodes: 7, 36, 38, 47, 76
+- Episodes: 7, 36, 38, 47, 76, 78
 
 ### Stack of Three Llamas (unconfirmed)
 
 Three llamas in a stack who tried to get into a movie theater by convincing them they would only take up one seat. It did not work too well. (Creator's notes.)
 
 - Episodes: 31
+
+### Store Manager
+
+Manager of the Extreme Big Market, open 24 hours a day. 'Sir, you're going to have to pay for that.' All shot merchandise must be paid for, even if it was a crime. (Shrimp Detective manga, Shelf Life.)
+
+- Catchphrase: You know the drill.
 
 ### Sushi Man
 
@@ -1281,12 +1566,13 @@ Ninjutsu sushi chef. His magic sushi turns whoever eats it into something else: 
 - Catchphrase: Yes. A regular day in the life for me. Sushi man.
 - Visual: Sushi chef with headband and knife.
 - Voice: Deadpan, few words.
-- Episodes: 2, 3, 17, 18, 19, 57, 66, 68
+- Episodes: 2, 3, 17, 18, 19, 57, 66, 68, 81
 
 ### Taco Shoes Guy
 
-A guy whose shoes are two loaded tacos. Skateboarded into First National to withdraw forty bucks, received four cheeseburgers in ten-dollar money bands, and lost the tacos when they crashed too. (Script: Shell Company.)
+A guy whose shoes are two loaded tacos. Skateboarded into First National to withdraw forty bucks, received four cheeseburgers in ten-dollar money bands, and lost the tacos when they crashed too. (Script: Shell Company.) Does tricks at the skate park on the same two tacos and makes up the names as he goes: triple half pipe flip, cow, sow, simple do, reverse Tuesday. He was told about the rats. (Film: Can't Stop the Magic.)
 
+- Catchphrase: Can't stop the magic!
 - Visual: Shoes are loaded tacos; sheds lettuce.
 - Episodes: 12
 
@@ -1351,7 +1637,7 @@ A businessman who ate one piece of Sushi Man's salmon and became a goat in a tie
 
 - Catchphrase: I drove here.
 - Visual: A goat, in a tie.
-- Episodes: 66, 71
+- Episodes: 66, 71, 83, 92
 
 ### The Haunted Fridge
 
@@ -1394,19 +1680,26 @@ A one-man band of a man, far too loud. Four hundred noise complaints led Shrimp 
 
 - Catchphrase: WOO! LOUDER!
 - Visual: One-man band.
-- Episodes: 51, 55, 60, 64
+- Episodes: 51, 55, 60, 64, 86
 
 ### The Police (unconfirmed)
 
 Pulled over Spaghetti Hands for erratic driving (creator's notes) and stopped the Snail's walking ATM, accepting the three-dollar fee dispute as not robbery. Note: the Bowl pursuers are the FBI, not the police — earlier entries said otherwise.
 
-- Episodes: 7, 34, 60, 64
+- Episodes: 7, 34, 60, 64, 82, 85, 86
 
 ### The Prosecutor
 
 Prosecutes rug pulling in Rug Court and parking in Parking Court. Her exhibits, star witness, and jury were all eaten by Dennis; in the parking trial she was exhausted by one vehicle, two seats, and four legs, moved to tears by the back seat's testimony, and started a new form when the tandem was parked in court. (Scripts: Rug Court, No Standing.)
 
 - Episodes: 16, 25
+
+### The regular guy
+
+Lives in the sewer, and will come to your house and eat your pickles. It costs nothing, and you don't have to tell him if you have any: he'll smell them. He comes up through the sink and goes home down it, and puts the plug back in. All money is converted into pickles. He is not Manhole Man, who is much longer and sells rugs. (Film: A Regular Guy, not published yet.)
+
+- Catchphrase: I'm just a regular guy, though.
+- Visual: Bald with a few long hairs combed over, blue shirt, khaki trousers, of normal length.
 
 ### The Rug (unconfirmed)
 
@@ -1452,12 +1745,18 @@ Dry. Asks whether the duck is dining with Gary, and ends with a duck on his head
 - Voice: Dry.
 - Episodes: 15
 
+### Ticket Inspector
+
+Subway ticket inspector. 'Ticket, please.' No ticket is a crime, sir; no crimes are possible only in the go-kart lane. (Shrimp Detective manga, Tunnel Vision.)
+
+- Catchphrase: Ticket, please.
+
 ### Todd
 
 Works returns at Mega Mart. Unblinking in the face of a haunted blender, a wrestling Nana, and being pureed into mostly smoothie. Counts the pin himself. 'Have a nice day.' (Script: Return Window.)
 
 - Catchphrase: Have a nice day.
-- Episodes: 14
+- Episodes: 14, 77, 87
 
 ### Tony (unconfirmed)
 
@@ -1469,26 +1768,27 @@ Cook at Tony's Pizza, where the kitchen can be seen from the counter and everyth
 
 Has a wife, a daughter, and a son. Name provisional. (Creator's notes.) He once ate Dry Eye Eel, thinking he was gummies; he was not gummies, which really upset him. He then stole a bunch of gummies that were actually gummy boogers — gummies were all sold out — and, with no food for his family, hoarded them all for himself. He ended up liquefied; the Fishheaded Businessman extracted Dry Eye Eel from him, and he remains liquefied until a future event. (Creator's notes.)
 
-- Episodes: 22, 23, 24, 29, 35, 36, 37, 38
+- Episodes: 22, 23, 24, 29, 35, 36, 37, 38, 88, 91
 
 ### Unicorn
 
 Galloped out of the store with a $100 bill in its teeth and gold hooves to pay Daniel for returning his shopping cart. Later towed Daniel around the Bowl in the cart. (Script: Mane Street.)
 
 - Visual: Gold hooves.
-- Episodes: 1, 19
+- Episodes: 1, 19, 80
 
-### Vice Principal Void (unconfirmed)
+### Vice Principal Void
 
 A dark void in half-moon glasses who goes around telling people that what they are doing is wrong. Then it points one very long finger, says "Three seconds", and they drop into the shadow dimension, where three seconds take centuries and there is one corner to face. They come back grey and hollow for a few minutes. What it does not mention is that it wants the last slice of pie, and has a napkin and its own fork with it. It works to rules, and they hold for itself too: when it found out that it had cut in front of a goat, it sent itself. It came back with a sunhat and a coconut. Not long enough. (Film: Time Out.) It also runs Living Records, the shop where you hear a song for the last time. Every song that has been heard goes on the shelf in a jar. Please don't come on down. (Film: Living Records, not published yet.)
 
 - Catchphrase: We do not point.
 - Visual: A tall hole full of stars: bun with a pencil in it, half-moon glasses, white collar, one very long finger.
 - Voice: Two calm English voices at once, with a lower one underneath.
+- Episodes: 83, 92
 
 ### Yakuza Frogs
 
-Four frogs in suits: the Boss, Lime (the dealer, always in a visor), Rock Salt (the big one, who says "Rivet") and Dart (the small one, in a lighter grey suit, with one blind white eye and a scar below it). Their card game is cutting the deck in half with a sword and taking your wallet; that was the game. They smuggle perfectly legal goods — bread, bananas, a lamp cousin, a garden gnome, warm milk — at catastrophic markups, netting two dollars against nine thousand spent, while the dealer's tongue quietly collects every wallet in the city. Stealing wallets is illegal and they are appalled. Name confirmed by script; previously listed as Frog Yakuza.
+Four frogs in suits: boss, dealer, big one, small one. Their card game is cutting the deck in half with a sword and taking your wallet; that was the game. They smuggle perfectly legal goods — bread, bananas, a lamp cousin, a garden gnome, warm milk — at catastrophic markups, netting two dollars against nine thousand spent, while the dealer's tongue quietly collects every wallet in the city. Stealing wallets is illegal and they are appalled. Name confirmed by script; previously listed as Frog Yakuza.
 
 - Catchphrase: That was the game.
 - Visual: Frogs in suits; dealer has a very long tongue.
@@ -1500,7 +1800,7 @@ The best dressed zebra on the street. Perpetually certain somebody is in his hou
 
 - Catchphrase: WHO'S IN MY HOUSE?!
 - Visual: Zebra in a flamboyant feathered outfit.
-- Episodes: 33
+- Episodes: 33, 79, 80
 
 ## Story threads
 
@@ -1526,13 +1826,13 @@ Episodes: 14, 18
 
 Shrimp solves crimes by shooting them into spaghetti and meatballs: hydrants, clowns, clients, his own Chief (Al Dente), and the Yakuza Frogs (The Cut). Ten years ago he shot a concert pianist's hands for waving, making Spaghetti Hands (Finger Food). Then his wife Salandra was turned into spaghetti, with two burns in the wall (Angel Hair). The culprit was Melikoi, a blue shrimp fan with spaghetti eye beams (Served Cold). Forty experts could not turn her back; a hot dog vendor did (Second Opinion). The seven films up to Noise Complaint are manga chapters 1 to 7. (Scripts: Al Dente, The Cut, Finger Food, Angel Hair, Served Cold, Second Opinion.) Later, four hundred noise complaints ran Shrimp out of bullets, and the bullet tree — a potted plant, dried out by the noise itself — grew him exactly one more (Noise Complaint, Root Cause). Melikoi, at seven, already had the gaze (Fresh Pasta).
 
-Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56, 60, 61, 62, 63, 64, 67, 68, 69, 70, 72, 73, 74, 76
+Episodes: 26, 28, 47, 48, 49, 50, 51, 55, 56, 60, 61, 62, 63, 64, 67, 68, 69, 70, 72, 73, 74, 76, 82, 86, 88, 89, 90, 91
 
 ### Sushi Man
 
 Sushi Man's regular days: magic sushi that turns eaters into animals, objects, and vehicles; diamond hands and never selling; flying by flapping his regular human arms. Everything that happens to him is a regular day in the life for him. (Scripts: Omakase, A Regular Day.)
 
-Episodes: 2, 3, 17, 18, 19, 57, 66
+Episodes: 2, 3, 17, 18, 19, 57, 66, 81
 
 ### The Bowl
 
@@ -1572,18 +1872,8 @@ Episodes: 4, 16, 17, 25, 45, 57, 62
 
 ## Films not on the playlist
 
+- [Can't Stop the Magic](../models/films/cant-stop-the-magic/): Taco Shoes Guy does skateboard tricks on two loaded tacos at the skate park, and makes up the names as he goes. Everybody warns him about the food and the rats. He can't stop the magic. Then the rats come, and he finds something else to ride. Not on the playlist yet.
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
-- [Market Price](../models/films/market-price/): Shrimp Detective comes back to a city full of crime, where a noodle costs four thousand dollars. He has one bullet to stop the noisy man. Part 3 of Noise Complaint. Not on the playlist yet.
-- [Please Hold](../models/films/please-hold/): Madame Hem calls the police: there is a snail in her shop, and he is not buying anything. They put her on hold. The hold music is the police, all of them, live, and it is so good that nobody notices the Snail, the shop, or the open cell. Not on the playlist yet.
-- [Time Out](../models/films/time-out/): One slice of pie is left at Doreen's Diner. Vice Principal Void, a hole full of stars in half-moon glasses, sends everybody ahead of it to the shadow dimension for doing something wrong. It takes three seconds. From the inside it takes centuries, so the chips come back soggy and the pastrami moldy. It has nothing to do with the pie, it says. Then it finds a goat behind it. It sends itself, and the goat eats the pie. How was it? Not long enough. Not on the playlist yet.
-- [An Arm and a Leg](../models/films/an-arm-and-a-leg/): Nelson next door would like to eat Pancake Man, but a man with a mortgage is a person. Then Gold Suit Man plays with the interest rate, and the house goes up, underwater, and gets flipped. It sells for an arm and a leg, which he pays, and with the mortgage gone Nelson picks up his fork. It comes with ham. Not on the playlist yet.
-- [Arm's Length](../models/films/arms-length/): Business Meh, who cries when anything is an arm away, returns a grabber to Mega Mart because you have to hold it. The counter is six feet from the line, and Todd can't come around it, so Meh cries until the counter floats to him. The receipt is in his own pocket. That is also too far. Not on the playlist yet.
-- [Blind Spot](../models/films/blind-spot/): Dry Eye Eel can't find a gummy bear anywhere. There is one the size of a toddler stuck to his back, and it has been there since ep. 27. He walks into an eye doctor's by accident: Bean Can Woman is at the front desk, and Spaghetti Hands is the doctor. The eye drops work, his eyes drop, and one of them rolls behind him and sees a man with a gummy bear. He runs out after himself. The eye is still on the floor. Not on the playlist yet.
-- [Housewarming](../models/films/housewarming/): The Fire Chief comes home after thirty years of fires and just wants to sit down, but his living room is empty. He orders furniture, and the delivery man brings exactly what he ordered. The throw pillow is thrown. The nightstand is the hot dog vendor: it's night, and he's standing. The love seat is Pig Man, who loves his seat. All it needs now is a fireplace, which the Chief makes himself. He has never ordered furniture in his life. Not on the playlist yet.
-- [Off the Table](../models/films/off-the-table/): Business Meh has a lamp for sale. It is the Zebra's, the one he couldn't find in ep. 33, and the Zebra sends in a negotiator: Gold Suit Man. Every offer stops one foot short of Business Meh's paws, so he cries, and it washes the offer off the table. First $20, then a case of money, then the Zebra's own house. The flood brings all of it back, right into his hands. The Zebra goes home with his lamp to a bare rectangle. Not on the playlist yet.
-- [I Don't Know](../models/films/i-dont-know/): Juggernaut is a chinchilla whose fur is so dense that Shrimp Detective's spaghetti shots do nothing. So she goes to jail, and walks out again whenever nobody is looking. How'd she do that? She doesn't know. She knows. Shrimp Detective guards her himself and ends up in a birdcage. Not on the playlist yet.
-- [Not Beans](../models/films/not-beans/): The Zebra needs a padlock, because somebody could be in his home. The scanner at Mane Street Market reads the stripes on his neck as beans, and there is a sign: the scanner is always right. He goes on the shelf, under a rug the Bean Can Woman puts over him, and then down to forty nine cents. Everybody buys beans except him. Then a customer with a horn picks him, and on the belt he finally says it: I'm beans. Not on the playlist yet.
-- [Living Records](../models/films/living-records/): A music video for the record shop where you hear a song for the last time. The records are alive and sing themselves, Vice Principal Void runs it, and every song that has been heard goes in a jar. Then the goat in the tie eats the last one.
 - [Bear Trap](../models/films/bear-trap/): Dry Eye Eel comes through the wall of the Gummy Bear Emporium again, and the guy has hung a cage over the last gummy bear. He drops the key into his last jar, which is also gummy bears. The eel can't reach past him while he is looking, so he thinks of a gummy bear, cherry, and eats it, and the guy wants to learn that too. With his eyes closed he names them one after another, and a very long neck goes by behind him to the jar. Ends with the guy alone in an empty shop, and a cherry one nobody can steal. Not on the playlist yet.
 
 ## Continuity desk
@@ -1629,3 +1919,5 @@ Where the sources disagree. Open items wait on Ken; fixed items say what the wik
 **Notes that fell behind.** Wiki entry: Job Security and Business Is Good called in production, though they are episodes 41 and 43. sources/loose-ends.md: 43 episodes and 53 citizens; Rug Pull 3 unmatched, though it is episode 45. sources/scripts.md: An In production heading over three published films, and no scripts for the six newest films. sources/character-roster-research.md: 38 episodes, no video links. models/manga/README.md: Titled Detective Shrimp, though the covers now say Shrimp Detective. Wiki: Wording updated; the old research file and scripts file now point to the wiki and the film folders.
 
 **Nineteen episodes without film notes.** Film folders and scripts for eps. 5, 6, 7, 9, 10, 20 to 24, 27, 29, 31, 32, 35 to 38 and 40: Full scripts, code and storyboards. Old wiki: Summaries guessed from captions, no film links. Wiki: All linked to their films, and corrected where the captions had it wrong: ep. 10 is Mr. Finley, ep. 29 is Tracksuit Crab's family, the bottom llama is the legs in ep. 31, and ep. 40 has rocks, not rugs.
+
+**Episodes 77 to 82 published.** YouTube playlist, pull 2026-12-31: 82 episodes; eps. 77-82 Arms length, Blind spot, Off the table, Not beans, In-flight meal, I don't know. Film scripts in models/films: arms-length, blind-spot, off-the-table, not-beans, in-flight-meal, i-dont-know. Wiki: Episodes added with captions and thumbnails; Barb and Juggernaut added as citizens; the five formerly unpublished films removed from that list. In-flight meal was not on it.

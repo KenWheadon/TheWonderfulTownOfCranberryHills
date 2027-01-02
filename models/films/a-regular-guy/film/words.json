@@ -1,0 +1,119 @@
+{
+"r1": [
+[
+0.05,
+1.25,
+"i live in the sewer"
+],
+[
+1.37,
+2.58,
+"and i eat pickles"
+]
+],
+"r2": [
+[
+0.05,
+1.12,
+"ill come to your house"
+],
+[
+1.18,
+2.47,
+"and ill eat your pickles"
+]
+],
+"r3": [
+[
+0.05,
+1.3,
+"it doesnt cost anything"
+],
+[
+1.44,
+2.87,
+"just leave the door open"
+]
+],
+"r4": [
+[
+0.05,
+0.9,
+"or dont"
+]
+],
+"r5": [
+[
+0.05,
+2.02,
+"you dont have to tell me if you have pickles"
+]
+],
+"r6": [
+[
+0.05,
+1.28,
+"ill smell them"
+]
+],
+"r7": [
+[
+0.05,
+1.21,
+"pickles are gone"
+],
+[
+1.33,
+2.25,
+"you bought pickles"
+],
+[
+2.31,
+3.21,
+"and theyre gone"
+]
+],
+"r8": [
+[
+0.05,
+0.91,
+"i did it"
+],
+[
+1.17,
+2.04,
+"youre welcome"
+]
+],
+"r9": [
+[
+0.05,
+1.05,
+"pay me if you want"
+],
+[
+1.19,
+1.71,
+"money"
+],
+[
+1.81,
+2.66,
+"or pickles"
+]
+],
+"ra": [
+[
+0.05,
+2.2,
+"all money will be converted into pickles"
+]
+],
+"rb": [
+[
+0.05,
+2.08,
+"im just a regular guy though"
+]
+]
+}
