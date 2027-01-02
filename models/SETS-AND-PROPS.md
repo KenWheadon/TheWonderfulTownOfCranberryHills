@@ -27,6 +27,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | The shadow dimension: stars for ever, one corner, one chair | `place.shadow()`, `place.chair()` | time-out |
 | Living Records, a record shop: a counter, sleeves of songs nobody can recall, jars on every shelf, a front with a door and a window seen from both sides, and the back room at night with a wall of jars | `place.py`: `B` the shop, `F` its street side, `E` from outside, `N` the back room | living-records |
 | Police station: a desk with five telephones, a cell with a door that swings, a WANTED poster, DAYS SINCE THE LAST SONG | `place.station()` | please-hold |
+| Skate park: a half-pipe to ride on, decks with rails, a bench, a storm drain, a sign with three rules | `place.pipe()`, `place.prof()`, `place.bench()`, `place.drain()`, `place.rules()` | cant-stop-the-magic |
 | Police station with bars that bend while you watch: her outline, curtains, a bow, or gone; a sign with DAYS, HOURS or MINUTES SINCE THE LAST ESCAPE | `place.station(bars=..., to=..., unit=...)` | i-dont-know |
 | Madame Hem's clothes shop, with less and less in it | `place.shop(gone=...)` | please-hold |
 | Mane Street Market, a supermarket: a checkout with a moving belt, a till with a screen, sliding doors, a self checkout, a sign that says THE SCANNER IS ALWAYS RIGHT, a pyramid of cans, a wall of padlocks, and a bean aisle by day and at night with the lamps going off | `market.front()`, `market.locks()`, `market.aisle()`, `market.Till` | not-beans |
@@ -118,6 +119,9 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Flip clock that also runs backwards | `noon.Flip` | lunch-ends-at-two |
 | Anybody turned grey and hollow for a few minutes, wearing off when you like | `void.hollow()` | time-out |
 | A round hole in the floor that people fall into and come up out of, like a lift | `void.hole()`, `void.fall()`, `void.lift()` | time-out |
+| Food that comes loose from somebody's shoes, flies, lands on a slope and stays; cheese that snows on people | `skate.shed()`, `skate.Rain`, `props_.snow()`, `props_.sprinkle()` | cant-stop-the-magic |
+| A wave of rats that follows somebody up and down a ramp, and into the sky; eyes in a drain, and then what they belong to | `props_.wave()`, `props_.comet()`, `props_.eyes()`, `props_.pour()` | cant-stop-the-magic |
+| A cloud of dust that hangs and thins out | `props_.cloud()` | cant-stop-the-magic |
 | Food that has been away for centuries: a chip as limp as a wet leaf that drips, moldy pastrami with fur, nutmeg in lumps | `extras.soggy()`, `extras.moldy()`, `extras.nutlump()` | time-out |
 | A gramophone with a horn, a song in a jar with a lid, record sleeves with any title, notes that fly and bend, a HEARD stamp | `records.gramophone()`, `records.jar()`, `records.sleeve()`, `records.note()`, `records.stream()`; the stamp in `shots.py` | living-records |
 | Disco light spots, candle, book, matchbooks, lighter, blowtorch, telephone | `sets2.py` | mood-lighting |
@@ -170,6 +174,7 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
 | A slow double bass strut with finger snaps and a clarinet, for somebody who has just walked out of jail, and steel bars that groan, made in code | i-dont-know |
 | A slow waltz on a diner radio, one bar of lift music and a ding, a low organ for the shadow dimension, a very small music box for a secret love of pie, a steel drum after a holiday, made in code | time-out |
+| Skate punk with a surf guitar that only he can hear properly: loud when we are with him, thin and far away when we are not; in slow motion it turns into a choir, made in code | cant-stop-the-magic |
 | A small shop band: double bass, brushes, piano, vibraphone and a muted trumpet, in a song with four singing records, made in code | [living-records](music/living-records/) |
 | Supermarket ceiling music, and the Zebra's own slap bass groove played over it, made in code | not-beans |
 | Court orchestra and lobby organ | no-standing |

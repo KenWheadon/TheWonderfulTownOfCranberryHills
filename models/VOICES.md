@@ -84,7 +84,7 @@ The finished recordings are in each film under `vo/`. Tone is steered by tags in
 | Dot |  | `EMYWJ6jws25NB7xJgDxG` |  | loose-change |
 | Kaylee |  | `Mq1xODcoHXXzYXUO0ImV` |  | loose-change |
 | Tourist |  | `n27L8GNoVt7SPUboEQb7` |  | the-cut |
-| Taco Shoes Guy |  | `rHWSYoq8UlV0YIBKMryp` |  | shell-company |
+| Taco Shoes Guy |  | `rHWSYoq8UlV0YIBKMryp` |  | shell-company, cant-stop-the-magic |
 | Brenda the Teller |  | `lRGgBdmdfHYNiqPVpbiS` | flat | shell-company, no-standing |
 | Moray Eel / Chief Eel | Monotone Mike | `aWSwMfJOK8iYZivczje6` | completely flat | shell-company, no-standing, al-dente, business-meh, angel-hair |
 | Nana |  | `0rEo3eAjssGDUCXHYENf` |  | return-window, duty-free, on-my-break, short-stack, job-security |
@@ -198,7 +198,10 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Flight attendant, later an ostrich | `af_heart+bf_emma` | .95 | | in-flight-meal |
 | Businessman, later a hen | `am_michael+am_puck` | .83 | +1 | in-flight-meal |
 | Juggernaut | `af_river` .6 + `af_heart` .4 | .70 to .92 | -2 | i-dont-know |
-| Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting |
+| Fat Rat | `bm_fable` | .90 | +1.5 | mood-lighting, cant-stop-the-magic |
+| The man at the skate park | `am_michael+am_echo` | .90 to .96 | -1.5 | cant-stop-the-magic |
+| Bro | `af_nova` .7 + `af_nicole` .3 | .92 | -0.5 | cant-stop-the-magic |
+| Dude | `am_onyx` .6 + `am_puck` .4 | 1.0 | -0.5 | cant-stop-the-magic |
 | Disco Toad | `am_onyx+am_michael` | .80 | -3 | mood-lighting |
 | Hotel clerk | `bf_emma` | .95 | | mood-lighting |
 | The delivery man | `am_onyx+am_michael` | .92 | -0.5 | housewarming |

@@ -1,0 +1,206 @@
+{
+"t_sick": [
+[
+0.06,
+0.7,
+"yeah"
+],
+[
+0.86,
+1.5,
+"whoa"
+],
+[
+1.66,
+3.26,
+"these jumps are sick"
+],
+[
+3.42,
+4.06,
+"woo"
+]
+],
+"t_triple": [
+[
+0.052,
+0.892,
+"woohoo"
+],
+[
+1.012,
+1.652,
+"triple"
+],
+[
+1.812,
+2.612,
+"half pipe"
+],
+[
+2.772,
+3.166,
+"flip"
+]
+],
+"t_cow": [
+[
+0.054,
+0.892,
+"cow"
+]
+],
+"t_sow": [
+[
+0.04,
+0.961,
+"sow"
+]
+],
+"t_simple": [
+[
+0.08,
+0.48,
+"simple"
+],
+[
+0.68,
+0.92,
+"do"
+]
+],
+"t_magic": [
+[
+0.06,
+0.78,
+"yeah"
+],
+[
+0.94,
+1.74,
+"cant stop the"
+],
+[
+1.9,
+2.563,
+"magic"
+]
+],
+"t_tuesday": [
+[
+0.06,
+0.9,
+"reverse"
+],
+[
+1.02,
+1.812,
+"tuesday"
+]
+],
+"t_oh": [
+[
+0.055,
+0.135,
+"the"
+],
+[
+0.215,
+0.815,
+"magic"
+]
+],
+"t_again": [
+[
+0.1,
+0.74,
+"cant"
+],
+[
+0.82,
+1.43,
+"stop"
+],
+[
+1.49,
+2.38,
+"the magic"
+]
+],
+"t_far": [
+[
+0.368,
+1.768,
+"woohoo yeah"
+]
+],
+"m_park": [
+[
+0.02,
+0.866,
+"whoa man"
+],
+[
+1.126,
+3.071,
+"you cant use a skate park like that"
+]
+],
+"m_stand": [
+[
+0.02,
+1.481,
+"that ones just standing"
+]
+],
+"b_food": [
+[
+0.02,
+0.473,
+"bro"
+],
+[
+0.813,
+2.553,
+"youre getting food everywhere"
+]
+],
+"d_rats": [
+[
+0.02,
+1.279,
+"dude you cant do that"
+],
+[
+1.559,
+2.927,
+"its gonna attract the rats"
+]
+],
+"f_here": [
+[
+0.02,
+1.786,
+"i was already here"
+]
+],
+"f_love": [
+[
+0.02,
+1.353,
+"how lovely"
+]
+],
+"f_use": [
+[
+0.02,
+1.37,
+"excuse me"
+],
+[
+1.69,
+3.968,
+"you cannot use a rat like that"
+]
+]
+}

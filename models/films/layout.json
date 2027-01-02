@@ -4955,6 +4955,63 @@
    "void"
   ]
  },
+ "cant-stop-the-magic": {
+  "code": "film",
+  "shared": {
+   "film/gen/clown_skin.png": "clown_skin.png"
+  },
+  "polyhaven": [],
+  "mocap": [
+   "77_02"
+  ],
+  "modules": [
+   "about",
+   "acting",
+   "actor",
+   "base",
+   "beats",
+   "card",
+   "cast",
+   "character",
+   "crowd",
+   "cust",
+   "cyclops",
+   "dance",
+   "deli",
+   "docs",
+   "film",
+   "folk",
+   "food",
+   "hearlines",
+   "join",
+   "lips",
+   "lovely",
+   "lrset",
+   "master",
+   "mix",
+   "mocap",
+   "motion",
+   "nana",
+   "noon",
+   "oldcast",
+   "people",
+   "place",
+   "props",
+   "props_",
+   "rat",
+   "rats",
+   "setpieces",
+   "sets",
+   "shots",
+   "skate",
+   "sound",
+   "story",
+   "titleboard",
+   "troupe",
+   "uniform",
+   "voices"
+  ]
+ },
  "off-the-table": {
   "code": "film",
   "shared": {
