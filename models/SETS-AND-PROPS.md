@@ -102,6 +102,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | A wall of shoeboxes that bursts, one red shoe on anybody, a bow between two moving shoes, two curtains that open | `v3.shoebox`, `v3.one_shoe`, `v3.shop`, `laces` in `v3.extras` | sole-mates-shoes |
 | A tracksuit shop with rails, a podium and a hole in the wall; fat jars of gummy bears, labelled; a zip that closes over the lens; an empty tracksuit that falls over a heap; gummy bears hoovered out of a jar; noodles slurped into a mouth | `trk.shop`, `trk.jar`, `trk.Zip`, `trk.Drape`, `stream` in `trk.extras`, `trk.Noodles` | tracksuit-suits |
 | A candy shop with jars of gummy bears that arms steal one by one, a hole in the wall behind a poster that lifts, a name tag, a dollar, a counter full of gummy bears | `gum.shop`, `gum.jar`, `gum.poster`, `gum.Thief`, `gum.tag`, `gum.dollar`, `gum.heap` | gummy-bear-emporium |
+| The same shop at night with a trap in it: a bird cage for a tall person that drops and has a door and a lock, a key that can be anywhere, a velvet cushion with one gummy bear, a fat jar that empties, a stool, a rope; and the black place where thought-up gummy bears live | `trap.py` | bear-trap |
 | A magnifying glass with a huge eye in it, a stamped case file, a handbag, a plinth with a rope | `v3.magnifier`, `v3.solved`, `v3.handbag`, `v3.lair` | melikoi-also-a-detective |
 | Eye beams that bend and bounce | `mel.Beams` | served-cold |
 | Flying chips, a sea of chips | `chips.py` | the-bowl |

@@ -35,7 +35,7 @@ acting.py : short words for what people do in a shot. Places are metres; for han
 
 ## actor
 
-[`films/tracksuit-suits/film/actor.py`](films/tracksuit-suits/film/actor.py) (in 64 films)
+[`films/bear-trap/film/actor.py`](films/bear-trap/film/actor.py) (in 65 films)
 
 Puts a Person into a motion-capture performance, with reaching hands, a turning head and planted feet. a=Actor(person, clip='88_06', t0=.2, at=(0,0), yaw=180); a.solve(t) -> joint rotations G and positions P (rig space); a.bake(frames, fps) speed: number, or keys [[film second, clip second], ...] for slow motion and holds.
 
@@ -180,7 +180,7 @@ animatic.py SOUND.wav OUT.mp4 : the board pictures, each held for as long as its
 
 ## bank
 
-[`films/tracksuit-suits/film/bank.py`](films/tracksuit-suits/film/bank.py) (in 44 films)
+[`films/bear-trap/film/bank.py`](films/bear-trap/film/bank.py) (in 45 films)
 
 First National Bank: the street front, the marble hall, the teller's window, and the giant burger ticker.
 
@@ -223,7 +223,7 @@ Hold the Pastrami: the sushi bar as it looks tonight, pastrami sushi, the salmon
 
 ## base
 
-[`films/tracksuit-suits/film/base.py`](films/tracksuit-suits/film/base.py) (in 58 films)
+[`films/bear-trap/film/base.py`](films/bear-trap/film/base.py) (in 59 films)
 
 Shared helpers: materials, boxes, imports, skinned creatures.
 
@@ -257,7 +257,7 @@ beats.py : the clock of Living Records. 13 pictures a beat, about 111 beats a mi
 
 ## bike
 
-[`films/tracksuit-suits/film/bike.py`](films/tracksuit-suits/film/bike.py) (in 35 films)
+[`films/bear-trap/film/bike.py`](films/bear-trap/film/bike.py) (in 36 films)
 
 The tandem: modelled in metres, front towards -Y, wheels on z=0. key(frame, matrix, metres rolled, crank angle).
 
@@ -353,7 +353,7 @@ The stunt bowl: a wooden wall-of-death bowl with a flat floor, a curved transiti
 
 ## bs
 
-[`films/tracksuit-suits/film/bs.py`](films/tracksuit-suits/film/bs.py) (in 5 films)
+[`films/bear-trap/film/bs.py`](films/bear-trap/film/bs.py) (in 6 films)
 
 bs.py AD OUT.jpg [ids]: contact sheet of the stills with their words on
 
@@ -382,7 +382,7 @@ place.py : the street of The Shrimp Dance, by day, all made in code. stop() is t
 
 ## cast
 
-[`films/tracksuit-suits/film/cast.py`](films/tracksuit-suits/film/cast.py) (in 66 films)
+[`films/bear-trap/film/cast.py`](films/bear-trap/film/cast.py) (in 67 films)
 
 The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
@@ -452,7 +452,7 @@ BUSINESS MEH: a giant hairless cat on his back legs, in a suit that is too small
 
 ## character
 
-[`films/tracksuit-suits/film/character.py`](films/tracksuit-suits/film/character.py) (in 70 films)
+[`films/bear-trap/film/character.py`](films/bear-trap/film/character.py) (in 71 films)
 
 Builds a rigged, clothed human in Blender from CC0 MakeHuman data. Reads data files only.
 
@@ -527,7 +527,7 @@ The past: a concert grand on a dark stage, and the sunny street where he once wa
 
 ## court
 
-[`films/tracksuit-suits/film/court.py`](films/tracksuit-suits/film/court.py) (in 33 films)
+[`films/bear-trap/film/court.py`](films/bear-trap/film/court.py) (in 34 films)
 
 Rug Court: walnut panels, a high bench, a witness stand, twelve rolled-up rugs in the jury box, exhibits that can be eaten, and a lamp.
 
@@ -563,7 +563,7 @@ Rug Court: walnut panels, a high bench, a witness stand, twelve rolled-up rugs i
 
 ## crab
 
-[`films/tracksuit-suits/film/crab.py`](films/tracksuit-suits/film/crab.py) (in 2 films)
+[`films/bear-trap/film/crab.py`](films/bear-trap/film/crab.py) (in 3 films)
 
 Tracksuit crab, shared by the crab family film and the Dry Eye Eel adventure. Needs bpy and numpy only. from crab import Crab c = Crab('dad') # cobalt tracksuit, orange-brown shell (the film star) c.pose(x, y, yaw=0, s=1.4, ...) # once per frame, nothing depends on the frame number c.show(False) Faces -Y at yaw 0. s=1 is about 1.05 m to the top of the shell (eyes a bit higher), so s=2.7 is about 3 m. pose() arguments z height, yaw/pitch/roll degrees (pitch>0 leans forward), crouch 0..1 dist metres walked (drives the legs), wdir local walking direction, default sideways (1,0) l, r claws ('l' is his left, +X at yaw 0): dict(p=world point to grip, d=world finger direction, open=0..1, roll=deg) or dict(q=point in crab units relative to him, ...) ; None rests mouth 0..1 talking range is about 0..0.45, 1 is wide enough to swallow someone (about .52*s wide, .46*s tall) gaze (yaw, pitch) degrees, look (x,y,z) world point overrides it ; lid 0 open .. 1 shut, default .5 deadpan ; brow -1 sad .. 1 angry chew phase in radians or None ; t seconds for idle motion ; warp function(world verts)->world verts applied last voice for his line: kokoro v1.0 "bm_lewis", lang en-gb, then 2.5 semitones down by resampling (create at speed .92*2**(2.5/12)=1.063, play back at 2**(-2.5/12)). c.mouth_world() gives the centre of the open mouth, c.grip('r') the point between the claw fingers.
 
@@ -603,7 +603,7 @@ The crew. c the Chief, b Brenda, r Kevin; k the baker, o the office man, i the i
 
 ## crowd
 
-[`films/tracksuit-suits/film/crowd.py`](films/tracksuit-suits/film/crowd.py) (in 57 films)
+[`films/bear-trap/film/crowd.py`](films/bear-trap/film/crowd.py) (in 58 films)
 
 The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the granny with the rye bread.
 
@@ -617,7 +617,7 @@ The other four: Dot behind the counter, Nelson and his whites, Kaylee, and the g
 
 ## cust
 
-[`films/tracksuit-suits/film/cust.py`](films/tracksuit-suits/film/cust.py) (in 21 films)
+[`films/bear-trap/film/cust.py`](films/bear-trap/film/cust.py) (in 22 films)
 
 The hungry. b the businessman, f the foodie, t the trucker, n Nana.
 
@@ -643,7 +643,7 @@ cuts.py : lines cut out of older recordings, or put together from two of them. N
 
 ## cyclops
 
-[`films/tracksuit-suits/film/cyclops.py`](films/tracksuit-suits/film/cyclops.py) (in 54 films)
+[`films/bear-trap/film/cyclops.py`](films/bear-trap/film/cyclops.py) (in 55 films)
 
 The Cyclops: one big clouded eye in the middle of the face, real lids that slide over it, a single brow, curls, a Greek tunic. 2.2 m tall.
 
@@ -772,7 +772,7 @@ dennis_vo.py ASSETS : Dennis as a lawyer on local TV. Kokoro says the lines in h
 
 ## diner
 
-[`films/tracksuit-suits/film/diner.py`](films/tracksuit-suits/film/diner.py) (in 17 films)
+[`films/bear-trap/film/diner.py`](films/bear-trap/film/diner.py) (in 18 films)
 
 The diner. The counter runs along X at y=0, its top at Z0. The kitchen is at -Y, the customers and the street at +Y.
 
@@ -803,13 +803,13 @@ docs.py FOLDER : writes README.md and SCRIPT.md of the film from the shot list
 
 ## dryeel
 
-[`films/tracksuit-suits/film/dryeel.py`](films/tracksuit-suits/film/dryeel.py) (in 2 films)
+[`films/bear-trap/film/dryeel.py`](films/bear-trap/film/dryeel.py) (in 3 films)
 
 Dry Eye Eel (and his gummy bears) from the avatar films, working inside a film of the other kind. His modules in dry/ have the same names as ours (eel.py, cast.py, ...), so they are imported apart. make() -> E, an Eel. E.put(x,y,yaw,...), hands, then E.done(t,open=,head=(forward,up,left),pitch=,yaw=,lid=,...) once per picture. gummies() -> gummy.Gummies
 
 - class `_Find()`, methods find_spec, create_module, exec_module
 - `load()`
-- `make()`
+- `make(long=0.0)`: long: metres of neck that the shot may need (see EelHead.pose: at, via, gulps)
 - `parts(E)`
 - `gummies(vox=0.032)`
 
@@ -855,7 +855,7 @@ Customers' hands that pick nuggets up, and the chosen nugget: dipped head first,
 
 ## eel
 
-[`films/tracksuit-suits/film/eel.py`](films/tracksuit-suits/film/eel.py) (in 50 films)
+[`films/bear-trap/film/eel.py`](films/bear-trap/film/eel.py) (in 51 films)
 
 The Moray Eel, businessman: a pinstripe suit, and out of its collar the neck and head of a laced moray.
 
@@ -877,7 +877,7 @@ effects.py : what is seen is heard. The song's own mix.py calls add() when FILM 
 
 ## ew
 
-[`films/tracksuit-suits/film/ew.py`](films/tracksuit-suits/film/ew.py) (in 21 films)
+[`films/bear-trap/film/ew.py`](films/bear-trap/film/ew.py) (in 22 films)
 
 Eye Witness: a nervous man in a suit and a bow tie whose whole head is one eye. h=witness() -> a Folk (faces -Y, feet at h.ground). Shape keys on the lids: blinkA (half shut) then blink (shut), one after the other so the lid stays round; shock, frown, worry, aa ee oo mm (the lids do the talking). h.gaze(frames,T,fn): fn(t) -> (right, up) in degrees, where the pupil points; h.pupil(frames,T,fn): fn(t) -> size, 1 is normal.
 
@@ -1019,7 +1019,7 @@ A person in the air. Fly(person, pose=fn, path=fn): pose(t) says where the limbs
 
 ## folk
 
-[`films/tracksuit-suits/film/folk.py`](films/tracksuit-suits/film/folk.py) (in 62 films)
+[`films/bear-trap/film/folk.py`](films/bear-trap/film/folk.py) (in 63 films)
 
 The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Built on people.Person (CC0 MakeHuman data).
 
@@ -1045,7 +1045,7 @@ The cast of "Tandem": the pig man, his extra legs, the granny, the gym man. Buil
 
 ## food
 
-[`films/tracksuit-suits/film/food.py`](films/tracksuit-suits/film/food.py) (in 51 films)
+[`films/bear-trap/film/food.py`](films/bear-trap/film/food.py) (in 52 films)
 
 Taco shoes, cheeseburgers with a money band, the skateboard, and everything that flies when things explode.
 
@@ -1140,7 +1140,7 @@ Gary: a vending machine with eyes, a flap for a mouth, a bow tie, and nothing bu
 
 ## gear
 
-[`films/tracksuit-suits/film/gear.py`](films/tracksuit-suits/film/gear.py) (in 57 films)
+[`films/bear-trap/film/gear.py`](films/bear-trap/film/gear.py) (in 58 films)
 
 The POCKETMAX: a handheld the size of a television, its rubber neck strap, the X-ray spine, and the living room.
 
@@ -1189,7 +1189,7 @@ The contraband: bread, bananas, a lamp in a tie, a gnome in a pram, one carton o
 
 ## gown
 
-[`films/tracksuit-suits/film/gown.py`](films/tracksuit-suits/film/gown.py) (in 25 films)
+[`films/bear-trap/film/gown.py`](films/bear-trap/film/gown.py) (in 26 films)
 
 Judge Berber and the prosecutor. The wig is the only judge's wig in the world made of pure wool.
 
@@ -1225,7 +1225,7 @@ The seagull, made from the project's duck: longer legs, narrow hooked bill, grey
 
 ## gum
 
-[`films/gummy-bear-emporium/film/gum.py`](films/gummy-bear-emporium/film/gum.py) (in 1 films)
+[`films/bear-trap/film/gum.py`](films/bear-trap/film/gum.py) (in 2 films)
 
 THE GUMMY BEAR EMPORIUM, a commercial for Volume 3. The shop, its jars, the hole in the wall to Tracksuit Suits, and the two arms that come through it. It plugs itself into v3.py: a set called 'gum', a seller called y (the man in the loud shirt from Noise Complaint), and new things and world keys. world: gone=[jar numbers] or fraction 0..1 jars that are already stolen when the shot starts arms=[dict(kind='claw'|'eel', jobs=[dict(t=.4, what=jar number | 'name of a thing' | (x,y,z), pull=.3, out=.2)])] an arm shoots out of the hole at t, and comes back with it flap=f(t) the poster that hides the hole, 0 shut .. 1 wide open crab=dict(...) the Tracksuit Crab himself, behind the hole; eel=dict(...) Dry Eye Eel beside him burst=(x,y,z,n,t0) gummy bears that fly; counter=0 takes the counter away
 
@@ -1252,7 +1252,7 @@ THE GUMMY BEAR EMPORIUM, a commercial for Volume 3. The shop, its jars, the hole
 
 ## gummy
 
-[`films/gummy-bear-emporium/film/gummy.py`](films/gummy-bear-emporium/film/gummy.py) (in 1 films)
+[`films/bear-trap/film/gummy.py`](films/bear-trap/film/gummy.py) (in 2 films)
 
 Gummy bears and gummy boogers. Standalone: needs only bpy and numpy. from gummy import Gummies g=Gummies() # builds the meshes and materials once o=g.bear('red', size=.022) # new linked object, height=size metres, stands on z=0, faces -Y; colours: red orange yellow green clear o=g.booger(i, size=.022) # i picks one of 3 shapes: a bear that has sagged into snot g.pile(list_of_(x,y,z), size, booger=False, seed=0) # many instances
 
@@ -1278,7 +1278,7 @@ The haunted blender. Origin at the middle of its foot, Z up, its face looks alon
 
 ## hear
 
-[`films/tracksuit-suits/film/hear.py`](films/tracksuit-suits/film/hear.py) (in 17 films)
+[`films/bear-trap/film/hear.py`](films/bear-trap/film/hear.py) (in 18 films)
 
 hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the mix, and in the mix as a phone in a noisy room plays it
 
@@ -1290,7 +1290,7 @@ hear.py [MIX.wav] : two speech recognisers listen to every line: alone, in the m
 
 ## hear3
 
-[`films/tracksuit-suits/film/hear3.py`](films/tracksuit-suits/film/hear3.py) (in 5 films)
+[`films/bear-trap/film/hear3.py`](films/bear-trap/film/hear3.py) (in 6 films)
 
 hear3.py [AD MIX.wav] : two speech recognisers listen to every line alone, or in a mix (also as a phone in a noisy room plays it)
 
@@ -1311,7 +1311,7 @@ hearmix.py [FILE] a-b ... : two speech recognisers listen to the finished sound 
 
 ## home
 
-[`films/tracksuit-suits/film/home.py`](films/tracksuit-suits/film/home.py) (in 29 films)
+[`films/bear-trap/film/home.py`](films/bear-trap/film/home.py) (in 30 films)
 
 Shrimp's dining room, his wife (spaghetti), and the evidence. home(door) builds the room; Wife(...) is a person-shaped figure of noodles that can slump into a pile on her chair; burns() are the two marks on the wall; suspect() is a meatball.
 
@@ -1428,7 +1428,7 @@ Granny's kitchen and its haunted appliances. Back wall y=2.6, front wall y=-3.4,
 
 ## kitset
 
-[`films/tracksuit-suits/film/kitset.py`](films/tracksuit-suits/film/kitset.py) (in 54 films)
+[`films/bear-trap/film/kitset.py`](films/bear-trap/film/kitset.py) (in 55 films)
 
 film.py PROJECT.json MODE [--shot ID] [--frames A-B] MODE: board (one or more stills per shot) | animatic (rough video frames) | still | final
 
@@ -1469,7 +1469,7 @@ The laundromat: washers, dryers, folding table, counter, and the change machine 
 
 ## law
 
-[`films/tracksuit-suits/film/law.py`](films/tracksuit-suits/film/law.py) (in 9 films)
+[`films/bear-trap/film/law.py`](films/bear-trap/film/law.py) (in 10 films)
 
 Dennis's commercial: the courtroom, three exhibits that can be eaten, an empty stand, and the book.
 
@@ -1532,7 +1532,7 @@ lines_rec.py KOKORO_FOLDER : cuts the ElevenLabs takes in raw/ into lines (by lo
 
 ## lips
 
-[`films/tracksuit-suits/film/lips.py`](films/tracksuit-suits/film/lips.py) (in 66 films)
+[`films/bear-trap/film/lips.py`](films/bear-trap/film/lips.py) (in 67 films)
 
 Lip movement from a voice recording and its words: loudness decides how far, the letters decide the shape.
 
@@ -1653,7 +1653,7 @@ master.py : what every song mix ends with: voices made clear, the words on top, 
 
 ## mel
 
-[`films/tracksuit-suits/film/mel.py`](films/tracksuit-suits/film/mel.py) (in 29 films)
+[`films/bear-trap/film/mel.py`](films/bear-trap/film/mel.py) (in 30 films)
 
 Melikoi, the raw blue shrimp who is jealous of Shrimp, and what he brings: spaghetti eye beams, his shrine office, a business card, sunglasses, a ball of noodles in mid-air.
 
@@ -1685,9 +1685,9 @@ merge.py : the singers made one at a time (song.py FOLDER c) put together: out/s
 
 ## mix3
 
-[`films/tracksuit-suits/film/mix3.py`](films/tracksuit-suits/film/mix3.py) (in 5 films)
+[`films/bear-trap/film/mix3.py`](films/bear-trap/film/mix3.py) (in 6 films)
 
-AD=mel|din|sho mix3.py OUT.wav : the sound of one Volume 3 commercial. Everything is made here except the voices. The tools (thuds, wet sounds, the gun, the room, the final levels) come from the Dennis commercial's mix.py. buses: vo voices, fx what goes under a line, pt short hits that stay loud under a line, mu music, am the room
+mix3.py OUT.wav : the sound of the film. Everything is made here except the voices. The tools come from the commercials' mix3.py. buses: vo voices, fx what goes under a line, pt short hits that stay loud under a line, mu music, am the room
 
 - `put(b, a, t, g=1.0, pan=0.0)`
 - `fade(a, i=0.004, o=0.05)`
@@ -1724,7 +1724,7 @@ AD=mel|din|sho mix3.py OUT.wav : the sound of one Volume 3 commercial. Everythin
 
 ## mocap
 
-[`films/tracksuit-suits/film/mocap.py`](films/tracksuit-suits/film/mocap.py) (in 64 films)
+[`films/bear-trap/film/mocap.py`](films/bear-trap/film/mocap.py) (in 65 films)
 
 Real motion capture (CMU library, BVH) for the project's MakeHuman/Mixamo rig. Clip(path) reads a file. World axes: Z up, metres, the T-pose faces -Y (like the rig). Clip.sample(t) -> (hips position, {joint: 3x3 world rotation relative to the T-pose}).
 
@@ -1837,7 +1837,7 @@ AN ARM AND A LEG: the staging, one function per shot. Each builds who and what i
 
 ## moth
 
-[`films/tracksuit-suits/film/moth.py`](films/tracksuit-suits/film/moth.py) (in 35 films)
+[`films/bear-trap/film/moth.py`](films/bear-trap/film/moth.py) (in 36 films)
 
 Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth head that talks, chews and blinks, big amber eyes, feather antennae and wings.
 
@@ -1862,7 +1862,7 @@ Dennis, the moth lawyer: a suit on the project's human rig, with a furry moth he
 
 ## motion
 
-[`films/tracksuit-suits/film/motion.py`](films/tracksuit-suits/film/motion.py) (in 70 films)
+[`films/bear-trap/film/motion.py`](films/bear-trap/film/motion.py) (in 71 films)
 
 Hand-written human motion: foot-planted walking, stopping, looking, blinking, breathing.
 
@@ -1912,7 +1912,7 @@ mug.py : the Snail's photograph for the WANTED poster, once, into t/mug.png
 
 ## nana
 
-[`films/tracksuit-suits/film/nana.py`](films/tracksuit-suits/film/nana.py) (in 30 films)
+[`films/bear-trap/film/nana.py`](films/bear-trap/film/nana.py) (in 31 films)
 
 Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
@@ -1927,7 +1927,7 @@ Nana Suplex, a very small grandma who wrestles, and Todd from returns.
 
 ## noir
 
-[`films/tracksuit-suits/film/noir.py`](films/tracksuit-suits/film/noir.py) (in 32 films)
+[`films/bear-trap/film/noir.py`](films/bear-trap/film/noir.py) (in 33 films)
 
 Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's office, a rotary phone, the client, pearls, a badge, a fork, muzzle flashes.
 
@@ -1955,7 +1955,7 @@ Places and things for AL DENTE: a wet night street, Shrimp's office, the chief's
 
 ## noise
 
-[`films/tracksuit-suits/film/noise.py`](films/tracksuit-suits/film/noise.py) (in 26 films)
+[`films/bear-trap/film/noise.py`](films/bear-trap/film/noise.py) (in 27 films)
 
 NOISE COMPLAINT: the people who were (or looked) too loud, the one-man band, two cops and their car, the library, papers, notebook, cricket, loading the revolver. MAKE[letter](d) builds a person; b bongos, c chips, l librarian, q mime, u loud look, h loud shirt, p bread, e elbows, k j cops, n the noisy man.
 
@@ -2016,7 +2016,7 @@ Pasta that used to be something else: the tongue's droop, the sword's droop, the
 
 ## noon
 
-[`films/tracksuit-suits/film/noon.py`](films/tracksuit-suits/film/noon.py) (in 12 films)
+[`films/bear-trap/film/noon.py`](films/bear-trap/film/noon.py) (in 13 films)
 
 Mr. Noon, who has a clock for a head, and Doreen, whose hair is a beehive. Also the bowl, the spoon, the pie, the flip clock and the ketchup. N=Noon(person); every picture: N.pose(f, M, minutes, ...) where M carries rest space to the world with the head bone.
 
@@ -2086,7 +2086,7 @@ Business Meh's corner office, the boardroom, and all the food.
 
 ## oldcast
 
-[`films/tracksuit-suits/film/oldcast.py`](films/tracksuit-suits/film/oldcast.py) (in 57 films)
+[`films/bear-trap/film/oldcast.py`](films/bear-trap/film/oldcast.py) (in 58 films)
 
 The clown and the manhole man. Both start from the same CC0 human data as the first film.
 
@@ -2123,7 +2123,7 @@ Fight effects: gunfire, bullets sliced into sushi, glowing knife arcs, shock rin
 
 ## opinion
 
-[`films/tracksuit-suits/film/opinion.py`](films/tracksuit-suits/film/opinion.py) (in 28 films)
+[`films/bear-trap/film/opinion.py`](films/bear-trap/film/opinion.py) (in 29 films)
 
 SECOND OPINION: the wife in her bowl, Salandra, the experts, the hot dog vendor, and the places they work. Bowl(): a mixing bowl of spaghetti with a red hat and pearls, one empty to move. MAKE[letter]() builds a person. clinic, theatre, hall, couch, lab, pad, space, cart: the sets.
 
@@ -2249,7 +2249,7 @@ The Farty Boys' car, and the tower that shows how high it bounces. The car goes 
 
 ## pasta
 
-[`films/tracksuit-suits/film/pasta.py`](films/tracksuit-suits/film/pasta.py) (in 13 films)
+[`films/bear-trap/film/pasta.py`](films/bear-trap/film/pasta.py) (in 14 films)
 
 FRESH PASTA: young Melikoi, his mom, the school photographer and the janitor; the kitchen, picture day, the fridge photo. MAKE[letter](d) builds a person; m Melikoi aged seven (or Mom, with who='mom', when she is the one whose eyes glow), o Mom, p the photographer, j the janitor.
 
@@ -2306,7 +2306,7 @@ The gamer and the kicker. MakeHuman CC0 data, faces that can talk.
 
 ## people
 
-[`films/tracksuit-suits/film/people.py`](films/tracksuit-suits/film/people.py) (in 67 films)
+[`films/bear-trap/film/people.py`](films/bear-trap/film/people.py) (in 68 films)
 
 The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuman data).
 
@@ -2334,7 +2334,7 @@ The cast: the sushi master and the SEALs. Built on character.Human (CC0 MakeHuma
 
 ## pizza
 
-[`films/tracksuit-suits/film/pizza.py`](films/tracksuit-suits/film/pizza.py) (in 12 films)
+[`films/bear-trap/film/pizza.py`](films/bear-trap/film/pizza.py) (in 13 films)
 
 I SAW THAT: Eye Witness orders a pizza at Tony's, where the kitchen is open and he can see everything. MAKE[letter](d) builds a person: e Eye Witness, c the pizza cook, p Pig Man. pizza() builds the shop; title() the pizza box card. The things that move (the dough, the trash-can lid, the raccoon, spit, mud) are set per shot and played by extras().
 
@@ -2466,7 +2466,7 @@ place.py : the two ends of the telephone line. SHOP: Madame Hem's, which has les
 
 ## props
 
-[`films/tracksuit-suits/film/props.py`](films/tracksuit-suits/film/props.py) (in 62 films)
+[`films/bear-trap/film/props.py`](films/bear-trap/film/props.py) (in 63 films)
 
 Things: sushi, the knife, the carbine, and the poof.
 
@@ -2585,7 +2585,7 @@ Chez Bernard: a small candle-lit restaurant at night. Also the waiter, the bag o
 
 ## rider
 
-[`films/tracksuit-suits/film/rider.py`](films/tracksuit-suits/film/rider.py) (in 32 films)
+[`films/bear-trap/film/rider.py`](films/bear-trap/film/rider.py) (in 33 films)
 
 Seats, stands and pedals a person. pose(t) returns, in the space of a moving frame M (front = -Y, floor = z 0): M, hips, pelvis=(forward, yaw, roll) degrees, spine (total bend), feet {side: (ball of foot, heel-up degrees, toe-out)}, knee (outward spread), head (yaw, nod, roll), hands (world targets as in actor.py), look (world point, weight), grow
 
@@ -2595,7 +2595,7 @@ Seats, stands and pedals a person. pose(t) returns, in the space of a moving fra
 
 ## room
 
-[`films/tracksuit-suits/film/room.py`](films/tracksuit-suits/film/room.py) (in 9 films)
+[`films/bear-trap/film/room.py`](films/bear-trap/film/room.py) (in 10 films)
 
 The diner for LUNCH ENDS AT TWO: both sides of the room at once, a door that opens, a fan, the hot street outside.
 
@@ -2673,7 +2673,7 @@ ROOT CAUSE: the woods, the bullet tree, the hole, the roots and the pot they gro
 
 ## rugs
 
-[`films/tracksuit-suits/film/rugs.py`](films/tracksuit-suits/film/rugs.py) (in 10 films)
+[`films/bear-trap/film/rugs.py`](films/bear-trap/film/rugs.py) (in 11 films)
 
 RUG EXCHANGE, the commercial. The shop front from Rug Pull in daylight, its salesman (a loud suit and a loose toupee), and rugs that get pulled out from under people. MAKE[letter](d) builds a person: r the salesman, p Pig Man, g Granny, b the gym guy, s Shrimp Detective. book() is the end card, extras() plays the rugs.
 
@@ -2846,6 +2846,23 @@ IN-FLIGHT MEAL: what is where in each shot. X is film.Ctx: X.person, X.world, X.
 - `limit(x, c)`
 - `lufs(p)`
 
+## score_trap
+
+[`films/bear-trap/film/score_trap.py`](films/bear-trap/film/score_trap.py) (in 1 films)
+
+- `clink(t, g=0.16, p=0.3)`
+- `flap_(t, g=0.3, p=0.3)`
+- `munch(t, g=0.14, p=0.0)`
+- `rustle(t, g=0.16, p=0.0, d=0.16)`
+- `sniff(t, g=0.25, p=0.0)`
+- `gulp(t, g=0.4, p=0.0)`
+- `slither(t, d, g=0.3, p0=0.0, p1=0.0, f0=900, f1=900)`: dry scales along something, faster in the middle
+- `squeak(t, d, g=0.1, p=0.0, f=620)`
+- `clang(t, g=1.0, p=-0.3)`
+- `click_(t, g=0.4, p=0.0)`
+- `tiptoe(a, b, lead=True, g=1.0, half=False)`
+- `dream(t, ms, d, g=1.0, lo=41)`
+
 ## score_trk
 
 [`films/tracksuit-suits/film/score_trk.py`](films/tracksuit-suits/film/score_trk.py) (in 1 films)
@@ -2855,9 +2872,9 @@ IN-FLIGHT MEAL: what is where in each shot. X is film.Ctx: X.person, X.world, X.
 
 ## script
 
-[`films/lunch-ends-at-two/film/script.py`](films/lunch-ends-at-two/film/script.py) (in 1 films)
+[`films/bear-trap/film/script.py`](films/bear-trap/film/script.py) (in 2 films)
 
-script.py OUT.md : the script, written out from the shot list
+writes ../SCRIPT.md from the shot list: script.py OUT.md
 
 
 ## sea
@@ -2890,7 +2907,7 @@ sell.py KOKORO_DIR : every voice in the Rug Exchange ad, all Kokoro (free, on th
 
 ## setpieces
 
-[`films/tracksuit-suits/film/setpieces.py`](films/tracksuit-suits/film/setpieces.py) (in 67 films)
+[`films/bear-trap/film/setpieces.py`](films/bear-trap/film/setpieces.py) (in 68 films)
 
 The grocery store, parking lot, carts, corral, cars and $100 bill.
 
@@ -3000,7 +3017,7 @@ Madame Hem's shop: a runway where the fitting rooms should be. build() makes the
 
 ## shotkit
 
-[`films/tracksuit-suits/film/shotkit.py`](films/tracksuit-suits/film/shotkit.py) (in 5 films)
+[`films/bear-trap/film/shotkit.py`](films/bear-trap/film/shotkit.py) (in 6 films)
 
 What the three shot lists share. 24 pictures a second, metres and seconds. Hands: H([outwards, forwards, up] from the middle of the chest, fingers, palm, grip).
 
@@ -3017,7 +3034,7 @@ shout.py ASSETS : Tony's lines as a man who sells pizza by shouting. Kokoro says
 
 ## shrimp
 
-[`films/tracksuit-suits/film/shrimp.py`](films/tracksuit-suits/film/shrimp.py) (in 44 films)
+[`films/bear-trap/film/shrimp.py`](films/bear-trap/film/shrimp.py) (in 45 films)
 
 Detective Shrimp: a cooked-pink shrimp's head and tail on a man in a belted trench coat and a fedora. Also his old nickel revolver. s=shrimp() -> a Folk (rig faces -Y, feet at s.ground, about 1.80 m to the crown of the hat). Shape keys on all head parts: aa ee oo mm ff gape (mouth), blink, frown (lids half down), shock (lids up), smile. g=revolver() -> mesh: origin in the palm, barrel along -Y, sights up +Z. MUZZLE is the end of the barrel. gun_matrix(actor,t) puts it in the right hand.
 
@@ -3063,7 +3080,7 @@ singer.py : makes Kokoro voices sing. S=Singers(KOKORO_FOLDER, {letter: voice});
 
 ## slime
 
-[`films/tracksuit-suits/film/slime.py`](films/tracksuit-suits/film/slime.py) (in 9 films)
+[`films/bear-trap/film/slime.py`](films/bear-trap/film/slime.py) (in 10 films)
 
 Everything that comes out of Business Meh: crusty tears, snot strings, bubbles, geysers, puddles, floods. The meshes are named runner_* and get new points before every picture (R.tick), so nothing is key-framed.
 
@@ -3120,7 +3137,7 @@ songcheck.py LETTERS a-b ... : two speech recognisers listen to these singers (o
 
 ## spag
 
-[`films/tracksuit-suits/film/spag.py`](films/tracksuit-suits/film/spag.py) (in 42 films)
+[`films/bear-trap/film/spag.py`](films/bear-trap/film/spag.py) (in 43 films)
 
 Shot things turn to spaghetti. Spag(objects or points, at, t0) : the victim stands for a moment as itself, made of noodles, then slumps into a pile with sauce and meatballs. Call .tick(t) before every picture. .top(t) is the height of the pile, so a hat can land on it.
 
@@ -3207,7 +3224,7 @@ storypdf.py OUT.pdf : the storyboard to read on a phone, two shots a page, large
 
 ## street
 
-[`films/tracksuit-suits/film/street.py`](films/tracksuit-suits/film/street.py) (in 51 films)
+[`films/bear-trap/film/street.py`](films/bear-trap/film/street.py) (in 52 films)
 
 The Rug Exchange, its ticker, the road with a real hole in it, rugs, snack bags and Cheetos.
 
@@ -3262,7 +3279,7 @@ strut.py : the Zebra's own music, a 1980s strut in E minor, as it was played in 
 
 ## supers
 
-[`films/tracksuit-suits/film/supers.py`](films/tracksuit-suits/film/supers.py) (in 12 films)
+[`films/bear-trap/film/supers.py`](films/bear-trap/film/supers.py) (in 13 films)
 
 The words on the picture, as a local TV ad would set them. draw(im,sup,t) -> im with the words that show at t.
 
@@ -3328,7 +3345,7 @@ Disco Toad: the head of the Yakuza Frogs (frogs.py), with real warts, and mirror
 
 ## toppings
 
-[`films/tracksuit-suits/film/toppings.py`](films/tracksuit-suits/film/toppings.py) (in 17 films)
+[`films/bear-trap/film/toppings.py`](films/bear-trap/film/toppings.py) (in 18 films)
 
 Everything they try on. Each maker returns objects placed in the frame of Jack's top (tj) or Dollar's top (td); z=0 is the surface.
 
@@ -3362,6 +3379,38 @@ Main Street: BAKERY, FIRE EXTINGUISHERS, ICE, FIREWORKS ... street(); engine(at,
 - `balloon(col, i)`
 - `engine(at=(0, 0), yaw=0)`: a fire engine, 7.6 m, nose towards +X
 - `cake(soggy=False)`: on a plate, z=0 under the plate; one candle
+
+## trap
+
+[`films/bear-trap/film/trap.py`](films/bear-trap/film/trap.py) (in 1 films)
+
+BEAR TRAP: the Gummy Bear Emporium at night, a cage, one gummy bear, and Dry Eye Eel. Two sets: 'trap' (the shop of gum.py with the trap in it) and 'think' (what they see when they close their eyes). Everything that is not the guy moves in Live.tick, as a number or f(t): world: poster angle flap=f(t); cage=height of the cage above the floor; door=degrees open; lock=1 on the door, 0 gone, or the second it falls off; bait=second it is eaten (None: no bait, -1: eaten); jar=dict(at=, level=0..1, key=(x,y,z,turn) inside it) or None; key=f(t,A,E) -> Matrix of the key, or None; rope=1; stool=1; cushion bear colour shot eel=f(t,E,X) -> arguments of E.done(), after it has put his body somewhere (here: stand, dive, walk, neck)
+
+- `pathv(k, t)`: [(time, (x,y,z)),...] with soft stops
+- `brass()`
+- `cage()`: a bird cage for somebody tall. Origin in the middle of its floor; the door is a second object, hinged at its back edge
+- `padlock()`: hangs on the door; the keyhole looks at +X. Origin in the middle of its body
+- `bigkey(s=1.0)`: points at -Y: the bow is at the origin, the bit 12 cm in front
+- `fill(level)`
+- `bigjar()`: the last jar: wide, open at the top
+- `pedestal(col)`
+- `stoolo(at)`
+- `eyaw(a, b)`
+- `stand(E, x=CX, y=-0.6, yaw=0, lean=0, z=0.0)`
+- `leg(s, k, ank, pitch=0, pole=(0, -1, 0.1))`
+- `walk(s, x, y, yaw, d, L=0.62, lift=0.08, drop=0.035, lean=4, amp=1, twist=5)`: his walk from Blind Spot, on a flat floor: body at (x,y) after distance d along yaw
+- `dive(E, u)`: through the hole, feet last, and up on his feet. u 0..1; lands at y=1.55
+- `talk(shot, who='e')`
+- `blink(t, at)`
+- class `Cyl(m, r=0.011)`, methods put
+- `show(e, on)`
+- class `Live(shot, A)`, methods wheel, tick, mouthkey
+- `nightshop(W)`
+- `think(W)`: black, and a perfect gummy bear. cols=[(colour, x, second it lands or None)]
+- `place(shot, fr, T, key, hide, THING, TICK)`
+- `extras(shot, A, fr, T, key, hide, THING, TICK)`
+- `guy(d)`: the man in the loud shirt; he can also close one eye at a time ('wink')
+- class `Path(pts, soft=0.1)`, methods at, dir, via, head: a smooth line through points, by metres. head(s): the skull s metres along it, looking along it, and the neck behind it on the same line
 
 ## trk
 
@@ -3397,7 +3446,7 @@ TRACKSUIT SUITS, a commercial: the shop, its stolen gummy bears, and three who a
 
 ## troupe
 
-[`films/tracksuit-suits/film/troupe.py`](films/tracksuit-suits/film/troupe.py) (in 51 films)
+[`films/bear-trap/film/troupe.py`](films/bear-trap/film/troupe.py) (in 52 films)
 
 The skater and the teller (the eel is in eel.py).
 
@@ -3483,7 +3532,7 @@ Builds the unicorn once (mesh, weights, joints, gallop) and stores it in unicorn
 
 ## uniform
 
-[`films/tracksuit-suits/film/uniform.py`](films/tracksuit-suits/film/uniform.py) (in 42 films)
+[`films/bear-trap/film/uniform.py`](films/bear-trap/film/uniform.py) (in 43 films)
 
 Everybody who catches the frogs, and everybody who loses a wallet behind them. MAKE[letter]() o border officer, c cop, l mall cop, s security guard, n Nana; victims: m tourist, v shopper, w office man, x gym man, y mall kid's dad
 
@@ -3529,7 +3578,7 @@ Every rider with their ride. A Unit hangs under one empty that follows the wall;
 
 ## v3
 
-[`films/tracksuit-suits/film/v3.py`](films/tracksuit-suits/film/v3.py) (in 5 films)
+[`films/bear-trap/film/v3.py`](films/bear-trap/film/v3.py) (in 6 films)
 
 THE VOLUME 3 COMMERCIALS: Melikoi's office with a statue in it, Doreen's Diner, and Sole Mates Shoes, a shop that sells single shoes. MAKE[letter](d) builds a person: s Shrimp Detective, m Melikoi (cook=1: in a paper hat), c the client with the pearls, h her husband, d Doreen, t the trucker, g Granny, p Pig Man, v the shoe salesman. place(shot,...) builds a set, extras(shot,...) plays the props.
 
@@ -3552,7 +3601,7 @@ THE VOLUME 3 COMMERCIALS: Melikoi's office with a statue in it, Doreen's Diner, 
 - `seller(d)`: he believes in love. Pink suit, heart in the buttonhole, and he has been crying since 1994
 - `doreen(d)`
 - `sit(t, s, G_, P)`
-- `book(at, yaw=0.16, back=-0.06, s=1.0)`: Volume 3. film/cover-3.png is the front of its cover
+- `book(at, yaw=0.16, back=-0.06, s=1.0)`: Volume 3. The cover is not settled: film/cover-3.png is the draft title page of the rough book
 - `lair(W)`
 - `handbag()`: red, with a gold clasp. Stands on z=0
 - `magnifier(big=0.06)`: held at his eye: a rim, a handle, and the enormous eye behind the glass. Origin in the middle of the glass, faces -Y, handle down -Z
@@ -3582,7 +3631,7 @@ THE VOLUME 3 COMMERCIALS: Melikoi's office with a statue in it, Doreen's Diner, 
 
 ## veh
 
-[`films/tracksuit-suits/film/veh.py`](films/tracksuit-suits/film/veh.py) (in 27 films)
+[`films/bear-trap/film/veh.py`](films/bear-trap/film/veh.py) (in 28 films)
 
 Things to ride, in metres, front towards -Y, wheels on z=0. Each is a class with .root (an empty) and .roll(frame, metres).
 
@@ -3603,7 +3652,7 @@ Things to ride, in metres, front towards -Y, wheels on z=0. Each is a class with
 
 ## vo3
 
-[`films/gummy-bear-emporium/film/vo3.py`](films/gummy-bear-emporium/film/vo3.py) (in 4 films)
+[`films/bear-trap/film/vo3.py`](films/bear-trap/film/vo3.py) (in 5 films)
 
 vo3.py KOKORO_DIR : every voice in the three Volume 3 commercials. Melikoi (m1-m7) and Shrimp Detective (s1-s3) are ElevenLabs recordings, cut at the pauses; Doreen (d1-d6, her own voice) and the shoe salesman (v1-v5) are Kokoro. Writes vo/NAME.mp3 and words.json
 
@@ -3614,6 +3663,15 @@ vo3.py KOKORO_DIR : every voice in the three Volume 3 commercials. Melikoi (m1-m
 - `cut(y, th)`
 - `say(txt, st, sp, pitch=0.0)`
 - `weep(v, lift, wide, hold, vib=0.022)`: louder, higher, with a wobble in it and a sob at the front of the long vowels
+
+## vo_trap
+
+[`films/bear-trap/film/vo_trap.py`](films/bear-trap/film/vo_trap.py) (in 1 films)
+
+vo_trap.py KOKORO_DIR [lines] : the voices of Bear Trap, both made with Kokoro. Dry Eye Eel (e..) is bm_lewis, slow and 1.3 semitones down, as in Tracksuit Suits. The guy (y..) is the mix he has in the Gummy Bear Emporium commercial. Writes vo/NAME.mp3 and words.json
+
+- `eel(txt, sp, pitch=-1.3)`
+- `crisp(v, c)`: Kokoro lets a short word ring on, and it is heard as 'limes', 'greens', 'show me in': c seconds off the end, the length stays
 
 ## vo_trk
 
@@ -3626,14 +3684,14 @@ vo_trk.py KOKORO_DIR [lines] : the voices of the Tracksuit Suits commercial. Tra
 
 ## vog
 
-[`films/gummy-bear-emporium/film/vog.py`](films/gummy-bear-emporium/film/vog.py) (in 1 films)
+[`films/bear-trap/film/vog.py`](films/bear-trap/film/vog.py) (in 2 films)
 
 vog.py KOKORO_DIR [lines] : the voices of the Gummy Bear Emporium. The guy (y1-y6) is Kokoro; Shrimp Detective (s1, s2) is ElevenLabs, cut from src/shrimp_gum.mp3. Writes vo/NAME.mp3 and words.json. Only the tools of vo3.py are used, not its lines.
 
 
 ## voice
 
-[`films/tracksuit-suits/film/voice.py`](films/tracksuit-suits/film/voice.py) (in 6 films)
+[`films/bear-trap/film/voice.py`](films/bear-trap/film/voice.py) (in 7 films)
 
 voice.py: the same polish for every spoken line: less mud, more consonants, even loudness
 
