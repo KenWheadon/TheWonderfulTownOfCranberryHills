@@ -156,7 +156,7 @@ class EelHead:
         if at is None:x=R((1,0,0))*(1-q)+hr[:,0]*q;x-=t_*(x*t_).sum(1)[:,None];x/=np.linalg.norm(x,axis=1)[:,None]
         else:x=frames(t_,R((1,0,0)),hr[:,0],s.q)
         z=np.cross(t_,x);a,b,w=neckprof(s.q);gu=1+.05*np.sin(s.q*30)*0
-        if swallow is not None:k=1+.30*np.exp(-((s.q-swallow)/.10)**2);a,b,w=a*k,b*k,w*k
+        if swallow is not None:k=1+.30*min(1,max(0,(swallow-.02)/.25))*np.exp(-((s.q-swallow)/.10)**2);a,b,w=a*k,b*k,w*k
         if at is not None:
             back=(1-s.q)*s.len
             for g_ in gulps:k=1+g_[1]*np.exp(-((back-g_[0])/(g_[2] if len(g_)>2 else .05))**2);a,b,w=a*k,b*k,w*k      # lumps on their way down: (metres behind the skull, how big, how long)

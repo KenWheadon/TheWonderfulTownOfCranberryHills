@@ -69,7 +69,9 @@ exec(open(f'{H}/score_{AD}.py').read())
 def room(x,d=.35,w=.10): n=int(d*SR); r=nz((n,2))*np.exp(-np.arange(n)/SR*11)[:,None]; r/=np.sqrt((r**2).sum(0)); L=len(x)+n; return x+w*np.stack([np.fft.irfft(np.fft.rfft(x[:,k],L)*np.fft.rfft(r[:,k],L),L)[:len(x)] for k in(0,1)],1)
 # ---- the mix
 v=np.abs(vo).max(1); hop=480; ev=np.array([v[i:i+hop].max() for i in range(0,len(v),hop)]); k=np.exp(-.5*(np.arange(-20,21)/6)**2); ev=np.interp(np.arange(N),np.arange(len(ev))*hop,np.convolve(np.minimum(1,ev*10),k/k.sum(),'same'))[:,None]; ev=np.clip(ev*1.25,0,1)
-bed=room(fx,.4,.16)*.62*(1-.80*ev)+room(pt,.4,.14)*.62*(1-.55*ev)+room(mu,.3,.08)*1.35*(1-.60*ev)+am*1.2*(1-.5*ev); vx=room(vo,.35,.06)
+HUSH=globals().get('HUSH',[]); hs=np.ones(N)
+for a,b,g_ in HUSH: q=np.arange(N)/SR; hs*=1-(1-g_)*np.clip((q-a)/.05,0,1)*np.clip((b-q)/.08,0,1)   # score's own quiet places: a word that a noise would swallow
+bed=room(fx,.4,.16)*.62*(1-.80*ev)+room(pt,.4,.14)*.62*(1-.55*ev)+room(mu,.3,.08)*1.35*(1-.60*ev)+am*1.2*(1-.5*ev); bed=bed*hs[:,None]; vx=room(vo,.35,.06)
 fd=np.minimum(1,(N-np.arange(N))/(.10*SR))[:,None]; m=(vx+bed)*fd
 e=np.sqrt(np.maximum(sosfilt(butter(1,6,'low',fs=SR,output='sos'),(m**2).mean(1)),1e-9)); g=np.minimum(1,(e/.12)**-.5); m=m*g[:,None]
 def limit(x,c): p=maximum_filter1d(np.abs(x).max(1),5); q=np.minimum(1,c/np.maximum(p,1e-9)); q=uniform_filter1d(minimum_filter1d(q,481),241); return x*q[:,None]

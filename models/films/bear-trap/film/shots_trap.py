@@ -72,11 +72,12 @@ S('The rest of him',3.1,'Past his head, at the hole','The head waits where it is
   world=W(bait=99,rope='cage',flap=lambda t:1.,neck=4.6),fill=KEY(-.4,-.8,1.1)+[((.2,-.2,2.8),(1,1.6,1.),.8,26,(1,.95,.9))],
   cam=dict(at=(-2.15,-2.75,1.28),look=(.02,.15,1.06),lens=25,fstop=13,focus=(-.5,-.8,1.1)),board=[.45,1.9])
 # 7
+DOWN=Path([(CX,-.60,1.52),(CX,-.63,1.74),(CX,-.80,1.86),(CX,-.99,1.74),(CX,-1.06,1.45),(CX,-1.065,1.10),(CX,-1.06,.30)],.09)      # up out of the collar, over, and straight down in front of him
 def s7(t,E,X):
-    stand(E); a=LAY(BAIT+V((0,.05,.16)),0,42); b=LAY(BAIT+V((0,.010,.045)),0,42); u=ss(.15,.55,t)-ss(.75,1.25,t); w=ss(.75,1.25,t); p=a.lerp(b,ss(.2,.55,t)).lerp(REST,w); ch=.16*abs(sin(t*8))*(.9<t<1.5)
-    return dict(at=p,pitch=42*(1-w),open=max(.85*ss(.10,.4,t)*(1-ss(.55,.68,t)),ch,.55*X.aa(t)),lid=.42+.5*w*blink(t,[1.35]))
-S('He eats it',2.9,'Front, close','He eats it. He thinks about it.',say='DRY EYE EEL: Lemon.',vo=[('e2',1.65)],eel=s7,world=W(bait=.62,rope='cage'),fill=KEY(CX,-.8,1.2),
-  cam=dict(at=(-1.62,-2.75,1.34),look=lambda t:mixv((-1.35,-.9,1.00),(-1.35,-.8,1.46),ss(.7,1.3,t)),lens=34,fstop=8,focus=(CX,-.95,1.3)),board=[.45,2.0])
+    stand(E); x=DOWN.len-.88+.27*ss(.12,.50,t)-.03*ss(.60,.75,t); w=ss(.75,1.45,t); x=x+(.30-x)*w; v=ss(.55,1.,w); ch=.16*abs(sin(t*8))*(.9<t<1.5); h=DOWN.head(x)
+    return dict(at=h['at'].lerp(REST,v),yaw=38*v,pitch=h['pitch']*(1-v),via=[p for p in h['via']] if x>.75 else [],open=max(.85*ss(.10,.4,t)*(1-ss(.55,.68,t)),ch,.55*X.aa(t)),lid=.42+.5*v*blink(t,[1.5]))
+S('He eats it',2.9,'From the side, the whole arc of his neck','He eats it. He thinks about it.',say='DRY EYE EEL: Lemon.',vo=[('e2',1.65)],eel=s7,world=W(bait=.62,rope='cage'),fill=KEY(CX,-.8,1.2),
+  cam=dict(at=(.25,-2.75,1.36),look=lambda t:mixv((-1.28,-.9,1.25),(-1.25,-.8,1.50),ss(.85,1.45,t)),lens=[[0,34],[.85,34],[1.45,40],[3,40]],fstop=8,focus=(CX,-.95,1.3)),board=[.45,2.0])
 # 8
 FALL=.35; HITT=FALL+(UP/9.)**.5
 S('Clang',1.5,'Wide, low','The cage comes down around him. He is still chewing.',say='SOUND: CLANG.',eel=still(open=None) if 0 else (lambda t,E,X:(stand(E,clear((-.95,-3.7))),dict(head=(0,.27,0),open=.13*abs(sin(t*8)),lid=.42+.5*blink(t,[1.1])))[1]),
@@ -122,7 +123,7 @@ TC=dict(at=[[0,(0,-5.2,.78)],[3.,(0,-4.7,.78)]],look=(0,0,.52),lens=50,fstop=16,
 S('What he sees',2.6,'Black, and one gummy bear','Inside his head there is a perfect red gummy bear.',say='DRY EYE EEL: Cherry.',vo=[('e6',1.1)],**think(('red',0,None)),cam=TC,board=[1.0])
 # 16
 S('Swallow',3.9,'Close on the eel','Back in the cage he chews, and swallows. A lump goes all the way down his neck.',say="GUY: There's nothing there. DRY EYE EEL: Not anymore.",vo=[('y8',1.0),('e7',2.25)],
-  y=SIT(lean=lambda t:(14,0),face=dict(shock=con(.3),frown=con(.3))),eel=still(yaw=10,open=None) if 0 else (lambda t,E,X:(stand(E,clear((-.80,-3.0))),dict(head=(0,.33,0),yaw=10,lid=1-.58*ss(1.9,2.1,t),open=max(.2*abs(sin(t*9))*(t<.7),.55*X.aa(t)),swallow=1.05-1.15*(t-.75)/.7 if .75<t<1.5 else None))[1]),
+  y=SIT(lean=lambda t:(14,0),face=dict(shock=con(.3),frown=con(.3))),eel=still(yaw=10,open=None) if 0 else (lambda t,E,X:(stand(E,clear((-.80,-3.0))),dict(head=(0,.33,0),yaw=10,lid=1-.58*ss(1.9,2.1,t),open=max(.2*abs(sin(t*9))*(t<.7),.55*X.aa(t)),swallow=1.05-1.15*(t-.75)/.7 if .75<t<1.38 else None))[1]),
   world=W(cage=0,bait=-1,lock=1,rope=0,stool=1),fill=KEY(CX,-.8,1.5)+KEY(.1,-1.6,1.3),
   cam=dict(at=(-.80,-3.0,1.54),look=(-.66,-.9,1.52),lens=35,fstop=12,focus=(-.9,-1.0,1.5)),board=[1.1])
 # 17

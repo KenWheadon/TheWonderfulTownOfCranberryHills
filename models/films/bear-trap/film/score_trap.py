@@ -23,7 +23,7 @@ rustle(T(3,.85),.14,.2,.3); squeak(T(3,1.45),.25,.025,-.2,430)
 flap_(T(4,.05),.26); whoosh(pt,T(4,.1),.35,.15,.1,True); [sniff(T(4,o),.26,.1) for o in(.80,1.0,1.17)]
 slither(T(5,.0),3.15,.42,.35,-.35); boing(T(5,3.10),150,.10,-.3); [sniff(T(5,o),.22,-.35) for o in(3.35,3.60,3.82)]
 whoosh(pt,T(6,.15),.5,.30,.2,True); thud(pt,T(6,1.02),.55,58,.2); slap(pt,T(6,1.03),.2,.2); [step_(pt,T(6,1.32+.27*k),.26,.2-.09*k) for k in range(6)]
-flop(T(7,.55),.18,-.1); gulp(T(7,.68),.42); [munch(T(7,.95+.20*k),.22) for k in range(3)]
+flop(T(7,.45),.18,-.1); slither(T(7,.75),.72,.20,-.2,-.1); gulp(T(7,.68),.42); [munch(T(7,.95+.20*k),.22) for k in range(3)]
 [munch(T(8,o),.20,-.2) for o in(.05,.22)]; whoosh(pt,T(8,FALL),HITT-FALL,.5,-.2,True); clang(T(8,HITT)); [munch(T(8,HITT+.40+.2*k),.15,-.2) for k in range(2)]
 whoosh(pt,T(9,.0),.22,.28,.35,True)
 click_(T(10,.34),.5); click_(T(10,.84),.35); clink(T(10,1.05),.10,.1); whoosh(pt,T(10,1.0),.3,.12,.1)
@@ -63,3 +63,4 @@ dream(T(30),(65,69,72,76,79),4.,1.05,41)
 for o,c,b_ in((0,(69,72,76),45),(BT,(68,71,76),40),(2*BT,(69,73,76,81),33)): [pluck(T(31,.05+o),.9 if o>BT else .25,m,.075,(m-72)*.05) for m in c]; bass(T(31,.05+o),1.1 if o>BT else .3,b_,.28)
 gulp(T(31,2.35),.28)
 STINGS=[('clang',T(8,HITT),T(8,HITT)+.3),('slither',T(5,1.2),T(5,1.8)),('dream',T(15,.3),T(15,.9)),('jar',T(21,1.0),T(21,1.5)),('home',T(26,2.4),T(26,3.2)),('flap',T(27,.35),T(27,.6))]
+HUSH=[(T(4,1.34),T(4,2.75),.35),(T(21,.40),T(21,1.34),.28)]   # 'Gummy bear.' and 'Lime.'
