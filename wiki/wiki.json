@@ -532,8 +532,8 @@
       "voiceNotes": "Deadpan, few words."
     },
     {
-      "bio": "A guy whose shoes are two loaded tacos. Skateboarded into First National to withdraw forty bucks, received four cheeseburgers in ten-dollar money bands, and lost the tacos when they crashed too. (Script: Shell Company.)",
-      "catchphrase": "",
+      "bio": "A guy whose shoes are two loaded tacos. Skateboarded into First National to withdraw forty bucks, received four cheeseburgers in ten-dollar money bands, and lost the tacos when they crashed too. (Script: Shell Company.) Does tricks at the skate park on the same two tacos and makes up the names as he goes: triple half pipe flip, cow, sow, simple do, reverse Tuesday. He was told about the rats. (Film: Can't Stop the Magic.)",
+      "catchphrase": "Can't stop the magic!",
       "episodeIds": [
         12
       ],
@@ -1229,7 +1229,7 @@
       "voiceNotes": "Dry."
     },
     {
-      "bio": "Folding his whites at Dot's laundromat when the Cyclops's pastrami and nutmeg ruins them (ep. 13).",
+      "bio": "Folding his whites at Dot's laundromat when the Cyclops's pastrami and nutmeg ruins them (ep. 13). Had one jar of pickles and five bolts on the door, and lost the pickles. He paid a dollar for it, because he has manners. (Film: A Regular Guy, not published yet.)",
       "catchphrase": "",
       "episodeIds": [
         13,
@@ -1346,7 +1346,7 @@
       "voiceNotes": ""
     },
     {
-      "bio": "Wants to light one candle and read a lovely book, by candlelight, with Disco Toad. It has to be a matchbook, for the ambiance; a lighter will not do, and neither will the fire department. Took a hotel matchbook without paying the $400. Chapter one: nobody paid for the hotel. (Film: Mood Lighting.)",
+      "bio": "Wants to light one candle and read a lovely book, by candlelight, with Disco Toad. It has to be a matchbook, for the ambiance; a lighter will not do, and neither will the fire department. Took a hotel matchbook without paying the $400. Chapter one: nobody paid for the hotel. (Film: Mood Lighting.) Reads on a bench at the skate park, next to the drain, when it starts to rain lettuce. Was already here. Has been used as a skateboard, and would like it noted that you cannot use a rat like that. (Film: Can't Stop the Magic.)",
       "catchphrase": "No ambiance.",
       "episodeIds": [
         53
@@ -1748,6 +1748,18 @@
       "socialHandle": "",
       "status": "confirmed",
       "visualNotes": "",
+      "voiceNotes": ""
+    },
+    {
+      "bio": "Lives in the sewer, and will come to your house and eat your pickles. It costs nothing, and you don't have to tell him if you have any: he'll smell them. He comes up through the sink and goes home down it, and puts the plug back in. All money is converted into pickles. He is not Manhole Man, who is much longer and sells rugs. (Film: A Regular Guy, not published yet.)",
+      "catchphrase": "I'm just a regular guy, though.",
+      "episodeIds": [],
+      "id": 110,
+      "name": "The regular guy",
+      "personality": "",
+      "socialHandle": "",
+      "status": "confirmed",
+      "visualNotes": "Bald with a few long hairs combed over, blue shirt, khaki trousers, of normal length.",
       "voiceNotes": ""
     }
   ],
@@ -3891,6 +3903,11 @@
     }
   ],
   "unpublishedFilms": [
+    {
+      "film": "cant-stop-the-magic",
+      "note": "Taco Shoes Guy does skateboard tricks on two loaded tacos at the skate park, and makes up the names as he goes. Everybody warns him about the food and the rats. He can't stop the magic. Then the rats come, and he finds something else to ride. Not on the playlist yet.",
+      "title": "Can't Stop the Magic"
+    },
     {
       "film": "last-light",
       "note": "The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.",

@@ -27,6 +27,7 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | The shadow dimension: stars for ever, one corner, one chair | `place.shadow()`, `place.chair()` | time-out |
 | Living Records, a record shop: a counter, sleeves of songs nobody can recall, jars on every shelf, a front with a door and a window seen from both sides, and the back room at night with a wall of jars | `place.py`: `B` the shop, `F` its street side, `E` from outside, `N` the back room | living-records |
 | Police station: a desk with five telephones, a cell with a door that swings, a WANTED poster, DAYS SINCE THE LAST SONG | `place.station()` | please-hold |
+| Skate park: a half-pipe to ride on, decks with rails, a bench, a storm drain, a sign with three rules | `place.pipe()`, `place.prof()`, `place.bench()`, `place.drain()`, `place.rules()` | cant-stop-the-magic |
 | Police station with bars that bend while you watch: her outline, curtains, a bow, or gone; a sign with DAYS, HOURS or MINUTES SINCE THE LAST ESCAPE | `place.station(bars=..., to=..., unit=...)` | i-dont-know |
 | Madame Hem's clothes shop, with less and less in it | `place.shop(gone=...)` | please-hold |
 | Mane Street Market, a supermarket: a checkout with a moving belt, a till with a screen, sliding doors, a self checkout, a sign that says THE SCANNER IS ALWAYS RIGHT, a pyramid of cans, a wall of padlocks, and a bean aisle by day and at night with the lamps going off | `market.front()`, `market.locks()`, `market.aisle()`, `market.Till` | not-beans |
@@ -99,11 +100,13 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Silver lids that lift, a book on a grill with flames, a loan stamp | `ads2.cloche`, `ads2.ledger`, `ads2.grill`, `ads2.flames`, `ads2.stamp` | first-national-bank |
 | Hot, cold, flat and giant ducks; coats on a rail | `ads2.ducks`, `ads2.rail` | garys-snacks, suds-and-duds |
 | Honey that runs out of a beehive, a stack of pancakes, bees that settle on somebody, cobwebs between any three points | `v3.pancakes`, `v3.web`, `pour` and `beeson` in `v3.extras` | doreens-diner |
+| Chez Bernard with its new board (SPAGHETTI is crossed out, HAM), a follow spot that can be steered, one noodle that gives up, noodles hanging over somebody's arms, a shoe in spaghetti | `place.build`, `place.board`, `place.follow`, `place.Noodle`, `place.drape` in [`now-with-ham`](films/now-with-ham/film/place.py) | now-with-ham |
 | A wall of shoeboxes that bursts, one red shoe on anybody, a bow between two moving shoes, two curtains that open | `v3.shoebox`, `v3.one_shoe`, `v3.shop`, `laces` in `v3.extras` | sole-mates-shoes |
 | A tracksuit shop with rails, a podium and a hole in the wall; fat jars of gummy bears, labelled; a zip that closes over the lens; an empty tracksuit that falls over a heap; gummy bears hoovered out of a jar; noodles slurped into a mouth | `trk.shop`, `trk.jar`, `trk.Zip`, `trk.Drape`, `stream` in `trk.extras`, `trk.Noodles` | tracksuit-suits |
 | The same shop with its sign (DRY CLEAN ONLY, THIS MEANS YOU), a dry cleaner's rail under the ceiling and two flaps in the wall | `dco.sign`, `dco.track`, `world=dict(flap=, slot=)` | dry-clean-only |
 | A garment bag with somebody in it, a hanger for a person, a $19 tag, a twenty, a snack bag and Cheetos, a drop, a puddle, muddy boot prints | `dco.garment_bag`, `dco.longhanger`, `dco.tag`, `dco.twenty`, `dco.snackbag`, `dco.cheeto`, `dco.drop`, `dco.puddle`, `dco.prints` | dry-clean-only |
 | A candy shop with jars of gummy bears that arms steal one by one, a hole in the wall behind a poster that lifts, a name tag, a dollar, a counter full of gummy bears | `gum.shop`, `gum.jar`, `gum.poster`, `gum.Thief`, `gum.tag`, `gum.dollar`, `gum.heap` | gummy-bear-emporium |
+| A yellow kitchen with a door with five bolts, curtains, a lamp and a fridge door that a strong breath can pull, and a sink that a man fits through; a jar of pickles, full, empty, or with a dollar in it; single pickles; a manhole with a lid that flies; a sink plug; an arm on its own | `pk.kitchen`, `pk.jar`, `pk.gherkin`, `pk.money`, `pk.bag`, `pk.manhole`, `pk.cover`, `plug` and `armonly` in `pk_acts.py` | a-regular-guy |
 | A magnifying glass with a huge eye in it, a stamped case file, a handbag, a plinth with a rope | `v3.magnifier`, `v3.solved`, `v3.handbag`, `v3.lair` | melikoi-also-a-detective |
 | Eye beams that bend and bounce | `mel.Beams` | served-cold |
 | Flying chips, a sea of chips | `chips.py` | the-bowl |
@@ -118,6 +121,9 @@ Copy the module from the film named here, with the modules it imports. Arguments
 | Flip clock that also runs backwards | `noon.Flip` | lunch-ends-at-two |
 | Anybody turned grey and hollow for a few minutes, wearing off when you like | `void.hollow()` | time-out |
 | A round hole in the floor that people fall into and come up out of, like a lift | `void.hole()`, `void.fall()`, `void.lift()` | time-out |
+| Food that comes loose from somebody's shoes, flies, lands on a slope and stays; cheese that snows on people | `skate.shed()`, `skate.Rain`, `props_.snow()`, `props_.sprinkle()` | cant-stop-the-magic |
+| A wave of rats that follows somebody up and down a ramp, and into the sky; eyes in a drain, and then what they belong to | `props_.wave()`, `props_.comet()`, `props_.eyes()`, `props_.pour()` | cant-stop-the-magic |
+| A cloud of dust that hangs and thins out | `props_.cloud()` | cant-stop-the-magic |
 | Food that has been away for centuries: a chip as limp as a wet leaf that drips, moldy pastrami with fur, nutmeg in lumps | `extras.soggy()`, `extras.moldy()`, `extras.nutlump()` | time-out |
 | A gramophone with a horn, a song in a jar with a lid, record sleeves with any title, notes that fly and bend, a HEARD stamp | `records.gramophone()`, `records.jar()`, `records.sleeve()`, `records.note()`, `records.stream()`; the stamp in `shots.py` | living-records |
 | Disco light spots, candle, book, matchbooks, lighter, blowtorch, telephone | `sets2.py` | mood-lighting |
@@ -164,11 +170,13 @@ Each `mix.py`, or `audio.py` in the avatar films, plays its own tunes from scrat
 | Dance song with a call and an answer: a very cheap keyboard in a boombox, then a full band with drums, piano and brass, made in code | shrimp-dance |
 | Smug boardroom jazz: walking bass, finger snaps, vibraphone and a trumpet with a plunger, and a very sad string section for the crying, made in code | off-the-table |
 | Ukulele strut, slap bass and brass, and a slow waltz that gains an instrument each time the table does, made in code | an-arm-and-a-leg |
+| A sunny local business jingle on a cheap ukulele and a toy box, which stops dead for five bolts, is breathed in, and goes down the drain, made in code | a-regular-guy |
 | Boxing film orchestra that gets bigger with every hit and stops dead: strings, drums, brass, choir, made in code; Chopin on a piano | mess-him-up |
 | 1980s power ballad: electric piano, pads, guitars, a gated snare, from an amplifier and then from everywhere, made in code | say-it-out-loud |
 | Doo-wop: double bass, brushes, finger snaps, piano and saxophone, in the room or down a telephone, made in code | please-hold |
 | A slow double bass strut with finger snaps and a clarinet, for somebody who has just walked out of jail, and steel bars that groan, made in code | i-dont-know |
 | A slow waltz on a diner radio, one bar of lift music and a ding, a low organ for the shadow dimension, a very small music box for a secret love of pie, a steel drum after a holiday, made in code | time-out |
+| Skate punk with a surf guitar that only he can hear properly: loud when we are with him, thin and far away when we are not; in slow motion it turns into a choir, made in code | cant-stop-the-magic |
 | A small shop band: double bass, brushes, piano, vibraphone and a muted trumpet, in a song with four singing records, made in code | [living-records](music/living-records/) |
 | Supermarket ceiling music, and the Zebra's own slap bass groove played over it, made in code | not-beans |
 | Court orchestra and lobby organ | no-standing |

@@ -41,8 +41,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | The seagull | `gull.Gull` | nugget |
 | Dylan and Brenda, restaurant crew | `staff.dylan()`, `staff.brenda()` | nugget |
 | Pancake Man | `pancakeman.py`, class `Stack` | short-stack; with a coffee, floating or upside down, `pancake()` in `mortgage_acts.py`, an-arm-and-a-leg |
-| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg; one arm or leg that moves by itself `deal.Limb`, off-the-table |
-| Bernard, who owns the restaurant Chez Bernard; his waiter is from duck-machine | `bern.bernard()`, `bern.waiter()` in [`manga/source/filmfl`](manga/source/filmfl/bern.py) | the manga's Floppy Business |
+| Gold Suit Man, who comes apart | `man.man()`, `man.split()` | business-is-good; paying with an arm and a leg, `gold(lost=, lose=)` in `mortgage_acts.py`, an-arm-and-a-leg; one arm or leg that moves by itself `deal.Limb`, off-the-table; one loose arm or leg, `place.part('legL')`, now-with-ham |
+| Bernard, who owns the restaurant Chez Bernard; his waiter is from duck-machine | `bern.bernard()`, `bern.waiter()` in [`manga/source/filmfl`](manga/source/filmfl/bern.py); in color, singing, `place.bernard()` in [`now-with-ham`](films/now-with-ham/film/place.py) | the manga's Floppy Business; now-with-ham |
 | Fire Chief, Brenda, Kevin | `crew.chief()`, `crew.brenda()`, `crew.kevin()` | job-security |
 | The man with one bomb, and his bomb | `bombman.man()`; placed over his head by `bmb()` in `shots.py` | one-bomb |
 | The talking fire extinguisher shop | `bombman.Face` | one-bomb |
@@ -74,7 +74,7 @@ Each entry gives the code that builds the character and the film to copy it from
 | Sushi Man as a giant whale, with his headband, topknot, beard and apron | `birds.Whale(who='sushi')` | in-flight-meal |
 | A giant whale that used to be three people, in a napkin, a sleep mask and a little red hat; made for the second cut, not in the film now | `birds.Whale` | in-flight-meal |
 | Sushi Man, flying: anybody in the air, flapping, falling or not minding | `fly.Fly` with `flap`, `flail`, `still`, `bob` | in-flight-meal |
-| Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting |
+| Fat Rat, a rat in a velvet suit | `rat.rat()` | mood-lighting, cant-stop-the-magic |
 | Disco Toad, warty and covered in mirror tiles | `toad.toad()`, `toad.twinkle()` | mood-lighting |
 | Hotel clerk in a red cap | `sets2.clerk()` | mood-lighting |
 | Gary the vending machine | `gary.Gary` | duck-machine; selling ducks in garys-snacks |
@@ -82,8 +82,11 @@ Each entry gives the code that builds the character and the film to copy it from
 | Haunted Blender | `haunt.Haunt` | return-window |
 | Haunted toaster, fridge, washer, stove, microwave, kettle | `kitchen.py` | ghost-toasters |
 | The Gamer, the kicker | `cast.gamer()`, `cast.kicker()` | second-opinion |
-| Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company |
-| Dot, Nelson, Kaylee | `crowd.py` | loose-change; Dot sells in suds-and-duds; Nelson at breakfast next door in an-arm-and-a-leg |
+| Taco Shoes Guy | `troupe.py`, shoes `food.taco` | shell-company, cant-stop-the-magic |
+| The skaters, in helmets and pads: a thin man of sixty who reads every sign, Bro with a ponytail, and Dude, who is large, has a moustache and worries | `place.skater('man')`, `place.skater('bro')`, `place.skater('dude')` | cant-stop-the-magic |
+| Rats, the small kind, by the hundred | `rats.mesh()`, `rats.put()`, poses `run`, `leap`, `stand` | cant-stop-the-magic |
+| Dot, Nelson, Kaylee | `crowd.py` | loose-change; Dot sells in suds-and-duds; Nelson at breakfast next door in an-arm-and-a-leg; Nelson loses his pickles, without a word, in a-regular-guy |
+| The regular guy, who lives in the sewer and eats your pickles: bald with a few long hairs combed over, blue shirt, khaki trousers, of normal length. Not Manhole Man | `reg.man()` | a-regular-guy |
 | Ferris wheel man, coaster man, booth barker (straw hats, red bow ties) | `park.wheelman()`, `park.coasterman()`, `park.barker()` | manga chapter 11, `manga/source/film11` |
 | Mr. Finley in his go-kart, Dry Eye Eel, as plain meshes for the manga | `town.guest()`, made by `avatars/bake_fin.py` and `bake_eel.py` | manga chapter 13, `manga/source/film13` |
 | Crab family and Manhole Man in a manga street | `town.crab()`, `town.snake()` | manga chapter 13 |

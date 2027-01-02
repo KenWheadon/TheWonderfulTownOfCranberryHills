@@ -2,7 +2,7 @@
 
 Pig Man goes to Tracksuit Suits for one tracksuit. Dry Eye Eel will not sell him one. The sign on the wall says DRY CLEAN ONLY, and it means the customers.
 
-The storyboard is approved and this is the finished film, waiting for Ken to approve it. Watch it here: [dry-clean-only.mp4](dry-clean-only.mp4), 1:14, 1280x720. It is not published yet.
+This is the approved cut. Ken approved it on Jan 2, 2027. Watch it here: [dry-clean-only.mp4](dry-clean-only.mp4), 1:14, 1280x720. It is not published yet.
 
 It is the short about the shop from the [Tracksuit Suits commercial](../tracksuit-suits/). "Dry clean only." was the eel's one line there. Here he means it.
 
