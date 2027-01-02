@@ -1874,6 +1874,7 @@ Episodes: 4, 16, 17, 25, 45, 57, 62
 
 - [Can't Stop the Magic](../models/films/cant-stop-the-magic/): Taco Shoes Guy does skateboard tricks on two loaded tacos at the skate park, and makes up the names as he goes. Everybody warns him about the food and the rats. He can't stop the magic. Then the rats come, and he finds something else to ride. Not on the playlist yet.
 - [Last Light](../models/films/last-light/): The first test scene, before the town existed. The man is the same one who returns his cart in Mane Street (Daniel). Test only — Ken confirmed 2026-12-28 it will not be published to YouTube.
+- [Bear Trap](../models/films/bear-trap/): Dry Eye Eel comes through the wall of the Gummy Bear Emporium again, and the guy has hung a cage over the last gummy bear. He drops the key into his last jar, which is also gummy bears. The eel can't reach past him while he is looking, so he thinks of a gummy bear, cherry, and eats it, and the guy wants to learn that too. With his eyes closed he names them one after another, and a very long neck goes by behind him to the jar. Ends with the guy alone in an empty shop, and a cherry one nobody can steal. Not on the playlist yet.
 
 ## Continuity desk
 

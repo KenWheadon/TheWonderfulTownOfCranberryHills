@@ -152,7 +152,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Dave | `am_liam` | .90 | | fish-businessman, on-fire, in-my-way |
 | Mr. Finley's children | `af_nova`, `af_bella` | .92, .90 | +3.2, +5.5 | eel-cave, wanted |
 | Mr. Finley's children's mother | `af_heart` | .86 | -1 | wanted |
-| Dry Eye Eel | `bm_lewis` | .75 to .88 | -1.3 | dry-eye-eel, gummy-money, burger-crash, eel-cave, final-form, blind-spot, tracksuit-suits, dry-clean-only |
+| Dry Eye Eel | `bm_lewis` | .68 to .88 | -1.3 | dry-eye-eel, gummy-money, burger-crash, eel-cave, final-form, blind-spot, tracksuit-suits, bear-trap, dry-clean-only |
 | Tracksuit Crab | `bm_lewis` | .92 | -2.5 | gummy-money, gummy-hoard, burger-crash, goose-toothpaste, final-form, tracksuit-suits, dry-clean-only |
 | The crab's wife | `bf_isabella` | .92 | | gummy-hoard, final-form |
 | Teen crab | `bm_daniel` | .95 | +2 | gummy-hoard, goose-toothpaste, final-form |
@@ -218,7 +218,7 @@ A few ids serve two characters. An empty voice name means that only the id was k
 | Doreen, selling | `af_sarah+af_kore` | .80 to 1.00 | -1 | doreens-diner, made with [`vo3.py`](films/doreens-diner/film/vo3.py) |
 | Bernard, who owns Chez Bernard (new, sung only) | `bm_daniel+am_fenrir` | .7 to 1.05 | sung, G3 to E flat 5 | now-with-ham, made with [`song.py`](films/now-with-ham/film/song.py) |
 | The Sole Mates salesman | `am_michael` .6 + `bm_fable` .4 | .85 to .92 | shouted, with a wobble | sole-mates-shoes, made with [`vo3.py`](films/sole-mates-shoes/film/vo3.py) |
-| The guy of the Gummy Bear Emporium | `am_puck` .65 + `am_liam` .35 | .80 to 1.32 | pushed | gummy-bear-emporium, made with [`vog.py`](films/gummy-bear-emporium/film/vog.py) |
+| The guy of the Gummy Bear Emporium | `am_puck` .65 + `am_liam` .35 | .80 to 1.32 | pushed | gummy-bear-emporium, made with [`vog.py`](films/gummy-bear-emporium/film/vog.py); bear-trap, [`vo_trap.py`](films/bear-trap/film/vo_trap.py) |
 | The regular guy | `am_eric` .6 + `am_echo` .4 | .84 to 1.20 | up to +3, with a wider tune | a-regular-guy, made with [`vor.py`](films/a-regular-guy/film/vor.py) |
 
 `voices.json` has only the ElevenLabs voices. Manhole Man and Spaghetti Hands have ElevenLabs voices in the other films, so they sound different there, and new lines for those films use the voices below.

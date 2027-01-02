@@ -109,8 +109,8 @@ Each entry gives the code that builds the character and the film to copy it from
 | Businessman, foodie, trucker in the diner | `cust.py` | business-meh |
 | The Sole Mates salesman, in pink and in tears | `v3.seller()` | sole-mates-shoes |
 | Shrimp Detective in a tracksuit, mannequins in tracksuits, anybody in a tracksuit in any colour | `trk.Shr()`, `trk.mannequin()`, `trk.body(colour)` | tracksuit-suits |
-| A guy, who sells gummy bears: the man in the loud shirt with a name tag that says A GUY | `gum.guy()` | gummy-bear-emporium |
-| The Tracksuit Crab and Dry Eye Eel, alive in a film kit scene, and their arms alone, as long as needed | `crab.Crab`, `dryeel.make()` with the folder `dry/`, `gum.Arm` | gummy-bear-emporium, dry-clean-only |
+| A guy, who sells gummy bears: the man in the loud shirt with a name tag that says A GUY | `gum.guy()`; sitting, hiding behind the counter and with one eye shut, `trap.py` and the shot list of bear-trap | gummy-bear-emporium, bear-trap |
+| The Tracksuit Crab and Dry Eye Eel, alive in a film kit scene, and their arms alone, as long as needed | `crab.Crab`, `dryeel.make()` with the folder `dry/`, `gum.Arm` | gummy-bear-emporium, dry-clean-only; bear-trap, where `trap.Path` leads the eel's neck through the room and lumps of gummy bear go along it |
 | Officers, guards, mall cop | `uniform.py` | business-meh |
 
 ## In the avatar films
